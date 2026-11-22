@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AntV · Agent architecture</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <a class="brand" href="../../index.html">AGENT BROS. <span>DATA LAB</span></a
+        ><span class="edition">ANTV / G6 + G2 + INFOGRAPHIC</span>
+      </header>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">REPOSITORY ATLAS</p>
+          <h1>Where the work<br /><em>changes hands.</em></h1>
+        </div>
+        <p class="intro-note">
+          Follow the agents through their shared toolset, then explore the shape of the production system.
+        </p>
+      </div>
+      <nav class="tabs" aria-label="Scenes">
+        <button aria-selected="true" data-scene="network">Agent ↔ tool network</button
+        ><button aria-selected="false" data-scene="composition">Composition of the system</button>
+        <div class="playback">
+          <span id="run-label">Guided tour</span><button id="play" aria-pressed="false">Pause</button>
+        </div>
+      </nav>
+      <section id="network" class="scene active" aria-label="Agent and tool network">
+        <div class="graph-shell">
+          <div class="chart-head">
+            <p><span class="status-dot"></span> DECLARED CAPABILITIES</p>
+            <span id="graph-count"></span>
+          </div>
+          <div id="graph"></div>
+          <div class="graph-centre" aria-hidden="true"><span>SHARED</span><strong>TOOLSET</strong></div>
+          <p class="chart-foot">Select an agent or a tool · Drag to explore · Scroll to zoom</p>
+        </div>
+        <aside>
+          <p class="eyebrow">FOCUS</p>
+          <h2 id="focus-title">Reading the graph</h2>
+          <p id="focus-desc">
+            The outer orbit contains real repository agents. Their links terminate at the tools each agent declares.
+          </p>
+          <div class="metric"><strong id="focus-value">—</strong><span id="focus-unit">declared tools</span></div>
+          <div id="focus-tags" class="tags"></div>
+          <div class="key">
+            <p><i class="agent-key"></i> Agent definition</p>
+            <p><i class="tool-key"></i> Shared tool</p>
+            <p><i class="link-key"></i> Declared capability</p>
+          </div>
+          <p class="source">
+            Source · .agents/agents/*.md<br />Tour order is illustrative. It does not report live execution.
+          </p>
+        </aside>
+      </section>
+      <section id="composition" class="scene" aria-label="Repository composition" hidden>
+        <div class="rose-shell">
+          <div class="chart-head">
+            <p>THE SHAPE OF CAPABILITY</p>
+            <span>G2 POLAR INTERVAL</span>
+          </div>
+          <div class="scope-tabs" aria-label="Dataset">
+            <button data-scope="commands" class="active">Commands</button
+            ><button data-scope="blocks">Motion blocks</button><button data-scope="tools">Production tools</button>
+          </div>
+          <div id="rose"></div>
+          <div class="rose-centre"><strong id="total-value">—</strong><span id="total-unit">commands</span></div>
+          <p class="chart-foot">
+            Radius encodes count · Hover to inspect · Up to 24 largest groups; centre total includes the full inventory
+          </p>
+        </div>
+        <aside class="inventory">
+          <p class="eyebrow">CURRENT INVENTORY</p>
+          <h2 id="inventory-title">Commands by family</h2>
+          <p id="inventory-desc">
+            Each petal contains a command family. Its length follows the number of registered commands.
+          </p>
+          <ol id="ranking"></ol>
+          <p class="source" id="inventory-source">Source · package.json scripts</p>
+        </aside>
+        <div class="route-panel">
+          <div>
+            <p class="eyebrow">PRODUCTION PATH</p>
+            <h2>How a route passes through the system</h2>
+            <p id="route-note"></p>
+            <div class="route-controls">
+              <label for="route-select">Route</label
+              ><select id="route-select"></select>
+            </div>
+          </div>
+          <div id="infographic" aria-label="Route stage infographic"></div>
+        </div>
+      </section>
+      <footer><span>Snapshot of repository metadata</span><span>G6 5.1.1 / G2 5.4.8 / Infographic 0.2.20</span></footer>
+    </main>
+    <script src="../../data.js"></script>
+    <script src="vendor/g6-5.1.1.min.js"></script>
+    <script src="vendor/g2-5.4.8.min.js"></script>
+    <script src="vendor/infographic-0.2.20.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

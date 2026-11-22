@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} · Field Atlas</title>
+    <link rel="stylesheet" href="studies.css" />
+    <script defer src="../data.js"></script>
+    <script defer src="studies.js"></script>
+  </head>
+  <body data-study="{{id}}">
+    <main>
+      <header>
+        <a href="index.html">Agent Bros. / Field Atlas</a>
+        <h1>{{title}}</h1>
+        <a href="{{otherFile}}">{{otherTitle}} ↗</a>
+      </header>
+      <div id="sheet"></div>
+      <footer>
+        <button id="play" type="button">Pause</button
+        ><input id="seek" aria-label="Playback position in seconds" type="range" min="0" step="0.01" /><output
+          id="clock"
+        ></output
+        ><span>Simulated playback · repository snapshot</span>
+      </footer>
+    </main>
+  </body>
+</html>

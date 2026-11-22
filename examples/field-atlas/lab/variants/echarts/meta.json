@@ -1,0 +1,25 @@
+{
+  "title": "Command architecture",
+  "subtitle": "A morphing view of the CLI surface and a route-by-tool reference matrix.",
+  "libraries": ["Apache ECharts 6.0.0"],
+  "skills": [],
+  "scenes": [
+    {
+      "title": "Command architecture",
+      "claim": "All 355 declared CLI aliases are grouped by the command registry's 13 families. Ring and rank share stable data identities and morph using ECharts Universal Transition.",
+      "source": "src/lib/cli/commands.ts"
+    },
+    {
+      "title": "Route × tool matrix",
+      "claim": "For each of 8 production routes, each cell counts stages that declare one of the 24 most frequently referenced tools.",
+      "source": "src/lib/film/chain.ts; src/lib/film/routes.ts"
+    }
+  ],
+  "interaction": "Orbit/rank morph, guided tour pause, segment/bar selection, native family selector and command search, route-tool cell selection.",
+  "tradeoffs": "1.12 MB uncompressed local ECharts bundle. Canvas drawing provides library-managed hit testing, while command records remain selectable HTML. The tool matrix describes declared configuration, and its traversal speed is illustrative. All 355 CLI aliases are retained. The matrix deliberately shows the top 24 tools, labelled explicitly.",
+  "source": "app.js",
+  "references": [
+    "https://echarts.apache.org/handbook/en/basics/release-note/5-2-0/",
+    "https://echarts.apache.org/examples/en/editor.html?c=graph-circular-layout"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Shared language",
+  "subtitle": "React components reveal how motion categories share a vocabulary and how production routes declare their tools.",
+  "libraries": ["React 19.3.1", "@nivo/chord 0.99.0", "@nivo/heatmap 0.99.0"],
+  "skills": [
+    {
+      "name": "Official Nivo component documentation",
+      "source": "https://nivo.rocks/chord/",
+      "applied": "Ready-made SVG Chord and HeatMap components, built-in spring transitions, tooltips, callbacks and theme.",
+      "kind": "library documentation"
+    }
+  ],
+  "source": "app.tsx",
+  "scenes": [
+    {
+      "title": "Library relationships",
+      "claim": "158 motion blocks form 12 categories. The default symmetric chord weights category pairs by distinct shared tags. The alternative weight counts 1,106 cross-category block pairs sharing at least one tag. Diagonal values are zero. Arc size sums the ribbon weights for its category. Scope controls animate between the full library and six data/interface categories.",
+      "source": "docs/library/catalogue.json \u2192 REPO_DATA.blocks and blockGroups"
+    },
+    {
+      "title": "Production matrix",
+      "claim": "Eight film routes contain 500 stage-tool references. A cell counts references belonging to one CLI registry family, including repeated use of the same command by different stages. Filters use the stages' actual user/critic/measure/none gates. The inspector lists distinct commands and the source stages for the selected cell.",
+      "source": "src/lib/film/{chain,routes}.ts + src/lib/cli/commands.ts \u2192 REPO_DATA.routes and commands"
+    }
+  ],
+  "interaction": [
+    "Click a chord arc, ribbon or ranked relationship to inspect its real tags and block names.",
+    "Native category selection supplies keyboard access to chord data.",
+    "Switch chord weight and category scope to exercise Nivo's spring geometry transitions.",
+    "Click a matrix cell or choose its route and command family through native selectors.",
+    "Filter by production gate or change route order to animate the matrix.",
+    "Guided cycle changes the chord weight or stage gate every 4.8 seconds and skips hidden documents.",
+    "Animate changes can be disabled. The system reduced-motion setting disables motion and the cycle.",
+    "On narrow screens, chord arc labels move to the readable inspector and the matrix scrolls within its own region."
+  ],
+  "tradeoffs": "Ready-made React SVG components provide useful tooltips, selection callbacks and spring transitions in about 529 KB of minified JavaScript, including React. SVG keeps the chart elements inspectable. The chord intentionally aggregates blocks into categories, so it has 77 paths instead of thousands of separate block marks. The matrix uses a horizontal scroll region at narrow widths. Source values describe configured relationships. Guided timing is illustrative.",
+  "verification": {
+    "commands": [
+      "npm run build",
+      "../../../../node_modules/.bin/tsc --ignoreConfig --noEmit --strict --target es2022 --module esnext --moduleResolution bundler --jsx react-jsx --esModuleInterop --skipLibCheck app.tsx",
+      "node verify.cjs",
+      "../../../../node_modules/.bin/prettier --check app.tsx style.css index.html build.mjs verify.cjs meta.json package.json"
+    ],
+    "passed": [
+      "Chrome renders the actual Nivo SVG chord and matrix",
+      "Native category, route and family selection",
+      "Chord scope and weight transitions",
+      "Matrix gate and route-order changes",
+      "Guided cycle controls",
+      "System reduced-motion setting",
+      "390 px page width with internal matrix scrolling",
+      "No uncaught browser exceptions",
+      "Zero HTTP or HTTPS requests under file://"
+    ]
+  },
+  "licences": "React and Nivo are MIT. Bundle legal comments are retained in app.js.LEGAL.txt. Full installed package licence notices are in NOTICES.txt.",
+  "implementationNotes": [
+    "Nivo innerRadiusOffset is a fraction of radius. The chord uses 0.012 to create a small gap without a negative ribbon radius.",
+    "The local esbuild IIFE bundles all required code so the example runs offline from a file URL.",
+    "Build and typechecking use the pinned package.json/package-lock.json dependencies."
+  ]
+}

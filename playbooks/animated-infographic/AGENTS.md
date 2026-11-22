@@ -1,6 +1,6 @@
 # Animated infographic loop playbook
 
-Last updated: 2026-11-21
+Last updated: 2026-11-22
 
 An existing still (infographic, diagram, poster) becomes a short seamless loop for a README, docs page or post. Draft: the method comes from one project (the CONTRIBUTING header) and has not yet delivered.
 
@@ -35,6 +35,8 @@ An existing still (infographic, diagram, poster) becomes a short seamless loop f
 - Declaring done from a contact sheet: it shows stability, not motion. Measure.
 
 ## References
+
+- [Field Atlas pipeline guide](../../examples/field-atlas/PIPELINES.md), including parallel-work cues and an interactive showcase. Use `ui-parallel-work` when multiple operators contribute distinct visible actions.
 
 - [Contributing map spec](../../docs/readme/contributing-map.md): components, boxes and per-component motion.
 - [README visuals prompts](../../docs/readme/PROMPTS.md).

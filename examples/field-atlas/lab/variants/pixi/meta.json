@@ -1,0 +1,74 @@
+{
+  "title": "Small parts. Complex worlds.",
+  "subtitle": "Motion atlas and tool loom, rendered in PixiJS",
+  "libraries": [
+    {
+      "name": "PixiJS",
+      "version": "8.23.0",
+      "renderer": "WebGL",
+      "license": "MIT",
+      "source": "https://github.com/pixijs/pixijs/tree/v8.23.0"
+    }
+  ],
+  "skills": [
+    {
+      "name": "pixijs",
+      "source": "https://github.com/pixijs/pixijs-skills/tree/main/skills/pixijs",
+      "applied": [
+        "application lifecycle",
+        "performance",
+        "events",
+        "scene graphics",
+        "scene container",
+        "ticker",
+        "scene sprite",
+        "scene text"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "title": "Motion atlas",
+      "claim": "158 real motion blocks partitioned into 12 categories with 948 tag-based connections. A pair is linked when it shares at least two tags or a shared tag that occurs on no more than eight blocks.",
+      "source": "docs/library/catalogue.json"
+    },
+    {
+      "title": "Tool loom",
+      "claim": "14 stage-owning agents connected to their declared CLI tools by 73 distinct relationships. Edge width counts repeated stage declarations across eight routes.",
+      "source": "src/lib/film/chain.ts; .agents/agents/*.md"
+    }
+  ],
+  "interaction": "Select any node with mouse or touch, or use the searchable native record selector. Switch scenes and pause/resume the moving packets.",
+  "tradeoffs": [
+    "Canvas/WebGL objects support pointer selection through PixiJS, while native text and the record selector provide keyboard and text access.",
+    "Packets and the orbit scanner illustrate topology. They are not runtime execution telemetry.",
+    "Static edges retain their geometry. Small white-texture sprites carry moving packets. No geometry is recreated during the frame loop.",
+    "WebGL availability is required. The local JavaScript bundle is approximately 891 KB before compression.",
+    "These are standalone web component experiments. A Remotion adaptation would need a frame-driven adapter instead of the browser ticker.",
+    "On narrow mobile screens the field remains an overview. The native searchable selector provides readable record details and keyboard access."
+  ],
+  "verification": {
+    "browser": "Google Chrome, headless, 1500 \u00d7 1100",
+    "checks": [
+      "158 source blocks",
+      "948 tag links",
+      "73 owner-tool relationships",
+      "pointer node selection",
+      "native search and selection",
+      "pause and resume",
+      "both scenes",
+      "390 px viewport",
+      "reduced motion",
+      "resource cleanup",
+      "no remote requests or page exceptions"
+    ],
+    "medianFrameMs": 16.7,
+    "p95FrameMs": 16.7,
+    "commands": [
+      "node verify.cjs",
+      "node --check scene.js",
+      "prettier --check index.html style.css scene.js browser.d.ts meta.json",
+      "tsc --allowJs --checkJs --noEmit --strict false with local PixiJS 8.23.0 types"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Command observatory",
+  "subtitle": "Circular command bundles and a directed exchange between production routes and command families.",
+  "libraries": ["D3 7.9.0"],
+  "skills": ["snow-d3 — hierarchy, chord, responsive SVG, keyed joins and native controls"],
+  "scenes": [
+    {
+      "title": "Command constellations",
+      "claim": "Each leaf is an active route command; a curve joins two tools declared in the same stage. Outer bar lengths encode stage declaration counts.",
+      "source": "src/lib/film/routes.ts, src/lib/film/chain.ts, src/lib/cli/commands.ts via ../../data.js"
+    },
+    {
+      "title": "Route exchange",
+      "claim": "Directed chord widths encode actual command references from routes to command families. Repeated appearances across stages count separately.",
+      "source": "src/lib/film/routes.ts and src/lib/cli/commands.ts via ../../data.js"
+    }
+  ],
+  "interaction": "Switch scenes, filter a production route, click or keyboard-select a command/ribbon, inspect a record with a native select, pause or resume.",
+  "tradeoffs": "SVG is inspectable and selectable. Layout is generated once per filter; only a few dozen pulse markers animate. Micro-labels remain dense on narrow screens, where the native record selector provides accessible inspection. Pulse speed illustrates relationships and does not represent measured activity.",
+  "source": "scene.js",
+  "readySelector": "#chart .connection",
+  "provenance": [
+    "https://github.com/jiannanya/snow-d3/blob/main/SKILL.md",
+    "https://github.com/jiannanya/snow-d3/blob/main/references/patterns.md",
+    "https://d3js.org/d3-hierarchy/cluster",
+    "https://d3js.org/d3-shape/curve#curveBundle",
+    "https://d3js.org/d3-chord"
+  ],
+  "licence": "D3 ISC; snow-d3 MIT. Local licence files retained."
+}

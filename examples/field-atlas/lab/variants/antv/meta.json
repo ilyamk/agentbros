@@ -1,0 +1,31 @@
+{
+  "title": "AntV · Repository atlas",
+  "subtitle": "A guided capability network and a transforming inventory rose",
+  "libraries": ["@antv/g6 5.1.1", "@antv/g2 5.4.8", "@antv/infographic 0.2.20"],
+  "skills": [
+    "https://github.com/antvis/chart-visualization-skills/tree/master/skills/antv-g6-graph",
+    "https://github.com/antvis/chart-visualization-skills/tree/master/skills/antv-g2-chart",
+    "https://github.com/antvis/Infographic/tree/main/skills/infographic-creator"
+  ],
+  "scenes": [
+    {
+      "title": "Agent ↔ tool network",
+      "claim": "Agents orbit shared tools. Every edge corresponds to an explicit tool declaration in an agent definition. The animated tour highlights one agent and its capability set.",
+      "source": ".agents/agents/*.md → REPO_DATA.agents"
+    },
+    {
+      "title": "Composition of the system",
+      "claim": "G2 polar bars transition between command-family counts, motion-block category counts and production tool reference counts. An editable Infographic chart follows the first eight ordered stages of a chosen route and their declared tool footprint.",
+      "source": "package.json, docs/library/catalogue.json, .agents/agents/*.md, src/lib/film/chain.ts → REPO_DATA"
+    }
+  ],
+  "interaction": "Two scene tabs. Click a G6 node to inspect and pause the tour, drag nodes or the viewport, scroll to zoom. Switch polar-chart datasets, hover bars for counts, change the production route, edit the Infographic SVG. Pause/Play controls the guided tour. Reduced motion starts paused.",
+  "tradeoffs": [
+    "G6 and G2 use Canvas rendering and library hit testing. Text in the surrounding HTML is selectable. The Infographic chart is editable SVG.",
+    "The guided tour is illustrative traversal of a static repository snapshot, with no claim of measured runtime activity or timing.",
+    "The polar plot displays up to the 24 largest groups. The centre total includes the complete selected inventory.",
+    "The route chart displays its first eight stages. Zero tool count means no tool identifiers were extracted for that stage, not zero work.",
+    "The self-contained version ships three pinned UMD bundles totalling roughly 3.2 MB uncompressed. A production component can import only its chosen library and lazy-load the second scene.",
+    "The G2 skill's generic polar examples required explicit inset: 0 and default animation to render correctly with this pinned version. A Cartesian growInY entry animation was replaced after it failed on polar bars."
+  ]
+}

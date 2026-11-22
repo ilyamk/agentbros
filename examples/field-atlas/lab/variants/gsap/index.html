@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Production Relay · GSAP</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="../../data.js" defer></script>
+    <script src="vendor/gsap-3.15.1.min.js" defer></script>
+    <script src="scene.js" defer></script>
+  </head>
+  <body>
+    <main id="app">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">AGENT BROS. PICTURES / RESEARCH STUDY</p>
+          <h1>Production <em>relay.</em></h1>
+        </div>
+        <p class="head-note">A choreography of agents,<br />tools and decisions.</p>
+      </header>
+      <section class="workbench" aria-label="Interactive production chain">
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Visualisation scene">
+            <button type="button" id="tab-relay" role="tab" aria-controls="relay" aria-selected="true">
+              Relay map
+            </button>
+            <button type="button" id="tab-handoff" role="tab" aria-controls="handoff" aria-selected="false">
+              Handoff score
+            </button>
+          </div>
+          <label class="route-picker">FILM ROUTE<select id="route" aria-label="Film route"></select></label>
+        </div>
+        <div class="body-grid">
+          <section class="visual-area">
+            <div class="view-head">
+              <p id="scene-label">ONE ROUTE. EVERY HANDOFF.</p>
+              <span id="order-count"></span>
+            </div>
+            <div id="relay" class="scene" role="tabpanel" aria-labelledby="tab-relay">
+              <svg viewBox="0 0 950 600" aria-label="Production stages in source order"></svg>
+            </div>
+            <div id="handoff" class="scene" role="tabpanel" aria-labelledby="tab-handoff" hidden>
+              <svg viewBox="0 0 950 600" aria-label="Stage ownership by agent"></svg>
+            </div>
+            <div class="map-key">
+              <span><i class="key-line"></i>Stage sequence</span><span><i class="key-dot"></i>Agent owner</span
+              ><span><i class="key-gate"></i>Decision gate</span>
+            </div>
+          </section>
+          <aside class="inspector" aria-label="Selected production stage">
+            <div class="stage-n">
+              <span>STAGE</span><strong id="stage-number">01</strong><span id="stage-total"></span>
+            </div>
+            <h2 id="stage-title">Loading source data</h2>
+            <div id="gate-tag" class="gate-tag" hidden></div>
+            <p id="stage-purpose" class="stage-purpose"></p>
+            <div class="actor-block">
+              <p class="eyebrow">OWNED BY</p>
+              <p id="stage-agent"></p>
+              <span id="agent-model"></span>
+            </div>
+            <div class="tool-block">
+              <p class="eyebrow">TOOLS / COMMANDS</p>
+              <div id="stage-tools"></div>
+              <p id="stage-evidence"></p>
+            </div>
+            <p class="source-note">
+              Stage order and ownership are read from the repository. Playback timing is illustrative.
+            </p>
+          </aside>
+        </div>
+        <footer class="transport">
+          <button type="button" id="play" aria-label="Pause animation">Pause <span aria-hidden="true">Ⅱ</span></button>
+          <button type="button" id="restart" aria-label="Replay animation">↶</button>
+          <input id="scrub" aria-label="Production timeline" type="range" min="0" max="1000" value="0" step="1" />
+          <output id="elapsed">00 / 00</output>
+          <label class="speed-picker"
+            >SPEED<select id="speed" aria-label="Playback speed">
+              <option value="0.65">0.65×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+            </select></label
+          >
+        </footer>
+      </section>
+      <footer class="page-foot">
+        <p id="facts"></p>
+        <p>
+          GSAP 3.15.1 · HTML + SVG ·
+          <a href="https://github.com/greensock/gsap-skills" target="_blank" rel="noreferrer"
+            >Official agent skills ↗</a
+          >
+        </p>
+      </footer>
+      <p id="error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>

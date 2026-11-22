@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command observatory — D3</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../data.js"></script>
+    <script defer src="vendor/d3.min.js"></script>
+    <script defer src="scene.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="back" href="../../index.html">← Data visualisation lab</a>
+        <div class="heading">
+          <div>
+            <p class="eyebrow">D3 / CONFIGURATION OBSERVATORY</p>
+            <h1>Every route leaves<br />a different signature.</h1>
+          </div>
+          <p class="intro">
+            A circular reading of production tools, their shared stages and the routes that bring them together.
+          </p>
+        </div>
+      </header>
+      <div class="toolbar">
+        <div role="group" aria-label="Scene">
+          <button id="bundle" aria-pressed="true">Command constellations</button
+          ><button id="chord" aria-pressed="false">Route exchange</button>
+        </div>
+        <label
+          >Production route
+          <select id="route"></select></label
+        ><button id="force" aria-pressed="false">Physics layout</button><button id="pause">Pause</button>
+      </div>
+      <section class="workspace">
+        <div class="diagram">
+          <svg id="chart" viewBox="-525 -505 1050 1010" aria-label="Interactive production command diagram">
+            <title>Production command diagram</title>
+          </svg>
+          <div class="diagram-caption"><span id="caption"></span><span>SVG · D3 7.9.0</span></div>
+        </div>
+        <aside>
+          <p class="eyebrow">READ THE FIELD</p>
+          <h2 id="scene-title"></h2>
+          <p id="scene-copy"></p>
+          <div class="numbers">
+            <div><strong id="metric-a"></strong><span id="label-a"></span></div>
+            <div><strong id="metric-b"></strong><span id="label-b"></span></div>
+          </div>
+          <label class="record-label"
+            >Inspect a record
+            <select id="record"></select
+          ></label>
+          <article class="record" aria-live="polite">
+            <p class="eyebrow" id="record-type">COMMAND</p>
+            <h3 id="record-title"></h3>
+            <p id="record-copy"></p>
+            <div id="evidence"></div>
+          </article>
+          <div class="legend" id="legend"></div>
+          <p class="footnote">
+            Counts come from the checked-out registry and declared route stages. Moving pulses illustrate relationships
+            and carry no timing measurement.
+          </p>
+        </aside>
+      </section>
+      <footer>
+        <span id="snapshot"></span><span>Click a leaf or ribbon to inspect its source values.</span
+        ><a href="meta.json">Study notes ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>

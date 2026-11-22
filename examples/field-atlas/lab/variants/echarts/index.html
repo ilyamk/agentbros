@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Command architecture — ECharts study</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="../../data.js"></script>
+    <script defer src="vendor/echarts-6.0.0.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="../../index.html">AGENT BROS. / DATA LAB</a><span>APACHE ECHARTS 6.0.0</span></header>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">THE COMMAND REGISTRY</p>
+          <h1>One system.<br /><em>Many ways in.</em></h1>
+        </div>
+        <p class="lead">Explore the surface area of the studio, then follow the tools through its production routes.</p>
+      </section>
+      <nav aria-label="Scene">
+        <button data-scene="composition" aria-pressed="true">Command architecture</button
+        ><button data-scene="matrix" aria-pressed="false">Route × tool matrix</button>
+      </nav>
+      <section class="workspace">
+        <div class="canvas-pane">
+          <div class="plot-head">
+            <span id="plot-label">DECLARED CLI ALIASES / FAMILY</span>
+            <div class="view-controls">
+              <button data-view="orbit" aria-pressed="true">Orbit</button
+              ><button data-view="bars" aria-pressed="false">Rank</button
+              ><button data-view="exposure" aria-pressed="false">MCP split</button><button id="play">Pause tour</button>
+            </div>
+          </div>
+          <div id="chart" aria-label="Animated command family chart"></div>
+          <div class="plot-bottom">
+            <span id="total">355 commands</span><span id="hint">Select a family to inspect its commands</span>
+          </div>
+        </div>
+        <aside>
+          <p class="eyebrow" id="detail-type">COMMAND FAMILY</p>
+          <h2 id="detail-title">Film chain</h2>
+          <p id="detail-desc">Select any segment or bar to inspect the commands behind its weight.</p>
+          <label for="family">Inspect family</label
+          ><select id="family"></select>
+          <label for="command-filter">Find command</label
+          ><input id="command-filter" type="search" placeholder="Search aliases…" />
+          <div id="detail-stats"></div>
+          <ul id="records"></ul>
+        </aside>
+      </section>
+      <footer>
+        <p>Source: src/lib/cli/commands.ts · src/lib/film/chain.ts · src/lib/film/routes.ts</p>
+        <p>Counts describe declared configuration. Traversal speed is illustrative.</p>
+      </footer>
+    </main>
+  </body>
+</html>
