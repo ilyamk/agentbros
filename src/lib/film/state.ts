@@ -764,8 +764,9 @@ export const DONE_CHECKS: Record<DoneCheckId, (context: CheckContext) => string[
         failures.push(`beat ${beat.id} names section ${link.sectionIndex}, the map has ${map.sections.length}`);
     }
     const total = script.beats.reduce((sum, beat) => sum + beat.durationSec, 0);
-    if (total > map.source.durationSec)
-      failures.push(`the beats run ${total} s, the track ${map.source.durationSec} s`);
+    // Beat lengths are decimals: their float sum may exceed an exactly matching track by rounding noise.
+    if (total > map.source.durationSec + 1e-6)
+      failures.push(`the beats run ${Number(total.toFixed(3))} s, the track ${map.source.durationSec} s`);
     return failures;
   },
   "cues-on-map": (context) => {
