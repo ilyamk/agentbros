@@ -1,6 +1,6 @@
 # Film engine — Agent Rules
 
-Last updated: 2026-11-20
+Last updated: 2026-11-27
 
 Engine changes: routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
@@ -83,6 +83,6 @@ Notes:
 - Prepared remix (2026-11-15): material briefs read Genjutsu; check `modelPreparation` pins after plan approval; `film:rights --preparation ID` records source use ([recipe](../../../docs/higgsfield-prompting.md#prepared-genjutsu-workflow)). Critic packs: source-bound `reviewPack`; missing evidence is not approval.
 - Campaigns (2026-11-16): approveStep checks expected hashes and idempotent decision IDs. `renderBrief` = `buildBrief`'s text without readiness, files or telemetry (for `--simulate`).
 - Project lint (2026-11-16): `project-lint-clean` on animatic and build lints `src/projects/<id>` and the build entry's directory, memoised per file state; a sealed animatic does not reopen.
-- Feedback (2026-11-16): `pnpm feedback` ([chain](../../../docs/production-chain/feedback.md); `src/lib/feedback/`, `src/types/feedback.ts`). `FEEDBACK_STEPS` carry the optional tracked input `FEEDBACK_OPEN(step)`; targets are agent-owned, never judges, fan-out only as a pool's authors (`tests/feedback.test.ts`). `sealStep` settles the open file outside the receipt; a repeated aspect asks.
+- Feedback (2026-11-16): `pnpm feedback` ([chain](../../../docs/production-chain/feedback.md); `src/lib/feedback/`, `src/types/feedback.ts`). `FEEDBACK_STEPS` carry the optional tracked input `FEEDBACK_OPEN(step)`; targets are agent-owned, never judges, fan-out only as a pool's authors (`tests/feedback.test.ts`). `sealStep` settles the open file; a repeated aspect asks. Critic and fixer briefs list items as protected (`userDecisions`, 2026-11-27).
 - Pool reopen (2026-11-17): a stale `ideas`/`script-variants` dispatches every lane; the first `film:brief` records `rounds/<kind>-reopens.json` with the quotes, also from records routed `UPSTREAM_QUOTED` (never in the director brief); limits count from `roundsStart`. `approveStep` refuses placeholder answers (`cli/user-words.ts`).
 - Autonomy (2026-11-17): `autonomy.ts` (allowlist; replica-spec `swaps`), `decisions.ts` (`pipeline/decisions.jsonl`), `guard.ts` (`pipeline/guard.jsonl`, `present-best` stop); `user-policy` approvals need a standing ledger decision; `PROXY_REFUSED` adds rights; interactive answers pinned by `tests/film-autonomy-snapshot.test.ts` ([autonomy](../../../docs/production-chain/autonomy.md)). Guard: interactive 60 rounds/12 h, autonomous 30/4. `spend` decisions (`spendUsd`) authorise spend (`spendApprovalEvents`).
