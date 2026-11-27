@@ -51,6 +51,37 @@ export const MusicFitSchema = z.object({
 });
 export type MusicFit = z.infer<typeof MusicFitSchema>;
 
+/** Production-quality gates (src/lib/music/quality.ts): metadata always, the file when it was downloaded. */
+export const MusicQualitySchema = z.object({
+  verdict: z.enum(["pass", "demote", "exclude"]),
+  /** Subtracted from the rank score. */
+  penalty: z.number().nonnegative(),
+  issues: z
+    .array(
+      z.object({
+        code: z.string(),
+        severity: z.enum(["demote", "exclude"]),
+        detail: z.string(),
+        penalty: z.number().nonnegative().default(0),
+      }),
+    )
+    .default([]),
+  measured: z
+    .object({
+      /** Seconds of the file that were metered. */
+      seconds: z.number().positive(),
+      codec: z.string().optional(),
+      sampleRate: z.number().positive().optional(),
+      channels: z.number().int().positive().optional(),
+      bitRate: z.number().positive().optional(),
+      integratedLufs: z.number().optional(),
+      loudnessRangeLu: z.number().optional(),
+      truePeakDbtp: z.number().optional(),
+    })
+    .optional(),
+});
+export type MusicQuality = z.infer<typeof MusicQualitySchema>;
+
 /**
  * A candidate as a search returns it: the contract's fields plus what shortlist and
  * acquire need later. MusicCandidateSchema strips the extras, so the contract stays valid.
@@ -81,6 +112,7 @@ export const MusicHitSchema = MusicCandidateSchema.extend({
     .optional(),
   score: z.number().optional(),
   fit: MusicFitSchema.optional(),
+  quality: MusicQualitySchema.optional(),
   /** Tempo the host states, when it states one (Incompetech, Freesound). */
   metadataBpm: z.number().positive().optional(),
 });
@@ -104,6 +136,8 @@ export const MusicSearchFileSchema = z.object({
   excluded: z.record(z.string(), z.number()).default({}),
   unmatched: z.array(z.string()).default([]),
   musicBrief: MusicBriefSchema.optional(),
+  /** The search kept only commercially usable licences. Older files say so only in `brief`. */
+  commercial: z.boolean().optional(),
   candidates: z.array(MusicHitSchema),
 });
 export type MusicSearchFile = z.infer<typeof MusicSearchFileSchema>;
@@ -120,6 +154,7 @@ export const MUSIC_PATHS = {
   receipts: "pipeline/music/receipts",
   credits: "pipeline/music/credits.json",
   shortlistFit: "pipeline/music/shortlist-fit.json",
+  shortlistQuality: "pipeline/music/shortlist-quality.json",
 } as const;
 
 /** Stated in every output that carries chart data. */

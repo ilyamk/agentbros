@@ -6,7 +6,16 @@ import { emitProgress } from "../cli";
 import { BACKGROUND, MUTED, RgbImage, TEXT } from "../vision/image";
 import { renderWaveform, writeImage } from "../vision/media";
 import type { MusicHttp } from "./http";
-import { CANNOT_HEAR_NOTICE, MUSIC_PATHS, MusicSearchFileSchema, TRENDING_NOTICE, type MusicHit } from "./types";
+import { assessHitQuality, assessPool, measureAudioQuality, type PoolAssessment } from "./quality";
+import {
+  CANNOT_HEAR_NOTICE,
+  MUSIC_PATHS,
+  MusicSearchFileSchema,
+  TRENDING_NOTICE,
+  type MusicHit,
+  type MusicQuality,
+  type ProviderStatus,
+} from "./types";
 
 /** Routes a search file produces; anything else on the shortlist came from elsewhere. */
 const SEARCH_ROUTES = new Set(["free-stock", "trending-native", "reference-track"]);
@@ -193,8 +202,11 @@ export async function buildShortlist(
   projectDir: string,
   options: { from: string[]; top: number; brief?: string; repositoryRoot?: string },
 ) {
-  const chosen: { candidate: MusicCandidate; durationSec: number; audioMap: string }[] = [];
+  const chosen: { candidate: MusicCandidate; durationSec: number; audioMap: string; quality?: MusicQuality }[] = [];
   const skipped: { id: string; title: string; reason: string; listenAt?: string }[] = [];
+  const statuses: ProviderStatus[] = [];
+  const gated: Pick<MusicHit, "provider" | "quality">[] = [];
+  let stockFiles = 0;
   const audioMaps: { id: string; status: string }[] = [];
   const briefs: string[] = [];
   const fits: Record<string, unknown>[] = [];
@@ -204,9 +216,30 @@ export async function buildShortlist(
     const file = MusicSearchFileSchema.parse(JSON.parse(readFileSync(fromFile, "utf8")));
     briefs.push(file.brief);
     musicBrief ??= file.musicBrief;
+    statuses.push(...file.providers);
+    const commercial = file.commercial ?? /; commercial\b/.test(file.brief);
+    if (file.kind === "free-stock") stockFiles++;
     let taken = 0;
     for (const hit of file.candidates) {
       if (taken >= options.top) break;
+      // Production gates apply to free stock; charts and the user's reference are judged elsewhere.
+      const gate = hit.route === "free-stock";
+      const refuse = (quality: MusicQuality) => {
+        const reasons = quality.issues.filter((issue) => issue.severity === "exclude").map((issue) => issue.detail);
+        skipped.push({
+          id: hit.id,
+          title: hit.title,
+          reason: `quality gate: ${reasons.join("; ")}`,
+          ...(hit.sourceUrl ? { listenAt: hit.sourceUrl } : {}),
+        });
+      };
+      if (gate) {
+        const before = assessHitQuality(hit, { commercial });
+        if (before.verdict === "exclude") {
+          refuse(before);
+          continue;
+        }
+      }
       let previewPath = hit.previewPath,
         durationSec = hit.durationSec ?? 0;
       if (previewPath && existsSync(path.join(projectDir, previewPath))) {
@@ -237,6 +270,16 @@ export async function buildShortlist(
       }
       const absolute = path.join(projectDir, previewPath);
       if (statSync(absolute).size === 0) continue;
+      let quality: MusicQuality | undefined;
+      if (gate) {
+        const measured = hit.quality?.measured ?? measureAudioQuality(absolute);
+        quality = assessHitQuality({ ...hit, ...(measured ? { quality: { measured } } : {}) }, { commercial });
+        if (quality.verdict === "exclude") {
+          refuse(quality);
+          continue;
+        }
+        gated.push({ provider: hit.provider, quality });
+      }
       // A search with --analyse has already mapped this preview.
       const mapRelative =
         hit.audioMapPath && existsSync(path.join(projectDir, hit.audioMapPath))
@@ -261,7 +304,12 @@ export async function buildShortlist(
         ...(hit.why ? { why: hit.why } : {}),
         ...(map.available ? { audioMapPath: mapRelative } : {}),
       };
-      chosen.push({ candidate, durationSec, audioMap: map.available ? "AUDIO MAP READY" : "AUDIO MAP NOT AVAILABLE" });
+      chosen.push({
+        candidate,
+        durationSec,
+        audioMap: map.available ? "AUDIO MAP READY" : "AUDIO MAP NOT AVAILABLE",
+        ...(quality ? { quality } : {}),
+      });
       if (hit.fit)
         fits.push({
           id: hit.id,
@@ -272,6 +320,7 @@ export async function buildShortlist(
           previewPath,
           ...(map.available ? { audioMapPath: mapRelative } : {}),
           fit: hit.fit,
+          ...(quality ? { quality } : {}),
         });
       trending ||= hit.route === "trending-native";
       taken++;
@@ -306,6 +355,37 @@ export async function buildShortlist(
       fitPath,
       `${JSON.stringify({ schemaVersion: 1, brief: shortlist.brief, ...(musicBrief ? { musicBrief } : {}), notice: CANNOT_HEAR_NOTICE, candidates: allFits }, null, 2)}\n`,
     );
+  // Never padded: when the reachable catalogues cannot give a credible pool, the step says so.
+  const pool: PoolAssessment | undefined = stockFiles ? assessPool(gated, statuses, briefs.join(" ")) : undefined;
+  const qualityPath = pool ? path.join(projectDir, MUSIC_PATHS.shortlistQuality) : undefined;
+  if (pool && qualityPath) {
+    mkdirSync(path.dirname(qualityPath), { recursive: true });
+    writeFileSync(
+      qualityPath,
+      `${JSON.stringify(
+        {
+          schemaVersion: 1,
+          ...pool,
+          candidates: chosen
+            .filter((row) => row.quality)
+            .map(({ candidate, quality }) => ({
+              id: candidate.id,
+              title: candidate.title,
+              provider: candidate.provider,
+              ...quality,
+            })),
+          rejected: skipped.filter((row) => row.reason.startsWith("quality gate")),
+          notice: CANNOT_HEAR_NOTICE,
+        },
+        null,
+        2,
+      )}\n`,
+    );
+  }
+  const honesty =
+    pool && !pool.credible
+      ? `NOT A CREDIBLE SHORTLIST: ${pool.reasons.join("; ")}. Tell the user so before they listen, and offer a Pixabay Music or YouTube Audio Library download, or their own track (user-supplied); the files below are optional, low-confidence listening. `
+      : "";
   const contactSheet = chosen.length
     ? drawContactSheet(projectDir, chosen, path.join(projectDir, MUSIC_PATHS.contactSheet))
     : undefined;
@@ -318,8 +398,9 @@ export async function buildShortlist(
     fits,
     kept: kept.map((item) => item.id),
     ...(fitPath ? { fitPath } : {}),
-    notice: `${CANNOT_HEAR_NOTICE}${trending ? ` ${TRENDING_NOTICE}` : ""}`,
-    listen: chosen.map(({ candidate }, index) => ({
+    ...(pool ? { quality: pool, qualityPath } : {}),
+    notice: `${honesty}${CANNOT_HEAR_NOTICE}${trending ? ` ${TRENDING_NOTICE}` : ""}`,
+    listen: chosen.map(({ candidate, quality }, index) => ({
       number: index + 1,
       id: candidate.id,
       title: candidate.title,
@@ -329,6 +410,7 @@ export async function buildShortlist(
       route: candidate.route,
       file: path.join(projectDir, candidate.previewPath!),
       previewOnly: candidate.route === "trending-native",
+      ...(quality ? { quality: quality.verdict, qualityIssues: quality.issues.map((issue) => issue.detail) } : {}),
     })),
   };
 }

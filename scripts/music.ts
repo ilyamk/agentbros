@@ -278,6 +278,7 @@ void runScript(async () => {
         score,
         why,
         fit,
+        quality,
         acquisition,
         previewPath,
         audioMapPath,
@@ -296,6 +297,9 @@ void runScript(async () => {
         previewPath,
         audioMapPath,
         fit,
+        ...(quality
+          ? { quality: { verdict: quality.verdict, issues: quality.issues.map((item) => item.detail) } }
+          : {}),
         why,
       }),
     );
@@ -356,10 +360,12 @@ void runScript(async () => {
         result.target,
         ...(result.fitPath ? [result.fitPath] : []),
         ...(result.contactSheet ? [result.contactSheet] : []),
+        ...(result.qualityPath ? [result.qualityPath] : []),
         ...result.listen.map((item) => item.file),
       ],
       metadata: {
         notice: result.notice,
+        ...(result.quality ? { quality: result.quality } : {}),
         listen: result.listen,
         fits: result.fits,
         contactSheet: result.contactSheet,
