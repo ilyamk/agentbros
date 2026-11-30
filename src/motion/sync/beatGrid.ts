@@ -152,6 +152,7 @@ export type SnapTarget = "beat" | "downbeat" | "onset" | "strong" | "surge" | "p
 const DEFAULT_TARGETS: Record<SheetCueKind, SnapTarget[]> = {
   cut: ["surge", "phrase", "downbeat", "strong"],
   transition: ["surge", "phrase", "downbeat", "strong"],
+  carry: ["surge", "phrase", "downbeat", "strong"],
   reveal: ["downbeat", "beat"],
   hit: ["surge", "strong", "downbeat"],
   stop: ["stop", "surge", "phrase", "downbeat"],

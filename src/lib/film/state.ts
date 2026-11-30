@@ -23,6 +23,7 @@ import { repeatedAspects, revisionSince, settleOpenFeedback } from "../feedback/
 import { SAFE_ZONE_PROFILES } from "../sensors/text-checks";
 import { UNSCORED_PLAN_DIMENSIONS } from "./plan-check";
 import { heroTournamentProblems } from "./tournament";
+import { scriptTimeProblems, truthTimeProblems } from "./time-claims";
 import { selectionProblems } from "../audio/sfx-selection-check";
 import { SfxSelectionSchema } from "../../types/sfx-selection";
 import { formatFinding, lintProjectCode } from "../verification/lint";
@@ -323,6 +324,8 @@ type CheckContext = {
   advisories?: string[];
   /** The step being checked, and whether film:done has sealed it. */ step?: string;
   sealed?: boolean;
+  /** Sealed, and its outputs are still the ones film:done recorded. */
+  sealedAsIs?: boolean;
 };
 
 /** plan:check dimensions and film:measure legs that compare with the reference's numbers. Advisory in the promo profile. */
@@ -487,6 +490,24 @@ export const DONE_CHECKS: Record<DoneCheckId, (context: CheckContext) => string[
       ...(truth.sources.length ? [] : ["no source listed"]),
       ...(truth.claims.some((claim) => claim.status === "working") ? [] : ["no claim is marked working"]),
     ];
+  },
+  "time-claims-measured": (context) => {
+    // Each step judges its own artefact: the truth step its claims, the script step its words against those claims.
+    const truth = raw(context, TRUTH);
+    const problems =
+      context.step === "script"
+        ? (() => {
+            const script = raw(context, SCRIPT);
+            return script ? scriptTimeProblems(script, truth) : [];
+          })()
+        : truthTimeProblems(truth);
+    // The check arrived after some films sealed these steps: a step sealed as it stands is told, not reopened with its
+    // downstream; once its file is edited, the check fails until the claim is right.
+    if (context.sealedAsIs && problems.length) {
+      context.advisories?.push(...problems.map((text) => `advisory (sealed before time claims were checked): ${text}`));
+      return [];
+    }
+    return problems;
   },
   "reference-usable": (context) => {
     const targets = raw(context, TARGETS) as FilmTargets;
@@ -1407,6 +1428,7 @@ function evaluate(
     advisories: [],
     step: step.id,
     sealed: Boolean(sealed),
+    sealedAsIs: Boolean(sealed) && sameHashes(sealed!.outputs, base.outputs),
   };
   const failures = step.done.checks.flatMap((check) => DONE_CHECKS[check](context));
   if (context.advisories!.length) base.advisories = context.advisories;

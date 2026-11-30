@@ -30,6 +30,10 @@ A film with perfect rhythm was still rejected because every beat was its own sce
 | Many things become the brand | fanned arcs into a turning seal | `gather-seal` |
 | The hand caused it | keep the cursor across the cut | `ui-cursor-click` |
 
+### Planned carries
+
+Where the picture moves on through a boundary (a push, a whip, a shape becoming the next shot), set the shot's `boundaryKind: "carry"` and the cue's `kind: "carry"` (`edit:plan --motion-plan` writes them): film:measure then wants motion peaking on the cue, not a cut. Never add a flash to make a carry read as a cut.
+
 ## Cause and meaning
 
 - The cause must be visible: a cursor clicking real element centres (press and release about 75 ms apart), or the concept's own subject (a dot that splits, a ball that lands). A page reacting to nothing reads as a screensaver.

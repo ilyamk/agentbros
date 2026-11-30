@@ -1,3 +1,4 @@
+import { isBoundaryCue } from "../../types/film";
 // Pure: every cut, transition and hero moment is decided, a sound or a silence with its reason. Shared by plan:check
 // (cut-sound-decided), sfx:cues (which places the decisions) and film:measure (cut-sound-coverage).
 import type { MotionPlan } from "../../types/creative";
@@ -35,12 +36,12 @@ const isSoundKind = (value: unknown): value is SoundKind =>
  * hit) rather than a cut. One rule for sfx:cues (gain) and sfx:audition (which cues compare candidates).
  */
 export function soundCueWeight(cue: Pick<CueSheetCue, "kind" | "weight" | "layers">): "hero" | "support" {
-  return cue.weight ?? (cue.layers?.length || (cue.kind !== "cut" && cue.kind !== "transition") ? "hero" : "support");
+  return cue.weight ?? (cue.layers?.length || !isBoundaryCue(cue.kind) ? "hero" : "support");
 }
 
 /** Cuts and transitions always decide; a reveal or hit decides unless marked `weight: "support"`. */
 export function needsDecision(cue: Pick<CueSheetCue, "kind" | "weight">): boolean {
-  if (cue.kind === "cut" || cue.kind === "transition") return true;
+  if (isBoundaryCue(cue.kind)) return true;
   return (cue.kind === "reveal" || cue.kind === "hit") && cue.weight !== "support";
 }
 
@@ -104,7 +105,7 @@ export type FilmDecision = {
 type BlockCues = { blockId: string; startFrame: number; cues: Cue[] };
 
 const familyOf = (kind: string): FilmEventKind | undefined =>
-  kind === "cut" || kind === "transition"
+  isBoundaryCue(kind)
     ? "cut"
     : kind === "reveal" || kind === "hit" || kind === "land"
       ? kind === "land"

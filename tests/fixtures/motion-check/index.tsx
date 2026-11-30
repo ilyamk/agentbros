@@ -1,6 +1,6 @@
 import { loadFont } from "@remotion/fonts";
 import React from "react";
-import { AbsoluteFill, Composition, interpolate, registerRoot, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Composition, Img, interpolate, registerRoot, useCurrentFrame } from "remotion";
 
 /** Generated TrueType font with glyphs only for A-Z and space, so Cyrillic must fall back. */
 const LATIN_ONLY_TTF =
@@ -30,6 +30,11 @@ const Clean: React.FC = () => {
       <Label x={150} y={70} size={40}>Tight</Label>
       <Label x={150} y={106} size={40}>nose</Label>
       <Box x={frame * 2} />
+      <div style={{ position: "absolute", left: 245, top: 125, width: 70, height: 40, backgroundColor: "#0a0a0a" }}>
+        <Label x={6} y={10} size={14}>Panel</Label>
+      </div>
+      <Label x={14} y={105}>Under a scrim</Label>
+      <div style={{ position: "absolute", left: 10, top: 100, width: 100, height: 30, backgroundColor: "rgba(255, 255, 255, 0.3)" }} />
     </Stage>
   );
 };
@@ -188,6 +193,40 @@ const SlopPalette: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** A card drawn over the lane label it sits next to: text under a box, which textOverlap cannot see. */
+const Occluded: React.FC = () => (
+  <Stage>
+    <Label x={10} y={60}>Lane label</Label>
+    <div id="card" style={{ position: "absolute", left: 50, top: 52, width: 90, height: 36, backgroundColor: "#f0f0f0", borderRadius: 6 }} />
+  </Stage>
+);
+
+/** A solid near-black box in a corner, holding nothing and framing nothing. */
+const StrayBlock: React.FC = () => (
+  <Stage>
+    <Label x={10} y={10}>Headline</Label>
+    <div id="stray" style={{ position: "absolute", left: 270, top: 130, width: 40, height: 40, backgroundColor: "#050505" }} />
+  </Stage>
+);
+
+/** A bezel frame with a clear screen, over a whole label inside it. */
+const BEZEL = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><path fill-rule="evenodd" fill="#222" d="M0 0h120v80H0zM10 10v60h100V10z"/></svg>')}`;
+
+/** Product chrome that must not count: a label inside a bezel picture, a fade edge over a list, a dark lane of bars. */
+const UiChrome: React.FC = () => (
+  <Stage>
+    <Label x={30} y={30}>On screen</Label>
+    <Img id="bezel" src={BEZEL} style={{ position: "absolute", left: 10, top: 10, width: 120, height: 80 }} />
+    <Label x={170} y={20}>First row</Label>
+    <Label x={170} y={50}>Second row</Label>
+    <div style={{ position: "absolute", left: 160, top: 45, width: 150, height: 35, backgroundImage: "linear-gradient(to bottom, rgba(18, 52, 86, 0), #123456)" }} />
+    <div id="lane" style={{ position: "absolute", left: 20, top: 120, width: 120, height: 30, backgroundColor: "#0b0b0b" }}>
+      <div style={{ position: "absolute", left: 10, top: 10, width: 40, height: 10, backgroundColor: "#33cc99" }} />
+      <div style={{ position: "absolute", left: 60, top: 10, width: 25, height: 10, backgroundColor: "#ff6633" }} />
+    </div>
+  </Stage>
+);
+
 const small = { width: 320, height: 180, fps: 30, durationInFrames: 30 };
 const ReadabilityFixture: React.FC = () => {
   const frame = useCurrentFrame();
@@ -211,7 +250,7 @@ const Hang: React.FC = () => {
   }
   return <AbsoluteFill style={{ background: "#222" }} />;
 };
-const fixtures: Record<string, React.FC> = { Hang, Clean, LoopGood, BrokenSeam, Overlap, OffStage, Region, Random, Fallback, FadedFinal, BlackFrame, Strobe, Throws, ConsoleError, OnlyInSequence, SlopEntry, SlopCentred, SlopEmoji, SlopPalette };
+const fixtures: Record<string, React.FC> = { Hang, Clean, LoopGood, BrokenSeam, Overlap, OffStage, Region, Random, Fallback, FadedFinal, BlackFrame, Strobe, Throws, ConsoleError, OnlyInSequence, SlopEntry, SlopCentred, SlopEmoji, SlopPalette, Occluded, StrayBlock, UiChrome };
 
 const Root: React.FC = () => (
   <>

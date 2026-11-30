@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { LibraryCategory, SfxKind } from "../../motion/library/types";
-import type { AudioMap, MusicStructure } from "../../types/film";
+import { CueKindSchema, type AudioMap, type MusicStructure } from "../../types/film";
 import { leadFrame, type SheetCueKind } from "./leads";
 import type { CueDraft } from "./snap";
 
@@ -36,7 +36,7 @@ const CATEGORIES: Record<Label | "flurry" | "hold" | "hero", LibraryCategory[]> 
 
 export const EditPlanEventSchema = z.object({
   id: z.string(),
-  kind: z.enum(["cut", "transition", "hit", "ground-swap", "hold", "flurry", "stop", "sfx"]),
+  kind: z.enum(["cut", "transition", "carry", "hit", "ground-swap", "hold", "flurry", "stop", "sfx"]),
   trackSec: z.number().nonnegative(),
   frame: z.number().int().nonnegative(),
   endFrame: z.number().int().nonnegative().optional(),
@@ -76,7 +76,7 @@ export const EditPlanSchema = z.object({
   cues: z.array(
     z.object({
       id: z.string(),
-      kind: z.enum(["cut", "transition", "reveal", "hit", "stop", "sfx"]),
+      kind: CueKindSchema,
       intentSec: z.number().nonnegative(),
       snap: z.enum(["downbeat", "beat", "event", "key-moment", "phrase", "none"]).optional(),
       shotId: z.string().optional(),
@@ -174,6 +174,11 @@ export function planEdit(request: {
   durationFrames?: number;
   musicOffsetSec?: number;
   audioMapPath: string;
+  /**
+   * Film frames where the motion plan carries the picture across a boundary (a shot whose `boundaryKind` is carry ends
+   * there). A slot starting within two frames of one gets a `carry` cue. edit:plan never guesses a carry from the music.
+   */
+  carryFrames?: number[];
 }): EditPlan {
   const { map, fps } = request;
   const style = request.style ?? "punchy";
@@ -403,6 +408,8 @@ export function planEdit(request: {
   const events: EditPlan["events"] = [];
   const cues: EditPlan["cues"] = [];
   const firstSection = sectionAt(structure, offset);
+  const carried = (frame: number | undefined) =>
+    frame !== undefined && (request.carryFrames ?? []).some((carry) => Math.abs(carry - frame) <= 2);
   for (let index = 0; index < startFrames.length; index += 1) {
     const start = startFrames[index]!;
     const end = index + 1 < startFrames.length ? startFrames[index + 1]! : durationFrames;
@@ -424,6 +431,7 @@ export function planEdit(request: {
     else if (edge?.kind === "transition") sfx.push("whoosh");
     else if (role === "flurry") sfx.push("tick");
     const next = edges[index];
+    const nextCarried = next !== undefined && carried(startFrames[index + 1]);
     slots.push({
       id,
       startFrame: start,
@@ -436,8 +444,9 @@ export function planEdit(request: {
         : "film start",
       ...(next
         ? {
-            transitionToNext:
-              next.kind === "transition"
+            transitionToNext: nextCarried
+              ? "carry: the picture keeps moving through the boundary, peaking on it"
+              : next.kind === "transition"
                 ? "transition: whoosh across the section change"
                 : next.role === "hold"
                   ? "cut into a held frame for the break"
@@ -448,7 +457,7 @@ export function planEdit(request: {
       sfx,
     });
     if (edge) {
-      const sheetKind = edge.kind;
+      const sheetKind = carried(start) ? "carry" : edge.kind;
       cues.push({
         id: `${id}-in`,
         kind: sheetKind,
@@ -570,3 +579,16 @@ export function planEdit(request: {
 }
 
 const round = (value: number) => Math.round(value * 1000) / 1000;
+
+/** The film frames where a motion plan carries the picture into the next shot, at `fps`. */
+export function carryFramesOf(
+  plan: { fps: number; shots: { startFrame: number; boundaryKind?: string }[] },
+  fps: number,
+): number[] {
+  const shots = [...plan.shots].sort((a, b) => a.startFrame - b.startFrame);
+  return shots.flatMap((shot, index) =>
+    shot.boundaryKind === "carry" && shots[index + 1]
+      ? [Math.round((shots[index + 1]!.startFrame * fps) / plan.fps)]
+      : [],
+  );
+}

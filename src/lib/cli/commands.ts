@@ -1918,6 +1918,14 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     "Measure a render against targets, audio map and cue sheet; each leg states its fix",
   ),
   c(
+    "journal:active",
+    "journal-active.ts",
+    "film",
+    "none",
+    { excluded: "read-only journal arithmetic; its figure is cited in product-truth by the agent that writes it" },
+    "Measure a project's active agent time from its CLI journal, apart from the wall-clock span",
+  ),
+  c(
     "shot:tournament",
     "shot-tournament.ts",
     "film",

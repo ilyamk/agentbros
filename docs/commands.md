@@ -59,6 +59,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `film:render` - Render a bespoke film, mux, measure, write its and delivery's receipts; refuses silence unless decided; MCP
 - `film:versions` - List or prune a film's kept renders
 - `film:measure` - Measure a render against targets, audio map and cue sheet; each leg states its fix; MCP
+- `journal:active` - Measure a project's active agent time from its CLI journal, apart from the wall-clock span
 - `shot:tournament` - Hero shot variants: sensors, corpus, blind pairs
 - `critic:pack` - Sheets, strips at cuts, curves, loudness and phone sheet for a fresh critic; MCP
 

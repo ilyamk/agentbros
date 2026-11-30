@@ -1,3 +1,4 @@
+import { isBoundaryCue } from "../../types/film";
 import type { MotionPlan } from "../../types/creative";
 import type { AudioMap, CueSheet, FilmTargets } from "../../types/film";
 import { stopSec } from "../audio-map/edit-plan";
@@ -672,7 +673,7 @@ function checkCues(plan: MotionPlan, cueSheet: CueSheet | undefined): PlanFindin
       fix: "Run edit:snap on the plan's boundaries and pass --cue-sheet.",
       shotIds: [],
     };
-  const cuts = cueSheet.cues.filter((cue) => cue.kind === "cut" || cue.kind === "transition").map((cue) => cue.frame);
+  const cuts = cueSheet.cues.filter((cue) => isBoundaryCue(cue.kind)).map((cue) => cue.frame);
   const scale = plan.fps / cueSheet.fps;
   const off = plan.shots
     .slice(1)

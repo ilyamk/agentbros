@@ -4,14 +4,13 @@ Last updated: 2026-11-30
 
 Engine changes: routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
-Console strategy edits call `sealStep` to validate the changed artefacts and record their hashes for a fresh user review.
+Console strategy edits call `sealStep` (validates, records hashes for a fresh user review).
 
 ## Start here
 
 ```bash
 pnpm film:route --type motion-graphics   # a type's steps, agents and tools
 pnpm film:status --project <id>          # chain state of a project
-pnpm exec tsx --test tests/film-studio.test.ts tests/film-routes.test.ts
 ```
 
 ## Map
@@ -27,10 +26,11 @@ pnpm exec tsx --test tests/film-studio.test.ts tests/film-routes.test.ts
 | `studio.ts`, `creative-rubric.ts`, `stimuli.ts`, `spine.ts` | Creative department: team pools, blind scoring on a frozen rubric, stimuli, the project spine |
 | `bench.ts` | Creative benchmark outside the chain ([creative benchmark](../../../docs/creative-benchmark.md)) |
 | `plan-check.ts`, `measure.ts`, `targets.ts`, `readings.ts`, `evidence.ts`, `tension.ts`, `stats.ts`, `cut-sound.ts` | `plan:check`, `film:targets`, `film:measure`: what a plan, a reference and a render measure; `targetsFromCorpus` sets targets from the reference corpus (`source: "corpus"`, p10 / 1.5 to p90 × 1.5 as the gate, p25–p75 the aim, no still or climax limits); `cut-sound.ts` is the `cut-sound-coverage` leg |
+| `type-defaults.ts`, `time-claims.ts` | Per-type film:measure defaults; agent-time claims vs `journal:active` (`time-claims-measured`) |
 | `tournament.ts` | `shot:tournament`: a hero shot's variants rendered, sensed, placed against the corpus for the shot's `function`, judged blind in both orders; `heroTournamentProblems` is the build's `tournament-decided` |
 | `critic-pack.ts`, `music-cut.ts` | `critic:pack` sheets; the music decision's excerpt |
 | `project.ts`, `inputs.ts`, `cli.ts`, `studio-cli.ts` | New project files, flag defaults, CLI refusals |
-| `versions.ts` | render, measure, done keep `out/<id>/versions/<sha>.mp4` (clone/copy, no hardlink) and an index. Best: measure pass, top `critiqueTotal`, newest. Approvals and delivery read `film.mp4`. `film:versions --prune` (2026-11-17) plans (`--apply` deletes) all but newest `--keep` (5), best, current and shas approvals, receipts or delivery name |
+| `versions.ts` | render, measure, done keep `out/<id>/versions/<sha>.mp4` (clone/copy, no hardlink) and an index. Best: measure pass, top `critiqueTotal`, newest. Approvals and delivery read `film.mp4`. `film:versions --prune` plans (`--apply` deletes) all but newest `--keep` (5), best, current and shas approvals, receipts or delivery name |
 
 ## Slop signatures
 
@@ -41,28 +41,28 @@ Method: [build gates](../../../docs/production-chain/build-gates.md#slop-signatu
 Method: [build gates](../../../docs/production-chain/build-gates.md#shot-tournaments).
 
 - A plan shot may carry `function` (the corpus's: hook, reveal, proof, transition, emphasis, cta, breath) and `weight` (`hero` or `support`); the plan may carry `signature` {description, shotIds, whyFromIdea}. All optional: old plans parse.
-- `pipeline/tournament/<shot>.json` (`ShotTournamentSchema`, `src/types/tournament.ts`). Labels A-C follow a seed hashed from project, shot and each variant's composition, props hash and render hash: same inputs, same labels, packets and decision. Packets in `out/<id>/tournament/<shot>/` name labels only.
-- A variant failing motion:check (`--allow` as in motion:check; its sensor row names the failing counters and counts) or a blocking shot leg (`flash-risk`; `motion-spread` and `fast-motion-sharp` only warn) is excluded; one survivor wins alone, none leaves the shot undecided. The rest are ranked by agreed pairwise wins (`agreedPairs`: both orders, same winner), then corpus distance, then label. `judge` refuses another seed, a missing order or a packet judged twice.
-- Corpus distance uses only bands in the measured unit: duration and cut offset from the function's techniques, energy, spread and sharp share only from same-named corpus metrics. Others are `unavailable`, never guessed.
-- `tournament-decided` (build): each hero shot is decided and its winner is what build.json mounts (`composition`, or `shots.<id>` {composition, props}, props compared by hash). Advisory in promo. A fresh critic judges the packets, never the maker. A decision becomes a memory `observation` (function and winning `--techniques` name), no project scope, so the same win in another film counts as a sighting.
+- `pipeline/tournament/<shot>.json` (`ShotTournamentSchema`, `src/types/tournament.ts`). Labels A-C follow a seed hashed from project, shot and each variant's composition, props and render hashes: same inputs, same labels, packets and decision. Packets in `out/<id>/tournament/<shot>/` name labels only.
+- A variant failing motion:check (`--allow` as in motion:check; its sensor row names failing counters) or a blocking shot leg (`flash-risk`; `motion-spread` and `fast-motion-sharp` only warn) is excluded; one survivor wins alone, none leaves the shot undecided. The rest are ranked by agreed pairwise wins (`agreedPairs`: both orders, same winner), then corpus distance, then label. `judge` refuses another seed, a missing order or a packet judged twice.
+- Corpus distance uses only bands in the measured unit: duration and cut offset from the function's techniques, energy, spread and sharp share only from same-named corpus metrics. Others are `unavailable`, not guessed.
+- `tournament-decided` (build): each hero shot is decided and its winner is what build.json mounts (`composition`, or `shots.<id>` {composition, props}, props compared by hash). Advisory in promo. A fresh critic judges the packets, never the maker. Each decision is a project-free memory `observation` (function, winning `--techniques`), so a win in another film is a sighting.
 - plan:check `signature-element` (bespoke films but replicas; advisory in promo) and `cross-film-repetition` (hero blocks and props hashes against the last two other films in `memory/usage`, written by `library:usage` and by film:done on build) are `FILM_GATE_DIMENSIONS`: they block by failing and stay out of the risk mean.
 
 ## Rules
 
 - Change steps in `FILM_CHAIN`; see [project experiments](../../../docs/experiments.md) for step opt-ins.
 - Only the user's own words approve (`film:approve --answer`). Approvals bind the step's outputs (the critic's go-on: its inputs, at its ask); a changed artefact reopens the gate.
-- A bespoke film (no `project.json`) delivers through `src/lib/delivery/bespoke.ts`: film:render publishes delivery's receipt for a full render of build.json's composition to `out/<id>/film.mp4`; delivery needs `manualApproval`, never chain approvals ([delivery](../../../docs/delivery.md), "Bespoke films").
+- A bespoke film (no `project.json`) delivers via `src/lib/delivery/bespoke.ts`: film:render publishes delivery's receipt for a full render of build.json's composition to `out/<id>/film.mp4`; delivery needs `manualApproval`, never chain approvals ([delivery](../../../docs/delivery.md#bespoke-films)).
 - `--proxy benchmark` advances a benchmark run; never the user's approval (`userApprovalEvents` drops it), refused on `human` (`PROXY_REFUSED`), never authorises spending.
-- `film:init --playbook <id>` binds the project (`--by user` when the user named it); it accepts a playbook with a film route or film alternative and, without `--type`, takes that route's `filmType` and `secondaryFilmType` (main route first); an explicit `--type` wins with a warning.
+- `film:init --playbook <id>` binds the project (`--by user` if the user named it); it accepts a playbook with a film route or alternative and, without `--type`, takes its route's `filmType` and `secondaryFilmType` (main route first); an explicit `--type` wins with a warning.
 - `film:init` records the project's rubric version in `pipeline/rubric.json`; projects without it are scored on v1. Rubrics are frozen: a new one is a new version.
-- Every cut, transition and hero cue is decided (sound or silence with a reason): plan:check `cut-sound-decided` blocks undecided cues and unmatched plan boundaries (unjudged without a cue sheet); the chain passes plan and cue sheet to `sfx:cues` (not on silence: `decidedPlan`); film:measure `cut-sound-coverage` warns on a decided sound with no render onset (`measureRender`, shared with film:render; leads measured from sound-cues.json; advisory until calibrated).
+- Every cut, transition and hero cue is decided (sound or silence with a reason): plan:check `cut-sound-decided` blocks undecided cues and unmatched plan boundaries; the chain passes plan and cue sheet to `sfx:cues` (not on silence: `decidedPlan`); film:measure `cut-sound-coverage` warns on a decided sound with no render onset (`measureRender`, shared with film:render; advisory until calibrated).
 - Earshot (2026-11-17): sound runs `sfx:audition` (sfx-selection.json, token `sfxSelection` for `sfx:cues --selection`); done check `hero-sounds-selected`, advisory in promo; measure leg `sfx-evidence` warns at most ([audio](../audio/AGENTS.md)).
+- Boundary kinds (with `carry`) come from `isBoundaryCue`, never `cut || transition` ([why](../../../docs/production-chain/build-gates.md#defects-the-user-saw-first-2026-11-28)).
 - `docs/film-types.md` and `docs/film-types/` are generated: never hand-edit.
 
 ## Briefs by reference (2026-11-16)
 
-- `film:brief` returns `metadata.brief` (the file) and `metadata.dispatch` (the subagent's whole prompt); the orchestrator never pastes the brief.
-- Owner and fixer briefs point to `pnpm film:show`; critic, director and fan-out author briefs do not (blind judging and writing).
+`film:brief` returns `metadata.brief` (the file) and `metadata.dispatch` (the whole prompt); never paste the brief. Owner and fixer briefs point to `pnpm film:show`; critic, director and author briefs do not (blind).
 
 ## Change checklist
 
