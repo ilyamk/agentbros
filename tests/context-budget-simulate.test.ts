@@ -193,10 +193,11 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-21: product-promo raised again (107,986): five playbooks recommend the new DesignBookmark-inspired blocks; context-growth-approved.
  * 2026-11-21: product-promo raised again (108,056): the film:style command and the style card docs the run now reads; context-growth-approved.
  * 2026-11-30: product-promo (108,919) and explainer (118,509) raised: the planned-carry and film-defect sensor notes the run reads (build gates, carry reference); boot unchanged.
+ * 2026-11-30: explainer raised (118,712): the ui-parallel-work, replay and Field Atlas pointers in the infographic playbook and motion-library skill; boot unchanged.
  */
 const RUN_CEILINGS: Record<string, number> = {
   "product-promo": 108_919,
-  explainer: 118_509,
+  explainer: 118_712,
   "shorts-from-long": 81_500,
 };
 

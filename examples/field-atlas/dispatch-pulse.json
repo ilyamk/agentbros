@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sceneId": "dispatch-pulse",
+  "recipe": "process",
+  "title": "Build and review",
+  "durationFrames": 150,
+  "data": [
+    { "id": "brief", "label": "Brief" },
+    { "id": "build", "label": "Build" },
+    { "id": "review", "label": "Review" }
+  ],
+  "edges": [
+    { "id": "handoff", "source": "brief", "target": "build" },
+    { "id": "review-path", "source": "build", "target": "review" }
+  ],
+  "events": [
+    { "action": "reveal", "frame": 0, "duration": 18 },
+    { "action": "pulse", "target": "handoff", "frame": 20, "duration": 24 },
+    { "action": "pulse", "target": "review-path", "frame": 45, "duration": 24 },
+    { "action": "pulse", "target": "review-path", "direction": "reverse", "frame": 91, "duration": 24 }
+  ]
+}

@@ -8,18 +8,22 @@ Showcase entries are public metadata, stored at `showcases/<slug>/showcase.json`
 
 Every page is generated from tracked files or GitHub data; nothing is edited on the site itself. Discussion happens in GitHub Discussions, issues and RFCs.
 
-| Page | Source | Who adds it | What the maintainer does |
-|---|---|---|---|
-| Needs board: scouted jobs | `pnpm contrib:scout` reading the repository | Nobody; jobs appear and disappear with the code | Nothing |
-| Needs board: picked jobs | `contrib/opportunities.json` (`CuratedOpportunitiesSchema`, protected); rows carry `source: "curated"`, which the board features, and rank above every scouted row | The maintainer, by pull request | Adds or removes entries; sets `priority` (0–3; 2 or more needs `verify`, offline commands that accept the work), `requires` (what `pnpm contrib:scout --can` filters on) and `read` |
-| Needs board: community jobs | Issues from the opportunity form, labelled `needs-triage` | Anyone | Replaces `needs-triage` with `agent-ready` to list it, or closes it; only `agent-ready` issues reach the board |
-| Films | `showcases/<slug>/showcase.json` from `pnpm showcase:add`, media in the `showcase-media` release | The film's author, by pull request | Reviews rights, licence and evidence; merging starts the media workflow |
-| Contributors | `community/contributors/<handle>.json` | The contributor, by pull request | Reviews; badges are computed |
-| Benchmarks | Signed bundles from the benchmark issue form | Anyone | Adds `bench:submitted` to start verification ([benchmark](benchmark.md)) |
-| Genres, library, crew | Playbooks, the library catalogue, `.agents/agents/*.md` | Any contributor, by pull request | Ordinary review |
-| Metrics, releases | `pnpm metrics --write`, `CHANGELOG.md` | Generated | Nothing |
+| Page                        | Source                                                                                                                                                             | Who adds it                                     | What the maintainer does                                                                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Needs board: scouted jobs   | `pnpm contrib:scout` reading the repository                                                                                                                        | Nobody; jobs appear and disappear with the code | Nothing                                                                                                                                                                             |
+| Needs board: picked jobs    | `contrib/opportunities.json` (`CuratedOpportunitiesSchema`, protected); rows carry `source: "curated"`, which the board features, and rank above every scouted row | The maintainer, by pull request                 | Adds or removes entries; sets `priority` (0–3; 2 or more needs `verify`, offline commands that accept the work), `requires` (what `pnpm contrib:scout --can` filters on) and `read` |
+| Needs board: community jobs | Issues from the opportunity form, labelled `needs-triage`                                                                                                          | Anyone                                          | Replaces `needs-triage` with `agent-ready` to list it, or closes it; only `agent-ready` issues reach the board                                                                      |
+| Films                       | `showcases/<slug>/showcase.json` from `pnpm showcase:add`, media in the `showcase-media` release                                                                   | The film's author, by pull request              | Reviews rights, licence and evidence; merging starts the media workflow                                                                                                             |
+| Contributors                | `community/contributors/<handle>.json`                                                                                                                             | The contributor, by pull request                | Reviews; badges are computed                                                                                                                                                        |
+| Benchmarks                  | Signed bundles from the benchmark issue form                                                                                                                       | Anyone                                          | Adds `bench:submitted` to start verification ([benchmark](benchmark.md))                                                                                                            |
+| Genres, library, crew       | Playbooks, the library catalogue, `.agents/agents/*.md`                                                                                                            | Any contributor, by pull request                | Ordinary review                                                                                                                                                                     |
+| Metrics, releases           | `pnpm metrics --write`, `CHANGELOG.md`                                                                                                                             | Generated                                       | Nothing                                                                                                                                                                             |
 
 Claimed work and work in an open pull request leave the board on the next build: every push to `main`, each release and nightly.
+
+## Interactive component showcase
+
+[Field Atlas](../examples/field-atlas/README.md) builds a local interactive showcase with eight original scenes, recorded-event replay and links to meaningful timecodes. Its [pipeline guide](../examples/field-atlas/PIPELINES.md) points to the corresponding source and motion blocks.
 
 ## Prepare an entry
 
@@ -44,7 +48,13 @@ Before submitting, review the exported text and settings. Supply `--harness clau
 Upload the three files produced in `out/<project>/showcase/` as GitHub PR or issue attachments and paste their plain HTTPS URLs into the entry:
 
 ```json
-{"mediaSources":[{"kind":"thumbnail","url":"https://github.com/user-attachments/assets/thumbnail"},{"kind":"contactSheet","url":"https://github.com/user-attachments/assets/contact-sheet"},{"kind":"preview","url":"https://github.com/user-attachments/assets/preview"}]}
+{
+  "mediaSources": [
+    { "kind": "thumbnail", "url": "https://github.com/user-attachments/assets/thumbnail" },
+    { "kind": "contactSheet", "url": "https://github.com/user-attachments/assets/contact-sheet" },
+    { "kind": "preview", "url": "https://github.com/user-attachments/assets/preview" }
+  ]
+}
 ```
 
 Never commit the media. Source kinds must be unique; publishing requires all three when sources are supplied. On a default-branch push that changes a showcase manifest (including a merged PR), the unprivileged `showcase` preparation job checks out the merge commit and selects added or modified `showcases/*/showcase.json` files from the push diff. `pnpm showcase:fetch-media --base BASE_SHA --head MERGE_SHA --out out/showcase-media` downloads sources with no credentials. It accepts HTTPS on `github.com`, `user-images.githubusercontent.com`, `private-user-images.githubusercontent.com` and `objects.githubusercontent.com` only, checking every redirect. Images are capped at 5 MiB and previews at 20 MiB. JPEG, PNG and WebP image signatures and MP4 signatures are checked before decoding.
@@ -67,7 +77,12 @@ The README's `<!-- showcases:start -->` / `<!-- showcases:end -->` block lists t
 A profile is `community/contributors/<github-handle>.json`:
 
 ```json
-{"displayName":"Example Contributor","links":["https://example.org"],"bio":"What I work on.","credits":"My contribution credits."}
+{
+  "displayName": "Example Contributor",
+  "links": ["https://example.org"],
+  "bio": "What I work on.",
+  "credits": "My contribution credits."
+}
 ```
 
 Bio is capped at 280 characters and credits at 500. Links require HTTPS. Statistics use the latest committed metadata of change entries recovered through git history, including later PR stamps and author corrections within each file lifetime before deletion, deduplicating category and PR number; uncommitted entries never count. This expects a checkout of the merged repository history. CHANGELOG contributor credits preserve identity when change history is shallow; they do not invent PR counts. Instruction bytes removed are positive net byte reductions in AGENTS.md files in commits carrying an instructions entry; co-authors share that attribution.

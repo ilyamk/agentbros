@@ -1,6 +1,15 @@
-import type { VizPlan } from "../../types/viz";
+import type { VizPlan, VizSpec } from "../../types/viz";
 const ramp = (frame: number, start: number, duration: number): number =>
   Math.min(1, Math.max(0, (frame - start) / duration));
+export function edgePulseWindow(event: VizSpec["events"][number], frame: number) {
+  if (frame < event.frame || frame >= event.frame + event.duration) return null;
+  const progress = event.duration > 1 ? (frame - event.frame) / (event.duration - 1) : 1;
+  const tail = Math.max(0, progress - 0.22);
+  return event.direction === "reverse"
+    ? { start: 1 - progress, end: 1 - tail, head: 1 - progress }
+    : { start: tail, end: progress, head: progress };
+}
+
 export function vizElementState(plan: VizPlan, primitive: VizPlan["primitives"][number], frame: number) {
   const hold = plan.spec.events.find(
     (e) =>

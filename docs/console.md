@@ -6,6 +6,8 @@ The studio console is a local web page that shows every project live and takes t
 
 The console is a view and a remote control, never a second source of truth. Everything it shows is read from the project's own files (chain state, job store, cost ledger, assets, renders, QA, delivery) and from the event journal. Everything it changes goes through the same CLIs an agent or the user would run, with the user's words.
 
+For recorded workflow demos, the [Field Atlas pipeline guide](../examples/field-atlas/PIPELINES.md#run-the-integrations) provides a local Console journal replay and optional cursor schedule for video.
+
 ## Starting it
 
 - **Auto-start.** `pnpm next`, `film:next`, `footage:next`, `film:init` and `project:new` start the server detached when none runs (at most 4 s; reuse when one does) and return `console: { url?, error?, pending, appliedSince, truncated?, lastEventId? }` and `hooks: { claude, codex }`. `console.url` normally carries a one-use pairing code (`#pair=<code>`). A failed or refused start yields `console.error` without failing the command. A verified older server can still supply a project link alongside the warning. At project start or resume the orchestrator uses the native browser pane, reuses the dashboard tab and checks that the correct project is visible. See [desktop browser handoff](harnesses.md#desktop-browser-handoff).
