@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Field Atlas — Agent Bros. Pictures</title>
+    <link rel="stylesheet" href="atlas.css" />
+    <script defer src="../data.js"></script>
+    <script defer src="atlas.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div><a href="{{gallery}}">Agent Bros. Pictures</a><span> / Field Atlas</span></div>
+      <nav aria-label="Notes">
+        <a href="showcase.html">Showcase</a>
+        <a href="README.md">Reuse</a>
+        <a href="production-orbits.html">Production orbits</a><a href="build-ledger.html">Build ledger</a>
+        <!-- reference notes -->
+      </nav>
+    </header>
+    <main>
+      <aside class="scenes" aria-label="Canvas scenes">
+        <h1>Field Atlas</h1>
+        <p>Six studies of the work moving through Agent Bros.</p>
+        <div id="scenes" class="scene-buttons"></div>
+        <p class="scene-note" id="scene-note"></p>
+      </aside>
+      <section class="viewer" aria-label="Canvas playback and scene">
+        <div class="viewer-head">
+          <div>
+            <h2 id="scene-title">Context map</h2>
+            <p id="scene-subtitle"></p>
+          </div>
+          <button id="remix" type="button" title="Generate a repeatable variation of the particle field">
+            Remix field
+          </button>
+        </div>
+        <div class="display" id="display" data-mode="paper">
+          <header class="screen-header">
+            <div><strong>AGENT BROS. / FIELD ATLAS</strong><span id="screen-route"></span></div>
+            <div class="header-right"><span id="screen-duration"></span><span>SIMULATION</span></div>
+          </header>
+          <canvas
+            id="view"
+            aria-label="Animated data field. Select a labelled stage or use the stage selector."
+          ></canvas>
+          <div class="vortex-rails" hidden id="rails">
+            <div>
+              <div id="rail-left" class="rail"></div>
+              <div id="rail-source" class="rail"></div>
+            </div>
+            <div>
+              <div id="rail-right" class="rail"></div>
+              <div id="rail-record" class="rail"></div>
+            </div>
+          </div>
+          <div class="telemetry" id="telemetry">
+            <div class="ticker"><span id="ticker"></span><span>REPOSITORY SNAPSHOT</span></div>
+            <div class="tiles" id="tiles"></div>
+          </div>
+        </div>
+        <div class="controls" aria-label="Playback">
+          <button id="play" type="button">Pause</button>
+          <label class="seek"
+            ><span>Position</span><input id="seek" type="range" min="0" max="21" step="0.01" value="0"
+          /></label>
+          <output id="clock">00.00 / 21.00</output>
+          <label class="compact"
+            >Speed<select id="speed">
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select></label
+          >
+          <label class="compact"
+            >Detail<select id="density">
+              <option value=".58">Light</option>
+              <option value="1">Full</option>
+            </select></label
+          >
+        </div>
+        <div id="markers" class="markers" aria-label="Key timecodes"></div>
+      </section>
+      <aside class="inspector" aria-label="Route and record detail">
+        <h2>Trace a stage</h2>
+        <label>Film route<select id="route"></select></label>
+        <label>Inspect a stage<select id="stage"></select></label>
+        <section class="record" aria-labelledby="current-label">
+          <p id="current-position"></p>
+          <h3 id="current-label"></h3>
+          <p id="current-owner"></p>
+          <p id="current-purpose"></p>
+          <ul id="current-tools"></ul>
+        </section>
+        <div class="basis">
+          <strong>Data &amp; motion</strong>
+          <p>
+            Stage order, tools, gates and outputs are from the repository snapshot. Particle fields and timings are
+            simulated.
+          </p>
+          <p id="snapshot"></p>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

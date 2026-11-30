@@ -149,6 +149,31 @@ test("record cuts the shortlist's excerpt to music/cue.wav, ends it on a downbea
   assert.deepEqual(DONE_CHECKS["map-matches-music"](context), []);
   assert.deepEqual(DONE_CHECKS["script-on-music"](context), []);
   assert.deepEqual(DONE_CHECKS["music-resolved"](context), []);
+  // 0.3 + 8.3 + 3.4 sums to 12.000000000000002 in floating point: rounding noise is not an overrun.
+  const script = JSON.parse(readFileSync(path.join(FIXTURES, "script.json"), "utf8"));
+  const [hook, cta] = script.beats;
+  film.write("pipeline/script.json", {
+    ...script,
+    beats: [
+      { ...hook, durationSec: 0.3 },
+      { ...hook, id: "middle", durationSec: 8.3 },
+      { ...cta, durationSec: 3.4 },
+    ],
+  });
+  film.write("pipeline/script-music-map.json", {
+    beats: [
+      { beatId: "hook", sectionIndex: 0 },
+      { beatId: "middle", sectionIndex: 0 },
+      { beatId: "cta", sectionIndex: 1 },
+    ],
+  });
+  assert.deepEqual(DONE_CHECKS["script-on-music"](context), []);
+  film.write("pipeline/script.json", { ...script, beats: [{ ...hook, durationSec: 7.5 }, cta] });
+  film.write(
+    "pipeline/script-music-map.json",
+    JSON.parse(readFileSync(path.join(FIXTURES, "script-music-map.json"), "utf8")),
+  );
+  assert.match(DONE_CHECKS["script-on-music"](context).join(" "), /the beats run 12\.5 s, the track 12 s/);
 });
 
 test("with no offset the whole file is the cut, flags override, and a decision without a cut does not resolve", (t) => {

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { VizSpecSchema, VizPlanSchema, VIZ_RECIPES } from "../src/types/viz";
+import { edgePulseWindow } from "../src/motion/viz/state";
 import { validateViz } from "../src/lib/viz/validate";
 import { compileViz } from "../src/lib/viz/compile";
 import { exampleViz, prepareViz, readViz } from "../src/lib/viz/store";
@@ -50,6 +51,25 @@ test("strict schemas and semantic validation reject malformed scenes", () => {
         ],
       }),
     /Cyclic/,
+  );
+});
+test("edge pulses resolve on compiled paths and have a bounded reversible travel window", async () => {
+  const spec = VizSpecSchema.parse(JSON.parse(readFileSync("examples/field-atlas/dispatch-pulse.json", "utf8")));
+  for (const format of ["landscape", "vertical"] as const) {
+    const plan = await compileViz(spec, format);
+    const forward = plan.spec.events[1]!;
+    const reverse = plan.spec.events[3]!;
+    assert.ok(plan.primitives.find((path) => path.id === forward.target)?.d);
+    assert.equal(edgePulseWindow(forward, 19), null);
+    assert.equal(edgePulseWindow(forward, 20)?.head, 0);
+    assert.equal(edgePulseWindow(forward, 43)?.head, 1);
+    assert.equal(edgePulseWindow(forward, 44), null);
+    assert.equal(edgePulseWindow(reverse, 91)?.head, 1);
+    assert.equal(edgePulseWindow(reverse, 114)?.head, 0);
+  }
+  assert.throws(
+    () => validateViz({ ...spec, events: [{ action: "pulse", target: "build", frame: 5, duration: 10 }] }),
+    /supplied edge/,
   );
 });
 test("force layout uses seeded fixed iterations", async () => {

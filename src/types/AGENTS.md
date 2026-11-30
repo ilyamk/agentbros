@@ -85,7 +85,7 @@ Commit schema, readers/writers (`rg "types/<file>"`), examples, fixtures and tab
 
 Icon contracts: `icon-resources.ts` defines candidates, acquisitions, derivatives, styles and placement bindings; [guide](../../docs/icon-resources.md).
 
-`viz.ts` defines strict prepared visualisation requests, plans and immutable revision bundles.
+`viz.ts` defines prepared visualisation requests, including 2D edge pulses, and pinned plans.
 
 Timeline replacement accepts optional `vizBinding`/format variants; ordinary replacement clears old bindings. Missing fields keep legacy serialisation.
 `local-capabilities.ts` defines local policies, task states, text-unit requests, qualifications and receipts; `apple-results.ts` validates native domain observations. New artefacts stay separate from transcript/timeline/campaign contracts.

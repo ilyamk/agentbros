@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-11-22
 
 Capture-based product demos use real before/after plates, camera stops and an optional carried control in landscape and portrait. The showcase can perform the captured ground-swap and caused-morph pair. The same frame plan schedules its local sound accents. [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
@@ -63,4 +63,4 @@ Motion continuity (2026-11-19): `ui-state-morph` holds one action container thro
 
 Text entrances (2026-11-19) use `type-text-generate` for fixed word slots with focus, `type-blur-text` for short reading-order rises and `kinetic-binary-text` for one decoded status. Keep one principal gesture per beat and hold the readable result.
 
-Production proof blocks (2026-11-19) link controls and accepted revisions to their visible result. Use the anchored evidence row, variation selection or device handoff when the edit follows the same subject. The landscape showcase assembles these with print registration, bars forming a number and waveform-timed text.
+Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors (2026-11-22).

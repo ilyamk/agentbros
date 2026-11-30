@@ -482,6 +482,9 @@ ${section(
       "Frame-driven building blocks the films are made from. Each strip is a real render of the block, start to finish.",
     ) +
     section(
+      `<h2>Interactive data visualisation studies</h2><p>Field Atlas pairs eight original motion scenes with nine library experiments. Open the source guide to build the offline showcase, inspect the reference timecodes and use the pipeline prompts.</p><a class="btn" href="${REPOSITORY_URL}/blob/main/examples/field-atlas/README.md">Field Atlas source and build guide</a>`,
+    ) +
+    section(
       catalogue.length
         ? `<div class="chips" role="group" aria-label="Filter by category"><button class="chip" type="button" data-chip="" aria-pressed="true">All<span>${catalogue.length}</span></button>${libraryGroups.map((id) => `<button class="chip" type="button" data-chip="${e(id)}" aria-pressed="false">${e(CATEGORY_LABELS[id] ?? id)}<span>${catalogue.filter((item) => item.category === id).length}</span></button>`).join("")}</div><div class="filters"><label>Search<input id="search" type="search" placeholder="marquee, counter, phone…" autocomplete="off"></label></div><p id="board-count" class="count" role="status">${catalogue.length} shown</p>${libraryGroups
             .map(

@@ -18,6 +18,7 @@ import { PromptBar, promptBarCues, promptBarSchema } from "./PromptBar";
 import { TouchHotspot, touchHotspotSchema } from "./TouchHotspot";
 import { touchCues } from "./touch-math";
 import { UiCheckList, uiCheckListCues, uiCheckListSchema } from "./UiCheckList";
+import { ParallelWork, parallelWorkCues, parallelWorkDefaults, parallelWorkSchema } from "./ParallelWork";
 import { UiAnnotate, uiAnnotateCues, uiAnnotateSchema } from "./UiAnnotate";
 import { UiCardGrid, uiCardGridCues, uiCardGridSchema } from "./UiCardGrid";
 import { ChipWall, chipWallCues, chipWallSchema } from "./ChipWall";
@@ -1028,6 +1029,23 @@ export const items: LibraryItem[] = [
     ],
     importPath: "src/motion/library/ui/UiCheckList",
     cues: uiCheckListCues,
+  }),
+  defineItem({
+    id: "ui-parallel-work",
+    category: "ui",
+    title: "Parallel work cursors",
+    description:
+      "Named cursors move between independent stops, then highlight a source, mark a dependency, type a command or record a check. Use to explain parallel work over a recorded workspace or a labelled process diagram.",
+    tags: ["cursor", "agents", "parallel", "workflow", "review", "trace", "overlay"],
+    component: ParallelWork,
+    schema: parallelWorkSchema,
+    defaultProps: parallelWorkDefaults,
+    durationInFrames: 162,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/ParallelWork",
+    inspiredBy: ["Field Atlas Build ledger (original browser study based on locally supplied motion references)"],
+    usage: '<ParallelWork actors={actors} backdrop="transparent" />',
+    cues: parallelWorkCues,
   }),
   defineItem({
     id: "ui-annotate",

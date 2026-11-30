@@ -8,6 +8,8 @@
 
 ### Bug fixes
 
+- Add the frame-driven ui-parallel-work cursor block, recorded workflow replay into its props, prepared edge pulses, a captured Canvas plate and the offline Field Atlas showcase; the film chain's script-on-music check no longer fails a beat sum that matches the track up to floating-point noise. ([#88](https://github.com/ilyamk/agentbros/pull/88))
+
 - Film chain: the user's go-on at the critic's ask is read, bound to the judged film and measurement; sound-cues.json belongs to the sound step, so sfx:cues no longer unseals the build; a lease made stale only by another step's seal is refreshed in place with the same tools; past the active-hours limit alone, a free render and measure of a built film still finishes ([#79](https://github.com/ilyamk/agentbros/pull/79))
 
 - Film chain: the user's feedback decisions reach the critic and fixer briefs as protected items; the critic judges only their execution and the fixer marks a conflicting action not attempted for the user ([#77](https://github.com/ilyamk/agentbros/pull/77))

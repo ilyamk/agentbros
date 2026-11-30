@@ -1,7 +1,7 @@
 import React from "react";
 import { getLength, getPointAtLength } from "@remotion/paths";
 import type { VizPlan } from "../../types/viz";
-import { vizScreenTransform } from "./state";
+import { edgePulseWindow, vizScreenTransform } from "./state";
 import { FittedLine } from "../text";
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 export const VizEvents: React.FC<{ plan: VizPlan; frame: number }> = ({ plan, frame }) => {
@@ -10,10 +10,40 @@ export const VizEvents: React.FC<{ plan: VizPlan; frame: number }> = ({ plan, fr
   return (
     <>
       {plan.spec.events.map((event, index) => {
-        if (frame < event.frame || !["annotate", "travel"].includes(event.action)) return null;
+        if (frame < event.frame || !["annotate", "travel", "pulse"].includes(event.action)) return null;
         const target =
           plan.primitives.find((p) => p.id === event.target) ?? plan.primitives.find((p) => p.datumId === event.target);
         if (!target) return null;
+        if (event.action === "pulse") {
+          const window = edgePulseWindow(event, frame);
+          if (!window || !target.d) return null;
+          const length = getLength(target.d);
+          if (length <= 0) return null;
+          const start = window.start * length,
+            span = (window.end - window.start) * length;
+          const point = getPointAtLength(target.d, window.head * length);
+          if (!point) return null;
+          return (
+            <g key={index} transform={`matrix(${a} ${b} ${c} ${d} ${e} ${f}) translate(${target.x} ${target.y})`}>
+              <path
+                d={target.d}
+                fill="none"
+                stroke={plan.spec.theme.accent}
+                strokeWidth={7}
+                strokeDasharray={`0 ${start} ${span} ${length}`}
+                strokeOpacity={0.85}
+              />
+              <circle
+                cx={point.x}
+                cy={point.y}
+                r={9}
+                fill={plan.spec.theme.accent}
+                stroke={plan.spec.theme.ink}
+                strokeWidth={2}
+              />
+            </g>
+          );
+        }
         if (event.action === "travel") {
           if (!target.d) return null;
           const length = getLength(target.d);
