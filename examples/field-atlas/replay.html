@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Execution replay · Field Atlas</title>
+    <link rel="stylesheet" href="field-atlas/studies.css" />
+    <script defer src="replay.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="index.html">Agent Bros. / Data Visualisation Lab</a>
+        <h1>Execution replay</h1>
+        <a href="field-atlas/PIPELINES.md">Guide</a>
+      </header>
+      <section class="panel">
+        <label>Prepared Console journal <input id="load" type="file" accept=".json,application/json" /></label>
+        <p id="status" role="status">Open a prepared replay JSON to inspect recorded transitions.</p>
+      </section>
+      <footer>
+        <button id="play" disabled>Play</button
+        ><input id="seek" disabled aria-label="Recorded elapsed time" type="range" min="0" step="1" /><output
+          id="clock"
+        ></output>
+      </footer>
+      <section class="panel" aria-label="Recorded transitions"><pre class="log" id="events"></pre></section>
+    </main>
+  </body>
+</html>

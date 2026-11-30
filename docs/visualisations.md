@@ -14,6 +14,8 @@ Prepare every configured project format. Layouts are independent; there is no la
 
 Layered process/network recipes use ELK. Optional `groups` contain stable `id`, `label` and `parent`; datum `group` assigns membership (four levels maximum). Each datum can declare up to eight globally unique `ports` with `id` and `side` (`NORTH`, `EAST`, `SOUTH`, `WEST`). Edges select `sourcePort` and `targetPort` belonging to their endpoints. Compound offsets and routed bends are compiled separately for every format; unreadably dense layouts fail. Force layouts, trees and Sankey reject these layered-only features.
 
+A `pulse` event travels along a supplied edge in a 2D process or network. Set `target` to its edge ID, set `frame` and `duration`, and set `direction: "reverse"` for a return. The trail clears after the event. See the [dispatch request](../examples/field-atlas/dispatch-pulse.json).
+
 ## Mounting and editing
 
 `viz:mount` proposes changes by default. `--apply` commits; it cannot be combined with `--dry-run`.
@@ -34,6 +36,10 @@ Derived shorts copy texture, evidence, original bundle and receipt ancestry into
 Data and source copies are frozen in revision bundles. Active render identity captures pinned bundles, receipts, texture maps and relevant code. Before/after render checks reject changed textures or renderer inputs. Native overlays cannot supply internal Blender plate paths.
 
 Quantity evidence uses exact local records and existing owning workflow claims. The collector uses actual mounted scene/clip ownership. Missing ownership or claims remain unverified. Technical checks never grant factual, creative or rights approval. Inspect real frames and motion; a JSON output path is not a visual review.
+
+## Browser studies
+
+The [Field Atlas example](../examples/field-atlas/README.md) provides eight interactive studies driven by a repository configuration snapshot. Its renderer contracts expose the time, route and selected stage for reuse in website components. The inspector shows configuration evidence and the playback uses simulated motion. The [Field Atlas pipeline guide](../examples/field-atlas/PIPELINES.md) maps the studies to production routes and includes prompts for reference analysis, cursor choreography and source-backed diagrams.
 
 ## Verification
 

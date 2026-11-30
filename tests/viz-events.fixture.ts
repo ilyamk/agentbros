@@ -12,6 +12,7 @@ export async function eventFixture() {
     { action: "reveal", target: "a", frame: 0, duration: 20 },
     { action: "draw", target: "edge", frame: 20, duration: 20 },
     { action: "travel", target: "edge", frame: 40, duration: 20 },
+    { action: "pulse", target: "edge", direction: "reverse", frame: 63, duration: 25 },
     { action: "highlight", target: "a", frame: 60, duration: 20 },
     { action: "dim", target: "b", frame: 90, duration: 20 },
     { action: "annotate", target: "a", text: "Measured input", frame: 100, duration: 15 },

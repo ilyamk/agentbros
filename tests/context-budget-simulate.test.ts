@@ -194,10 +194,11 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-21: product-promo raised again (108,056): the film:style command and the style card docs the run now reads; context-growth-approved.
  * 2026-11-30: product-promo (108,919) and explainer (118,509) raised: the planned-carry and film-defect sensor notes the run reads (build gates, carry reference); boot unchanged.
  * 2026-11-30: product-promo (108,937) and explainer (118,527) raised again: the line-to-picture pointers in the agents and film notes the run reads; boot unchanged.
+ * 2026-11-30: explainer raised (118,730): the ui-parallel-work, replay and Field Atlas pointers in the infographic playbook and motion-library skill; boot unchanged.
  */
 const RUN_CEILINGS: Record<string, number> = {
   "product-promo": 108_937,
-  explainer: 118_527,
+  explainer: 118_730,
   "shorts-from-long": 81_500,
 };
 

@@ -92,18 +92,21 @@ export const VizEdgeSchema = z
   .strict();
 export const VizEventSchema = z
   .object({
-    action: z.enum(["reveal", "draw", "highlight", "dim", "annotate", "travel", "hold"]),
+    action: z.enum(["reveal", "draw", "highlight", "dim", "annotate", "travel", "pulse", "hold"]),
     target: id.optional(),
     frame: z.number().int().nonnegative(),
     duration: z.number().int().positive(),
     text: z.string().max(500).optional(),
+    direction: z.enum(["forward", "reverse"]).optional(),
   })
   .strict()
   .superRefine((event, context) => {
     if (event.action === "annotate" && (!event.text || !event.target))
       context.addIssue({ code: "custom", message: "Annotation requires target and text" });
-    if (event.action === "travel" && !event.target)
-      context.addIssue({ code: "custom", message: "Travel requires a path target" });
+    if (event.direction && event.action !== "pulse")
+      context.addIssue({ code: "custom", message: "Direction applies to pulse events" });
+    if ((event.action === "travel" || event.action === "pulse") && !event.target)
+      context.addIssue({ code: "custom", message: "Travel and pulse require a path target" });
   });
 export const VizTextureMapSchema = z
   .object({

@@ -22,3 +22,5 @@ status: draft
 **Read.** `src/motion/library/ui/UiAnnotate.tsx`, `buildFrames` and `readingRank` in `src/motion/library/ui/ui-plan.ts`.
 
 **Pitfalls.** True tracking needs a tracked plate; hand-keyed points work when the plate barely moves. Cursor names and chip words are the film's own, never a real person's name without consent. Match the HUD colour to the plate or use `blend` so it sits in the picture.
+
+**Parallel process variant.** The [Field Atlas pipeline guide](../../examples/field-atlas/PIPELINES.md) shows Build ledger as a browser reference. In a film, `ui-parallel-work` gives each cursor its own arrival, hold and action. Let a highlight, link label, typing pass or check identify work at its destination.

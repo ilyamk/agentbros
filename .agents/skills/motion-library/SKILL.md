@@ -30,7 +30,7 @@ Full rules: [craft-rules.md](../../../design-reference/craft-rules.md) **Block c
 
 ## Workflow
 
-For charts, node networks and diagrams, start with `pnpm viz:list`, then prepare a strict JSON request with `viz:prepare`. Do not write scene TSX for a supported recipe. Mount through revision-checked commands; bounded groups, ports, backend selection and source contracts are in [visualisations](../../../docs/visualisations.md).
+For charts and diagrams use `pnpm viz:list` and `viz:prepare`. See [visualisations](../../../docs/visualisations.md) for revision-checked mounting and [Field Atlas](../../../examples/field-atlas/PIPELINES.md) for replay, edge pulses and Canvas capture.
 
 1. **Search the catalogue.** One compact JSON line per call, read from `docs/library/catalogue.json` in under a second:
 

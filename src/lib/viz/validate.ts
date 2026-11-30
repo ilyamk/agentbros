@@ -131,6 +131,11 @@ export function validateViz(spec: VizSpec): void {
     throw new Error("Camera motion must end after its start and before the final reading hold");
   for (const event of spec.events) {
     if (
+      event.action === "pulse" &&
+      (!["process", "network"].includes(spec.recipe) || !spec.edges.some((edge) => edge.id === event.target))
+    )
+      throw new Error("Pulse requires a supplied edge in a 2D process or network");
+    if (
       event.action === "travel" &&
       !spec.edges.some((e) => e.id === event.target) &&
       !event.target?.startsWith("series-")
