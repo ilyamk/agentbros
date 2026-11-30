@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
-import { ConceptSchema } from "../../types/creative";
+import { ConceptCandidateSchema, ConceptSchema } from "../../types/creative";
 import {
   CreativePoolSchema,
   CreativeReviewSchema,
@@ -946,6 +946,52 @@ export function chooseIdea(projectDir: string, id: string): { changed: boolean; 
   return { changed: true, previous, file };
 }
 
+/** True for an idea the user brought to the concept gate (film:approve --adopt), not one the director reviewed. */
+export const isUserIdea = (candidate: { origin?: { by?: string } }) => candidate.origin?.by === "user";
+
+/**
+ * The user's own idea at the concept gate (film:approve --adopt): an idea they approved outside the pool, such as a test
+ * cut, appended to concept.json beside the director's reviewed ideas and made the selectedId. The director's ideas,
+ * their order and arguments stay. The candidate must carry `origin` {by: "user", quote, evidence}; every evidence path
+ * is relative to the repository root and must exist inside it. Adopting again replaces the earlier user idea of that id.
+ */
+export function adoptIdea(
+  projectDir: string,
+  rootDir: string,
+  input: unknown,
+): { changed: boolean; previous: string; file: string; id: string } {
+  const file = path.join(pipelineDir(projectDir), "concept.json");
+  const previous = existsSync(file) ? readFileSync(file, "utf8") : "";
+  const parsed = ConceptSchema.safeParse(readJson(file));
+  if (!parsed.success)
+    throw new StudioRefusal("concept.json does not validate: there is no concept to add an idea to.");
+  const candidate = ConceptCandidateSchema.safeParse(input);
+  if (!candidate.success) {
+    const issue = candidate.error.issues[0];
+    throw new StudioRefusal(`The adopted idea does not validate: ${issue?.path.join(".")}: ${issue?.message}`);
+  }
+  const idea = candidate.data;
+  if (!idea.origin) throw new StudioRefusal('The adopted idea needs origin {by: "user", quote, evidence}.');
+  for (const evidence of idea.origin.evidence) {
+    const resolved = path.resolve(rootDir, evidence);
+    if (path.isAbsolute(evidence) || !resolved.startsWith(path.resolve(rootDir) + path.sep))
+      throw new StudioRefusal(`Evidence ${evidence} must be a path inside the repository, relative to its root.`);
+    if (!existsSync(resolved)) throw new StudioRefusal(`Evidence ${evidence} does not exist.`);
+  }
+  const raw = JSON.parse(previous) as Record<string, unknown> & { candidates: Record<string, unknown>[] };
+  const clash = raw.candidates.find((item) => item["id"] === idea.id);
+  if (clash && !isUserIdea(clash as { origin?: { by?: string } }))
+    throw new StudioRefusal(`Idea "${idea.id}" is one of the director's ideas: give the adopted idea another id.`);
+  const adopted = { ...(input as Record<string, unknown>), ...idea };
+  const candidates = clash
+    ? raw.candidates.map((item) => (item["id"] === idea.id ? adopted : item))
+    : [...raw.candidates, adopted];
+  const next = { ...raw, candidates, selectedId: idea.id };
+  if (JSON.stringify(next) === JSON.stringify(raw)) return { changed: false, previous, file, id: idea.id };
+  writeJson(file, next);
+  return { changed: true, previous, file, id: idea.id };
+}
+
 /** script.json and its music map from the winning variant, the runner-up beside it. */
 export function pickScript(projectDir: string): { outputs: string[]; winner: string; runnerUp?: string } {
   const { review, key } = latestRanked(projectDir, "scripts");
@@ -977,13 +1023,72 @@ export function pickScript(projectDir: string): { outputs: string[]; winner: str
   return { outputs, winner: winner!, ...(runnerUp ? { runnerUp } : {}) };
 }
 
+/**
+ * The user's pick at the script gate (film:approve --step script --choice): the runner-up (by pool id or variant letter)
+ * becomes script.json, script-music-map.json and script.md, and the director's winner moves to script-alternative.json
+ * and .md, so the user can still switch back. Only the review's top two can be chosen. Returns every file's previous
+ * text (undefined when it did not exist) to restore if the approval that follows is refused.
+ */
+export function chooseScript(
+  projectDir: string,
+  choice: string,
+): { changed: boolean; restore: () => void; id: string } {
+  const { review, key } = latestRanked(projectDir, "scripts");
+  const [first, second] = review.ranking!;
+  const pick = key.entries.find(
+    (entry) => [first, second].includes(entry.id) && (entry.id === choice || entry.sourceId === choice),
+  );
+  if (!pick)
+    throw new StudioRefusal(
+      `Script "${choice}" is not the review's winner or runner-up (${[first, second]
+        .map((id) => `${id}/${key.entries.find((entry) => entry.id === id)?.sourceId}`)
+        .join(", ")}).`,
+    );
+  const variantOf = (id: string) =>
+    readJson(path.join(projectDir, key.entries.find((entry) => entry.id === id)!.file)) as {
+      script: unknown;
+      musicMap?: unknown;
+      markdown: string;
+    };
+  const pipeline = pipelineDir(projectDir);
+  const files = [
+    "script.json",
+    "script.md",
+    "script-music-map.json",
+    "script-alternative.json",
+    "script-alternative.md",
+  ].map((name) => path.join(pipeline, name));
+  const before = files.map((file) => (existsSync(file) ? readFileSync(file, "utf8") : undefined));
+  const restore = () =>
+    files.forEach((file, index) => {
+      const text = before[index];
+      if (text !== undefined) writeFileSync(file, text);
+      else if (existsSync(file)) rmSync(file);
+    });
+  const chosen = variantOf(pick.id);
+  if (canonical(chosen.script) === canonical(readJson(files[0]!))) return { changed: false, restore, id: pick.id };
+  const other = variantOf(pick.id === first ? second! : first!);
+  const md = (text: string) => (text.endsWith("\n") ? text : `${text}\n`);
+  writeJson(files[0]!, chosen.script);
+  writeFileSync(files[1]!, md(chosen.markdown));
+  if (chosen.musicMap) writeJson(files[2]!, chosen.musicMap);
+  else if (existsSync(files[2]!)) rmSync(files[2]!);
+  writeJson(files[3]!, other);
+  writeFileSync(files[4]!, md(other.markdown));
+  return { changed: true, restore, id: pick.id };
+}
+
 /** Problems with concept.json against the review: the user must see the director's top three. */
 export function conceptFromReviewProblems(projectDir: string): string[] {
   const latest = reviewRounds(projectDir, "ideas").at(-1);
   const concept = readJson(path.join(pipelineDir(projectDir), "concept.json")) as
-    { candidates?: { id: string }[] } | undefined;
+    { candidates?: { id: string; origin?: { by?: string } }[] } | undefined;
   if (!latest?.review?.top) return ["no ranked idea review"];
-  const ids = (concept?.candidates ?? []).map((candidate) => candidate.id).sort();
+  // An idea the user adopted at the gate sits beside the review's three; it was never in the pool.
+  const ids = (concept?.candidates ?? [])
+    .filter((candidate) => !isUserIdea(candidate))
+    .map((candidate) => candidate.id)
+    .sort();
   return ids.join() === [...latest.review.top].sort().join()
     ? []
     : [`concept.json holds ${ids.join(", ")}; the review's top is ${latest.review.top.join(", ")}: run creative:pick`];
@@ -993,12 +1098,26 @@ export function scriptFromReviewProblems(projectDir: string): string[] {
   const latest = reviewRounds(projectDir, "scripts").at(-1);
   if (!latest?.review?.ranking) return ["no ranked script review"];
   const key = PoolKeySchema.safeParse(readJson(keyFile(projectDir, "scripts")));
-  const entry = key.success ? key.data.entries.find((item) => item.id === latest.review!.ranking![0]) : undefined;
-  const variant = entry ? (readJson(path.join(projectDir, entry.file)) as { script?: unknown } | undefined) : undefined;
-  const script = readJson(path.join(pipelineDir(projectDir), "script.json"));
-  return variant && canonical(variant.script) === canonical(script)
-    ? []
-    : ["script.json is not the review's winning variant: run creative:pick --kind scripts"];
+  const scriptOf = (id: string | undefined) => {
+    const entry = key.success ? key.data.entries.find((item) => item.id === id) : undefined;
+    return entry
+      ? (readJson(path.join(projectDir, entry.file)) as { script?: unknown } | undefined)?.script
+      : undefined;
+  };
+  const script = canonical(readJson(path.join(pipelineDir(projectDir), "script.json")));
+  const [winner, runnerUp] = latest.review.ranking;
+  if (scriptOf(winner) !== undefined && canonical(scriptOf(winner)) === script) return [];
+  // The runner-up stands only as the user's pick (film:approve --step script --choice), with the winner kept beside it.
+  const alternative = readJson(path.join(pipelineDir(projectDir), "script-alternative.json")) as
+    { script?: unknown } | undefined;
+  if (
+    scriptOf(runnerUp) !== undefined &&
+    canonical(scriptOf(runnerUp)) === script &&
+    alternative?.script !== undefined &&
+    canonical(alternative.script) === canonical(scriptOf(winner))
+  )
+    return [];
+  return ["script.json is not the review's winning variant: run creative:pick --kind scripts"];
 }
 
 /** Review files relative to the root, for brief tokens. */

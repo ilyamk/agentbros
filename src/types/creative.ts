@@ -1,5 +1,6 @@
 import { VizBindingSchema } from "./viz";
 import { z } from "zod";
+import { LinePictureSchema } from "./line-picture";
 import { ProductionRouteSchema, ReferenceIdSchema, TechniqueFunctionSchema } from "./reference";
 
 const Sha256 = z.string().regex(/^[a-f0-9]{64}$/);
@@ -21,6 +22,17 @@ export const ConceptCandidateSchema = z.object({
   carries: z.string().optional(),
   rulesOut: z.array(z.string()).optional(),
   nativeMove: z.string().optional(),
+  /**
+   * Set only on an idea the user brought to the concept gate themselves (film:approve --adopt), e.g. a test cut they
+   * approved outside the pool: their words and the files that show it. The director's reviewed ideas carry none.
+   */
+  origin: z
+    .object({
+      by: z.literal("user"),
+      quote: z.string().trim().min(1),
+      evidence: z.array(z.string().trim().min(1)).min(1),
+    })
+    .optional(),
 });
 
 export const ConceptSchema = z
@@ -90,6 +102,8 @@ export const MotionPlanSchema = z.object({
         function: TechniqueFunctionSchema.optional(),
         /** A hero shot carries the film: shot:tournament decides its technique before the build is recorded. */
         weight: z.enum(["hero", "support"]).optional(),
+        /** What the viewer sees while the shot's words run, tied to them: plan:check's line-picture reads it. */
+        picture: LinePictureSchema.optional(),
       }),
     )
     .min(1),
@@ -142,27 +156,47 @@ const CritiqueScoreSchema = z.object({
   evidence: z.array(z.string()).min(1),
 });
 
-export const CritiqueSchema = z.object({
-  schemaVersion: z.literal(1),
-  round: z.number().int().positive(),
-  renderSha256: Sha256,
-  framesReviewed: z.array(ReviewedFrameSchema).min(1),
-  scores: z.object({
-    idea: CritiqueScoreSchema,
-    hook: CritiqueScoreSchema,
-    motion: CritiqueScoreSchema,
-    rhythm: CritiqueScoreSchema,
-    typography: CritiqueScoreSchema,
-    composition: CritiqueScoreSchema,
-    ending: CritiqueScoreSchema,
-    referenceMatch: CritiqueScoreSchema.optional(),
-  }),
-  verdict: z.enum(["approve-for-human", "revise", "rethink-idea"]),
-  actions: z.array(z.string()).default([]),
-  humanVerdict: z
-    .object({ verdict: z.enum(["accepted", "revise", "rejected"]), notes: z.string(), at: z.string() })
-    .optional(),
-});
+export const CritiqueSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    round: z.number().int().positive(),
+    renderSha256: Sha256,
+    framesReviewed: z.array(ReviewedFrameSchema).min(1),
+    scores: z.object({
+      idea: CritiqueScoreSchema,
+      hook: CritiqueScoreSchema,
+      motion: CritiqueScoreSchema,
+      rhythm: CritiqueScoreSchema,
+      typography: CritiqueScoreSchema,
+      composition: CritiqueScoreSchema,
+      ending: CritiqueScoreSchema,
+      referenceMatch: CritiqueScoreSchema.optional(),
+    }),
+    /**
+     * Does each frame show what its line says (types/line-picture.ts)? Outside `scores`, so totals stay comparable across
+     * rounds; a score under LINE_MATCH_FLOOR blocks approval however good the rest is.
+     */
+    lineMatch: CritiqueScoreSchema.extend({
+      /** Lines judged, and how many of them the frame shows (literally, by change, by speaker or as type). */
+      lines: z.number().int().nonnegative().optional(),
+      shown: z.number().int().nonnegative().optional(),
+    }).optional(),
+    verdict: z.enum(["approve-for-human", "revise", "rethink-idea"]),
+    actions: z.array(z.string()).default([]),
+    humanVerdict: z
+      .object({ verdict: z.enum(["accepted", "revise", "rejected"]), notes: z.string(), at: z.string() })
+      .optional(),
+  })
+  .refine(
+    (critique) => critique.verdict !== "approve-for-human" || (critique.lineMatch?.score ?? 5) >= LINE_MATCH_FLOOR,
+    {
+      message: "lineMatch under 4: the picture does not tell the lines, so the film cannot be approved for the user.",
+      path: ["verdict"],
+    },
+  );
+
+/** The lowest lineMatch score that still allows approve-for-human. */
+export const LINE_MATCH_FLOOR = 4;
 
 export type Concept = z.infer<typeof ConceptSchema>;
 export type MotionPlan = z.infer<typeof MotionPlanSchema>;

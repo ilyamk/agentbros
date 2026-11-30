@@ -1,6 +1,6 @@
 # Docs — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-11-30
 
 [README.md](../README.md) links the guides.
 
@@ -45,7 +45,7 @@ Bespoke film:
 - [step lease](step-lease.md): per-step allow lists for every CLI, MCP and an optional hook; `step:unlock` (2026-11-17)
 - [Creative A/B](creative-benchmark.md), [project experiments](experiments.md), [film styles](film-styles.md)
 - [craft evaluation](craft-evaluation.md): offline
-- [reference analysis](reference-analysis.md): measured and judged layers of a reference film
+- [reference analysis](reference-analysis.md): measured and judged layers; [finish](reference-finish.md); [line to picture](line-picture.md)
 - [contributing references](contributing-references.md): the local analysis workflow, what may be contributed, `ref:contribute`, private references
 - [agent vision](agent-vision.md): frames and sheets. [Render iteration](render-iteration.md): patches and readability
 - [motion library](motion-library.md): library blocks and catalogue
@@ -153,10 +153,10 @@ Integrations:
 
 - Changed commands, paths, schemas, defaults, rules or roles update the nearest `AGENTS.md` in the same commit. Set `Last updated` to that day; date only changed files.
 - New areas get an `AGENTS.md` and root index row. Remove obsolete descriptions.
-- A structural change (a top-level folder or `src/` area added, moved or removed; a route or the chain's shape; a moved source of truth; an invariant; an extension path) updates [architecture](architecture.md) and its `Last updated` in the same commit.
+- A structural change (a top-level folder or `src/` area added, moved or removed; the chain's shape or a route; a moved source of truth; an invariant; an extension path) updates [architecture](architecture.md) and its date in the same commit.
 - If code and an `AGENTS.md` disagree, establish which is intended and fix the other.
 - A new command, block, template or style is named in the playbooks it serves, same commit (`pnpm playbook --uses`).
-- Add outside repositories, films and asset sources as `credits/<id>.json` and run `pnpm credits:write-doc` to rebuild [CREDITS.md](../CREDITS.md). Retain a library block's `inspiredBy`; reference-film credits update `analysedFor` ([releases](releases.md#credits-as-source-files)).
+- Add outside repositories, films and assets as `credits/<id>.json` and run `pnpm credits:write-doc` to rebuild [CREDITS.md](../CREDITS.md). Keep a block's `inspiredBy`; reference-film credits update `analysedFor` ([releases](releases.md#credits-as-source-files)).
 - Size budgets, one rule: root `AGENTS.md` 15 KiB (keep near 14.5 KiB), the four areas 24 KiB, every other `AGENTS.md` (sub-areas, playbooks) 12 KiB ([table](../tests/AGENTS.md#agentsmd-size-budgets)). Over budget: move detail a level down, never raise one file's cap. `tests/agents-md.test.ts` checks sizes, the index, dates and `CLAUDE.md`; `tests/agents-readme.test.ts` keeps `.agents/agents/README.md` in step with agent front matter.
 
 - [Project icons and logos](icon-resources.md): six free sources, profiles, local SVG/PNG/WebP exports and delivery evidence (2026-11-15).

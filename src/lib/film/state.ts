@@ -61,6 +61,7 @@ import { StrategySchema } from "../../types/studio";
 import { ConceptBoardsSchema, CreativePoolSchema } from "../../types/studio";
 import {
   conceptFromReviewProblems,
+  isUserIdea,
   judgedRecord,
   laneStates,
   latestReviewPath,
@@ -116,7 +117,10 @@ import {
   type ChainCommand,
   type ChainStep,
   type DoneCheckId,
+  VARIANT_FILE,
 } from "./chain";
+import { SCRIPT_VARIANTS } from "../../types/studio";
+import { checkLinePictures, typedPicture, type PicturedLine } from "./line-picture";
 import { REFERENCES_FILE, referencesReadyFailures } from "../references/plan";
 import type { FileMemo } from "../file-memo";
 
@@ -263,6 +267,26 @@ function candidateFile(project: FilmProject, tokens: Tokens, decision: MusicDeci
   return existsSync(abs(project, inProject)) ? inProject : file;
 }
 
+/**
+ * The reference makers and critics study: the one the targets were measured from, else the first of the brief's
+ * references that the library holds. Manual targets carry no referenceId, and without this no brief ever named the
+ * reference the user gave.
+ */
+export function guideReference(
+  project: FilmProject,
+  tokens: Tokens,
+): { id: string; from: "targets" | "brief" } | undefined {
+  const inLibrary = (id: string) => existsSync(path.join(project.libraryRoot, id));
+  const measured = tokens["referenceId"];
+  if (measured && inLibrary(measured)) return { id: measured, from: "targets" };
+  const brief = readJson(abs(project, fill(BRIEF, tokens)!));
+  const listed = isRecord(brief) && Array.isArray(brief["references"]) ? brief["references"] : [];
+  const id = listed.find(
+    (entry): entry is string => typeof entry === "string" && /^[\w.-]+$/.test(entry) && inLibrary(entry),
+  );
+  return id ? { id, from: "brief" } : undefined;
+}
+
 export function baseTokens(project: FilmProject): Tokens {
   const tokens: Tokens = {
     id: project.id,
@@ -271,6 +295,11 @@ export function baseTokens(project: FilmProject): Tokens {
   };
   const targets = readJson(abs(project, fill(TARGETS, tokens)!));
   if (isRecord(targets) && typeof targets["referenceId"] === "string") tokens["referenceId"] = targets["referenceId"];
+  const guide = guideReference(project, tokens);
+  if (guide) {
+    tokens["guideReference"] = guide.id;
+    tokens["guideReferenceFrom"] = guide.from;
+  }
   const rights = parsed(project, tokens, RIGHTS, ReplicaRightsSchema);
   if (rights) {
     tokens["rightsStatus"] = rights.status;
@@ -328,6 +357,32 @@ type CheckContext = {
   sealedAsIs?: boolean;
 };
 
+/** A newer check on work sealed before it existed: advisories, not failures, so an approved step does not reopen. */
+function grandfathered(context: CheckContext, failures: string[], why: string): string[] {
+  if (!failures.length || !context.sealedAsIs) return failures;
+  context.advisories?.push(...failures.map((text) => `advisory (${why}): ${text}`));
+  return [];
+}
+
+type ScriptLike = { beats?: { id?: unknown; text?: unknown; onScreen?: { text?: unknown }[]; picture?: unknown }[] };
+
+/** The lines of a script: a beat's spoken text and its read on-screen copy. */
+function scriptLines(script: ScriptLike | undefined): PicturedLine[] {
+  return (script?.beats ?? []).map((beat) => ({
+    id: String(beat.id ?? "?"),
+    text: [String(beat.text ?? ""), ...(beat.onScreen ?? []).map((line) => String(line.text ?? ""))].join(" "),
+    picture: beat.picture,
+  }));
+}
+
+/** Every line has a typed picture, enough of them are shown, and no long run is left to mood (line-picture.ts). */
+function linePictureProblems(script: ScriptLike | undefined, label: string): string[] {
+  return checkLinePictures(scriptLines(script), { label: "beat" }).problems.map((problem) => `${label}: ${problem}`);
+}
+
+/** Sources a material item has to supply: everything but type and code-built graphics. */
+const SOURCED_PICTURES = new Set(["product-ui", "third-party-ui", "archival-news", "stock", "staged", "generated"]);
+
 /** plan:check dimensions and film:measure legs that compare with the reference's numbers. Advisory in the promo profile. */
 export const REFERENCE_PLAN_DIMENSIONS = ["shot-length", "shot-count", "shot-variety"] as const;
 export const REFERENCE_MEASURE_LEGS = [
@@ -347,6 +402,12 @@ export function filmTypes(project: FilmProject, tokens: Tokens): { type?: FilmTy
   const type = filmTypeOf(brief?.["filmType"]);
   const secondary = filmTypeOf(brief?.["secondaryFilmType"]);
   return { ...(type ? { type } : {}), ...(secondary ? { secondary } : {}) };
+}
+
+/** Whether the script, as it stands, has a voiceover: switches narration on for a type without a narrator. */
+export function scriptVoiced(project: FilmProject, tokens: Tokens): boolean {
+  const script = raw({ project, tokens, silence: false }, SCRIPT) as { voiceoverEnabled?: unknown } | undefined;
+  return script?.voiceoverEnabled === true;
 }
 
 export const isPromo = (project: FilmProject, tokens: Tokens) =>
@@ -547,14 +608,44 @@ export const DONE_CHECKS: Record<DoneCheckId, (context: CheckContext) => string[
   },
   "teams-ready": (context) => lanesNotReady(context.project.projectDir, "ideas"),
   "variants-ready": (context) => lanesNotReady(context.project.projectDir, "scripts"),
+  "lines-pictured": (context) => {
+    const files =
+      context.step === "script-variants"
+        ? SCRIPT_VARIANTS.map((variant) => fill(VARIANT_FILE, { ...context.tokens, lane: variant })!).filter((file) =>
+            isFile(abs(context.project, file)),
+          )
+        : [fill(SCRIPT, context.tokens)!];
+    const failures = files.flatMap((file) => {
+      const content = raw(context, file) as { script?: ScriptLike } & ScriptLike;
+      return linePictureProblems(content?.script ?? content, path.basename(file));
+    });
+    return grandfathered(context, failures, "written before the line-picture contract");
+  },
+  "material-covers-lines": (context) => {
+    const material = raw(context, MATERIAL) as { items: { id: string; shots: string[] }[] };
+    const script = raw(context, SCRIPT) as ScriptLike | undefined;
+    const served = new Set(material.items.flatMap((item) => item.shots));
+    const failures = (script?.beats ?? []).flatMap((beat) => {
+      const picture = typedPicture(beat.picture);
+      if (!picture || !picture.source.some((source) => SOURCED_PICTURES.has(source))) return [];
+      const id = String(beat.id);
+      return served.has(id)
+        ? []
+        : [
+            `beat ${id} shows "${picture.shows}" from ${picture.source.join(", ")}, but no material item lists it in shots: find material for what the beat shows, not for a type of person`,
+          ];
+    });
+    return grandfathered(context, failures, "sourced before the line-picture contract");
+  },
   "idea-pool-current": (context) => poolProblems(context.project.projectDir, "ideas"),
   "script-pool-current": (context) => poolProblems(context.project.projectDir, "scripts"),
   "concept-from-review": (context) => conceptFromReviewProblems(context.project.projectDir),
   "boards-rendered": (context) => {
     const boards = ConceptBoardsSchema.parse(raw(context, BOARDS));
-    const concept = raw(context, CONCEPT) as { candidates: { id: string }[] };
+    const concept = raw(context, CONCEPT) as { candidates: { id: string; origin?: { by?: string } }[] };
     const failures: string[] = [];
-    const ids = concept.candidates.map((candidate) => candidate.id);
+    // A user-adopted idea is shown by its own evidence (a test cut), not by boards.
+    const ids = concept.candidates.filter((candidate) => !isUserIdea(candidate)).map((candidate) => candidate.id);
     for (const id of ids) {
       const board = boards.candidates.find((candidate) => candidate.id === id);
       if (!board) {
@@ -1269,7 +1360,7 @@ function declaredOnly(step: ChainStep, tokens: Tokens, receipt: Receipt): Receip
   return { ...receipt, inputs: keep(receipt.inputs), outputs: keep(receipt.outputs) };
 }
 
-type Routing = { type: FilmType; secondary?: FilmType; absent: Set<string> };
+type Routing = { type: FilmType; secondary?: FilmType; voiced: boolean; absent: Set<string> };
 
 function evaluate(
   project: FilmProject,
@@ -1289,7 +1380,7 @@ function evaluate(
     openUpstream: [],
   };
   if (step.skipWhenSilence && silence) return { ...base, status: "skipped", reasons: ["The user chose silence."] };
-  if (!stepEnabled(step.id, routing.type, routing.secondary))
+  if (!stepEnabled(step.id, routing.type, routing.secondary, routing.voiced))
     return { ...base, status: "skipped", reasons: [`Not in the ${routing.type} route.`] };
   const skip = step.skippable ? readSkip(project, step.id) : undefined;
   if (skip) return { ...base, status: "skipped", reasons: [`Skipped: ${skip.reason}`] };
@@ -1499,6 +1590,8 @@ export type ChainState = {
   current?: StepState;
   filmType: FilmType;
   secondaryFilmType?: FilmType;
+  /** The script has a voiceover: narration runs even where the type has no narrator. */
+  voiced: boolean;
   typeDefaulted: boolean;
 };
 
@@ -1508,11 +1601,13 @@ export function deriveChain(project: FilmProject): ChainState {
   const tokens = baseTokens(project);
   const prior = new Map<string, StepState>();
   const { type, secondary } = filmTypes(project, tokens);
-  const route = resolveRoute(type, secondary);
+  const voiced = scriptVoiced(project, tokens);
+  const route = resolveRoute(type, secondary, voiced);
   const routing: Routing = {
     type: route.type,
     ...(route.secondary ? { secondary: route.secondary } : {}),
-    absent: absentOutputs(route.type, route.secondary),
+    voiced,
+    absent: absentOutputs(route.type, route.secondary, voiced),
   };
   for (const step of FILM_CHAIN) prior.set(step.id, evaluate(project, step, tokens, prior, routing));
   const steps = chainFor(route.type).map((step) => prior.get(step.id)!);
@@ -1523,6 +1618,7 @@ export function deriveChain(project: FilmProject): ChainState {
     ...(current ? { current } : {}),
     filmType: route.type,
     ...(route.secondary ? { secondaryFilmType: route.secondary } : {}),
+    voiced,
     typeDefaulted: route.defaulted,
   };
 }
@@ -1746,7 +1842,7 @@ const CHOICE_STEPS = new Set(["concept", "music"]);
 
 /** decideAction tags what the user's answer would be: a choice (a pick, or how to go on past a critic or fixer), a verdict, or the delivery once the chain is closed. */
 function decideAction(project: FilmProject): NextAction & { captureMoment?: CaptureMoment } {
-  const { tokens, current, steps, filmType, secondaryFilmType, typeDefaulted } = deriveChain(project);
+  const { tokens, current, steps, filmType, secondaryFilmType, voiced, typeDefaulted } = deriveChain(project);
   const advisories = [
     ...(typeDefaulted
       ? [`intake: brief.filmType is not set, so the film is routed as ${filmType}. Ask the user for the type.`]
@@ -1772,7 +1868,7 @@ function decideAction(project: FilmProject): NextAction & { captureMoment?: Capt
   const why = current.reasons.join(" ");
   const policy = autonomousPolicy(project.projectDir);
   const forbiddenShared = policy ? FORBIDDEN_UNDER_POLICY : FORBIDDEN_FOR_ALL;
-  const tools = toolLines(toolsFor(step.id, filmType, secondaryFilmType));
+  const tools = toolLines(toolsFor(step.id, filmType, secondaryFilmType, voiced));
   const shared = {
     ...noted,
     step: step.id,
@@ -2200,10 +2296,14 @@ export function approveStep(
       return existing;
     }
   }
+  // Quality is the user's judgement: once a critic has judged this exact artefact, the user's own words may go on
+  // past any verdict. A proxy or policy still waits for the critic's ask, and nobody passes an unjudged artefact.
+  const judgedHere = Object.values(state.outputs).includes(state.critic?.latest?.renderSha256 ?? "");
   if (
     step.gate === "critic" &&
     (state.status === "awaiting-gate" || (step.selfSealing && state.status === "done")) &&
-    state.critic?.action !== "ask"
+    state.critic?.action !== "ask" &&
+    (proxy || !judgedHere)
   )
     throw new ChainRefusal(`Step ${stepId} is with its critic, not the user: ${state.reasons.join(" ")}`);
   if (state.status !== "awaiting-gate" && state.status !== "done")

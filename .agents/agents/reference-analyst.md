@@ -17,7 +17,7 @@ Navigate [review packs](../../docs/agent-vision.md#source-bound-review-packs) wi
 
 ## Inputs
 
-`design-reference/library/<id>/` (or the given `--library-root`) with measured layers. Missing: `pnpm ref:add --file /abs/film.mp4 --id ID --rights study-only` then `pnpm ref:analyze --id ID`. Read `docs/reference-analysis.md`, `src/types/reference.ts`, skills `reference-analysis`, `engine-selection`, `blender-3d`, `vork-3d-vfx`, and `src/motion/AGENTS.md` before techniques.
+`design-reference/library/<id>/` (or the given `--library-root`) with measured layers. Missing: `ref:add`, then `ref:analyze`. Read `docs/reference-analysis.md`, `src/types/reference.ts`, skills `reference-analysis`, `engine-selection`, `blender-3d`, `vork-3d-vfx`, and `src/motion/AGENTS.md` before techniques.
 
 ## 1. Look before you write
 
@@ -47,7 +47,7 @@ Every `claim`: `value`, `basis` (`observed` | `measured` | `inferred`, incl. eve
 
 - `story.json`: idea in one sentence; audience with evidence; hook span and device; beats with purpose; payoff; CTA; `whyItWorks`.
 - `visual.json`: sampled hex palette; type by role (class, weight, case, size, alignment; fonts inferred only); composition with numbers; materials, light.
-- `edit.json`: rhythm with numbers; `shots` for every real shot; 3–5 `signatureMoves` with frame-accurate spans and why; `corrections`.
+- `edit.json`: rhythm with numbers; `shots` for every real shot; 3–5 `signatureMoves` with frame-accurate spans and why; `corrections`; `lineToPicture.rows` per phrase ([line to picture](../../docs/line-picture.md)).
 - `techniques.json`: per reusable move: spans, route, reason, difficulty, primitives, typed facts (`function`; `timing` vs cut and beat; `ease` with `source`, `confidence`; `sound` `kind`/`layers`; `typography` per role; [edit-research](../skills/edit-research/SKILL.md)).
 - `blueprint.json`: the film with content removed (step 6).
 - `breakdown.md`: one page: idea, hook, structure, sound and cuts (unheard), signature moves with timecodes, what we can and cannot reproduce.

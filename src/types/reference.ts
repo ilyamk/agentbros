@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { ReferenceLineToPictureSchema } from "./line-picture";
 
 // Standard decomposition of a reference video. Measured layers come from
 // ref:analyze; judged layers are written by the reference-analyst agent.
@@ -325,6 +326,105 @@ export const ReferenceMotionSchema = z.object({
   energyCurvePath: z.string().optional(),
 });
 
+/** Tone of a frame or a span, luma in 0-255 code values. */
+export const FinishToneSchema = z.object({
+  /** Luma 1st, 5th, 50th, 95th and 99th percentile. */
+  lumaPercentiles: z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()]),
+  /** p95 - p5. */
+  contrast: z.number(),
+  /** Share of pixels at or below 6 (crushed) and at or above 249 (clipped). */
+  crushedShare: z.number().min(0).max(1),
+  clippedShare: z.number().min(0).max(1),
+  /** Mean HSV saturation, 0-1, of pixels brighter than 20. */
+  saturation: z.number().min(0).max(1),
+  /** Corner mean luma over centre mean luma: below 1 is a vignette (or a lit centre). */
+  cornerToCentre: z.number().nonnegative(),
+  /** Mean absolute Laplacian of luma at 640 px wide, over contrast: edge crispness independent of exposure. */
+  sharpness: z.number().nonnegative(),
+});
+
+/** Noise in flat patches, in 8-bit luma standard deviation. */
+export const FinishNoiseSchema = z.object({
+  /** Spatial fine texture left after a 5 px blur: grain, print texture or compression. */
+  spatial: z.number().nonnegative(),
+  /** Frame-to-frame change of that texture: live grain moves, a printed texture stays. */
+  temporal: z.number().nonnegative(),
+  kind: z.enum(["clean", "animated grain", "static texture", "mixed"]),
+  flatBlocks: z.number().int().nonnegative(),
+});
+
+/** Red and blue against green, in source pixels: a lateral colour fringe. Jitter is its change between neighbour frames. */
+export const FinishChromaSchema = z.object({
+  red: z.object({ x: z.number(), y: z.number() }),
+  blue: z.object({ x: z.number(), y: z.number() }),
+  /** Largest absolute red or blue offset. */
+  offsetPx: z.number().nonnegative(),
+  /** Mean absolute change of the offsets from one frame to the next. */
+  jitterPx: z.number().nonnegative(),
+  edgeStrength: z.number().nonnegative(),
+});
+
+/** Whole-frame flicker between neighbour frames inside a shot: exposure and colour balance that jump, often on twos. */
+export const FinishFlickerSchema = z.object({
+  /** Mean absolute change of mean luma (0-255) between neighbour frames that differ. */
+  luma: z.number().nonnegative(),
+  /** Mean absolute change of the red-green and blue-green balance (0-255) between neighbour frames that differ. */
+  colour: z.number().nonnegative(),
+  /** Share of steps whose change reverses the previous one: a flicker that alternates rather than a drift. */
+  alternating: z.number().min(0).max(1),
+  steps: z.number().int().nonnegative(),
+});
+
+export const FinishRecipeSchema = z.object({
+  /** Library block or FilmFinish prop, or `missing:<name>`. */
+  use: z.string(),
+  props: z.record(z.string(), z.union([z.number(), z.string(), z.boolean()])).default({}),
+  why: z.string(),
+  /** Mapped from a measurement by a rule of thumb, not calibrated against a render: check with ref:compare's finish. */
+  estimate: z.boolean().default(true),
+});
+
+/**
+ * The picture's finish: tone, noise and texture, colour fringes, crispness, vignette and cadence, measured so a
+ * recreation can match the numbers, with recipes in library terms. Optional: older references validate without it.
+ */
+export const ReferenceFinishSchema = z.object({
+  ...Layer,
+  status: UnavailableSchema.optional(),
+  method: z.string(),
+  /** Decoded width of the noise and fringe frames, and the source width the pixel figures are scaled to. */
+  decodedWidth: z.number().int().positive(),
+  sourceWidth: z.number().int().positive(),
+  film: z.object({
+    tone: FinishToneSchema,
+    noise: FinishNoiseSchema.optional(),
+    /** Share of measured shots of each noise kind: a texture on a fifth of the shots is a device the median hides. */
+    noiseKinds: z.record(z.string(), z.number().min(0).max(1)).default({}),
+    /** Median spatial noise of the shots that carry a static texture. */
+    staticTextureSpatial: z.number().nonnegative().optional(),
+    chroma: FinishChromaSchema.optional(),
+    /** Median flicker of the shots that flicker. */
+    flicker: FinishFlickerSchema.optional(),
+    /** Share of measured shots whose colour or luma flickers (colour or luma change of 3 or more). */
+    flickerShare: z.number().min(0).max(1).default(0),
+    cadence: CadenceSchema.optional(),
+    /** Spread of the shots' median luma and saturation: a uniform grade or a different push on every plate. */
+    perShotSpread: z.object({ medianLuma: z.number(), saturation: z.number(), contrast: z.number() }),
+  }),
+  shots: z.array(
+    z.object({
+      shotId: z.string(),
+      tone: FinishToneSchema.optional(),
+      noise: FinishNoiseSchema.optional(),
+      chroma: FinishChromaSchema.optional(),
+      flicker: FinishFlickerSchema.optional(),
+    }),
+  ),
+  recipes: z.array(FinishRecipeSchema).default([]),
+  /** What this layer cannot see: an analyst judges it from strips (bloom, halation, speed ramps, light leaks). */
+  notMeasured: z.array(z.string()).default([]),
+});
+
 export const ReferenceSyncSchema = z.object({
   ...Layer,
   status: UnavailableSchema.optional(),
@@ -435,6 +535,8 @@ export const ReferenceEditSchema = z.object({
     .default([]),
   /** Detector faults the analyst found by looking. shots.json stays as measured; these say how to read it. */
   corrections: z.array(claim(ShotCorrectionSchema)).default([]),
+  /** Every phrase against what the picture shows: ref:corpus measures the shown share from it. */
+  lineToPicture: ReferenceLineToPictureSchema.optional(),
 });
 
 export const ProductionRouteSchema = z.enum([
@@ -618,6 +720,7 @@ export const REFERENCE_LAYERS = {
   "audio.json": ReferenceAudioSchema,
   "motion.json": ReferenceMotionSchema,
   "sync.json": ReferenceSyncSchema,
+  "finish.json": ReferenceFinishSchema,
   "story.json": ReferenceStorySchema,
   "visual.json": ReferenceVisualSchema,
   "edit.json": ReferenceEditSchema,
@@ -634,6 +737,8 @@ export const MEASURED_REFERENCE_LAYERS: ReferenceLayerFile[] = [
   "motion.json",
   "sync.json",
 ];
+/** Measured, but newer than most references: never reported missing, so older ones keep their gates. */
+export const OPTIONAL_MEASURED_REFERENCE_LAYERS: ReferenceLayerFile[] = ["finish.json"];
 export const JUDGED_REFERENCE_LAYERS: ReferenceLayerFile[] = [
   "story.json",
   "visual.json",
@@ -740,6 +845,12 @@ export type ReferenceSpeechText = z.infer<typeof ReferenceSpeechTextSchema>;
 export type ReferenceAudio = z.infer<typeof ReferenceAudioSchema>;
 export type ReferenceMotion = z.infer<typeof ReferenceMotionSchema>;
 export type ReferenceSync = z.infer<typeof ReferenceSyncSchema>;
+export type ReferenceFinish = z.infer<typeof ReferenceFinishSchema>;
+export type FinishTone = z.infer<typeof FinishToneSchema>;
+export type FinishNoise = z.infer<typeof FinishNoiseSchema>;
+export type FinishChroma = z.infer<typeof FinishChromaSchema>;
+export type FinishFlicker = z.infer<typeof FinishFlickerSchema>;
+export type FinishRecipe = z.infer<typeof FinishRecipeSchema>;
 export type ReferenceStory = z.infer<typeof ReferenceStorySchema>;
 export type ReferenceVisual = z.infer<typeof ReferenceVisualSchema>;
 export type ReferenceEdit = z.infer<typeof ReferenceEditSchema>;

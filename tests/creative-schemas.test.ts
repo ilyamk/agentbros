@@ -4,6 +4,7 @@ import { ConceptSchema, CritiqueSchema, MotionPlanSchema, VisualReviewSchema } f
 import {
   JUDGED_REFERENCE_LAYERS,
   MEASURED_REFERENCE_LAYERS,
+  OPTIONAL_MEASURED_REFERENCE_LAYERS,
   REFERENCE_LAYERS,
   ReferenceBlueprintSchema,
   ReferenceStorySchema,
@@ -71,7 +72,7 @@ test("reviews and critiques must cite frames", () => {
 
 test("reference layers separate measured from judged and judged claims state their basis", () => {
   assert.deepEqual(
-    [...MEASURED_REFERENCE_LAYERS, ...JUDGED_REFERENCE_LAYERS].sort(),
+    [...MEASURED_REFERENCE_LAYERS, ...OPTIONAL_MEASURED_REFERENCE_LAYERS, ...JUDGED_REFERENCE_LAYERS].sort(),
     Object.keys(REFERENCE_LAYERS).sort(),
   );
   const claim = (value: unknown) => ({ value, basis: "observed", confidence: 0.8 });

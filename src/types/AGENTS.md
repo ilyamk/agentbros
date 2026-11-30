@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-11-30
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
@@ -36,7 +36,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `policy.ts` | `pipeline/policy.json` (autonomy policy, revisions appended), `pipeline/decisions.jsonl` (decision ledger), `pipeline/guard.jsonl` (guard log) | `film:policy`, `film:approve --policy`, `film:revert`; film:brief, film:done, film:approve, feedback |
 | `tournament.ts` | `pipeline/tournament/<shot>.json` (a hero shot's variants, packets, decision), the critic's results, and `memory/usage/<project>.json` (blocks a film used) | `shot:tournament`, `library:usage`, film:done on build |
 | `playbook.ts` | `playbooks/<id>/playbook.json` (`stepRead` 2026-11-16) and a project's `pipeline/playbook.json` | content authors; `playbook --use`, `film:init --playbook`, `footage:next --playbook` |
-| `reference.ts` | reference library files (`source`, `shots`, `speech-text`, `audio`, `motion`, `edit`, `techniques`, `blueprint`) and `design-reference/library/_corpus.json` | `ref:add`, `ref:analyze`, `reference-analyst`, `ref:corpus` |
+| `reference.ts` | reference library files (`source`, `shots`, `speech-text`, `audio`, `motion`, `finish`, `edit`, `techniques`, `blueprint`) and `design-reference/library/_corpus.json` | `ref:add`, `ref:analyze`, `reference-analyst`, `ref:corpus` |
 | `calibration.ts` | `out/qa/calibration/`: per-segment `manifest.json`, critic `pairs.json` and `critic-key.json`, `report.json` | `ref:degrade`, `judge:calibrate` |
 | `workflow-*.ts`, `recipes.ts`, `templates.ts`, `longform.ts` | workflow requests (`recut:plan` drafts a recording edit), recipes, templates, `pipeline/chapters.json` | `video:workflow`, `recut:plan`, `video:recipe`, `video:longform` |
 | `delivery.ts`, `platform-audio*.ts`, `audio-master.ts`, `rhythm-evidence.ts` | delivery snapshots and receipts, audio master, rhythm evidence | `delivery`, `audio:mix` |
@@ -62,19 +62,20 @@ Artefacts: `public/projects/{id}/` unless stated.
 
 ## Rules
 
-- A schema is the only definition of its file. Do not redeclare its shape in a script, agent or skill; import it or link it.
+- A schema is the only definition of its file: import or link it, never redeclare its shape.
 - Most schemas are `.strict()`: an unknown field is an error, so a new field lands in the schema before anything writes it.
-- Versions are literals (`schemaVersion: z.literal(1)` or `version: z.literal(1)`). A breaking change adds a new literal and keeps the old shape readable as a `z.discriminatedUnion` branch, as `RecordingEditRequestSchema` does for versions 1–3. Old files must keep parsing: prefer a new union branch; `migrateTimeline` (`src/lib/timeline-ir/legacy.ts`) is the explicit converter for timelines.
-- Motion plan shots (`creative.ts`) may carry `function` (the corpus's `TechniqueFunctionSchema`) and `weight` (`hero`, `support`), and the plan a `signature`; all optional, so old plans parse.
+- Versions are literals (`schemaVersion`/`version: z.literal(1)`). A breaking change adds a literal and keeps the old shape as a `z.discriminatedUnion` branch (`RecordingEditRequestSchema`, versions 1–3), so old files parse; `migrateTimeline` (`src/lib/timeline-ir/legacy.ts`) is the explicit converter for timelines.
+- Motion plan shots (`creative.ts`) may carry `function`, `weight` and `picture`, the plan a `signature`; all optional.
+- `line-picture.ts` (2026-11-30): one vocabulary for a line's picture `{shows, link, source}`, used by script beats, plan shots, the critic's `lineMatch` and reference `lineToPicture` ([guide](../../docs/line-picture.md)).
 - Cue sheet cues (`film.ts`) carry the sound decision: `sfx` or `silent: {reason}`, `layers` on a hero, `weight`. Optional in the schema so old sheets parse; `cueDecision()` in `src/lib/audio/cut-decisions.ts` is the one rule for which cues must decide.
-- `reference.ts` layers are tracked for every analysed reference and are not `.strict()`: a new field is optional and an enum only grows, so every existing reference keeps validating. `ShotCorrectionSchema` normalises a `move`'s `shotId` to `shotIds`; read corrections through `correctedShots()` (`src/lib/reference/corrected.ts`), and a technique's `typography`, one object or one per role, through `typographyEntries()`. `ReferenceSpeechTextSchema` serves both forms: the tracked `speech-text.json` is structure only (no `text`), the git-ignored `media/speech-text.full.json` holds the words; write it through `writeLayer` or `writeSpeechText` (`src/lib/reference/speech-text.ts`), which split them.
+- `reference.ts` layers are tracked per reference, not `.strict()`: new fields optional, enums only grow. `ShotCorrectionSchema` normalises a `move`'s `shotId` to `shotIds`; read corrections through `correctedShots()` (`src/lib/reference/corrected.ts`), and a technique's `typography`, one object or one per role, through `typographyEntries()`. `ReferenceSpeechTextSchema` serves both forms: the tracked `speech-text.json` is structure only (no `text`), the git-ignored `media/speech-text.full.json` holds the words; write it through `writeLayer` or `writeSpeechText` (`src/lib/reference/speech-text.ts`), which split them.
 - Paid jobs: optional V2 `canonicalInput`, raw-body SHA and `quotedRequestBody`; old jobs keep legacy identity. New Higgsfield pricing proofs pin `canonicalLocale`.
 - Approvals, receipts and delivery identity hash exact bytes: change a hashed field only together with its reader.
 - An additive field on a hashed artefact stays optional and absent when empty, never `.default([])`, so old files keep their bytes and hashes without a new version: TimelineIR `overlays` is the model ([timeline edit](../../docs/timeline-edit.md)).
 
 ## Change checklist
 
-Commit the schema, readers/writers (`rg "types/<file>"`), documented examples, fixtures and changed table rows together. Run `pnpm typecheck` and the domain suites.
+Commit schema, readers/writers (`rg "types/<file>"`), examples, fixtures and table rows together; run `pnpm typecheck` and the domain suites.
 
 ## See also
 

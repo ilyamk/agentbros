@@ -44,6 +44,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `film:done` - Check a step's done rule and record its inputs; --skip <reason> for a skippable step; MCP
 - `film:approve` - Record the user's own words against an artefact's hash; a --proxy benchmark never counts as the user's
 - `film:rights` - A replica's rights gate from the user's own words
+- `film:pilot` - Record a pilot the user approved as the direction (pipeline/pilot.json): their words, render, code, strips; every maker from the script on reads it ([guide](../docs/production-chain/reference.md))
 - `film:policy` - A project's autonomy policy (pipeline/policy.json): grant, revise or show it, raise a guard limit; widening needs --answer ([guide](../docs/production-chain/autonomy.md))
 - `film:revert` - Revoke a decision taken under the user's policy (pipeline/decisions.jsonl) and reopen its step ([guide](../docs/production-chain/autonomy.md))
 - `feedback` - The user's feedback on a film, recording edit or campaign variant: routes each quote to its step and reopens it; preview until --confirm ([guide](../docs/production-chain/feedback.md))

@@ -32177,6 +32177,11 @@
       "alias": "film:approve",
       "flags": [
         {
+          "name": "adopt",
+          "required": false,
+          "type": "string"
+        },
+        {
           "name": "answer",
           "required": false,
           "type": "string"
@@ -32490,6 +32495,51 @@
         }
       ],
       "script": "scripts/film-next.ts",
+      "section": "film",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "film:pilot",
+      "flags": [
+        {
+          "name": "answer",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "code",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "render",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "report",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "strips",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/film-pilot.ts",
       "section": "film",
       "spend": "none",
       "unknown": []
@@ -118166,6 +118216,12 @@
     {
       "id": "src/types/creative.ts#ConceptCandidateSchema",
       "schema": {
+        "$defs": {
+          "__schema0": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "carries": {
@@ -118185,6 +118241,31 @@
           },
           "openingFrame": {
             "type": "string"
+          },
+          "origin": {
+            "properties": {
+              "by": {
+                "const": "user",
+                "type": "string"
+              },
+              "evidence": {
+                "items": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "quote": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "by",
+              "quote",
+              "evidence"
+            ],
+            "type": "object"
           },
           "premise": {
             "type": "string"
@@ -118266,6 +118347,31 @@
               "openingFrame": {
                 "type": "string"
               },
+              "origin": {
+                "properties": {
+                  "by": {
+                    "const": "user",
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "items": {
+                      "$ref": "#/$defs/__schema3"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "quote": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "by",
+                  "quote",
+                  "evidence"
+                ],
+                "type": "object"
+              },
               "premise": {
                 "type": "string"
               },
@@ -118311,6 +118417,10 @@
             "type": "object"
           },
           "__schema3": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema4": {
             "properties": {
               "doNotTake": {
                 "items": {
@@ -118331,10 +118441,10 @@
             ],
             "type": "object"
           },
-          "__schema4": {
+          "__schema5": {
             "type": "string"
           },
-          "__schema5": {
+          "__schema6": {
             "items": {
               "properties": {
                 "id": {
@@ -118352,7 +118462,7 @@
             },
             "type": "array"
           },
-          "__schema6": {
+          "__schema7": {
             "properties": {
               "claims": {
                 "items": {
@@ -118395,22 +118505,22 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "benchmark": {
-            "$ref": "#/$defs/__schema3"
+            "$ref": "#/$defs/__schema4"
           },
           "candidates": {
             "$ref": "#/$defs/__schema1"
           },
           "productTruth": {
-            "$ref": "#/$defs/__schema6"
+            "$ref": "#/$defs/__schema7"
           },
           "rejected": {
-            "$ref": "#/$defs/__schema5"
+            "$ref": "#/$defs/__schema6"
           },
           "schemaVersion": {
             "$ref": "#/$defs/__schema0"
           },
           "selectedId": {
-            "$ref": "#/$defs/__schema4"
+            "$ref": "#/$defs/__schema5"
           }
         },
         "required": [
@@ -118428,40 +118538,36 @@
       "schema": {
         "$defs": {
           "__schema0": {
-            "properties": {
-              "note": {
-                "minLength": 1,
-                "type": "string"
-              },
-              "path": {
-                "type": "string"
-              },
-              "timeSec": {
-                "minimum": 0,
-                "type": "number"
-              }
-            },
-            "required": [
-              "path",
-              "note"
-            ],
-            "type": "object"
+            "const": 1,
+            "type": "number"
           },
           "__schema1": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "__schema10": {
+            "type": "string"
+          },
+          "__schema11": {
             "properties": {
               "evidence": {
-                "items": {
-                  "$ref": "#/$defs/__schema2"
-                },
-                "minItems": 1,
-                "type": "array"
+                "$ref": "#/$defs/__schema9"
+              },
+              "lines": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
               },
               "note": {
-                "type": "string"
+                "$ref": "#/$defs/__schema8"
               },
               "score": {
-                "maximum": 5,
-                "minimum": 1,
+                "$ref": "#/$defs/__schema7"
+              },
+              "shown": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
                 "type": "integer"
               }
             },
@@ -118472,27 +118578,22 @@
             ],
             "type": "object"
           },
-          "__schema2": {
+          "__schema12": {
+            "enum": [
+              "approve-for-human",
+              "revise",
+              "rethink-idea"
+            ],
             "type": "string"
-          }
-        },
-        "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "properties": {
-          "actions": {
+          },
+          "__schema13": {
             "default": [],
             "items": {
               "type": "string"
             },
             "type": "array"
           },
-          "framesReviewed": {
-            "items": {
-              "$ref": "#/$defs/__schema0"
-            },
-            "minItems": 1,
-            "type": "array"
-          },
-          "humanVerdict": {
+          "__schema14": {
             "properties": {
               "at": {
                 "type": "string"
@@ -118516,44 +118617,62 @@
             ],
             "type": "object"
           },
-          "renderSha256": {
+          "__schema2": {
             "pattern": "^[a-f0-9]{64}$",
             "type": "string"
           },
-          "round": {
-            "exclusiveMinimum": 0,
-            "maximum": 9007199254740991,
-            "type": "integer"
+          "__schema3": {
+            "items": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "minItems": 1,
+            "type": "array"
           },
-          "schemaVersion": {
-            "const": 1,
-            "type": "number"
+          "__schema4": {
+            "properties": {
+              "note": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "timeSec": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "path",
+              "note"
+            ],
+            "type": "object"
           },
-          "scores": {
+          "__schema5": {
             "properties": {
               "composition": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "ending": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "hook": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "idea": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "motion": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "referenceMatch": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "rhythm": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               },
               "typography": {
-                "$ref": "#/$defs/__schema1"
+                "$ref": "#/$defs/__schema6"
               }
             },
             "required": [
@@ -118567,13 +118686,69 @@
             ],
             "type": "object"
           },
-          "verdict": {
-            "enum": [
-              "approve-for-human",
-              "revise",
-              "rethink-idea"
+          "__schema6": {
+            "properties": {
+              "evidence": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "note": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "score": {
+                "$ref": "#/$defs/__schema7"
+              }
+            },
+            "required": [
+              "score",
+              "note",
+              "evidence"
             ],
+            "type": "object"
+          },
+          "__schema7": {
+            "maximum": 5,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "__schema8": {
             "type": "string"
+          },
+          "__schema9": {
+            "items": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "actions": {
+            "$ref": "#/$defs/__schema13"
+          },
+          "framesReviewed": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "humanVerdict": {
+            "$ref": "#/$defs/__schema14"
+          },
+          "lineMatch": {
+            "$ref": "#/$defs/__schema11"
+          },
+          "renderSha256": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "round": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "schemaVersion": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "scores": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "verdict": {
+            "$ref": "#/$defs/__schema12"
           }
         },
         "required": [
@@ -118662,6 +118837,41 @@
                   "type": "string"
                 },
                 "type": "array"
+              },
+              "picture": {
+                "properties": {
+                  "link": {
+                    "enum": [
+                      "literal-object",
+                      "literal-action",
+                      "number-or-document",
+                      "state-change",
+                      "speaker",
+                      "type-only",
+                      "metaphor",
+                      "mood",
+                      "no-line"
+                    ],
+                    "type": "string"
+                  },
+                  "shows": {
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "source": {
+                    "items": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shows",
+                  "link",
+                  "source"
+                ],
+                "type": "object"
               },
               "readingHoldSec": {
                 "minimum": 0,
@@ -118767,6 +118977,20 @@
             "type": "object"
           },
           "__schema1": {
+            "enum": [
+              "product-ui",
+              "third-party-ui",
+              "archival-news",
+              "stock",
+              "staged",
+              "generated",
+              "graphic",
+              "typography",
+              "device-mockup"
+            ],
+            "type": "string"
+          },
+          "__schema2": {
             "type": "string"
           }
         },
@@ -118834,7 +119058,7 @@
               },
               "shotIds": {
                 "items": {
-                  "$ref": "#/$defs/__schema1"
+                  "$ref": "#/$defs/__schema2"
                 },
                 "minItems": 1,
                 "type": "array"
@@ -134344,6 +134568,112 @@
       }
     },
     {
+      "id": "src/types/film.ts#FilmPilotSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema1": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "__schema2": {
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "sha256": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "code": {
+            "items": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "recordedAt": {
+            "type": "string"
+          },
+          "render": {
+            "properties": {
+              "durationSec": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "fps": {
+                "exclusiveMinimum": 0,
+                "type": "number"
+              },
+              "height": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "path": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "sha256": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "durationSec",
+              "width",
+              "height",
+              "fps"
+            ],
+            "type": "object"
+          },
+          "report": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "strips": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "userWords": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "userWords",
+          "recordedAt",
+          "render",
+          "code"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "src/types/film.ts#FilmTargetsSchema",
       "schema": {
         "$defs": {
@@ -142368,6 +142698,304 @@
         },
         "required": [
           "leakPatterns"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/line-picture.ts#LineLinkSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          "literal-object",
+          "literal-action",
+          "number-or-document",
+          "state-change",
+          "speaker",
+          "type-only",
+          "metaphor",
+          "mood",
+          "no-line"
+        ],
+        "type": "string"
+      }
+    },
+    {
+      "id": "src/types/line-picture.ts#LinePictureSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "enum": [
+              "product-ui",
+              "third-party-ui",
+              "archival-news",
+              "stock",
+              "staged",
+              "generated",
+              "graphic",
+              "typography",
+              "device-mockup"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "link": {
+            "enum": [
+              "literal-object",
+              "literal-action",
+              "number-or-document",
+              "state-change",
+              "speaker",
+              "type-only",
+              "metaphor",
+              "mood",
+              "no-line"
+            ],
+            "type": "string"
+          },
+          "shows": {
+            "minLength": 3,
+            "type": "string"
+          },
+          "source": {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "shows",
+          "link",
+          "source"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/line-picture.ts#LineToPictureRowSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "basis": {
+            "default": "observed",
+            "enum": [
+              "observed",
+              "measured",
+              "inferred"
+            ],
+            "type": "string"
+          },
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "endSec": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "evidence": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "link": {
+            "enum": [
+              "literal-object",
+              "literal-action",
+              "number-or-document",
+              "state-change",
+              "speaker",
+              "type-only",
+              "metaphor",
+              "mood",
+              "no-line"
+            ],
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "panel": {
+            "type": "string"
+          },
+          "phrase": {
+            "type": "string"
+          },
+          "picture": {
+            "type": "string"
+          },
+          "source": {
+            "default": [],
+            "items": {
+              "enum": [
+                "product-ui",
+                "third-party-ui",
+                "archival-news",
+                "stock",
+                "staged",
+                "generated",
+                "graphic",
+                "typography",
+                "device-mockup"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "startSec": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "startSec",
+          "endSec",
+          "phrase",
+          "picture",
+          "link"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/line-picture.ts#PictureSourceSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          "product-ui",
+          "third-party-ui",
+          "archival-news",
+          "stock",
+          "staged",
+          "generated",
+          "graphic",
+          "typography",
+          "device-mockup"
+        ],
+        "type": "string"
+      }
+    },
+    {
+      "id": "src/types/line-picture.ts#ReferenceLineToPictureSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "properties": {
+              "basis": {
+                "default": "observed",
+                "enum": [
+                  "observed",
+                  "measured",
+                  "inferred"
+                ],
+                "type": "string"
+              },
+              "confidence": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "endSec": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "evidence": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "link": {
+                "enum": [
+                  "literal-object",
+                  "literal-action",
+                  "number-or-document",
+                  "state-change",
+                  "speaker",
+                  "type-only",
+                  "metaphor",
+                  "mood",
+                  "no-line"
+                ],
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "panel": {
+                "type": "string"
+              },
+              "phrase": {
+                "type": "string"
+              },
+              "picture": {
+                "type": "string"
+              },
+              "source": {
+                "default": [],
+                "items": {
+                  "enum": [
+                    "product-ui",
+                    "third-party-ui",
+                    "archival-news",
+                    "stock",
+                    "staged",
+                    "generated",
+                    "graphic",
+                    "typography",
+                    "device-mockup"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "startSec": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "startSec",
+              "endSec",
+              "phrase",
+              "picture",
+              "link"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "claimToStateChange": {
+            "type": "string"
+          },
+          "nonLiteralPlacement": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "typeVersusPicture": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rows"
         ],
         "type": "object"
       }
@@ -154110,11 +154738,28 @@
           "__schema0": {
             "pattern": "^[a-zA-Z0-9_-]{1,128}$",
             "type": "string"
+          },
+          "__schema1": {
+            "enum": [
+              "product-ui",
+              "third-party-ui",
+              "archival-news",
+              "stock",
+              "staged",
+              "generated",
+              "graphic",
+              "typography",
+              "device-mockup"
+            ],
+            "type": "string"
           }
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {
           "attentionDevice": {
+            "type": "string"
+          },
+          "claim": {
             "type": "string"
           },
           "durationSec": {
@@ -154138,6 +154783,66 @@
           },
           "lineId": {
             "$ref": "#/$defs/__schema0"
+          },
+          "onScreen": {
+            "items": {
+              "additionalProperties": {},
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "picture": {
+            "anyOf": [
+              {
+                "properties": {
+                  "link": {
+                    "enum": [
+                      "literal-object",
+                      "literal-action",
+                      "number-or-document",
+                      "state-change",
+                      "speaker",
+                      "type-only",
+                      "metaphor",
+                      "mood",
+                      "no-line"
+                    ],
+                    "type": "string"
+                  },
+                  "shows": {
+                    "minLength": 3,
+                    "type": "string"
+                  },
+                  "source": {
+                    "items": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "shows",
+                  "link",
+                  "source"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "string"
+              }
+            ]
           },
           "speakerId": {
             "$ref": "#/$defs/__schema0"
@@ -154193,6 +154898,9 @@
                 "attentionDevice": {
                   "type": "string"
                 },
+                "claim": {
+                  "type": "string"
+                },
                 "durationSec": {
                   "exclusiveMinimum": 0,
                   "type": "number"
@@ -154215,6 +154923,66 @@
                 "lineId": {
                   "$ref": "#/$defs/__schema4"
                 },
+                "onScreen": {
+                  "items": {
+                    "additionalProperties": {},
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "picture": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "link": {
+                          "enum": [
+                            "literal-object",
+                            "literal-action",
+                            "number-or-document",
+                            "state-change",
+                            "speaker",
+                            "type-only",
+                            "metaphor",
+                            "mood",
+                            "no-line"
+                          ],
+                          "type": "string"
+                        },
+                        "shows": {
+                          "minLength": 3,
+                          "type": "string"
+                        },
+                        "source": {
+                          "items": {
+                            "$ref": "#/$defs/__schema15"
+                          },
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "shows",
+                        "link",
+                        "source"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
                 "speakerId": {
                   "$ref": "#/$defs/__schema4"
                 },
@@ -154233,13 +155001,27 @@
             "type": "array"
           },
           "__schema15": {
+            "enum": [
+              "product-ui",
+              "third-party-ui",
+              "archival-news",
+              "stock",
+              "staged",
+              "generated",
+              "graphic",
+              "typography",
+              "device-mockup"
+            ],
+            "type": "string"
+          },
+          "__schema16": {
             "items": {
-              "$ref": "#/$defs/__schema16"
+              "$ref": "#/$defs/__schema17"
             },
             "maxItems": 500,
             "type": "array"
           },
-          "__schema16": {
+          "__schema17": {
             "additionalProperties": false,
             "properties": {
               "language": {
@@ -154275,14 +155057,14 @@
             ],
             "type": "object"
           },
-          "__schema17": {
+          "__schema18": {
             "default": [],
             "items": {
               "type": "string"
             },
             "type": "array"
           },
-          "__schema18": {
+          "__schema19": {
             "type": "string"
           },
           "__schema2": {
@@ -154356,7 +155138,7 @@
             "$ref": "#/$defs/__schema14"
           },
           "dialogue": {
-            "$ref": "#/$defs/__schema15"
+            "$ref": "#/$defs/__schema16"
           },
           "language": {
             "$ref": "#/$defs/__schema13"
@@ -154365,10 +155147,10 @@
             "$ref": "#/$defs/__schema0"
           },
           "signOff": {
-            "$ref": "#/$defs/__schema18"
+            "$ref": "#/$defs/__schema19"
           },
           "themes": {
-            "$ref": "#/$defs/__schema17"
+            "$ref": "#/$defs/__schema18"
           },
           "voiceRef": {
             "$ref": "#/$defs/__schema1"
@@ -168681,6 +169463,238 @@
       }
     },
     {
+      "id": "src/types/reference.ts#FinishChromaSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "blue": {
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "type": "object"
+          },
+          "edgeStrength": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "jitterPx": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "offsetPx": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "red": {
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "red",
+          "blue",
+          "offsetPx",
+          "jitterPx",
+          "edgeStrength"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/reference.ts#FinishFlickerSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "alternating": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "colour": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "luma": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "steps": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "luma",
+          "colour",
+          "alternating",
+          "steps"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/reference.ts#FinishNoiseSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "flatBlocks": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "clean",
+              "animated grain",
+              "static texture",
+              "mixed"
+            ],
+            "type": "string"
+          },
+          "spatial": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "temporal": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "spatial",
+          "temporal",
+          "kind",
+          "flatBlocks"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/reference.ts#FinishRecipeSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "estimate": {
+            "default": true,
+            "type": "boolean"
+          },
+          "props": {
+            "additionalProperties": {
+              "type": [
+                "number",
+                "string",
+                "boolean"
+              ]
+            },
+            "default": {},
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "use": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "use",
+          "why"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/reference.ts#FinishToneSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "clippedShare": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "contrast": {
+            "type": "number"
+          },
+          "cornerToCentre": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "crushedShare": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "lumaPercentiles": {
+            "items": false,
+            "maxItems": 5,
+            "minItems": 5,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "saturation": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "sharpness": {
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "lumaPercentiles",
+          "contrast",
+          "crushedShare",
+          "clippedShare",
+          "saturation",
+          "cornerToCentre",
+          "sharpness"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "src/types/reference.ts#FittedEaseSchema",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -169846,6 +170860,91 @@
           "__schema10": {
             "type": "string"
           },
+          "__schema11": {
+            "properties": {
+              "basis": {
+                "default": "observed",
+                "enum": [
+                  "observed",
+                  "measured",
+                  "inferred"
+                ],
+                "type": "string"
+              },
+              "confidence": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "endSec": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "evidence": {
+                "default": [],
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "link": {
+                "enum": [
+                  "literal-object",
+                  "literal-action",
+                  "number-or-document",
+                  "state-change",
+                  "speaker",
+                  "type-only",
+                  "metaphor",
+                  "mood",
+                  "no-line"
+                ],
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "panel": {
+                "type": "string"
+              },
+              "phrase": {
+                "type": "string"
+              },
+              "picture": {
+                "type": "string"
+              },
+              "source": {
+                "default": [],
+                "items": {
+                  "enum": [
+                    "product-ui",
+                    "third-party-ui",
+                    "archival-news",
+                    "stock",
+                    "staged",
+                    "generated",
+                    "graphic",
+                    "typography",
+                    "device-mockup"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "startSec": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "startSec",
+              "endSec",
+              "phrase",
+              "picture",
+              "link"
+            ],
+            "type": "object"
+          },
           "__schema2": {
             "properties": {
               "endSec": {
@@ -169966,6 +171065,33 @@
               "type": "object"
             },
             "type": "array"
+          },
+          "lineToPicture": {
+            "properties": {
+              "claimToStateChange": {
+                "type": "string"
+              },
+              "nonLiteralPlacement": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "rows": {
+                "items": {
+                  "$ref": "#/$defs/__schema11"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "typeVersusPicture": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "rows"
+            ],
+            "type": "object"
           },
           "referenceId": {
             "pattern": "^[a-z0-9][a-z0-9-]*$",
@@ -170141,6 +171267,413 @@
           "schemaVersion",
           "referenceId",
           "rhythm",
+          "shots"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/reference.ts#ReferenceFinishSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "properties": {
+              "clippedShare": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "contrast": {
+                "type": "number"
+              },
+              "cornerToCentre": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "crushedShare": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "lumaPercentiles": {
+                "items": false,
+                "maxItems": 5,
+                "minItems": 5,
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array"
+              },
+              "saturation": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "sharpness": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "lumaPercentiles",
+              "contrast",
+              "crushedShare",
+              "clippedShare",
+              "saturation",
+              "cornerToCentre",
+              "sharpness"
+            ],
+            "type": "object"
+          },
+          "__schema1": {
+            "properties": {
+              "flatBlocks": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "kind": {
+                "enum": [
+                  "clean",
+                  "animated grain",
+                  "static texture",
+                  "mixed"
+                ],
+                "type": "string"
+              },
+              "spatial": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "temporal": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "spatial",
+              "temporal",
+              "kind",
+              "flatBlocks"
+            ],
+            "type": "object"
+          },
+          "__schema2": {
+            "properties": {
+              "blue": {
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "type": "object"
+              },
+              "edgeStrength": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "jitterPx": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "offsetPx": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "red": {
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "red",
+              "blue",
+              "offsetPx",
+              "jitterPx",
+              "edgeStrength"
+            ],
+            "type": "object"
+          },
+          "__schema3": {
+            "properties": {
+              "alternating": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "colour": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "luma": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "steps": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "luma",
+              "colour",
+              "alternating",
+              "steps"
+            ],
+            "type": "object"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "decodedWidth": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "film": {
+            "properties": {
+              "cadence": {
+                "properties": {
+                  "drawingsPerSecond": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "framesPerDrawing": {
+                    "exclusiveMinimum": 0,
+                    "type": "number"
+                  },
+                  "heldShare": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "label": {
+                    "enum": [
+                      "on ones",
+                      "mixed ones and twos",
+                      "on twos",
+                      "on threes"
+                    ],
+                    "type": "string"
+                  },
+                  "movingFrames": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "movingFrames"
+                ],
+                "type": "object"
+              },
+              "chroma": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "flicker": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "flickerShare": {
+                "default": 0,
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "noise": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "noiseKinds": {
+                "additionalProperties": {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "default": {},
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "perShotSpread": {
+                "properties": {
+                  "contrast": {
+                    "type": "number"
+                  },
+                  "medianLuma": {
+                    "type": "number"
+                  },
+                  "saturation": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "medianLuma",
+                  "saturation",
+                  "contrast"
+                ],
+                "type": "object"
+              },
+              "staticTextureSpatial": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "tone": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "tone",
+              "perShotSpread"
+            ],
+            "type": "object"
+          },
+          "method": {
+            "type": "string"
+          },
+          "notMeasured": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "recipes": {
+            "default": [],
+            "items": {
+              "properties": {
+                "estimate": {
+                  "default": true,
+                  "type": "boolean"
+                },
+                "props": {
+                  "additionalProperties": {
+                    "type": [
+                      "number",
+                      "string",
+                      "boolean"
+                    ]
+                  },
+                  "default": {},
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "use": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "use",
+                "why"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "referenceId": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "type": "string"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "shots": {
+            "items": {
+              "properties": {
+                "chroma": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "flicker": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "noise": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "shotId": {
+                  "type": "string"
+                },
+                "tone": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              "required": [
+                "shotId"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "sourceWidth": {
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "status": {
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "engine": {
+                "type": "string"
+              },
+              "fix": {
+                "type": "string"
+              },
+              "unavailableReason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "available"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "referenceId",
+          "method",
+          "decodedWidth",
+          "sourceWidth",
+          "film",
           "shots"
         ],
         "type": "object"
@@ -190657,6 +192190,9 @@
                 "attentionDevice": {
                   "type": "string"
                 },
+                "claim": {
+                  "type": "string"
+                },
                 "durationSec": {
                   "exclusiveMinimum": 0,
                   "type": "number"
@@ -190679,6 +192215,66 @@
                 "lineId": {
                   "$ref": "#/$defs/__schema4"
                 },
+                "onScreen": {
+                  "items": {
+                    "additionalProperties": {},
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "picture": {
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "link": {
+                          "enum": [
+                            "literal-object",
+                            "literal-action",
+                            "number-or-document",
+                            "state-change",
+                            "speaker",
+                            "type-only",
+                            "metaphor",
+                            "mood",
+                            "no-line"
+                          ],
+                          "type": "string"
+                        },
+                        "shows": {
+                          "minLength": 3,
+                          "type": "string"
+                        },
+                        "source": {
+                          "items": {
+                            "$ref": "#/$defs/__schema15"
+                          },
+                          "minItems": 1,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "shows",
+                        "link",
+                        "source"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
                 "speakerId": {
                   "$ref": "#/$defs/__schema4"
                 },
@@ -190697,13 +192293,27 @@
             "type": "array"
           },
           "__schema15": {
+            "enum": [
+              "product-ui",
+              "third-party-ui",
+              "archival-news",
+              "stock",
+              "staged",
+              "generated",
+              "graphic",
+              "typography",
+              "device-mockup"
+            ],
+            "type": "string"
+          },
+          "__schema16": {
             "items": {
-              "$ref": "#/$defs/__schema16"
+              "$ref": "#/$defs/__schema17"
             },
             "maxItems": 500,
             "type": "array"
           },
-          "__schema16": {
+          "__schema17": {
             "additionalProperties": false,
             "properties": {
               "language": {
@@ -190739,14 +192349,14 @@
             ],
             "type": "object"
           },
-          "__schema17": {
+          "__schema18": {
             "default": [],
             "items": {
               "type": "string"
             },
             "type": "array"
           },
-          "__schema18": {
+          "__schema19": {
             "type": "string"
           },
           "__schema2": {
@@ -190880,7 +192490,7 @@
                 "$ref": "#/$defs/__schema14"
               },
               "dialogue": {
-                "$ref": "#/$defs/__schema15"
+                "$ref": "#/$defs/__schema16"
               },
               "language": {
                 "$ref": "#/$defs/__schema13"
@@ -190889,10 +192499,10 @@
                 "$ref": "#/$defs/__schema0"
               },
               "signOff": {
-                "$ref": "#/$defs/__schema18"
+                "$ref": "#/$defs/__schema19"
               },
               "themes": {
-                "$ref": "#/$defs/__schema17"
+                "$ref": "#/$defs/__schema18"
               },
               "voiceRef": {
                 "$ref": "#/$defs/__schema1"
@@ -191237,6 +192847,31 @@
               "openingFrame": {
                 "type": "string"
               },
+              "origin": {
+                "properties": {
+                  "by": {
+                    "const": "user",
+                    "type": "string"
+                  },
+                  "evidence": {
+                    "items": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "quote": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "by",
+                  "quote",
+                  "evidence"
+                ],
+                "type": "object"
+              },
               "premise": {
                 "type": "string"
               },
@@ -191353,6 +192988,10 @@
               "whyWatch"
             ],
             "type": "object"
+          },
+          "__schema1": {
+            "minLength": 1,
+            "type": "string"
           }
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
