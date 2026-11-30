@@ -27,6 +27,14 @@ export const StepLeaseSchema = z.object({
   paidWhen: z.enum(["budget-ceiling"]).optional(),
   /** Hash of the chain's receipts, approvals and skips (film) or goals and playbook binding (footage) at issue. */
   chainHash: z.string().regex(/^[a-f0-9]{64}$/),
+  /**
+   * Film: hash of the leased step's own receipt, approval and skip at issue. While it is unchanged and the step is
+   * still open, a lease made stale by another step's seal is refreshed in place (docs/step-lease.md).
+   */
+  stepRecords: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
   issuedAt: z.string(),
   expiresAt: z.string(),
   /** The command that wrote it. */

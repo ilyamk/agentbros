@@ -15,7 +15,9 @@ import { userWordsProblem } from "../cli/user-words";
 import { autonomousPolicy, musicRecordCommand, policyBasis, POLICY_ANSWER_PREFIX } from "./autonomy";
 import { currentPolicy } from "../autonomy/policy";
 import { ledgerLines, readDecisions, revokedDecisionIds } from "./decisions";
-import { guardCheck, raiseCommand, stopping, type CrossedLimit, type GuardCheck } from "./guard";
+import { guardCheck, paidInFlight, raiseCommand, stopping, type CrossedLimit, type GuardCheck } from "./guard";
+import { COMMAND_REGISTRY } from "../cli/commands";
+import { aliasesIn } from "../step-lease/lease";
 import { bestFilmVersion, critiqueTotal } from "./versions";
 import { repeatedAspects, revisionSince, settleOpenFeedback } from "../feedback/store";
 import { SAFE_ZONE_PROFILES } from "../sensors/text-checks";
@@ -1045,6 +1047,15 @@ function approvedBy(project: FilmProject, stepId: string, outputs: Record<string
   };
 }
 
+/**
+ * What a gate's approval binds: the step's outputs, or, for a self-sealing critic step with no outputs of its own
+ * (critic), its inputs: the exact film and measurement the critic judged. An approval bound to `{}` matches nothing.
+ */
+export const gateArtefacts = (
+  step: Pick<ChainStep, "selfSealing" | "critic">,
+  state: Pick<StepState, "inputs" | "outputs">,
+): Record<string, string> => (step.selfSealing && step.critic ? state.inputs : state.outputs);
+
 const proxyNote = (approval: ApprovedBy) =>
   approval.by === "proxy"
     ? `Passed by a benchmark proxy, not by the user${approval.reason ? `: ${approval.reason}` : ""}.`
@@ -1220,6 +1231,23 @@ function evaluateReview(
   return { gate: { ...base, action: "fix", why: outcome.why } };
 }
 
+/**
+ * Files that moved from one step's receipt to another's: an older receipt that still hashes one is read without it
+ * when the step no longer declares it (sound-cues.json moved from build to sound on 2026-11-27). Nothing else is dropped.
+ */
+const MOVED_FILES = [SOUND_CUES] as const;
+
+function declaredOnly(step: ChainStep, tokens: Tokens, receipt: Receipt): Receipt {
+  const moved = MOVED_FILES.flatMap((template) => {
+    const file = fill(template, tokens);
+    return file && ![...step.inputs, ...step.outputs].some((item) => item.path === template) ? [file] : [];
+  });
+  if (!moved.length) return receipt;
+  const keep = (hashes: Record<string, string>) =>
+    Object.fromEntries(Object.entries(hashes).filter(([file]) => !moved.includes(file)));
+  return { ...receipt, inputs: keep(receipt.inputs), outputs: keep(receipt.outputs) };
+}
+
 type Routing = { type: FilmType; secondary?: FilmType; absent: Set<string> };
 
 function evaluate(
@@ -1279,6 +1307,16 @@ function evaluate(
     if (step.critic) {
       const { gate, invalid } = evaluateCritic(project, step, tokens);
       if (invalid) return { ...base, status: "invalid", reasons: [invalid] };
+      // The user's go-on past the critic counts only at the critic's ask, and only for the film and measurement judged.
+      const goOn = gate?.action === "ask" ? approvedBy(project, step.id, gateArtefacts(step, base)) : undefined;
+      if (goOn)
+        return {
+          ...base,
+          status: "done",
+          critic: gate,
+          reasons: [proxyNote(goOn) ?? "The user decided to go on with this exact film, past the critic."],
+          ...(goOn.by !== "user" ? { proxied: true } : {}),
+        };
       return gate?.action === "closed"
         ? { ...base, status: "done", critic: gate, reasons: [gate.why] }
         : { ...base, status: "awaiting-gate", critic: gate!, reasons: [gate!.why] };
@@ -1333,14 +1371,14 @@ function evaluate(
     }
   }
 
-  const receipt = readReceipt(project, step.id);
-  if (!present.length && !receipt)
+  const sealed = readReceipt(project, step.id);
+  if (!present.length && !sealed)
     return {
       ...base,
       status: blocked ? "blocked" : "ready",
       reasons: blocked ? blockedReasons : ["Nothing has been produced yet."],
     };
-  if (receipt && base.openUpstream.length)
+  if (sealed && base.openUpstream.length)
     return {
       ...base,
       status: "stale",
@@ -1368,14 +1406,16 @@ function evaluate(
     promo: isPromo(project, tokens),
     advisories: [],
     step: step.id,
-    sealed: Boolean(receipt),
+    sealed: Boolean(sealed),
   };
   const failures = step.done.checks.flatMap((check) => DONE_CHECKS[check](context));
   if (context.advisories!.length) base.advisories = context.advisories;
   if (failures.length) return { ...base, status: "failing", reasons: failures };
 
-  if (!receipt)
-    return { ...base, status: "unsealed", reasons: ["Outputs are valid; film:done has not recorded them."] };
+  if (!sealed) return { ...base, status: "unsealed", reasons: ["Outputs are valid; film:done has not recorded them."] };
+  // A receipt written before a file left this step's declared inputs or outputs (sound-cues.json moved from build to
+  // sound) is read without that file: it is no longer this step's to bind, and its new owner seals it.
+  const receipt = declaredOnly(step, tokens, sealed);
   const inputsSame = sameHashes(receipt.inputs, base.inputs);
   const outputsSame = sameHashes(receipt.outputs, base.outputs);
   if (!outputsSame)
@@ -1586,11 +1626,7 @@ export function nextAction(project: FilmProject): NextAction {
  * best kept version, what is unresolved and the spend, with the command that raises the limit on the user's words.
  * Round limits stop only a dispatch; re-entries, active hours and spend stop everything. Silent while nothing is crossed.
  */
-export function guardStop(
-  project: FilmProject,
-  decided: Pick<NextAction, "action" | "step">,
-  check?: GuardCheck,
-): NextAction | undefined {
+export function guardStop(project: FilmProject, decided: NextAction, check?: GuardCheck): NextAction | undefined {
   let guard: GuardCheck;
   try {
     guard = check ?? guardCheck(project.projectDir);
@@ -1603,6 +1639,8 @@ export function guardStop(
   }
   const crossed = stopping(guard, decided.action);
   if (!crossed.length) return undefined;
+  const finishing = finishingPastHours(project, decided, crossed);
+  if (finishing) return { ...decided, advisories: [...(decided.advisories ?? []), finishing] };
   const best = bestFilmVersion(project);
   const measure = parsed(project, baseTokens(project), MEASURE, ARTEFACT_SCHEMAS["film-measure"]);
   const failingLegs =
@@ -1649,6 +1687,36 @@ export function guardStop(
     },
     raise: crossed.map((limit) => raiseCommand(project.id, limit)),
   };
+}
+
+/** Steps that only render and measure a film already built and mixed. */
+const FINISHING_STEPS: readonly string[] = ["measure", "replica-compare"];
+
+/**
+ * The one exception to the active-hours limit: rendering and measuring a film that is already built and mixed, when
+ * nothing paid runs. It holds only when active hours is the sole limit that stops, the action runs (never a
+ * dispatch: a fixer or a critic after it still stops), the step is measure or replica-compare with every upstream
+ * step closed, every command is registered with no spend, and no paid job is reserved or in flight. Returns the
+ * note for the user, or undefined when the stop stands.
+ */
+export function finishingPastHours(
+  project: FilmProject,
+  decided: Pick<NextAction, "action" | "step" | "commands">,
+  crossed: readonly CrossedLimit[],
+): string | undefined {
+  if (!crossed.length || crossed.some((limit) => limit.name !== "maxActiveHours")) return undefined;
+  if (decided.action !== "run" || !decided.step || !FINISHING_STEPS.includes(decided.step)) return undefined;
+  const aliases = (decided.commands ?? []).flatMap(aliasesIn);
+  if (!aliases.length) return undefined;
+  const free = aliases.every((alias) => {
+    const entries = COMMAND_REGISTRY.filter((entry) => entry.alias === alias);
+    return entries.length > 0 && entries.every((entry) => entry.paid === "none");
+  });
+  if (!free || paidInFlight(project.projectDir)) return undefined;
+  const state = deriveChain(project).steps.find((item) => item.id === decided.step);
+  if (!state || state.openUpstream.length || state.missingInputs.length) return undefined;
+  const hours = crossed[0]!;
+  return `The active-hours limit is reached (${hours.used}/${hours.max}), but this step only renders and measures the film already built and mixed, with nothing paid, so it finishes; the next dispatch stops and the user decides (${raiseCommand(project.id, hours)}).`;
 }
 
 /** Steps whose question is a pick among options rather than a yes or no on one artefact. */
@@ -2091,9 +2159,10 @@ export function approveStep(
   const notWords = proxy ? undefined : userWordsProblem(answer, { hints: approvalHints(step) });
   if (notWords) throw new ChainRefusal(`An approval needs the user's own words, verbatim: ${notWords}.`);
   const state = stepState(project, stepId);
+  const artefacts = gateArtefacts(step, state);
   if (
     expectedOutputs &&
-    JSON.stringify(Object.entries(expectedOutputs).sort()) !== JSON.stringify(Object.entries(state.outputs).sort())
+    JSON.stringify(Object.entries(expectedOutputs).sort()) !== JSON.stringify(Object.entries(artefacts).sort())
   )
     throw new ChainRefusal("Campaign approval artefacts changed; review a new package.");
   if (decisionId) {
@@ -2102,14 +2171,18 @@ export function approveStep(
       if (
         existing.answer !== answer.trim() ||
         existing.at !== at ||
-        !sameHashes(existing.artefacts, state.outputs) ||
+        !sameHashes(existing.artefacts, artefacts) ||
         existing.proxy
       )
         throw new ChainRefusal("Decision ID is bound to another approval.");
       return existing;
     }
   }
-  if (step.gate === "critic" && state.status === "awaiting-gate" && state.critic?.action !== "ask")
+  if (
+    step.gate === "critic" &&
+    (state.status === "awaiting-gate" || (step.selfSealing && state.status === "done")) &&
+    state.critic?.action !== "ask"
+  )
     throw new ChainRefusal(`Step ${stepId} is with its critic, not the user: ${state.reasons.join(" ")}`);
   if (state.status !== "awaiting-gate" && state.status !== "done")
     throw new ChainRefusal(
@@ -2119,10 +2192,12 @@ export function approveStep(
     throw new ChainRefusal(`Step ${stepId} has no decision to approve yet: ${state.reasons.join(" ")}`);
   if (proxy?.kind === "policy" && (state.status !== "awaiting-gate" || step.gate !== "user"))
     throw new ChainRefusal(`Step ${stepId} has no open user gate for the policy to pass.`);
+  if (step.selfSealing && step.critic && !Object.keys(artefacts).length)
+    throw new ChainRefusal(`Step ${stepId} has no judged film to bind the go-on to: ${state.reasons.join(" ")}`);
   const event = {
     answer: answer.trim(),
     at,
-    artefacts: state.outputs,
+    artefacts,
     ...(proxy ? { proxy: PROXY_KINDS[proxy.kind], reason: proxy.reason.trim() } : {}),
     ...(decisionId ? { decisionId } : {}),
     ...(proxy ? {} : wordsChannel()),

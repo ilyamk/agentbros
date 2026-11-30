@@ -317,6 +317,29 @@ export function chainHash(projectDir, route) {
   return sha256(`${route}\n${lines.join("\n")}`);
 }
 
+/** Port of stepRecordsHash (src/lib/step-lease/lease.ts). */
+export function stepRecordsHash(projectDir, step) {
+  const pipeline = path.join(projectDir, "pipeline");
+  const lines = ["chain", "approvals", "skips"].map((dir) => {
+    const file = path.join(pipeline, dir, `${step}.json`);
+    return `${dir}\0${existsSync(file) ? sha256(readFileSync(file)) : "-"}`;
+  });
+  return sha256(`${step}\n${lines.join("\n")}`);
+}
+
+/** Port of refreshable: runScript may refresh this stale lease (it also checks the step is open), so the hook defers. */
+const refreshable = (projectDir, lease) =>
+  lease.route === "film" &&
+  typeof lease.stepRecords === "string" &&
+  lease.stepRecords === stepRecordsHash(projectDir, lease.step);
+
+/** Port of refreshCommand (src/lib/step-lease/lease.ts). */
+function refreshCommand(lease) {
+  if (lease.route === "film" && lease.issuedBy === "film:brief")
+    return `run \`pnpm film:brief --project ${lease.project} --step ${lease.step}${lease.role === "owner" ? "" : ` --role ${lease.role}`}\` again for a fresh one (a new round if the step's inputs changed), or ask the orchestrator to run \`pnpm film:next --project ${lease.project}\``;
+  return `run \`pnpm ${lease.route === "film" ? "film:next" : "footage:next"} --project ${lease.project}\` for a fresh one`;
+}
+
 /** Port of autonomousPolicy: the revision in force is autonomous (an unreadable or odd policy is not). */
 function autonomousPolicy(projectDir) {
   const policy = readJson(path.join(projectDir, "pipeline/policy.json"));
@@ -429,8 +452,8 @@ export function leaseRefusal(projectDir, call, { env = process.env, now = new Da
   const reason =
     now.getTime() >= Date.parse(lease.expiresAt)
       ? `the lease for step ${lease.step} expired at ${lease.expiresAt}`
-      : chainHash(projectDir, lease.route) !== lease.chainHash
-        ? `the chain changed since the lease for step ${lease.step} was issued (a step was sealed, approved or skipped)`
+      : chainHash(projectDir, lease.route) !== lease.chainHash && !refreshable(projectDir, lease)
+        ? `the chain changed since the lease for step ${lease.step} was issued (a step was sealed, approved or skipped) and the lease could not be refreshed; ${refreshCommand(lease)}`
         : !allowed
           ? `\`pnpm ${alias}\` is not a tool of step ${lease.step}`
           : undefined;
