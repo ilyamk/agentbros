@@ -54,6 +54,7 @@ export function routeContext(project: FilmProject): RouteContext & { enabled: Se
   return {
     type: chain.filmType,
     ...(chain.secondaryFilmType ? { secondary: chain.secondaryFilmType } : {}),
+    voiced: chain.voiced,
     silence: decision.success && decision.data.route === "silence",
     enabled: new Set(chain.steps.filter((state) => state.status !== "skipped").map((state) => state.id)),
   };

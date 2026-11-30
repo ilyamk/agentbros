@@ -75,6 +75,25 @@ export function judgedCutTimes(shots: ReferenceShots, edit: Pick<ReferenceEdit, 
     .map((shot) => shot.startSec);
 }
 
+/** A reference's judged pace: cuts a minute and median shot after the analyst's corrections. */
+export function referencePace(
+  shots: ReferenceShots,
+  edit: Pick<ReferenceEdit, "corrections"> | undefined,
+): { cutsPerMinute: number; medianShotSec: number; shots: number } | undefined {
+  const corrected = correctedShots(shots, edit);
+  if (corrected.length < 2) return undefined;
+  const durationSec = corrected.at(-1)!.endSec - corrected[0]!.startSec;
+  if (durationSec <= 0) return undefined;
+  const lengths = corrected.map((shot) => shot.endSec - shot.startSec).sort((a, b) => a - b);
+  const middle = Math.floor(lengths.length / 2);
+  const medianShotSec = lengths.length % 2 ? lengths[middle]! : (lengths[middle - 1]! + lengths[middle]!) / 2;
+  return {
+    cutsPerMinute: round(((corrected.length - 1) / durationSec) * 60, 1),
+    medianShotSec: round(medianShotSec, 2),
+    shots: corrected.length,
+  };
+}
+
 export function boundariesFromShots(shots: ReferenceShots): FilmBoundary[] {
   return shots.shots.slice(1).map((shot) => ({
     timeSec: shot.startSec,

@@ -21,13 +21,14 @@ Inputs (from your brief): `brief.json` (`bespoke.voiceNeeded`), `strategy.json` 
 4. **Words per screen** follow `plan:check`'s floor: ≤ 2 words need 0.8 s settled, more 0.3 s a word, Cyrillic × 1.25, plus ~0.3 s entrance. `creative:pool` measures every `read` line against it, and an overrun caps your reading score at 2.
 5. **Screen vs voice.** On-screen copy by default; voice only if `bespoke.voiceNeeded`, then `text` is spoken and `onScreen` shown, in low-density sections, never under a drop.
 6. **Write the lines**, true of this product only, each claim tracing to a `working` truth claim. One message, said once. A figure of the agent's time is the claim's `measuredTime.activeSec`, never its span.
+   6a. **Give every line its picture** `{shows, link, source}` ([line to picture](../../docs/line-picture.md)): `shows` is an action or object, never a mood. Concrete words get a literal picture or the product changing state; abstract words become large type; mood or metaphor only between proofs. A line nothing can show is rewritten or set as type. `film:done` fails a variant under half shown.
 7. **Check:** beats sum ≤ track `durationSec`, each fits its section, silences hold no words.
 
 ### Output
 
 Your brief's path, `pipeline/scripts/<v>.json`: `{ schemaVersion: 1, variant, round, hookLine, density, script, musicMap, markdown }`.
 
-- `script` (`ScriptSchema`): `narratorVoice` (`custom` with no voice), `voiceoverEnabled`, `language`, `beats[]` {`id`, `kind`, `text`, `durationSec`}, plus per-beat `onScreen[]` {`text`, `kind`: `read`|`texture`}, `claim` (truth claim or `none`), `picture`.
+- `script` (`ScriptSchema`): `narratorVoice` (`custom` with no voice), `voiceoverEnabled`, `language`, `beats[]` {`id`, `kind`, `text`, `durationSec`}, plus per-beat `onScreen[]` {`text`, `kind`: `read`|`texture`}, `claim` (truth claim or `none`), `picture` {`shows`, `link`, `source`}.
 - `musicMap` unless silence: `{ schemaVersion: 1, beats: [{ beatId, sectionIndex, startSec, endSec, why }] }`, every beat, `sectionIndex` zero-based.
 - `markdown`: for the user, in their language: time, section, what we see, the line or "no words"; words per screen; what you could not judge unheard.
 

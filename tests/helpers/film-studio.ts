@@ -227,6 +227,12 @@ type Film = { dir: string; seal: (id: string) => unknown; approve: (id: string) 
 
 /** Strategy approved, teams written, pool reviewed and passing, concept picked with boards, approved. */
 export function toConceptApproved(film: Film, projectId: string) {
+  toConceptAwaiting(film, projectId);
+  film.approve("concept");
+}
+
+/** Strategy approved, ideas pooled, reviewed and picked, boards rendered: the concept waits for the user. */
+export function toConceptAwaiting(film: Film, projectId: string) {
   writeStrategy(film.dir);
   film.seal("strategy");
   film.approve("strategy");
@@ -240,7 +246,6 @@ export function toConceptApproved(film: Film, projectId: string) {
   pickIdeas(film.dir);
   writeBoards(film.dir);
   film.seal("concept");
-  film.approve("concept");
 }
 
 /** Variants written, pooled, reviewed and passing, the winner picked. Leaves the script step for the caller to seal and approve. */

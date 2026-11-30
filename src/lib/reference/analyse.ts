@@ -15,6 +15,7 @@ import { sampleFilm } from "./align";
 import { analyseAudio } from "./audio";
 import { readAnalysisMedia, readLayer, referenceDirectory, writeLayer } from "./library";
 import { shotColour } from "./look";
+import { measureFinish } from "./finish";
 import { analyseMotion } from "./motion";
 import { analyseShots } from "./shots";
 import { readSpeechText } from "./speech-text";
@@ -29,6 +30,7 @@ export const ANALYSIS_LAYERS = [
   "audio",
   "audiomap",
   "motion",
+  "finish",
   "sync",
   "visuals",
 ] as const;
@@ -211,6 +213,20 @@ export async function analyseReference(request: {
         },
       };
       writeLayer(directory, "speech-text.json", speechText);
+    }
+  }
+  if (wanted.has("finish")) {
+    emitProgress("Measuring the finish: tone, noise and texture, colour fringes, crispness, vignette");
+    try {
+      const finish = measureFinish({ referenceId, media, info, shots: shots?.shots ?? [], motion });
+      outputs.push(writeLayer(directory, "finish.json", finish));
+      layers.finish = report(finish.status);
+    } catch (error) {
+      layers.finish = {
+        available: false,
+        reason: error instanceof Error ? error.message : String(error),
+        fix: "Check ffmpeg is installed, then rerun ref:analyze --layers finish.",
+      };
     }
   }
   if (wanted.has("sync")) {

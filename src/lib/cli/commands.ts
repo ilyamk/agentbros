@@ -1752,6 +1752,17 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     "Record the user's own words against an artefact's hash; a --proxy benchmark never counts as the user's",
   ),
   c("film:rights", "film-rights.ts", "film", "none", APPROVAL, "A replica's rights gate from the user's own words"),
+  g(
+    "docs/production-chain/reference.md",
+    c(
+      "film:pilot",
+      "film-pilot.ts",
+      "film",
+      "none",
+      { excluded: "records the user's approval of a pilot in their own words; CLI only" },
+      "Record a pilot the user approved as the direction (pipeline/pilot.json): their words, render, code, strips; every maker from the script on reads it",
+    ),
+  ),
   k(
     ["autonomy", "autonomous", "do it yourself", "limits", "guard", "raise limit", "pre-answer", "auto-pass"],
     g(

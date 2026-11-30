@@ -80,7 +80,7 @@ A decision is a waiting user act derived from the project's state: a gate, an id
 
 | Act                                                                                | Command the server runs                                                                                                 |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Approve a gate, choose an idea or script, approve a film quote                     | `film:approve --project P --step S --answer=<words> --expect <hash>` (`--choice <idea>` for an idea)                    |
+| Approve a gate, choose an idea or script, approve a film quote                     | `film:approve --project P --step S --answer=<words> --expect <hash>` (`--choice <idea or script>` for an idea or script, `--adopt <idea.json>` for the user's own)                    |
 | Ask for changes, one more critic round                                             | `feedback --project P --step S --answer=<words> --confirm` (after a render: `feedback --file`, written from the words)  |
 | Skip a skippable step                                                              | `film:done --project P --step S --skip=<words>`                                                                         |
 | Autonomy, budget ceiling                                                           | `film:policy --autonomy … --answer=<words>`, `budget --ceiling-usd … --answer=<words>` (never more than the CLI allows) |

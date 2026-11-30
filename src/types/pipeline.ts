@@ -8,6 +8,7 @@ import {
   VoiceSettingsSchema,
 } from "./elevenlabs";
 import { LeftPanelSchema } from "./video";
+import { LinePictureSchema } from "./line-picture";
 import { FalEndpointRequestSchema, FalOperationRequestSchema } from "./generation";
 
 // --- Stage & status enums ---
@@ -154,6 +155,15 @@ export const ScriptBeatSchema = z.object({
   durationSec: z.number().positive(),
   /** Hook technique used — e.g. "pattern interrupt", "curiosity gap", "contradiction" */
   attentionDevice: z.string().optional(),
+  /** Words shown on screen: `read` copy the viewer reads, `texture` type that is part of the picture. */
+  onScreen: z.array(z.object({ text: z.string(), kind: z.string().optional() }).loose()).optional(),
+  /** The product-truth claim the beat makes, or "none". */
+  claim: z.string().optional(),
+  /**
+   * What the viewer sees while the beat's words run: {shows, link, source} (types/line-picture.ts). Free text is the
+   * legacy form; film checks ask for the typed one.
+   */
+  picture: z.union([LinePictureSchema, z.string()]).optional(),
 });
 
 export type ScriptBeat = z.infer<typeof ScriptBeatSchema>;
