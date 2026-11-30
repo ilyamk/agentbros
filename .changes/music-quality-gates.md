@@ -2,7 +2,7 @@
 category: fix
 bump: patch
 breaking: false
-pr: 0
+pr: 76
 authors: [ilyamk]
 harness: claude-code
 ---
