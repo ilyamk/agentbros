@@ -38,12 +38,12 @@ Last updated: 2026-11-30
 | `playbooks/` | Task playbooks: load, bind a project (`project.ts`), match a request, resolve, validate, tagged lessons, index table | [playbooks](../../playbooks/AGENTS.md) |
 | `memory/` | The user's local memory: store, index, query, consolidate | [memory](../../memory/AGENTS.md), [code](memory/AGENTS.md) |
 | `film/` | Bespoke film chain: steps and rules (`chain.ts`), film-type routes (`routes.ts`), briefs, critic pack, plan check, rubric | [production chain](../../docs/production-chain.md), [film types](../../docs/film-types.md) |
-| `feedback/` | The user's feedback on a watched film, recording or campaign variant: film table `feedback/route.ts`, records `feedback/store.ts`, film `feedback/apply.ts`, footage steps with baselines `feedback/footage.ts`, campaign fix drafts `feedback/campaign.ts`. `cli/user-words.ts` refuses placeholder `--answer`/quotes | [production chain](../../docs/production-chain/feedback.md) |
-| `step-lease/` | Step lease (2026-11-17): issue a step's allow list from the next-step answers (`step-lease/issue.ts`), the shared admission predicate, chain hash, unlocks and violations (`step-lease/lease.ts`, no chain or registry imports), registry mapping for `runScript` and the MCP bridge (`step-lease/guard.ts`) | [step lease](../../docs/step-lease.md) |
+| `feedback/` | The user's feedback on a watched film, recording or campaign variant: film table `feedback/route.ts`, records `feedback/store.ts`, film `apply.ts`, footage steps with baselines `feedback/footage.ts`, campaign fix drafts `feedback/campaign.ts`. `cli/user-words.ts` refuses placeholder `--answer`/quotes | [production chain](../../docs/production-chain/feedback.md) |
+| `step-lease/` | Step lease (2026-11-17): issue a step's allow list from the next-step answers (`issue.ts`), the shared admission predicate, chain hash, unlocks and violations (`lease.ts`, no chain or registry imports), registry mapping for `runScript` and the MCP bridge (`guard.ts`) | [step lease](../../docs/step-lease.md) |
 | `reference/` | Reference films: add, measure, compare, replica checks (`analyse.ts`, `replica.ts`); `corpus.ts`; calibration (`degrade.ts`); `speech-text.ts` (words local, structure tracked), `contribute.ts` | [reference analysis](../../docs/reference-analysis.md) |
 | `library/` | Catalogue (`catalogue.ts`, `library:list`); each film's blocks (`usage.ts`) | [motion library](../../docs/motion-library.md) |
 | `vision/` | Contact sheets, stills and frame reviews (`sheets.ts`, `composition.ts`) | [agent vision](../../docs/agent-vision.md) |
-| `sensors/` | Motion, pixels, text and advisory readability; WCAG flashes; slop and generated-clip motion | [agent vision](../../docs/agent-vision.md) |
+| `sensors/` | Motion, pixels, text and advisory readability; WCAG flashes; slop and generated-clip motion; occlusion, stray blocks (`occlusion.ts`) | [agent vision](../../docs/agent-vision.md) |
 | `capture-app/` | Frame-by-frame capture of a real web app over CDP (`index.ts`) | [app capture](../../docs/capture-app.md) |
 | `hyperframes/` | Hyperframes HTML render (`render.ts`) | [HTML capture](../../docs/html-capture.md) |
 | `apis/` | SFX (`freesound.ts`), Lottie (`lottiefiles.ts`) and the trimmed legacy fal client (`fal.ts`); import each file directly | [legacy routes](../../docs/legacy-generation.md) |
@@ -82,7 +82,7 @@ Last updated: 2026-11-30
 | `campaigns/` | Campaign worlds and localisation | [campaigns](../../docs/campaigns-localization.md) |
 | `verification/` | Lint (`lint.ts`): render rules (determinism, media, `STATIC_PATH`, `CSS_BG_IMAGE`) with `formatFinding` fixes; `--project` lints git-ignored `src/projects/<id>` (findings fail, slop warns) | [verification](../../docs/local-verification.md) |
 
-Task discovery (2026-11-15): `models/fal-task-map.ts` defines ru/en concepts; `findFalEndpointResult` adds honest match metadata, lexical fallback and suggested memory gaps. Specialists suppress generic video/music generation; medium-specific utilities require matching media, and input-driven durations warn instead of filtering. The array API retains no-task browsing. [Guide](../../docs/fal-catalogue.md).
+Task discovery (2026-11-15): `models/fal-task-map.ts` defines ru/en concepts; `findFalEndpointResult` adds honest match metadata, lexical fallback and suggested memory gaps. Specialists suppress generic video/music generation; medium-specific utilities require matching media, and input-driven durations warn instead of filtering. The array API keeps no-task browsing. [Guide](../../docs/fal-catalogue.md).
 
 Console media references follow the media server’s file-type allowlist. Approval hashes retain all bound artefacts (2026-11-18).
 The console document API also previews the pending strategy JSON. Strategy saves use the same project queue as decisions and reseal the strategy through the film engine (2026-11-18).
@@ -135,7 +135,7 @@ Use-case routing (2026-11-15): `models/model-use-cases.json` maps production tas
 
 Slot pricing (2026-11-15): per-slot references supply planning quantities; video-token, character, audio and image-area conversions stay in discovery. Unknowns return quote commands; generation admission is unchanged.
 
-Price comparison (2026-11-15): `models/price-scenarios.json` names per-slot standard quantities; `price-matrix.ts` builds deterministic comparisons and safe linear fallbacks. `fal-historical-pricing.ts` syncs free one-endpoint historical averages, checkpointed at concurrency two; `AGENTBROS_FAL_HISTORICAL_PRICES` isolates reads/writes. Historical typicals only price one-call scenarios, never scaled seconds/characters. Single-model slots may explicitly share a class with `alsoClasses`.
+Price comparison (2026-11-15): `models/price-scenarios.json` names per-slot standard quantities; `price-matrix.ts` builds deterministic comparisons and safe linear fallbacks. `fal-historical-pricing.ts` syncs free one-endpoint historical averages, checkpointed at concurrency two; `AGENTBROS_FAL_HISTORICAL_PRICES` isolates reads/writes. Historical typicals only price one-call scenarios, never scaled seconds/characters. Single-model slots may share a class via `alsoClasses`.
 
 Genjutsu preparation (2026-11-15): `model-preparation/` owns three-mode recipes, immutable derivatives, version-pinned refs, marker prompts, review/rights receipts, admission and lineage. New jobs validate approval before upload or reservation; legacy jobs resume unchanged. Delivery follows transitive provenance and exact input coverage; entity JSON/HTML is snapshot-bound evidence. Dated motion candidates never imply rights. [Recipe](../../docs/higgsfield-prompting.md#prepared-genjutsu-workflow).
 

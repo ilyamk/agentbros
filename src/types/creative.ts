@@ -69,6 +69,12 @@ export const MotionPlanSchema = z.object({
         transitionToNext: z.string().optional(),
         /** What crosses the boundary into the next shot, or "hard-cut: <why>" for a deliberate one. */
         carry: z.string().optional(),
+        /**
+         * How the picture crosses into the next shot: a hard `cut`, a timed `transition`, or a `carry`, continuous motion
+         * through the boundary (a push, a whip, a shape becoming the next shot). edit:plan writes it as the cue's kind, and
+         * film:measure then expects motion with a peak at the cue rather than a cut.
+         */
+        boundaryKind: z.enum(["cut", "transition", "carry"]).optional(),
         /** What moves independently in the shot: background, subject, type, particles. */
         layers: z.array(z.string()).optional(),
         /** Share of the frame the subject fills, 0-1. */

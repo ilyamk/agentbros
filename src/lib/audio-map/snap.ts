@@ -34,8 +34,8 @@ type SheetCue = CueSheet["cues"][number];
 
 export const STRONG_TOLERANCE_SEC = 0.15;
 export const SMALL_TOLERANCE_SEC = 0.1;
-const STRONG_KINDS: readonly CueKind[] = ["cut", "transition", "reveal", "stop"];
-const HARD_KINDS: readonly CueKind[] = ["cut", "transition"];
+const STRONG_KINDS: readonly CueKind[] = ["cut", "transition", "carry", "reveal", "stop"];
+const HARD_KINDS: readonly CueKind[] = ["cut", "transition", "carry"];
 const STRONG_EVENT = 0.5;
 const USABLE_EVENT = 0.3;
 

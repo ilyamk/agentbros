@@ -31066,6 +31066,11 @@
           "type": "string"
         },
         {
+          "name": "motion-plan",
+          "required": false,
+          "type": "string"
+        },
+        {
           "default": 0,
           "name": "offset",
           "required": false,
@@ -33098,12 +33103,22 @@
           "type": "string"
         },
         {
+          "name": "near-still",
+          "required": false,
+          "type": "string"
+        },
+        {
           "name": "no-audio-required",
           "required": false,
           "type": "boolean"
         },
         {
           "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "picture-dip",
           "required": false,
           "type": "string"
         },
@@ -33129,6 +33144,11 @@
         },
         {
           "name": "reference-dir",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "sound-dip",
           "required": false,
           "type": "string"
         },
@@ -35175,6 +35195,47 @@
       ],
       "script": "scripts/job-cancel.ts",
       "section": "generation",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "journal:active",
+      "flags": [
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "default": 300,
+          "name": "idle-gap",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "journal",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/journal-active.ts",
+      "section": "film",
       "spend": "none",
       "unknown": []
     },
@@ -118544,6 +118605,14 @@
                 },
                 "type": "array"
               },
+              "boundaryKind": {
+                "enum": [
+                  "cut",
+                  "transition",
+                  "carry"
+                ],
+                "type": "string"
+              },
               "camera": {
                 "type": "string"
               },
@@ -133911,6 +133980,7 @@
         "enum": [
           "cut",
           "transition",
+          "carry",
           "reveal",
           "hit",
           "stop",
@@ -133976,6 +134046,7 @@
                   "enum": [
                     "cut",
                     "transition",
+                    "carry",
                     "reveal",
                     "hit",
                     "stop",
@@ -134377,6 +134448,12 @@
           "medianShotSec": {
             "$ref": "#/$defs/__schema1"
           },
+          "nearStillShare": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "pictureDipSec": {
+            "$ref": "#/$defs/__schema1"
+          },
           "reason": {
             "type": "string"
           },
@@ -134388,6 +134465,9 @@
             "type": "number"
           },
           "shotLengthVariety": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "soundDipSec": {
             "$ref": "#/$defs/__schema1"
           },
           "source": {
@@ -195979,6 +196059,9 @@
                 "type": "number"
               },
               "media": {
+                "type": "string"
+              },
+              "missingMedia": {
                 "type": "string"
               },
               "name": {

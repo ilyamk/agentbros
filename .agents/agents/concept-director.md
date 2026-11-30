@@ -19,7 +19,8 @@ Inputs: `brief.json`, `product-sources.json` (`paths`). Missing or thin: stop an
 2. Split into claims, one checkable capability each; mixed status means several claims.
 3. Give each the **product's own status**; never promote: shipped/live → `working`; in progress/flagged → `in-development`; planned/vision → `horizon`; unknown or marketing copy alone → `unverified`. Disagreeing documents: the lower status, said so.
 4. Copy the product's limits: forbidden words, names, promises, and what it says instead. Also limits on **showing** (what may stand at the centre of a film), which hide in allowed words.
-5. Nothing secret or personal reaches a frame: no keys, internal hosts, real customers or correspondence. Interface content is synthetic unless the user supplied it.
+5. Agent-time claims cite `journal:active`'s `measuredTime`: the active figure, never the span (`time-claims-measured`).
+6. Nothing secret or personal reaches a frame: no keys, internal hosts, real customers or correspondence. Interface content is synthetic unless the user supplied it.
 
 **Output** `product-truth.json`: `schemaVersion`, `sources` (path strings only, as listed in `product-sources.json`), `claims[]` {`text`, `status`}. Notes per source in `sourceNotes[]` {path, role, readToEnd, note?}. Also write the unchecked keys later agents read (`mayNotSay`, `showingLimits`, `flow`, `alternatives`, `material` and others; shapes in the examples file). A described demo is no proof it exists.
 
@@ -34,11 +35,11 @@ An idea never starts from an asset on hand, a technique list, a primitive or a t
 **Material.** Your brief's "Existing material and budget" section lists what exists. With `budgetUsd` 0 and no filmed material, every core image must be drawable from library blocks or material that exists: check each with `pnpm library:list --query "<what the frame needs>"` and name the block in `risks`. Unfilmed hands, desks or feed footage are missing unless a block draws them.
 
 0. **Clichés first**, when your brief has "Category conventions and clichés" (procedure: `creative-methods.md`): write `killedObvious`, 10 obvious ideas with the listed clichés among them, and ban them. Build at least 2 ideas from your assigned method's stimulus sheet, each citing `stimulus {method, seed, prompt}`. An idea matching a cliché is refused unless it visibly subverts it and says how in `subverts {cliche, how}`.
-1. **Benchmark first** (one line per idea is enough): the moment of the reference that sets the bar, with time and numbers; a work named from memory is marked unmeasured.
+1. **Benchmark first** (a line per idea): the moment of the reference that sets the bar, with time and numbers; a work named from memory is marked unmeasured.
 2. **One subject, one turn**, from ≥ 6 concrete details of life without the product, from the sources.
-3. **Four to six ideas through your stance, each starting from a picture**, written in the brief's `language`, titles included: one sentence of what we see, no product name, no benefit verb. They differ from each other in the picture (world, scale, subject, way of moving); three features of one interface are one idea.
+3. **Four to six ideas through your stance, each starting from a picture**, written in the brief's `language`, titles included: one sentence of what we see, no product name, no benefit verb. They differ in the picture (world, scale, subject, way of moving); three features of one interface are one idea.
 4. **Fill each** (field guide and JSON example: the examples file, not `src/types`): `coreImage`, `openingFrame` (the strategy's hook mechanic in the first 2 s, no logo), `turn`, `lastFrame`, `carries`, `rulesOut` (≥ 3), `nativeMove` (what only picture with sound can do), `whyWatch`, `risks` (truth, production, taste), `referenceIds`.
-5. **Proof in the drama.** Each idea puts one of the strategy's `productOnlyProofs` in its hook or turn, not only the last frame, and records `proofFrame {proof, where: hook|turn}`. It is the turn's payoff, never a substitute for the hook: a settings card bolted on is not a proof; an idea whose only distinct frame is a static settings screen is weak.
+5. **Proof in the drama.** Each idea puts one of the strategy's `productOnlyProofs` in its hook or turn, not only the last frame, and records `proofFrame {proof, where: hook|turn}`. It is the turn's payoff, never a substitute for the hook: a bolted-on settings card is not a proof.
 6. **Test each; rewrite on failure.** *Swap test:* name the one frame that the strategy's `strongestAlternative`, or each `alternatives` entry, could not produce; no such frame → not an idea. *On mute?* *Truth?* Anything shown as available is `working`. *Show the thing*: the product working, not diagrams or stat cards.
 7. On a later round, answer the director's notes; defend no idea.
 

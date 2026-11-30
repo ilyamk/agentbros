@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { planEdit } from "../src/lib/audio-map/edit-plan";
+import { carryFramesOf, planEdit } from "../src/lib/audio-map/edit-plan";
 import { CueDraftSchema, snapCues } from "../src/lib/audio-map/snap";
 import { checkStructure } from "../src/lib/film/plan-check";
 import { AudioMapSchema, type AudioMap } from "../src/types/film";
@@ -212,4 +212,31 @@ test("plan:check's structure leg flags a cut off the form and an ending off the 
     checkStructure(good, structuredMap()).map((finding) => finding.status),
     ["pass", "pass"],
   );
+});
+
+test("edit:plan writes a carry cue only where the motion plan marks the boundary a carry, and edit:snap keeps it", () => {
+  const plain = planEdit({ map: structuredMap(), fps: 30, style: "punchy", audioMapPath: "map.json" });
+  assert.equal(plain.cues.filter((cue) => cue.kind === "carry").length, 0, "never guessed from the music");
+  const motionPlan = {
+    fps: 30,
+    shots: [{ startFrame: 0, boundaryKind: "carry" }, { startFrame: 239, boundaryKind: "cut" }, { startFrame: 479 }],
+  };
+  const carryFrames = carryFramesOf(motionPlan, 30);
+  assert.deepEqual(carryFrames, [239]);
+  const plan = planEdit({ map: structuredMap(), fps: 30, style: "punchy", audioMapPath: "map.json", carryFrames });
+  const carries = plan.cues.filter((cue) => cue.kind === "carry");
+  assert.equal(carries.length, 1);
+  assert.equal(carries[0]!.intentSec, 8);
+  const before = plan.slots.find((slot) => slot.startFrame + slot.durationFrames === 239)!;
+  assert.match(before.transitionToNext!, /^carry:/);
+  for (const cue of plan.cues) CueDraftSchema.parse(cue);
+  const { sheet } = snapCues({
+    drafts: plan.cues,
+    map: structuredMap(),
+    fps: 30,
+    musicOffsetSec: 0,
+    audioMapPath: "map.json",
+  });
+  const snapped = sheet.cues.find((cue) => cue.kind === "carry")!;
+  assert.equal(snapped.frame, 239, "a carry leads its anchor by a frame, like a cut");
 });

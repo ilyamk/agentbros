@@ -96,6 +96,17 @@ test(
   },
 );
 
+test(
+  "product chrome reads zero: a label inside a bezel picture, a fade edge over a list, a dark lane holding bars",
+  { skip, timeout: 120000 },
+  (t) => {
+    const { status, result } = check(workspace(t), "UiChrome");
+    assert.equal(status, 0, JSON.stringify(result));
+    assert.equal(result.metadata.counters.textOccluded, 0);
+    assert.equal(result.metadata.counters.strayBlocks, 0);
+  },
+);
+
 const failures: Array<[composition: string, counter: string, code: string, flags: string[], mention: RegExp]> = [
   ["Overlap", "textOverlap", "TEXT_OVERLAP", [], /First line of text.*Second line of text/],
   ["OffStage", "textOffStage", "TEXT_OFF_STAGE", [], /past the right/],
@@ -112,6 +123,8 @@ const failures: Array<[composition: string, counter: string, code: string, flags
   ["SlopCentred", "textCentredAlways", "TEXT_CENTRED_ALWAYS", [], /centre line/],
   ["SlopEmoji", "emojiText", "EMOJI_TEXT", [], /Launch/],
   ["SlopPalette", "slopPalette", "SLOP_PALETTE", [], /purple-blue gradient|frosted-glass/],
+  ["Occluded", "textOccluded", "TEXT_OCCLUDED", [], /"Lane label".*covered by an opaque <div#card>/],
+  ["StrayBlock", "strayBlocks", "STRAY_BLOCK", [], /near-black <div#stray>/],
 ];
 
 for (const [composition, counter, code, flags, mention] of failures)

@@ -25,6 +25,7 @@ import {
 } from "./pixels";
 import { checkRender, probeRender } from "./render-file";
 import { ReadabilityCheck, readableText } from "./readability";
+import { occlusionOccurrences, strayBlockOccurrences, type DarkBlockRecord, type OcclusionRecord } from "./occlusion";
 import { slopFilmOccurrences, slopFrameOccurrences, type SampledText } from "./slop-signatures";
 import {
   checkText,
@@ -198,6 +199,8 @@ function checkComposition(options: MotionCheckOptions, watchdog: Watchdog, frame
     const raws = new Map<number, Buffer>();
     const usedFonts = new Map<string, PlatformFont[]>();
     const sampledTexts: SampledText[] = [];
+    const occlusions: OcclusionRecord[] = [];
+    const darkBlocks: DarkBlockRecord[] = [];
     const selectedSet = new Set(selected);
     const readability = new ReadabilityCheck({ width, height, fps, durationInFrames });
     let readabilityBackdropFailures = 0;
@@ -229,6 +232,8 @@ function checkComposition(options: MotionCheckOptions, watchdog: Watchdog, frame
       if (selected.includes(frame)) sampledTexts.push({ frame, texts: measurement.texts });
       occurrences.push(...slopFrameOccurrences(frame, measurement));
       occurrences.push(...checkText(frame, measurement.texts, { width, height }, safeZone));
+      for (const occlusion of measurement.occlusions ?? []) occlusions.push({ frame, occlusion });
+      for (const block of measurement.darkBlocks ?? []) darkBlocks.push({ frame, block });
       if (!("fallbackFonts" in skipped))
         for (const item of measurement.texts) {
           const key = [item.text, item.family, item.weight, item.style].join("\0");
@@ -319,6 +324,8 @@ function checkComposition(options: MotionCheckOptions, watchdog: Watchdog, frame
         textOffStage: reason,
         textOutsideRegion: reason,
         textOverlap: reason,
+        textOccluded: reason,
+        strayBlocks: reason,
         fallbackFonts: reason,
         deadFrames: reason,
         simultaneousEntry: reason,
@@ -329,6 +336,8 @@ function checkComposition(options: MotionCheckOptions, watchdog: Watchdog, frame
       });
     }
     occurrences.push(...checkDeadFrames([...pixels.values()], last));
+    occurrences.push(...occlusionOccurrences(occlusions, { width, height }));
+    occurrences.push(...strayBlockOccurrences(darkBlocks));
     occurrences.push(
       ...slopFilmOccurrences(
         sampledTexts.sort((a, b) => a.frame - b.frame),

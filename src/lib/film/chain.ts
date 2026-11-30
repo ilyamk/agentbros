@@ -60,6 +60,15 @@ export const ProductTruthSchema = z.object({
       text: z.string(),
       status: z.enum(["working", "in-development", "horizon", "unverified"]),
       source: z.string().optional(),
+      /** A claim that states agent time cites what was measured (journal:active): active seconds, apart from the span. */
+      measuredTime: z
+        .object({
+          activeSec: z.number().nonnegative(),
+          spanSec: z.number().nonnegative().optional(),
+          source: z.string().min(1),
+          method: z.string().optional(),
+        })
+        .optional(),
     }),
   ),
   publicRule: z.string().optional(),
@@ -191,6 +200,7 @@ export const COMMAND_SCRIPTS = {
   "voiceover:local": "scripts/local-task.ts",
   "speech:local": "scripts/speech-local.ts",
   "narration:check": "scripts/narration-check.ts",
+  "journal:active": "scripts/journal-active.ts",
 } as const;
 export type CommandAlias = keyof typeof COMMAND_SCRIPTS;
 
@@ -236,6 +246,7 @@ export type GateKind = "user" | "critic" | "measure" | "none";
 export type DoneCheckId =
   | "brief-filled"
   | "truth-sourced"
+  | "time-claims-measured"
   | "strategy-filled"
   | "teams-ready"
   | "variants-ready"
@@ -686,11 +697,17 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         schema: "product-truth",
       },
     ],
-    commands: [],
+    commands: [
+      run(
+        "journal:active",
+        "Only when a claim states how long the agent worked: cite its metadata.measuredTime on that claim and state the active figure, never the wall-clock span.",
+        { project: "{id}" },
+      ),
+    ],
     gate: "none",
     done: {
-      rule: "product-truth.json validates; a film about a product lists at least one source and one working claim.",
-      checks: ["truth-sourced"],
+      rule: "product-truth.json validates; a film about a product lists at least one source and one working claim; a claim that states agent time cites its measured active time.",
+      checks: ["truth-sourced", "time-claims-measured"],
     },
     stop: { maxRounds: 2, noProgress: "No source can be read: stop and name what is needed from the user." },
     orchestratorChecks: {
@@ -1270,7 +1287,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
     gate: "user",
     done: {
       rule: "script.json is the review's winning variant and validates; every beat maps to an existing section of the audio map and each beat fits the music's length.",
-      checks: ["script-on-music", "script-from-review"],
+      checks: ["script-on-music", "script-from-review", "time-claims-measured"],
     },
     stop: {
       maxRounds: 3,
@@ -1564,7 +1581,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       ),
       run(
         "edit:snap",
-        "Snap your intents: structural moments (cut, ground swap, hero hit) to downbeats and surges; per-kind leads apply.",
+        "Snap your intents: structural moments (cut, ground swap, hero hit) to downbeats and surges; per-kind leads apply. A boundary where the picture moves on through the cut (boundaryKind carry in the plan) is a carry cue, which edit:plan --motion-plan writes and film:measure judges by motion with a peak, not by a cut.",
         { cues: CUE_DRAFTS, map: AUDIO_MAP, fps: "<fps>", offset: "<offset>", output: CUE_SHEET },
       ),
       run(
@@ -1595,7 +1612,10 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         "Does every cut, ground swap and hero hit sit on a downbeat or surge in the cue sheet, and does the last frame stop on the music's ending?",
       ],
     },
-    forbidden: ["Passing plan:check by adding shots or carries that mean nothing."],
+    forbidden: [
+      "Passing plan:check by adding shots or carries that mean nothing.",
+      "Marking a carry as a cut, or adding a flash or jump to a carry so the cut detector sees it: set its cue kind to carry.",
+    ],
   },
   {
     id: "animatic",

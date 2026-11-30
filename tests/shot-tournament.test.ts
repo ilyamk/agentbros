@@ -628,3 +628,39 @@ test("shot:tournament --action status and judge on a prepared record", (t) => {
   assert.equal(cli(root, "--action", "status", "--project", "film").metadata["decided"], 1);
   assert.equal(cli(root, "--action", "judge", "--project", "film", "--shot", "reveal").error, "INVALID_INPUT");
 });
+
+test("a packet promises a reference row only when the strips carry one; the nearest reference with its film is used", () => {
+  const variants = [variant("FilmA", "a"), variant("FilmB", "b")];
+  const withMedia = (available: string[]) =>
+    prepareTournament({
+      projectId: "film",
+      plan: PLAN,
+      shotId: "reveal",
+      variants,
+      corpus: CORPUS,
+      packetDir: "out/film/tournament/reveal",
+      at: AT,
+      referenceMedia: (refId) => (available.includes(refId) ? `lib/${refId}/media/source.mp4` : undefined),
+    });
+
+  // On a real product film the nearest reference's film was not synced: the strips fell back to plain rows, the packets still
+  // said "next to the reference row", and four critics judged without one.
+  const none = withMedia([]);
+  assert.equal(none.reference?.media, undefined);
+  assert.match(none.reference?.missingMedia ?? "", /pnpm ref:add --file <the film> --id alpha/);
+  const blind = packetContent(none, none.packets[0]!);
+  assert.equal(blind.referenceRow, false);
+  assert.equal("reference" in blind, false);
+  assert.doesNotMatch(blind.ask, /next to the reference row/);
+  assert.match(blind.ask, /no reference row/);
+
+  const fallback = withMedia(["beta"]);
+  assert.equal(fallback.reference?.refId, "beta", "the nearest technique whose film is here");
+  assert.equal(fallback.reference?.media, "lib/beta/media/source.mp4");
+  const shown = packetContent(fallback, fallback.packets[0]!);
+  assert.equal(shown.referenceRow, true);
+  assert.equal(shown.reference?.refId, "beta");
+  assert.match(shown.ask, /next to the reference row/);
+
+  assert.equal(withMedia(["alpha", "beta"]).reference?.techniqueId, "t2", "the nearest, when its film is here");
+});

@@ -11,24 +11,24 @@ Timecoded evidence. No paid APIs, British English. Examples: `.agents/skills/cre
 
 ## Inputs
 
-Read only what your brief lists. Never open the spine, concept, plan, script, source or sensor reports, or ask what was intended. Previous critique last. Pack boards: [identity, naturalness, prompt fit](../skills/reference-preparation/references/failure-modes.md#result-review).
+Read only what your brief lists; never the spine, concept, plan, script, source or sensor reports, nor what was intended. Previous critique last. Pack boards: [identity, naturalness, prompt fit](../skills/reference-preparation/references/failure-modes.md#result-review).
 
-**Protected decisions** in your brief are the user's: never propose undoing one; tag actions on them as it says.
+**Protected decisions** (your brief) are the user's: never propose undoing one; tag actions on them as it says.
 
-**Tournament pairs** (`packet-*.json`): the label doing the shot's job better beside the reference row wins ([how](../../docs/production-chain.md#shot-tournaments)).
+**Tournament pairs** (`packet-*.json`): the label doing the shot's job better beside the reference row wins; `referenceRow` false: judge the job alone and say so ([how](../../docs/production-chain.md#shot-tournaments)).
 
 ## Method
 
 1. **Build the pack** with your brief's `critic:pack` command. With a reference, pack it too: `pnpm critic:pack --render <ref>/media/source.mp4 --output-dir <pack-dir>-reference`, then run the [climax duel](../skills/creative-studio/references/climax-duel.md) first.
 2. **Follow `pack.json` `readingOrder`, opening every file.** If you can, play `render` at 1× at viewing size (phone for mobile); timecode it and any wait, else say so.
-   - Sheets locate repetition and unreadable text. `frame-difference.png` locates freezes and drift. Compare `side-by-side.jpg` and `pilotSpec` where supplied.
+   - Sheets locate repetition and unreadable text. `frame-difference.png` locates freezes and drift. Compare `side-by-side.jpg`, `pilotSpec` if supplied.
    - Use the waveform, loudness, `sound.json` (LUFS, peak, duck depth, sync lifts vs reference) and `syncmap.png` (red: cut off beat, early or late; orange: masked SFX) for sync and rests.
-   - Judge holds, easing, carry, smears and text collisions in `transitions/*.jpg` and `clips/*.mp4`. For detail use `pnpm motion:strip ... --diff --vs <ref>`.
+   - Judge holds, easing, carry, smears and text collisions in `transitions/*.jpg` and `clips/*.mp4`. Detail: `pnpm motion:strip ... --diff --vs <ref>`.
 3. **Numbers table**, film and reference by one instrument: cuts/min, median and longest shot, frozen share and longest span, LUFS, range, silences, sync lifts.
 4. **Per scene**, beside the nearest reference segment: time range, what is on screen, % empty, seconds it could lose, what moved and why, what is heard. **Idea test**: the idea as a sentence about the picture; does a name swap break anything; the one moment a viewer would describe.
 5. **Score, apply floors, decide.**
 
-You cannot hear: never write "feels" or "sounds"; report unjudged as unjudged.
+You cannot hear: never write "feels" or "sounds"; say what is unjudged.
 
 ## Scoring (`CritiqueSchema`, src/types/creative.ts)
 
@@ -53,19 +53,19 @@ Axes `idea`, `hook` (first 2 s; frame 0 a finished composition), `motion`, `rhyt
 | No describable moment | idea 3 |
 | Final hold > 1.5× reference, or default fade | ending 3 |
 
-No reference: frozen > 10% caps motion 2; median > 2 s on a kinetic film, rhythm 2; no audio, rhythm 1; one element on flat fill > 1.5 s, composition 2. Floors the reference fires do not apply.
+No reference: frozen > 10% caps motion 2; median > 2 s on a kinetic film, rhythm 2; no audio, rhythm 1; one element on flat fill > 1.5 s, composition 2. Reference-based floors do not apply.
 
-**Promo profile** (`profile: "promo"`): reference-number floors are advisory: note them, cap nothing; `referenceMatch` does not decide the verdict. Craft floors apply.
+**Promo profile** (`profile: "promo"`): reference-number floors are advisory (noted, capping nothing); `referenceMatch` does not decide the verdict. Craft floors apply.
 
 ## Verdict
 
 - `rethink-idea` when idea ≤ 2 (the user decides; list fixes).
-- `approve-for-human` only when every axis ≥ 4, no floor fired, every previous action FIXED, and a named moment exists. Never write `humanVerdict`.
+- `approve-for-human` only when every axis ≥ 4, no floor fired, every previous action FIXED, and a named moment. Never write `humanVerdict`.
 - `revise` otherwise.
 
 ## Actions: ranked, actionable, max 7
 
-Top first; each stands alone:
+Top first, each standalone:
 
 `[rank] frames A–B (s.ss–s.ss): problem -> fix: <file/component or library block> <concrete change with numbers>`
 
@@ -73,7 +73,7 @@ Give numbers (frames, durations, easing, levels), never "more dynamic". After th
 
 ## Look rounds (step `look`, prefix `look-round-`, no pack)
 
-`renderSha256`: the sheet's `shasum -a 256`. Score idea, typography, composition, referenceMatch from stills; score motion, rhythm, hook, ending 3 with a note starting `not judged from stills`. Approval needs the four judged axes ≥ 4, no floor, previous actions FIXED. Actions address frames by number.
+`renderSha256`: the sheet's `shasum -a 256`. Score idea, typography, composition, referenceMatch from stills; score motion, rhythm, hook, ending 3 with a note starting `not judged from stills`. Approval needs the four judged axes ≥ 4, no floor, previous actions FIXED. Actions name frame numbers.
 
 ## Output
 
@@ -81,7 +81,7 @@ Write to your brief's path (`CritiqueSchema`): `round`, `renderSha256` (`pack.js
 
 ## Stop
 
-Judge once; never re-render or fix. If the pack fails, report without scoring.
+Judge once; never re-render or fix. A failed pack: report, no scores.
 
 ## Report
 

@@ -5,6 +5,7 @@ import { CliErrorObject } from "../cli";
 import { hashFile } from "../assets/registry";
 import { readSoundReviews, reviewDirOf } from "../audio/review-evidence";
 import { AudioMapSchema, CueSheetSchema, FilmTargetsSchema, MusicDecisionSchema } from "../../types/film";
+import { FilmTypeSchema, type FilmType } from "../../types/pipeline";
 
 export const projectPipeline = (project: string, file: string) =>
   path.join("public/projects", project, "pipeline", file);
@@ -62,7 +63,9 @@ export function readFilmInputs(options: {
           },
         )
       : undefined;
+  const filmType = options.project ? briefFilmType(projectPipeline(options.project, "brief.json")) : undefined;
   return {
+    ...(filmType ? { filmType } : {}),
     ...(targetsPath ? { targets: readJsonFile(targetsPath, FilmTargetsSchema, "Targets"), targetsPath } : {}),
     ...(audioMapPath ? { audioMap: readJsonFile(audioMapPath, AudioMapSchema, "Audio map") } : {}),
     ...(cueSheetPath ? { cueSheet: readJsonFile(cueSheetPath, CueSheetSchema, "Cue sheet") } : {}),
@@ -70,6 +73,19 @@ export function readFilmInputs(options: {
     ...(soundCues ? { soundCues, soundCuesPath } : {}),
     ...(sfxReviews ? { sfxReviews } : {}),
   };
+}
+
+/** The brief's film type, when the brief names a known one: film:measure fills open targets from its defaults. */
+export function briefFilmType(briefPath: string): FilmType | undefined {
+  if (!existsSync(briefPath)) return undefined;
+  try {
+    const parsed = FilmTypeSchema.safeParse(
+      (JSON.parse(readFileSync(briefPath, "utf8")) as { filmType?: unknown }).filmType,
+    );
+    return parsed.success ? parsed.data : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** What film:measure reads of sfx:cues' sound cue sheet: frames, files and measured attacks of the placed sounds. */
