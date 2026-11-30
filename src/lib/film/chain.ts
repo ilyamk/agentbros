@@ -1657,13 +1657,8 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: REPLICA_SPEC, what: "the approved replica spec: build each shot to its numbers", onlyFor: REPLICA },
     ],
     outputs: [
+      // sfx:cues' draft pipeline/sound-cues.json is not sealed here: the sound step owns and rewrites it.
       { path: BUILD, what: "the composition id and entry", schema: "build" },
-      {
-        path: SOUND_CUES,
-        what: "draft cue sounds the composition plays with <CueSounds>",
-        schema: null,
-        optional: true,
-      },
       { path: MOTION_CHECK, what: "motion:check's result", schema: "envelope" },
     ],
     commands: [
@@ -1738,7 +1733,6 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: MOTION_PLAN, what: "the shot plan" },
       { path: CUE_SHEET, what: "the cues", unlessSilence: true },
       { path: CUE_PLACEMENTS, what: "library blocks at their start frames, for sfx:cues", optional: true },
-      { path: SOUND_CUES, what: "the build's draft cue sounds, replaced in key", optional: true },
       NARRATION_INPUT,
       ...MUSIC_AND_REFERENCE,
       {
@@ -1756,6 +1750,12 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         unlessSilence: true,
       },
       { path: MIX_PLAN, what: "the local mix plan with SFX on events", schema: null },
+      {
+        path: SOUND_CUES,
+        what: "sfx:cues' placed sounds",
+        schema: null,
+        optional: true,
+      },
       { path: MASTER, what: "the mixed master", schema: null },
       { path: MIX_REPORT, what: "audio:mix's result with its loudness", schema: "envelope" },
     ],

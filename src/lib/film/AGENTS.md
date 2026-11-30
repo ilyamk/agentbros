@@ -1,6 +1,6 @@
 # Film engine — Agent Rules
 
-Last updated: 2026-11-20
+Last updated: 2026-11-28
 
 Engine changes: routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
@@ -50,7 +50,7 @@ Method: [build gates](../../../docs/production-chain/build-gates.md#shot-tournam
 ## Rules
 
 - Change steps in `FILM_CHAIN`; see [project experiments](../../../docs/experiments.md) for step opt-ins.
-- Only the user's own words approve (`film:approve --answer`). Approvals are bound to the hashes of the step's outputs; a changed artefact reopens the gate.
+- Only the user's own words approve (`film:approve --answer`). Approvals bind the step's outputs (the critic's go-on: its inputs, at its ask); a changed artefact reopens the gate.
 - Delivery of a bespoke film (no `project.json`) goes through `src/lib/delivery/bespoke.ts`: film:render publishes delivery's receipt for a full render of build.json's composition to `out/<id>/film.mp4`; delivery needs `manualApproval`, never chain approvals ([delivery](../../../docs/delivery.md), "Bespoke films").
 - `--proxy benchmark` advances a benchmark run; never the user's approval (`userApprovalEvents` drops it), refused on `human` (`PROXY_REFUSED`), never authorises spending.
 - `film:init --playbook <id>` binds the project (`--by user` when the user named it); it accepts a playbook with a film route or film alternative and, without `--type`, takes that route's `filmType` and `secondaryFilmType` (main route first); an explicit `--type` wins with a warning.

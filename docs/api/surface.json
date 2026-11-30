@@ -189035,6 +189035,10 @@
           "step": {
             "minLength": 1,
             "type": "string"
+          },
+          "stepRecords": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
           }
         },
         "required": [

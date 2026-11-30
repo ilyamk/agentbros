@@ -30,6 +30,7 @@ import {
   leaseFile,
   projectDirOf,
   readLease,
+  stepRecordsHash,
   writeLease,
 } from "./lease";
 
@@ -157,6 +158,7 @@ export function filmLeaseFor(project: FilmProject, next: NextAction, issuedBy: s
     paidAllowed: role !== "critic" && spendApproved(project, next.step),
     ...(role !== "critic" ? ceilingSpend(next.step, spendingOf(allow)) : {}),
     chainHash: chainHash(project.projectDir, "film"),
+    stepRecords: stepRecordsHash(project.projectDir, next.step),
     ...stamp(now),
     issuedBy,
   } satisfies StepLease;
@@ -210,6 +212,7 @@ export function issueBriefLease(
       paidAllowed: brief.role !== "critic" && spendApproved(project, brief.step),
       ...(brief.role !== "critic" ? ceilingSpend(brief.step, spendingOf(allow)) : {}),
       chainHash: hash,
+      stepRecords: stepRecordsHash(project.projectDir, brief.step),
       ...stamp(now),
       issuedBy: "film:brief",
     } satisfies StepLease;

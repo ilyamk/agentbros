@@ -404,6 +404,51 @@ test("re-entries and spend stop everything; idle gaps are not active time", (t) 
   assert.equal(nextAction(hours.project()).limits?.[0]?.name, "maxActiveHours");
 });
 
+test("past the active-hours limit, a free render and measure of the built film finishes; nothing else does", (t) => {
+  const film = setup(t);
+  toMeasured(film, "render-1");
+  film.blob(`out/${ID}/film.mp4`, "render-2");
+  for (let minutes = 0; minutes <= 12 * 60 + 20; minutes += 20)
+    appendGuardEvent(film.dir, { kind: "seal", step: "intake", at: at(minutes) });
+  assert.equal(guardCheck(film.dir).crossed[0]?.name, "maxActiveHours");
+  const finish = nextAction(film.project());
+  assert.deepEqual([finish.action, finish.step], ["run", "measure"], JSON.stringify(finish));
+  assert.ok(finish.commands?.some((command) => command.startsWith("pnpm film:render")));
+  assert.ok(
+    finish.advisories?.some(
+      (note) => /active-hours limit is reached/.test(note) && /--raise maxActiveHours=/.test(note),
+    ),
+  );
+
+  // The measurement fails on this render: the fixer is a dispatch, and the limit stops it.
+  writeFileSync(
+    path.join(film.pipeline, "film-measure.json"),
+    JSON.stringify({
+      schemaVersion: 1,
+      renderSha256: sha("render-2"),
+      verdict: "fail",
+      legs: [{ id: "cuts", status: "fail", value: 1, message: "too few cuts", evidence: [] }],
+    }),
+  );
+  const fixer = nextAction(film.project());
+  assert.deepEqual([fixer.action, fixer.limits?.[0]?.name], ["stop", "maxActiveHours"]);
+
+  // A paid job in flight, or another crossed limit, stops the finishing run too.
+  film.blob(`out/${ID}/film.mp4`, "render-3");
+  assert.equal(nextAction(film.project()).action, "run");
+  const store = new OperationStore(ID, { directory: film.pipeline });
+  store.configure({ ceilingUsd: 5, maxJobUsd: 2, repairReserveFraction: 0 }, USER_GRANT);
+  store.reserveOperation(operation("one"));
+  assert.equal(nextAction(film.project()).action, "stop", "a paid job is reserved");
+  rmSync(path.join(film.pipeline, "operations.json"));
+  assert.equal(nextAction(film.project()).action, "run");
+  for (const minutes of [0, 1, 2, 3, 4])
+    appendGuardEvent(film.dir, { kind: "reentry", step: "build", source: "feedback fb-001", at: at(minutes) });
+  const both = nextAction(film.project());
+  assert.equal(both.action, "stop");
+  assert.ok(both.limits?.some((limit) => limit.name === "maxReentries"));
+});
+
 test("the stop presents the best kept version, even after film.mp4 was overwritten by a worse one", (t) => {
   const film = setup(t);
   toMeasured(film, "render-1");

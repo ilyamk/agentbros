@@ -67,3 +67,5 @@ Every project, with or without a policy, has limits (`GlobalLimitsSchema`). Defa
 - Counts come only from the log: deleting critiques or receipts lowers nothing, and nothing resets it.
 
 When a round limit is reached, film:next stops instead of dispatching (a seal or a question still runs) and film:brief refuses; a re-entry, hour or spend limit stops everything. The stop is `step: present-best` with `limits`, `best` (the best kept version from `out/<id>/versions/`, its measure and critic total, failing legs), `unresolved`, `spend` and `raise`: show the user the best version and ask. Raising needs their words: `pnpm film:policy --project <id> --raise maxTotalRounds=40 --answer "<the user's words>"`.
+
+Past `maxActiveHours` alone (2026-11-28), film:next still runs a free render and measure of a built film when no paid job is in flight; the next dispatch stops.

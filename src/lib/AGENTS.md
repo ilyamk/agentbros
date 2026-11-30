@@ -1,6 +1,6 @@
 # Library — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-11-28
 
 [CLIs](../../scripts/AGENTS.md).
 
@@ -161,6 +161,6 @@ Legacy cleanup (2026-11-16): ElevenLabs voiceover and forced alignment live in `
 Environment prefix (2026-11-16): every repository environment variable uses `AGENTBROS_` (the old `AVC_` prefix is gone, e.g. `AGENTBROS_MEMORY_ROOT`, `AGENTBROS_NO_SPEND`, `AGENTBROS_FAL_PRICES`); new variables must use it too.
 Rules as code (2026-11-16): `lintProjectCode` runs the render rules over `src/projects/<id>`; `workspace/hygiene.ts` owns `MEDIA_BINARY`/`TRACKED_MEDIA_FOLDERS` for `repo:hygiene --check`.
 Autonomy policy (2026-11-17): `autonomy/policy.ts` reads and appends `pipeline/policy.json`; `jobs/store.ts` binds to its budget (ceiling, per-job, providers, user-bound quotes) ([autonomy](../../docs/production-chain/autonomy.md)). Pre-answers (2026-11-17): `autonomy/pre-answers.ts` checks each key against the project and its options; `autonomy/project.ts` opens a film or a recording's source project; `footage/policy.ts` (read) and `footage/policy-apply.ts` (write, ledger) answer the caption style and shorts approval.
-Step guard (2026-11-17): `runScript` loads `step-lease/guard.ts` only when `--project` names a project with `pipeline/session/lease.json`; `AGENTBROS_STEP_GUARD=warn|enforce|off`, unset: `effectiveGuardMode` (enforce for an autonomous policy or benchmark run, else warn); `AGENTBROS_STEP_ADMITTED` admits an admitted command's children ([step lease](../../docs/step-lease.md)).
+Step guard (2026-11-17): `runScript` loads `step-lease/guard.ts` only when `--project` names a project with `pipeline/session/lease.json`; `AGENTBROS_STEP_GUARD=warn|enforce|off`, unset: `effectiveGuardMode` (enforce for an autonomous policy or benchmark run, else warn); `AGENTBROS_STEP_ADMITTED` admits an admitted command's children ([step lease](../../docs/step-lease.md)). Stale only from another step's seal: refreshed in place (`stepRecords`, 2026-11-28).
 Paid path (2026-11-17): `BUDGET_EXCEEDED` carries amounts; `cost:report` lists unreconciled jobs; fal inlines local `_url`; `models/capabilities.ts` is the vocabulary ([guide](../../docs/fal-catalogue.md#capabilities)).
 Console (2026-11-17, RFC 0004): `console/` journal (`cli.*` into an existing `pipeline/`; id `console` reserved), server, bundle, Studio, `view/`, `notify*.ts`; a live older server can still yield a pairing link (2026-11-18).

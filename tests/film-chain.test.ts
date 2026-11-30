@@ -1263,6 +1263,63 @@ test("the critic loop: fixer, new render, new critic, a limit of three, then the
   assert.equal(film.status("human"), "blocked", "an accepted film that changes needs measuring and judging again");
 });
 
+test("the user's go-on at the critic's ask closes the critic step, bound to the judged film and measurement", (t) => {
+  const film = setup(t);
+  toMeasured(film);
+  writeCritique(film, "round-1.json", critique(1, sha("render-1"), "revise", 3));
+  assert.throws(() => approveStep(film.project(), "critic", "go on"), /with its critic/, "a fix round is not asked");
+  writeCritique(film, "round-1.json", critique(1, sha("render-1"), "rethink-idea", 3));
+  assert.equal(nextAction(film.project()).action, "ask");
+  // A go-on recorded before this change bound nothing ({}): it never matches the judged film.
+  mkdirSync(path.join(film.pipeline, "approvals"), { recursive: true });
+  writeFileSync(
+    path.join(film.pipeline, "approvals", "critic.json"),
+    JSON.stringify({
+      schemaVersion: 1,
+      step: "critic",
+      events: [{ answer: "go on", at: "2026-11-27T00:00:00.000Z", artefacts: {} }],
+    }),
+  );
+  assert.equal(film.status("critic"), "awaiting-gate", "an approval bound to nothing opens nothing");
+  const event = approveStep(film.project(), "critic", "go on");
+  assert.deepEqual(Object.keys(event.artefacts).sort(), [
+    `out/${ID}/film.mp4`,
+    `public/projects/${ID}/pipeline/film-measure.json`,
+  ]);
+  assert.equal(film.status("critic"), "done", "the go-on is read");
+  assert.equal(nextAction(film.project()).step, "human");
+
+  film.blob(`out/${ID}/film.mp4`, "render-2");
+  writeFileSync(path.join(film.pipeline, "film-measure.json"), JSON.stringify(measureFor("render-2", "pass")));
+  film.seal("measure");
+  assert.equal(film.status("critic"), "awaiting-gate", "a new render goes back to the critic");
+  assert.equal(nextAction(film.project()).agent, "creative-critic");
+  assert.throws(() => approveStep(film.project(), "critic", "go on"), /with its critic/, "a review round is not asked");
+});
+
+test("sfx:cues' sound-cues.json belongs to the sound step: rewriting it leaves the build sealed", (t) => {
+  const film = setup(t);
+  toMeasured(film);
+  const cues = path.join(film.pipeline, "sound-cues.json");
+  const cuesKey = `public/projects/${ID}/pipeline/sound-cues.json`;
+  writeFileSync(cues, JSON.stringify({ fps: 30, events: [], draft: true }));
+  assert.equal(film.status("build"), "done", "the build's draft cues are not the build's to seal");
+  film.seal("sound");
+  writeFileSync(cues, JSON.stringify({ fps: 30, events: [], mixed: true }));
+  assert.equal(film.status("build"), "done", "the sound step's rewrite does not unseal the build");
+  assert.equal(film.status("sound"), "unsealed", "the sound step's own seal binds what it placed");
+  film.seal("sound");
+  // A build receipt written when the build still sealed the cues is read without them.
+  const receiptFile = path.join(film.pipeline, "chain", "build.json");
+  const receipt = JSON.parse(readFileSync(receiptFile, "utf8"));
+  receipt.outputs[cuesKey] = "0".repeat(64);
+  writeFileSync(receiptFile, JSON.stringify(receipt));
+  assert.equal(film.status("build"), "done");
+  receipt.outputs[`public/projects/${ID}/pipeline/build.json`] = "0".repeat(64);
+  writeFileSync(receiptFile, JSON.stringify(receipt));
+  assert.equal(film.status("build"), "unsealed", "only the moved file is dropped from an old receipt");
+});
+
 test("repeated measure failures stop at the limit and go to the user", (t) => {
   const film = setup(t);
   toMeasured(film);
