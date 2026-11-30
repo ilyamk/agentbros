@@ -17,15 +17,15 @@ The route, the track and silence are the user's: a human checkpoint in every pro
 
 **Round 2, shortlist for that route**, fitted to the idea and the reference's dynamics:
 
-- free stock: two or three searches from different angles (`music --action search --route free-stock`, with the brief's tempo and shape and `--analyse` so each result carries a `fit`), then `music --action shortlist --top 3`. A loop shorter than the cue can be stitched (`--action stitch`).
-- reference: `pnpm music --action from-reference --project <id> --reference <ref-id> --rights <owned|licensed> --rights-note "<user's words>"`. Rights only from their words; else study-only.
+- free stock: two or three searches from different angles (`music --action search --route free-stock`, with the brief's tempo and shape and `--analyse` so each result carries a `fit`), then `music --action shortlist --top 3`; a short loop can be stitched (`--action stitch`). On `NOT A CREDIBLE SHORTLIST`, say so; offer its manual routes or own track.
+- reference: `pnpm music --action from-reference --project <id> --reference <ref-id> --rights <owned|licensed> --rights-note "<user's words>"`. Rights from their words only, else study-only.
 - trending: `pnpm music --action trending --project <id> --market <cc>`. Preview only; delivery `native-on-platform`: say so first.
 - own: `asset:import` the file; rights in their words.
 - synth: plain tones, confirm first.
 - generated: only when the brief holds the user's words choosing it **and** accepting your estimate (takes × `--max-cost-usd`); otherwise write the plan, report the estimate, stop. Run `generate:music` with a stable `--operation-id` and resume an ambiguous failure with the same id.
 - silence: their reason in `--reason`.
 
-Every non-silent decision names a candidate on `music-shortlist.json`; write own/generated/synth entries yourself. Map every shortlisted candidate with `pnpm audio:map --input <file> --output <map.json> --stems`: a `reliable` grid from `drums-stem` can be trusted for cutting; say which source each grid came from. Per candidate, three lines (user's language): what the map shows, the excerpt you propose (start and length, ending on a downbeat), what you could not read. Loudness-match listening files.
+Every non-silent decision names a candidate on `music-shortlist.json`; write own/generated/synth entries yourself. Map every shortlisted candidate with `pnpm audio:map --input <file> --output <map.json> --stems`: a `reliable` `drums-stem` grid is trusted for cuts; name each grid's source. Per candidate, three lines: what the map shows, the excerpt you propose (start and length, ending on a downbeat), what you could not read. Loudness-match listening files.
 
 **Recording**, only after the user answered, with their words unedited:
 
@@ -35,7 +35,7 @@ pnpm music --action acquire --project <id> --candidate <id> --commercial
 pnpm music --action check --project <id>
 ```
 
-`--start`/`--duration`: the excerpt the user heard (default: the fit's offset, the listening file's name, the whole file; a stitched cue: `--cut-file`). Never hand-cut a cue. The decision's `cut` keeps its file, `startSec` and `durationSec`; later steps map that cut. Holding their words: do not record again. Trending is never `embedded`. `check` must not report blocked: unknown licence blocks delivery, study-only blocks release. Third shortlist rejected: ask for a track or artist they like.
+`--start`/`--duration`: the excerpt the user heard (default: the fit's offset, the listening file's name, the whole file; a stitched cue: `--cut-file`). Never hand-cut a cue. Later steps map the decision's `cut` (file, `startSec`, `durationSec`). Holding their words: do not record again. Trending is never `embedded`. `check` must not report blocked: unknown licence blocks delivery, study-only blocks release. Third shortlist rejected: ask for a track or artist they like.
 
 ## Step `sound`: after picture lock
 

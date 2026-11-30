@@ -46,7 +46,7 @@ import {
   type ChainStep,
 } from "./chain";
 import { appendUserWords, readUserWords } from "./spine";
-import { feedbackWhere, openFeedbackFile, readOpenFeedback } from "../feedback/store";
+import { feedbackWhere, openFeedbackFile, readOpenFeedback, userDecisions } from "../feedback/store";
 import { latestRatings, readRatings } from "../console/ratings";
 import { memoryFields } from "../pipeline/route";
 import { absentOutputs, chainFor, resolveRoute, toolLines, toolsFor, typeMenu, type ResolvedRoute } from "./routes";
@@ -468,7 +468,39 @@ function ownerBrief(project: FilmProject, step: ChainStep, state: StepState, tok
   ].join("\n");
 }
 
-/** Holds only the artefact, the brief, the references and the critic pack, so the judgement stays independent. */
+/** The section title for the user's standing decisions in a critic's and a fixer's brief. */
+export const PROTECTED_TITLE = "The user's decisions (protected)";
+/** The tag a critic's action carries when it touches a protected element, so a fixer or orchestrator can find it. */
+export const PROTECTED_TAG = "(protected fb-NNN iN: execution only)";
+
+/**
+ * The user's feedback, as fixed decisions (keep this, add this, remove this): their words and where they pointed,
+ * never routing, status or watched paths. A critic judges how a protected element is executed, never whether it stays;
+ * a fixer sends an action that would undo one to the user.
+ */
+function protectedDecisionLines(project: FilmProject, role: "critic" | "fixer"): string[] {
+  const decisions = userDecisions(project.projectDir);
+  if (!decisions.length) return [];
+  return [
+    "The user asked for these in their own words, after watching an earlier render. Each is a fixed decision about the film: what they asked to keep, add or remove stays as they asked.",
+    "",
+    ...decisions.map(
+      (item) =>
+        `- ${item.feedbackId} ${item.itemId} (${item.aspect}, ${item.severity}${feedbackWhere(item)}): "${item.quote}"`,
+    ),
+    "",
+    "Times and frames are on the render the user watched, which may be an earlier cut: find the element by what is on screen and heard, not by the timecode alone. Where two decisions conflict, the later feedback id stands.",
+    ...(role === "critic"
+      ? [
+          `Never propose an action that removes, reverses or replaces a protected element, and never score it down for being there. You may still judge how it is executed (timing, legibility, motion, sound) and propose how to execute it better: such an action ends with ${PROTECTED_TAG}, naming the ids.`,
+        ]
+      : [
+          "Do not carry out an action that would remove, reverse or replace a protected element, even if it is ranked first: mark it `not attempted — conflicts with fb-NNN iN` and put it under `for the user`.",
+        ]),
+  ];
+}
+
+/** Holds only the artefact, the brief, the references, the critic pack and the user's protected decisions, so the judgement stays independent of how the film was made. */
 function criticBrief(project: FilmProject, step: ChainStep, state: StepState, tokens: Tokens): string {
   const critic = step.critic!;
   const round = state.critic!.round;
@@ -520,6 +552,7 @@ function criticBrief(project: FilmProject, step: ChainStep, state: StepState, to
       "Judge what is on screen and what is heard, against the brief and the reference. Open the frames: a score without frames you looked at does not count.",
     ]),
     ...section("Inputs, and nothing else", inputs),
+    ...section(PROTECTED_TITLE, protectedDecisionLines(project, "critic")),
     ...section("Commands, in order", commandLines(pack, packTokens)),
     ...section(
       `Look hardest at, for a ${routeFor(project, tokens).type} film`,
@@ -696,6 +729,7 @@ function fixerBrief(project: FilmProject, step: ChainStep, state: StepState, tok
     ...section("Goal", ["Do what the findings below say, as written, then render and measure again."]),
     ...section("Inputs", [...resolveStepInputs(project, step, stepTokens, step.fixerInputs), ...userFeedback.input]),
     ...section("The user's feedback on the film (fix it in this round, where they pointed)", userFeedback.lines),
+    ...section(PROTECTED_TITLE, protectedDecisionLines(project, "fixer")),
     ...section("Rules, read before you start", ruleLines(project, tokens, "fixer")),
     ...section(routeLines(project, tokens, "build").title, routeLines(project, tokens, "build").lines),
     ...section(

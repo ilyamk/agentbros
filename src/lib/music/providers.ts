@@ -1,6 +1,6 @@
 import { classifyTrackLicence, type TrackLicence } from "./licence";
 import type { MusicHttp } from "./http";
-import { isAllowedHost } from "./http";
+import { describeFetchError, isAllowedHost } from "./http";
 import { incompetechStillListed, INCOMPETECH_LICENCE, searchIncompetech } from "./incompetech";
 import { openverseLicence, openverseParams } from "../resources/openverse";
 import type { MusicBrief, MusicHit, ProviderStatus } from "./types";
@@ -25,7 +25,7 @@ const terms = (query: StockQuery) =>
 const looksInstrumental = (words: string[]): MusicHit["instrumental"] => {
   const joined = words.join(" ").toLowerCase();
   if (/\binstrumentals?\b|\bno vocals?\b/.test(joined)) return "yes";
-  if (/\bvocals?\b|\bsinger\b|\bsongwriter\b|\bfeat\b|\blyrics?\b|\brap\b/.test(joined)) return "no";
+  if (/\bvocals?\b|\bsinger\b|\bsongwriter\b|\bfeat\b|\bfeaturing\b|\blyrics?\b|\brap\b/.test(joined)) return "no";
   return "unknown";
 };
 const seconds = (value: unknown): number | undefined => {
@@ -180,6 +180,16 @@ async function ccmixter(http: MusicHttp, query: StockQuery): Promise<MusicHit[]>
 
 // --- Internet Archive: licence is on each item's metadata, so every hit reads it ---
 
+/** Upload first, then VBR, then by stated bitrate; a 64 kbps copy only when nothing else exists. */
+export function archiveMp3Rank(entry: Json): number {
+  const format = String(entry.format ?? "");
+  if (entry.source === "original") return 1000;
+  if (/vbr/i.test(format)) return 500;
+  const kbps = Number(format.match(/(\d+)\s*kbps/i)?.[1]);
+  if (Number.isFinite(kbps) && kbps > 0) return kbps;
+  return 400;
+}
+
 export function archiveItemHit(
   identifier: string,
   meta: Json,
@@ -187,12 +197,21 @@ export function archiveItemHit(
   verifiedAt: string,
 ): MusicHit | undefined {
   const info: Json = meta.metadata ?? {};
-  const file = (meta.files ?? []).find(
-    (entry: Json) =>
-      /mp3/i.test(String(entry.format)) &&
-      entry.source !== "metadata" &&
-      (seconds(entry.length) ?? Infinity) >= minDurationSec,
-  );
+  // An item lists the uploaded MP3 and Archive's own derivatives (VBR, 128 and 64 kbps) of the same
+  // track. Take the upload, then the best derivative: a 64 kbps copy is not the track as published.
+  const file = (meta.files ?? [])
+    .filter(
+      (entry: Json) =>
+        /mp3/i.test(String(entry.format)) &&
+        entry.source !== "metadata" &&
+        (seconds(entry.length) ?? Infinity) >= minDurationSec,
+    )
+    .map((entry: Json, index: number) => ({ entry, index, rank: archiveMp3Rank(entry) }))
+    .filter((row: { rank: number }) => row.rank >= 0)
+    .sort(
+      (a: { rank: number; index: number }, b: { rank: number; index: number }) => b.rank - a.rank || a.index - b.index,
+    )
+    .map((row: { entry: Json }) => row.entry)[0];
   if (!file || !meta.server || !meta.dir) return undefined;
   const album = String(info.title ?? identifier),
     track = String(file.title ?? String(file.name).replace(/\.[^.]+$/, ""));
@@ -218,7 +237,7 @@ export function archiveItemHit(
     ...classifyTrackLicence({ url: info.licenseurl, title, creator, sourceUrl, verifiedAt }),
     ...(allowed ? { previewUrl: url, originalUrl: url } : {}),
     acquisition: allowed ? "direct" : "manual",
-    instrumental: looksInstrumental([title, ...tags]),
+    instrumental: looksInstrumental([title, ...tags, ...(creator ? [creator] : [])]),
     tags,
     sourceVerified: true,
   };
@@ -382,7 +401,7 @@ export async function searchProviders(
           provider,
           status: "failed",
           count: 0,
-          message: error instanceof Error ? error.message : String(error),
+          message: describeFetchError(error),
         },
         hits: [],
       };

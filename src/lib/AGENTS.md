@@ -72,7 +72,7 @@ Last updated: 2026-11-28
 | `audio-map/` | Music map, stems, edit plan, cue snap and leads (`analyse.ts`) for `audio:map`, `edit:plan`, `edit:snap` | [editorial audio](../../docs/editorial-audio.md) |
 | `audio-curves/` | Per-frame audio curves for `audio:curves` (`compute.ts`) | [editorial audio](../../docs/editorial-audio.md) |
 | `blender-arsenal/` | Extensions, generators, assets, recipes, live ops; `city.ts`, `overview.ts`, `generators.ts`, `eval*.ts`, `improvements.ts` (A/B), PDB | [arsenal](../../docs/blender-arsenal/README.md) |
-| `music/` | Music search, shortlist, licence and fit for `pnpm music`; fal music runs (`shortlist.ts`) | [editorial audio](../../docs/editorial-audio.md) |
+| `music/` | Music search, quality gates, shortlist, licence and fit for `pnpm music`; fal music runs | [editorial audio](../../docs/editorial-audio.md), [quality](../../docs/music-quality.md) |
 | `captions/` | Caption delivery; burned caption pages (`pages.ts`: `createTikTokStyleCaptions` grouping, 1–6 words, two lines, `strictWords` for stacked pages), key-word heuristic (`emphasis.ts`), readability, per-treatment contrast (outline, shadow, box) and platform safe zones, organic and ad (`readability.ts`), profile selection for timeline renders (`profiles.ts`); presets in `src/motion/library/captions/` | [captions](../../docs/caption-delivery.md), [styles](../../docs/captions-styles.md) |
 | `delivery/` | Release checks, verified project render patches and platform audio handoff | [delivery](../../docs/delivery.md) |
 | `store/` | App Store and Google Play preview specs, probe checks and the conform plan for `store:conform` (`preview.ts`) | [app-store-preview](../../playbooks/app-store-preview/AGENTS.md) |

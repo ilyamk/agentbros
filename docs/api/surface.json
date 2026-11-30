@@ -37673,6 +37673,12 @@
           "type": "string"
         },
         {
+          "default": null,
+          "name": "frame-timeout-ms",
+          "required": false,
+          "type": "number"
+        },
+        {
           "name": "frames",
           "required": false,
           "type": "string"
@@ -37701,6 +37707,11 @@
           "name": "loop-frames",
           "required": false,
           "type": "number"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
         },
         {
           "name": "project",
@@ -37734,6 +37745,11 @@
           "name": "safe-zone",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "timeout-ms",
+          "required": false,
+          "type": "number"
         }
       ],
       "script": "scripts/motion-check.ts",

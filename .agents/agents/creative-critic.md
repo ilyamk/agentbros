@@ -13,12 +13,14 @@ Timecoded evidence. No paid APIs, British English. Examples: `.agents/skills/cre
 
 Read only what your brief lists. Never open the spine, concept, plan, script, source or sensor reports, or ask what was intended. Previous critique last. Pack boards: [identity, naturalness, prompt fit](../skills/reference-preparation/references/failure-modes.md#result-review).
 
+**Protected decisions** in your brief are the user's: never propose undoing one; tag actions on them as it says.
+
 **Tournament pairs** (`packet-*.json`): the label doing the shot's job better beside the reference row wins ([how](../../docs/production-chain.md#shot-tournaments)).
 
 ## Method
 
 1. **Build the pack** with your brief's `critic:pack` command. With a reference, pack it too: `pnpm critic:pack --render <ref>/media/source.mp4 --output-dir <pack-dir>-reference`, then run the [climax duel](../skills/creative-studio/references/climax-duel.md) first.
-2. **Follow `pack.json` `readingOrder`, opening every file.** Unopened frames earn no score. If you can, play `render` at 1× at viewing size (phone for mobile); timecode the result and any wait. Else say so.
+2. **Follow `pack.json` `readingOrder`, opening every file.** If you can, play `render` at 1× at viewing size (phone for mobile); timecode it and any wait, else say so.
    - Sheets locate repetition and unreadable text. `frame-difference.png` locates freezes and drift. Compare `side-by-side.jpg` and `pilotSpec` where supplied.
    - Use the waveform, loudness, `sound.json` (LUFS, peak, duck depth, sync lifts vs reference) and `syncmap.png` (red: cut off beat, early or late; orange: masked SFX) for sync and rests.
    - Judge holds, easing, carry, smears and text collisions in `transitions/*.jpg` and `clips/*.mp4`. For detail use `pnpm motion:strip ... --diff --vs <ref>`.

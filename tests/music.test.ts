@@ -174,6 +174,21 @@ test("Internet Archive builds a direct file address and honours the shortest len
   assert.equal(archiveItemHit(id, meta as never, 99_999, NOW), undefined);
 });
 
+test("Internet Archive takes the uploaded MP3 over its own 64 kbps derivative", () => {
+  const meta = {
+    metadata: { title: "Album", creator: "Artist", licenseurl: "http://creativecommons.org/licenses/by/4.0/" },
+    server: "ia800000.us.archive.org",
+    dir: "/1/items/album",
+    files: [
+      { name: "track_64kb.mp3", format: "64Kbps MP3", source: "derivative", length: "120" },
+      { name: "track_vbr.mp3", format: "VBR MP3", source: "derivative", length: "120" },
+      { name: "track.mp3", format: "MP3", source: "original", length: "120" },
+    ],
+  };
+  const row = archiveItemHit("album", meta as never, 1, NOW)!;
+  assert.match(row.originalUrl!, /\/track\.mp3$/);
+});
+
 // --- Search ---
 
 test("the commercial filter keeps only licences known to allow commercial sync", async () => {

@@ -203,7 +203,15 @@ const ReadabilityFixture: React.FC = () => {
     </AbsoluteFill>
   );
 };
-const fixtures: Record<string, React.FC> = { Clean, LoopGood, BrokenSeam, Overlap, OffStage, Region, Random, Fallback, FadedFinal, BlackFrame, Strobe, Throws, ConsoleError, OnlyInSequence, SlopEntry, SlopCentred, SlopEmoji, SlopPalette };
+/** Frame 3 blocks the page's main thread forever: the forced hang the watchdog must end with TIMEOUT. */
+const Hang: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame === 3) for (;;) {
+    /* never returns */
+  }
+  return <AbsoluteFill style={{ background: "#222" }} />;
+};
+const fixtures: Record<string, React.FC> = { Hang, Clean, LoopGood, BrokenSeam, Overlap, OffStage, Region, Random, Fallback, FadedFinal, BlackFrame, Strobe, Throws, ConsoleError, OnlyInSequence, SlopEntry, SlopCentred, SlopEmoji, SlopPalette };
 
 const Root: React.FC = () => (
   <>

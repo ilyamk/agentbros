@@ -1705,9 +1705,14 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       ),
       run(
         "motion:check",
-        "Sensor over the composition; its result is kept. The safe zone is the brief's format.",
-        { entry: "?{entry}", composition: "<composition>", project: "{id}", "safe-zone": "?{format}" },
-        MOTION_CHECK,
+        "Sensor over the composition; --output keeps its result only when the check finishes, so a refused, timed-out or crashed run never replaces it. The safe zone is the brief's format.",
+        {
+          entry: "?{entry}",
+          composition: "<composition>",
+          project: "{id}",
+          "safe-zone": "?{format}",
+          output: MOTION_CHECK,
+        },
       ),
     ],
     gate: "measure",
