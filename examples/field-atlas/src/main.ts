@@ -415,7 +415,7 @@ seek.addEventListener("input", () => {
   sync();
 });
 element("remix").addEventListener("click", () => {
-  seed = (seed + 1 + (crypto.getRandomValues(new Uint32Array(1))[0] % 0x7fffffff)) >>> 0;
+  seed = (seed + 1 + crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
   const variation = new URLSearchParams({
     scene: scene.id,
     route: route.id,
