@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-11-20
+Last updated: 2026-11-30
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
@@ -22,6 +22,10 @@ Projects may opt into a versioned experiment at a named step. The selection is p
 The design rule behind all four: **decisions that can be computed live in code and data; judgement lives with agents; approvals belong to the user.** An agent never works out the next step from prose. It asks `pnpm next`, which reads the project's files and answers.
 
 A project can pin a [film style card](film-styles.md). The film chain includes bounded guidance for each owning step, and render receipts retain the exact version.
+
+A film's steps follow its type and its own data: a voiced script switches narration on for any type but talking-head and replica, and a pilot the user approved (`film:pilot`) reaches every maker from the script on without reopening a step. [Production chain](production-chain/reference.md#approved-pilot)
+
+Every line of a film carries its picture `{shows, link, source}` from the script on: one vocabulary (`src/types/line-picture.ts`) is checked at the script, the material, plan:check and the critic, and measured on references in the corpus. [Line to picture](line-picture.md)
 
 Speech follows this boundary from script line through provider take and timing
 receipt to a reference pack or a reversible timeline edit. The voice profile

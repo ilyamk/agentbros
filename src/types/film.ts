@@ -358,6 +358,30 @@ export const MaterialSchema = z.object({
   items: z.array(MaterialItemSchema).min(1),
 });
 
+// --- Approved pilot ---
+
+const PilotFileSchema = z.object({ path: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/) });
+
+/**
+ * A pilot the user approved as the film's direction (film:pilot): their words, the render they watched and its code.
+ * Makers carry its method to the full film; the approved script, plan and gates still decide the film.
+ */
+export const FilmPilotSchema = z.object({
+  schemaVersion: z.literal(1),
+  userWords: z.string().min(1),
+  recordedAt: z.string(),
+  render: PilotFileSchema.extend({
+    durationSec: z.number().positive(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    fps: z.number().positive(),
+  }),
+  code: z.array(PilotFileSchema).min(1),
+  strips: z.array(z.string()).default([]),
+  report: PilotFileSchema.optional(),
+});
+export type FilmPilot = z.infer<typeof FilmPilotSchema>;
+
 // --- Targets and measurement ---
 
 const RangeSchema = z.object({ min: z.number().optional(), max: z.number().optional() });

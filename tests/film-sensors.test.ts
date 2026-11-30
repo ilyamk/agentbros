@@ -1023,8 +1023,17 @@ test("plan:check's film gates (signature-element, cross-film-repetition) block o
   assert.equal(finding("cross-film-repetition").status, "fail");
   assert.equal(gated.verdict, "fail");
   assert.equal(gated.riskScore, bare.riskScore);
+  // Every shot with copy also carries a typed picture, so the line-picture gate (bespoke films) passes too.
   const signed = {
     ...plan,
+    shots: plan.shots.map((shot) => ({
+      ...shot,
+      picture: {
+        shows: "the line set large on a flat ground",
+        link: "type-only" as const,
+        source: ["typography" as const],
+      },
+    })),
     signature: { description: "the price line tears", shotIds: [plan.shots[0]!.id], whyFromIdea: "odds move" },
   };
   const fresh = checkPlan(signed, POLYMARKET(), undefined, undefined, { bespoke: true, blocks: [hero], recent: [] });

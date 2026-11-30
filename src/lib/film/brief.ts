@@ -21,6 +21,7 @@ import {
   productOnlyProofs,
   projectRubricVersion,
   reviewFile,
+  reviewRounds,
   stimulusSeed,
 } from "./studio";
 import { writeStimuli } from "./stimuli";
@@ -37,6 +38,7 @@ import {
   FIXER_AGENT,
   FORBIDDEN_FOR_ALL,
   P,
+  GUIDE_DIR,
   REFERENCE_DIR,
   RENDER,
   STEP_RULES,
@@ -145,6 +147,8 @@ function resolveStepInputs(project: FilmProject, step: ChainStep, tokens: Tokens
     existsSync(path.join(project.rootDir, fill(P("music-decision.json"), tokens) ?? ""));
   const route = routeFor(project, tokens);
   const absent = absentOutputs(route.type, route.secondary);
+  const listed = new Set<string>();
+  let guided = false;
   return inputs.flatMap((input) => {
     if (input.onlyFor && !input.onlyFor.includes(route.type)) return [];
     if (input.unlessSilence && silent) return [];
@@ -152,9 +156,19 @@ function resolveStepInputs(project: FilmProject, step: ChainStep, tokens: Tokens
     const file = fill(input.path, tokens);
     if (file === undefined) return input.optional ? [] : [inputLine(input.path, input.what)];
     if (input.optional && !existsSync(path.join(project.rootDir, file))) return [];
-    return [inputLine(file, input.what, input.optional)];
+    // A reference's blueprint can come in both as the targets' tracked input and as the guide's untracked one.
+    if (listed.has(file)) return [];
+    listed.add(file);
+    const firstGuide = input.path.startsWith(GUIDE_DIR) && !guided;
+    if (firstGuide) guided = true;
+    const what = firstGuide ? `${input.what}${guideNote(tokens)}` : input.what;
+    return [inputLine(file, what, input.optional)];
   });
 }
+
+/** Says which reference the guide inputs come from, so the choice is visible to the agent and the user. */
+const guideNote = (tokens: Tokens) =>
+  tokens["guideReferenceFrom"] === "brief" ? " (the brief's first reference: the targets were set by hand)" : "";
 
 const LIBRARY_LINE =
   '- the motion library: `pnpm library:list --query "<what>"`, then import the block from its importPath; wrap the film in FilmFinish';
@@ -507,13 +521,24 @@ function criticBrief(project: FilmProject, step: ChainStep, state: StepState, to
   const roundTokens: Tokens = { ...tokens, round: String(round) };
   const target = fill(critic.target, tokens)!;
   const packDir = fill(CRITIC_PACK_DIR, roundTokens)!;
-  const referenceDir = tokens["referenceId"] ? fill(REFERENCE_DIR, tokens) : undefined;
+  const referenceDir = tokens["referenceId"]
+    ? fill(REFERENCE_DIR, tokens)
+    : tokens["guideReference"]
+      ? fill(GUIDE_DIR, tokens)
+      : undefined;
   const output = `${tokens["dir"]}/pipeline/critique/${critic.prefix}${round}.json`;
   const inputs = [
     inputLine(target, "what you judge"),
     inputLine(fill(BRIEF, tokens)!, "the brief, as the user approved it"),
     inputLine(fill(TARGETS, tokens)!, "the targets; advisory when the brief's profile is promo", true),
-    ...(referenceDir ? [inputLine(referenceDir, "the reference film's measured and judged layers")] : []),
+    ...(referenceDir
+      ? [
+          inputLine(
+            referenceDir,
+            `the reference film's measured and judged layers; open its frames in visuals/ (contact-sheet-*.jpg) and judge the work beside them${guideNote(tokens)}`,
+          ),
+        ]
+      : []),
     ...(critic.pack
       ? [
           inputLine(
@@ -920,10 +945,25 @@ export function buildBrief(
     throw new ChainRefusal(`Step ${stepId} is ${state.status}: ${state.reasons.join(" ")}`);
   if (state.status === "stale" && state.openUpstream.length)
     throw new ChainRefusal(`Step ${stepId} must wait: ${state.reasons.join(" ")}`);
-  // A stale pool's first lane brief opens the new round (studio.ts); the other lanes then see it as due.
-  if (step.fanOut && role === "owner" && state.status === "stale")
+  // A stale pool's first lane brief opens the new round (studio.ts); the other lanes then see it as due. So does a lane
+  // brief whose round is already reviewed, whatever the step's status (failing on a changed input, say): otherwise the
+  // authors rewrite a judged round and the pool refuses their files as already passed.
+  const reviewed =
+    step.fanOut !== undefined &&
+    reviewRounds(project.projectDir, step.fanOut.kind).some(
+      (entry) => entry.round === authorRound(project.projectDir, step.fanOut!.kind),
+    );
+  if (step.fanOut && role === "owner" && (state.status === "stale" || reviewed))
     try {
-      openPoolRound(project.projectDir, step.fanOut.kind, state.reasons);
+      openPoolRound(
+        project.projectDir,
+        step.fanOut.kind,
+        state.status === "stale"
+          ? state.reasons
+          : [
+              `The lanes were briefed again after round ${authorRound(project.projectDir, step.fanOut.kind)} was reviewed.`,
+            ],
+      );
     } catch (error) {
       if (error instanceof StudioRefusal) throw new ChainRefusal(error.message);
       throw error;

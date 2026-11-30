@@ -58,6 +58,24 @@ A user gate opens only for an approval event in `pipeline/approvals/<step>.json`
 
 Limits that the commands enforce: three critic rounds, no rising score in two rounds, three fixer rounds on a failing measurement. Other steps' stop rules are in the brief, for the owner to follow.
 
+## User choices at the gates
+
+At the concept gate the user may bring an idea of their own, such as a test cut they watched and approved outside the pool: `film:approve --step concept --answer <their words> --adopt <idea.json>` adds it (one concept candidate with `origin {by: "user", quote, evidence}`, evidence paths inside the repository) beside the director's three, whose order and arguments stay, and selects it. A user idea needs no board and is outside `concept-from-review`; `creative:pick` drops it.
+
+At the script gate, if the user prefers the runner-up, `film:approve --step script --answer <their words> --choice <pool id or variant letter>` makes it `script.json` and moves the winner to `script-alternative`; `script-from-review` accepts the runner-up only with the winner kept beside it.
+
+## Reference guide
+
+Since 2026-11-28 the reference the user gave reaches every maker and critic, even when the targets were set by hand. `{guideReference}` (`guideReference` in `src/lib/film/state.ts`) is the targets' `referenceId`, else the brief's first `references` entry that the library holds. `REFERENCE_GUIDE` in `chain.ts` (its blueprint, techniques, edit, story, visual and breakdown) is an input of strategy, ideas and every maker from script on. It is untracked, so a deeper analysis informs the next run and never reopens an approved step. A critic brief names the guide's directory and its contact sheets. `plan:check` adds the advisory `reference-pace`: a plan more than 2x away from the reference's judged cuts a minute or median shot warns, with both numbers, since a pass against hand-set targets says nothing about the reference.
+
+On a critic-gated step, once a critic has judged that exact artefact, the user's own `film:approve --answer` passes whatever the verdict: quality is the user's judgement. A proxy or a policy still waits for the critic's ask, and nobody passes an artefact no critic has judged.
+
+## Approved pilot
+
+When the user approves a pilot (a test cut built outside the steps) as the direction, `pnpm film:pilot --project <id> --render <mp4> --code <dir> --strips <dir> --report <md> --answer "<their words>"` writes `pipeline/pilot.json`: their words and each file's SHA-256. `PILOT_INPUT` in `chain.ts` puts it before every maker from the script on and narration, untracked, so recording or replacing it reopens nothing. Makers open its render and strips and carry its method to the whole film, not its frames; the steps' own gates still decide.
+
+Narration follows the script, not only the type: when `script.json` has `voiceoverEnabled: true`, `stepEnabled` (`routes.ts`) runs the narration step, with its tools, for any type but talking-head and replica, so a voiced motion-graphics or footage film gets its takes and `narration:check` timing.
+
 ## Files
 
 Under `public/projects/<id>/pipeline/`: `brief.json`, `product-sources.json`, `product-truth.json`, `film-targets.json`, `strategy.json`, `strategy.md`, `category-scan.json`, `skips/<step>.json`, `stimuli/`, `concepts/<team>.json`, `pools/` (pools and keys), `rounds/<kind>-<n>/` (every round's pool, key and author files, with `round.json` naming its review and judged record), `creative-review/` (with `judged/`), `concept.json`, `concept.md`, `concept-boards.json`, `boards/`, `scripts/<v>.json`, `script-alternative.json`, `music-shortlist.json`, `music-decision.json`, `audio-map.json`, `script.json`, `script-music-map.json`, `material.json`, `design.json`, `look/styleframes.png`, `motion-plan.json`, `cue-sheet.json`, `cue-placements.json`, `sound-cues.json`, `plan-check.json`, `build.json`, `motion-check.json`, `mix-plan.json`, `mix-report.json`, `film-measure.json`, `critique/`, `critic-pack/`, `approvals/`, `chain/` (receipts), `briefs/`, `spine.md`. At the critic's ask, the user's go-on (`film:approve --step critic`) binds the judged `film.mp4` and `film-measure.json` hashes and holds only at that ask; an old go-on bound to `{}` opens nothing (2026-11-28). `sound-cues.json` is the sound step's output, not the build's: the build's `sfx:cues` draft is not in its receipt, so sound's rewrite leaves build sealed (2026-11-28). The master is `audio/master.wav`. Renders are `out/<id>/animatic.mp4` and `out/<id>/film.mp4`.

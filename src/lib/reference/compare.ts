@@ -32,6 +32,7 @@ import {
   compareTiming,
   type Finding,
 } from "./findings";
+import { compareFinish, measureFinish } from "./finish";
 import { readAnalysisMedia, readLayer, referenceDirectory } from "./library";
 import { frameDifferenceCurve } from "./motion";
 import { replicaFindings } from "./replica";
@@ -453,6 +454,32 @@ export function compareReference(request: {
     weightedHistogram(renderSamples, renderSpans),
   );
   findings.push(...palette.findings);
+  const referenceFinish = readLayer(directory, "finish.json");
+  let finish: ReturnType<typeof compareFinish> | undefined;
+  if (referenceFinish) {
+    emitProgress("Measuring the recreation's finish");
+    const renderFinish = measureFinish({
+      referenceId: request.id,
+      media: render,
+      info: renderInfo,
+      shots: renderSpans.map((span, index) => ({
+        id: span.id ?? `r${index + 1}`,
+        startSec: span.startSec,
+        endSec: span.endSec,
+        transitionIn: "cut",
+        transitionConfidence: 1,
+      })),
+    });
+    finish = compareFinish(referenceFinish, renderFinish);
+    findings.push(
+      ...finish.findings.map((row) => ({
+        component: "finish" as const,
+        where: "whole film",
+        severity: row.severity,
+        text: row.text,
+      })),
+    );
+  }
   const strict = replica
     ? replicaFindings({
         fps: renderInfo.fps,
@@ -527,6 +554,14 @@ export function compareReference(request: {
       unit: "Wasserstein distance per Lab channel between duration-weighted histograms (L in lightness points, a and b in colour points)",
     },
     shots: pairs,
+    ...(finish
+      ? {
+          finish: {
+            method: "finish.json's measures run on the render, without its cadence (motion analysis)",
+            rows: finish.rows,
+          },
+        }
+      : {}),
     ...(cameraNote ? { cameraNote } : {}),
     ...(strict
       ? {

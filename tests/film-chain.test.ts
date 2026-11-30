@@ -28,13 +28,17 @@ import {
   type CommandAlias,
 } from "../src/lib/film/chain";
 import { buildBrief, dispatchTotals, renderBrief } from "../src/lib/film/brief";
-import { FILM_TYPES } from "../src/lib/film/routes";
+import { checkReferencePace } from "../src/lib/film/plan-check";
+import { FILM_TYPES, resolveRoute } from "../src/lib/film/routes";
+import { PILOT, stepById } from "../src/lib/film/chain";
+import { FilmPilotSchema } from "../src/types/film";
 import { PIPELINE_STAGES } from "../src/types/pipeline";
 import { usageDir } from "../src/lib/library/usage";
 import { takeRepeated } from "../src/lib/film/cli";
 import { readUserWords } from "../src/lib/film/spine";
 import {
   toConceptApproved,
+  toConceptAwaiting,
   toScriptPicked,
   writeBoards,
   writeReview,
@@ -740,6 +744,84 @@ test("changing an approved concept closes its gate and stales the music", (t) =>
   assert.equal(film.status("music"), "stale");
 });
 
+test("--adopt brings the user's own idea to the concept gate beside the director's three, and selects it", (t) => {
+  const film = setup(t);
+  film.place("brief.json");
+  film.seal("intake");
+  film.approve("intake");
+  film.place("product-truth.json");
+  film.seal("truth");
+  film.place("film-targets.json");
+  film.seal("reference");
+  toConceptAwaiting(film, ID);
+  assert.equal(film.status("concept"), "awaiting-gate");
+  const before = JSON.parse(readFileSync(path.join(film.pipeline, "concept.json"), "utf8"));
+  const approve = (...extra: string[]) =>
+    cli(film.root, "scripts/film-approve.ts", "--project", ID, "--step", "concept", ...extra);
+  film.blob("out/film/sketch/test-cut.mp4", "a test cut");
+  const idea = {
+    id: "U1",
+    title: "The user's test cut",
+    premise: "What the approved test cut tells.",
+    coreImage: "Cold messages piling up unanswered.",
+    openingFrame: "A wall of unanswered messages.",
+    whyWatch: "The user approved it after watching.",
+    origin: { by: "user", quote: "yes, build this one", evidence: ["out/film/sketch/test-cut.mp4"] },
+  };
+  const write = (name: string, value: unknown) => {
+    const file = path.join(film.root, name);
+    writeFileSync(file, JSON.stringify(value));
+    return name;
+  };
+
+  const noOrigin = write("no-origin.json", { ...idea, origin: undefined });
+  assert.equal(approve("--answer", "yes", "--adopt", noOrigin).json.error, "INVALID_INPUT");
+  const missing = write("missing.json", { ...idea, origin: { ...idea.origin, evidence: ["out/film/none.mp4"] } });
+  assert.match(approve("--answer", "yes", "--adopt", missing).json.message ?? "", /does not exist/);
+  const clash = write("clash.json", { ...idea, id: before.candidates[0].id });
+  assert.match(approve("--answer", "yes", "--adopt", clash).json.message ?? "", /director's ideas/);
+  const good = write("idea.json", idea);
+  assert.equal(approve("--answer", "yes", "--adopt", good, "--choice", "U1").json.error, "INVALID_INPUT");
+  assert.equal(
+    JSON.stringify(JSON.parse(readFileSync(path.join(film.pipeline, "concept.json"), "utf8"))),
+    JSON.stringify(before),
+    "refused adoptions leave concept.json as the director wrote it",
+  );
+
+  const result = approve("--answer", "yes, then music", "--adopt", good);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.json.metadata.selectedId, "U1");
+  const after = JSON.parse(readFileSync(path.join(film.pipeline, "concept.json"), "utf8"));
+  assert.deepEqual(after.candidates.slice(0, 3), before.candidates, "the director's ideas, order and arguments stay");
+  assert.equal(after.candidates[3].origin.by, "user");
+  assert.equal(after.selectedId, "U1");
+  assert.equal(film.status("concept"), "done");
+});
+
+test("--choice on the script gate puts the runner-up in script.json and keeps the winner beside it", (t) => {
+  const film = setup(t);
+  toMusicApproved(film);
+  film.place("audio-map.json");
+  film.seal("audio-map");
+  toScriptPicked(film, ID);
+  film.seal("script");
+  assert.equal(film.status("script"), "awaiting-gate");
+  const read = (name: string) => JSON.parse(readFileSync(path.join(film.pipeline, name), "utf8"));
+  const winner = read("script.json");
+  const runnerUp = read("script-alternative.json");
+  const approve = (...extra: string[]) =>
+    cli(film.root, "scripts/film-approve.ts", "--project", ID, "--step", "script", ...extra);
+
+  assert.equal(approve("--answer", "the third", "--choice", "S9").json.error, "INVALID_INPUT");
+  assert.deepEqual(read("script.json"), winner, "a refused choice leaves the winner");
+
+  const result = approve("--answer", "the second one, closer to the test cut", "--choice", runnerUp.variant);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(read("script.json"), runnerUp.script);
+  assert.deepEqual(read("script-alternative.json").script, winner, "the director's winner stays beside it");
+  assert.equal(film.status("script"), "done");
+});
+
 test("the old approve entry opens the intake gate only for a brief no newer than it", (t) => {
   const film = setup(t);
   film.place("brief.json");
@@ -1042,6 +1124,45 @@ test("targets from a reference must name a library entry that passes, and resolv
   );
 });
 
+test("hand-set targets still give makers the brief's reference, untracked", (t) => {
+  const film = setup(t, undefined, { references: ["ref-absent", "ref-two"] });
+  film.place("brief.json");
+  film.seal("intake");
+  film.approve("intake");
+  film.place("product-truth.json");
+  film.seal("truth");
+  film.place("film-targets.json");
+  film.seal("reference");
+  for (const layer of ["blueprint.json", "techniques.json", "edit.json"])
+    film.blob(`design-reference/library/ref-two/${layer}`, "{}");
+  const tokens = baseTokens(film.project());
+  assert.equal(tokens["referenceId"], undefined, "manual targets name no reference");
+  assert.deepEqual([tokens["guideReference"], tokens["guideReferenceFrom"]], ["ref-two", "brief"]);
+  const strategy = buildBrief(film.project(), "strategy").prompt;
+  assert.ok(strategy.includes("design-reference/library/ref-two/techniques.json"));
+  assert.match(strategy, /ref-two\/blueprint\.json[^\n]*the brief's first reference/);
+  const tracked = Object.keys(deriveChain(film.project()).steps.find((step) => step.id === "strategy")!.inputs);
+  assert.ok(!tracked.some((file) => file.includes("ref-two")), "a deeper analysis never reopens an approved step");
+
+  film.edit("film-targets.json", (targets) => Object.assign(targets, { source: "reference", referenceId: "ref-two" }));
+  const measured = baseTokens(film.project());
+  assert.deepEqual([measured["guideReference"], measured["guideReferenceFrom"]], ["ref-two", "targets"]);
+});
+
+test("plan:check reports the distance to the reference's pace as advice, never as the verdict", () => {
+  const plan = {
+    projectId: "p",
+    fps: 30,
+    shots: Array.from({ length: 4 }, (_, index) => ({ id: `s${index}`, durationFrames: 90 })),
+  } as unknown as Parameters<typeof checkReferencePace>[0];
+  const far = checkReferencePace(plan, [3, 3, 3, 3], { id: "ref", cutsPerMinute: 94, medianShotSec: 0.53 });
+  assert.equal(far.status, "warn");
+  assert.match(far.message, /15 times a minute.*ref cuts 94 times a minute/);
+  assert.equal(far.score, 0);
+  const near = checkReferencePace(plan, [3, 3, 3, 3], { id: "ref", cutsPerMinute: 20, medianShotSec: 2.5 });
+  assert.equal(near.status, "pass");
+});
+
 test("an agent not yet defined gets a brief that says so; a defined one is told to read its file", (t) => {
   const film = setup(t);
   film.place("brief.json");
@@ -1180,6 +1301,24 @@ test("the look step's critic is independent too, and judges the sheet", (t) => {
     "a new round for changed frames",
   );
   writeCritique(film, "look-round-2.json", critique(2, sha("frames two"), "approve-for-human"));
+  assert.equal(film.status("look"), "done");
+});
+
+test("the user's own words go on past a critic's revise on the exact artefact it judged, a proxy does not", (t) => {
+  const film = setup(t);
+  toScriptApproved(film);
+  film.place("design.json");
+  const sheet = path.join(path.relative(film.root, film.pipeline), "look/styleframes.png");
+  film.blob(sheet, "frames");
+  film.seal("look");
+  writeCritique(film, "look-round-1.json", critique(1, sha("old frames"), "revise"));
+  assert.throws(() => approveStep(film.project(), "look", "go on"), /with its critic/, "a verdict on other frames");
+  writeCritique(film, "look-round-2.json", critique(2, sha("frames"), "revise", 5));
+  assert.throws(
+    () => approveStep(film.project(), "look", "go on", undefined, { kind: "benchmark", reason: "bench" }),
+    /with its critic/,
+  );
+  approveStep(film.project(), "look", "go on");
   assert.equal(film.status("look"), "done");
 });
 
@@ -2024,6 +2163,24 @@ test("feedback on the concept reopens the idea pool: a new round with the user's
   assert.match(ask.why, /same objection/);
 });
 
+test("a lane brief after a reviewed round opens the next round, even when the step is not stale", (t) => {
+  const film = setup(t);
+  toAccepted(film);
+  assert.notEqual(stepState(film, "ideas").status, "stale");
+  assert.equal(existsSync(reopensFile(film.dir, "ideas")), false);
+  const brief = buildBrief(film.project(), "ideas", { lane: "metaphor" }).prompt;
+  assert.match(brief, /Write round 2/, "round 1 is judged: the authors write the next round, not over it");
+  const reopens = poolReopens(film.dir, "ideas");
+  assert.deepEqual(
+    reopens.map((entry) => entry.round),
+    [2],
+  );
+  assert.match(reopens[0]!.changed[0]!, /briefed again after round 1 was reviewed/);
+  buildBrief(film.project(), "ideas", { lane: "provocation" });
+  assert.equal(poolReopens(film.dir, "ideas").length, 1, "one reopen per round, however many briefs");
+  assert.equal(nextAction(film.project()).dispatches?.length, 3, "the round 1 files are superseded");
+});
+
 test("feedback on the words reopens the script variants; the review and the pick run again", (t) => {
   const film = setup(t);
   toAccepted(film);
@@ -2346,4 +2503,37 @@ test("frame feedback timing: the render's rate and frame count bound the frame; 
   );
   assert.equal(cliRefusal.json.error, "STAGE_INCOMPLETE");
   assert.match(cliRefusal.json.message!, /outside the project/);
+});
+
+test("an approved pilot reaches every maker from the script on, untracked, and its record is hash-bound", () => {
+  const steps = resolveRoute("motion-graphics", "footage").steps;
+  for (const id of ["script-variants", "script", "material", "look", "beat-sheet", "animatic", "build", "sound"]) {
+    assert.ok(
+      steps.find((step) => step.id === id)!.inputs.some((row) => row.path === PILOT && row.optional),
+      `${id} reads the pilot`,
+    );
+    const input = stepById(id)!.inputs.find((row) => row.path === PILOT);
+    assert.equal(input?.untracked, true, `${id}: recording a pilot never reopens it`);
+  }
+  assert.ok(
+    resolveRoute("motion-graphics").steps.every(
+      (step) => step.id !== "intake" || !step.inputs.some((row) => row.path === PILOT),
+    ),
+    "the brief and the strategy are made before any pilot",
+  );
+  const sha = "a".repeat(64);
+  const pilot = {
+    schemaVersion: 1,
+    userWords: "давай его продолжать",
+    recordedAt: "2026-11-28T00:00:00.000Z",
+    render: { path: "out/p/pilot.mp4", sha256: sha, durationSec: 14.9, width: 1920, height: 1080, fps: 30 },
+    code: [{ path: "src/projects/p/pilot/Pilot.tsx", sha256: sha }],
+  };
+  assert.equal(FilmPilotSchema.safeParse(pilot).success, true);
+  assert.equal(FilmPilotSchema.safeParse({ ...pilot, code: [] }).success, false, "a pilot names its code");
+  assert.equal(
+    FilmPilotSchema.safeParse({ ...pilot, render: { ...pilot.render, sha256: "x" } }).success,
+    false,
+    "the render is hash-bound",
+  );
 });

@@ -5,7 +5,7 @@ import { histogramMeans, wasserstein, type LabHistogram } from "./align";
 // ReelMimic's perception/distance.py (MIT, © 2026 ReelMimic contributors); there is no overall score and no verdict.
 
 export type Finding = {
-  component: "alignment" | "cuts" | "timing" | "motion" | "camera" | "colour" | "palette";
+  component: "alignment" | "cuts" | "timing" | "motion" | "camera" | "colour" | "palette" | "finish";
   where: string;
   severity: "major" | "minor";
   text: string;

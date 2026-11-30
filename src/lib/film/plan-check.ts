@@ -5,6 +5,7 @@ import { stopSec } from "../audio-map/edit-plan";
 import { MAX_LEAD_FRAMES } from "../audio-map/leads";
 import { decideFilmEvents, describeUndecided, DECISION_FIX, isDecided } from "../audio/cut-decisions";
 import { describeRange, hasLimit, inRange, median, round, varietyRatio } from "./stats";
+import { checkLinePictures, MIN_SHOWN_SHARE } from "./line-picture";
 import type { LibraryUsage, UsageBlock } from "../../types/tournament";
 
 // Reads a plan before anything is built and blocks a slideshow. Scores run 0 (no risk) to 5.
@@ -74,7 +75,7 @@ const INFERRED_HOLD_SLACK = 2;
 const HIERARCHY_MIN_LAYERS = 3;
 const LINEAR = /\blinear\b/i;
 /** Film-level gates: they block by failing and, like the slop signatures, stay out of the risk mean. */
-export const FILM_GATE_DIMENSIONS = ["cross-film-repetition", "signature-element"] as const;
+export const FILM_GATE_DIMENSIONS = ["cross-film-repetition", "signature-element", "line-picture"] as const;
 /** Dimensions kept out of the risk mean. */
 export const UNSCORED_PLAN_DIMENSIONS: readonly string[] = [...SLOP_PLAN_DIMENSIONS, ...FILM_GATE_DIMENSIONS];
 /** An entrance that does not move: nothing for a curve to shape. */
@@ -659,6 +660,45 @@ export function checkSignature(plan: MotionPlan): PlanFinding {
   };
 }
 
+/**
+ * A bespoke film's shots that carry words each say what the viewer sees, tied to the words (line-picture.ts): at least
+ * half are shown literally, as a changing interface or figure, by the speaker or as large type, and mood or metaphor
+ * never runs longer than the most allusive reference.
+ */
+export function checkLinePicture(plan: MotionPlan): PlanFinding {
+  const dimension = "line-picture";
+  const copy = new Map<string, string[]>();
+  for (const line of plan.onScreenCopy) copy.set(line.shotId, [...(copy.get(line.shotId) ?? []), line.text]);
+  const lines = plan.shots
+    .filter((shot) => copy.has(shot.id))
+    .map((shot) => ({ id: shot.id, text: copy.get(shot.id)!.join(" "), picture: shot.picture }));
+  const { problems, stats, missing } = checkLinePictures(lines, { label: "shot" });
+  const fix =
+    "Give every shot with words a `picture` {shows, link, source}: show the noun, the action, the figure or the interface changing; set verbs and abstractions as large type; keep mood and metaphor between proofs.";
+  if (problems.length)
+    return {
+      dimension,
+      status: "fail",
+      score: 3,
+      value: stats.shownShare,
+      target: { min: MIN_SHOWN_SHARE },
+      message: `${problems.join("; ")}.`,
+      fix,
+      shotIds: missing.length ? missing : lines.map((line) => line.id),
+    };
+  return {
+    dimension,
+    status: "pass",
+    score: 0,
+    value: stats.shownShare,
+    target: { min: MIN_SHOWN_SHARE },
+    message: lines.length
+      ? `The picture shows ${stats.shown} of ${stats.lines} lines (${stats.literal} literally, ${stats.typeOnly} as type); the longest run on mood or metaphor is ${stats.longestUnshownRun}.`
+      : "No shot carries words.",
+    shotIds: [],
+  };
+}
+
 const CUE_DRIFT_FRAMES = 1;
 
 function checkCues(plan: MotionPlan, cueSheet: CueSheet | undefined): PlanFinding {
@@ -848,7 +888,50 @@ export function checkStructure(plan: MotionPlan, map: AudioMap, cueSheet?: CueSh
 }
 
 /** What plan:check knows beyond the plan: this film's library blocks and the last films' usage, and whether it is a bespoke film. */
-export type PlanContext = { blocks?: readonly UsageBlock[]; recent?: readonly LibraryUsage[]; bespoke?: boolean };
+/** The pace of the reference the film studies (state.ts guideReference), measured from its judged edit. */
+export type ReferencePace = { id: string; cutsPerMinute: number; medianShotSec: number };
+
+export type PlanContext = {
+  blocks?: readonly UsageBlock[];
+  recent?: readonly LibraryUsage[];
+  bespoke?: boolean;
+  referencePace?: ReferencePace;
+};
+
+/** Within this factor of the reference's pace a plan reads as the same kind of film. */
+const REFERENCE_PACE_FACTOR = 2;
+
+/**
+ * Advisory: how far the plan's pace sits from the reference the user gave. Hand-set targets can drift from the
+ * reference when the reason behind them changes; a pass against such targets says nothing about the reference.
+ */
+export function checkReferencePace(plan: MotionPlan, lengths: number[], reference: ReferencePace): PlanFinding {
+  const durationSec = lengths.reduce((sum, length) => sum + length, 0);
+  const cutsPerMinute = durationSec > 0 ? ((plan.shots.length - 1) / durationSec) * 60 : 0;
+  const medianShotSec = median(lengths);
+  const cutRatio = cutsPerMinute / Math.max(reference.cutsPerMinute, 0.001);
+  const shotRatio = medianShotSec / Math.max(reference.medianShotSec, 0.001);
+  const apart = (ratio: number) => ratio < 1 / REFERENCE_PACE_FACTOR || ratio > REFERENCE_PACE_FACTOR;
+  const message = `The plan cuts ${round(cutsPerMinute, 1)} times a minute with a median shot of ${round(medianShotSec, 2)} s; the reference ${reference.id} cuts ${reference.cutsPerMinute} times a minute with a median shot of ${reference.medianShotSec} s.`;
+  if (!apart(cutRatio) && !apart(shotRatio))
+    return {
+      dimension: "reference-pace",
+      status: "pass",
+      score: 0,
+      value: round(cutsPerMinute, 1),
+      message,
+      shotIds: [],
+    };
+  return {
+    dimension: "reference-pace",
+    status: "warn",
+    score: 0,
+    value: round(cutsPerMinute, 1),
+    message: `${message} That is more than ${REFERENCE_PACE_FACTOR}x apart, so this is a different kind of film from the reference.`,
+    fix: "If the film should feel like the reference, plan its pace from the reference's edit.json and say so to the user; if the distance is intended, check the targets' reason still holds and tell the user before building.",
+    shotIds: [],
+  };
+}
 
 export function checkPlan(
   plan: MotionPlan,
@@ -875,7 +958,7 @@ export function checkPlan(
     checkTextHolds(plan),
     checkEntryHierarchy(plan),
     ...(context.blocks ? [checkCrossFilmRepetition(context.blocks, context.recent ?? [])] : []),
-    ...(context.bespoke ? [checkSignature(plan)] : []),
+    ...(context.bespoke ? [checkSignature(plan), checkLinePicture(plan)] : []),
   ];
   const scored = findings.filter((finding) => !UNSCORED_PLAN_DIMENSIONS.includes(finding.dimension));
   const riskScore = round(scored.reduce((sum, finding) => sum + finding.score, 0) / scored.length, 2);
@@ -893,6 +976,13 @@ export function checkPlan(
       shotsPer30Sec: round((plan.shots.length / durationSec) * 30, 1),
     },
     findings,
-    ...(audioMap ? { advisory: checkStructure(plan, audioMap, cueSheet) } : {}),
+    ...(audioMap || context.referencePace
+      ? {
+          advisory: [
+            ...(audioMap ? checkStructure(plan, audioMap, cueSheet) : []),
+            ...(context.referencePace ? [checkReferencePace(plan, lengths, context.referencePace)] : []),
+          ],
+        }
+      : {}),
   };
 }
