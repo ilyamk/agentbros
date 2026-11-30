@@ -192,10 +192,11 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-21: product-promo raised for the boot row (107,763): the Drei shot techniques in the engine-selection skill; context-growth-approved.
  * 2026-11-21: product-promo raised again (107,986): five playbooks recommend the new DesignBookmark-inspired blocks; context-growth-approved.
  * 2026-11-21: product-promo raised again (108,056): the film:style command and the style card docs the run now reads; context-growth-approved.
+ * 2026-11-30: product-promo (108,919) and explainer (118,509) raised: the planned-carry and film-defect sensor notes the run reads (build gates, carry reference); boot unchanged.
  */
 const RUN_CEILINGS: Record<string, number> = {
-  "product-promo": 108_075,
-  explainer: 118_500,
+  "product-promo": 108_919,
+  explainer: 118_509,
   "shorts-from-long": 81_500,
 };
 

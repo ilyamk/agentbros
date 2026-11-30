@@ -80,6 +80,7 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "film:versions": "disk housekeeping of any bespoke film's kept renders; docs/cleanup.md",
   "narration:check":
     "the narration step of any voiced film type (explainer, ui-demo, ai-video); docs/production-chain/narration.md",
+  "journal:active": "agent active time behind any film's time claims; src/lib/film/AGENTS.md",
   "step:violations": "the step lease's out-of-step report on any film or footage project; docs/step-lease.md",
   "studio:open": "the user's live Remotion Studio of any project, opened from the console; docs/console.md",
 
