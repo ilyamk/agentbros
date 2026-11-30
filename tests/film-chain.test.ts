@@ -1642,6 +1642,58 @@ test("every brief handed out is logged with its bytes, and film:status shows the
   assert.equal(status.json.metadata["profile"], "full");
 });
 
+test("the user's feedback reaches the critic and the fixer as protected decisions, after it is settled too", (t) => {
+  const film = setup(t);
+  toMeasured(film);
+  const dir = path.join(film.pipeline, "feedback");
+  mkdirSync(dir, { recursive: true });
+  const record = (id: string, route: string, items: unknown[]) =>
+    writeFileSync(
+      path.join(dir, `${id}.json`),
+      JSON.stringify({
+        schemaVersion: 1,
+        id,
+        route,
+        watched: { path: `out/${ID}/film.mp4`, sha256: sha("render-0") },
+        source: { kind: "user", at: "2026-11-20T10:00:00Z" },
+        verdict: "revise",
+        items,
+      }),
+    );
+  const item = (id: string, quote: string, status: string, extra: object = {}) => ({
+    id,
+    quote,
+    aspect: "shot",
+    severity: "must",
+    routedTo: "build",
+    status,
+    ...extra,
+  });
+  // Settled already: no open/build.json, only the durable record, as by critique round 3.
+  record("fb-001", "film", [
+    item("i1", "keep the sound-analysis frame, I asked for it", "addressed", { at: { fromSec: 12, toSec: 15 } }),
+    item("i2", "drop the confetti", "declined", { declinedBecause: "the block has none" }),
+  ]);
+  record("fb-002", "footage", [item("i1", "FOOTAGE_ONLY_WORDS", "open")]);
+
+  const prompt = buildBrief(film.project(), "critic").prompt;
+  assert.match(prompt, /## The user's decisions \(protected\)/);
+  assert.ok(
+    prompt.includes(`- fb-001 i1 (shot, must at 12-15s): "keep the sound-analysis frame, I asked for it"`),
+    prompt,
+  );
+  assert.match(prompt, /\(protected fb-NNN iN: execution only\)/);
+  assert.ok(!prompt.includes("drop the confetti"), "a declined item was never in the film");
+  assert.ok(!prompt.includes("FOOTAGE_ONLY_WORDS"), "only film feedback");
+  for (const banned of ["routedTo", "addressed", "pipeline/feedback", "spine", "concept.json", "--note"])
+    assert.ok(!prompt.includes(banned), banned);
+
+  writeCritique(film, "round-1.json", critique(1, sha("render-1"), "revise", 3));
+  const fixer = buildBrief(film.project(), "critic", { role: "fixer" }).prompt;
+  assert.ok(fixer.includes(`fb-001 i1`), "the fixer sees the same decisions");
+  assert.match(fixer, /not attempted — conflicts with fb-NNN iN/);
+});
+
 // --- The user's feedback as a step input ---
 
 function toAccepted(film: Temp) {
@@ -2113,7 +2165,8 @@ test("feedback --frame --region: one item with the frame, its time and the area,
   assert.ok(readUserWords(film.dir, "build").some((line) => line.includes(where) && line.includes(words)));
 
   // Next round the build's owner answers it (the real dispatch, with its readiness check) and sees where the user
-  // pointed; the critic's fixer cannot run while the build is open, and the critic stays blind.
+  // pointed; the critic's fixer cannot run while the build is open, and the critic sees the user's words only as a
+  // protected decision: no open file, no instruction to fix it.
   const next = nextAction(film.project());
   assert.deepEqual([next.action, next.step], ["dispatch", "build"]);
   assert.ok(buildBrief(film.project(), "build").prompt.includes(where));
@@ -2121,10 +2174,11 @@ test("feedback --frame --region: one item with the frame, its time and the area,
   const fixer = renderBrief(film.project(), "critic", { role: "fixer" }).prompt;
   assert.match(fixer, /## The user's feedback on the film/);
   assert.ok(fixer.includes(where) && fixer.includes(words) && fixer.includes("feedback/open/build.json"));
-  assert.ok(
-    !renderBrief(film.project(), "critic", { role: "critic" }).prompt.includes(words),
-    "the critic stays blind",
-  );
+  const critic = renderBrief(film.project(), "critic", { role: "critic" }).prompt;
+  const protectedSection = critic.split("## The user's decisions (protected)")[1]?.split("\n## ")[0] ?? "";
+  assert.ok(protectedSection.includes(words) && protectedSection.includes(where), "a protected decision");
+  assert.equal(critic.split(words).length, 2, "the user's words appear once, as a protected decision");
+  assert.ok(!critic.includes("feedback/open/") && !critic.includes("## The user's feedback on the film"));
 });
 
 test("ref:rate on a styleframe reaches the look owner's brief and reopens nothing", (t) => {
