@@ -155,7 +155,10 @@ export function emitError(opts: {
  * - On any other Error: emits `{ ok: false, error: "INTERNAL", ... }` and exits 1.
  */
 export async function runScript(
-  fn: () => Promise<{ outputs?: string[]; metadata?: Record<string, unknown> }>,
+  fn: (context: {
+    /** The step guard's warning, which the success envelope carries; for a script that writes its envelope itself. */
+    stepGuard?: Record<string, unknown>;
+  }) => Promise<{ outputs?: string[]; metadata?: Record<string, unknown> }>,
 ): Promise<never> {
   const startedAt = Date.now();
   // Who runs this (cli/channel.ts): decided now, while the console grant is still in the env and fresh.
@@ -188,7 +191,7 @@ export async function runScript(
     }
     await guardPause();
     const stepGuard = await guardStep();
-    const result = await fn();
+    const result = await fn(stepGuard ? { stepGuard } : {});
     emitSuccess({
       outputs: result.outputs ?? [],
       metadata: stepGuard ? { ...(result.metadata ?? {}), stepGuard } : (result.metadata ?? {}),

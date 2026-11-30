@@ -18,6 +18,7 @@ import { enableTailwind } from "@remotion/tailwind-v4";
 import { ensureAssetsForCli } from "../shared-assets/cli";
 import { needsForComposition } from "../shared-assets/needs";
 import { CliErrorObject, emitProgress } from "../cli";
+import { childProcesses, killGroups, SETUP_TIMEOUT_MS, type Watchdog } from "../sensors/watchdog";
 
 export const DEFAULT_ENTRY = "src/index.ts";
 export const GL_CHOICES = ["angle", "swangle", "swiftshader", "egl", "vulkan", "angle-egl"] as const;
@@ -31,6 +32,8 @@ export type CompositionSource = {
   gl: string;
   propsFile?: string;
   prepareAssets?: boolean;
+  /** Bounds each setup stage and closes what this run started if any stage or later step times out. */
+  watchdog?: Watchdog;
 };
 type Session = {
   serveUrl: string;
@@ -38,6 +41,7 @@ type Session = {
   composition: VideoConfig;
   inputProps: Record<string, unknown>;
   chromiumOptions: ChromiumOptions;
+  watchdog?: Watchdog;
 };
 
 function readProps(file?: string): Record<string, unknown> {
@@ -63,8 +67,14 @@ export async function withComposition<T>(
   const inputProps = readProps(source.propsFile);
   if (source.prepareAssets) await ensureAssetsForCli(needsForComposition(source.composition, inputProps));
   const chromiumOptions: ChromiumOptions = { gl: source.gl as ChromiumOptions["gl"] };
+  const { watchdog } = source;
   const outDir = mkdtempSync(path.join(tmpdir(), "motion-bundle-"));
+  // A timeout or a signal exits without running the finally blocks below.
+  const removeBundle = () => rmSync(outDir, { recursive: true, force: true });
+  process.once("exit", removeBundle);
+  const forgetBundle = watchdog?.onTimeout(removeBundle);
   try {
+    watchdog?.arm("bundle", SETUP_TIMEOUT_MS);
     emitProgress(`Bundling ${source.entry}`);
     const serveUrl = await bundle({
       entryPoint,
@@ -84,12 +94,22 @@ export async function withComposition<T>(
           })
         : undefined;
     if (installed && !("path" in installed)) throw new Error("Installed Chromium required; downloads are forbidden");
+    watchdog?.arm("open browser", SETUP_TIMEOUT_MS);
+    emitProgress("Opening the browser");
+    const before = new Set(watchdog ? childProcesses(/chrom/i) : []);
     const browser = await openBrowser("chrome", {
       logLevel: "error",
       chromiumOptions,
       ...(installed ? { browserExecutable: installed.path } : {}),
     });
+    // The browser this call launched, so a timeout can make sure it is gone without touching anyone else's.
+    const launched = watchdog ? childProcesses(/chrom/i).filter((pid) => !before.has(pid)) : [];
+    const forgetBrowser = watchdog?.onTimeout(async () => {
+      await browser.close({ silent: true }).catch(() => undefined);
+      killGroups(launched);
+    });
     try {
+      watchdog?.arm("select composition", SETUP_TIMEOUT_MS);
       const composition = await selectComposition({
         serveUrl,
         id: source.composition,
@@ -102,12 +122,16 @@ export async function withComposition<T>(
         if (/could not find composition/i.test(message)) throw invalid(message);
         throw error;
       });
-      return await work({ serveUrl, browser, composition, inputProps, chromiumOptions });
+      return await work({ serveUrl, browser, composition, inputProps, chromiumOptions, watchdog });
     } finally {
+      if (!watchdog?.timedOut) watchdog?.note("closing the browser");
       await browser.close({ silent: true });
+      forgetBrowser?.();
     }
   } finally {
-    rmSync(outDir, { recursive: true, force: true });
+    forgetBundle?.();
+    process.off("exit", removeBundle);
+    removeBundle();
   }
 }
 

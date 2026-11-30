@@ -2,6 +2,7 @@ import { renderStill, type ChromiumOptions, type HeadlessBrowser } from "@remoti
 import type { VideoConfig } from "remotion";
 import { measureScript, type PageMeasurement } from "./page-measure";
 import type { PlatformFont } from "./text-checks";
+import type { Watchdog } from "./watchdog";
 
 type Page = Awaited<ReturnType<HeadlessBrowser["newPage"]>>;
 export type Session = {
@@ -10,6 +11,7 @@ export type Session = {
   composition: VideoConfig;
   inputProps: Record<string, unknown>;
   chromiumOptions: ChromiumOptions;
+  watchdog?: Watchdog;
 };
 export type PageEvents = { onException: (message: string) => void; onConsoleError: (message: string) => void };
 type ExceptionEvent = { exceptionDetails: { text?: string; exception?: { description?: string } } };
@@ -24,6 +26,8 @@ export class FramePage {
   constructor(
     private readonly page: Page,
     private readonly composition: VideoConfig,
+    /** Names the call in progress for a timeout message. */
+    private readonly note: (call: string) => void = () => undefined,
   ) {}
 
   private async send<T>(method: string, params?: unknown): Promise<T> {
@@ -35,6 +39,7 @@ export class FramePage {
 
   /** Throws if the page cancels the render or does not settle. */
   async seek(frame: number): Promise<void> {
+    this.note("seek");
     await this.page.evaluate(`window.remotion_setFrame(${frame}, ${JSON.stringify(this.composition.id)}, 0)`);
     const deadline = Date.now() + SEEK_TIMEOUT_MS;
     for (;;) {
@@ -47,10 +52,12 @@ export class FramePage {
         throw new Error(`Frame ${frame} did not settle within ${SEEK_TIMEOUT_MS}ms: a delayRender() handle is open.`);
       await new Promise((resolve) => setTimeout(resolve, 5));
     }
+    this.note("document.fonts.ready");
     await this.page.evaluate("document.fonts.ready.then(() => true)");
   }
 
   measure(): Promise<PageMeasurement> {
+    this.note("measure");
     return this.page.evaluate(
       measureScript({ width: this.composition.width, height: this.composition.height }),
     ) as Promise<PageMeasurement>;
@@ -58,6 +65,7 @@ export class FramePage {
 
   /** The fonts Chromium drew a measured node with, by its index in the last `measure`. */
   async platformFonts(index: number): Promise<PlatformFont[]> {
+    this.note("platform fonts");
     if (!this.fontsReady) {
       await this.send("DOM.enable");
       await this.send("CSS.enable");
@@ -75,6 +83,7 @@ export class FramePage {
 
   async capture(): Promise<Buffer> {
     const { width, height } = this.composition;
+    this.note("capture");
     const { data } = await this.send<{ data: string }>("Page.captureScreenshot", {
       format: "png",
       clip: { x: 0, y: 0, width, height, scale: 1 },
@@ -87,6 +96,7 @@ export class FramePage {
 
   /** Keep layout and media in place while measuring the backdrop under the glyphs. */
   async captureTextBackdrop(): Promise<Buffer> {
+    this.note("text backdrop");
     await this.page.evaluate(`(() => {
       const style = document.createElement("style");
       style.id = "__motionCheckBackdrop";
@@ -113,7 +123,9 @@ export async function withFramePage(
   events: PageEvents,
   work: (page: FramePage) => Promise<void>,
 ): Promise<string | undefined> {
-  const { browser, composition, serveUrl, inputProps, chromiumOptions } = session;
+  const { browser, composition, serveUrl, inputProps, chromiumOptions, watchdog } = session;
+  const note = (call: string) => watchdog?.note(call);
+  note("open page");
   const newPage = browser.newPage;
   let threw = false;
   let workFailed = false;
@@ -121,7 +133,7 @@ export async function withFramePage(
   browser.newPage = (async (options: Parameters<HeadlessBrowser["newPage"]>[0]) => {
     browser.newPage = newPage;
     const page = await newPage.call(browser, options);
-    const framePage = new FramePage(page, composition);
+    const framePage = new FramePage(page, composition, note);
     (page._client() as unknown as { on: (event: string, handler: (event: ExceptionEvent) => void) => void }).on(
       "Runtime.exceptionThrown",
       ({ exceptionDetails }) => {

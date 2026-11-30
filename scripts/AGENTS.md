@@ -1,6 +1,6 @@
 # Scripts — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-11-27
 
 Motion renders resolve the composition’s shared assets using its input props.
 
@@ -42,6 +42,7 @@ Higgsfield scenarios (2026-11-16): `hf:pricing --sync --scenarios` adds exact sa
 - **Local narration:** `voiceover:local --engine portable --prepare` prepares weights explicitly. Synthesis runs offline, caches takes and emits estimated timing only after matching readback ([speech](../docs/speech.md#portable-narration)).
 - **Sound:** no SFX audio in git, only manifests, the index and CLAP vectors; `sfx:find` and `sfx:cues` fetch missing kinds, `assets:sync` shared media ([assets](../docs/assets.md)). ElevenLabs SFX stay `needs-generation` (paid, with consent). In `music` the user decides the route; acquiring stays on the CLI.
 - **Motion library:** run `library:catalogue` after changing a block.
+- **motion:check (2026-11-27):** prints `frame N/M`, plus a `Still at <stage>` line after 15 s without progress. A frame stalled for `--frame-timeout-ms` (120 s) or the whole run past `--timeout-ms` (default: setup plus 15 s a frame) ends in `TIMEOUT`, naming the stage and call that hung, after closing the browser it started (its own children only, never a name-based kill). `--output <file>` writes the envelope atomically only when the check finishes, so a refusal, timeout or crash keeps the previous file; never use `>`. A hard kill of node (SIGKILL) can still orphan Chromium on macOS, so run long films in the background rather than under a short foreground timeout.
 - **Colour (2026-11-21):** `colour:*` is local and free; `colour:lut` refuses a LUT without a licence ([colour grading](../docs/colour-grading.md)).
 - **Discovery (2026-11-15):** `fal:find` returns match provenance; no signal returns an empty successful answer with suggestions and an optional memory gap command.
 - **Generation:** new production uses `generate:model`; `generate:image` and `generate:video` are legacy routes. `generate:music --provider fal` is a durable job: `--dry-run` quotes, the same arguments resume it. Spend: `budget`, `cost:report`; `budget --ceiling-usd` raising the ceiling (or a first one above zero) needs `--answer "<the user's words>"`, never the agent's (2026-11-16). A published `generate:model` video gets `metadata.motion` (local, free); with `context.expect: { motion: "animated"|"still" }` also `metadata.acceptance` and, on a miss, `nextAction: "review-motion"` while `ok` stays true; `film:measure --expect-motion` judges a render the same way (2026-11-17). A `context.referencePack` request must be an approved pack's `<pack>/request.json`; reference inputs on a profiled endpoint without one warn, or refuse with `AGENTBROS_REFERENCE_PACKS=enforce` (`off` silences; RFC 0003 D8, 2026-11-17).

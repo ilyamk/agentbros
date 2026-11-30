@@ -34,7 +34,7 @@ pnpm exec tsx --test tests/film-studio.test.ts tests/film-routes.test.ts
 
 ## Slop signatures
 
-Method: [build gates](../../../docs/production-chain/build-gates.md#slop-signatures), [slop catalogue](../../../design-reference/slop-catalogue.md). plan:check `SLOP_PLAN_DIMENSIONS` (`curve-linear`, `text-hold-long`, `entry-hierarchy`) stay out of the risk mean (`checkPlan`, state.ts's promo recompute). film:measure `motion-spread` (evidence `spread`) and `fast-motion-sharp` (evidence `sharpness`, step `sharpnessStep(fps)`) ceilings rise to the reference's `measuredFrom` share plus 0.1, warn until `judge:calibrate` makes them eligible; evidence lacking a field is measured again. Thresholds say `// calibrated on N references, <date>` or `// provisional` ([calibration](../../../design-reference/calibration.md)). Build's motion:check gets `--safe-zone {format}` (token `format`).
+Method: [build gates](../../../docs/production-chain/build-gates.md#slop-signatures), [slop catalogue](../../../design-reference/slop-catalogue.md). plan:check `SLOP_PLAN_DIMENSIONS` (`curve-linear`, `text-hold-long`, `entry-hierarchy`) stay out of the risk mean (`checkPlan`, state.ts's promo recompute). film:measure `motion-spread` (evidence `spread`) and `fast-motion-sharp` (evidence `sharpness`, step `sharpnessStep(fps)`) ceilings rise to the reference's `measuredFrom` share plus 0.1, warn until `judge:calibrate` makes them eligible; evidence lacking a field is measured again. Thresholds say `// calibrated on N references, <date>` or `// provisional` ([calibration](../../../design-reference/calibration.md)). Build's motion:check gets `--safe-zone {format}` (token `format`), kept with `--output`, not `>` (2026-11-27).
 
 ## Tournaments and repetition
 

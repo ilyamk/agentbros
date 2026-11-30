@@ -1215,7 +1215,7 @@ test("the critic loop: fixer, new render, new critic, a limit of three, then the
   assert.ok(fixer.includes("critique/round-1.json"));
   assert.ok(
     fixer.includes(
-      `pnpm motion:check --composition FilmFixture --project ${ID} --safe-zone vertical > public/projects/${ID}/pipeline/motion-check.json`,
+      `pnpm motion:check --composition FilmFixture --project ${ID} --safe-zone vertical --output public/projects/${ID}/pipeline/motion-check.json`,
     ),
   );
   assert.ok(

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
@@ -271,3 +271,91 @@ test(
     assert.equal(hero.metadata.counters.textOutsideSafeZone, 0, "the default fit stays inside the vertical safe zone");
   },
 );
+
+/** Direct children of `parent`, read from ps: no name match, so nothing outside this test's own process tree. */
+function childrenOf(parent: number): number[] {
+  try {
+    return execFileSync("ps", ["-A", "-o", "pid=,ppid="], { encoding: "utf8" })
+      .split("\n")
+      .map((line) => line.trim().split(/\s+/).map(Number))
+      .filter(([pid, ppid]) => ppid === parent && Number.isInteger(pid))
+      .map(([pid]) => pid!);
+  } catch {
+    return [];
+  }
+}
+const alive = (pid: number) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+test(
+  "a frame that never resolves ends in TIMEOUT, leaves no browser behind and keeps the --output file",
+  { skip, timeout: 180000 },
+  async (t) => {
+    const root = workspace(t);
+    const kept = path.join(root, "motion-check.json");
+    const before = '{"ok":true,"kept":"previous result"}\n';
+    writeFileSync(kept, before);
+    const child = spawn(
+      process.execPath,
+      [
+        tsx,
+        path.join(repo, "scripts/motion-check.ts"),
+        "--entry",
+        entry,
+        "--composition",
+        "Hang",
+        "--public-dir",
+        path.join(root, "public"),
+        "--frames",
+        "0-6",
+        "--frame-timeout-ms",
+        "8000",
+        "--output",
+        kept,
+      ],
+      { cwd: repo, env: { AGENTBROS_NO_DOTENV: "1", PATH: process.env.PATH, HOME: process.env.HOME } },
+    );
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString()));
+    child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString()));
+    // tsx runs the script in a child node; the browsers are that node's children.
+    const browsers = new Set<number>();
+    const watch = setInterval(() => {
+      for (const node of childrenOf(child.pid!)) for (const pid of childrenOf(node)) browsers.add(pid);
+    }, 250);
+    const status = await new Promise<number | null>((resolve) => child.on("exit", resolve));
+    clearInterval(watch);
+    const lines = stdout.trim().split("\n");
+    assert.equal(lines.length, 1, `stdout must be one JSON line: ${stdout}\n${stderr}`);
+    const result = JSON.parse(lines[0]!) as {
+      ok: boolean;
+      error: string;
+      message: string;
+      details: { stage: string; detail: string };
+    };
+    assert.equal(status, 1);
+    assert.equal(result.error, "TIMEOUT", stderr);
+    assert.equal(result.details.stage, "frame 3 (4/7)");
+    assert.match(result.message, /frame 3/);
+    assert.match(stderr, /frame 4\/7 \(frame 3 of 30\)/);
+    assert.ok(browsers.size > 0, "the run launched a browser");
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    assert.deepEqual([...browsers].filter(alive), [], "every browser the run started is gone");
+    assert.equal(readFileSync(kept, "utf8"), before);
+  },
+);
+
+test("--output keeps the same envelope as stdout when the check finishes", { skip, timeout: 120000 }, (t) => {
+  const root = workspace(t);
+  const kept = path.join(root, "pipeline", "motion-check.json");
+  const { status, result } = check(root, "Clean", "--frames", "0-2", "--output", kept);
+  assert.equal(status, 0, JSON.stringify(result));
+  assert.deepEqual(JSON.parse(readFileSync(kept, "utf8")), result);
+});
