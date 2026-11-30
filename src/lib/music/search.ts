@@ -4,6 +4,7 @@ import { briefIsMeasurable, fitFromMetadata } from "./fit";
 import type { MusicHttp } from "./http";
 import { commerciallyUsable } from "./licence";
 import { searchProviders, type Credentials, type StockQuery } from "./providers";
+import { assessHitQuality, PROVIDER_PRIOR } from "./quality";
 import { MusicSearchFileSchema, type MusicBrief, type MusicHit, type MusicSearchFile } from "./types";
 
 const landing = (hit: MusicHit) =>
@@ -56,15 +57,33 @@ export function scoreHit(hit: MusicHit, query: StockQuery): { score: number; why
   return { score, why: why.join("; ") };
 }
 
-/** With a measurable brief the fit leads and the licence and access score breaks ties. */
+/**
+ * With a measurable brief the fit leads and the licence and access score breaks ties. Production
+ * quality (src/lib/music/quality.ts) is subtracted either way, and a curated catalogue gets its prior.
+ */
 export function rankHit(hit: MusicHit, query: StockQuery): MusicHit {
   const base = scoreHit(hit, query);
-  if (!query.brief || !briefIsMeasurable(query.brief)) return { ...hit, score: base.score, why: base.why };
+  const quality = assessHitQuality(hit, { commercial: query.commercial });
+  const prior = Math.max(0, PROVIDER_PRIOR[hit.provider]?.prior ?? 0);
+  const adjust = (score: number) => Math.round((score + prior - quality.penalty) * 100) / 100;
+  const qualityWhy = [
+    ...(prior ? [`${PROVIDER_PRIOR[hit.provider]!.note ?? hit.provider}`] : []),
+    ...quality.issues.map((issue) => `${issue.severity === "exclude" ? "EXCLUDED: " : ""}${issue.detail}`),
+  ].join("; ");
+  if (!query.brief || !briefIsMeasurable(query.brief))
+    return { ...hit, quality, score: adjust(base.score), why: [qualityWhy, base.why].filter(Boolean).join("; ") };
   const fit = hit.fit?.analysed ? hit.fit : fitFromMetadata(hit, query.brief);
-  const score = Math.round((base.score * 0.4 + fit.score) * 100) / 100;
-  return { ...hit, fit, score, why: [...fit.notes, base.why].filter(Boolean).join("; ") };
+  return {
+    ...hit,
+    fit,
+    quality,
+    score: adjust(base.score * 0.4 + fit.score),
+    why: [qualityWhy, ...fit.notes, base.why].filter(Boolean).join("; "),
+  };
 }
 
+const excludedLast = (a: MusicHit, b: MusicHit) =>
+  Number(a.quality?.verdict === "exclude") - Number(b.quality?.verdict === "exclude");
 const byScore = (a: MusicHit, b: MusicHit) => (b.score ?? 0) - (a.score ?? 0);
 
 /** Measures the top `top` candidates that have a preview, then ranks the whole list again. */
@@ -83,7 +102,10 @@ export async function analyseSearch(
   const measured = new Map(hits.map((hit) => [hit.id, hit]));
   const candidates = file.candidates
     .map((hit) => rankHit(measured.get(hit.id) ?? hit, query))
-    .sort((a, b) => Number(Boolean(b.fit?.analysed)) - Number(Boolean(a.fit?.analysed)) || byScore(a, b));
+    .sort(
+      (a, b) =>
+        excludedLast(a, b) || Number(Boolean(b.fit?.analysed)) - Number(Boolean(a.fit?.analysed)) || byScore(a, b),
+    );
   return {
     file: MusicSearchFileSchema.parse({ ...file, candidates }),
     failures,
@@ -100,7 +122,7 @@ export async function searchFreeStock(
   credentials: Credentials,
 ): Promise<MusicSearchFile & { manualRoutes: unknown[] }> {
   const results = await searchProviders(http, query, credentials);
-  const excluded = { licenceUnknown: 0, nonCommercial: 0, noDerivatives: 0, tooShort: 0 };
+  const excluded: Record<string, number> = { licenceUnknown: 0, nonCommercial: 0, noDerivatives: 0, tooShort: 0 };
   const kept = dedupe(results.flatMap((result) => result.hits)).filter((hit) => {
     if (query.minDurationSec && hit.durationSec !== undefined && hit.durationSec < query.minDurationSec)
       return (void excluded.tooShort++, false);
@@ -110,7 +132,16 @@ export async function searchFreeStock(
     if (!hit.syncAllowed) return (void excluded.noDerivatives++, false);
     return true;
   });
-  const ranked = kept.map((hit) => rankHit(hit, query)).sort(byScore);
+  // Metadata gates (no author to credit, ...) drop a hit here; file gates need --analyse or the shortlist.
+  const ranked = kept
+    .map((hit) => rankHit(hit, query))
+    .filter((hit) => {
+      if (hit.quality?.verdict !== "exclude") return true;
+      for (const issue of hit.quality.issues.filter((item) => item.severity === "exclude"))
+        excluded[issue.code] = (excluded[issue.code] ?? 0) + 1;
+      return false;
+    })
+    .sort(byScore);
   // No single provider takes more than about a third of the list.
   const cap = Math.max(1, Math.ceil(query.limit / 3)),
     counts = new Map<string, number>(),
@@ -129,6 +160,7 @@ export async function searchFreeStock(
     kind: "free-stock",
     brief: `${query.query}${query.mood ? `; mood: ${query.mood}` : ""}${query.commercial ? "; commercial" : ""}`,
     ...(query.brief ? { musicBrief: query.brief } : {}),
+    commercial: query.commercial,
     providers: results.map((result) => result.status),
     excluded,
     candidates: chosen,
