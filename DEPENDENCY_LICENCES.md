@@ -15,7 +15,7 @@ Includes production, development, optional/platform packages and the package man
 | Package | Version | Declared licence | Policy | Notice files | Source review |
 |---|---|---|---|---|---|
 | @alloc/quick-lru | 5.3.0 | MIT | allowed | 1 | Automatic policy |
-| @axe-core/playwright | 4.14.0 | MPL-2.0 | review | 1 | conditional |
+| @axe-core/playwright | 4.14.1 | MPL-2.0 | review | 1 | Automatic policy |
 | @babel/code-frame | 7.29.7 | MIT | allowed | 1 | Automatic policy |
 | @babel/compat-data | 7.29.7 | MIT | allowed | 1 | Automatic policy |
 | @babel/core | 7.29.13 | MIT | allowed | 1 | Automatic policy |
@@ -37,11 +37,8 @@ Includes production, development, optional/platform packages and the package man
 | @babel/types | 7.29.14 | MIT | allowed | 1 | Automatic policy |
 | @dimforge/rapier3d-compat | 0.12.0 | Apache-2.0 | allowed | 1 | Automatic policy |
 | @emnapi/core | 1.11.3 | MIT | allowed | 1 | supported |
-| @emnapi/core | 2.0.0-beta.2 | MIT | allowed | 1 | supported |
 | @emnapi/runtime | 1.11.3 | MIT | allowed | 1 | supported |
-| @emnapi/runtime | 2.0.0-beta.2 | MIT | allowed | 1 | supported |
 | @emnapi/wasi-threads | 1.2.3 | MIT | allowed | 1 | supported |
-| @emnapi/wasi-threads | 2.2.0 | MIT | allowed | 1 | supported |
 | @esbuild/aix-ppc64 | 0.28.1 | MIT | allowed | 0 | conditional |
 | @esbuild/aix-ppc64 | 0.28.2 | MIT | allowed | 0 | conditional |
 | @esbuild/android-arm64 | 0.28.1 | MIT | allowed | 0 | conditional |
@@ -116,8 +113,7 @@ Includes production, development, optional/platform packages and the package man
 | @monogrid/gainmap-js | 3.7.3 | MIT | allowed | 1 | Automatic policy |
 | @msgpack/msgpack | 3.1.3 | ISC | allowed | 1 | Automatic policy |
 | @napi-rs/wasm-runtime | 1.1.6 | MIT | allowed | 0 | conditional |
-| @napi-rs/wasm-runtime | 1.2.6 | MIT | allowed | 0 | conditional |
-| @oxc-project/types | 0.156.0 | MIT | allowed | 1 | Automatic policy |
+| @oxc-project/types | 0.160.0 | MIT | allowed | 1 | Automatic policy |
 | @phosphor-icons/core | 2.1.1 | MIT | allowed | 1 | Automatic policy |
 | @playwright/test | 1.65.1 | Apache-2.0 | allowed | 2 | Automatic policy |
 | @pnpm/exe.android-arm64 | 12.21.0 | MIT | allowed | 1 | supported |
@@ -199,64 +195,64 @@ Includes production, development, optional/platform packages and the package man
 | @react-three/fiber | 9.8.2 | MIT | allowed | 0 | conditional |
 | @react-three/postprocessing | 3.2.2 | MIT | allowed | 1 | Automatic policy |
 | @reduxjs/toolkit | 2.14.0 | MIT | allowed | 1 | Automatic policy |
-| @remotion/bundler | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/captions | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/cli | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/codemods | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/compositor-darwin-arm64 | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-darwin-x64 | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-gnu | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-musl | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-gnu | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-musl | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-win32-x64-msvc | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/effects | 4.0.544 | UNLICENSED | refused | 0 | conditional |
-| @remotion/elevenlabs | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/fonts | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/gif | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/google-fonts | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/gsap | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/layout-utils | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/licensing | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/light-leaks | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/lottie | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/media-utils | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/media | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/motion-blur | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/noise | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/openai-whisper | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/paths | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/player | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/renderer | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/sdk | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/shapes | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/streaming | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio-protocol | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/studio-server | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio-shared | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/tailwind-v4 | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/three | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/timeline-utils | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/transitions | 4.0.544 | UNLICENSED | refused | 1 | conditional |
-| @remotion/web-renderer | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/zod-types | 4.0.544 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-android-arm-eabi | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-android-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-darwin-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-darwin-x64 | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-freebsd-x64 | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-arm-gnueabihf | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-arm64-gnu | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-arm64-musl | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-ppc64-gnu | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-s390x-gnu | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-x64-gnu | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-linux-x64-musl | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-openharmony-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-wasm32-wasi | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-win32-arm64-msvc | 1.2.19 | MIT | allowed | 0 | conditional |
-| @rolldown/binding-win32-x64-msvc | 1.2.19 | MIT | allowed | 0 | conditional |
+| @remotion/bundler | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/captions | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/cli | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/codemods | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/compositor-darwin-arm64 | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/compositor-darwin-x64 | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/compositor-linux-arm64-gnu | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/compositor-linux-arm64-musl | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/compositor-linux-x64-gnu | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/compositor-linux-x64-musl | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/compositor-win32-x64-msvc | 4.0.547 | Unknown | missing | 0 | Automatic policy |
+| @remotion/effects | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/elevenlabs | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/fonts | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/gif | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/google-fonts | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/gsap | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/layout-utils | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/licensing | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/light-leaks | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/lottie | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/media-utils | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/media | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/motion-blur | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/noise | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/openai-whisper | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/paths | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/player | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/sdk | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/shapes | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/streaming | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio-protocol | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/studio-server | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio-shared | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/tailwind-v4 | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/three | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/timeline-utils | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/transitions | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 2 | Automatic policy |
+| @remotion/web-renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
+| @remotion/zod-types | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @rolldown/binding-android-arm-eabi | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-android-arm64 | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-darwin-arm64 | 1.3.4 | MIT | allowed | 0 | Automatic policy |
+| @rolldown/binding-darwin-x64 | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-freebsd-x64 | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-arm-gnueabihf | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-arm64-gnu | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-arm64-musl | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-ppc64-gnu | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-s390x-gnu | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-x64-gnu | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-linux-x64-musl | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-openharmony-arm64 | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-wasm32-wasi | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-win32-arm64-msvc | 1.3.4 | Unknown | missing | 0 | Automatic policy |
+| @rolldown/binding-win32-x64-msvc | 1.3.4 | Unknown | missing | 0 | Automatic policy |
 | @rolldown/pluginutils | 1.1.1 | MIT | allowed | 1 | Automatic policy |
 | @rspack/binding-darwin-arm64 | 2.3.0 | MIT | allowed | 1 | Automatic policy |
 | @rspack/binding-darwin-x64 | 2.3.0 | MIT | allowed | 1 | supported |
@@ -329,7 +325,7 @@ Includes production, development, optional/platform packages and the package man
 | @tanstack/virtual-core | 3.17.7 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/dom | 10.4.2 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/react | 16.3.3 | MIT | allowed | 1 | Automatic policy |
-| @testing-library/user-event | 14.6.12 | MIT | allowed | 1 | Automatic policy |
+| @testing-library/user-event | 14.6.13 | MIT | allowed | 1 | Automatic policy |
 | @tweenjs/tween.js | 23.1.3 | MIT | allowed | 1 | Automatic policy |
 | @tybys/wasm-util | 0.10.5 | MIT | allowed | 1 | supported |
 | @types/aria-query | 5.0.4 | MIT | allowed | 1 | Automatic policy |
@@ -357,11 +353,11 @@ Includes production, development, optional/platform packages and the package man
 | @types/eslint | 9.6.1 | MIT | allowed | 1 | Automatic policy |
 | @types/estree | 1.0.10 | MIT | allowed | 1 | Automatic policy |
 | @types/json-schema | 7.0.15 | MIT | allowed | 1 | Automatic policy |
-| @types/node | 26.6.6 | MIT | allowed | 1 | Automatic policy |
+| @types/node | 26.6.11 | MIT | allowed | 1 | Automatic policy |
 | @types/offscreencanvas | 2019.7.3 | MIT | allowed | 1 | Automatic policy |
 | @types/react-dom | 19.3.0 | MIT | allowed | 1 | Automatic policy |
 | @types/react-reconciler | 0.28.9 | MIT | allowed | 1 | Automatic policy |
-| @types/react | 19.3.0 | MIT | allowed | 1 | Automatic policy |
+| @types/react | 19.3.3 | MIT | allowed | 1 | Automatic policy |
 | @types/stats.js | 0.17.4 | MIT | allowed | 1 | Automatic policy |
 | @types/three | 0.187.0 | MIT | allowed | 1 | Automatic policy |
 | @types/use-sync-external-store | 0.0.6 | MIT | allowed | 1 | Automatic policy |
@@ -390,8 +386,8 @@ Includes production, development, optional/platform packages and the package man
 | @use-gesture/core | 10.3.1 | MIT | allowed | 1 | Automatic policy |
 | @use-gesture/react | 10.3.1 | MIT | allowed | 1 | Automatic policy |
 | @vitejs/plugin-react | 6.3.0 | MIT | allowed | 1 | Automatic policy |
-| @vitest/mocker | 5.1.0 | MIT | allowed | 1 | Automatic policy |
-| @vitest/spy | 5.1.0 | MIT | allowed | 1 | Automatic policy |
+| @vitest/mocker | 5.1.2 | MIT | allowed | 1 | Automatic policy |
+| @vitest/spy | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/ast | 1.14.1 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/floating-point-hex-parser | 1.13.2 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/helper-api-error | 1.13.2 | MIT | allowed | 1 | Automatic policy |
@@ -604,6 +600,7 @@ Includes production, development, optional/platform packages and the package man
 | ms | 2.1.3 | MIT | allowed | 1 | Automatic policy |
 | n8ao | 2.1.0 | ISC | allowed | 1 | Automatic policy |
 | nanoid | 3.3.20 | MIT | allowed | 1 | Automatic policy |
+| napi-windows-process-start-time | 0.1.0 | Unknown | missing | 0 | Automatic policy |
 | neo-async | 2.6.2 | MIT | allowed | 1 | Automatic policy |
 | no-case | 3.0.4 | MIT | allowed | 1 | Automatic policy |
 | node-releases | 2.0.64 | MIT | allowed | 1 | Automatic policy |
@@ -652,11 +649,11 @@ Includes production, development, optional/platform packages and the package man
 | recharts | 3.10.1 | MIT | allowed | 1 | Automatic policy |
 | redux-thunk | 3.1.0 | MIT | allowed | 1 | Automatic policy |
 | redux | 5.0.1 | MIT | allowed | 1 | Automatic policy |
-| remotion | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| remotion | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | Automatic policy |
 | require-from-string | 2.0.2 | MIT | allowed | 1 | Automatic policy |
 | reselect | 5.2.0 | MIT | allowed | 1 | Automatic policy |
 | resolve-from | 4.0.0 | MIT | allowed | 1 | Automatic policy |
-| rolldown | 1.2.19 | MIT | allowed | 1 | Automatic policy |
+| rolldown | 1.3.4 | MIT | allowed | 1 | Automatic policy |
 | rw | 1.3.3 | BSD-3-Clause | allowed | 1 | Automatic policy |
 | safer-buffer | 2.1.2 | MIT | allowed | 1 | Automatic policy |
 | saxes | 6.0.0 | ISC | allowed | 0 | conditional |
@@ -720,8 +717,8 @@ Includes production, development, optional/platform packages and the package man
 | util-deprecate | 1.0.2 | MIT | allowed | 1 | Automatic policy |
 | utility-types | 3.11.0 | MIT | allowed | 1 | Automatic policy |
 | victory-vendor | 37.4.1 | MIT AND ISC AND BSD-3-Clause | allowed | 1 | Automatic policy |
-| vite | 8.3.8 | MIT | allowed | 1 | Automatic policy |
-| vitest | 5.1.0 | MIT | allowed | 1 | Automatic policy |
+| vite | 8.4.0 | MIT | allowed | 1 | Automatic policy |
+| vitest | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | w3c-xmlserializer | 6.0.0 | MIT | allowed | 1 | Automatic policy |
 | wasm-feature-detect | 1.10.1 | Apache-2.0 | allowed | 1 | Automatic policy |
 | watchpack | 2.6.4 | MIT | allowed | 1 | Automatic policy |
