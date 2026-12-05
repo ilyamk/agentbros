@@ -5,11 +5,13 @@ import { intentCurves } from "../../../timing";
 import type { Cue } from "../../types";
 import { orbitPoints } from "../../effects/flash-plan";
 import {
-  SAFE,
   SAMPLE_ITEMS,
   arrayItemsSchema,
+  boundsOf,
+  boundsSchema,
   boxOfRects,
   clamp,
+  pastSafe,
   exitStarts,
   floatOffset,
   headOf,
@@ -47,6 +49,8 @@ export const behindOrbitSchema = z.object({
   /** Tile width in px at 1080 wide. */
   tileWidth: z.number().min(90).max(260).default(150),
   tone: toneSchema,
+  /** Keep the ring in the safe zone, or let it use the frame's width on a close-up (array-plan `boundsSchema`). */
+  bounds: boundsSchema,
   inFrames: timingSchema.inFrames.default(14),
   gapFrames: timingSchema.gapFrames.default(3),
   holdFrames: timingSchema.holdFrames.default(66),
@@ -65,16 +69,17 @@ const exitAt = (p: BehindOrbitProps) => behindOrbitFormedAt(p) + p.holdFrames;
 export const behindOrbitFrames = (p: BehindOrbitProps) =>
   Math.max(...exitStarts(p.items.length, exitAt(p), p.gapFrames)) + p.exitFrames + 1;
 
-/** Ring geometry at rest: centre, half-axes, px, clamped so tiles stay in the safe zone. */
+/** Ring geometry at rest: centre, half-axes, px, clamped so tiles stay inside the bounds. */
 export const behindOrbitRing = (p: BehindOrbitProps) => {
+  const room = boundsOf(p.bounds);
   const head = headOf(p);
   const tileH = p.tileWidth * 1.12;
   const half = p.tileWidth * 0.5;
-  const rx = Math.max(p.tileWidth * 0.6, Math.min(p.radius * p.faceWidth, (SAFE.right - SAFE.left) / 2 - half));
+  const rx = Math.max(p.tileWidth * 0.6, Math.min(p.radius * p.faceWidth, (room.right - room.left) / 2 - half));
   // An off-centre face shifts the ring inward rather than pushing tiles into the platform's interface.
-  const cx = clamp(head.cx, SAFE.left + rx + half, SAFE.right - rx - half);
+  const cx = clamp(head.cx, room.left + rx + half, room.right - rx - half);
   const ry = rx * Math.cos((p.tilt * Math.PI) / 180) + Math.abs(rx * Math.sin((p.roll * Math.PI) / 180));
-  const cy = clamp(head.cy - p.lift * p.faceWidth, SAFE.top + ry + tileH * 0.5, SAFE.bottom - ry - tileH * 0.6);
+  const cy = clamp(head.cy - p.lift * p.faceWidth, room.top + ry + tileH * 0.5, room.bottom - ry - tileH * 0.6);
   return { cx, cy, rx, ry };
 };
 
@@ -180,6 +185,7 @@ export const BehindOrbit: React.FC<BehindOrbitProps> = (p) => {
                 blur={tile.blur * unit}
                 tone={p.tone}
                 labelSize={size}
+                overflow={pastSafe(tile.x, tile.y, p.tileWidth * tile.scale, p.tileWidth * 1.12 * tile.scale)}
               />
             ),
           )}

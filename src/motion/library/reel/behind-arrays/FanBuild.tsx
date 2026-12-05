@@ -7,7 +7,10 @@ import {
   MAX_ITEMS,
   arcPoses,
   arrayItemsSchema,
+  boundsOf,
+  boundsSchema,
   boxOfRects,
+  pastSafe,
   floatOffset,
   headOf,
   landFrames,
@@ -41,9 +44,13 @@ export const behindFanBuildSchema = z.object({
   /** Distance of the cards from the head's centre, in face widths. */
   radius: z.number().min(0.4).max(1.6).default(0.95),
   /** Total angle of the fan, degrees. */
-  spread: z.number().min(30).max(170).default(116),
+  spread: z.number().min(30).max(170).default(150),
   /** How much each card leans with its place on the arc (0 upright, 1 radial). */
-  turn: z.number().min(0).max(1).default(0.45),
+  turn: z.number().min(0).max(1).default(0.25),
+  /** Height of the arc as a share of its width (1 a circle; less lays the fan beside a head with no room above it). */
+  squash: z.number().min(0.3).max(1).default(1),
+  /** Keep the cards in the safe zone, or let them use the frame's width on a close-up (array-plan `boundsSchema`). */
+  bounds: boundsSchema,
   tileWidth: z.number().min(100).max(240).default(150),
   /** Frames a card travels out from behind the head. */
   travelFrames: z.number().int().min(4).max(24).default(10),
@@ -79,6 +86,8 @@ const poses = (p: BehindFanBuildProps) => {
       turn: p.turn,
       w: p.tileWidth,
       h: p.tileWidth * 1.12,
+      squash: p.squash,
+      bounds: boundsOf(p.bounds),
     }),
   };
 };
@@ -148,6 +157,7 @@ export const BehindFanBuild: React.FC<BehindFanBuildProps> = (p) => {
                 opacity={card.opacity}
                 tone={p.tone}
                 labelSize={size}
+                overflow={pastSafe(card.x, card.y, p.tileWidth * card.scale, p.tileWidth * 1.12 * card.scale)}
               />
             ),
           )}

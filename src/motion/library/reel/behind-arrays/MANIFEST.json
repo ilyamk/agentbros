@@ -81,12 +81,16 @@
     "out/showcase/behind-lineup.jpg"
   ],
   "weaknesses": [
-    "behind-orbit: on a tight close-up (face about half the frame width) the organic safe zone leaves only ~130 px beside the head, so the ring is clamped narrow and most tiles are hidden at any moment; the showcase uses 140 px tiles whose labels are about 15 px at half size, the smallest of the family.",
-    "Every block is drawn entirely on the behind-subject layer, so the near arc of the orbit also passes behind the head (depth is shown only by scale, opacity and blur), as the brief asked.",
-    "behind-profile-wall: 'at most 8 items' is read as at most 8 labelled avatars (featured initials); the rest of the wall (about 40 discs) are unlabelled person glyphs, a texture rather than items.",
-    "Head geometry comes from the face anchor plus a faceWidth prop (the anchor resolver gives no face size), so plans must set faceWidth; with the wrong value the arrays sit too tight or too loose around the head.",
-    "The showcase's last still (end-2) is empty for every block because each one exits fully; the hold is long enough to read in the middle still.",
-    "One fx:showcase render of behind-profile-wall showed a frame with the matte missing (avatars over the face) under heavy machine load; a re-render was correct. Likely a matte-load race in the subject plate, not the block."
+    "Close-up clip (fx-showcase): the head leaves ~90-150 px of safe width each side and no room above it. The showcases of orbit, fan-build, phone-fan and lineup therefore use `bounds: \"frame\"` (items may use the frame's full width, 24 px margins, between the safe zone's top and bottom; items past the safe zone carry intendedOverflow). Their default `bounds` is \"safe\" and the tested boxes stay inside the safe zone; a labelled item outside the organic safe zone on the upper sides is a judgement that no platform interface sits there.",
+    "behind-orbit: even at 180 px tiles with 5 items, about 2 tiles read whole at any moment on a close-up; the head fills the whole height the ring can use.",
+    "behind-fan-build and behind-phone-fan: the centre item of the arc (Film; the iMessage phone) sits above the head and is mostly hidden on a close-up with no headroom; the side items read whole (4 of 5 cards, 2 of 3 screens).",
+    "behind-phone-fan real screens come from `screens[].src` (a public/ path); the showcase uses the git-ignored dated iOS screenshots under public/projects/fx-showcase/assets/reference-ui/reel-ui/, so it renders only where that project exists. Defaults stay tinted.",
+    "Tile `src` (an item's real mark or screenshot) exists but no showcase uses it: no real marks are on disk and downloads are not allowed, so the orbit, carousel and fan stills still show the generic dark tile with a lucide glyph.",
+    "behind-carousel: the strip bleeds off both frame edges (intendedOverflow on the tiles past the safe zone); its overlayBox is the readable core (chosen tile plus tiles wholly inside the safe zone).",
+    "behind-profile-wall bleeds off both edges by default (`bleed: true`, texture discs only); initials and the overlayBox stay inside the safe zone.",
+    "behind-lineup splits into two stacks beside the head when the head takes over 40% of the room (`layout: \"auto\"`); in a stack the lifted card rises behind the card in front.",
+    "Every block is drawn entirely on the behind-subject layer, so the near arc of the orbit also passes behind the head (depth is shown only by scale, opacity and blur).",
+    "The showcase's last still is empty for every block because each one exits fully; the hold reads in the middle still."
   ],
   "requests": [
     "src/types/fx-plan.ts BeatKindSchema: add \"example\" (the brief names it for behind-orbit and behind-phone-fan; they use \"explanation\" in its place for now).",

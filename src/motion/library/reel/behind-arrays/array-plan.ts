@@ -50,11 +50,16 @@ export const ICON_KEYS = [
 ] as const;
 export type IconKey = (typeof ICON_KEYS)[number];
 
-/** One generic tile: a short English label and a flat icon on a colour field (no brands, no photos of people). */
+/**
+ * One tile: a short English label and a flat icon on a colour field (no brands, no photos of people), or `src`: an image
+ * the plan supplies (the product's real mark or a screenshot: a public/ path drawn through staticFile, or a data: URL)
+ * drawn on the field instead of the icon.
+ */
 export const arrayItemSchema = z.object({
   label: z.string().min(1).max(14),
   icon: z.enum(ICON_KEYS).default("none"),
   color: z.string().default("#4f8cff"),
+  src: z.string().min(1).optional(),
 });
 export type ArrayItem = z.infer<typeof arrayItemSchema>;
 export const arrayItemsSchema = (min: number, fallback: ArrayItem[]) =>
@@ -110,6 +115,20 @@ export const headOf = (p: { anchorX: number; anchorY: number; faceWidth: number 
 };
 
 export const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
+
+/**
+ * Where an array may place its items. `safe` keeps them inside the organic safe zone. `frame` lets them use the full
+ * frame width (24 px from each edge) between the safe zone's top and bottom: on a close-up the head leaves about
+ * 150 px of safe width each side, and the upper sides of a vertical frame carry no platform interface (the action rail
+ * sits below the middle), so items there read. Items past the safe zone are declared `intendedOverflow`.
+ */
+export const boundsSchema = z.enum(["safe", "frame"]).default("safe");
+export type Bounds = { left: number; top: number; right: number; bottom: number };
+export const FRAME_BOUNDS: Bounds = { left: 24, top: SAFE.top, right: FRAME.width - 24, bottom: SAFE.bottom };
+export const boundsOf = (bounds: "safe" | "frame"): Bounds => (bounds === "frame" ? FRAME_BOUNDS : SAFE);
+/** Whether a centred rectangle (px) reaches past the safe zone: the item bleeds by design. */
+export const pastSafe = (x: number, y: number, w: number, h: number) =>
+  x - w / 2 < SAFE.left - 0.5 || x + w / 2 > SAFE.right + 0.5 || y - h / 2 < SAFE.top - 0.5 || y + h / 2 > SAFE.bottom + 0.5;
 
 /** Room from `x` to the nearer side of the safe zone, px. */
 export const roomX = (x: number) => Math.max(0, Math.min(x - SAFE.left, SAFE.right - x));
@@ -182,7 +201,18 @@ export const boxOfRects = (rects: readonly { x: number; y: number; w: number; h:
  */
 export const arcPoses = (
   count: number,
-  o: { cx: number; cy: number; radius: number; spread: number; turn: number; w: number; h: number },
+  o: {
+    cx: number;
+    cy: number;
+    radius: number;
+    spread: number;
+    turn: number;
+    w: number;
+    h: number;
+    /** Vertical radius as a share of `radius` (1 a circle; less flattens the arc into the room beside the head). */
+    squash?: number;
+    bounds?: Bounds;
+  },
 ) =>
   Array.from({ length: count }, (_, index) => {
     const angle = count === 1 ? 0 : -o.spread / 2 + (index * o.spread) / (count - 1);
@@ -192,11 +222,12 @@ export const arcPoses = (
     const r = (Math.abs(rotate) * Math.PI) / 180;
     const hx = (o.w * Math.cos(r) + o.h * Math.sin(r)) / 2;
     const hy = (o.w * Math.sin(r) + o.h * Math.cos(r)) / 2;
+    const b = o.bounds ?? SAFE;
     return {
       angle,
       rotate,
-      x: clamp(o.cx + o.radius * Math.sin(rad), SAFE.left + hx, SAFE.right - hx),
-      y: clamp(o.cy - o.radius * Math.cos(rad), SAFE.top + hy, SAFE.bottom - hy),
+      x: clamp(o.cx + o.radius * Math.sin(rad), b.left + hx, b.right - hx),
+      y: clamp(o.cy - o.radius * (o.squash ?? 1) * Math.cos(rad), b.top + hy, b.bottom - hy),
       hx,
       hy,
     };

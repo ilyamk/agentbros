@@ -21,6 +21,7 @@ import {
   behindLineupPickAt,
   behindLineupRest,
   behindLineupSchema,
+  behindLineupSides,
   behindLineupState,
 } from "../src/motion/library/reel/behind-arrays/Lineup";
 import {
@@ -166,7 +167,8 @@ test("the hero cue sits on the frame the array completes", () => {
   const chosen = behindCarouselState(stop, behindCarouselDefaults)[behindCarouselDefaults.chosen]!;
   assert.ok(Math.abs(chosen.x - rest.x) < 0.5, "the chosen tile stops at its place");
   assert.ok(
-    Math.abs(behindCarouselState(stop - 10, behindCarouselDefaults)[behindCarouselDefaults.chosen]!.x - rest.x) > 1,
+    // Early in the slide (the settle curve passes its rest once mid-slide, so sample before that).
+    Math.abs(behindCarouselState(stop - 15, behindCarouselDefaults)[behindCarouselDefaults.chosen]!.x - rest.x) > 1,
   );
 
   const lands = behindFanBuildLands(behindFanBuildDefaults);
@@ -237,6 +239,13 @@ test("the head occludes: items cross behind the head during the block, at the sh
       pose.y < head.y + head.w * 1.3;
     const total = durationOf(item, props as never);
     const middle = Math.round(total / 2);
+    if (id === "behind-lineup" && behindLineupSides(props as never)) {
+      // Two stacks beside a close-up head: they rise from below the chin (behind the shoulders) and stand clear of it.
+      const rising = stateOf(id, 1, props);
+      assert.ok(rising.some((pose) => pose.opacity > 0.2 && pose.y > head.y + head.w * 0.6), `${id}: rises from below the chin`);
+      assert.ok(stateOf(id, middle, props).every((pose) => Math.abs(pose.x - head.x) > head.w * 0.55), `${id}: beside the head`);
+      continue;
+    }
     assert.ok(stateOf(id, middle, props).some(behindHead), `${id}: something behind the head at the middle frame`);
   }
 });
@@ -272,6 +281,18 @@ test("the profile wall fills the safe zone in rows and pulses outward from the h
     pulses.some((frame) => frame.some((avatar) => avatar.pulse > 0.5)),
     "a wave passes",
   );
+});
+
+test("phone screens take a tint or a real screenshot; a bled wall keeps its initials and box inside the safe zone", () => {
+  const p = behindPhoneFanSchema.parse({
+    screens: ["#4f8cff", { tint: "#fff", src: "projects/x/shot.png" }, { src: "projects/x/b.png" }],
+  });
+  assert.equal(p.screens.length, 3);
+  assert.deepEqual(p.screens[2], { tint: "#1d1e22", src: "projects/x/b.png" });
+  const grid = behindProfileWallGrid(behindProfileWallDefaults);
+  assert.ok(Math.min(...grid.cells.map((c) => c.x)) - grid.size / 2 < 0, "the wall runs past the left edge");
+  assert.ok(Math.max(...grid.cells.map((c) => c.x)) + grid.size / 2 > 1080, "and past the right edge");
+  assert.ok(insideSafeZone(block("behind-profile-wall").overlayBox!(behindProfileWallDefaults)));
 });
 
 test("determinism: two calls give the same state", () => {

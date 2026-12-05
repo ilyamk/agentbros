@@ -4,6 +4,7 @@ import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import {
+  FRAME,
   SAFE,
   arrayItemsSchema,
   boxOfRects,
@@ -19,8 +20,9 @@ import { BehindStage, Tile, useTileLabelSize } from "./Tile";
  * `behind-carousel`: a horizontal row of tiles slides in behind the speaker, passing behind the head and neck, and
  * stops (`settle`, one small give) with the chosen tile centred above one shoulder; the chosen tile then lifts with an
  * accent ring (`punch`) while the others dim. Each tile trails the one ahead by a frame or two, so the row breathes
- * like a strip with weight instead of moving rigidly. Tiles fade at the edges of the safe zone, a window the strip
- * runs through.
+ * like a strip with weight instead of moving rigidly. The strip runs off both edges of the frame (tiles fade out over
+ * their last width past it, `intendedOverflow`), so it reads as a strip longer than the screen; the chosen tile stops
+ * inside the safe zone, and the dimmed neighbours stay readable.
  */
 const CAROUSEL_ITEMS: ArrayItem[] = [
   { label: "Email", icon: "mail", color: "#ff5c8a" },
@@ -44,7 +46,7 @@ export const behindCarouselSchema = z.object({
   faceWidth: z.number().min(120).max(1080).default(460),
   tileWidth: z.number().min(100).max(260).default(176),
   /** Space between tiles as a share of the tile width. */
-  spacing: z.number().min(0.05).max(0.8).default(0.2),
+  spacing: z.number().min(0.05).max(0.8).default(0.1),
   /** Frames the strip slides before it stops. */
   slideFrames: z.number().int().min(8).max(40).default(20),
   /** Frames each tile trails the one ahead of it. */
@@ -86,11 +88,15 @@ export const behindCarouselRest = (p: BehindCarouselProps) => {
   return { x, y, pitch: p.tileWidth * (1 + p.spacing) };
 };
 
-/** Opacity of a tile centred at `x`: full inside the safe zone, fading to 0 a tile-width beyond its edge. */
+/** Opacity of a tile centred at `x`: full while it is inside the frame, fading to 0 over its width past the edge. */
 const windowAt = (x: number, w: number) => {
-  const inside = Math.min(x - (SAFE.left + w / 2), SAFE.right - w / 2 - x);
+  const inside = Math.min(x - w / 2, FRAME.width - w / 2 - x);
   return clamp(1 + inside / w, 0, 1);
 };
+/** Whether a tile centred at `x` lies wholly inside the safe width: the readable core of the strip. */
+const inSafe = (x: number, w: number) => x - w / 2 >= SAFE.left - 1e-6 && x + w / 2 <= SAFE.right + 1e-6;
+/** How dark the unchosen tiles go: a wash that keeps their labels readable (they stay at 0.6 of their brightness). */
+const DIM = 0.4;
 
 export type CarouselTile = {
   index: number;
@@ -122,7 +128,7 @@ export const behindCarouselState = (frame: number, p: BehindCarouselProps): Caro
       scale: isChosen ? 1 + 0.14 * lift : 1 - 0.06 * lift,
       opacity: appear * windowAt(x, p.tileWidth) * (1 - leave) * (1 - exit * 0.2),
       lift: isChosen ? lift : 0,
-      dim: isChosen ? 0 : lift * (1 - exit),
+      dim: isChosen ? 0 : DIM * lift * (1 - exit),
     };
   });
 };
@@ -139,13 +145,13 @@ export const behindCarouselCues = (p: BehindCarouselProps): Cue[] => [
   { frame: exitAt(p), kind: "exit", weight: "support", sfx: "none", label: "the strip slides on" },
 ];
 
-/** At rest: the visible part of the strip (inside the safe zone) with the lifted chosen tile. */
+/** At rest: the readable core of the strip (the tiles wholly inside the safe zone) with the lifted chosen tile. */
 export const behindCarouselBox = (p: BehindCarouselProps) => {
   const rest = behindCarouselRest(p);
   const tileH = p.tileWidth * 1.12;
   const rects = p.items
     .map((_, index) => ({ x: rest.x + (index - chosenOf(p)) * rest.pitch, y: rest.y, w: p.tileWidth, h: tileH }))
-    .filter((rect) => windowAt(rect.x, p.tileWidth) >= 1);
+    .filter((rect) => inSafe(rect.x, p.tileWidth));
   const chosen = { x: rest.x, y: rest.y - p.tileWidth * 0.16, w: p.tileWidth * 1.14, h: tileH * 1.14 };
   return boxOfRects([...rects, chosen]);
 };
@@ -179,6 +185,7 @@ export const BehindCarousel: React.FC<BehindCarouselProps> = (p) => {
                 highlight={tile.lift}
                 accent={p.accent}
                 dim={tile.dim}
+                overflow={!inSafe(tile.x, p.tileWidth * tile.scale)}
               />
             ),
           )}

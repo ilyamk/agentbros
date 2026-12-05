@@ -5,10 +5,12 @@ import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import {
   MAX_ITEMS,
-  SAFE,
   arrayItemsSchema,
+  boundsOf,
+  boundsSchema,
   boxOfRects,
   clamp,
+  pastSafe,
   floatOffset,
   headOf,
   landFrames,
@@ -22,7 +24,9 @@ import { BehindStage, Tile, useTileLabelSize } from "./Tile";
  * `behind-lineup`: a row of tall cards rises from behind the speaker's shoulders one after another (`brake`: thrown up,
  * stopping hard), labels on top so they read while the shoulders still cover the bottoms; then the chosen card lifts
  * higher with an accent ring (`punch`) and the others sink a little and dim. For options compared, a ranking or the
- * one pick out of several. Cards rise on a plan's `ticks` (one per spoken option) or `gapFrames` apart.
+ * one pick out of several. Cards rise on a plan's `ticks` (one per spoken option) or `gapFrames` apart. On a close-up
+ * (the head wider than 40% of the room) the row splits into two stacks beside the head, first half left, the rest right:
+ * each next card stands a label higher behind the one before, so every label reads above the card in front.
  */
 const LINEUP_ITEMS: ArrayItem[] = [
   { label: "Basic", icon: "star", color: "#8c9eff" },
@@ -54,6 +58,10 @@ export const behindLineupSchema = z.object({
   exitFrames: timingSchema.exitFrames.default(10),
   accent: z.string().default("#ffd45a"),
   tone: toneSchema,
+  /** One row across the room, two stacks beside the head, or `auto`: stacks when the head takes over 40% of the room. */
+  layout: z.enum(["auto", "row", "sides"]).default("auto"),
+  /** Keep the cards in the safe zone, or let them use the frame's width on a close-up (array-plan `boundsSchema`). */
+  bounds: boundsSchema,
   seed: z.string().default("lineup"),
   ground: z.string().default("#cfd6dc"),
 });
@@ -74,24 +82,59 @@ const exitAt = (p: BehindLineupProps) => behindLineupPickAt(p) + p.holdFrames;
 const sinkAt = (p: BehindLineupProps, index: number) => exitAt(p) + Math.round(index * 1.5);
 export const behindLineupFrames = (p: BehindLineupProps) => sinkAt(p, p.items.length - 1) + p.exitFrames + 1;
 
-/** Card centres at rest (px): evenly across the safe zone, and the lift of the chosen card. */
+/** Whether the cards stand in two stacks beside the head rather than one row across it. */
+export const behindLineupSides = (p: BehindLineupProps) => {
+  if (p.layout !== "auto") return p.layout === "sides" && p.items.length > 1;
+  const room = boundsOf(p.bounds);
+  return p.items.length > 1 && headOf(p).half * 2 > 0.4 * (room.right - room.left);
+};
+
+/**
+ * Card centres at rest (px), each card's depth in its stack (0 in front), and the lift of the chosen card. A row spreads
+ * evenly across the room; two stacks stand in the room left and right of the head, each next card a label's height
+ * higher and a little nearer the head.
+ */
 export const behindLineupRest = (p: BehindLineupProps) => {
+  const room = boundsOf(p.bounds);
   const head = headOf(p);
   const h = p.cardWidth * p.aspect;
   const count = p.items.length;
-  // Margins for the chosen card's 6% growth, so even an end card lifts inside the safe zone.
-  const edge = p.cardWidth * 0.53;
-  const span = SAFE.right - SAFE.left - 2 * edge;
-  const xs = Array.from({ length: count }, (_, index) =>
-    count === 1 ? head.cx : SAFE.left + edge + (span * index) / (count - 1),
-  );
   const lift = h * 0.22;
-  const y = clamp(head.cy + p.level * head.h, SAFE.top + h / 2 + lift, SAFE.bottom - h / 2);
-  return { xs, y, h, lift };
+  // Margins for the chosen card's 6% growth, so even an end card lifts inside the room.
+  const edge = p.cardWidth * 0.53;
+  if (!behindLineupSides(p)) {
+    const span = room.right - room.left - 2 * edge;
+    const xs = Array.from({ length: count }, (_, index) =>
+      count === 1 ? head.cx : room.left + edge + (span * index) / (count - 1),
+    );
+    const y = clamp(head.cy + p.level * head.h, room.top + h / 2 + lift, room.bottom - h / 2);
+    return { xs, ys: xs.map(() => y), depths: xs.map(() => 0), y, h, lift };
+  }
+  const left = Math.ceil(count / 2);
+  // The tab of a card that shows above the one in front: its label band (Tile's tall layout).
+  const tab = p.cardWidth * 0.5;
+  const stack = Math.max(left, count - left);
+  const y = clamp(head.cy + p.level * head.h, room.top + h * 0.53 + lift + tab * (stack - 1), room.bottom - h / 2);
+  const side = (index: number) => (index < left ? -1 : 1);
+  const depthOf = (index: number) => (index < left ? left - 1 - index : index - left);
+  const xs = Array.from({ length: count }, (_, index) => {
+    const dir = side(index);
+    const outer = dir < 0 ? room.left : room.right;
+    const inner = head.cx + dir * head.half;
+    const width = Math.abs(inner - outer);
+    // In the middle of the room beside the head when a card fits, else against the room's outer edge; each card
+    // behind steps a little outward (away from the head), held inside the room.
+    const x0 = width >= p.cardWidth * 1.1 ? (outer + inner) / 2 : outer - dir * edge;
+    return clamp(x0 + dir * depthOf(index) * p.cardWidth * 0.14, room.left + edge, room.right - edge);
+  });
+  const ys = xs.map((_, index) => y - depthOf(index) * tab);
+  return { xs, ys, depths: xs.map((_, index) => depthOf(index)), y, h, lift };
 };
 
 export type LineupCard = {
   index: number;
+  /** Place in its stack, 0 in front. */
+  depth: number;
   x: number;
   y: number;
   scale: number;
@@ -115,8 +158,9 @@ export const behindLineupState = (frame: number, p: BehindLineupProps): LineupCa
     const bob = frame >= risen[index]! ? floatOffset(frame, p.seed, index, rest.h * 0.012, 90) : 0;
     return {
       index,
+      depth: rest.depths[index]!,
       x,
-      y: rest.y + drop * (1 - rise) + drop * sink - (isChosen ? lift * rest.lift : -lift * rest.h * 0.03) + bob,
+      y: rest.ys[index]! + drop * (1 - rise) + drop * sink - (isChosen ? lift * rest.lift : -lift * rest.h * 0.03) + bob,
       scale: isChosen ? 1 + 0.06 * lift : 1,
       opacity: (frame >= start ? Math.min(1, (frame - start + 1) / 3) : 0) * (1 - sink),
       lift: isChosen ? lift : 0,
@@ -141,7 +185,7 @@ export const behindLineupBox = (p: BehindLineupProps) => {
   return boxOfRects(
     rest.xs.map((x, index) => ({
       x,
-      y: rest.y - (index === chosenOf(p) ? rest.lift : 0),
+      y: rest.ys[index]! - (index === chosenOf(p) ? rest.lift : 0),
       w: p.cardWidth * (index === chosenOf(p) ? 1.06 : 1),
       h: rest.h * (index === chosenOf(p) ? 1.06 : 1),
     })),
@@ -157,7 +201,9 @@ export const BehindLineup: React.FC<BehindLineupProps> = (p) => {
     p.cardWidth * unit,
     p.cardWidth * unit * 0.24,
   );
-  const cards = behindLineupState(frame, p).sort((a, b) => a.lift - b.lift);
+  // Back cards first. In a row the lifting card goes last; in a stack it keeps its depth, so it rises behind the card
+  // in front and does not cover that card's label.
+  const cards = behindLineupState(frame, p).sort((a, b) => b.depth - a.depth || a.lift - b.lift);
   return (
     <BehindStage ground={p.ground} anchorX={p.anchorX} anchorY={p.anchorY} faceWidth={p.faceWidth}>
       {size === null
@@ -178,6 +224,7 @@ export const BehindLineup: React.FC<BehindLineupProps> = (p) => {
                 highlight={card.lift}
                 accent={p.accent}
                 dim={card.dim}
+                overflow={pastSafe(card.x, card.y, p.cardWidth * card.scale, p.cardWidth * p.aspect * card.scale)}
               />
             ),
           )}
