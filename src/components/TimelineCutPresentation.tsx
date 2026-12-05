@@ -3,6 +3,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { CUT_ZOOM_DEPTH, isCutPresentation } from "../lib/fx/cut-transitions";
 import { whipPan, type WhipDirection } from "../motion/transitions";
+import { lightBurn } from "../motion/library/transitions/LightBurn";
 import { zoomThrough } from "../motion/library/transitions/ZoomThrough";
 
 type Presentation = TransitionPresentation<Record<string, unknown>>;
@@ -15,6 +16,14 @@ const presentationOf = (block: string, props: Record<string, unknown> = {}): Pre
       direction: (props.direction as WhipDirection | undefined) ?? "left",
       maxBlur: typeof props.maxBlur === "number" ? props.maxBlur : 20,
       ...(typeof props.shutter === "number" ? { shutter: props.shutter } : {}),
+    }) as unknown as Presentation;
+  if (block === "light-burn")
+    return lightBurn({
+      ...(typeof props.core === "string" ? { core: props.core } : {}),
+      ...(typeof props.halo === "string" ? { halo: props.halo } : {}),
+      ...(typeof props.fromX === "number" ? { fromX: props.fromX } : {}),
+      // Footage keeps the flash short of white-out; the film default (0.9) burns a talking head's face away.
+      intensity: typeof props.intensity === "number" ? props.intensity : 0.75,
     }) as unknown as Presentation;
   return zoomThrough({
     ...(typeof props.originX === "number" ? { originX: props.originX } : {}),

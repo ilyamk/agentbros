@@ -7,6 +7,8 @@
 export const CUT_PRESENTATIONS = {
   "whip-pan": { peak: 0.5, minFrames: 6, maxFrames: 16 },
   "zoom-through": { peak: 0.6, minFrames: 8, maxFrames: 30 },
+  // The sweep's peak (LIGHT_BURN_PEAK in src/motion/library/transitions/LightBurn.tsx): the cut hides in the flash.
+  "light-burn": { peak: 0.55, minFrames: 8, maxFrames: 20 },
 } as const;
 
 export type CutPresentationBlock = keyof typeof CUT_PRESENTATIONS;

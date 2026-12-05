@@ -30,8 +30,9 @@ import { SPEED_RAMP_FRAMES, SpeedRampPreview, speedRampCues, speedRampDefaults, 
 
 import { GlassLens, glassLensCues, glassLensDefaults, glassLensSchema } from "./GlassLens";
 import { items as reelCamera } from "./ReelCamera";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "glass-lens",
     category: "camera",
@@ -291,3 +292,6 @@ export const items: LibraryItem[] = [
   }),
   ...reelCamera,
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("camera")];

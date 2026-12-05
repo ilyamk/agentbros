@@ -42,8 +42,9 @@ import {
   variationSelectSchema,
 } from "./VariationSelect";
 import { DeviceHandoff, deviceHandoffCues, deviceHandoffDefaults, deviceHandoffSchema } from "./DeviceHandoff";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "ui-inspector-geometry",
     category: "ui",
@@ -1030,6 +1031,10 @@ export const items: LibraryItem[] = [
     importPath: "src/motion/library/ui/UiCheckList",
     cues: uiCheckListCues,
     overlay: {
+      family: "data",
+      beats: ["list", "list-item"],
+      intensity: [1, 5],
+      showcase: { atSec: 1.0, durationSec: 4.0 },
       layers: ["above-captions", "below-captions"],
       class: "major",
       anchorProps: { x: "centerX", y: "centerY" },
@@ -1242,3 +1247,6 @@ export const items: LibraryItem[] = [
     cues: chipWallCues,
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("ui")];

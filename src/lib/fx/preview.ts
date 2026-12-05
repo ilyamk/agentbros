@@ -1,3 +1,4 @@
+import { fxPlanHash, type FxPlan } from "../../types/fx-plan";
 import type { TimelineIR } from "../../types/timeline";
 import { readCatalogue, CATALOGUE_PATH } from "../library/catalogue";
 import { compileTimelineIR } from "../timeline-ir/compiler";
@@ -21,8 +22,10 @@ export type FxPreview = {
  * The project's plan applied in memory, exactly as `fx:apply --write` would apply it (clear, compile with anchors,
  * sound), for stills and excerpts before the user approves anything. Does not look at approval or revision.
  */
-export async function previewFx(id: string, options: { sound?: boolean } = {}): Promise<FxPreview> {
-  const project = readFxProject(id);
+export async function previewFx(id: string, options: { sound?: boolean; plan?: FxPlan } = {}): Promise<FxPreview> {
+  const read = readFxProject(id, process.cwd(), { planFile: !options.plan });
+  // A plan given in memory (fx:showcase) stands in for pipeline/fx-plan.json.
+  const project = options.plan ? { ...read, plan: options.plan, planHash: fxPlanHash(options.plan) } : read;
   const catalogue = readCatalogue();
   if (!catalogue) throw new Error(`${CATALOGUE_PATH} is missing; run pnpm library:catalogue`);
   const blocks = await fxBlocks();

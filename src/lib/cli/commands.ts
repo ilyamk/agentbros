@@ -2196,6 +2196,28 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     ),
   ),
   k(
+    ["reel effects", "fx", "grammar", "effects catalogue", "beats"],
+    c(
+      "fx:grammar",
+      "fx-grammar.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Print the Reel FX grammar (beat kind × intensity → effect); --write-doc renders the reel-editing skill's grammar and effects catalogue",
+    ),
+  ),
+  k(
+    ["reel effects", "fx", "showcase", "demo", "effects reel", "stock footage"],
+    c(
+      "fx:showcase",
+      "fx-showcase.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Render Reel FX blocks over stock footage with face track and matte, one clip per block or a reel of them all, with no approvals",
+    ),
+  ),
+  k(
     ["reel effects", "fx", "fx stills", "contact sheet", "stills"],
     c(
       "fx:stills",

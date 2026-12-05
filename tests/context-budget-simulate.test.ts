@@ -192,9 +192,11 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-21: product-promo raised for the boot row (107,763): the Drei shot techniques in the engine-selection skill; context-growth-approved.
  * 2026-11-21: product-promo raised again (107,986): five playbooks recommend the new DesignBookmark-inspired blocks; context-growth-approved.
  * 2026-11-21: product-promo raised again (108,056): the film:style command and the style card docs the run now reads; context-growth-approved.
+ * 2026-12-05: product-promo raised for the boot row (108,248): the reel-editing skill and reel-editor agent descriptions,
+ * shortened first; needs the context-growth-approved label.
  */
 const RUN_CEILINGS: Record<string, number> = {
-  "product-promo": 108_075,
+  "product-promo": 108_260,
   explainer: 118_500,
   "shorts-from-long": 81_500,
 };

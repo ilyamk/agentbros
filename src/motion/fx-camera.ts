@@ -68,7 +68,10 @@ export const shakeHitAt = (frame: number, o: ShakeHitOptions): CameraState => {
   };
 };
 
-export const IDENTITY_CAMERA: Required<CameraState> = {
+/** A camera state with every field set; `filter` is "" for none, `inset` and `freeze` stay optional. */
+export type CombinedCamera = Required<Omit<CameraState, "inset" | "freeze">> & Pick<CameraState, "inset" | "freeze">;
+
+export const IDENTITY_CAMERA: CombinedCamera = {
   scale: 1,
   x: 0,
   y: 0,
@@ -76,13 +79,15 @@ export const IDENTITY_CAMERA: Required<CameraState> = {
   blur: 0,
   originX: 0.5,
   originY: 0.5,
+  filter: "",
 };
 
 /**
  * Composes the camera moves active on one frame: scales multiply (logs add), offsets and roll add, blur is the
- * strongest, and the zoom origin is the average of the moves' origins weighted by how much each zooms.
+ * strongest, and the zoom origin is the average of the moves' origins weighted by how much each zooms. Filters chain in
+ * order, the smallest inset wins, and the earliest freeze holds (a freeze is already an output frame here).
  */
-export const combineCameras = (states: readonly CameraState[]): Required<CameraState> => {
+export const combineCameras = (states: readonly CameraState[]): CombinedCamera => {
   if (!states.length) return IDENTITY_CAMERA;
   let log = 0;
   let weight = 0;
@@ -102,6 +107,11 @@ export const combineCameras = (states: readonly CameraState[]): Required<CameraS
     out.y += state.y;
     out.rotate += state.rotate ?? 0;
     out.blur = Math.max(out.blur, state.blur ?? 0);
+    if (state.filter) out.filter = out.filter ? `${out.filter} ${state.filter}` : state.filter;
+    if (state.inset && (!out.inset || state.inset.w * state.inset.h < out.inset.w * out.inset.h))
+      out.inset = state.inset;
+    if (state.freeze !== undefined && (out.freeze === undefined || state.freeze < out.freeze))
+      out.freeze = state.freeze;
   }
   out.scale = Math.exp(log);
   if (weight > 0) {
@@ -111,9 +121,45 @@ export const combineCameras = (states: readonly CameraState[]): Required<CameraS
   return out;
 };
 
-/** The CSS of a camera state on a frame of `width`×`height`. */
-export const cameraCss = (state: Required<CameraState>, width: number, height: number) => ({
-  transform: `translate(${state.x * width}px, ${state.y * height}px) rotate(${state.rotate}deg) scale(${state.scale})`,
-  transformOrigin: `${state.originX * 100}% ${state.originY * 100}%`,
-  ...(state.blur > 0 ? { filter: `blur(${state.blur}px)` } : {}),
-});
+/** The CSS of a camera state on a frame of `width`×`height` (the inset is drawn by `insetCss` around it). */
+export const cameraCss = (state: CombinedCamera, width: number, height: number) => {
+  const filter = [state.filter, state.blur > 0 ? `blur(${state.blur}px)` : ""].filter(Boolean).join(" ");
+  return {
+    transform: `translate(${state.x * width}px, ${state.y * height}px) rotate(${state.rotate}deg) scale(${state.scale})`,
+    transformOrigin: `${state.originX * 100}% ${state.originY * 100}%`,
+    ...(filter ? { filter } : {}),
+  };
+};
+
+/**
+ * The inset's two boxes: the card (position, rounded clip, shadow) and the picture inside it, scaled uniformly to cover
+ * the card and centred, so a card of another shape crops the picture instead of squashing it.
+ */
+export const insetCss = (inset: NonNullable<CameraState["inset"]>, width: number, height: number) => {
+  const scale = Math.max(inset.w, inset.h);
+  const cardW = inset.w * width;
+  const cardH = inset.h * height;
+  return {
+    card: {
+      position: "absolute" as const,
+      left: inset.x * width,
+      top: inset.y * height,
+      width: cardW,
+      height: cardH,
+      overflow: "hidden" as const,
+      borderRadius: (inset.radius ?? 0) * (width / 1080),
+      ...(inset.shadow
+        ? { boxShadow: `0 ${30 * (width / 1080)}px ${90 * (width / 1080)}px rgba(0,0,0,${inset.shadow})` }
+        : {}),
+    },
+    picture: {
+      position: "absolute" as const,
+      width,
+      height,
+      left: (cardW - width * scale) / 2,
+      top: (cardH - height * scale) / 2,
+      transform: `scale(${scale})`,
+      transformOrigin: "0 0",
+    },
+  };
+};

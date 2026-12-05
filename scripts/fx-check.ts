@@ -3,6 +3,9 @@ import path from "node:path";
 import { parseArgs, runScript, requireProject, CliErrorObject } from "../src/lib/cli/index.js";
 import { checkFx } from "../src/lib/fx/check.js";
 import { compileFxPlan } from "../src/lib/fx/compile.js";
+import { planFxApply } from "../src/lib/fx/apply.js";
+import { wordClockFromTimeline } from "../src/lib/fx/words.js";
+import { readCatalogue } from "../src/lib/library/catalogue.js";
 import {
   anchorResolver,
   appliedFromBase,
@@ -12,6 +15,7 @@ import {
   matteCoverage,
   orphanContext,
   readFxProject,
+  soundSources,
 } from "../src/lib/fx/project-io.js";
 
 runScript(async () => {
@@ -36,6 +40,27 @@ runScript(async () => {
       orphans: orphanContext(project.dir),
       resolveAnchor: anchorResolver(project.dir, project.timeline),
     });
+    // The sounds fx:apply would place, for the repeat and peak checks; a plan that cannot be placed yet has none.
+    const soundEvents = (() => {
+      const catalogue = readCatalogue();
+      if (!catalogue || compiled.excluded.length) return undefined;
+      try {
+        const sound = soundSources();
+        return planFxApply(project.plan, project.timeline, {
+          planHash: project.planHash,
+          block: blocks.block,
+          cuesFor: blocks.cuesFor,
+          orphans: orphanContext(project.dir),
+          catalogue: catalogue.items,
+          subjectTrack: project.hasSubjectTrack,
+          sound: { pack: sound.pack, library: sound.library, packBase: sound.packBase },
+          project: id,
+        }).sound?.events;
+      } catch {
+        return undefined;
+      }
+    })();
+    const clock = wordClockFromTimeline(project.timeline);
     const findings = checkFx(project.plan, project.timeline, compiled, {
       overlayOf: blocks.overlayOf,
       faceAt: faceOnOutput(project.dir, project.timeline),
@@ -43,6 +68,9 @@ runScript(async () => {
       cameraPeak: blocks.cameraPeak,
       boxOf: blocks.boxOf,
       zone: project.plan.placement === "ad" && zone === "organic" ? "ad" : zone,
+      soundEvents,
+      wordFrame: (word) => clock.get(word)?.start,
+      today: new Date().toISOString().slice(0, 10),
     });
     const stale = project.plan.timelineRevision !== project.revision && !appliedFromBase(project);
     const report = {

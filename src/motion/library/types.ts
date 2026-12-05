@@ -67,7 +67,25 @@ export type LibraryOverlay = {
   box?: { x: number; y: number; w: number; h: number };
   /** The prop that receives a plan's `ticks`: one frame per item, relative to the block's start. */
   ticks?: string;
+  /** Reel FX family, for agents browsing the library (`library:list --family`). */
+  family?: ReelFamily;
+  /** The beat kinds (`BeatKindSchema` in src/types/fx-plan.ts) the block serves, first the one it serves best. */
+  beats?: string[];
+  /** The intensity levels (1–5) the block suits, inclusive. */
+  intensity?: [number, number];
+  /** Blocks it combines well with in the same few seconds, and ones it must not share the screen with. */
+  pairsWith?: string[];
+  avoidWith?: string[];
+  /**
+   * How `fx:showcase` demonstrates it on stock footage: English props merged over the defaults, the second of the clip
+   * it starts at, how long it runs, and the face anchor it takes.
+   */
+  showcase?: { props?: Record<string, unknown>; atSec?: number; durationSec?: number; anchor?: string };
 };
+
+/** Reel FX families: camera, words behind the subject, arrays behind it, light and grade, reframing, interface
+ * replicas, lists and data, accents and cut marks. */
+export type ReelFamily = "camera" | "behind-words" | "behind-arrays" | "light" | "reframe" | "ui" | "data" | "accents";
 
 /** The picture's camera at one frame: multiplied scale, offset in shares of the frame, optional roll and motion blur. */
 export type CameraState = {
@@ -80,6 +98,16 @@ export type CameraState = {
   /** Zoom origin in shares of the frame; defaults to the centre (or the anchor). */
   originX?: number;
   originY?: number;
+  /** A CSS filter on the picture (a grade, a tone, a blur); active filters chain in order. */
+  filter?: string;
+  /**
+   * The picture shrunk into a rectangle (shares of the frame) with rounded corners, as a card, a reel frame or a grid
+   * cell shows it; the smallest active inset wins. `radius` is in px at 1080 wide; `shadow` is the shadow's opacity;
+   * `ground` paints the frame around the card (a block's own layout above it draws on the `below-captions` layer).
+   */
+  inset?: { x: number; y: number; w: number; h: number; radius?: number; shadow?: number; ground?: string };
+  /** Hold the picture on this frame, relative to the block's start (a stop-frame); sound keeps running. */
+  freeze?: number;
 };
 
 /**

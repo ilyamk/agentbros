@@ -103,6 +103,8 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `media:corpus` - Fixed AI/TTS corpus diagnostics
 - `captions:export` - Sidecar SRT/VTT subtitles from exact caption timings, no ASR; burned-in captions: timeline:edit caption-style; MCP
 - `fx:plan` - Write the Reel FX context for the reel-editor: word ids by sentence, auto-beats, subject room and cuts, plus a one-frame-per-sentence sheet
+- `fx:grammar` - Print the Reel FX grammar (beat kind × intensity → effect); --write-doc renders the reel-editing skill's grammar and effects catalogue
+- `fx:showcase` - Render Reel FX blocks over stock footage with face track and matte, one clip per block or a reel of them all, with no approvals
 - `fx:stills` - Render the fx plan applied in memory at every effect's middle and hit, every cut transition, the first and last frame
 - `fx:excerpt` - Render the densest seconds of the fx plan with sound for the user to listen to
 - `fx:check` - Check a word-anchored fx plan (Reel FX) against the timeline: orphaned words, density, face, interface zones, zoom, mattes, hook, CTA

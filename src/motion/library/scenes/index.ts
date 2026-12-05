@@ -47,12 +47,13 @@ import {
 } from "./DoublingCounterMontage";
 import { QUAD_SPLIT_FRAMES, QuadSplit, quadSplitCues, quadSplitDefaults, quadSplitSchema } from "./QuadSplit";
 import type { Cue } from "../types";
+import { reelItemsIn } from "../reel";
 
 const BASE = "src/motion/library/scenes";
 const STYLE_NOTE =
   "Pass `styleId` (styles category) for palette and fonts; `finish={false}` inside a film that is finished once.";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "scene-hook-title",
     category: "scenes",
@@ -323,3 +324,6 @@ export const items: LibraryItem[] = [
             .map((frame): Cue => ({ frame, kind: "cut", sfx: "whoosh", weight: "support", label: "shot" })),
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("scenes")];

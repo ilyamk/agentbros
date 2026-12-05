@@ -43,6 +43,10 @@ export const BeatKindSchema = z.enum([
   "cta",
   "disclosure",
   "loop",
+  "product-demo",
+  "list-item",
+  "comparison",
+  "before-after",
 ]);
 export type BeatKind = z.infer<typeof BeatKindSchema>;
 

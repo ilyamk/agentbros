@@ -67,7 +67,16 @@ Composition: at most one major effect at a time (a camera move plus one overlay 
 
 ## Checks
 
-`fx:check` sensors (the face comes from the subject track, projected onto every output frame): `FX_ORPHANED_WORD`, `FX_EXCLUDED`, `FX_DENSITY`, `FX_OVERLAP_MAJOR`, `FX_OVER_FACE`, `FX_IN_UI_ZONE` (warning) and `FX_IN_AD_ZONE` (error on paid placement), `FX_ZOOM_OVER_2X` (camera moves times the recut's punch-in, and a zoom-through's depth), `FX_NO_MATTE`, `FX_HOOK_LATE`, `FX_CTA_SHORT` ([src/lib/fx/check.ts](../src/lib/fx/check.ts)). *Planned:* `FX_DEAD_VISUAL`, `FX_SFX_REPEAT`, `FX_SFX_OFF_PEAK`, `FX_FAKE_UI`, `FX_UNSOURCED_NUMBER`, `FX_TRADEMARK`, `FX_CAPTION_COLLISION`.
+`fx:check` sensors (the face comes from the subject track, projected onto every output frame) ([src/lib/fx/check.ts](../src/lib/fx/check.ts)):
+
+- placement: `FX_ORPHANED_WORD`, `FX_EXCLUDED`, `FX_DENSITY`, `FX_OVERLAP_MAJOR`, `FX_OVER_FACE`, `FX_NO_MATTE`, `FX_CAPTION_COLLISION` (a front card on the caption band that keeps the captions);
+- interface zones: `FX_IN_UI_ZONE` (warning) and `FX_IN_AD_ZONE` (error on paid placement);
+- camera: `FX_ZOOM_OVER_2X` (camera moves times the recut's punch-in, and a zoom-through's depth);
+- rhythm: `FX_HOOK_LATE`, `FX_CTA_SHORT`, `FX_DEAD_VISUAL` (nothing new on screen for longer than 6 s at level 3, 4 s at 4, 2.5 s at 5);
+- sound, from what `fx:apply` would place: `FX_SFX_REPEAT` (the same file back to back from level 3), `FX_SFX_OFF_PEAK`;
+- truth: `FX_FAKE_UI` (another product's interface without a dated reference screenshot, or one older than 180 days), `FX_UNSOURCED_NUMBER` (an effect on a number beat without `source`), `FX_TRADEMARK` (a brand's mark not spoken within 2 s, or in a paid placement).
+
+New blocks follow the [block recipe](reel-fx-block-recipe.md).
 
 ## Rules
 

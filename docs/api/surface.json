@@ -34361,6 +34361,31 @@
       "unknown": []
     },
     {
+      "alias": "fx:grammar",
+      "flags": [
+        {
+          "name": "check",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "write-doc",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "script": "scripts/fx-grammar.ts",
+      "section": "footage",
+      "spend": "none",
+      "unknown": []
+    },
+    {
       "alias": "fx:plan",
       "flags": [
         {
@@ -34408,6 +34433,47 @@
         }
       ],
       "script": "scripts/fx-plan.ts",
+      "section": "footage",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "fx:showcase",
+      "flags": [
+        {
+          "name": "all",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "block",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "family",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "setup",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "default": "reeldemo-recut",
+          "name": "source",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/fx-showcase.ts",
       "section": "footage",
       "spend": "none",
       "unknown": []
@@ -36272,6 +36338,11 @@
       "alias": "library:list",
       "flags": [
         {
+          "name": "beat",
+          "required": false,
+          "type": "string"
+        },
+        {
           "choices": [
             "typography",
             "finish",
@@ -36287,6 +36358,21 @@
             "captions"
           ],
           "name": "category",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "camera",
+            "behind-words",
+            "behind-arrays",
+            "light",
+            "reframe",
+            "ui",
+            "data",
+            "accents"
+          ],
+          "name": "family",
           "required": false,
           "type": "string"
         },
@@ -36335,6 +36421,11 @@
           "name": "query",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "reel",
+          "required": false,
+          "type": "boolean"
         },
         {
           "name": "styles",
@@ -138253,7 +138344,11 @@
           "transition",
           "cta",
           "disclosure",
-          "loop"
+          "loop",
+          "product-demo",
+          "list-item",
+          "comparison",
+          "before-after"
         ],
         "type": "string"
       }
@@ -138316,7 +138411,11 @@
               "transition",
               "cta",
               "disclosure",
-              "loop"
+              "loop",
+              "product-demo",
+              "list-item",
+              "comparison",
+              "before-after"
             ],
             "type": "string"
           },
@@ -139204,7 +139303,11 @@
                   "transition",
                   "cta",
                   "disclosure",
-                  "loop"
+                  "loop",
+                  "product-demo",
+                  "list-item",
+                  "comparison",
+                  "before-after"
                 ],
                 "type": "string"
               },

@@ -16,13 +16,13 @@
 | `FX_NO_MATTE` | P0 | a `behind-subject` effect has no matte window in `subject-track` | Run `subject:track --windows-from fx-plan`; if there is no face or no room above the head, use a front anchor beside the face. |
 | `FX_HOOK_LATE` | P0 | the first effect starts after 3 s | Put the text hook at frame 0 and a major on the first charged word ([hooks](hooks.md)). |
 | `FX_CTA_SHORT` | P0 | the CTA is on screen for less than 2 s | Start it on an earlier word of the CTA beat; extend `until` to the last word + padding. |
-| `FX_CAPTION_COLLISION` | P1.5 | an overlay and the captions occupy the same area | Set `yieldCaptions: "hide"` or `"below-card"`; move the anchor. |
-| `FX_DEAD_VISUAL` | P1.6 | no visual change for longer than the level allows (3: 6 s, 4: 4 s, 5: 2.5 s) | Add a camera effect, a captions keyword or a B-roll split, unless it is the one breather (say so). |
-| `FX_SFX_REPEAT` | P1.6 | the same sample twice in a row at level ≥ 3 | Let rotation pick another file; or set a different `sfx` kind. |
-| `FX_SFX_OFF_PEAK` | P1.6 | a sample's attack is more than 1 frame from its cue | Use `align: "hero-cue"`, or check the file's attack in `sfx-index.json`. |
-| `FX_FAKE_UI` | P1.6 | a UI block without `source.kind: dated-replica` or `capture` and a reference date | Build a pixel-faithful replica from a fresh, dated screenshot ([real UI](../../../../docs/real-ui.md)) or capture the real product; otherwise drop it. |
-| `FX_UNSOURCED_NUMBER` | P1.6 | a number, chart or counter without `source` | Add the spoken word ids or the user's document as `source`, or drop the figure. |
-| `FX_TRADEMARK` | P1.6 | a brand not spoken within ±2 s, or any brand with `placement: "ad"` | Anchor to the spoken brand; in an ad, drop the logo unless the user confirms rights. |
+| `FX_CAPTION_COLLISION` | P0 | an overlay and the captions occupy the same area | Set `yieldCaptions: "hide"` or `"below-card"`; move the anchor. |
+| `FX_DEAD_VISUAL` | P0 | no visual change for longer than the level allows (3: 6 s, 4: 4 s, 5: 2.5 s) | Add a camera effect, a captions keyword or a B-roll split, unless it is the one breather (say so). |
+| `FX_SFX_REPEAT` | P0 | the same sample twice in a row at level ≥ 3 | Let rotation pick another file; or set a different `sfx` kind. |
+| `FX_SFX_OFF_PEAK` | P0 | a sample starts after its cue, or ends before it | Use `align: "hero-cue"`, or check the file's attack in `sfx-index.json`. |
+| `FX_FAKE_UI` | P0 | a UI block without `source.kind: dated-replica` or `capture` and a reference date | Build a pixel-faithful replica from a fresh, dated screenshot ([real UI](../../../../docs/real-ui.md)) or capture the real product; otherwise drop it. |
+| `FX_UNSOURCED_NUMBER` | P0 | a number, chart or counter without `source` | Add the spoken word ids or the user's document as `source`, or drop the figure. |
+| `FX_TRADEMARK` | P0 | a brand not spoken within ±2 s, or any brand with `placement: "ad"` | Anchor to the spoken brand; in an ad, drop the logo unless the user confirms rights. |
 
 ## Stills checklist
 

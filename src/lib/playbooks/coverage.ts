@@ -170,6 +170,8 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "library:list": "the motion library catalogue every film starts from",
   "library:preview": "maintains the library's contact sheets, not a film",
   "library:catalogue": "regenerates the library catalogue, not a film",
+  "fx:grammar": "regenerates the reel-editing skill's grammar and effects catalogue from data, not a film",
+  "fx:showcase": "renders the Reel FX blocks' demo clips over stock footage, not a film; docs/reel-fx-block-recipe.md",
   "film:route": "the film chain's machinery, run by film:next for every film-route playbook",
   "film:brief": "the film chain's machinery, run by film:next for every film-route playbook",
   "film:show": "the film chain's machinery, named in every owner and fixer brief film:brief writes",

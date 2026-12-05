@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
-import { cameraCss, combineCameras } from "../motion/fx-camera";
+import { AbsoluteFill, Freeze, useCurrentFrame, useVideoConfig } from "remotion";
+import { cameraCss, combineCameras, insetCss, type CombinedCamera } from "../motion/fx-camera";
 import { overlayBlock } from "../motion/library/overlay-registry";
 import type { CameraState } from "../motion/library/types";
 import { overlayRenders } from "../lib/timeline-ir/overlays";
@@ -22,22 +22,18 @@ function useCameraMoves(overlays: readonly TimelineOverlay[] | undefined, timeba
 }
 
 /** The combined camera of the timeline's `camera` overlays at one output frame. */
-export function cameraStateAt(
-  moves: ReturnType<typeof useCameraMoves>,
-  frame: number,
-  fps: number,
-): Required<CameraState> {
+export function cameraStateAt(moves: ReturnType<typeof useCameraMoves>, frame: number, fps: number): CombinedCamera {
   const states: CameraState[] = [];
   for (const move of moves) {
     const { from, durationInFrames, offsetFrames, id } = move.render;
     if (frame < from || frame >= from + durationInFrames) continue;
-    states.push(
-      move.cameraAt(frame - from + offsetFrames, move.props, {
-        fps,
-        durationInFrames: move.durationInFrames,
-        seed: id,
-      }),
-    );
+    const state = move.cameraAt(frame - from + offsetFrames, move.props, {
+      fps,
+      durationInFrames: move.durationInFrames,
+      seed: id,
+    });
+    // A freeze is relative to the block's start; the layer holds the output frame it names.
+    states.push(state.freeze === undefined ? state : { ...state, freeze: from - offsetFrames + state.freeze });
   }
   return combineCameras(states);
 }
@@ -56,9 +52,16 @@ export const CameraLayer: React.FC<{
   const moves = useCameraMoves(overlays, timebase, fps);
   if (!moves.length) return <>{children}</>;
   const state = cameraStateAt(moves, frame, fps);
+  const held =
+    state.freeze !== undefined && state.freeze <= frame ? <Freeze frame={state.freeze}>{children}</Freeze> : children;
+  const moved = <AbsoluteFill style={cameraCss(state, width, height)}>{held}</AbsoluteFill>;
+  if (!state.inset) return <AbsoluteFill style={{ overflow: "hidden" }}>{moved}</AbsoluteFill>;
+  const inset = insetCss(state.inset, width, height);
   return (
-    <AbsoluteFill style={{ overflow: "hidden" }}>
-      <AbsoluteFill style={cameraCss(state, width, height)}>{children}</AbsoluteFill>
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: state.inset.ground ?? "#000" }}>
+      <div style={inset.card}>
+        <div style={inset.picture}>{moved}</div>
+      </div>
     </AbsoluteFill>
   );
 };

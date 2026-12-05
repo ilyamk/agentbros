@@ -72,8 +72,9 @@ import {
 const BASE = "src/motion/library/typography";
 
 import { WaveformWords, waveformWordCues, waveformWordsDefaults, waveformWordsSchema } from "./WaveformWords";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "type-waveform-words",
     category: "typography",
@@ -515,6 +516,15 @@ export const items: LibraryItem[] = [
       '<LowerThird {...lowerThirdDefaults} ground="transparent" name="…" role="…" inAt={12} outAt={130} /> over the footage; as a timeline overlay pass ground "transparent"',
     cues: lowerThirdCues,
     overlay: {
+      family: "accents",
+      beats: ["quote", "disclosure", "brand"],
+      intensity: [1, 5],
+      showcase: {
+        props: { name: "Maya Chen", role: "Video editor" },
+        atSec: 1.0,
+        durationSec: 3.0,
+        anchor: "lower-third",
+      },
       layers: ["above-captions", "below-captions"],
       class: "accent",
       box: lowerThirdBox(lowerThirdDefaults),
@@ -819,6 +829,10 @@ export const items: LibraryItem[] = [
     usage: 'Timeline overlay on layer behind-subject with ground "transparent" and anchor head-top or above-head',
     cues: behindPopWordCues,
     overlay: {
+      family: "behind-words",
+      beats: ["hook", "punchline", "claim", "brand"],
+      intensity: [3, 5],
+      showcase: { props: { text: "WATCH" }, atSec: 1.5, durationSec: 2.0, anchor: "head-top" },
       layers: ["behind-subject", "above-captions"],
       class: "major",
       needsSubject: true,
@@ -847,6 +861,10 @@ export const items: LibraryItem[] = [
     usage: 'Timeline overlay on layer above-captions with ground "transparent", anchored to frame or lower-third',
     cues: hookTextCues,
     overlay: {
+      family: "accents",
+      beats: ["hook"],
+      intensity: [1, 5],
+      showcase: { props: { lines: ["3 EDITS", "THAT KEEP", "PEOPLE WATCHING"] }, atSec: 0, durationSec: 2.5 },
       layers: ["above-captions", "below-captions"],
       class: "major",
       anchorProps: { x: "anchorX", y: "anchorY" },
@@ -872,6 +890,10 @@ export const items: LibraryItem[] = [
     usage: 'Timeline overlay on layer above-captions with ground "transparent", anchored beside or below the face',
     cues: stampCues,
     overlay: {
+      family: "accents",
+      beats: ["negation"],
+      intensity: [3, 5],
+      showcase: { props: { text: "MYTH" }, atSec: 2.0, durationSec: 1.5, anchor: "shoulder-right" },
       layers: ["above-captions", "below-captions"],
       class: "accent",
       anchorProps: { x: "anchorX", y: "anchorY" },
@@ -899,6 +921,14 @@ export const items: LibraryItem[] = [
     usage: 'Timeline overlay on layer above-captions with ground "transparent", holding to the reel\'s last frame',
     cues: endCardLoopCues,
     overlay: {
+      family: "accents",
+      beats: ["cta", "loop"],
+      intensity: [1, 5],
+      showcase: {
+        props: { title: "Want a breakdown?", subtitle: "Tell me in the comments", chip: "Comment" },
+        atSec: 5.0,
+        durationSec: 3.0,
+      },
       layers: ["above-captions", "below-captions"],
       class: "finish",
       anchorProps: { x: "anchorX", y: "anchorY" },
@@ -907,3 +937,6 @@ export const items: LibraryItem[] = [
     overlayBox: endCardLoopBox,
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("typography")];

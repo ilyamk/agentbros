@@ -35,7 +35,7 @@ const meta: Record<string, LibraryOverlay> = {
   "side-card": {
     layers: ["above-captions"],
     class: "major",
-    box: { x: 0.15, y: 0.55, w: 0.3, h: 0.15 },
+    box: { x: 0.15, y: 0.505, w: 0.3, h: 0.09 },
     anchorProps: { x: "x", y: "y" },
   },
   edge: { layers: ["above-captions"], class: "accent", box: { x: 0, y: 0.02, w: 0.4, h: 0.05 } },
@@ -140,7 +140,7 @@ test("FX_ZOOM_OVER_2X counts the recut's punch-in under a camera move, and a zoo
   });
   const punch = [effect("e1", "punch", "w1", { props: { scale: 1.5 } })];
   assert.deepEqual(run(punch, { cameraPeak }), []);
-  const findings = run(punch, { cameraPeak }, {}, punched);
+  const findings = run(punch, { cameraPeak }, { intensity: 2 }, punched);
   assert.deepEqual(codes(findings), ["FX_ZOOM_OVER_2X"]);
   assert.match(findings[0]!.message, /1\.4× punch-in/);
   const dive = (depth?: number) =>
@@ -181,4 +181,114 @@ test("FX_HOOK_LATE and FX_CTA_SHORT", () => {
     },
   );
   assert.deepEqual(codes(cta), ["FX_CTA_SHORT"]);
+});
+
+test("FX_CAPTION_COLLISION: a front card on the caption band that keeps the captions", () => {
+  meta.low = { layers: ["above-captions"], class: "major", box: { x: 0.2, y: 0.65, w: 0.6, h: 0.1 } };
+  assert.ok(codes(run([effect("e1", "low", "w2")])).includes("FX_CAPTION_COLLISION"));
+  assert.ok(!codes(run([effect("e1", "low", "w2", { yieldCaptions: "hide" })])).includes("FX_CAPTION_COLLISION"));
+  assert.ok(!codes(run([effect("e1", "card", "w2")])).includes("FX_CAPTION_COLLISION"));
+  delete meta.low;
+});
+
+test("FX_DEAD_VISUAL: nothing new on screen for longer than the level allows", () => {
+  const picture = timeline();
+  picture.tracks.push({
+    id: "picture",
+    kind: "visual",
+    clips: [
+      {
+        id: "V1",
+        assetId: "talk.mp4",
+        start: f(0),
+        source: { start: f(0), end: f(900), timebase: f(30) },
+        rate: f(1),
+        transition: { kind: "cut" },
+        captions: [],
+      },
+    ],
+  } as TimelineIR["tracks"][number]);
+  const sparse = run([effect("e1", "punch", "w1")], {}, { intensity: 4 }, picture);
+  assert.ok(codes(sparse).includes("FX_DEAD_VISUAL"));
+  const dense = run(
+    ["w1", "w4", "w8", "w12", "w16", "w20", "w24", "w28"].map((word, i) => effect(`e${i}`, "punch", word)),
+    {},
+    { intensity: 4 },
+    picture,
+  );
+  assert.ok(!codes(dense).includes("FX_DEAD_VISUAL"));
+  assert.ok(!codes(run([effect("e1", "punch", "w1")], {}, { intensity: 2 }, picture)).includes("FX_DEAD_VISUAL"));
+});
+
+test("FX_SFX_REPEAT and FX_SFX_OFF_PEAK from the placed sounds", () => {
+  const sound = (blockId: string, file: string, cueFrame: number, startFrame: number) => ({
+    blockId,
+    file,
+    cueFrame,
+    startFrame,
+    durationInFrames: 12,
+  });
+  const found = codes(
+    run([effect("e1", "punch", "w2")], {
+      soundEvents: [
+        sound("a", "whoosh.wav", 60, 58),
+        sound("b", "whoosh.wav", 120, 118),
+        sound("c", "hit.wav", 200, 230),
+      ],
+    }),
+  );
+  assert.ok(found.includes("FX_SFX_REPEAT"));
+  assert.ok(found.includes("FX_SFX_OFF_PEAK"));
+  const quiet = codes(
+    run([effect("e1", "punch", "w2")], {
+      soundEvents: [sound("a", "whoosh.wav", 60, 58), sound("b", "hit.wav", 120, 118)],
+    }),
+  );
+  assert.ok(!quiet.includes("FX_SFX_REPEAT") && !quiet.includes("FX_SFX_OFF_PEAK"));
+});
+
+test("FX_FAKE_UI: an interface replica needs a dated reference, and a fresh one", () => {
+  meta.chat = { layers: ["above-captions"], class: "major", ui: "dated-replica" };
+  const missing = run([effect("e1", "chat", "w2")]);
+  assert.equal(missing.find((x) => x.code === "FX_FAKE_UI")?.severity, "error");
+  const source = {
+    kind: "dated-replica",
+    referencePath: "design-reference/screenshots/reel-ui/x.png",
+    referenceDate: "2026-01-02",
+  };
+  const old = run([effect("e1", "chat", "w2", { source })], { today: "2026-12-05" });
+  assert.equal(old.find((x) => x.code === "FX_FAKE_UI")?.severity, "warn");
+  const fresh = run([effect("e1", "chat", "w2", { source: { ...source, referenceDate: "2026-12-01" } })], {
+    today: "2026-12-05",
+  });
+  assert.ok(!codes(fresh).includes("FX_FAKE_UI"));
+  delete meta.chat;
+});
+
+test("FX_UNSOURCED_NUMBER: a number beat's effect without a source fails", () => {
+  const beats = [{ id: "b1", kind: "number", words: ["w2", "w3"] }];
+  const bare = run([effect("e1", "card", "w2", { beat: "b1" })], {}, { beats });
+  assert.equal(bare.find((x) => x.code === "FX_UNSOURCED_NUMBER")?.severity, "error");
+  const spoken = run(
+    [effect("e1", "card", "w2", { beat: "b1", source: { kind: "spoken", words: ["w2", "w3"] } })],
+    {},
+    { beats },
+  );
+  assert.ok(!codes(spoken).includes("FX_UNSOURCED_NUMBER"));
+  assert.ok(!codes(run([effect("e1", "punch", "w2", { beat: "b1" })], {}, { beats })).includes("FX_UNSOURCED_NUMBER"));
+});
+
+test("FX_TRADEMARK: a brand's mark only where it is spoken, never in an ad", () => {
+  meta["acc-logo-link"] = { layers: ["above-captions"], class: "accent" };
+  const spoken = { kind: "spoken", words: ["w2", "w2"] };
+  const wordFrame = (word: string) => Number(word.slice(1)) * 30;
+  assert.equal(run([effect("e1", "acc-logo-link", "w2")]).find((x) => x.code === "FX_TRADEMARK")?.severity, "error");
+  assert.ok(
+    !codes(run([effect("e1", "acc-logo-link", "w2", { source: spoken })], { wordFrame })).includes("FX_TRADEMARK"),
+  );
+  const far = run([effect("e1", "acc-logo-link", "w9", { source: spoken })], { wordFrame });
+  assert.equal(far.find((x) => x.code === "FX_TRADEMARK")?.severity, "warn");
+  const ad = run([effect("e1", "acc-logo-link", "w2", { source: spoken })], { wordFrame }, { placement: "ad" });
+  assert.equal(ad.find((x) => x.code === "FX_TRADEMARK")?.severity, "error");
+  delete meta["acc-logo-link"];
 });

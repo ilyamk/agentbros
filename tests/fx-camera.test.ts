@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { combineCameras, punchAt, punchLogAt, shakeHitAt, slowPushAt, zoomBlur } from "../src/motion/fx-camera";
+import {
+  cameraCss,
+  combineCameras,
+  insetCss,
+  punchAt,
+  punchLogAt,
+  shakeHitAt,
+  slowPushAt,
+  zoomBlur,
+} from "../src/motion/fx-camera";
 
 const punch = { scale: 1.2, attackFrames: 4, holdFrames: 10, releaseFrames: 6 };
 
@@ -51,4 +60,28 @@ test("cameras compose: scales multiply, offsets add, origin follows the bigger z
   assert.equal(c.blur, 3);
   assert.ok(Math.abs(c.originX - (0.4 * 2 + 0.8) / 3) < 1e-9);
   assert.deepEqual(combineCameras([]).scale, 1);
+});
+
+test("cameras compose filters in order, keep the smallest inset and the earliest freeze", () => {
+  const card = { x: 0.1, y: 0.3, w: 0.8, h: 0.4, radius: 40 };
+  const grid = { x: 0.34, y: 0.4, w: 0.32, h: 0.2 };
+  const state = combineCameras([
+    { scale: 1, x: 0, y: 0, filter: "grayscale(1)", inset: card, freeze: 40 },
+    { scale: 1.1, x: 0, y: 0, filter: "contrast(1.2)", blur: 3, inset: grid, freeze: 25 },
+  ]);
+  assert.equal(state.filter, "grayscale(1) contrast(1.2)");
+  assert.deepEqual(state.inset, grid);
+  assert.equal(state.freeze, 25);
+  assert.equal(cameraCss(state, 1080, 1920).filter, "grayscale(1) contrast(1.2) blur(3px)");
+  assert.equal(combineCameras([]).filter, "");
+  assert.equal("filter" in cameraCss(combineCameras([{ scale: 1.2, x: 0, y: 0 }]), 1080, 1920), false);
+});
+
+test("an inset covers its card without squashing the picture", () => {
+  const { card, picture } = insetCss({ x: 0.1, y: 0.3, w: 0.8, h: 0.3, radius: 40 }, 1080, 1920);
+  assert.deepEqual([card.left, card.top, card.width, card.height, card.borderRadius], [108, 576, 864, 576, 40]);
+  // Uniform scale 0.8 covers 864 wide; the picture's 1536 px height is cropped to the 576 px card, centred.
+  assert.equal(picture.transform, "scale(0.8)");
+  assert.equal(picture.left, 0);
+  assert.equal(picture.top, (576 - 1920 * 0.8) / 2);
 });

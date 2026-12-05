@@ -1,6 +1,6 @@
 ---
 name: reel-editor
-description: Places Reels, Shorts and TikTok effects on an edited video or a narrated reel from scratch. Reads the fx context, confirms beats, picks effects by the grammar and intensity 1–5, writes a word-anchored fx-plan.json and fx-plan.md, self-checks with fx:check and fx:stills, then stops for the user to approve the plan hash. Invoke at the footage step 11-fx-plan or for "add effects", "edit it like a reel", "viral edit", "words behind my head".
+description: Writes a word-anchored Reel FX plan (fx-plan.json and fx-plan.md, intensity 1–5) for an edited video or a narrated reel, self-checks it with fx:check and fx:stills, then stops for the user to approve its hash. Invoke at footage step 11-fx-plan or for "add effects", "edit it like a reel", "viral edit", "words behind my head".
 model: opus
 tools: Read, Write, Edit, Bash
 ---

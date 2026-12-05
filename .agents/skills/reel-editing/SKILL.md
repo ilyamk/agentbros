@@ -1,6 +1,6 @@
 ---
 name: reel-editing
-description: Place Reels, Shorts and TikTok effects on an edited video (camera punches, words behind the speaker, cards beside the face, checklists ticking on spoken items, stamps, transitions at cuts) and their sound, anchored to transcript words in a reviewable fx-plan.json with intensity 1–5. Use for "add effects", "edit it like a reel", "viral edit", "words behind my head", "/effects" or a reel from scratch. The reel-editor agent writes the plan; the user approves its hash and listens.
+description: Reels, Shorts and TikTok effects on an edited video (camera punches, words behind the speaker, cards, checklists, stamps, cut transitions and their sound) as a word-anchored fx-plan.json at intensity 1–5. Use for "add effects", "edit it like a reel", "viral edit", "words behind my head", "/effects" or a reel from scratch; the user approves the plan hash and listens.
 ---
 
 # Reel editing

@@ -1,85 +1,48 @@
 # Reel FX effects catalogue
 
-> **Generated file (seed).** This page will be generated from `src/lib/fx/grammar.ts` and the library catalogue (`overlay` metadata) by the planned `fx:plan --write-doc` and replaced whole. Until then it is hand-written from the Reel FX plan. Check what exists with `pnpm library:list --id <id>`.
+> **Generated file.** Rendered from the library catalogue (`overlay` metadata) and `src/lib/fx/cut-transitions.ts` by `pnpm fx:grammar --write-doc`. Check one block with `pnpm library:list --id <id>`; filter with `--reel`, `--family` and `--beat`; watch it on stock footage with `pnpm fx:showcase --block <id>`.
 
-Columns: **Layer** `camera` (transform of the clip picture), `behind-subject` (between the picture and the matted subject), `below-captions`, `above-captions`, `reflow` (re-lays the frame), `cut` (a presentation on an existing cut). **Class** `major` (at most one at a time), `accent`, `camera`, `finish`, `cut`. **P** is the planned phase. **Exists** is the library block it builds on today.
+Columns: **Layers** `camera` (moves the picture), `behind-subject` (between the picture and the matted subject), `below-captions`, `above-captions`. **Class** `major` (one at a time), `accent`, `camera`, `finish`, `cut`. **Needs** `subject` (face track and matte) or an interface source (`dated-replica`, `real-capture`).
 
-## Camera and time
+## A. Camera
 
-| Planned block | Trigger | Length | Layer | Class | Exists today | P |
-|---|---|---|---|---|---|---|
-| `cam-punch` | stress, punchline, number | 0.3–1.5 s | camera | camera | `snap-zoom` | P0 |
-| `cam-slow-push` | serious point, "the secret", conclusion | 2–5 s, ≤ 1.3× | camera | camera | `camera-breath` | P0 |
-| `camera-shake` | "boom", stop, a hit | 0.2–0.4 s | camera | camera | shake prop only | P0 |
-| `face-lock-brackets` | "look", introducing oneself | 1–2 s | camera + front | accent | — | P1 |
-| `freeze-callout` | "this moment", "stop" | 1–2 s | above-captions | accent | `kinetic-line-draw` | P1 |
-| `speed-ramp-clip` | action, B-roll, only on clips without speech | 0.5–1.5 s | camera | camera | `speed-ramp` | P2 |
-| `letterbox` | dramatic moment | 2–4 s | above-captions | finish | — | P2 |
-| `rabbit-hole`, `dutch-tilt` | "deeper", a turn of thought | 0.5–3 s | camera | camera | — | P3 |
+| Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
+|---|---|---|---|---|---|---|---|
+| `cam-punch` | The picture zooms in on the speaker's face in a few frames, overshoots once, holds and eases back. Reels' basic emphasis: put it on the charged word (align hero-cue), 1.15–1.25 at intensity 3, never two at once. | camera | camera | claim, punchline, number, question, emotion | 2–5 | — | [sheet](../../../../docs/library/previews/cam-punch.jpg) |
+| `cam-slow-push` | A barely visible push from 1.0 to about 1.1 over several seconds, so a long explanation never sits dead. Use under explanation beats instead of stacking effects; nothing on top fights it. | camera | camera | emotion, explanation | 3–5 | — | [sheet](../../../../docs/library/previews/cam-slow-push.jpg) |
+| `camera-shake` | A seeded handheld kick that decays in a third of a second, with just enough zoom to hide the frame's edges. Pair it with a stamp or impact word at intensity 4–5; it carries an impact sound. | camera | camera | punchline, hook, reveal | 4–5 | — | [sheet](../../../../docs/library/previews/camera-shake.jpg) |
 
-## Behind the speaker (needs a face and a matte)
+## B. Words behind the subject
 
-| Planned block | Trigger | Layer | Class | Exists today | P |
-|---|---|---|---|---|---|
-| `behind-pop-word` | brand, main claim, punchline | behind-subject | major | `subject-occlusion` (films), `word-backdrop` | P0 |
-| `behind-word-strike` | "no", "forget", a myth | behind-subject | accent | — | P1 |
-| `card-orbit`, `card-fan` | "my reels", portfolio, "hundreds of examples" | behind-subject / front by depth | major | `orbit-ring` | P1 |
-| `led-sign`, `headline-stack` | a name or slogan; "everyone writes about this" (real headlines only) | behind-subject | major | — | P2 |
-| `halftone-paper-subject`, `red-collage` | the breather; a manifesto | reflow | major | `halftone-image`, `paper-fibre`, `paper-collage-assemble` | P2 |
+| Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
+|---|---|---|---|---|---|---|---|
+| `behind-pop-word` | One condensed word pops in above the shoulders and the speaker's head covers its lower letters, so it reads as part of the room. The Reels punchline device: one word, the payoff, at most once or twice a reel. Needs the subject track (a matte); never on a face-free shot. | behind-subject, above-captions | major | hook, punchline, claim, brand | 3–5 | subject | [sheet](../../../../docs/library/previews/behind-pop-word.jpg) |
 
-## Light, colour, texture
+## G. Lists and data (real sources)
 
-| Planned block | Trigger | Class | Exists today | P |
-|---|---|---|---|---|
-| `spotlight-subject` | a reveal, "the secret" | major | `spotlight-studio`, `light-rays` (backgrounds) | P1 |
-| `silhouette-flash` | a hit, a change of world | accent | `grade-step-flash` | P1 |
-| `grade-step-fx` | change of tone, flashback | finish | `grade-step-flash` | P1 |
-| film, grain, VHS overlays | retro, glitch accent | finish | `film-finish`, `crt-tape`, `film-damage`, `chroma-edge` | P1 |
-| `dot-reveal` | an opening, "magic" | accent | `dot-field`, `pixel-resolve` | P2 |
+| Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
+|---|---|---|---|---|---|---|---|
+| `ui-check-list` | A card of rows (title and grey subline) settles in about 0.25 s; each row's circle fills with a clock wipe in about 0.15 s and draws a white tick, rows about 0.37 then 0.3 s apart (11 then 9 f), linear. `pending: "spinner"` turns a ring until the fill, `arrival: "append"` adds each row just before it ticks and the list scrolls so the newest stays in view, `leaveOpen` keeps the last rows unchecked. Transparent ground available. Use for benefits, steps done and 'it handled all of it' proof. | above-captions, below-captions | major | list, list-item | 1–5 | — | [sheet](../../../../docs/library/previews/ui-check-list.jpg) |
 
-## Reflow
+## H. Accents, hooks and finishes
 
-| Planned block | Trigger | Class | Exists today | P |
-|---|---|---|---|---|
-| `reflow-card-top` | what the product does; a screenshot; proof | major | — (captions go below the card) | P0 |
-| `broll-split` | illustrating a word | major | `media:broll` (full frame only) | P1 |
-| `split-screen` | comparison, reaction | major | `quad-split` | P2 |
-| `reel-frame`, `place-in-grid` | "this is what a reel looks like", "my profile" (dated replica only) | major | — | P3 |
+| Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
+|---|---|---|---|---|---|---|---|
+| `end-card-loop` | A dark card with a large call to action and a quieter second line rises in; under it an accent chip's arrow keeps nudging, so the held last frame still lives and the loop back to frame 0 is clean. It never fades out. Use for the closing CTA of a reel. | above-captions, below-captions | finish | cta, loop | 1–5 | — | [sheet](../../../../docs/library/previews/end-card-loop.jpg) |
+| `hook-text` | One to three short upper-case lines, each on its own tight light box (or bare with a heavy shadow), one line in the accent. The first line is already on screen at frame 0, so the reel's first frame reads as its thumbnail; the others pop in 4 frames apart. Use for the hook of a reel in its first 3 seconds; one per reel. | above-captions, below-captions | major | hook | 1–5 | — | [sheet](../../../../docs/library/previews/hook-text.jpg) |
+| `stamp` | One or two words in a tilted red double frame, thrown in from twice the size and landing with a short shudder and an impact. Use on a spoken negation, a myth or a verdict ("no", "myth", "done"); beside or below the face, never on it. | above-captions, below-captions | accent | negation | 3–5 | — | [sheet](../../../../docs/library/previews/stamp.jpg) |
+| `type-lower-third` | A speaker's name and role (optional company and logo) over footage, transparent elsewhere, inside the format's safe area: `bar` (accent bar and solid plate wiping out), `outline` (hairline frame, no fill) or `editorial` (accent rule, serif name, tracked caps role); enters on `inAt`, dead still, leaves on `outAt`. Latin and Cyrillic. Over footage set `ground: "transparent"` (the default paints a stand-in for the preview); in vertical, `anchor: "top"` or `lift` clears the caption band. For interviews, case studies, podcasts and event soundbites. | above-captions, below-captions | accent | quote, disclosure, brand | 1–5 | — | [sheet](../../../../docs/library/previews/type-lower-third.jpg) |
 
-## Lists, numbers, data
+## Cut presentations
 
-| Planned block | Trigger | Class | Exists today | P |
-|---|---|---|---|---|
-| `ui-check-list` | enumeration; a tick on each item's word (`ticks` → `tickFrames`; anchor → `centerX`/`centerY`; `textScale` 1.5–1.8 on a phone) | major | `ui-settings-toggle` | landed |
-| `stat-odometer-card` | a number, growth, "2×" (with `source`) | major | `hero-stat-odometer`, `type-odometer-stat`, `line-chart-glow-draw` | P1 |
-| `select-resize` | "twice as much" | accent | `ui-annotate`, `ui-cursor-click` | P2 |
-| `countdown-flip` | "3 steps" | major | — | P2 |
-| `tier-list` | ranking | major | — | P3 |
+Placed by a plan's `transitions` on an existing cut between two picture clips.
 
-## Accents, stickers, CTA
+| Block | Length |
+|---|---|
+| `whip-pan` | 6–16 frames, centred on the cut |
+| `zoom-through` | 8–30 frames, centred on the cut |
+| `light-burn` | 8–20 frames, centred on the cut |
 
-| Planned block | Trigger | Class | Exists today | P |
-|---|---|---|---|---|
-| `stamp` | "no", "don't", "myth" | accent | `type-impact-slam` | landed |
-| `hook-text` | 0–3 s; its first line is on frame 0 | major | `scene-hook-title`, `type-hero-word` | landed |
-| `end-card-loop` | the last 2 s; never fades | finish | `scene-end-card` | landed |
-| `tape-label` | a quote, a thesis | accent | — | P1 |
-| `scribble-around` | "look here", emotion | accent | `kinetic-line-draw` | P1 |
-| `sticker-pop` | a reaction (licensed sticker sets) | accent | — | P1 |
-| `logo-link` | two spoken brands (trademark flag) | major | `icon-visual` | P1 |
-| `follow-tap`, `comment-type`, `notification-stack` | CTA "follow", "comment the word…" (dated replica) | major | — | P1 |
-| `glitch-endcard` | "delete", a breaking point | accent | `chroma-edge`, `crt-tape` | P2 |
+## Planned
 
-## Transitions at cuts
-
-| Presentation | When | Sound | Exists today | P |
-|---|---|---|---|---|
-| hard cut on the first syllable | default | none | yes | — |
-| punch 1.1–1.2× over a jump cut | every second cut in a talking head | none | `recut:plan --punch-in` | — |
-| `whip-pan` | change of topic or world | whoosh peaking mid-move | `whip-pan` (films) | P1 |
-| `zoom-through` | "inside", towards a detail | whoosh + sub | `zoom-through` (films) | P1 |
-| `cut-flash`, `light-burn-cut` | a hit, a new section | hit + shutter | `light-burn`, `grade-step-flash` | P1 |
-| `match-cut` | one object in two worlds | none / impact | `match-cut` | P2 |
-| `torn-paper-wipe` | change of world | paper rip | — | P2 |
-
-A transition at a cut keeps the audio as a hard cut; it is applied after reframing (`reframe-visual` refuses clips that carry a transition).
+Named by the grammar, not in the library yet: `acc-logo-link`, `acc-pause-point`, `acc-scribble`, `acc-sticker-pop`, `acc-tape-label`, `acc-uninstall`, `behind-carousel`, `behind-crayon-write`, `behind-fan-build`, `behind-headline-wall`, `behind-huge-strike`, `behind-led-sign`, `behind-lineup`, `behind-noise-wall`, `behind-orbit`, `behind-pastel-word`, `behind-phone-fan`, `behind-profile-wall`, `behind-red-collage`, `behind-shortcut-rain`, `behind-the-bill`, `cam-dutch-tilt`, `cam-headline-box`, `cam-locked-on`, `cam-rabbit-hole`, `cam-shoulder-zoom`, `data-countdown-flip`, `data-glass-graph`, `data-select-resize`, `data-stat-odometer`, `data-wave-trim`, `fx-dot-reveal`, `fx-film-timeline`, `fx-grade-swipe`, `fx-mood-grade`, `fx-spotlight`, `re-broll-split`, `re-card-drop`, `re-cover-star`, `re-halftone-paper`, `re-place-in-grid`, `re-reel-frame`, `re-split-headline`, `ui-check-pills`, `ui-follow-tap`, `ui-ig-comment`, `ui-imessage`, `ui-ios-toggles`, `ui-ios-widgets`, `ui-tier-list`.

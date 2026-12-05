@@ -194,7 +194,7 @@ test("a transition the timeline cannot draw is excluded, and durations keep to t
     plan(
       [],
       [
-        { afterClip: "K1", block: "light-burn", durationMs: 267 },
+        { afterClip: "K1", block: "slice-panels", durationMs: 267 },
         { afterClip: "K1", block: "whip-pan", durationMs: 900 },
       ],
     ),

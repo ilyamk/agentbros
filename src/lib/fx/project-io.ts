@@ -86,11 +86,22 @@ export function readTimelineJournal(id: string, root = process.cwd()) {
 }
 
 /** Reads a project's fx plan and timeline journal. */
-export function readFxProject(id: string, root = process.cwd()): FxProject {
+export function readFxProject(id: string, root = process.cwd(), options: { planFile?: boolean } = {}): FxProject {
   const dir = projectDir(id, root);
   const planFile = path.join(dir, FX_PLAN_FILE);
-  if (!existsSync(planFile)) throw new Error(`No ${FX_PLAN_FILE}; run pnpm fx:plan --project ${id} first`);
-  const plan = FxPlanSchema.parse(JSON.parse(readFileSync(planFile, "utf8")));
+  const withPlan = options.planFile !== false;
+  if (withPlan && !existsSync(planFile)) throw new Error(`No ${FX_PLAN_FILE}; run pnpm fx:plan --project ${id} first`);
+  // Without the plan file (a caller that brings its own plan) an empty plan stands in until it is replaced.
+  const plan = withPlan
+    ? FxPlanSchema.parse(JSON.parse(readFileSync(planFile, "utf8")))
+    : FxPlanSchema.parse({
+        version: 1,
+        timelineRevision: 0,
+        transcriptHash: `sha256:${"0".repeat(64)}`,
+        intensity: 3,
+        subject: "present",
+        effects: [],
+      });
   const { store, revision, timeline } = readTimelineJournal(id, root);
   return {
     id,
