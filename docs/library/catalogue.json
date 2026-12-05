@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "2d53d7234bde57ec375974592f0d6fd6d2a009ce965aca4680f7419d0e11848d",
+ "sourceHash": "9bf14b2fba78ba96e7af532c816370ba396326de81e0444f2e29b037b539edf3",
  "items": [
   {
    "id": "type-waveform-words",
@@ -6058,6 +6058,12 @@
       "minimum": 2,
       "maximum": 12
      },
+     "strikeThickness": {
+      "default": 0.18,
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.3
+     },
      "shade": {
       "default": 0.5,
       "type": "number",
@@ -6095,7 +6101,7 @@
       ]
      },
      "inFrames": {
-      "default": 6,
+      "default": 4,
       "type": "integer",
       "minimum": 2,
       "maximum": 60
@@ -6125,6 +6131,7 @@
      "strikeAngle",
      "strikeAt",
      "strikeFrames",
+     "strikeThickness",
      "shade",
      "spread",
      "spreadGap",
@@ -6146,13 +6153,14 @@
     "strikeAngle": -5,
     "strikeAt": 9,
     "strikeFrames": 4,
+    "strikeThickness": 0.18,
     "shade": 0.5,
     "spread": false,
     "spreadGap": 0.55,
     "anchorX": 540,
     "anchorY": 720,
     "align": "center",
-    "inFrames": 6,
+    "inFrames": 4,
     "holdFrames": 30,
     "exitFrames": 6,
     "ground": "#16161a"
@@ -6166,7 +6174,7 @@
    },
    "cues": [
     {
-     "frame": 6,
+     "frame": 4,
      "kind": "land",
      "sfx": "pop",
      "weight": "support"
@@ -6198,6 +6206,8 @@
      "props": {
       "text": "NO",
       "spread": true,
+      "spreadGap": 0.42,
+      "strikeAngle": -9,
       "align": "bottom",
       "holdFrames": 50
      },
@@ -6242,7 +6252,7 @@
    "formats": [
     "vertical"
    ],
-   "durationInFrames": 70,
+   "durationInFrames": 102,
    "importPath": "src/motion/library/reel/behind-words/CrayonWrite",
    "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
    "exports": [
@@ -6282,13 +6292,13 @@
       "maximum": 0.7407407407407407
      },
      "letterFrames": {
-      "default": 5,
+      "default": 12,
       "type": "integer",
       "minimum": 2,
       "maximum": 20
      },
      "letterStep": {
-      "default": 3,
+      "default": 8,
       "type": "integer",
       "minimum": 1,
       "maximum": 12
@@ -6316,7 +6326,7 @@
       "maximum": 2
      },
      "grain": {
-      "default": 0.55,
+      "default": 0.75,
       "type": "number",
       "minimum": 0,
       "maximum": 1
@@ -6415,13 +6425,13 @@
     "text": "Simple",
     "color": "#ffcf3a",
     "widthShare": 0.64,
-    "letterFrames": 5,
-    "letterStep": 3,
+    "letterFrames": 12,
+    "letterStep": 8,
     "passes": 3,
     "underline": true,
     "underlineFrames": 6,
     "roughness": 1,
-    "grain": 0.55,
+    "grain": 0.75,
     "seed": 7,
     "shade": 0.45,
     "spread": false,
@@ -6449,7 +6459,7 @@
      "weight": "support"
     },
     {
-     "frame": 28,
+     "frame": 60,
      "kind": "land",
      "sfx": "whoosh",
      "weight": "hero"
@@ -6471,7 +6481,7 @@
       "spread": true,
       "widthShare": 0.74,
       "align": "bottom",
-      "holdFrames": 44
+      "holdFrames": 30
      },
      "atSec": 3,
      "durationSec": 2,
@@ -6777,11 +6787,9 @@
      },
      "colors": {
       "default": [
-       "#f6b9c9",
-       "#b9dcf3",
-       "#cdeab5",
-       "#f8dfa3",
-       "#d9c8f2"
+       "#f59fbd",
+       "#ffb88c",
+       "#b99af0"
       ],
       "minItems": 1,
       "maxItems": 6,
@@ -6791,8 +6799,18 @@
       }
      },
      "rim": {
-      "default": "#fffaf4",
+      "default": "#f3e6da",
       "type": "string"
+     },
+     "edge": {
+      "default": "#6a4a63",
+      "type": "string"
+     },
+     "shade": {
+      "default": 0.35,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
      },
      "widthShare": {
       "default": 0.66,
@@ -6869,6 +6887,8 @@
      "text",
      "colors",
      "rim",
+     "edge",
+     "shade",
      "widthShare",
      "letterFrames",
      "letterStep",
@@ -6887,13 +6907,13 @@
    "defaultProps": {
     "text": "gently",
     "colors": [
-     "#f6b9c9",
-     "#b9dcf3",
-     "#cdeab5",
-     "#f8dfa3",
-     "#d9c8f2"
+     "#f59fbd",
+     "#ffb88c",
+     "#b99af0"
     ],
-    "rim": "#fffaf4",
+    "rim": "#f3e6da",
+    "edge": "#6a4a63",
+    "shade": 0.35,
     "widthShare": 0.66,
     "letterFrames": 10,
     "letterStep": 2,
@@ -7197,8 +7217,9 @@
      "props": {
       "text": "OH",
       "spread": true,
-      "widthShare": 0.62,
-      "spreadGap": 0.4,
+      "widthShare": 0.74,
+      "spreadGap": 0.46,
+      "tilt": 12,
       "align": "bottom",
       "holdFrames": 50
      },
@@ -7472,7 +7493,7 @@
    "id": "behind-shortcut-rain",
    "category": "typography",
    "title": "Keyboard-shortcut keycaps rain down behind the speaker",
-   "description": "Keycap combos (⌘ C, ⌘ V…) fall from above the frame behind the speaker, each on its own seeded frame, lane and spin, land with one small bounce and pile up in two rows at shoulder height; the caps by the head hide behind it. Use for a list of tips or a product demo of shortcuts. Needs the subject matte.",
+   "description": "Keycap combos (⌘ C, ⌘ V…) fall from above the frame behind the speaker, each on its own seeded frame, lane and spin, land with one small bounce and pile up at shoulder height; with `spread` they pile in two columns beside the head, so no combo is split by it (use on a close-up). Use for a list of tips or a product demo of shortcuts. Needs the subject matte.",
    "tags": [
     "behind the head",
     "behind subject",
@@ -7494,6 +7515,7 @@
    "exports": [
     "shortcutRainSchema",
     "shortcutRainDefaults",
+    "shortcutRainCap",
     "shortcutRainPlan",
     "shortcutRainHit",
     "shortcutRainFrames",
@@ -7563,6 +7585,16 @@
       "default": "shortcuts",
       "type": "string"
      },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
      "anchorX": {
       "default": 540,
       "type": "number",
@@ -7614,6 +7646,8 @@
      "fallFrames",
      "step",
      "seed",
+     "spread",
+     "spreadGap",
      "anchorX",
      "anchorY",
      "align",
@@ -7639,6 +7673,8 @@
     "fallFrames": 11,
     "step": 4,
     "seed": "shortcuts",
+    "spread": false,
+    "spreadGap": 0.55,
     "anchorX": 540,
     "anchorY": 860,
     "align": "center",
@@ -7680,6 +7716,14 @@
     ],
     "showcase": {
      "props": {
+      "combos": [
+       "⌘ C",
+       "⌘ V",
+       "⌘ Z",
+       "⌘ K"
+      ],
+      "spread": true,
+      "spreadGap": 0.5,
       "align": "bottom",
       "holdFrames": 50
      },
@@ -7708,7 +7752,7 @@
    "id": "behind-the-bill",
    "category": "typography",
    "title": "Receipt prints out upward behind the speaker",
-   "description": "A paper receipt feeds up out of a slot at the speaker's shoulders one line at a time, each feed a short stepped push like a till printer, until the total prints in bold; `side` stands it beside the head so its amounts stay readable. Use on a spoken price or a list of costs; the `lines` and total come from the plan's source (defaults are illustrative). Needs the subject matte.",
+   "description": "A paper receipt feeds up out of a slot at the speaker's shoulders one line at a time, each feed a short stepped push like a till printer, until the total prints in bold red; `side` stands it beside the head, and `labels: false` narrows it to amounts only for a close-up. Use on a spoken price or a list of costs; the `lines` and total come from the plan's source (defaults are illustrative). Needs the subject matte.",
    "tags": [
     "behind the head",
     "behind subject",
@@ -7814,17 +7858,25 @@
       "default": "#24221e",
       "type": "string"
      },
+     "totalColor": {
+      "default": "#e5342b",
+      "type": "string"
+     },
+     "labels": {
+      "default": true,
+      "type": "boolean"
+     },
      "paperWidth": {
       "default": 430,
       "type": "number",
-      "minimum": 260,
+      "minimum": 160,
       "maximum": 800
      },
      "rowHeight": {
       "default": 52,
       "type": "number",
       "minimum": 30,
-      "maximum": 90
+      "maximum": 100
      },
      "side": {
       "default": "right",
@@ -7897,6 +7949,8 @@
      "total",
      "paper",
      "ink",
+     "totalColor",
+     "labels",
      "paperWidth",
      "rowHeight",
      "side",
@@ -7940,6 +7994,8 @@
     "total": "$77.98",
     "paper": "#f7f4ec",
     "ink": "#24221e",
+    "totalColor": "#e5342b",
+    "labels": true,
     "paperWidth": 430,
     "rowHeight": 52,
     "side": "right",
@@ -7986,6 +8042,28 @@
     ],
     "showcase": {
      "props": {
+      "labels": false,
+      "paperWidth": 180,
+      "rowHeight": 72,
+      "lines": [
+       {
+        "label": "Design tool",
+        "amount": "$15.00"
+       },
+       {
+        "label": "Cloud storage",
+        "amount": "$9.99"
+       },
+       {
+        "label": "AI assistant",
+        "amount": "$20.00"
+       },
+       {
+        "label": "Video editor",
+        "amount": "$24.99"
+       }
+      ],
+      "total": "$69.98",
       "align": "bottom",
       "holdFrames": 45
      },
@@ -36183,6 +36261,10 @@
         "color": {
          "default": "#4f8cff",
          "type": "string"
+        },
+        "src": {
+         "type": "string",
+         "minLength": 1
         }
        },
        "required": [
@@ -36255,6 +36337,14 @@
        "light"
       ]
      },
+     "bounds": {
+      "default": "safe",
+      "type": "string",
+      "enum": [
+       "safe",
+       "frame"
+      ]
+     },
      "inFrames": {
       "default": 14,
       "type": "integer",
@@ -36300,6 +36390,7 @@
      "spin",
      "tileWidth",
      "tone",
+     "bounds",
      "inFrames",
      "gapFrames",
      "holdFrames",
@@ -36352,6 +36443,7 @@
     "spin": 38,
     "tileWidth": 150,
     "tone": "dark",
+    "bounds": "safe",
     "inFrames": 14,
     "gapFrames": 3,
     "holdFrames": 66,
@@ -36425,7 +36517,8 @@
     "showcase": {
      "props": {
       "faceWidth": 500,
-      "tileWidth": 140,
+      "tileWidth": 180,
+      "radius": 1,
       "items": [
        {
         "label": "Video",
@@ -36451,21 +36544,12 @@
         "label": "Games",
         "icon": "game",
         "color": "#ffb020"
-       },
-       {
-        "label": "Mail",
-        "icon": "mail",
-        "color": "#ff5c8a"
-       },
-       {
-        "label": "Notes",
-        "icon": "book",
-        "color": "#22b8cf"
        }
-      ]
+      ],
+      "bounds": "frame"
      },
      "atSec": 1.5,
-     "durationSec": 3.933333333333333,
+     "durationSec": 3.6333333333333333,
      "anchor": "face"
     }
    }
@@ -36590,6 +36674,10 @@
         "color": {
          "default": "#4f8cff",
          "type": "string"
+        },
+        "src": {
+         "type": "string",
+         "minLength": 1
         }
        },
        "required": [
@@ -36645,7 +36733,7 @@
       "maximum": 260
      },
      "spacing": {
-      "default": 0.2,
+      "default": 0.1,
       "type": "number",
       "minimum": 0.05,
       "maximum": 0.8
@@ -36758,7 +36846,7 @@
     "anchorY": 700,
     "faceWidth": 460,
     "tileWidth": 176,
-    "spacing": 0.2,
+    "spacing": 0.1,
     "slideFrames": 20,
     "trailFrames": 1.5,
     "liftFrames": 8,
@@ -36816,9 +36904,9 @@
      5
     ],
     "box": {
-     "x": 0.304888888888889,
+     "x": 0.1582222222222222,
      "y": 0.3258966666666667,
-     "w": 0.5654814814814814,
+     "w": 0.7121481481481482,
      "h": 0.12451999999999994
     },
     "avoidWith": [
@@ -36831,10 +36919,11 @@
     ],
     "showcase": {
      "props": {
-      "faceWidth": 500
+      "faceWidth": 500,
+      "chosen": 4
      },
      "atSec": 1.5,
-     "durationSec": 3.3333333333333335,
+     "durationSec": 3.3,
      "anchor": "face"
     }
    }
@@ -36954,6 +37043,10 @@
         "color": {
          "default": "#4f8cff",
          "type": "string"
+        },
+        "src": {
+         "type": "string",
+         "minLength": 1
         }
        },
        "required": [
@@ -36999,16 +37092,30 @@
       "maximum": 1.6
      },
      "spread": {
-      "default": 116,
+      "default": 150,
       "type": "number",
       "minimum": 30,
       "maximum": 170
      },
      "turn": {
-      "default": 0.45,
+      "default": 0.25,
       "type": "number",
       "minimum": 0,
       "maximum": 1
+     },
+     "squash": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "bounds": {
+      "default": "safe",
+      "type": "string",
+      "enum": [
+       "safe",
+       "frame"
+      ]
      },
      "tileWidth": {
       "default": 150,
@@ -37066,6 +37173,8 @@
      "radius",
      "spread",
      "turn",
+     "squash",
+     "bounds",
      "tileWidth",
      "travelFrames",
      "gapFrames",
@@ -37110,8 +37219,10 @@
     "anchorY": 700,
     "faceWidth": 460,
     "radius": 0.95,
-    "spread": 116,
-    "turn": 0.45,
+    "spread": 150,
+    "turn": 0.25,
+    "squash": 1,
+    "bounds": "safe",
     "tileWidth": 150,
     "travelFrames": 10,
     "gapFrames": 8,
@@ -37184,7 +37295,7 @@
      "x": 0.12962962962962962,
      "y": 0.11458333333333333,
      "w": 0.7407407407407407,
-     "h": 0.18586199772561188
+     "h": 0.24507612920079402
     },
     "ticks": "ticks",
     "avoidWith": [
@@ -37197,7 +37308,8 @@
     ],
     "showcase": {
      "props": {
-      "faceWidth": 500
+      "faceWidth": 500,
+      "bounds": "frame"
      },
      "atSec": 1.5,
      "durationSec": 3.5,
@@ -37227,7 +37339,7 @@
    "formats": [
     "vertical"
    ],
-   "durationInFrames": 94,
+   "durationInFrames": 95,
    "importPath": "src/motion/library/reel/behind-arrays/ProfileWall",
    "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). featured: up to 8 initials; columns and rows set the crowd's density.",
    "exports": [
@@ -37267,10 +37379,14 @@
       }
      },
      "columns": {
-      "default": 6,
+      "default": 8,
       "type": "integer",
       "minimum": 4,
-      "maximum": 8
+      "maximum": 10
+     },
+     "bleed": {
+      "default": true,
+      "type": "boolean"
      },
      "rows": {
       "default": 7,
@@ -37315,7 +37431,7 @@
       }
      },
      "disc": {
-      "default": "#23252b",
+      "default": "#8a8079",
       "type": "string"
      },
      "ringFrames": {
@@ -37366,6 +37482,7 @@
     "required": [
      "featured",
      "columns",
+     "bleed",
      "rows",
      "anchorX",
      "anchorY",
@@ -37392,7 +37509,8 @@
      "NB",
      "CW"
     ],
-    "columns": 6,
+    "columns": 8,
+    "bleed": true,
     "rows": 7,
     "anchorX": 540,
     "anchorY": 700,
@@ -37407,7 +37525,7 @@
      "#22b8cf",
      "#8c9eff"
     ],
-    "disc": "#23252b",
+    "disc": "#8a8079",
     "ringFrames": 2,
     "popFrames": 9,
     "waveEvery": 28,
@@ -37432,13 +37550,13 @@
      "weight": "support"
     },
     {
-     "frame": 17,
+     "frame": 18,
      "kind": "land",
      "sfx": "pop",
      "weight": "hero"
     },
     {
-     "frame": 83,
+     "frame": 84,
      "kind": "exit",
      "sfx": "none",
      "weight": "support"
@@ -37466,10 +37584,10 @@
      5
     ],
     "box": {
-     "x": 0.13874643874643877,
-     "y": 0.11971153846153847,
-     "w": 0.7225071225071226,
-     "h": 0.43846153846153846
+     "x": 0.16202531645569618,
+     "y": 0.1202795358649789,
+     "w": 0.6759493670886075,
+     "h": 0.4870253164556961
     },
     "avoidWith": [
      "behind-pop-word",
@@ -37484,7 +37602,7 @@
       "faceWidth": 500
      },
      "atSec": 1.5,
-     "durationSec": 3.1333333333333333,
+     "durationSec": 3.1666666666666665,
      "anchor": "face"
     }
    }
@@ -37493,7 +37611,7 @@
    "id": "behind-phone-fan",
    "category": "scenes",
    "title": "Phones fan out behind the speaker",
-   "description": "Three to five generic phone frames (plain bodies, blank tinted screens, no real device's features) rise from behind the speaker's head and fan out around it, the centre one first. For an app or product that lives on phones, or 'on every device'; real screens of the product go in front with a ui block.",
+   "description": "Three to five generic phone frames (plain bodies, no real device's features) rise from behind the speaker's head and fan out around it, the centre one first; each screen is a tint or the product's real, dated screenshot (`screens[].src`). For an app or product that lives on phones, or 'on every device'.",
    "tags": [
     "phones",
     "devices",
@@ -37542,7 +37660,28 @@
       "maxItems": 5,
       "type": "array",
       "items": {
-       "type": "string"
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "tint": {
+           "default": "#1d1e22",
+           "type": "string"
+          },
+          "src": {
+           "type": "string",
+           "minLength": 1
+          }
+         },
+         "required": [
+          "tint"
+         ],
+         "additionalProperties": false
+        }
+       ]
       }
      },
      "anchorX": {
@@ -37591,6 +37730,20 @@
       "default": "#16171b",
       "type": "string"
      },
+     "squash": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "bounds": {
+      "default": "safe",
+      "type": "string",
+      "enum": [
+       "safe",
+       "frame"
+      ]
+     },
      "inFrames": {
       "default": 16,
       "type": "integer",
@@ -37634,6 +37787,8 @@
      "spread",
      "turn",
      "body",
+     "squash",
+     "bounds",
      "inFrames",
      "gapFrames",
      "holdFrames",
@@ -37659,6 +37814,8 @@
     "spread": 110,
     "turn": 0.35,
     "body": "#16171b",
+    "squash": 1,
+    "bounds": "safe",
     "inFrames": 16,
     "gapFrames": 4,
     "holdFrames": 60,
@@ -37730,10 +37887,26 @@
     ],
     "showcase": {
      "props": {
-      "faceWidth": 500
+      "faceWidth": 500,
+      "screens": [
+       {
+        "tint": "#f2f2f7",
+        "src": "projects/fx-showcase/assets/reference-ui/reel-ui/ios-toggles-2026-12-05.png"
+       },
+       {
+        "tint": "#ffffff",
+        "src": "projects/fx-showcase/assets/reference-ui/reel-ui/imessage-2026-12-05.png"
+       },
+       {
+        "tint": "#9db4c8",
+        "src": "projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-2026-12-05.png"
+       }
+      ],
+      "phoneWidth": 230,
+      "bounds": "frame"
      },
      "atSec": 1.5,
-     "durationSec": 3.566666666666667,
+     "durationSec": 3.2333333333333334,
      "anchor": "face"
     }
    }
@@ -37768,6 +37941,7 @@
     "behindLineupRisen",
     "behindLineupPickAt",
     "behindLineupFrames",
+    "behindLineupSides",
     "behindLineupRest",
     "behindLineupState",
     "behindLineupCues",
@@ -37850,6 +38024,10 @@
         "color": {
          "default": "#4f8cff",
          "type": "string"
+        },
+        "src": {
+         "type": "string",
+         "minLength": 1
         }
        },
        "required": [
@@ -37960,6 +38138,23 @@
        "light"
       ]
      },
+     "layout": {
+      "default": "auto",
+      "type": "string",
+      "enum": [
+       "auto",
+       "row",
+       "sides"
+      ]
+     },
+     "bounds": {
+      "default": "safe",
+      "type": "string",
+      "enum": [
+       "safe",
+       "frame"
+      ]
+     },
      "seed": {
       "default": "lineup",
       "type": "string"
@@ -37987,6 +38182,8 @@
      "exitFrames",
      "accent",
      "tone",
+     "layout",
+     "bounds",
      "seed",
      "ground"
     ],
@@ -38031,6 +38228,8 @@
     "exitFrames": 10,
     "accent": "#ffd45a",
     "tone": "dark",
+    "layout": "auto",
+    "bounds": "safe",
     "seed": "lineup",
     "ground": "#cfd6dc"
    },
@@ -38095,9 +38294,9 @@
     ],
     "box": {
      "x": 0.1340740740740741,
-     "y": 0.36033333333333334,
+     "y": 0.3186666666666667,
      "w": 0.7362962962962963,
-     "h": 0.2083333333333334
+     "h": 0.25000000000000006
     },
     "ticks": "ticks",
     "avoidWith": [
@@ -38110,7 +38309,9 @@
     ],
     "showcase": {
      "props": {
-      "faceWidth": 500
+      "faceWidth": 500,
+      "cardWidth": 140,
+      "bounds": "frame"
      },
      "atSec": 1.5,
      "durationSec": 3.566666666666667,
