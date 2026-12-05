@@ -832,7 +832,12 @@ const own: LibraryItem[] = [
       family: "behind-words",
       beats: ["hook", "punchline", "claim", "brand"],
       intensity: [3, 5],
-      showcase: { props: { text: "WATCH" }, atSec: 1.5, durationSec: 2.0, anchor: "head-top" },
+      showcase: {
+        props: { text: "WOW", align: "bottom", widthShare: 0.74, tracking: 0.2, shade: 0.6, holdFrames: 60 },
+        atSec: 1.5,
+        durationSec: 2.0,
+        anchor: "chin",
+      },
       layers: ["behind-subject", "above-captions"],
       class: "major",
       needsSubject: true,

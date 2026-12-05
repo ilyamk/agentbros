@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "d4a78581c27753e3f3c99e8c9b07f1a06bf13f67696e2e19ef051f87ac18d954",
+ "sourceHash": "6ce28b24ea1d0c90d968b8276bd28d9c4b79e87a3083438a41ad7d250432e6d8",
  "items": [
   {
    "id": "type-waveform-words",
@@ -5349,11 +5349,16 @@
     ],
     "showcase": {
      "props": {
-      "text": "WATCH"
+      "text": "WOW",
+      "align": "bottom",
+      "widthShare": 0.74,
+      "tracking": 0.2,
+      "shade": 0.6,
+      "holdFrames": 60
      },
      "atSec": 1.5,
      "durationSec": 2,
-     "anchor": "head-top"
+     "anchor": "chin"
     },
     "layers": [
      "behind-subject",
@@ -5974,6 +5979,2316 @@
      "y": 0.16927083333333337,
      "w": 0.86,
      "h": 0.24479166666666666
+    }
+   }
+  },
+  {
+   "id": "behind-huge-strike",
+   "category": "typography",
+   "title": "Huge word struck through behind the speaker",
+   "description": "One huge condensed word fills the safe width behind the speaker's head; on the hit a thick red bar strikes through it and the word dims, so the head and shoulders cover its middle. Use on a spoken negation or the losing side of a contrast (\"never\", \"not this\"), once. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "strike",
+    "strikethrough",
+    "negation",
+    "contrast",
+    "big word",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 49,
+   "importPath": "src/motion/library/reel/behind-words/HugeStrike",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the face",
+   "exports": [
+    "hugeStrikeSchema",
+    "hugeStrikeDefaults",
+    "hugeStrikeHit",
+    "hugeStrikeFrames",
+    "hugeStrikeState",
+    "hugeStrikeCues",
+    "hugeStrikeBox",
+    "HugeStrike"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: a huge word struck through (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "NEVER",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 14
+     },
+     "color": {
+      "default": "#f4f1ea",
+      "type": "string"
+     },
+     "strikeColor": {
+      "default": "#e5342b",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.7407407407407407,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "strikeAngle": {
+      "default": -5,
+      "type": "number",
+      "minimum": -12,
+      "maximum": 12
+     },
+     "strikeAt": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "strikeFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12
+     },
+     "shade": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#16161a",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "strikeColor",
+     "widthShare",
+     "strikeAngle",
+     "strikeAt",
+     "strikeFrames",
+     "shade",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "NEVER",
+    "color": "#f4f1ea",
+    "strikeColor": "#e5342b",
+    "widthShare": 0.7407407407407407,
+    "strikeAngle": -5,
+    "strikeAt": 9,
+    "strikeFrames": 4,
+    "shade": 0.5,
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 6,
+    "holdFrames": 30,
+    "exitFrames": 6,
+    "ground": "#16161a"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-huge-strike.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-huge-strike-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 13,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "negation",
+     "contrast"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch"
+    ],
+    "avoidWith": [
+     "stamp"
+    ],
+    "showcase": {
+     "props": {
+      "text": "NO",
+      "spread": true,
+      "align": "bottom",
+      "holdFrames": 50
+     },
+     "atSec": 2,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "accent",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.2976190476190476,
+     "w": 0.7407407407407407,
+     "h": 0.15476190476190477
+    }
+   }
+  },
+  {
+   "id": "behind-crayon-write",
+   "category": "typography",
+   "title": "Word written in crayon behind the speaker",
+   "description": "A word is coloured in letter by letter behind the speaker's head, each letter filled by a few wax-crayon passes with a rough seeded edge, then a brush underline sweeps under it. Use to stress one spoken word or each item of a short list, at a calm-to-lively pace. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "crayon",
+    "marker",
+    "handwritten",
+    "write on",
+    "emphasis",
+    "list",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 70,
+   "importPath": "src/motion/library/reel/behind-words/CrayonWrite",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "crayonWriteSchema",
+    "crayonWriteDefaults",
+    "crayonWrittenAt",
+    "crayonWriteHit",
+    "crayonWriteFrames",
+    "crayonWriteState",
+    "crayonWriteCues",
+    "crayonWriteBox",
+    "passClip",
+    "CrayonWrite"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: a word written in crayon (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/kinetic/line-draw-math (brushOutline for the underline)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "Simple",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+     },
+     "color": {
+      "default": "#ffcf3a",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.64,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "letterFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "letterStep": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "passes": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+     },
+     "underline": {
+      "default": true,
+      "type": "boolean"
+     },
+     "underlineFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "roughness": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+     },
+     "grain": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "seed": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "shade": {
+      "default": 0.45,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#1d2230",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "widthShare",
+     "letterFrames",
+     "letterStep",
+     "passes",
+     "underline",
+     "underlineFrames",
+     "roughness",
+     "grain",
+     "seed",
+     "shade",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Simple",
+    "color": "#ffcf3a",
+    "widthShare": 0.64,
+    "letterFrames": 5,
+    "letterStep": 3,
+    "passes": 3,
+    "underline": true,
+    "underlineFrames": 6,
+    "roughness": 1,
+    "grain": 0.55,
+    "seed": 7,
+    "shade": 0.45,
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 36,
+    "exitFrames": 6,
+    "ground": "#1d2230"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-crayon-write.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-crayon-write-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 2,
+     "kind": "reveal",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 28,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "claim",
+     "list-item"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "text": "OK",
+      "spread": true,
+      "widthShare": 0.74,
+      "align": "bottom",
+      "holdFrames": 44
+     },
+     "atSec": 3,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.17999999999999997,
+     "y": 0.32177419354838704,
+     "w": 0.64,
+     "h": 0.10645161290322583
+    }
+   }
+  },
+  {
+   "id": "behind-led-sign",
+   "category": "typography",
+   "title": "LED dot-matrix sign lights up behind the speaker",
+   "description": "A dark dot-matrix LED panel on the wall behind the speaker lights its word column by column from the left with a warm glow, flashes once when complete and holds. Use on a hook or a spoken number (\"24/7\", \"LIVE\"); any script lights the same way. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "led",
+    "dot matrix",
+    "sign",
+    "glow",
+    "hook",
+    "number",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 56,
+   "importPath": "src/motion/library/reel/behind-words/LedSign",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "ledSignSchema",
+    "ledSignDefaults",
+    "ledSignHit",
+    "ledSignFrames",
+    "ledColumns",
+    "ledSignState",
+    "ledSignCues",
+    "ledSignBox",
+    "LedSign"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: an LED sign (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "LIVE",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+     },
+     "color": {
+      "default": "#ffae2b",
+      "type": "string"
+     },
+     "pitch": {
+      "default": 13,
+      "type": "number",
+      "minimum": 6,
+      "maximum": 30
+     },
+     "widthShare": {
+      "default": 0.7407407407407407,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "panel": {
+      "default": true,
+      "type": "boolean"
+     },
+     "panelColor": {
+      "default": "#141414",
+      "type": "string"
+     },
+     "glow": {
+      "default": 0.7,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "lightFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 40
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#2a2f38",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "pitch",
+     "widthShare",
+     "panel",
+     "panelColor",
+     "glow",
+     "lightFrames",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "LIVE",
+    "color": "#ffae2b",
+    "pitch": 13,
+    "widthShare": 0.7407407407407407,
+    "panel": true,
+    "panelColor": "#141414",
+    "glow": 0.7,
+    "lightFrames": 12,
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 3,
+    "holdFrames": 36,
+    "exitFrames": 5,
+    "ground": "#2a2f38"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-led-sign.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-led-sign-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 3,
+     "kind": "reveal",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 15,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "hook",
+     "number"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "text": "ON",
+      "spread": true,
+      "align": "bottom",
+      "holdFrames": 50
+     },
+     "atSec": 4,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.2876583333333334,
+     "w": 0.7407407407407407,
+     "h": 0.1746833333333333
+    }
+   }
+  },
+  {
+   "id": "behind-pastel-word",
+   "category": "typography",
+   "title": "Soft pastel word grows in behind the speaker",
+   "description": "A rounded word in cycling pastel fills with a pale rim grows in letter by letter behind the speaker's head, each letter passing its size once by a little and resting, then floating gently. The calm member of the family (levels 1–3): a gentle stress or a soft reveal. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "pastel",
+    "soft",
+    "rounded",
+    "calm",
+    "overshoot",
+    "reveal",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 70,
+   "importPath": "src/motion/library/reel/behind-words/PastelWord",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "pastelWordSchema",
+    "pastelWordDefaults",
+    "pastelWordHit",
+    "pastelWordFrames",
+    "pastelWordState",
+    "pastelWordCues",
+    "pastelWordBox",
+    "PastelWord"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: a soft pastel word (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "gently",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+     },
+     "colors": {
+      "default": [
+       "#f6b9c9",
+       "#b9dcf3",
+       "#cdeab5",
+       "#f8dfa3",
+       "#d9c8f2"
+      ],
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rim": {
+      "default": "#fffaf4",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.66,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "letterFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 24
+     },
+     "letterStep": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 40,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#3b3f4a",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "colors",
+     "rim",
+     "widthShare",
+     "letterFrames",
+     "letterStep",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "gently",
+    "colors": [
+     "#f6b9c9",
+     "#b9dcf3",
+     "#cdeab5",
+     "#f8dfa3",
+     "#d9c8f2"
+    ],
+    "rim": "#fffaf4",
+    "widthShare": 0.66,
+    "letterFrames": 10,
+    "letterStep": 2,
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 40,
+    "exitFrames": 8,
+    "ground": "#3b3f4a"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-pastel-word.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-pastel-word-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 22,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "claim",
+     "reveal"
+    ],
+    "intensity": [
+     1,
+     3
+    ],
+    "showcase": {
+     "props": {
+      "text": "hi",
+      "spread": true,
+      "widthShare": 0.74,
+      "align": "bottom",
+      "holdFrames": 48
+     },
+     "atSec": 5,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.16999999999999996,
+     "y": 0.32859374999999996,
+     "w": 0.66,
+     "h": 0.0928125
+    }
+   }
+  },
+  {
+   "id": "behind-red-collage",
+   "category": "typography",
+   "title": "Cut-paper red collage letters behind the speaker",
+   "description": "A word assembled behind the speaker's head from cut-paper letters: each on its own torn red (or cream) scrap in a face of its own, slapped on from slightly large on twos in a seeded order, each on its own frame, with a paper shadow. Loud: a hook or the punchy side of a contrast at levels 4–5. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "collage",
+    "ransom",
+    "cut paper",
+    "scrap letters",
+    "red",
+    "hook",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 60,
+   "importPath": "src/motion/library/reel/behind-words/RedCollage",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "redCollageSchema",
+    "redCollageDefaults",
+    "redCollagePlan",
+    "redCollageHit",
+    "redCollageFrames",
+    "redCollageState",
+    "redCollageCues",
+    "redCollageBox",
+    "RedCollage"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: red cut-paper collage letters (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/PrintType scrap mode (scrapPlan, faces) and effects/PaperCollage (paper shadow, on twos)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "HOT TAKE",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 14
+     },
+     "scraps": {
+      "default": [
+       "#d42a20",
+       "#b3141c",
+       "#e5493a",
+       "#f3eee4"
+      ],
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "inkOnLight": {
+      "default": "#c41d17",
+      "type": "string"
+     },
+     "inksOnRed": {
+      "default": [
+       "#fbf6ec",
+       "#141414"
+      ],
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "widthShare": {
+      "default": 0.7407407407407407,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "tilt": {
+      "default": 9,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "step": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     },
+     "seed": {
+      "default": "collage",
+      "type": "string"
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#ece6da",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "scraps",
+     "inkOnLight",
+     "inksOnRed",
+     "widthShare",
+     "tilt",
+     "step",
+     "seed",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "HOT TAKE",
+    "scraps": [
+     "#d42a20",
+     "#b3141c",
+     "#e5493a",
+     "#f3eee4"
+    ],
+    "inkOnLight": "#c41d17",
+    "inksOnRed": [
+     "#fbf6ec",
+     "#141414"
+    ],
+    "widthShare": 0.7407407407407407,
+    "tilt": 9,
+    "step": 2,
+    "seed": "collage",
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 36,
+    "exitFrames": 6,
+    "ground": "#ece6da"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-red-collage.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-red-collage-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "hook",
+     "contrast"
+    ],
+    "intensity": [
+     4,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "text": "OH",
+      "spread": true,
+      "widthShare": 0.62,
+      "spreadGap": 0.4,
+      "align": "bottom",
+      "holdFrames": 50
+     },
+     "atSec": 6,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.33326655982905984,
+     "w": 0.7407407407407407,
+     "h": 0.08346688034188034
+    }
+   }
+  },
+  {
+   "id": "behind-headline-wall",
+   "category": "typography",
+   "title": "Wall of newspaper headlines behind the speaker",
+   "description": "Rows of newspaper headlines on newsprint strips slide in from alternate sides behind the speaker, brake, then keep drifting slowly in opposite directions; one row can take the accent. Use for an example or a comparison (\"everyone is writing about it\"); headlines are illustrative by default, real ones need the plan's source. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "headlines",
+    "newspaper",
+    "press",
+    "wall",
+    "rows",
+    "example",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 99,
+   "importPath": "src/motion/library/reel/behind-words/HeadlineWall",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the face; set `source` for real headlines",
+   "exports": [
+    "headlineWallSchema",
+    "headlineWallDefaults",
+    "headlineWallHit",
+    "headlineWallFrames",
+    "headlineWallState",
+    "headlineWallCues",
+    "headlineWallBox",
+    "HeadlineWall"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: a wall of headlines (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/MarqueeRows (rows that brake, then drift)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "headlines": {
+      "default": [
+       "MARKETS RALLY AS NEW TOOL GOES VIRAL",
+       "Experts split over the four-day week",
+       "WHY EVERYONE IS TALKING ABOUT IT",
+       "Small teams now ship like big ones",
+       "THE END OF THE OLD WAY TO WORK?",
+       "Readers write in: we tried it for a month"
+      ],
+      "minItems": 2,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 60
+      }
+     },
+     "highlight": {
+      "default": 2,
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 7
+     },
+     "paper": {
+      "default": "#efe9dc",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#1b1a17",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#c8231b",
+      "type": "string"
+     },
+     "rowHeight": {
+      "default": 118,
+      "type": "number",
+      "minimum": 60,
+      "maximum": 220
+     },
+     "drift": {
+      "default": 1.2,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 6
+     },
+     "rowStep": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+     },
+     "slideFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 640,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#7d8794",
+      "type": "string"
+     }
+    },
+    "required": [
+     "headlines",
+     "highlight",
+     "paper",
+     "ink",
+     "accent",
+     "rowHeight",
+     "drift",
+     "rowStep",
+     "slideFrames",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "headlines": [
+     "MARKETS RALLY AS NEW TOOL GOES VIRAL",
+     "Experts split over the four-day week",
+     "WHY EVERYONE IS TALKING ABOUT IT",
+     "Small teams now ship like big ones",
+     "THE END OF THE OLD WAY TO WORK?",
+     "Readers write in: we tried it for a month"
+    ],
+    "highlight": 2,
+    "paper": "#efe9dc",
+    "ink": "#1b1a17",
+    "accent": "#c8231b",
+    "rowHeight": 118,
+    "drift": 1.2,
+    "rowStep": 3,
+    "slideFrames": 14,
+    "anchorX": 540,
+    "anchorY": 640,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 60,
+    "exitFrames": 8,
+    "ground": "#7d8794"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-headline-wall.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-headline-wall-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 2,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 31,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "proof",
+     "comparison"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "holdFrames": 60
+     },
+     "atSec": 7,
+     "durationSec": 2.5,
+     "anchor": "face"
+    },
+    "layers": [
+     "behind-subject"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.14895833333333333,
+     "w": 0.7407407407407407,
+     "h": 0.36875
+    }
+   }
+  },
+  {
+   "id": "behind-shortcut-rain",
+   "category": "typography",
+   "title": "Keyboard-shortcut keycaps rain down behind the speaker",
+   "description": "Keycap combos (⌘ C, ⌘ V…) fall from above the frame behind the speaker, each on its own seeded frame, lane and spin, land with one small bounce and pile up in two rows at shoulder height; the caps by the head hide behind it. Use for a list of tips or a product demo of shortcuts. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "keyboard",
+    "shortcuts",
+    "keycaps",
+    "fall",
+    "pile",
+    "list",
+    "product demo",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 88,
+   "importPath": "src/motion/library/reel/behind-words/ShortcutRain",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "shortcutRainSchema",
+    "shortcutRainDefaults",
+    "shortcutRainPlan",
+    "shortcutRainHit",
+    "shortcutRainFrames",
+    "shortcutRainState",
+    "shortcutRainCues",
+    "shortcutRainBox",
+    "ShortcutRain"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: keyboard shortcuts falling behind the speaker (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "combos": {
+      "default": [
+       "⌘ C",
+       "⌘ V",
+       "⌘ Z",
+       "⌘ K",
+       "⇧ ⌘ P",
+       "⌥ ⌘ I"
+      ],
+      "minItems": 1,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 16
+      }
+     },
+     "cap": {
+      "default": 122,
+      "type": "number",
+      "minimum": 50,
+      "maximum": 200
+     },
+     "tone": {
+      "default": "light",
+      "type": "string",
+      "enum": [
+       "light",
+       "dark"
+      ]
+     },
+     "widthShare": {
+      "default": 0.7407407407407407,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.7407407407407407
+     },
+     "fallFrames": {
+      "default": 11,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "step": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "seed": {
+      "default": "shortcuts",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 860,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 40,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#58616f",
+      "type": "string"
+     }
+    },
+    "required": [
+     "combos",
+     "cap",
+     "tone",
+     "widthShare",
+     "fallFrames",
+     "step",
+     "seed",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "combos": [
+     "⌘ C",
+     "⌘ V",
+     "⌘ Z",
+     "⌘ K",
+     "⇧ ⌘ P",
+     "⌥ ⌘ I"
+    ],
+    "cap": 122,
+    "tone": "light",
+    "widthShare": 0.7407407407407407,
+    "fallFrames": 11,
+    "step": 4,
+    "seed": "shortcuts",
+    "anchorX": 540,
+    "anchorY": 860,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 40,
+    "exitFrames": 6,
+    "ground": "#58616f"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-shortcut-rain.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-shortcut-rain-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "stop",
+     "sfx": "tick",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "list-item",
+     "product-demo"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "align": "bottom",
+      "holdFrames": 50
+     },
+     "atSec": 8,
+     "durationSec": 2.5,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.3684895833333333,
+     "w": 0.7407407407407407,
+     "h": 0.15885416666666666
+    }
+   }
+  },
+  {
+   "id": "behind-the-bill",
+   "category": "typography",
+   "title": "Receipt prints out upward behind the speaker",
+   "description": "A paper receipt feeds up out of a slot at the speaker's shoulders one line at a time, each feed a short stepped push like a till printer, until the total prints in bold; `side` stands it beside the head so its amounts stay readable. Use on a spoken price or a list of costs; the `lines` and total come from the plan's source (defaults are illustrative). Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "receipt",
+    "bill",
+    "price",
+    "cost",
+    "total",
+    "number",
+    "list",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 92,
+   "importPath": "src/motion/library/reel/behind-words/TheBill",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"; set `source` for the numbers",
+   "exports": [
+    "theBillSchema",
+    "theBillDefaults",
+    "theBillX",
+    "theBillHit",
+    "theBillFrames",
+    "theBillState",
+    "theBillCues",
+    "theBillBox",
+    "TheBill"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: the bill printing out (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "title": {
+      "default": "RECEIPT",
+      "type": "string",
+      "maxLength": 28
+     },
+     "lines": {
+      "default": [
+       {
+        "label": "Design tool",
+        "amount": "$15.00"
+       },
+       {
+        "label": "Cloud storage",
+        "amount": "$9.99"
+       },
+       {
+        "label": "Notes app",
+        "amount": "$8.00"
+       },
+       {
+        "label": "AI assistant",
+        "amount": "$20.00"
+       },
+       {
+        "label": "Video editor",
+        "amount": "$24.99"
+       }
+      ],
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 28
+        },
+        "amount": {
+         "type": "string",
+         "maxLength": 12
+        }
+       },
+       "required": [
+        "label",
+        "amount"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "totalLabel": {
+      "default": "TOTAL / MONTH",
+      "type": "string",
+      "maxLength": 16
+     },
+     "total": {
+      "default": "$77.98",
+      "type": "string",
+      "maxLength": 14
+     },
+     "paper": {
+      "default": "#f7f4ec",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#24221e",
+      "type": "string"
+     },
+     "paperWidth": {
+      "default": 430,
+      "type": "number",
+      "minimum": 260,
+      "maximum": 800
+     },
+     "rowHeight": {
+      "default": 52,
+      "type": "number",
+      "minimum": 30,
+      "maximum": 90
+     },
+     "side": {
+      "default": "right",
+      "type": "string",
+      "enum": [
+       "center",
+       "left",
+       "right"
+      ]
+     },
+     "lineStep": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "feedFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 900,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 45,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#5f6b78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "lines",
+     "totalLabel",
+     "total",
+     "paper",
+     "ink",
+     "paperWidth",
+     "rowHeight",
+     "side",
+     "lineStep",
+     "feedFrames",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "title": "RECEIPT",
+    "lines": [
+     {
+      "label": "Design tool",
+      "amount": "$15.00"
+     },
+     {
+      "label": "Cloud storage",
+      "amount": "$9.99"
+     },
+     {
+      "label": "Notes app",
+      "amount": "$8.00"
+     },
+     {
+      "label": "AI assistant",
+      "amount": "$20.00"
+     },
+     {
+      "label": "Video editor",
+      "amount": "$24.99"
+     }
+    ],
+    "totalLabel": "TOTAL / MONTH",
+    "total": "$77.98",
+    "paper": "#f7f4ec",
+    "ink": "#24221e",
+    "paperWidth": 430,
+    "rowHeight": 52,
+    "side": "right",
+    "lineStep": 6,
+    "feedFrames": 3,
+    "anchorX": 540,
+    "anchorY": 900,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 45,
+    "exitFrames": 6,
+    "ground": "#5f6b78"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-the-bill.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-the-bill-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 5,
+     "kind": "reveal",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 41,
+     "kind": "land",
+     "sfx": "chime",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "number",
+     "list-item"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "align": "bottom",
+      "holdFrames": 45
+     },
+     "atSec": 2.5,
+     "durationSec": 2.5,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.4722222222222222,
+     "y": 0.3333333333333333,
+     "w": 0.39814814814814814,
+     "h": 0.2708333333333333
+    }
+   }
+  },
+  {
+   "id": "behind-noise-wall",
+   "category": "typography",
+   "title": "Wall of flickering words clears to one behind the speaker",
+   "description": "A wall of repeated words at mixed sizes and strengths flickers on and off behind the speaker on seeded frames (on twos) as the noise swells, then clears until one word is left, large and still. The overload before the point: a hook, or a negation that cuts through the noise, at levels 4–5. Needs the subject matte.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "noise",
+    "overload",
+    "flicker",
+    "wall",
+    "words",
+    "hook",
+    "negation",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/reel/behind-words/NoiseWall",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchored to the chin with align \"bottom\"",
+   "exports": [
+    "noiseWallSchema",
+    "noiseWallDefaults",
+    "noiseWallHit",
+    "noiseWallFrames",
+    "noiseWallField",
+    "noiseDensity",
+    "noiseWallState",
+    "noiseWallCues",
+    "noiseWallBox",
+    "NoiseWall"
+   ],
+   "inspiredBy": [
+    "Reel FX words behind the speaker: a noise wall of words (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/backgrounds/WordBackdrop (seeded tiles lit at random)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "default": [
+       "NO",
+       "WAIT",
+       "STOP",
+       "NOPE",
+       "WHY",
+       "AGAIN"
+      ],
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 14
+      }
+     },
+     "text": {
+      "default": "STOP",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+     },
+     "color": {
+      "default": "#f4f1ea",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#ff4b33",
+      "type": "string"
+     },
+     "count": {
+      "default": 44,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 80
+     },
+     "fieldHeight": {
+      "default": 760,
+      "type": "number",
+      "minimum": 300,
+      "maximum": 1300
+     },
+     "noiseFrames": {
+      "default": 22,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "clearFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 30
+     },
+     "widthShare": {
+      "default": 0.7407407407407407,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7407407407407407
+     },
+     "shade": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "seed": {
+      "default": "noise",
+      "type": "string"
+     },
+     "spread": {
+      "default": false,
+      "type": "boolean"
+     },
+     "spreadGap": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 720,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "inFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#16161a",
+      "type": "string"
+     }
+    },
+    "required": [
+     "words",
+     "text",
+     "color",
+     "accent",
+     "count",
+     "fieldHeight",
+     "noiseFrames",
+     "clearFrames",
+     "widthShare",
+     "shade",
+     "seed",
+     "spread",
+     "spreadGap",
+     "anchorX",
+     "anchorY",
+     "align",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     "NO",
+     "WAIT",
+     "STOP",
+     "NOPE",
+     "WHY",
+     "AGAIN"
+    ],
+    "text": "STOP",
+    "color": "#f4f1ea",
+    "accent": "#ff4b33",
+    "count": 44,
+    "fieldHeight": 760,
+    "noiseFrames": 22,
+    "clearFrames": 10,
+    "widthShare": 0.7407407407407407,
+    "shade": 0.5,
+    "seed": "noise",
+    "spread": false,
+    "spreadGap": 0.55,
+    "anchorX": 540,
+    "anchorY": 720,
+    "align": "center",
+    "inFrames": 2,
+    "holdFrames": 36,
+    "exitFrames": 6,
+    "ground": "#16161a"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-noise-wall.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-noise-wall-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 4,
+     "kind": "reveal",
+     "sfx": "riser",
+     "weight": "support"
+    },
+    {
+     "frame": 34,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-words",
+    "beats": [
+     "hook",
+     "negation"
+    ],
+    "intensity": [
+     4,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "text": "NO",
+      "spread": true,
+      "align": "bottom",
+      "noiseFrames": 30,
+      "holdFrames": 50
+     },
+     "atSec": 3.5,
+     "durationSec": 2.5,
+     "anchor": "chin"
+    },
+    "layers": [
+     "behind-subject"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.2782738095238095,
+     "w": 0.7407407407407407,
+     "h": 0.19345238095238096
     }
    }
   },

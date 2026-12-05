@@ -229,15 +229,6 @@ export const GRAMMAR: readonly GrammarRow[] = [
 
 /** Block ids the grammar names that the library does not have yet; each leaves this list the day it lands. */
 export const PLANNED_BLOCKS: ReadonlySet<string> = new Set([
-  "behind-huge-strike",
-  "behind-crayon-write",
-  "behind-led-sign",
-  "behind-pastel-word",
-  "behind-red-collage",
-  "behind-headline-wall",
-  "behind-shortcut-rain",
-  "behind-the-bill",
-  "behind-noise-wall",
   "behind-orbit",
   "behind-carousel",
   "behind-fan-build",
