@@ -245,7 +245,7 @@ export const items: LibraryItem[] = [
       beats: ["hook", "contrast"],
       intensity: [4, 5],
       showcase: {
-        props: { text: "OH", spread: true, align: "bottom", holdFrames: 50 },
+        props: { text: "OH", spread: true, widthShare: 0.62, spreadGap: 0.4, align: "bottom", holdFrames: 50 },
         atSec: 6.0,
         durationSec: 2.0,
         anchor: "chin",
