@@ -527,6 +527,8 @@ const own: LibraryItem[] = [
       },
       layers: ["above-captions", "below-captions"],
       class: "accent",
+      // Inside a reel's safe zone the plate sits where the captions do: they give way for its few seconds.
+      yieldCaptions: "hide",
       box: lowerThirdBox(lowerThirdDefaults),
     },
     overlayBox: lowerThirdBox,

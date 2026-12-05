@@ -44,6 +44,8 @@ export const behindLineupSchema = z.object({
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
   faceWidth: z.number().min(120).max(1080).default(460),
+  /** Rise from the face centre to the skull top, px (filled by the fx compiler); unset: the head model's 0.8 face heights. */
+  headRise: z.number().min(0).max(1500).optional(),
   /** Card centre at rest below the face centre, in face heights. */
   level: z.number().min(-0.4).max(1.2).default(0.42),
   cardWidth: z.number().min(100).max(240).default(160),

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { items } from "../src/motion/library/reel/behind-arrays";
-import { MAX_ITEMS } from "../src/motion/library/reel/behind-arrays/array-plan";
+import { MAX_ITEMS, arcPoses, headOf } from "../src/motion/library/reel/behind-arrays/array-plan";
 import {
   behindCarouselDefaults,
   behindCarouselRest,
@@ -101,7 +101,12 @@ test("the family registers its six blocks as behind-subject scenes with family, 
     assert.equal(overlay.family, "behind-arrays", item.id);
     assert.deepEqual(overlay.layers, ["behind-subject"], item.id);
     assert.equal(overlay.needsSubject, true, item.id);
-    assert.deepEqual(overlay.anchorProps, { x: "anchorX", y: "anchorY", scale: "faceWidth" }, item.id);
+    assert.deepEqual(
+      overlay.anchorProps,
+      { x: "anchorX", y: "anchorY", scale: "faceWidth", headRise: "headRise" },
+      item.id,
+    );
+    assert.ok(item.schema.safeParse({ ...item.defaultProps, headRise: 300 }).success, `${item.id}: headRise`);
     assert.ok(item.overlayBox, `${item.id}: overlayBox`);
     assert.ok(overlay.beats?.length, `${item.id}: beats`);
     for (const beat of overlay.beats!) assert.ok(BeatKindSchema.options.includes(beat as never), `${item.id}: ${beat}`);
@@ -230,11 +235,16 @@ test("the head occludes: items cross behind the head during the block, at the sh
       anchorX: number;
       anchorY: number;
       faceWidth: number;
+      tileWidth?: number;
+      phoneWidth?: number;
     };
     const head = { x: props.anchorX, y: props.anchorY, w: props.faceWidth };
+    // Behind the head means the item's box reaches behind the hair, not only its centre: a fan split around a crowded
+    // crown tucks its nearest items' inner halves there.
+    const reach = head.w * 0.55 + (props.tileWidth ?? props.phoneWidth ?? 0) * 0.25;
     const behindHead = (pose: Pose) =>
       pose.opacity > 0.2 &&
-      Math.abs(pose.x - head.x) < head.w * 0.55 &&
+      Math.abs(pose.x - head.x) < reach &&
       pose.y > head.y - head.w * 1.2 &&
       pose.y < head.y + head.w * 1.3;
     const total = durationOf(item, props as never);
@@ -303,4 +313,38 @@ test("phone screens take a tint or a real screenshot; a bled wall keeps its init
 
 test("determinism: two calls give the same state", () => {
   for (const id of IDS) assert.deepEqual(stateOf(id, 23), stateOf(id, 23), id);
+});
+
+test("the head's top follows the face engine's rise when the compiler gives it, else the model's 0.8 face heights", () => {
+  assert.equal(headOf({ anchorX: 540, anchorY: 700, faceWidth: 400 }).top, 700 - 400 * 1.2 * 0.8);
+  assert.equal(headOf({ anchorX: 540, anchorY: 700, faceWidth: 400, headRise: 290 }).top, 410);
+});
+
+test("a fan around a crowded crown splits to both sides: none hides whole behind the hair, the nearest tuck in", () => {
+  const crowded = arcPoses(5, {
+    cx: 540,
+    cy: 600,
+    radius: 420,
+    spread: 120,
+    turn: 0.3,
+    w: 160,
+    h: 180,
+    crown: { top: 230, half: 250 },
+  });
+  assert.ok(
+    crowded.every((pose) => Math.abs(pose.x - 540) >= 250 - 1e-6),
+    "every centre at or past the hair's edge",
+  );
+  assert.equal(crowded.filter((pose) => pose.x < 540).length, 3);
+  const roomy = arcPoses(5, {
+    cx: 540,
+    cy: 900,
+    radius: 420,
+    spread: 120,
+    turn: 0.3,
+    w: 160,
+    h: 180,
+    crown: { top: 600, half: 250 },
+  });
+  assert.equal(roomy[2]!.angle, 0, "with room above the head the middle item stays on top");
 });

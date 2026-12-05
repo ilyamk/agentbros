@@ -98,7 +98,11 @@ test("lower third: a larger scale makes a taller box on its anchored edge", () =
     outAt: -1,
   };
   const top = lowerThirdBox(base);
-  assert.equal(top.y, 200 / 1920);
+  // A vertical reel's safe zone (CAPTION_SAFE_ZONE): from y 220, 140 px in from each side, above y 1520 at the bottom.
+  assert.equal(top.y, 220 / 1920);
+  assert.deepEqual([top.x * 1080, (top.x + top.w) * 1080], [140, 940]);
+  const bottom = lowerThirdBox({ ...base, anchor: "bottom" });
+  assert.ok(Math.abs((bottom.y + bottom.h) * 1920 - 1520) < 1e-6);
   assert.ok(lowerThirdBox({ ...base, scale: 1.8 }).h > top.h * 1.7);
 });
 

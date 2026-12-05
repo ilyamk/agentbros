@@ -56,9 +56,10 @@ export type LibraryOverlay = {
   needsSubject?: boolean;
   /**
    * Props that receive an anchor's position, in output pixels or (`unit: "share"`) as shares of the output frame, as
-   * a camera's zoom origin is; the fx compiler fills them.
+   * a camera's zoom origin is; the fx compiler fills them. `scale` receives the face's width, `headRise` the height
+   * from the face's centre up to the skull top (both px), from the subject track's head model.
    */
-  anchorProps?: { x: string; y: string; scale?: string; unit?: "px" | "share" };
+  anchorProps?: { x: string; y: string; scale?: string; headRise?: string; unit?: "px" | "share" };
   /** What captions do while the block shows; a plan may override it per effect. */
   yieldCaptions?: "hide" | "below-card";
   /** A replica of a product interface (dated reference screenshot) or a real capture; checked by FX_FAKE_UI. */

@@ -11,7 +11,9 @@ import { intentCurves, progress, stagger, type Curve } from "../../../timing";
  * Geometry is in output pixels of a 1080×1920 frame. Each block takes the face centre (`anchorX`, `anchorY`, filled by
  * the fx compiler from the `face` anchor) and the face width (`faceWidth`, px), and derives the head from them with the
  * subject track's head model (src/lib/subject/track.ts FACE_GEOMETRY: the face box is 1.2 times as tall as wide, the
- * skull top 0.3 face heights above it, shoulders half a face height under the chin).
+ * skull top 0.3 face heights above it, shoulders half a face height under the chin). The compiler also fills
+ * `headRise`, the face engine's own rise from the face's centre to the skull top (Apple Vision boxes the forehead, so
+ * its skull top is nearer), which wins over the model's.
  */
 
 export const FRAME = { width: 1080, height: 1920 } as const;
@@ -100,14 +102,14 @@ export type Head = {
   half: number;
 };
 
-export const headOf = (p: { anchorX: number; anchorY: number; faceWidth: number }): Head => {
+export const headOf = (p: { anchorX: number; anchorY: number; faceWidth: number; headRise?: number }): Head => {
   const h = p.faceWidth * 1.2;
   return {
     cx: p.anchorX,
     cy: p.anchorY,
     w: p.faceWidth,
     h,
-    top: p.anchorY - h * 0.8,
+    top: p.anchorY - (p.headRise ?? h * 0.8),
     chin: p.anchorY + h * 0.5,
     shoulders: p.anchorY + h,
     half: p.faceWidth * 0.58,
@@ -215,17 +217,38 @@ export const arcPoses = (
     /** Vertical radius as a share of `radius` (1 a circle; less flattens the arc into the room beside the head). */
     squash?: number;
     bounds?: Bounds;
+    /**
+     * The skull's top and half width, px. When the room above it holds less than 0.6 of an item (a close-up), the
+     * arc splits to both sides of the head with the nearest items centred on the hair's edge, so none hides whole
+     * behind the crown.
+     */
+    crown?: { top: number; half: number };
   },
-) =>
-  Array.from({ length: count }, (_, index) => {
-    const angle = count === 1 ? 0 : -o.spread / 2 + (index * o.spread) / (count - 1);
+) => {
+  const b = o.bounds ?? SAFE;
+  const hidden = o.crown !== undefined && o.crown.top - b.top < o.h * 0.6;
+  const angles = Array.from({ length: count }, (_, index) =>
+    count === 1 ? 0 : -o.spread / 2 + (index * o.spread) / (count - 1),
+  );
+  if (hidden && count > 1) {
+    // The turn that puts the nearest items' centres on the hair's edge: their inner half still tucks behind the head,
+    // their outer half shows. Capped inside the spread.
+    const reach = Math.min(1, o.crown!.half / Math.max(1, o.radius));
+    const gap = Math.min((Math.asin(reach) * 180) / Math.PI, o.spread / 2 - 1);
+    const left = Math.ceil(count / 2);
+    const right = count - left;
+    const side = (k: number, m: number) =>
+      m === 1 ? (gap + o.spread / 2) / 2 : gap + (k * (o.spread / 2 - gap)) / (m - 1);
+    for (let k = 0; k < left; k += 1) angles[k] = -side(left - 1 - k, left);
+    for (let k = 0; k < right; k += 1) angles[left + k] = side(k, right);
+  }
+  return angles.map((angle) => {
     const rad = (angle * Math.PI) / 180;
     const rotate = angle * o.turn;
     // Half-extent of the turned item, for the clamp.
     const r = (Math.abs(rotate) * Math.PI) / 180;
     const hx = (o.w * Math.cos(r) + o.h * Math.sin(r)) / 2;
     const hy = (o.w * Math.sin(r) + o.h * Math.cos(r)) / 2;
-    const b = o.bounds ?? SAFE;
     return {
       angle,
       rotate,
@@ -235,6 +258,7 @@ export const arcPoses = (
       hy,
     };
   });
+};
 
 /** Landing frames of `count` items: the given ticks (sorted, at least `min`), continued `gap` apart past the last. */
 export const landFrames = (count: number, ticks: readonly number[], first: number, gap: number) => {

@@ -53,6 +53,15 @@ const blocks: Record<string, FxBlockInfo> = {
     overlay: { layers: ["below-captions"], class: "major", yieldCaptions: "below-card", ticks: "tickFrames" },
   },
 };
+blocks["behind-fan"] = {
+  cues: () => [],
+  durationFor: () => 45,
+  overlay: {
+    layers: ["behind-subject"],
+    class: "major",
+    anchorProps: { x: "anchorX", y: "anchorY", scale: "faceWidth", headRise: "headRise" },
+  },
+};
 const context = { block: (id: string) => blocks[id], planHash: "c".repeat(64) };
 const plan = (effects: FxPlanInput["effects"], transitions: FxPlanInput["transitions"] = []) =>
   FxPlanSchema.parse({
@@ -284,4 +293,20 @@ test("a match cut meets the two shots on the face: origin before the cut, target
     toX: 0.3,
     toY: 0.5,
   });
+});
+
+test("a block sized to the head receives the face's width and its rise to the skull top", () => {
+  const result = compileFxPlan(
+    plan([effect({ block: "behind-fan", layer: "behind-subject", class: "major", anchor: { kind: "face" } })]),
+    timeline(),
+    { ...context, resolveAnchor: () => ({ x: 540, y: 700, scale: 420, headRise: 310 }) },
+  );
+  const props = result.overlays[0]!.props;
+  assert.deepEqual([props.anchorX, props.anchorY, props.faceWidth, props.headRise], [540, 700, 420, 310]);
+  const without = compileFxPlan(
+    plan([effect({ block: "behind-fan", layer: "behind-subject", class: "major", anchor: { kind: "face" } })]),
+    timeline(),
+    { ...context, resolveAnchor: () => ({ x: 540, y: 700, scale: 420 }) },
+  );
+  assert.equal(without.overlays[0]!.props.headRise, undefined);
 });

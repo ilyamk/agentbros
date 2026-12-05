@@ -15,12 +15,13 @@ export type FxBlockInfo = {
 
 /**
  * An anchor's position in output pixels over an effect's output frames [startFrame, endFrame) (the subject track's
- * median there), or undefined when no frame of the window shows the face.
+ * median there), or undefined when no frame of the window shows the face. `scale` is the face's width and `headRise`
+ * the height from the face's centre up to the skull top (the face engine's head model), both in px.
  */
 export type AnchorResolver = (
   anchor: OverlayAnchor,
   window: { startFrame: number; endFrame: number },
-) => { x: number; y: number; scale?: number } | undefined;
+) => { x: number; y: number; scale?: number; headRise?: number } | undefined;
 
 /** The output frame anchors resolve in: the vertical master. */
 export const FX_OUTPUT = { width: 1080, height: 1920 } as const;
@@ -161,6 +162,7 @@ export function compileFxPlan(plan: FxPlan, timeline: TimelineIR, context: FxCom
         props[anchorProps.x] = share ? Number(clamp(point.x / FX_OUTPUT.width).toFixed(4)) : Math.round(point.x);
         props[anchorProps.y] = share ? Number(clamp(point.y / FX_OUTPUT.height).toFixed(4)) : Math.round(point.y);
         if (anchorProps.scale && point.scale !== undefined) props[anchorProps.scale] = point.scale;
+        if (anchorProps.headRise && point.headRise !== undefined) props[anchorProps.headRise] = point.headRise;
       } else
         warnings.push({
           id: effect.id,

@@ -41,6 +41,8 @@ export const behindFanBuildSchema = z.object({
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
   faceWidth: z.number().min(120).max(1080).default(460),
+  /** Rise from the face centre to the skull top, px (filled by the fx compiler); unset: the head model's 0.8 face heights. */
+  headRise: z.number().min(0).max(1500).optional(),
   /** Distance of the cards from the head's centre, in face widths. */
   radius: z.number().min(0.4).max(1.6).default(0.95),
   /** Total angle of the fan, degrees. */
@@ -88,6 +90,7 @@ const poses = (p: BehindFanBuildProps) => {
       h: p.tileWidth * 1.12,
       squash: p.squash,
       bounds: boundsOf(p.bounds),
+      crown: { top: head.top, half: head.half },
     }),
   };
 };

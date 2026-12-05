@@ -34,6 +34,8 @@ export const behindPhoneFanSchema = z.object({
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
   faceWidth: z.number().min(120).max(1080).default(460),
+  /** Rise from the face centre to the skull top, px (filled by the fx compiler); unset: the head model's 0.8 face heights. */
+  headRise: z.number().min(0).max(1500).optional(),
   /** Phone width in px at 1080 wide; the body is 2.05 times as tall. */
   phoneWidth: z.number().min(120).max(320).default(190),
   /** Distance of the phones from the face centre, in face widths. */
@@ -91,6 +93,7 @@ const rest = (p: BehindPhoneFanProps) => {
       h: p.phoneWidth * ASPECT,
       squash: p.squash,
       bounds: boundsOf(p.bounds),
+      crown: { top: head.top, half: head.half },
     }),
   };
 };

@@ -185,10 +185,18 @@ export function anchorResolver(dir: string, timeline: TimelineIR): AnchorResolve
     if (!track) return undefined;
     const point = resolveAnchor(snapshot, track, window, anchor, out);
     if (!point) return undefined;
-    // The face's width rides along as the anchor's scale, for blocks sized to the face (`anchorProps.scale`).
-    return point.faceWidthPx
-      ? { x: point.x, y: point.y, scale: Math.round(point.faceWidthPx) }
-      : { x: point.x, y: point.y };
+    // The face's width rides along as the anchor's scale, for blocks sized to the face (`anchorProps.scale`), and the
+    // rise from the face's centre to the skull top, for blocks that place things around the head (`headRise`).
+    if (!point.faceWidthPx) return { x: point.x, y: point.y };
+    const face = resolveAnchor(snapshot, track, window, { kind: "face" }, out);
+    const top = resolveAnchor(snapshot, track, window, { kind: "head-top" }, out);
+    const headRise = face && top ? Math.round(face.y - top.y) : undefined;
+    return {
+      x: point.x,
+      y: point.y,
+      scale: Math.round(point.faceWidthPx),
+      ...(headRise !== undefined && headRise > 0 ? { headRise } : {}),
+    };
   };
 }
 

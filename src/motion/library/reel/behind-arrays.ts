@@ -77,7 +77,7 @@ const behind = (
   family: "behind-arrays",
   layers: ["behind-subject"],
   needsSubject: true,
-  anchorProps: { x: "anchorX", y: "anchorY", scale: "faceWidth" },
+  anchorProps: { x: "anchorX", y: "anchorY", scale: "faceWidth", headRise: "headRise" },
   class: o.class,
   beats: o.beats,
   intensity: o.intensity,
