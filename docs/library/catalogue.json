@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "083ac12482979ed026a933db29c944f65d7ba28162353ecd153f382f5b658f95",
+ "sourceHash": "00c890d39d3b9cc59ff2cea4e9ed36e1d0fb511b2555a56d9bb9ff3d51f67057",
  "items": [
   {
    "id": "type-waveform-words",
@@ -36616,6 +36616,2595 @@
      "durationSec": 3.566666666666667,
      "anchor": "face"
     }
+   }
+  },
+  {
+   "id": "re-split-headline",
+   "category": "scenes",
+   "title": "Picture slides to the lower half under a headline panel",
+   "description": "The picture slides down into a rounded card filling the lower half (cropped, never squashed, the face kept in the card) and the upper half becomes a flat navy panel for `re-split-headline-title`. For a hook or a reveal that deserves a full headline; place both on the same word.",
+   "tags": [
+    "split",
+    "headline",
+    "panel",
+    "inset",
+    "card",
+    "lower half",
+    "hook",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/reel/reframe/SplitHeadline",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with re-split-headline-title on above-captions over the same span (captions hide)",
+   "exports": [
+    "reSplitHeadlineSchema",
+    "reSplitHeadlineDefaults",
+    "reSplitHeadlineFrames",
+    "splitHeadlineAmount",
+    "splitHeadlineCard",
+    "reSplitHeadlineAt",
+    "reSplitHeadlineCues",
+    "reSplitHeadlineTitleSchema",
+    "reSplitHeadlineTitleDefaults",
+    "reSplitHeadlineTitleFrames",
+    "reSplitHeadlineTitleBox",
+    "splitTitleLandFrame",
+    "reSplitHeadlineTitleState",
+    "reSplitHeadlineTitleCues",
+    "ReSplitHeadlineTitle",
+    "ReSplitHeadlinePreview",
+    "ReSplitHeadlineTitlePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/reel/camera/HeadlineBox"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "top": {
+      "default": 0.47,
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.6
+     },
+     "margin": {
+      "default": 0.035,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.1
+     },
+     "radius": {
+      "default": 40,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "shadow": {
+      "default": 0.3,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "groundColor": {
+      "default": "#1c2634",
+      "type": "string"
+     },
+     "pictureZoom": {
+      "default": 1.15,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.5
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.36,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "inFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 68,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     }
+    },
+    "required": [
+     "top",
+     "margin",
+     "radius",
+     "shadow",
+     "groundColor",
+     "pictureZoom",
+     "originX",
+     "originY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "top": 0.47,
+    "margin": 0.035,
+    "radius": 40,
+    "shadow": 0.3,
+    "groundColor": "#1c2634",
+    "pictureZoom": 1.15,
+    "originX": 0.5,
+    "originY": 0.36,
+    "inFrames": 10,
+    "holdFrames": 68,
+    "exitFrames": 10
+   },
+   "preview": {
+    "image": "docs/library/previews/re-split-headline.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-split-headline-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "reveal"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-split-headline-title"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "re-card-drop",
+     "re-broll-split",
+     "re-reel-frame",
+     "re-place-in-grid"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.9,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "re-split-headline-title",
+   "category": "scenes",
+   "title": "Kicker and headline in the upper panel",
+   "description": "A small accent kicker wipes in and a fitted condensed two-line headline (\"NOBODY WATCHES / PAST SECOND 3\") rises line by line from its masks into the upper panel of `re-split-headline`, the second line in the accent. Light ink on the navy panel.",
+   "tags": [
+    "headline",
+    "kicker",
+    "panel",
+    "split",
+    "hook",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 82,
+   "importPath": "src/motion/library/reel/reframe/SplitHeadline",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor frame, over the same span as re-split-headline",
+   "exports": [
+    "reSplitHeadlineSchema",
+    "reSplitHeadlineDefaults",
+    "reSplitHeadlineFrames",
+    "splitHeadlineAmount",
+    "splitHeadlineCard",
+    "reSplitHeadlineAt",
+    "reSplitHeadlineCues",
+    "reSplitHeadlineTitleSchema",
+    "reSplitHeadlineTitleDefaults",
+    "reSplitHeadlineTitleFrames",
+    "reSplitHeadlineTitleBox",
+    "splitTitleLandFrame",
+    "reSplitHeadlineTitleState",
+    "reSplitHeadlineTitleCues",
+    "ReSplitHeadlineTitle",
+    "ReSplitHeadlinePreview",
+    "ReSplitHeadlineTitlePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/reel/camera/HeadlineBox"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kicker": {
+      "default": "THE HONEST ANSWER",
+      "type": "string",
+      "maxLength": 32
+     },
+     "text": {
+      "default": "NOBODY WATCHES\nPAST SECOND 3",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+     },
+     "accentLine": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 2
+     },
+     "ink": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#d4572e",
+      "type": "string"
+     },
+     "top": {
+      "default": 0.15,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.4
+     },
+     "bottom": {
+      "default": 0.44,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.6
+     },
+     "align": {
+      "default": "left",
+      "type": "string",
+      "enum": [
+       "left",
+       "center"
+      ]
+     },
+     "shadow": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "delayFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#1c2634",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kicker",
+     "text",
+     "accentLine",
+     "ink",
+     "accent",
+     "top",
+     "bottom",
+     "align",
+     "shadow",
+     "delayFrames",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kicker": "THE HONEST ANSWER",
+    "text": "NOBODY WATCHES\nPAST SECOND 3",
+    "accentLine": 1,
+    "ink": "#f2eadb",
+    "accent": "#d4572e",
+    "top": 0.15,
+    "bottom": 0.44,
+    "align": "left",
+    "shadow": 0,
+    "delayFrames": 5,
+    "inFrames": 9,
+    "holdFrames": 60,
+    "exitFrames": 8,
+    "ground": "#1c2634"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-split-headline-title.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-split-headline-title-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 17,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "reveal"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-split-headline"
+    ],
+    "showcase": {
+     "props": {
+      "ground": "transparent",
+      "shadow": 1
+     },
+     "atSec": 2,
+     "durationSec": 2.7
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.15,
+     "w": 0.7407407407407407,
+     "h": 0.29000000000000004
+    }
+   }
+  },
+  {
+   "id": "re-card-drop",
+   "category": "scenes",
+   "title": "Picture drops in as a card",
+   "description": "The picture shrinks into a frame-shaped card, flies up out of the frame and drops back onto a pale blue ground, landing with one rebound and a soft shadow; the whole picture shows, unsquashed. For a transition between two thoughts or the start of an example. The card lands level until the timeline's inset can roll (see cardDropTilt).",
+   "tags": [
+    "card",
+    "drop",
+    "bounce",
+    "inset",
+    "transition",
+    "example",
+    "frame in frame",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 93,
+   "importPath": "src/motion/library/reel/reframe/CardDrop",
+   "usage": "Timeline overlay on layer camera, anchor face; a lower-third or stamp may sit beside the card",
+   "exports": [
+    "reCardDropSchema",
+    "reCardDropDefaults",
+    "reCardDropFrames",
+    "cardDropLandFrame",
+    "cardDropGeometry",
+    "cardDropTilt",
+    "reCardDropAt",
+    "reCardDropCues",
+    "ReCardDropPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture dropped in as a card (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/reel/camera/HeadlineBox"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "shrink": {
+      "default": 0.7,
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.85
+     },
+     "top": {
+      "default": 0.12,
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.25
+     },
+     "bounce": {
+      "default": 0.035,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "tiltDeg": {
+      "default": -2.5,
+      "type": "number",
+      "minimum": -6,
+      "maximum": 6
+     },
+     "swingDeg": {
+      "default": 7,
+      "type": "number",
+      "minimum": -12,
+      "maximum": 12
+     },
+     "radius": {
+      "default": 36,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "shadow": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "groundColor": {
+      "default": "#cdd8e0",
+      "type": "string"
+     },
+     "liftFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "dropFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 20
+     },
+     "reboundFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16
+     },
+     "holdFrames": {
+      "default": 48,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "shrink",
+     "top",
+     "bounce",
+     "tiltDeg",
+     "swingDeg",
+     "radius",
+     "shadow",
+     "groundColor",
+     "liftFrames",
+     "dropFrames",
+     "reboundFrames",
+     "holdFrames",
+     "exitFrames",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "shrink": 0.7,
+    "top": 0.12,
+    "bounce": 0.035,
+    "tiltDeg": -2.5,
+    "swingDeg": 7,
+    "radius": 36,
+    "shadow": 0.4,
+    "groundColor": "#cdd8e0",
+    "liftFrames": 6,
+    "dropFrames": 9,
+    "reboundFrames": 8,
+    "holdFrames": 48,
+    "exitFrames": 10,
+    "originX": 0.5,
+    "originY": 0.4
+   },
+   "preview": {
+    "image": "docs/library/previews/re-card-drop.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-card-drop-V",
+     "Lib-re-card-drop-S",
+     "Lib-re-card-drop-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 1,
+     "kind": "exit",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 15,
+     "kind": "land",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "transition",
+     "explanation"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "type-lower-third",
+     "stamp"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "re-split-headline",
+     "re-broll-split",
+     "re-reel-frame",
+     "re-place-in-grid"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.7,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "re-broll-split",
+   "category": "scenes",
+   "title": "Picture takes one half, B-roll the other",
+   "description": "The picture slides into the top half (or the bottom), cropped about the face and never squashed, while `re-broll-split-panel` pushes a B-roll panel into the other half on the same curve, one moving seam between them. For an example or a product demo told while the speaker stays on screen.",
+   "tags": [
+    "split screen",
+    "b-roll",
+    "half",
+    "inset",
+    "example",
+    "product demo",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 96,
+   "importPath": "src/motion/library/reel/reframe/BrollSplit",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with re-broll-split-panel on below-captions over the same span with the same side, split, gutter and timing",
+   "exports": [
+    "reBrollSplitSchema",
+    "reBrollSplitDefaults",
+    "brollSplitFrames",
+    "brollSplitAmount",
+    "brollPictureHalf",
+    "brollPanelRect",
+    "reBrollSplitAt",
+    "reBrollSplitCues",
+    "reBrollSplitPanelSchema",
+    "reBrollSplitPanelDefaults",
+    "brollLabelBox",
+    "reBrollSplitPanelBox",
+    "reBrollSplitPanelCues",
+    "ReBrollSplitPanel",
+    "ReBrollSplitPreview",
+    "ReBrollSplitPanelPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/data/BeforeAfterSplit"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "side": {
+      "default": "top",
+      "type": "string",
+      "enum": [
+       "top",
+       "bottom"
+      ]
+     },
+     "split": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.65
+     },
+     "gutter": {
+      "default": 0.004,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.02
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "groundColor": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "pictureZoom": {
+      "default": 1.1,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.5
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.36,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "side",
+     "split",
+     "gutter",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "groundColor",
+     "pictureZoom",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "side": "top",
+    "split": 0.5,
+    "gutter": 0.004,
+    "inFrames": 9,
+    "holdFrames": 66,
+    "exitFrames": 9,
+    "groundColor": "#f2eadb",
+    "pictureZoom": 1.1,
+    "originX": 0.5,
+    "originY": 0.36
+   },
+   "preview": {
+    "image": "docs/library/previews/re-broll-split.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-broll-split-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 9,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "explanation",
+     "product-demo"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-broll-split-panel"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "re-split-headline",
+     "re-card-drop",
+     "re-reel-frame",
+     "re-place-in-grid"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "re-broll-split-panel",
+   "category": "scenes",
+   "title": "B-roll panel in the other half",
+   "description": "A B-roll panel slides into the half of the frame `re-broll-split` leaves free, its edge moving with the picture's, with a slow push on its content and a small navy label chip. Shows `media` (an image or a muted clip from public/); by default a sand placeholder with drifting stripes, no external media.",
+   "tags": [
+    "b-roll",
+    "panel",
+    "split screen",
+    "placeholder",
+    "media",
+    "example",
+    "product demo",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 84,
+   "importPath": "src/motion/library/reel/reframe/BrollSplit",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor frame, over the same span as re-broll-split: <ReBrollSplitPanel media=\"projects/<id>/broll/clip.mp4\" ground=\"transparent\" />",
+   "exports": [
+    "reBrollSplitSchema",
+    "reBrollSplitDefaults",
+    "brollSplitFrames",
+    "brollSplitAmount",
+    "brollPictureHalf",
+    "brollPanelRect",
+    "reBrollSplitAt",
+    "reBrollSplitCues",
+    "reBrollSplitPanelSchema",
+    "reBrollSplitPanelDefaults",
+    "brollLabelBox",
+    "reBrollSplitPanelBox",
+    "reBrollSplitPanelCues",
+    "ReBrollSplitPanel",
+    "ReBrollSplitPreview",
+    "ReBrollSplitPanelPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/data/BeforeAfterSplit"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "side": {
+      "default": "top",
+      "type": "string",
+      "enum": [
+       "top",
+       "bottom"
+      ]
+     },
+     "split": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 0.65
+     },
+     "gutter": {
+      "default": 0.004,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.02
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "media": {
+      "default": "",
+      "type": "string"
+     },
+     "tint": {
+      "default": "#dcc7a5",
+      "type": "string"
+     },
+     "stripe": {
+      "default": "#a87a4c",
+      "type": "string"
+     },
+     "label": {
+      "default": "B-ROLL",
+      "type": "string",
+      "maxLength": 24
+     },
+     "labelInk": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "labelChip": {
+      "default": "#1c2634",
+      "type": "string"
+     },
+     "push": {
+      "default": 0.06,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.15
+     },
+     "ground": {
+      "default": "#f2eadb",
+      "type": "string"
+     }
+    },
+    "required": [
+     "side",
+     "split",
+     "gutter",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "media",
+     "tint",
+     "stripe",
+     "label",
+     "labelInk",
+     "labelChip",
+     "push",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "side": "top",
+    "split": 0.5,
+    "gutter": 0.004,
+    "inFrames": 9,
+    "holdFrames": 66,
+    "exitFrames": 9,
+    "media": "",
+    "tint": "#dcc7a5",
+    "stripe": "#a87a4c",
+    "label": "B-ROLL",
+    "labelInk": "#f2eadb",
+    "labelChip": "#1c2634",
+    "push": 0.06,
+    "ground": "#f2eadb"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-broll-split-panel.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-broll-split-panel-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 9,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "explanation",
+     "product-demo"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-broll-split"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0,
+     "y": 0.502,
+     "w": 1,
+     "h": 0.498
+    }
+   }
+  },
+  {
+   "id": "re-reel-frame",
+   "category": "scenes",
+   "title": "Picture becomes a generic vertical-video card",
+   "description": "The picture shrinks into a frame-shaped card on a navy ground (whole picture, unsquashed) so `re-reel-frame-chrome` can dress it as a generic vertical video: progress bar, like/comment/share/save outlines, a placeholder handle. For a hook that shows a reel inside the reel, or a call to follow.",
+   "tags": [
+    "reel",
+    "frame",
+    "video card",
+    "inset",
+    "social",
+    "hook",
+    "cta",
+    "follow",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 112,
+   "importPath": "src/motion/library/reel/reframe/ReelFrame",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with re-reel-frame-chrome on above-captions over the same span with the same size and top (captions hide)",
+   "exports": [
+    "reReelFrameSchema",
+    "reReelFrameDefaults",
+    "reReelFrameFrames",
+    "reelFrameCard",
+    "reelFrameAmount",
+    "reReelFrameAt",
+    "reReelFrameCues",
+    "reReelFrameChromeSchema",
+    "reReelFrameChromeDefaults",
+    "reReelFrameChromeFrames",
+    "reelLikeFrame",
+    "reelChromeLayout",
+    "reReelFrameChromeBox",
+    "reReelFrameChromeState",
+    "reReelFrameChromeCues",
+    "ReReelFrameChrome",
+    "ReReelFramePreview",
+    "ReReelFrameChromePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/reel/camera/HeadlineBox"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "size": {
+      "default": 0.7,
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.78
+     },
+     "top": {
+      "default": 0.085,
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.15
+     },
+     "radius": {
+      "default": 34,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "shadow": {
+      "default": 0.45,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "groundColor": {
+      "default": "#1c2634",
+      "type": "string"
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "inFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 80,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     }
+    },
+    "required": [
+     "size",
+     "top",
+     "radius",
+     "shadow",
+     "groundColor",
+     "originX",
+     "originY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "size": 0.7,
+    "top": 0.085,
+    "radius": 34,
+    "shadow": 0.45,
+    "groundColor": "#1c2634",
+    "originX": 0.5,
+    "originY": 0.4,
+    "inFrames": 10,
+    "holdFrames": 80,
+    "exitFrames": 10
+   },
+   "preview": {
+    "image": "docs/library/previews/re-reel-frame.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-reel-frame-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "cta"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-reel-frame-chrome"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "re-split-headline",
+     "re-card-drop",
+     "re-broll-split",
+     "re-place-in-grid"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 3.3,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "re-reel-frame-chrome",
+   "category": "scenes",
+   "title": "Generic vertical-video chrome around the card",
+   "description": "A generic vertical-video interface over the card of `re-reel-frame`: a progress bar filling along its bottom, a right rail of like, comment, share and save outlines (lucide icons) that pop in and a heart that fills on the tap, a placeholder avatar with \"@yourname\" and a one-line caption. Generic, no platform's logo, name or layout; inside the safe zone.",
+   "tags": [
+    "reel",
+    "interface",
+    "chrome",
+    "like",
+    "progress bar",
+    "handle",
+    "generic",
+    "social",
+    "hook",
+    "cta",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 90,
+   "importPath": "src/motion/library/reel/reframe/ReelFrame",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor frame, over the same span as re-reel-frame",
+   "exports": [
+    "reReelFrameSchema",
+    "reReelFrameDefaults",
+    "reReelFrameFrames",
+    "reelFrameCard",
+    "reelFrameAmount",
+    "reReelFrameAt",
+    "reReelFrameCues",
+    "reReelFrameChromeSchema",
+    "reReelFrameChromeDefaults",
+    "reReelFrameChromeFrames",
+    "reelLikeFrame",
+    "reelChromeLayout",
+    "reReelFrameChromeBox",
+    "reReelFrameChromeState",
+    "reReelFrameChromeCues",
+    "ReReelFrameChrome",
+    "ReReelFramePreview",
+    "ReReelFrameChromePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code)",
+    "lucide-static icons (ISC)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "size": {
+      "default": 0.7,
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.78
+     },
+     "top": {
+      "default": 0.085,
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.15
+     },
+     "handle": {
+      "default": "@yourname",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "caption": {
+      "default": "Watch this before you post",
+      "type": "string",
+      "maxLength": 40
+     },
+     "labels": {
+      "default": [
+       "Like",
+       "Comment",
+       "Share",
+       "Save"
+      ],
+      "minItems": 4,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "maxLength": 10
+      }
+     },
+     "ink": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "likeColor": {
+      "default": "#d4572e",
+      "type": "string"
+     },
+     "delayFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "inFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "likeAfter": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 70,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#1c2634",
+      "type": "string"
+     }
+    },
+    "required": [
+     "size",
+     "top",
+     "handle",
+     "caption",
+     "labels",
+     "ink",
+     "likeColor",
+     "delayFrames",
+     "inFrames",
+     "likeAfter",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "size": 0.7,
+    "top": 0.085,
+    "handle": "@yourname",
+    "caption": "Watch this before you post",
+    "labels": [
+     "Like",
+     "Comment",
+     "Share",
+     "Save"
+    ],
+    "ink": "#f2eadb",
+    "likeColor": "#d4572e",
+    "delayFrames": 8,
+    "inFrames": 8,
+    "likeAfter": 14,
+    "holdFrames": 70,
+    "exitFrames": 4,
+    "ground": "#1c2634"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-reel-frame-chrome.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-reel-frame-chrome-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 16,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 30,
+     "kind": "click",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "cta"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-reel-frame"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 3
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.18500000000000003,
+     "y": 0.4549999999999999,
+     "w": 0.6299999999999999,
+     "h": 0.312
+    }
+   }
+  },
+  {
+   "id": "re-place-in-grid",
+   "category": "scenes",
+   "title": "Picture shrinks into one cell of a grid",
+   "description": "The picture shrinks into one frame-shaped cell of a 2×2 or 3×3 grid on a cream ground (unsquashed, a gentle zoom on the face) while `re-place-in-grid-tiles` ripples tinted placeholder tiles into the other cells. For a comparison (one of many) or a list item that belongs to a set.",
+   "tags": [
+    "grid",
+    "cell",
+    "2x2",
+    "3x3",
+    "inset",
+    "comparison",
+    "list",
+    "one of many",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/reel/reframe/PlaceInGrid",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with re-place-in-grid-tiles on below-captions over the same span with the same grid, cell, gap and timing",
+   "exports": [
+    "rePlaceInGridSchema",
+    "rePlaceInGridDefaults",
+    "rePlaceInGridFrames",
+    "gridCells",
+    "placeInGridAmount",
+    "rePlaceInGridAt",
+    "rePlaceInGridCues",
+    "rePlaceInGridTilesSchema",
+    "rePlaceInGridTilesDefaults",
+    "rePlaceInGridTilesFrames",
+    "tileRings",
+    "tileLandFrames",
+    "rePlaceInGridTilesState",
+    "rePlaceInGridTilesCues",
+    "rePlaceInGridTilesBox",
+    "RePlaceInGridTiles",
+    "RePlaceInGridPreview",
+    "RePlaceInGridTilesPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/scenes/QuadSplit"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "grid": {
+      "default": 2,
+      "anyOf": [
+       {
+        "type": "number",
+        "const": 2
+       },
+       {
+        "type": "number",
+        "const": 3
+       }
+      ]
+     },
+     "cell": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+     },
+     "gap": {
+      "default": 0.024,
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.05
+     },
+     "inFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "radius": {
+      "default": 22,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "shadow": {
+      "default": 0.2,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6
+     },
+     "groundColor": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "pictureZoom": {
+      "default": 1.15,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.5
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "grid",
+     "cell",
+     "gap",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "radius",
+     "shadow",
+     "groundColor",
+     "pictureZoom",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "grid": 2,
+    "cell": 0,
+    "gap": 0.024,
+    "inFrames": 12,
+    "holdFrames": 66,
+    "exitFrames": 10,
+    "radius": 22,
+    "shadow": 0.2,
+    "groundColor": "#f2eadb",
+    "pictureZoom": 1.15,
+    "originX": 0.5,
+    "originY": 0.4
+   },
+   "preview": {
+    "image": "docs/library/previews/re-place-in-grid.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-place-in-grid-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 12,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "comparison",
+     "list-item"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-place-in-grid-tiles"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "re-split-headline",
+     "re-card-drop",
+     "re-broll-split",
+     "re-reel-frame"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.9,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "re-place-in-grid-tiles",
+   "category": "scenes",
+   "title": "Placeholder tiles fill the grid around the picture",
+   "description": "Tinted placeholder tiles (sand, pale blue, slate, camel, with faint stripes and two caption bars) settle into every cell of the grid except the picture's, rippling outward from it, and leave just before the picture grows back. The drawing half of `re-place-in-grid`.",
+   "tags": [
+    "grid",
+    "tiles",
+    "placeholder",
+    "ripple",
+    "stagger",
+    "comparison",
+    "list",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 78,
+   "importPath": "src/motion/library/reel/reframe/PlaceInGrid",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor frame, over the same span as re-place-in-grid",
+   "exports": [
+    "rePlaceInGridSchema",
+    "rePlaceInGridDefaults",
+    "rePlaceInGridFrames",
+    "gridCells",
+    "placeInGridAmount",
+    "rePlaceInGridAt",
+    "rePlaceInGridCues",
+    "rePlaceInGridTilesSchema",
+    "rePlaceInGridTilesDefaults",
+    "rePlaceInGridTilesFrames",
+    "tileRings",
+    "tileLandFrames",
+    "rePlaceInGridTilesState",
+    "rePlaceInGridTilesCues",
+    "rePlaceInGridTilesBox",
+    "RePlaceInGridTiles",
+    "RePlaceInGridPreview",
+    "RePlaceInGridTilesPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/scenes/QuadSplit"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "grid": {
+      "default": 2,
+      "anyOf": [
+       {
+        "type": "number",
+        "const": 2
+       },
+       {
+        "type": "number",
+        "const": 3
+       }
+      ]
+     },
+     "cell": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+     },
+     "gap": {
+      "default": 0.024,
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.05
+     },
+     "inFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "tints": {
+      "default": [
+       "#dcc7a5",
+       "#cdd8e0",
+       "#5f7487",
+       "#a87a4c"
+      ],
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "radius": {
+      "default": 22,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "staggerFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "delayFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "tileFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#f2eadb",
+      "type": "string"
+     }
+    },
+    "required": [
+     "grid",
+     "cell",
+     "gap",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "tints",
+     "radius",
+     "staggerFrames",
+     "delayFrames",
+     "tileFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "grid": 2,
+    "cell": 0,
+    "gap": 0.024,
+    "inFrames": 12,
+    "holdFrames": 66,
+    "exitFrames": 10,
+    "tints": [
+     "#dcc7a5",
+     "#cdd8e0",
+     "#5f7487",
+     "#a87a4c"
+    ],
+    "radius": 22,
+    "staggerFrames": 3,
+    "delayFrames": 6,
+    "tileFrames": 9,
+    "ground": "#f2eadb"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-place-in-grid-tiles.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-place-in-grid-tiles-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 15,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "comparison",
+     "list-item"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-place-in-grid"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.6
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.024,
+     "y": 0.029250000000000054,
+     "w": 0.952,
+     "h": 0.9415
+    }
+   }
+  },
+  {
+   "id": "re-cover-star",
+   "category": "scenes",
+   "title": "Magazine masthead behind the speaker's head",
+   "description": "A huge invented masthead (\"REEL\", terracotta) drops in letter by letter across the top of the frame behind the speaker, so the head stands in front of it as on a magazine cover; pair with `re-cover-star-lines` for cover lines low beside the body. For a hook or a reveal about the speaker. Generic, no real magazine.",
+   "tags": [
+    "magazine",
+    "cover",
+    "masthead",
+    "behind",
+    "title",
+    "hook",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 92,
+   "importPath": "src/motion/library/reel/reframe/CoverStar",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor frame; pair with re-cover-star-lines",
+   "exports": [
+    "reCoverStarSchema",
+    "reCoverStarDefaults",
+    "coverMastheadLandFrame",
+    "reCoverStarFrames",
+    "reCoverStarState",
+    "reCoverStarCues",
+    "reCoverStarBox",
+    "ReCoverStar",
+    "reCoverStarLinesSchema",
+    "reCoverStarLinesDefaults",
+    "coverStickerLandFrame",
+    "reCoverStarLinesFrames",
+    "reCoverStarLinesState",
+    "reCoverStarLinesCues",
+    "coverStickerBox",
+    "reCoverStarLinesBox",
+    "ReCoverStarLines",
+    "ReCoverStarPreview",
+    "ReCoverStarLinesPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "REEL",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10
+     },
+     "color": {
+      "default": "#d4572e",
+      "type": "string"
+     },
+     "top": {
+      "default": 0.11458333333333333,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.3
+     },
+     "height": {
+      "default": 0.2,
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.26
+     },
+     "widthShare": {
+      "default": 0.74,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.74
+     },
+     "letterFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 16
+     },
+     "staggerFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6
+     },
+     "holdFrames": {
+      "default": 70,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#cdd8e0",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "top",
+     "height",
+     "widthShare",
+     "letterFrames",
+     "staggerFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "REEL",
+    "color": "#d4572e",
+    "top": 0.11458333333333333,
+    "height": 0.2,
+    "widthShare": 0.74,
+    "letterFrames": 8,
+    "staggerFrames": 2,
+    "holdFrames": 70,
+    "exitFrames": 8,
+    "ground": "#cdd8e0"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-cover-star.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-cover-star-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "land",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "reveal"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-cover-star-lines"
+    ],
+    "avoidWith": [
+     "behind-pop-word",
+     "re-split-headline",
+     "re-reel-frame"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.9
+    },
+    "layers": [
+     "behind-subject"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "box": {
+     "x": 0.13,
+     "y": 0.11458333333333333,
+     "w": 0.74,
+     "h": 0.2
+    }
+   }
+  },
+  {
+   "id": "re-cover-star-lines",
+   "category": "scenes",
+   "title": "Magazine cover lines beside the body",
+   "description": "Cover lines in reading order low on the left, clear of the face: an accent chip (\"EXCLUSIVE\"), a three-line condensed cover line in navy, a smaller line under it, then a round terracotta \"NEW\" sticker pops on the right. The front half of `re-cover-star`.",
+   "tags": [
+    "magazine",
+    "cover lines",
+    "sticker",
+    "headline",
+    "hook",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 97,
+   "importPath": "src/motion/library/reel/reframe/CoverStar",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor frame, over the same span as re-cover-star (captions hide)",
+   "exports": [
+    "reCoverStarSchema",
+    "reCoverStarDefaults",
+    "coverMastheadLandFrame",
+    "reCoverStarFrames",
+    "reCoverStarState",
+    "reCoverStarCues",
+    "reCoverStarBox",
+    "ReCoverStar",
+    "reCoverStarLinesSchema",
+    "reCoverStarLinesDefaults",
+    "coverStickerLandFrame",
+    "reCoverStarLinesFrames",
+    "reCoverStarLinesState",
+    "reCoverStarLinesCues",
+    "coverStickerBox",
+    "reCoverStarLinesBox",
+    "ReCoverStarLines",
+    "ReCoverStarPreview",
+    "ReCoverStarLinesPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kicker": {
+      "default": "EXCLUSIVE",
+      "type": "string",
+      "maxLength": 20
+     },
+     "text": {
+      "default": "HOW I FILM\nA WEEK OF REELS\nIN ONE HOUR",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "sub": {
+      "default": "+ the setup I actually use",
+      "type": "string",
+      "maxLength": 40
+     },
+     "sticker": {
+      "default": "NEW",
+      "type": "string",
+      "maxLength": 8
+     },
+     "ink": {
+      "default": "#1c2634",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#d4572e",
+      "type": "string"
+     },
+     "paper": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "x": {
+      "default": 0.12962962962962962,
+      "type": "number",
+      "minimum": 0.12962962962962962,
+      "maximum": 0.5
+     },
+     "top": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0.45,
+      "maximum": 0.7
+     },
+     "widthShare": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.6
+     },
+     "bottom": {
+      "default": 0.78,
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 0.7916666666666666
+     },
+     "delayFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "inFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "staggerFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     },
+     "holdFrames": {
+      "default": 56,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#cdd8e0",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kicker",
+     "text",
+     "sub",
+     "sticker",
+     "ink",
+     "accent",
+     "paper",
+     "x",
+     "top",
+     "widthShare",
+     "bottom",
+     "delayFrames",
+     "inFrames",
+     "staggerFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kicker": "EXCLUSIVE",
+    "text": "HOW I FILM\nA WEEK OF REELS\nIN ONE HOUR",
+    "sub": "+ the setup I actually use",
+    "sticker": "NEW",
+    "ink": "#1c2634",
+    "accent": "#d4572e",
+    "paper": "#f2eadb",
+    "x": 0.12962962962962962,
+    "top": 0.55,
+    "widthShare": 0.5,
+    "bottom": 0.78,
+    "delayFrames": 10,
+    "inFrames": 8,
+    "staggerFrames": 3,
+    "holdFrames": 56,
+    "exitFrames": 8,
+    "ground": "#cdd8e0"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-cover-star-lines.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-cover-star-lines-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 21,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 33,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "hook",
+     "reveal"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "re-cover-star"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.7
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.55,
+     "w": 0.7407407407407407,
+     "h": 0.22999999999999998
+    }
+   }
+  },
+  {
+   "id": "re-halftone-paper",
+   "category": "scenes",
+   "title": "Picture turns into a halftone print",
+   "description": "The picture swaps into a print: grey, hard contrast and a warm ink tone (plain CSS filters on the picture), while `re-halftone-paper-print` lays a dot screen, warm paper and fibre grain over it. For a contrast or a before/after: the old way as a print, the new way back in colour.",
+   "tags": [
+    "halftone",
+    "print",
+    "paper",
+    "newsprint",
+    "grade",
+    "contrast",
+    "before after",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 96,
+   "importPath": "src/motion/library/reel/reframe/HalftonePaper",
+   "usage": "Timeline overlay on layer camera; pair with re-halftone-paper-print on below-captions over the same span with the same timing",
+   "exports": [
+    "reHalftonePaperSchema",
+    "reHalftonePaperDefaults",
+    "halftonePaperFrames",
+    "halftonePaperAmount",
+    "reHalftonePaperAt",
+    "reHalftonePaperCues",
+    "reHalftonePaperPrintSchema",
+    "reHalftonePaperPrintDefaults",
+    "reHalftonePaperPrintCues",
+    "reHalftonePaperPrintState",
+    "ReHalftonePaperPrint",
+    "ReHalftonePaperPreview",
+    "ReHalftonePaperPrintPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/HalftoneImage"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 72,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "contrast": {
+      "default": 1.6,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2.5
+     },
+     "brightness": {
+      "default": 1.08,
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.3
+     },
+     "tone": {
+      "default": 0.22,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6
+     }
+    },
+    "required": [
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "contrast",
+     "brightness",
+     "tone"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "inFrames": 6,
+    "holdFrames": 72,
+    "exitFrames": 6,
+    "contrast": 1.6,
+    "brightness": 1.08,
+    "tone": 0.22
+   },
+   "preview": {
+    "image": "docs/library/previews/re-halftone-paper.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-halftone-paper-V",
+     "Lib-re-halftone-paper-S",
+     "Lib-re-halftone-paper-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "contrast",
+     "before-after"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-halftone-paper-print"
+    ],
+    "avoidWith": [
+     "fx-mood-grade",
+     "fx-grade-swipe"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera"
+   },
+   "camera": true
+  },
+  {
+   "id": "re-halftone-paper-print",
+   "category": "scenes",
+   "title": "Dot screen and paper over the picture",
+   "description": "A rotated dot screen in overlay, a warm cream paper and static fibre grain in multiply, and a soft edge burn lie evenly over the whole frame, so the graded picture of `re-halftone-paper` reads as a print on paper. A texture, not a card: no text, no box.",
+   "tags": [
+    "halftone",
+    "dots",
+    "paper",
+    "grain",
+    "texture",
+    "print",
+    "contrast",
+    "before after",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 84,
+   "importPath": "src/motion/library/reel/reframe/HalftonePaper",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor frame, over the same span as re-halftone-paper",
+   "exports": [
+    "reHalftonePaperSchema",
+    "reHalftonePaperDefaults",
+    "halftonePaperFrames",
+    "halftonePaperAmount",
+    "reHalftonePaperAt",
+    "reHalftonePaperCues",
+    "reHalftonePaperPrintSchema",
+    "reHalftonePaperPrintDefaults",
+    "reHalftonePaperPrintCues",
+    "reHalftonePaperPrintState",
+    "ReHalftonePaperPrint",
+    "ReHalftonePaperPreview",
+    "ReHalftonePaperPrintPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/HalftoneImage"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 72,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "dotSize": {
+      "default": 16,
+      "type": "number",
+      "minimum": 6,
+      "maximum": 40
+     },
+     "angle": {
+      "default": 45,
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+     },
+     "screen": {
+      "default": 0.55,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "paper": {
+      "default": "#f2eadb",
+      "type": "string"
+     },
+     "grain": {
+      "default": 0.28,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6
+     },
+     "ground": {
+      "default": "#5f7487",
+      "type": "string"
+     }
+    },
+    "required": [
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "dotSize",
+     "angle",
+     "screen",
+     "paper",
+     "grain",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "inFrames": 6,
+    "holdFrames": 72,
+    "exitFrames": 6,
+    "dotSize": 16,
+    "angle": 45,
+    "screen": 0.55,
+    "paper": "#f2eadb",
+    "grain": 0.28,
+    "ground": "#5f7487"
+   },
+   "preview": {
+    "image": "docs/library/previews/re-halftone-paper-print.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-re-halftone-paper-print-V",
+     "Lib-re-halftone-paper-print-S",
+     "Lib-re-halftone-paper-print-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "reframe",
+    "beats": [
+     "contrast",
+     "before-after"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "re-halftone-paper"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "finish"
    }
   },
   {
