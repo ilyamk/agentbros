@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "1a31e18dae80b3362d4eb55888068e1a70c9fb0158eabebf59fdad394c092f3b",
+ "sourceHash": "895fb8c9d9e0bc52368e99923e0a68c8175618c0dd95fd860a925ea9660f9191",
  "items": [
   {
    "id": "type-waveform-words",
@@ -18515,6 +18515,1458 @@
      "camera"
     ],
     "class": "camera"
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-locked-on",
+   "category": "camera",
+   "title": "Camera locks onto the face",
+   "description": "The camera eases onto the speaker's face (1.15–1.3, zoom origin on the face so it grows in place) and settles with one small give, the moment `cam-locked-on-brackets` closes four thin corner brackets around it. For introducing oneself, a reveal or the stressed claim; place both on the same word.",
+   "tags": [
+    "lock on",
+    "target",
+    "viewfinder",
+    "brackets",
+    "push in",
+    "face",
+    "introduction",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 80,
+   "importPath": "src/motion/library/reel/camera/LockedOn",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with cam-locked-on-brackets (same word, same inFrames, zoom = scale). In scene code: camLockedOnAt(frame, props) with cameraCss",
+   "exports": [
+    "camLockedOnSchema",
+    "camLockedOnDefaults",
+    "camLockedOnFrames",
+    "lockedOnLogAt",
+    "camLockedOnAt",
+    "camLockedOnCues",
+    "lockedOnBracketsSchema",
+    "lockedOnBracketsDefaults",
+    "lockedOnBracketsFrames",
+    "lockedOnBracketsState",
+    "lockedOnBracketsCues",
+    "lockedOnBracketsBox",
+    "lockedOnBracketsCorners",
+    "LockedOnBrackets",
+    "CamLockedOnPreview",
+    "LockedOnBracketsPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)",
+    "src/motion/fx-camera punchLogAt (log zoom, blur from speed)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "scale": {
+      "default": 1.22,
+      "type": "number",
+      "minimum": 1.05,
+      "maximum": 1.4
+     },
+     "inFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 40,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "releaseFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "blur": {
+      "default": true,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "scale",
+     "inFrames",
+     "holdFrames",
+     "releaseFrames",
+     "originX",
+     "originY",
+     "blur"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "scale": 1.22,
+    "inFrames": 14,
+    "holdFrames": 40,
+    "releaseFrames": 10,
+    "originX": 0.5,
+    "originY": 0.4,
+    "blur": true
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-locked-on.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-locked-on-V",
+     "Lib-cam-locked-on-S",
+     "Lib-cam-locked-on-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "reveal",
+     "hook",
+     "claim"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-locked-on-brackets"
+    ],
+    "avoidWith": [
+     "cam-punch",
+     "cam-dutch-tilt"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-locked-on-brackets",
+   "category": "camera",
+   "title": "Corner brackets lock around the face",
+   "description": "Four thin accent corner brackets close in around the face from wide and pinch once as they lock, with a click; only the corners are drawn, outside the face's oval, so eyes and mouth stay clear. The front half of `cam-locked-on`; set faceWidth to the speaker's face and zoom to the camera's scale.",
+   "tags": [
+    "brackets",
+    "corners",
+    "viewfinder",
+    "lock on",
+    "target",
+    "face",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 62,
+   "importPath": "src/motion/library/reel/camera/LockedOn",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor face, on the same word as cam-locked-on: <LockedOnBrackets {...lockedOnBracketsDefaults} anchorX anchorY faceWidth zoom />",
+   "exports": [
+    "camLockedOnSchema",
+    "camLockedOnDefaults",
+    "camLockedOnFrames",
+    "lockedOnLogAt",
+    "camLockedOnAt",
+    "camLockedOnCues",
+    "lockedOnBracketsSchema",
+    "lockedOnBracketsDefaults",
+    "lockedOnBracketsFrames",
+    "lockedOnBracketsState",
+    "lockedOnBracketsCues",
+    "lockedOnBracketsBox",
+    "lockedOnBracketsCorners",
+    "LockedOnBrackets",
+    "CamLockedOnPreview",
+    "LockedOnBracketsPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 760,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 380,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "padding": {
+      "default": 0.28,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.6
+     },
+     "zoom": {
+      "default": 1.22,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.4
+     },
+     "color": {
+      "default": "#ffd23f",
+      "type": "string"
+     },
+     "strokePx": {
+      "default": 7,
+      "type": "number",
+      "minimum": 3,
+      "maximum": 16
+     },
+     "armShare": {
+      "default": 0.2,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.3
+     },
+     "inFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 40,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#1c1e22",
+      "type": "string"
+     }
+    },
+    "required": [
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "padding",
+     "zoom",
+     "color",
+     "strokePx",
+     "armShare",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "anchorX": 540,
+    "anchorY": 760,
+    "faceWidth": 380,
+    "padding": 0.28,
+    "zoom": 1.22,
+    "color": "#ffd23f",
+    "strokePx": 7,
+    "armShare": 0.2,
+    "inFrames": 14,
+    "holdFrames": 40,
+    "exitFrames": 8,
+    "ground": "#1c1e22"
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-locked-on-brackets.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-locked-on-brackets-V",
+     "Lib-cam-locked-on-brackets-S",
+     "Lib-cam-locked-on-brackets-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "reveal",
+     "hook",
+     "claim"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-locked-on"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 470,
+      "zoom": 1,
+      "padding": 0.2
+     },
+     "atSec": 2,
+     "durationSec": 2,
+     "anchor": "face"
+    },
+    "layers": [
+     "above-captions"
+    ],
+    "class": "accent",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.16517777777777784,
+     "y": 0.18335,
+     "w": 0.6696444444444444,
+     "h": 0.4249666666666666
+    }
+   }
+  },
+  {
+   "id": "cam-shoulder-zoom",
+   "category": "camera",
+   "title": "Push toward a shoulder, room for a card",
+   "description": "The camera pushes toward the speaker's shoulder on the card's side (zoom origin on that shoulder), so the face slides to the other side and leaves room for a card over the shoulder. Anchor it on shoulder-right with side right (or left with left) and put a type-lower-third or stamp on the same shoulder; for an example, a list item or a number.",
+   "tags": [
+    "shoulder",
+    "push in",
+    "offset",
+    "reframe",
+    "card",
+    "room",
+    "example",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 86,
+   "importPath": "src/motion/library/reel/camera/ShoulderZoom",
+   "usage": "Timeline overlay on layer camera, anchor shoulder-right (side right) or shoulder-left (side left); a card on the same shoulder anchor",
+   "exports": [
+    "camShoulderZoomSchema",
+    "camShoulderZoomDefaults",
+    "camShoulderZoomFrames",
+    "camShoulderZoomAt",
+    "camShoulderZoomCues",
+    "CamShoulderZoomPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a shoulder push that frames a side card (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "scale": {
+      "default": 1.28,
+      "type": "number",
+      "minimum": 1.08,
+      "maximum": 1.5
+     },
+     "side": {
+      "default": "right",
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "originX": {
+      "default": 0.8,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.62,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "slide": {
+      "default": 0.06,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.15
+     },
+     "inFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 50,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "releaseFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "blur": {
+      "default": true,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "scale",
+     "side",
+     "originX",
+     "originY",
+     "slide",
+     "inFrames",
+     "holdFrames",
+     "releaseFrames",
+     "blur"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "scale": 1.28,
+    "side": "right",
+    "originX": 0.8,
+    "originY": 0.62,
+    "slide": 0.06,
+    "inFrames": 10,
+    "holdFrames": 50,
+    "releaseFrames": 10,
+    "blur": true
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-shoulder-zoom.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-shoulder-zoom-V",
+     "Lib-cam-shoulder-zoom-S",
+     "Lib-cam-shoulder-zoom-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "list-item",
+     "number",
+     "proof",
+     "explanation"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "type-lower-third",
+     "stamp"
+    ],
+    "avoidWith": [
+     "cam-headline-box"
+    ],
+    "showcase": {
+     "props": {
+      "side": "right"
+     },
+     "atSec": 2,
+     "durationSec": 2.2,
+     "anchor": "shoulder-right"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-headline-box",
+   "category": "camera",
+   "title": "Picture shrinks into a card under a headline",
+   "description": "The whole picture settles into a rounded card in the lower part of the frame on a flat ground colour, keeping the frame's shape (scaled, never squashed), with a gentle zoom on the face inside; the band above it holds `cam-headline-box-title`. For a hook or the one rule of a reel.",
+   "tags": [
+    "headline",
+    "card",
+    "inset",
+    "frame in frame",
+    "title",
+    "rule",
+    "hook",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 96,
+   "importPath": "src/motion/library/reel/camera/HeadlineBox",
+   "usage": "Timeline overlay on layer camera, anchor face; pair with cam-headline-box-title on above-captions over the same span (captions hide)",
+   "exports": [
+    "camHeadlineBoxSchema",
+    "camHeadlineBoxDefaults",
+    "camHeadlineBoxFrames",
+    "headlineBoxAmount",
+    "camHeadlineBoxAt",
+    "camHeadlineBoxCues",
+    "headlineBoxTitleSchema",
+    "headlineBoxTitleDefaults",
+    "headlineBoxTitleFrames",
+    "headlineBoxTitleState",
+    "headlineBoxTitleCues",
+    "headlineBoxTitleBox",
+    "HeadlineBoxTitle",
+    "CamHeadlineBoxPreview",
+    "HeadlineBoxTitlePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)",
+    "src/motion/fx-camera insetCss"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "shrink": {
+      "default": 0.64,
+      "type": "number",
+      "minimum": 0.45,
+      "maximum": 0.8
+     },
+     "top": {
+      "default": 0.265,
+      "type": "number",
+      "minimum": 0.12,
+      "maximum": 0.4
+     },
+     "radius": {
+      "default": 44,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "shadow": {
+      "default": 0.35,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "groundColor": {
+      "default": "#f2ede4",
+      "type": "string"
+     },
+     "pictureZoom": {
+      "default": 1.12,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.4
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "inFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "default": 62,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     }
+    },
+    "required": [
+     "shrink",
+     "top",
+     "radius",
+     "shadow",
+     "groundColor",
+     "pictureZoom",
+     "originX",
+     "originY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "shrink": 0.64,
+    "top": 0.265,
+    "radius": 44,
+    "shadow": 0.35,
+    "groundColor": "#f2ede4",
+    "pictureZoom": 1.12,
+    "originX": 0.5,
+    "originY": 0.4,
+    "inFrames": 12,
+    "holdFrames": 62,
+    "exitFrames": 10
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-headline-box.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-headline-box-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 12,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "hook",
+     "reveal",
+     "claim"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "cam-headline-box-title"
+    ],
+    "avoidWith": [
+     "cam-shoulder-zoom",
+     "cam-rabbit-hole"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-headline-box-title",
+   "category": "camera",
+   "title": "Headline above the picture card",
+   "description": "A fitted condensed headline (\"THE ONE RULE\") rises line by line from its baseline mask into the band above the card of `cam-headline-box`, and an accent bar draws under it. Dark ink on the default light ground; on footage alone set ink light and shadow.",
+   "tags": [
+    "headline",
+    "title",
+    "rule",
+    "hook",
+    "band",
+    "card",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 84,
+   "importPath": "src/motion/library/reel/camera/HeadlineBox",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor frame, over the same span as cam-headline-box",
+   "exports": [
+    "camHeadlineBoxSchema",
+    "camHeadlineBoxDefaults",
+    "camHeadlineBoxFrames",
+    "headlineBoxAmount",
+    "camHeadlineBoxAt",
+    "camHeadlineBoxCues",
+    "headlineBoxTitleSchema",
+    "headlineBoxTitleDefaults",
+    "headlineBoxTitleFrames",
+    "headlineBoxTitleState",
+    "headlineBoxTitleCues",
+    "headlineBoxTitleBox",
+    "HeadlineBoxTitle",
+    "CamHeadlineBoxPreview",
+    "HeadlineBoxTitlePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "THE ONE RULE",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "ink": {
+      "default": "#141414",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#e5342b",
+      "type": "string"
+     },
+     "top": {
+      "default": 0.125,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.4
+     },
+     "bottom": {
+      "default": 0.255,
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 0.5
+     },
+     "widthShare": {
+      "default": 0.72,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.74
+     },
+     "shadow": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "delayFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "inFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 62,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#f2ede4",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "ink",
+     "accent",
+     "top",
+     "bottom",
+     "widthShare",
+     "shadow",
+     "delayFrames",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "THE ONE RULE",
+    "ink": "#141414",
+    "accent": "#e5342b",
+    "top": 0.125,
+    "bottom": 0.255,
+    "widthShare": 0.72,
+    "shadow": 0,
+    "delayFrames": 4,
+    "inFrames": 8,
+    "holdFrames": 62,
+    "exitFrames": 10,
+    "ground": "#f2ede4"
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-headline-box-title.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-headline-box-title-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 12,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "hook",
+     "reveal",
+     "claim"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "cam-headline-box"
+    ],
+    "showcase": {
+     "props": {
+      "ink": "#ffffff",
+      "shadow": 1
+     },
+     "atSec": 2,
+     "durationSec": 2.8
+    },
+    "layers": [
+     "above-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.14,
+     "y": 0.125,
+     "w": 0.72,
+     "h": 0.13
+    }
+   }
+  },
+  {
+   "id": "cam-rabbit-hole",
+   "category": "camera",
+   "title": "Falling into the speaker",
+   "description": "The camera accelerates toward the face, rolls a few degrees (always zoomed enough to hide the edges) and darkens and blurs into the cut, a fall into the story; `cam-rabbit-hole-tunnel` adds frame outlines receding behind the speaker. For a transition into a story or a reveal, at intensity 4–5; end it on a cut.",
+   "tags": [
+    "rabbit hole",
+    "fall",
+    "tunnel",
+    "zoom through",
+    "transition",
+    "story",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 35,
+   "importPath": "src/motion/library/reel/camera/RabbitHole",
+   "usage": "Timeline overlay on layer camera, anchor face, ending on a cut (align hero-cue); pair with cam-rabbit-hole-tunnel on behind-subject over the same span",
+   "exports": [
+    "camRabbitHoleSchema",
+    "camRabbitHoleDefaults",
+    "camRabbitHoleFrames",
+    "camRabbitHoleAt",
+    "camRabbitHoleCues",
+    "rabbitHoleTunnelSchema",
+    "rabbitHoleTunnelDefaults",
+    "rabbitHoleTunnelFrames",
+    "rabbitHoleTunnelState",
+    "rabbitHoleTunnelCues",
+    "rabbitHoleTunnelBox",
+    "RabbitHoleTunnel",
+    "CamRabbitHolePreview",
+    "RabbitHoleTunnelPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/camera/SnapZoom (log zoom, blur from speed)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "depth": {
+      "default": 1.7,
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 1.8
+     },
+     "rotateDeg": {
+      "default": 5,
+      "type": "number",
+      "minimum": -8,
+      "maximum": 8
+     },
+     "fallFrames": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 40
+     },
+     "darken": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.85
+     },
+     "blurPx": {
+      "default": 8,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "depth",
+     "rotateDeg",
+     "fallFrames",
+     "darken",
+     "blurPx",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "depth": 1.7,
+    "rotateDeg": 5,
+    "fallFrames": 18,
+    "darken": 0.5,
+    "blurPx": 8,
+    "originX": 0.5,
+    "originY": 0.4
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-rabbit-hole.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-rabbit-hole-V",
+     "Lib-cam-rabbit-hole-S",
+     "Lib-cam-rabbit-hole-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "peak",
+     "sfx": "riser",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "cut",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "transition",
+     "story-turn",
+     "reveal"
+    ],
+    "intensity": [
+     4,
+     5
+    ],
+    "pairsWith": [
+     "cam-rabbit-hole-tunnel"
+    ],
+    "avoidWith": [
+     "cam-headline-box",
+     "cam-dutch-tilt"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 0.63,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-rabbit-hole-tunnel",
+   "category": "camera",
+   "title": "Tunnel of frames behind the speaker",
+   "description": "Frame-shaped outlines recede toward the face behind the speaker, faster and faster, under a closing vignette, while the speaker stays bright in front. The behind half of `cam-rabbit-hole`; same span, same fallFrames.",
+   "tags": [
+    "tunnel",
+    "frames",
+    "recede",
+    "vignette",
+    "rabbit hole",
+    "behind",
+    "transition",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 31,
+   "importPath": "src/motion/library/reel/camera/RabbitHole",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face, over cam-rabbit-hole",
+   "exports": [
+    "camRabbitHoleSchema",
+    "camRabbitHoleDefaults",
+    "camRabbitHoleFrames",
+    "camRabbitHoleAt",
+    "camRabbitHoleCues",
+    "rabbitHoleTunnelSchema",
+    "rabbitHoleTunnelDefaults",
+    "rabbitHoleTunnelFrames",
+    "rabbitHoleTunnelState",
+    "rabbitHoleTunnelCues",
+    "rabbitHoleTunnelBox",
+    "RabbitHoleTunnel",
+    "CamRabbitHolePreview",
+    "RabbitHoleTunnelPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 760,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "rings": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 12
+     },
+     "ratio": {
+      "default": 0.74,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 0.9
+     },
+     "travel": {
+      "default": 2.6,
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 6
+     },
+     "color": {
+      "default": "#ffffff",
+      "type": "string"
+     },
+     "strokePx": {
+      "default": 5,
+      "type": "number",
+      "minimum": 2,
+      "maximum": 14
+     },
+     "lineOpacity": {
+      "default": 0.8,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1
+     },
+     "vignette": {
+      "default": 0.75,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "radius": {
+      "default": 36,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "fallFrames": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 40
+     },
+     "ground": {
+      "default": "#2a2d33",
+      "type": "string"
+     }
+    },
+    "required": [
+     "anchorX",
+     "anchorY",
+     "rings",
+     "ratio",
+     "travel",
+     "color",
+     "strokePx",
+     "lineOpacity",
+     "vignette",
+     "radius",
+     "fallFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "anchorX": 540,
+    "anchorY": 760,
+    "rings": 7,
+    "ratio": 0.74,
+    "travel": 2.6,
+    "color": "#ffffff",
+    "strokePx": 5,
+    "lineOpacity": 0.8,
+    "vignette": 0.75,
+    "radius": 36,
+    "fallFrames": 18,
+    "ground": "#2a2d33"
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-rabbit-hole-tunnel.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-rabbit-hole-tunnel-V",
+     "Lib-cam-rabbit-hole-tunnel-S",
+     "Lib-cam-rabbit-hole-tunnel-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 18,
+     "kind": "cut",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "transition",
+     "story-turn",
+     "reveal"
+    ],
+    "intensity": [
+     4,
+     5
+    ],
+    "pairsWith": [
+     "cam-rabbit-hole"
+    ],
+    "showcase": {
+     "props": {
+      "fallFrames": 40
+     },
+     "atSec": 2,
+     "durationSec": 1.37,
+     "anchor": "face"
+    },
+    "layers": [
+     "behind-subject"
+    ],
+    "class": "accent",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    }
+   }
+  },
+  {
+   "id": "cam-dutch-tilt",
+   "category": "camera",
+   "title": "Dutch tilt on a beat",
+   "description": "The frame snaps to a 4–8° roll on the beat, holds the unease and eases level again, zoomed on every frame just enough that no edge shows. For a contrast, a negation or an uneasy aside; one per few seconds at intensity 4–5.",
+   "tags": [
+    "dutch",
+    "tilt",
+    "roll",
+    "canted",
+    "unease",
+    "contrast",
+    "negation",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 48,
+   "importPath": "src/motion/library/reel/camera/DutchTilt",
+   "usage": "Timeline overlay on layer camera, anchor face (the roll's pivot)",
+   "exports": [
+    "camDutchTiltSchema",
+    "camDutchTiltDefaults",
+    "camDutchTiltFrames",
+    "dutchTiltAngle",
+    "camDutchTiltAt",
+    "camDutchTiltCues",
+    "CamDutchTiltPreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a dutch tilt on a beat (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "angleDeg": {
+      "default": 6,
+      "type": "number",
+      "minimum": 4,
+      "maximum": 8
+     },
+     "direction": {
+      "default": "right",
+      "type": "string",
+      "enum": [
+       "right",
+       "left"
+      ]
+     },
+     "snapFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10
+     },
+     "holdFrames": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "releaseFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "angleDeg",
+     "direction",
+     "snapFrames",
+     "holdFrames",
+     "releaseFrames",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "angleDeg": 6,
+    "direction": "right",
+    "snapFrames": 4,
+    "holdFrames": 16,
+    "releaseFrames": 12,
+    "originX": 0.5,
+    "originY": 0.42
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-dutch-tilt.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-dutch-tilt-V",
+     "Lib-cam-dutch-tilt-S",
+     "Lib-cam-dutch-tilt-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 4,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "camera",
+    "beats": [
+     "contrast",
+     "negation",
+     "emotion"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "avoidWith": [
+     "cam-rabbit-hole",
+     "cam-locked-on"
+    ],
+    "showcase": {
+     "props": {
+      "holdFrames": 30
+     },
+     "atSec": 2,
+     "durationSec": 1.55,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
    },
    "camera": true
   },

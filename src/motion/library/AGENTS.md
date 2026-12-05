@@ -34,7 +34,7 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 ## Adding an item
 
-- One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory.
+- One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory; a Reel FX block lives in `src/motion/library/reel/<family>/` instead ([block recipe](../../../docs/reel-fx-block-recipe.md)).
 - `id` kebab-case and unique; `description` says what the viewer sees and when to use it, in one or two sentences; `tags` carry mood, motion verb and use case.
 - `defaultProps` must parse with the schema and look good with no other input: it is the preview and the starting point for every agent.
 - List in `formats` only what you have looked at. The first format is the preview sheet's.

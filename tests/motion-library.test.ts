@@ -65,7 +65,13 @@ test("importPath exists inside the directory of the item category", () => {
   );
   for (const item of items) {
     assert.ok(categories.has(item.category), `${item.id}: no directory for ${item.category}`);
-    assert.ok(item.importPath.startsWith(`src/motion/library/${item.category}/`), `${item.id}: ${item.importPath}`);
+    // A Reel FX block lives in its family's folder (src/motion/library/reel/<family>/) and is listed in its category.
+    const home = item.overlay?.family ? `src/motion/library/reel/${item.overlay.family}/` : undefined;
+    assert.ok(
+      item.importPath.startsWith(`src/motion/library/${item.category}/`) ||
+        (home !== undefined && item.importPath.startsWith(home)),
+      `${item.id}: ${item.importPath}`,
+    );
     const file = sourceFile(item.importPath);
     assert.ok(file && existsSync(file), `${item.id}: ${item.importPath} not found`);
   }
