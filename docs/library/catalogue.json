@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "00c890d39d3b9cc59ff2cea4e9ed36e1d0fb511b2555a56d9bb9ff3d51f67057",
+ "sourceHash": "668b72ed16718fd759409b7fb3ee39867800421023ab4cd221dbc6dc85a0306b",
  "items": [
   {
    "id": "type-waveform-words",
@@ -17331,6 +17331,1495 @@
      "weight": "support"
     }
    ]
+  },
+  {
+   "id": "ui-ios-toggles",
+   "category": "ui",
+   "title": "iOS settings switches flip on",
+   "description": "A replica of an iOS 27 Settings group (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): a grey section header over a white grouped card of three to five rows whose green switches flip on one by one on the spoken items. For a list of habits or settings someone turns on, or a before-and-after of a setup.",
+   "tags": [
+    "ios",
+    "iphone",
+    "settings",
+    "switch",
+    "toggle",
+    "flip on",
+    "list",
+    "replica",
+    "reel",
+    "footage",
+    "ui"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/reel/ui/IosToggles",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\"; a dated replica: the plan gives source {kind: \"dated-replica\", referencePath, referenceDate}; `ticks` flip the switches on the spoken items",
+   "exports": [
+    "IOS_SETTINGS",
+    "iosTogglesSchema",
+    "iosTogglesDefaults",
+    "TOGGLE_HIT",
+    "iosTogglesFlips",
+    "iosTogglesLand",
+    "iosTogglesFrames",
+    "iosTogglesBox",
+    "iosTogglesState",
+    "iosTogglesCues",
+    "IosToggles"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): phone settings toggled on as the speaker lists them (claude-reel-effects family, idea only, no code)",
+    "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Settings > Camera, light mode, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-toggles-2026-12-05.png, git-ignored)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "labels": {
+      "default": [
+       "Grid",
+       "Level",
+       "Mirror Front Camera",
+       "View Outside the Frame"
+      ],
+      "minItems": 1,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 40
+      }
+     },
+     "header": {
+      "default": "Composition",
+      "type": "string",
+      "maxLength": 32
+     },
+     "page": {
+      "default": true,
+      "type": "boolean"
+     },
+     "onColour": {
+      "default": "#34c759",
+      "type": "string"
+     },
+     "tickFrames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "firstAt": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "gap": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 90
+     },
+     "flipFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 14
+     },
+     "ptScale": {
+      "default": 1.98,
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 3
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1235,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#cfd3d8",
+      "type": "string"
+     }
+    },
+    "required": [
+     "labels",
+     "header",
+     "page",
+     "onColour",
+     "firstAt",
+     "gap",
+     "flipFrames",
+     "ptScale",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "labels": [
+     "Grid",
+     "Level",
+     "Mirror Front Camera",
+     "View Outside the Frame"
+    ],
+    "header": "Composition",
+    "page": true,
+    "onColour": "#34c759",
+    "firstAt": 14,
+    "gap": 12,
+    "flipFrames": 7,
+    "ptScale": 1.98,
+    "anchorX": 540,
+    "anchorY": 1235,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "ground": "#cfd3d8"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-ios-toggles.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-ios-toggles-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 17,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 29,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 41,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 53,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "ui",
+    "beats": [
+     "list-item",
+     "before-after",
+     "list"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch"
+    ],
+    "showcase": {
+     "props": {
+      "header": "Focus",
+      "labels": [
+       "Do Not Disturb",
+       "Silence Notifications",
+       "Grayscale"
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 3.3333333333333335
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "ui": "dated-replica",
+    "ticks": "tickFrames",
+    "box": {
+     "x": 0.13149999999999998,
+     "y": 0.5010713541666667,
+     "w": 0.737,
+     "h": 0.28431562499999996
+    }
+   }
+  },
+  {
+   "id": "ui-imessage",
+   "category": "ui",
+   "title": "iMessage bubbles send one by one",
+   "description": "A replica of iOS 27 Messages (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): outgoing blue iMessage bubbles send one after another on the spoken lines under a \"Today\" timestamp, \"Delivered\" appearing under the last. Outgoing only: the grey incoming bubble has no reference screenshot yet, so it is not drawn. For a quoted message, a claim someone sent, or a story told in texts.",
+   "tags": [
+    "ios",
+    "iphone",
+    "imessage",
+    "messages",
+    "chat",
+    "bubble",
+    "text message",
+    "send",
+    "replica",
+    "reel",
+    "footage",
+    "ui"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 102,
+   "importPath": "src/motion/library/reel/ui/IMessage",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\"; a dated replica: the plan gives source {kind: \"dated-replica\", referencePath, referenceDate}; `ticks` send each message on its spoken line",
+   "exports": [
+    "IMESSAGE",
+    "iMessageSchema",
+    "iMessageDefaults",
+    "IMESSAGE_HIT",
+    "iMessageSends",
+    "iMessageLand",
+    "iMessageFrames",
+    "iMessageBox",
+    "iMessageState",
+    "iMessageCues",
+    "IMessage"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a text thread appearing beside the speaker (claude-reel-effects family, idea only, no code)",
+    "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Messages, light mode, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/imessage-2026-12-05.png, git-ignored)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "messages": {
+      "default": [
+       "Did you see the new edit?",
+       "It looks amazing",
+       "Posting it tonight"
+      ],
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 90
+      }
+     },
+     "timestamp": {
+      "default": "Today 9:41",
+      "type": "string",
+      "maxLength": 24
+     },
+     "receipt": {
+      "default": "Delivered",
+      "type": "string",
+      "maxLength": 16
+     },
+     "panel": {
+      "default": true,
+      "type": "boolean"
+     },
+     "tickFrames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "firstAt": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "gap": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 90
+     },
+     "popFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 14
+     },
+     "panelWidth": {
+      "default": 300,
+      "type": "number",
+      "minimum": 270,
+      "maximum": 402
+     },
+     "ptScale": {
+      "default": 2.6,
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 3
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1230,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#d6d2ca",
+      "type": "string"
+     }
+    },
+    "required": [
+     "messages",
+     "timestamp",
+     "receipt",
+     "panel",
+     "firstAt",
+     "gap",
+     "popFrames",
+     "panelWidth",
+     "ptScale",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "messages": [
+     "Did you see the new edit?",
+     "It looks amazing",
+     "Posting it tonight"
+    ],
+    "timestamp": "Today 9:41",
+    "receipt": "Delivered",
+    "panel": true,
+    "firstAt": 14,
+    "gap": 16,
+    "popFrames": 8,
+    "panelWidth": 300,
+    "ptScale": 2.6,
+    "anchorX": 540,
+    "anchorY": 1230,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "ground": "#d6d2ca"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-imessage.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-imessage-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "reveal",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 34,
+     "kind": "reveal",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 50,
+     "kind": "reveal",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "ui",
+    "beats": [
+     "quote",
+     "claim",
+     "story-turn",
+     "proof"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "messages": [
+       "Are you still editing by hand?",
+       "This took me 10 minutes",
+       "Sending you the link"
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 3.4
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "ui": "dated-replica",
+    "ticks": "tickFrames",
+    "box": {
+     "x": 0.1388888888888889,
+     "y": 0.5041994791666666,
+     "w": 0.7222222222222222,
+     "h": 0.2728510416666667
+    }
+   }
+  },
+  {
+   "id": "ui-ios-widgets",
+   "category": "ui",
+   "title": "iOS widget ring fills to a value",
+   "description": "A replica of iOS 27 Home Screen widgets (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): the medium Batteries widget pops in on a frosted Liquid Glass card, its green ring filling as the percentage counts up, with an optional small Calendar widget under it. The glass is approximated with a blur, tint and rim. For a percentage or progress figure (the plan gives its source) or a phone-feature demo.",
+   "tags": [
+    "ios",
+    "iphone",
+    "widget",
+    "home screen",
+    "liquid glass",
+    "frosted",
+    "ring",
+    "progress",
+    "percent",
+    "count up",
+    "calendar",
+    "replica",
+    "reel",
+    "footage",
+    "ui"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 75,
+   "importPath": "src/motion/library/reel/ui/IosWidgets",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\"; a dated replica: the plan gives source {kind: \"dated-replica\", referencePath, referenceDate}; a number beat also gives the figure's source",
+   "exports": [
+    "IOS_WIDGETS",
+    "iosWidgetsSchema",
+    "iosWidgetsDefaults",
+    "CALENDAR_DELAY",
+    "iosWidgetsLand",
+    "iosWidgetsFrames",
+    "iosWidgetsBox",
+    "iosWidgetsState",
+    "iosWidgetsCues",
+    "IosWidgets"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a phone widget popping in beside the speaker (claude-reel-effects family, idea only, no code)",
+    "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Home Screen with the Batteries medium widget, light mode, default wallpaper, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-2026-12-05.png, git-ignored)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "rings": {
+      "default": [
+       84,
+       null,
+       null,
+       null
+      ],
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "suffix": {
+      "default": "%",
+      "type": "string",
+      "maxLength": 3
+     },
+     "caption": {
+      "default": "Batteries",
+      "type": "string",
+      "maxLength": 24
+     },
+     "calendar": {
+      "default": null,
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "day": {
+          "default": "SATURDAY",
+          "type": "string",
+          "maxLength": 12
+         },
+         "date": {
+          "default": "5",
+          "type": "string",
+          "maxLength": 3
+         },
+         "note": {
+          "default": "No Events Today",
+          "type": "string",
+          "maxLength": 24
+         },
+         "caption": {
+          "default": "Calendar",
+          "type": "string",
+          "maxLength": 24
+         }
+        },
+        "required": [
+         "day",
+         "date",
+         "note",
+         "caption"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ringColour": {
+      "default": "#30d158",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(36,30,26,0.26)",
+      "type": "string"
+     },
+     "blur": {
+      "default": 9,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "popFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16
+     },
+     "countFrames": {
+      "default": 24,
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 60
+     },
+     "ptScale": {
+      "default": 2.2,
+      "type": "number",
+      "minimum": 1.2,
+      "maximum": 3
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1250,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "wallpaper",
+      "type": "string"
+     }
+    },
+    "required": [
+     "rings",
+     "suffix",
+     "caption",
+     "calendar",
+     "ringColour",
+     "tint",
+     "blur",
+     "popFrames",
+     "countFrames",
+     "ptScale",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "rings": [
+     84,
+     null,
+     null,
+     null
+    ],
+    "suffix": "%",
+    "caption": "Batteries",
+    "calendar": null,
+    "ringColour": "#30d158",
+    "tint": "rgba(36,30,26,0.26)",
+    "blur": 9,
+    "popFrames": 10,
+    "countFrames": 24,
+    "ptScale": 2.2,
+    "anchorX": 540,
+    "anchorY": 1250,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "ground": "wallpaper"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-ios-widgets.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-ios-widgets-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 2,
+     "kind": "reveal",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 32,
+     "kind": "land",
+     "sfx": "chime",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "ui",
+    "beats": [
+     "number",
+     "product-demo",
+     "proof"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "rings": [
+       72,
+       null,
+       null,
+       null
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 2.5
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "ui": "dated-replica",
+    "box": {
+     "x": 0.1425,
+     "y": 0.5461979166666667,
+     "w": 0.7150000000000001,
+     "h": 0.2096875
+    }
+   }
+  },
+  {
+   "id": "ui-check-pills",
+   "category": "ui",
+   "title": "Check pills tick on spoken items",
+   "description": "Generic, unbranded dark frosted pills stack beside the speaker, one per spoken item: each slides in from its side just before its word and its check circle fills and draws a tick on the word. For a short list of tips, steps or wins said aloud, when a full checklist card would be too heavy.",
+   "tags": [
+    "check",
+    "pills",
+    "list",
+    "tick",
+    "checklist",
+    "steps",
+    "tips",
+    "stack",
+    "frosted",
+    "reel",
+    "footage",
+    "ui"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 88,
+   "importPath": "src/motion/library/reel/ui/CheckPills",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored below or beside the face; `ticks` from the plan land on the spoken items",
+   "exports": [
+    "checkPillsSchema",
+    "checkPillsDefaults",
+    "checkPillsTicks",
+    "checkPillsLand",
+    "checkPillsFrames",
+    "checkPillsBox",
+    "checkPillsState",
+    "checkPillsCues",
+    "CheckPills"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): ticked pills stacking beside the face on spoken items (claude-reel-effects family, idea only, no code)",
+    "ui-check-list: the clock-wipe check fill and tick stroke (clockSweep, tickDraw in ui/ui-plan.ts)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "items": {
+      "default": [
+       "Batch your emails",
+       "Mute notifications",
+       "One deep-work block"
+      ],
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     },
+     "side": {
+      "default": "left",
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "accent": {
+      "default": "#4ADE80",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F6F5F2",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(17,19,23,0.74)",
+      "type": "string"
+     },
+     "tickFrames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "firstAt": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "gap": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 90
+     },
+     "leadFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12
+     },
+     "maxWidth": {
+      "default": 740,
+      "type": "number",
+      "minimum": 300,
+      "maximum": 800
+     },
+     "maxFontSize": {
+      "default": 46,
+      "type": "number",
+      "minimum": 28,
+      "maximum": 72
+     },
+     "anchorX": {
+      "default": 160,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1250,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#6d7a86",
+      "type": "string"
+     }
+    },
+    "required": [
+     "items",
+     "side",
+     "accent",
+     "text",
+     "tint",
+     "firstAt",
+     "gap",
+     "leadFrames",
+     "maxWidth",
+     "maxFontSize",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "items": [
+     "Batch your emails",
+     "Mute notifications",
+     "One deep-work block"
+    ],
+    "side": "left",
+    "accent": "#4ADE80",
+    "text": "#F6F5F2",
+    "tint": "rgba(17,19,23,0.74)",
+    "firstAt": 14,
+    "gap": 12,
+    "leadFrames": 6,
+    "maxWidth": 740,
+    "maxFontSize": 46,
+    "anchorX": 160,
+    "anchorY": 1250,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "ground": "#6d7a86"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-check-pills.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-check-pills-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 18,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "hero"
+    },
+    {
+     "frame": 30,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "ui",
+    "beats": [
+     "list-item",
+     "list"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "avoidWith": [
+     "ui-check-list"
+    ],
+    "showcase": {
+     "props": {
+      "items": [
+       "Write the hook first",
+       "Cut every pause",
+       "Caption everything"
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 2.933333333333333
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "ticks": "tickFrames",
+    "box": {
+     "x": 0.14814814814814814,
+     "y": 0.5726979166666666,
+     "w": 0.6851851851851852,
+     "h": 0.15668749999999998
+    }
+   }
+  },
+  {
+   "id": "ui-tier-list",
+   "category": "ui",
+   "title": "Tier list: chips drop into S, A, B, C",
+   "description": "A generic, unbranded tier list on a dark frosted card: coloured S, A, B and C row labels, and item chips that drop from above into their row one per spoken item, landing with a small overshoot and a tilt that settles. For a ranking said aloud or a comparison of options.",
+   "tags": [
+    "tier list",
+    "ranking",
+    "rank",
+    "s tier",
+    "comparison",
+    "chips",
+    "drop",
+    "list",
+    "reel",
+    "footage",
+    "ui"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 102,
+   "importPath": "src/motion/library/reel/ui/TierList",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored below or beside the face; `ticks` from the plan land on the spoken items",
+   "exports": [
+    "tierListSchema",
+    "tierListDefaults",
+    "tierListBox",
+    "tierListDrops",
+    "tierListHitOffset",
+    "tierListLand",
+    "tierListFrames",
+    "tierListState",
+    "tierListCues",
+    "TierList"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a tier list filled while the speaker ranks things (claude-reel-effects family, idea only, no code)",
+    "The tier-list format of internet ranking videos (S to C rows in warm-to-green colours), generic"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "title": {
+      "default": "Productivity habits",
+      "type": "string",
+      "maxLength": 36
+     },
+     "tiers": {
+      "default": [
+       {
+        "label": "S",
+        "colour": "#FF7F7F"
+       },
+       {
+        "label": "A",
+        "colour": "#FFBF7F"
+       },
+       {
+        "label": "B",
+        "colour": "#FFDF7F"
+       },
+       {
+        "label": "C",
+        "colour": "#BFFF7F"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 3
+        },
+        "colour": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "colour"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "items": {
+      "default": [
+       {
+        "label": "Deep work",
+        "tier": 0
+       },
+       {
+        "label": "Inbox zero",
+        "tier": 2
+       },
+       {
+        "label": "Pomodoro",
+        "tier": 1
+       },
+       {
+        "label": "Meetings",
+        "tier": 3
+       }
+      ],
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 18
+        },
+        "tier": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 5
+        }
+       },
+       "required": [
+        "label",
+        "tier"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "tickFrames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "firstAt": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "gap": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 90
+     },
+     "dropFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 20
+     },
+     "widthPx": {
+      "default": 780,
+      "type": "number",
+      "minimum": 500,
+      "maximum": 800
+     },
+     "rowPx": {
+      "default": 96,
+      "type": "number",
+      "minimum": 64,
+      "maximum": 130
+     },
+     "text": {
+      "default": "#F5F4F0",
+      "type": "string"
+     },
+     "chip": {
+      "default": "#F2EFE8",
+      "type": "string"
+     },
+     "chipText": {
+      "default": "#16171B",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(16,17,21,0.74)",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1250,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "seed": {
+      "default": "tier-list",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5d6874",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "tiers",
+     "items",
+     "firstAt",
+     "gap",
+     "dropFrames",
+     "widthPx",
+     "rowPx",
+     "text",
+     "chip",
+     "chipText",
+     "tint",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "title": "Productivity habits",
+    "tiers": [
+     {
+      "label": "S",
+      "colour": "#FF7F7F"
+     },
+     {
+      "label": "A",
+      "colour": "#FFBF7F"
+     },
+     {
+      "label": "B",
+      "colour": "#FFDF7F"
+     },
+     {
+      "label": "C",
+      "colour": "#BFFF7F"
+     }
+    ],
+    "items": [
+     {
+      "label": "Deep work",
+      "tier": 0
+     },
+     {
+      "label": "Inbox zero",
+      "tier": 2
+     },
+     {
+      "label": "Pomodoro",
+      "tier": 1
+     },
+     {
+      "label": "Meetings",
+      "tier": 3
+     }
+    ],
+    "firstAt": 14,
+    "gap": 12,
+    "dropFrames": 9,
+    "widthPx": 780,
+    "rowPx": 96,
+    "text": "#F5F4F0",
+    "chip": "#F2EFE8",
+    "chipText": "#16171B",
+    "tint": "rgba(16,17,21,0.74)",
+    "anchorX": 540,
+    "anchorY": 1250,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "seed": "tier-list",
+    "ground": "#5d6874"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-tier-list.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-tier-list-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 30,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 54,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "ui",
+    "beats": [
+     "comparison",
+     "list-item",
+     "list"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "title": "Editing habits",
+      "items": [
+       {
+        "label": "Jump cuts",
+        "tier": 0
+       },
+       {
+        "label": "Long intros",
+        "tier": 3
+       },
+       {
+        "label": "B-roll",
+        "tier": 1
+       },
+       {
+        "label": "Captions",
+        "tier": 0
+       }
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 3.4
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "ticks": "tickFrames",
+    "box": {
+     "x": 0.1388888888888889,
+     "y": 0.5171875,
+     "w": 0.7222222222222222,
+     "h": 0.2677083333333333
+    }
+   }
   },
   {
    "id": "page-turn",

@@ -16,10 +16,10 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | claim | skip at 1; `cam-punch` at 2 | `cam-punch` on the stressed word | `behind-pop-word` or `cam-headline-box` | `acc-tape-label`, `behind-crayon-write` (4–5) | camera / accent |
 | brand | `re-card-drop` with a real screenshot | `re-card-drop` | `re-card-drop` or `behind-led-sign` (the spoken name) | `acc-logo-link` (spoken, nominative; never in ads without rights), `re-broll-split`, `re-cover-star` | major |
 | product-demo | `re-card-drop` with a real capture (`capture:app`) | same | same | `re-broll-split`, `data-wave-trim` (an edit of sound or video) | major |
-| list | `ui-check-list` | `ui-check-list` (one tick per item word through `ticks`) | `ui-check-list` | `data-countdown-flip`, `ui-ios-toggles`*, `behind-shortcut-rain` (tips and shortcuts, 4–5) | major |
-| list-item | a tick in the list card | a tick in the list card | a tick in the list card | `ui-check-pills`*, `acc-sticker-pop` when there is no list card (4–5) | accent |
-| number | `data-stat-odometer` with `source` | same | same, plus `cam-punch` on the figure | `data-glass-graph`, `data-select-resize`, `behind-the-bill` (a price), `cam-shoulder-zoom` with a card, `ui-ios-widgets`* | major |
-| comparison, contrast, before-after | `before-after-split` | `before-after-split` | `before-after-split` or `fx-grade-swipe` | `ui-tier-list`*, `re-split-headline` | major |
+| list | `ui-check-list` | `ui-check-list` (one tick per item word through `ticks`) | `ui-check-list` | `data-countdown-flip`, `ui-ios-toggles`, `behind-shortcut-rain` (tips and shortcuts, 4–5) | major |
+| list-item | a tick in the list card | a tick in the list card | a tick in the list card | `ui-check-pills`, `acc-sticker-pop` when there is no list card (4–5) | accent |
+| number | `data-stat-odometer` with `source` | same | same, plus `cam-punch` on the figure | `data-glass-graph`, `data-select-resize`, `behind-the-bill` (a price), `cam-shoulder-zoom` with a card, `ui-ios-widgets` | major |
+| comparison, contrast, before-after | `before-after-split` | `before-after-split` | `before-after-split` or `fx-grade-swipe` | `ui-tier-list`, `re-split-headline` | major |
 | negation | skip at 1; `cam-punch` at 2 | `stamp` | `stamp` or `behind-huge-strike` | `acc-uninstall` (only a final "delete") | accent |
 | punchline | `cam-punch` | `cam-punch` + `behind-pop-word` | as 3, plus `camera-shake` at 5 | `behind-red-collage` or `behind-noise-wall` (4–5), `fx-spotlight` | camera + major |
 | emotion | skip | `cam-slow-push` | `cam-punch` or `fx-mood-grade` | `fx-spotlight`, `behind-pastel-word`, `cam-dutch-tilt` (5) | camera |
@@ -27,7 +27,7 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | story-turn, transition | hard cut | `whip-pan` or `light-burn` presentation at the cut | same, or `zoom-through` | `fx-mood-grade` step, `acc-pause-point`, `cam-rabbit-hole` (5), `fx-film-timeline` (how it was made) | cut |
 | reveal | `cam-punch` | `re-card-drop` or `fx-dot-reveal` | `fx-dot-reveal` + `camera-shake` at 5 | `acc-pause-point`, `fx-spotlight` | major |
 | proof | `re-card-drop` with the source | `acc-tape-label` or `behind-headline-wall` from real sources | same, or `behind-profile-wall` / `behind-orbit` (real work) | `re-card-drop`, `behind-carousel`, `behind-phone-fan`, `behind-fan-build`, `behind-lineup` | accent / major |
-| quote | `type-lower-third` | `acc-tape-label` | `acc-tape-label` or `ui-imessage`* (a quoted message, dated replica) | `type-lower-third` | accent |
+| quote | `type-lower-third` | `acc-tape-label` | `acc-tape-label` or `ui-imessage` (a quoted message, dated replica) | `type-lower-third` | accent |
 | explanation | skip (the breather) | skip, or `cam-slow-push` | `cam-slow-push` | `re-halftone-paper` (the breather at 4–5) | camera |
 | cta | `end-card-loop` | `end-card-loop` or a dated-replica `ui-ig-comment`* / `ui-follow-tap`* | same, or `re-reel-frame` / `re-place-in-grid` (the next post) | `acc-sticker-pop` | major |
 | loop | `end-card-loop` | `end-card-loop` | `end-card-loop` | — | finish |

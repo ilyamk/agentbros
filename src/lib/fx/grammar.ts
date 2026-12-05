@@ -231,11 +231,6 @@ export const GRAMMAR: readonly GrammarRow[] = [
 export const PLANNED_BLOCKS: ReadonlySet<string> = new Set([
   "ui-ig-comment",
   "ui-follow-tap",
-  "ui-imessage",
-  "ui-ios-toggles",
-  "ui-ios-widgets",
-  "ui-check-pills",
-  "ui-tier-list",
 ]);
 
 /** Every block id a grammar cell names, in order of appearance. */

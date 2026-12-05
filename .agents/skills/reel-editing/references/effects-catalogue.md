@@ -74,6 +74,16 @@ Columns: **Layers** `camera` (moves the picture), `behind-subject` (between the 
 | `re-split-headline` | The picture slides down into a rounded card filling the lower half (cropped, never squashed, the face kept in the card) and the upper half becomes a flat navy panel for `re-split-headline-title`. For a hook or a reveal that deserves a full headline; place both on the same word. | camera | camera | hook, reveal | 3–5 | — | [sheet](../../../../docs/library/previews/re-split-headline.jpg) |
 | `re-split-headline-title` | A small accent kicker wipes in and a fitted condensed two-line headline ("NOBODY WATCHES / PAST SECOND 3") rises line by line from its masks into the upper panel of `re-split-headline`, the second line in the accent. Light ink on the navy panel. | above-captions, below-captions | major | hook, reveal | 3–5 | — | [sheet](../../../../docs/library/previews/re-split-headline-title.jpg) |
 
+## F. Interface replicas (dated reference screenshots)
+
+| Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
+|---|---|---|---|---|---|---|---|
+| `ui-check-pills` | Generic, unbranded dark frosted pills stack beside the speaker, one per spoken item: each slides in from its side just before its word and its check circle fills and draws a tick on the word. For a short list of tips, steps or wins said aloud, when a full checklist card would be too heavy. | below-captions, above-captions | major | list-item, list | 2–5 | — | [sheet](../../../../docs/library/previews/ui-check-pills.jpg) |
+| `ui-imessage` | A replica of iOS 27 Messages (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): outgoing blue iMessage bubbles send one after another on the spoken lines under a "Today" timestamp, "Delivered" appearing under the last. Outgoing only: the grey incoming bubble has no reference screenshot yet, so it is not drawn. For a quoted message, a claim someone sent, or a story told in texts. | below-captions, above-captions | major | quote, claim, story-turn, proof | 2–5 | dated-replica | [sheet](../../../../docs/library/previews/ui-imessage.jpg) |
+| `ui-ios-toggles` | A replica of an iOS 27 Settings group (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): a grey section header over a white grouped card of three to five rows whose green switches flip on one by one on the spoken items. For a list of habits or settings someone turns on, or a before-and-after of a setup. | below-captions, above-captions | major | list-item, before-after, list | 2–5 | dated-replica | [sheet](../../../../docs/library/previews/ui-ios-toggles.jpg) |
+| `ui-ios-widgets` | A replica of iOS 27 Home Screen widgets (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): the medium Batteries widget pops in on a frosted Liquid Glass card, its green ring filling as the percentage counts up, with an optional small Calendar widget under it. The glass is approximated with a blur, tint and rim. For a percentage or progress figure (the plan gives its source) or a phone-feature demo. | below-captions, above-captions | major | number, product-demo, proof | 2–5 | dated-replica | [sheet](../../../../docs/library/previews/ui-ios-widgets.jpg) |
+| `ui-tier-list` | A generic, unbranded tier list on a dark frosted card: coloured S, A, B and C row labels, and item chips that drop from above into their row one per spoken item, landing with a small overshoot and a tilt that settles. For a ranking said aloud or a comparison of options. | below-captions, above-captions | major | comparison, list-item, list | 2–5 | — | [sheet](../../../../docs/library/previews/ui-tier-list.jpg) |
+
 ## G. Lists and data (real sources)
 
 | Block | What it does | Layers | Class | Beats | Levels | Needs | Preview |
@@ -116,4 +126,4 @@ Placed by a plan's `transitions` on an existing cut between two picture clips.
 
 ## Planned
 
-Named by the grammar, not in the library yet: `ui-check-pills`, `ui-follow-tap`, `ui-ig-comment`, `ui-imessage`, `ui-ios-toggles`, `ui-ios-widgets`, `ui-tier-list`.
+Named by the grammar, not in the library yet: `ui-follow-tap`, `ui-ig-comment`.
