@@ -104,9 +104,10 @@ export const reelChromeLayout = (p: Pick<ReReelFrameChromeProps, "size" | "top">
   const pad = 0.035;
   const bottom = Math.min(card.y + card.h, SAFE.bottom);
   const bar: Box = { x: card.x + pad, y: bottom - 0.022, w: card.w - 2 * pad, h: 0.004 };
-  const railW = 0.1;
-  const rail: Box = { x: Math.min(card.x + card.w - pad, SAFE.right) - railW, y: bottom - 0.33, w: railW, h: 0.27 };
-  const text: Box = { x: Math.max(card.x + pad, SAFE.left), y: bottom - 0.105, w: card.w * 0.66, h: 0.07 };
+  // The rail is wide enough for icons of about 0.085 of the width and a 0.03-width label under each.
+  const railW = 0.13;
+  const rail: Box = { x: Math.min(card.x + card.w - pad, SAFE.right) - railW, y: bottom - 0.4, w: railW, h: 0.34 };
+  const text: Box = { x: Math.max(card.x + pad, SAFE.left), y: bottom - 0.11, w: card.w * 0.7, h: 0.075 };
   return { card, bar, rail, text };
 };
 
@@ -183,11 +184,12 @@ export const ReReelFrameChrome: React.FC<ReReelFrameChromeProps> = (p) => {
     fontWeight: 600,
   });
   if (handleFit === null || labelFit === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
-  const handleSize = Math.min(handleFit, width * 0.032);
-  const labelSize = Math.min(labelFit, width * 0.022);
-  const iconSize = Math.min(layout.rail.w * width * 0.62, width * 0.064);
-  const shadow = `drop-shadow(0 ${width * 0.002}px ${width * 0.008}px rgba(0,0,0,0.45))`;
-  const textShadow = `0 ${width * 0.002}px ${width * 0.01}px rgba(0,0,0,0.55)`;
+  // Sized like a real app's rail and handle, so they read at playback size (not fine print beside the picture).
+  const handleSize = Math.min(handleFit, width * 0.042);
+  const labelSize = Math.min(labelFit, width * 0.03);
+  const iconSize = Math.min(layout.rail.w * width * 0.66, width * 0.085);
+  const shadow = `drop-shadow(0 ${width * 0.002}px ${width * 0.008}px rgba(0,0,0,0.55))`;
+  const textShadow = `0 ${width * 0.002}px ${width * 0.01}px rgba(0,0,0,0.75)`;
   const rise = (1 - state.text) * height * 0.012;
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
@@ -204,7 +206,7 @@ export const ReReelFrameChrome: React.FC<ReReelFrameChromeProps> = (p) => {
             flexDirection: "column",
             justifyContent: "flex-end",
             alignItems: "center",
-            gap: height * 0.014,
+            gap: height * 0.01,
           }}
         >
           {ICONS.map((paths, index) => {

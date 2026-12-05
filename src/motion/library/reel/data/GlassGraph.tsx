@@ -9,7 +9,7 @@ import type { Cue } from "../../types";
 import { GlassCard, cardColourSchema, cardPresence, cardTimingSchema, centredBox } from "./glass";
 
 /**
- * A dark frosted-glass card whose line or bar chart draws on, its last point pulsing once it lands, under a title and
+ * A solid dark card whose line or bar chart draws on, its last point pulsing once it lands, under a title and
  * the headline value; `variant: "bento"` instead lays two or three small stat tiles in a grid that pop in one after
  * another. For a number or a comparison beside the speaker; the plan gives every figure's source.
  */
@@ -56,7 +56,9 @@ export const glassGraphLand = (p: GlassGraphProps) =>
   p.variant === "bento" ? (p.tiles.length - 1) * BENTO_STAGGER + p.inFrames : p.inFrames + p.drawFrames;
 export const glassGraphFrames = (p: GlassGraphProps) => glassGraphLand(p) + p.holdFrames + p.exitFrames;
 
-const HEADER_H = 112;
+const HEADER_H = 126;
+/** The frame the chart starts drawing: right behind the card's first frames, so the line is already moving as it rises. */
+export const DRAW_START = 2;
 const CHART_H = 250;
 const PAD = 34;
 const TILE_TOP_H = 176;
@@ -78,10 +80,12 @@ export const glassGraphState = (frame: number, p: GlassGraphProps) => {
   const land = glassGraphLand(p);
   const exitAt = land + p.holdFrames;
   const card = cardPresence(frame, p.inFrames, exitAt, p.exitFrames);
-  const draw = progress(frame, p.inFrames - 3, p.drawFrames + 3, intentCurves.glide);
+  // Fast first (brake), so the line leaves its first point at once and slows into the last one on the land.
+  const span = land - DRAW_START;
+  const draw = progress(frame, DRAW_START, span, intentCurves.brake);
   const bars = p.values.map((_, i) => {
     const n = p.values.length;
-    const start = p.inFrames - 3 + ((p.drawFrames + 3 - 10) * i) / Math.max(1, n - 1);
+    const start = DRAW_START + ((span - 10) * i) / Math.max(1, n - 1);
     return progress(frame, start, 10, intentCurves.settle);
   });
   const tiles = p.tiles.map((_, i) =>
@@ -89,7 +93,9 @@ export const glassGraphState = (frame: number, p: GlassGraphProps) => {
   );
   // The landed point breathes: a ring grows and fades on a fixed period; the numbers never move.
   const pulse = frame >= land ? ((frame - land) % PULSE_PERIOD) / PULSE_PERIOD : -1;
-  return { ...card, draw, bars, tiles, pulse };
+  // The headline value counts up with the draw and lands exactly on the land frame.
+  const count = frame >= land ? 1 : draw;
+  return { ...card, draw, bars, tiles, pulse, count };
 };
 
 export const glassGraphCues = (p: GlassGraphProps): Cue[] =>
@@ -105,7 +111,7 @@ export const glassGraphCues = (p: GlassGraphProps): Cue[] =>
         { frame: glassGraphLand(p), kind: "land", weight: "hero", sfx: "pop", label: "last tile lands" },
       ]
     : [
-        { frame: p.inFrames - 3, kind: "reveal", weight: "support", sfx: "whoosh", label: "chart starts drawing" },
+        { frame: DRAW_START, kind: "reveal", weight: "support", sfx: "whoosh", label: "chart starts drawing" },
         { frame: glassGraphLand(p), kind: "land", weight: "hero", sfx: "pop", label: "last point lands" },
       ];
 
@@ -214,6 +220,25 @@ const Chart: React.FC<{
   );
 };
 
+/**
+ * A figure string ("2,480", "$1.2K", "64%") at `t` of its count from zero, keeping its prefix, suffix, decimals and
+ * thousands separator; a string without a number is returned as is.
+ */
+export const countedValue = (value: string, t: number): string => {
+  const match = /^([^\d]*)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
+  if (!match) return value;
+  const [, prefix, number, suffix] = match as unknown as [string, string, string, string];
+  const decimals = number.includes(".") ? number.split(".")[1]!.length : 0;
+  const grouped = number.includes(",");
+  const target = Number(number.replaceAll(",", ""));
+  if (!Number.isFinite(target)) return value;
+  const k = Math.min(1, Math.max(0, t));
+  const shown = k >= 1 ? target : Math.floor(target * k * 10 ** decimals) / 10 ** decimals;
+  const [whole, fraction] = shown.toFixed(decimals).split(".") as [string, string | undefined];
+  const body = grouped ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : whole;
+  return `${prefix}${body}${fraction !== undefined ? `.${fraction}` : ""}${suffix}`;
+};
+
 const Chip: React.FC<{ text: string; colour: string; size: number; unit: number }> = ({ text, colour, size, unit }) => (
   <div
     style={{
@@ -241,7 +266,7 @@ export const GlassGraph: React.FC<GlassGraphProps> = (p) => {
   const tileW = (c.w - TILE_GAP) / 2;
   const titleFit = useFittedLinesFontSize({
     lines: p.variant === "bento" ? p.tiles.map((t) => t.label.toUpperCase()) : [p.title],
-    withinWidth: (p.variant === "bento" ? (tileW - 56) * 0.58 : c.w * 0.62) * unit,
+    withinWidth: (p.variant === "bento" ? (tileW - 56) * 0.58 : c.w * 0.66) * unit,
     fontFamily: primaryFont,
     fontWeight: 700,
     letterSpacing: p.variant === "bento" ? "0.06em" : undefined,
@@ -330,7 +355,7 @@ export const GlassGraph: React.FC<GlassGraphProps> = (p) => {
       </AbsoluteFill>
     );
   }
-  const titleSize = Math.min(titleFit, 30 * unit);
+  const titleSize = Math.min(titleFit, 40 * unit);
   const valueSize = Math.min(valueFit, 72 * unit);
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
@@ -371,12 +396,12 @@ export const GlassGraph: React.FC<GlassGraphProps> = (p) => {
                 whiteSpace: "pre",
               }}
             >
-              {p.value}
+              {countedValue(p.value, s.count)}
             </div>
           </div>
           {p.delta ? (
             <div style={{ marginBottom: 6 * unit }}>
-              <Chip text={p.delta} colour={p.accent} size={32 * unit} unit={unit} />
+              <Chip text={p.delta} colour={p.accent} size={0.04 * 1080 * unit} unit={unit} />
             </div>
           ) : null}
         </div>

@@ -29,7 +29,6 @@ export const waveTrimSchema = z.object({
   ...cardTimingSchema,
   holdFrames: z.number().int().min(20).max(450).default(34),
   ...cardColourSchema,
-  accent: z.string().default("#FFD23F"),
 });
 export type WaveTrimProps = z.infer<typeof waveTrimSchema>;
 export const waveTrimDefaults = waveTrimSchema.parse({});

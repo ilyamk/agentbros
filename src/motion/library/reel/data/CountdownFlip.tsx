@@ -20,16 +20,21 @@ export const countdownFlipSchema = z.object({
   flipFrames: z.number().int().min(10).max(90).default(30),
   /** Seeds each digit's lag and laps; the same seed gives the same schedule. */
   seed: z.string().default("countdown-flip"),
-  /** Leading zeros show as blank flaps, as on a departure board ("30", not "030"). */
+  /**
+   * Leading zeros show as blank flaps, as on a departure board, and after the lock those blank flaps fold away so the
+   * number re-centres ("30", not "030" or "30" beside an empty flap).
+   */
   blankZeros: z.boolean().default(true),
   /** Share of the frame width the row of flaps spans. */
   widthShare: z.number().min(0.3).max(0.74).default(0.62),
   anchorX: z.number().min(0).max(1080).default(540),
   anchorY: z.number().min(0).max(1920).default(1240),
   ...cardTimingSchema,
+  /** Frames the locked number holds (after the blank flaps fold away) before the exit. */
+  holdFrames: z.number().int().min(20).max(450).default(48),
   flap: z.string().default("#1A1C21"),
   digit: z.string().default("#F4F3EE"),
-  accent: z.string().default("#FFC94A"),
+  accent: z.string().default("#F2C14E"),
   text: z.string().default("#F5F6F2"),
   /** Paints behind the flaps in previews; an overlay sets "transparent" so the footage shows. */
   ground: z.string().default("#5b6a78"),
@@ -42,6 +47,9 @@ export const countdownFlipFrames = (p: CountdownFlipProps) => countdownFlipHit(p
 
 export const countdownColumns = (p: CountdownFlipProps) => Math.max(String(p.from).length, String(p.to).length);
 const digitsOf = (value: number, columns: number) => String(value).padStart(columns, "0").split("").map(Number);
+
+/** Frames a blank flap takes to fold away after the lock. */
+export const FOLD_FRAMES = 8;
 
 /** Frames the last flap takes to fall at the slowest point; the fastest flaps fall within a frame. */
 const FLAP_TAIL = 3;
@@ -92,9 +100,13 @@ export const countdownFlipState = (frame: number, p: CountdownFlipProps) => {
       phase: done ? 0 : phase,
     };
   });
+  // After the lock, a column that ends blank folds away (width to 0) so the digits re-centre on the anchor.
+  const folds = columns.map((c) =>
+    c.current < 0 && frame >= hit ? progress(frame, hit, FOLD_FRAMES, intentCurves.brake) : 0,
+  );
   const label = progress(frame, hit - 4, 10, intentCurves.brake);
   const thud = frame >= hit ? Math.max(0, 1 - (frame - hit) / 6) : 0;
-  return { ...cardPresence(frame, p.inFrames, hit + p.holdFrames, p.exitFrames), columns, label, thud };
+  return { ...cardPresence(frame, p.inFrames, hit + p.holdFrames, p.exitFrames), columns, folds, label, thud };
 };
 
 export const countdownFlipCues = (p: CountdownFlipProps): Cue[] => [
@@ -202,66 +214,82 @@ export const CountdownFlip: React.FC<CountdownFlipProps> = (p) => {
         }}
       >
         {labelFit === null ? null : (
-          <div style={{ display: "flex", gap: g.gap * unit }}>
+          <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
             {s.columns.map((c, i) => {
               const falling = c.phase > 0;
               const firstHalf = c.phase < 0.5;
               const angle = firstHalf ? -180 * c.phase : 180 * (1 - c.phase);
+              const keep = 1 - (s.folds[i] ?? 0);
+              // The gap before a column closes when either side of it folds.
+              const gapBefore = i === 0 ? 0 : g.gap * Math.min(keep, 1 - (s.folds[i - 1] ?? 0));
+              if (keep <= 0) return null;
               return (
                 <div
                   key={i}
                   style={{
-                    position: "relative",
-                    width: w,
+                    width: w * keep,
                     height: h,
-                    perspective: h * 4,
-                    borderRadius: w * 0.09,
-                    boxShadow: `0 ${16 * unit}px ${40 * unit}px rgba(0,0,0,0.38)`,
+                    marginLeft: gapBefore * unit,
+                    flexShrink: 0,
+                    opacity: keep,
                   }}
                 >
-                  {/* Behind: the coming digit's top, the current digit's bottom. */}
-                  <Half d={falling ? c.next : c.current} half="top" w={w} h={h} p={p} />
-                  <Half d={c.current} half="bottom" w={w} h={h} p={p} />
-                  {falling ? (
-                    firstHalf ? (
-                      <Half
-                        d={c.current}
-                        half="top"
-                        w={w}
-                        h={h}
-                        p={p}
-                        style={{
-                          transformOrigin: "50% 100%",
-                          transform: `rotateX(${angle}deg)`,
-                          filter: `brightness(${1 - c.phase * 0.6})`,
-                        }}
-                      />
-                    ) : (
-                      <Half
-                        d={c.next}
-                        half="bottom"
-                        w={w}
-                        h={h}
-                        p={p}
-                        style={{
-                          transformOrigin: "50% 0%",
-                          transform: `rotateX(${angle}deg)`,
-                          filter: `brightness(${0.7 + (c.phase - 0.5) * 0.6})`,
-                        }}
-                      />
-                    )
-                  ) : null}
-                  {/* The hinge line. */}
                   <div
                     style={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      top: h / 2 - 1.5 * unit,
-                      height: 3 * unit,
-                      background: "rgba(0,0,0,0.65)",
+                      position: "relative",
+                      width: w,
+                      height: h,
+                      perspective: h * 4,
+                      borderRadius: w * 0.09,
+                      boxShadow: `0 ${16 * unit}px ${40 * unit}px rgba(0,0,0,0.38)`,
+                      transform: keep < 1 ? `scaleX(${keep})` : undefined,
+                      transformOrigin: "0 50%",
                     }}
-                  />
+                  >
+                    {/* Behind: the coming digit's top, the current digit's bottom. */}
+                    <Half d={falling ? c.next : c.current} half="top" w={w} h={h} p={p} />
+                    <Half d={c.current} half="bottom" w={w} h={h} p={p} />
+                    {falling ? (
+                      firstHalf ? (
+                        <Half
+                          d={c.current}
+                          half="top"
+                          w={w}
+                          h={h}
+                          p={p}
+                          style={{
+                            transformOrigin: "50% 100%",
+                            transform: `rotateX(${angle}deg)`,
+                            filter: `brightness(${1 - c.phase * 0.6})`,
+                          }}
+                        />
+                      ) : (
+                        <Half
+                          d={c.next}
+                          half="bottom"
+                          w={w}
+                          h={h}
+                          p={p}
+                          style={{
+                            transformOrigin: "50% 0%",
+                            transform: `rotateX(${angle}deg)`,
+                            filter: `brightness(${0.7 + (c.phase - 0.5) * 0.6})`,
+                          }}
+                        />
+                      )
+                    ) : null}
+                    {/* The hinge line. */}
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        right: 0,
+                        top: h / 2 - 1.5 * unit,
+                        height: 3 * unit,
+                        background: "rgba(0,0,0,0.65)",
+                      }}
+                    />
+                  </div>
                 </div>
               );
             })}

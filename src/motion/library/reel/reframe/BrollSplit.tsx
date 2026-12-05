@@ -25,7 +25,7 @@ const splitShape = {
   /** The picture's share of the frame height. */
   split: z.number().min(0.35).max(0.65).default(0.5),
   /** A thin line of ground between the halves, as a share of the frame height. */
-  gutter: z.number().min(0).max(0.02).default(0.004),
+  gutter: z.number().min(0).max(0.02).default(0.012),
   inFrames: z.number().int().min(4).max(30).default(9),
   holdFrames: z.number().int().min(0).max(450).default(66),
   exitFrames: z.number().int().min(0).max(30).default(9),
@@ -35,9 +35,9 @@ export const reBrollSplitSchema = z.object({
   ...splitShape,
   groundColor: z.string().default(REFRAME_PALETTE.cream),
   /** Zoom about the face inside its half. */
-  pictureZoom: z.number().min(1).max(1.5).default(1.1),
+  pictureZoom: z.number().min(1).max(1.5).default(1),
   originX: Unit.default(0.5),
-  originY: Unit.default(0.36),
+  originY: Unit.default(0.4),
 });
 export type ReBrollSplitProps = z.infer<typeof reBrollSplitSchema>;
 export const reBrollSplitDefaults = reBrollSplitSchema.parse({});
@@ -93,7 +93,7 @@ export const reBrollSplitPanelSchema = z.object({
   tint: z.string().default(REFRAME_PALETTE.sand),
   stripe: z.string().default(REFRAME_PALETTE.camel),
   /** A small label in the panel's corner (inside the safe zone); empty for none. */
-  label: z.string().max(24).default("B-ROLL"),
+  label: z.string().max(24).default(""),
   labelInk: z.string().default(REFRAME_PALETTE.cream),
   labelChip: z.string().default(REFRAME_PALETTE.navy),
   /** A slow push on the panel's content over the block, as a share of its size. */
@@ -160,7 +160,7 @@ export const ReBrollSplitPanel: React.FC<ReBrollSplitPanelProps> = (p) => {
   const scale = 1 + p.push * progress(frame, 0, Math.max(1, durationInFrames), intentCurves.glide);
   const fullH = full.h * height;
   const label = brollLabelBox(p);
-  const labelSize = Math.round(width * 0.026);
+  const labelSize = Math.round(width * 0.04);
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
       <div

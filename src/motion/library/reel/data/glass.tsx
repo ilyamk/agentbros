@@ -3,8 +3,8 @@ import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 
 /**
- * Shared look and timing of family G's front cards: a dark frosted card that reads over a bright window, its
- * entrance (rise, settle) and its exit (a quick fade). Pure helpers; tests import them through the block files.
+ * Shared look and timing of family G's front cards: a solid near-black card (no frosted blur, which goes muddy over
+ * warm clothes) that reads over a bright window, its entrance (rise, settle) and its exit (a quick fade). Pure helpers; tests import them through the block files.
  */
 
 /** Timing props every data card takes, in frames. */
@@ -16,11 +16,12 @@ export const cardTimingSchema = {
 
 /** Card colours: the tint keeps light text legible over a bright window; the accent carries the point. */
 export const cardColourSchema = {
-  accent: z.string().default("#7CF0B4"),
+  /** One warm gold for the family (wave-trim and countdown-flip use the same family); it picks up the footage's gold. */
+  accent: z.string().default("#F2C14E"),
   text: z.string().default("#F5F6F2"),
   muted: z.string().default("#A9AFB8"),
-  /** Glass tint, `rgba`; darker reads better over bright footage. */
-  tint: z.string().default("rgba(14,16,20,0.6)"),
+  /** Card fill, `rgba`: a near-black, neutral plane that stays dark and unbrown over the blazer and the window. */
+  tint: z.string().default("rgba(20,18,16,0.86)"),
   /** Paints behind the card in previews; an overlay sets "transparent" so the footage shows. */
   ground: z.string().default("#5b6a78"),
 };
@@ -37,7 +38,9 @@ export const cardPresence = (
     return { opacity: 1 - out, lift: -14 * out, scale: 1 - 0.03 * out };
   }
   const t = progress(frame, 0, inFrames, intentCurves.settle);
-  const o = progress(frame, 0, Math.max(2, Math.round(inFrames * 0.6)), intentCurves.brake);
+  // An even fade over the first 6 frames, while the card rises, so the lift shows instead of a card that is all there
+  // on its second frame (a front-loaded curve was).
+  const o = progress(frame, 0, Math.min(6, inFrames), "linear");
   return { opacity: o, lift: 46 * (1 - t), scale: 0.94 + 0.06 * t };
 };
 
@@ -49,7 +52,7 @@ export const centredBox = (anchorX: number, anchorY: number, widthPx: number, he
   h: heightPx / 1920,
 });
 
-/** The dark frosted card, positioned by its centre in output pixels (scaled by `unit`). */
+/** The dark card, positioned by its centre in output pixels (scaled by `unit`). */
 export const GlassCard: React.FC<{
   centreX: number;
   centreY: number;
@@ -72,9 +75,7 @@ export const GlassCard: React.FC<{
       boxSizing: "border-box",
       padding: padding * unit,
       borderRadius: radius * unit,
-      background: `linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0) 42%), ${tint}`,
-      backdropFilter: `blur(${22 * unit}px) saturate(1.35)`,
-      WebkitBackdropFilter: `blur(${22 * unit}px) saturate(1.35)`,
+      background: tint,
       border: `${1.5 * unit}px solid rgba(255,255,255,0.16)`,
       boxShadow: `0 ${26 * unit}px ${70 * unit}px rgba(0,0,0,0.32), inset 0 ${1.5 * unit}px 0 rgba(255,255,255,0.14)`,
       opacity: presence.opacity,

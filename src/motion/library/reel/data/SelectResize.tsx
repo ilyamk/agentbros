@@ -9,7 +9,8 @@ import { cardPresence, cardTimingSchema, centredBox } from "./glass";
 
 /**
  * A value inside a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags the box
- * larger, and the value inside becomes the new one at the new size, with a W×H readout ticking under it. For a
+ * larger, and the value inside rolls from the old figure to the new one as the box grows (a compact number, "1.2K" to
+ * "48K", counts through the drag; other text crossfades over it), with a W×H readout ticking under it. For a
  * before-and-after figure ("from 1.2K to 48K") or a number made to matter. The plan gives the figures' source.
  */
 export const selectResizeSchema = z.object({
@@ -51,14 +52,47 @@ const CHIP_H = 52;
 const GAP = 22;
 const totalHeight = (p: SelectResizeProps) => LABEL_H + GAP + finalBox(p).h + GAP + CHIP_H;
 
+const COMPACT: Record<string, number> = { "": 1, K: 1e3, k: 1e3, M: 1e6, B: 1e9 };
+
+/** A compact figure ("1.2K", "$48K", "12%") as its prefix, value and unit suffix; null when it is not one. */
+const parseFigure = (text: string) => {
+  const match = /^([^\d]*)(\d+(?:\.\d+)?)([kKMB]?)(\D*)$/.exec(text.trim());
+  if (!match) return null;
+  const [, prefix, number, scale, rest] = match as unknown as [string, string, string, string, string];
+  return { prefix, value: Number(number) * COMPACT[scale]!, rest, decimals: number.split(".")[1]?.length ?? 0 };
+};
+
+/** A value in the compact style of the figures: K, M or B with one decimal under 10 of the unit. */
+const formatCompact = (value: number, prefix: string, rest: string, plainDecimals: number) => {
+  const unit = value >= 1e9 ? "B" : value >= 1e6 ? "M" : value >= 1e3 ? "K" : "";
+  const shown = value / COMPACT[unit]!;
+  const decimals = unit ? (shown < 10 ? 1 : 0) : plainDecimals;
+  return `${prefix}${shown.toFixed(decimals).replace(/\.0$/, "")}${unit}${rest}`;
+};
+
+/**
+ * The figure shown at `t` (0..1) of the drag: exactly `from` at 0 and `to` at 1, counting between them in between when
+ * both are numbers with the same prefix and suffix (geometric, so 1.2K to 48K reads evenly); null when they are not.
+ */
+export const selectResizeFigure = (p: Pick<SelectResizeProps, "from" | "to">, t: number): string | null => {
+  const a = parseFigure(p.from);
+  const b = parseFigure(p.to);
+  if (!a || !b || a.prefix !== b.prefix || a.rest !== b.rest) return null;
+  if (t <= 0) return p.from;
+  if (t >= 1) return p.to;
+  const value = a.value > 0 && b.value > 0 ? a.value * (b.value / a.value) ** t : a.value + (b.value - a.value) * t;
+  return formatCompact(value, a.prefix, a.rest, Math.max(a.decimals, b.decimals));
+};
+
 export const selectResizeState = (frame: number, p: SelectResizeProps) => {
   const land = selectResizeLand(p);
   const grab = p.inFrames + p.lookFrames;
   const t = progress(frame, grab, p.resizeFrames, intentCurves.brake);
   const fb = finalBox(p);
   const k = p.startScale + (1 - p.startScale) * t;
-  // The new value takes over in the drag's first half, while the box is still growing.
-  const swap = progress(frame, grab + 1, Math.max(3, Math.round(p.resizeFrames * 0.35)), intentCurves.snap);
+  // The value follows the drag: a figure counts on the box's own curve; other text crossfades over the drag.
+  const figure = selectResizeFigure(p, t);
+  const swap = figure === null ? t : t >= 1 ? 1 : 0;
   const draw = progress(frame, 0, p.inFrames, intentCurves.brake);
   const pointer =
     frame < grab - 6
@@ -69,6 +103,7 @@ export const selectResizeState = (frame: number, p: SelectResizeProps) => {
     boxW: fb.w * k,
     boxH: fb.h * k,
     swap,
+    figure,
     draw,
     pointer,
     dims: `${Math.round(fb.w * k)} × ${Math.round(fb.h * k)}`,
@@ -103,7 +138,8 @@ export const SelectResize: React.FC<SelectResizeProps> = (p) => {
   const fb = finalBox(p);
   // One size for both values at the final box, scaled with the box while it grows: nothing jumps on the swap.
   const fitted = useFittedLinesFontSize({
-    lines: [p.from, p.to],
+    // The in-between figures too, so none is wider than the box while it counts.
+    lines: [p.from, p.to, ...[0.25, 0.5, 0.75].map((t) => selectResizeFigure(p, t) ?? p.to)],
     withinWidth: fb.w * 0.8 * unit,
     fontFamily: primaryFont,
     fontWeight: 800,
@@ -200,12 +236,18 @@ export const SelectResize: React.FC<SelectResizeProps> = (p) => {
             color: p.text,
           }}
         >
-          <div style={{ ...valueStyle, opacity: 1 - s.swap, transform: `translateY(${-s.swap * 10 * unit}px)` }}>
-            {p.from}
-          </div>
-          <div style={{ ...valueStyle, opacity: s.swap, transform: `translateY(${(1 - s.swap) * 10 * unit}px)` }}>
-            {p.to}
-          </div>
+          {s.figure !== null ? (
+            <div style={valueStyle}>{s.figure}</div>
+          ) : (
+            <>
+              <div style={{ ...valueStyle, opacity: 1 - s.swap, transform: `translateY(${-s.swap * 10 * unit}px)` }}>
+                {p.from}
+              </div>
+              <div style={{ ...valueStyle, opacity: s.swap, transform: `translateY(${(1 - s.swap) * 10 * unit}px)` }}>
+                {p.to}
+              </div>
+            </>
+          )}
         </div>
         <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1} aria-hidden>
           <rect

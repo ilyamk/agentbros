@@ -48,10 +48,10 @@ export const items: LibraryItem[] = [
     category: "data",
     title: "Glass graph card (or bento stat tiles)",
     description:
-      'A dark frosted-glass card with a title, the headline value and a line or bar chart that draws on, its last point pulsing once it lands; `variant: "bento"` lays two or three small stat tiles in a grid that pop in one after another. For a number or a comparison beside the speaker; the plan gives every figure a source.',
+      'A solid near-black card with a title, the headline value counting up as a gold line or bar chart draws on, its last point pulsing once it lands; `variant: "bento"` lays two or three small stat tiles in a grid that pop in one after another. For a number or a comparison beside the speaker; the plan gives every figure a source.',
     tags: [
       "glass",
-      "frosted",
+      "dark card",
       "chart",
       "line chart",
       "bar chart",
@@ -101,7 +101,7 @@ export const items: LibraryItem[] = [
     category: "data",
     title: "Selection box resizes to a new value",
     description:
-      "A value sits in a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags it larger while the value becomes the new one, a W×H readout ticking under it. For a before-and-after figure or a number made to matter; the plan gives both figures a source.",
+      "A value sits in a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags it larger while the value counts from the old figure to the new one with the drag, a W×H readout ticking under it. For a before-and-after figure or a number made to matter; the plan gives both figures a source.",
     tags: [
       "selection",
       "resize",
@@ -150,7 +150,7 @@ export const items: LibraryItem[] = [
     category: "data",
     title: "Split-flap countdown",
     description:
-      "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit with a label pill under them. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
+      "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit; a blank leading flap then folds away so the number re-centres, a label pill under it. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
     tags: ["split flap", "flip", "countdown", "departure board", "digits", "number", "hook", "reel", "footage", "data"],
     component: CountdownFlip,
     schema: countdownFlipSchema,
@@ -236,7 +236,7 @@ export const items: LibraryItem[] = [
     category: "data",
     title: "Stat odometer on a glass card",
     description:
-      "One big number rolls up on odometer reels in a dark frosted card, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
+      "One big number rolls up on odometer reels in a solid dark card, its unreached digits waiting as ghost zeros so the number fills the card from the start, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
     tags: ["odometer", "stat", "number", "count up", "roll", "delta", "glass", "card", "reel", "footage", "data"],
     component: StatOdometer,
     schema: statOdometerSchema,

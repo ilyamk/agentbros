@@ -55,13 +55,12 @@
   "weaknesses": [
     "The showcase sheets' late frame falls in each card's exit fade, so the held result shows only in the middle frame; the mp4s show the full hold.",
     "Every card sits on the chest below the face by its default anchor (x 540, y about 1230-1260) and meets the caption band, so it is registered with yieldCaptions \"hide\"; a plan that keeps captions must anchor it higher or beside the face.",
-    "The glass tint takes on the colour of what is behind it (beige over the blazer in the showcase); legibility holds, but over very saturated footage raise `tint` opacity.",
+    "Every card is centred on x 540 by default; a plan that wants it beside the face must move anchorX.",
     "data-glass-graph's bento variant and bars kind are not in the generated preview (defaults are the line chart); checked by stills only.",
     "data-wave-trim's waveform is seeded decoration, not the clip's real audio.",
-    "Value strings in glass-graph, select-resize and bento tiles are free text: the block cannot check them against the plan's source."
+    "Value strings in glass-graph, select-resize and bento tiles are free text: the block cannot check them against the plan's source. glass-graph counts up only a plain figure (\"2,480\", \"$1.2\"); select-resize counts only between compact figures with the same prefix and suffix (\"1.2K\" to \"48K\") and crossfades over the drag otherwise; bento tile values do not count."
   ],
   "requests": [
-    "Beat kind: the brief gave data-wave-trim the beat \"example\", which BeatKindSchema lacks; it is registered with [\"product-demo\", \"explanation\"]. Add \"example\" to BeatKindSchema (src/types/fx-plan.ts) if wanted, then prepend it.",
     "src/lib/fx/grammar.ts: remove the five data-* ids from PLANNED_BLOCKS (tests/fx-grammar.test.ts fails on it) and regenerate the skill's effects catalogue with pnpm fx:grammar --write-doc (the second fx-grammar failure).",
     "contrib/protected.json and .github/CODEOWNERS: protect src/motion/library/reel/data/ and tests/reel-data.test.ts (tests/workflows.test.ts names them as unprotected).",
     "credits/: write the five credit entries above.",

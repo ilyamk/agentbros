@@ -3,21 +3,24 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { primaryFont } from "../../../../lib/fonts";
 import { cyrillicCondensedFont } from "../../../../lib/fonts-cyrillic";
-import { useFittedLinesFontSize } from "../../../text";
+import { useFittedFontSize, useFittedLinesFontSize } from "../../../text";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import { REFRAME_PALETTE, SAFE, type Box } from "./reframe-math";
 
 /**
- * `re-cover-star`: a magazine cover made of the picture itself. A huge invented masthead ("REEL") drops in letter by
+ * `re-cover-star`: a magazine cover made of the picture itself. A huge invented masthead ("CREATOR") drops in letter by
  * letter at the top of the frame on the `behind-subject` layer, so the speaker's head stands in front of it as on a
  * cover; `re-cover-star-lines`, the front half, sets cover lines low beside the body and a round sticker, clear of the
  * face. Generic: no real magazine's name, logo or layout.
  */
 
 export const reCoverStarSchema = z.object({
-  /** The masthead: one short invented word. */
-  text: z.string().min(1).max(10).default("REEL"),
+  /**
+   * The masthead: one invented word. Six to eight letters read best: a centred head covers the middle two, the outer
+   * letters carry the word, as on a real cover (a four-letter word loses half of itself behind the hair).
+   */
+  text: z.string().min(1).max(10).default("CREATOR"),
   color: z.string().default(REFRAME_PALETTE.accent),
   /** The masthead's band, as shares of the frame height: from the safe zone's top. */
   top: z.number().min(0.1).max(0.3).default(SAFE.top),
@@ -210,16 +213,25 @@ export const ReCoverStarLines: React.FC<ReCoverStarLinesProps> = (p) => {
     fontFamily: cyrillicCondensedFont,
     fontWeight: 900,
   });
+  // The sub stays one line: fitted to the block's width, at most 1.05 of the chip's size.
+  const subFit = useFittedFontSize({
+    text: p.sub || " ",
+    withinWidth: p.widthShare * width,
+    fontFamily: primaryFont,
+    fontWeight: 600,
+  });
   const state = reCoverStarLinesState(frame, p);
-  if (fitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
+  if (fitted === null || subFit === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
   const blockH = (p.bottom - p.top) * height;
-  const small = Math.round(width * 0.028);
-  const size = Math.min(fitted, (blockH - small * 5) / (lines.length * 0.95));
+  // The chip and the sub keep a 0.04-width floor (43 px at 1080) so they read at half size.
+  const small = Math.round(width * 0.04);
+  // Room for the chip (about 1.7 small with its padding), the sub (1.3 small) and three gaps; the line takes the rest.
+  const size = Math.min(fitted, (blockH - small * 4.3) / (lines.length * 0.95));
   const sticker = coverStickerBox(p);
   const stickerD = sticker.w * width;
   const shadow = `0 ${width * 0.002}px ${width * 0.012}px rgba(242,234,219,0.55)`;
   const masked = (t: number, children: React.ReactNode, key: string | number) => (
-    <div key={key} style={{ overflow: "hidden" }}>
+    <div key={key} style={{ overflow: "hidden", flexShrink: 0 }}>
       <div style={{ transform: `translateY(${(1 - t) * 105}%)` }}>{children}</div>
     </div>
   );
@@ -288,8 +300,9 @@ export const ReCoverStarLines: React.FC<ReCoverStarLinesProps> = (p) => {
                   style={{
                     fontFamily: primaryFont,
                     fontWeight: 600,
-                    fontSize: small * 1.05,
+                    fontSize: Math.min(small * 1.05, subFit),
                     color: p.ink,
+                    whiteSpace: "nowrap",
                     textShadow: shadow,
                   }}
                 >
