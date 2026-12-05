@@ -133,7 +133,9 @@ export const PastelWord: React.FC<PastelWordProps> = (p) => {
           // A tight deep outline first (the letter's edge on a pale wall), then the soft shadow.
           filter: [
             `drop-shadow(0 0 ${Math.max(1.5, size * 0.012)}px ${p.edge})`,
-            p.shade > 0 ? `drop-shadow(0 ${size * 0.03}px ${size * 0.07}px rgba(30,20,40,${(0.9 * p.shade).toFixed(3)}))` : "",
+            p.shade > 0
+              ? `drop-shadow(0 ${size * 0.03}px ${size * 0.07}px rgba(30,20,40,${(0.9 * p.shade).toFixed(3)}))`
+              : "",
           ]
             .filter(Boolean)
             .join(" "),

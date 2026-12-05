@@ -88,7 +88,13 @@ export const theBillState = (frame: number, p: TheBillProps): { out: number; pri
 };
 
 export const theBillCues = (p: TheBillProps): Cue[] => [
-  { frame: feedAt(p, 0) + p.feedFrames, kind: "reveal", weight: "support", sfx: "tick", label: "receipt starts printing" },
+  {
+    frame: feedAt(p, 0) + p.feedFrames,
+    kind: "reveal",
+    weight: "support",
+    sfx: "tick",
+    label: "receipt starts printing",
+  },
   { frame: theBillHit(p), kind: "land", weight: "hero", sfx: "chime", label: "the total prints" },
 ];
 
@@ -118,7 +124,12 @@ export const TheBill: React.FC<TheBillProps> = (p) => {
     // The total prints 12% larger: fit it as if a little longer.
     p.labels ? `${p.totalLabel}  ${p.total}` : `${p.total}0`,
   ].reduce((a, b) => (b.length > a.length ? b : a), "");
-  const fitted = useFittedFontSize({ text: longest.toUpperCase(), withinWidth: inner, fontFamily: primaryFont, fontWeight: 600 });
+  const fitted = useFittedFontSize({
+    text: longest.toUpperCase(),
+    withinWidth: inner,
+    fontFamily: primaryFont,
+    fontWeight: 600,
+  });
   const titleFitted = useFittedFontSize({
     text: p.title.toUpperCase(),
     withinWidth: inner,
@@ -131,7 +142,7 @@ export const TheBill: React.FC<TheBillProps> = (p) => {
   const font = Math.min(fitted, rowH * (p.labels ? 0.5 : 0.62));
   const titleFont = Math.min(font * 1.1, titleFitted);
   const totalH = paperHeight(p) * unit;
-  const slot = (centreY(p.anchorY, p.align, totalH / unit) * unit + totalH / 2);
+  const slot = centreY(p.anchorY, p.align, totalH / unit) * unit + totalH / 2;
   const x = theBillX(p) * unit;
   const shown = s.out * rowH;
   const row = (key: string, label: string, amount: string, bold = false, visible = true) => (

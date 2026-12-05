@@ -242,8 +242,14 @@ test("the head occludes: items cross behind the head during the block, at the sh
     if (id === "behind-lineup" && behindLineupSides(props as never)) {
       // Two stacks beside a close-up head: they rise from below the chin (behind the shoulders) and stand clear of it.
       const rising = stateOf(id, 1, props);
-      assert.ok(rising.some((pose) => pose.opacity > 0.2 && pose.y > head.y + head.w * 0.6), `${id}: rises from below the chin`);
-      assert.ok(stateOf(id, middle, props).every((pose) => Math.abs(pose.x - head.x) > head.w * 0.55), `${id}: beside the head`);
+      assert.ok(
+        rising.some((pose) => pose.opacity > 0.2 && pose.y > head.y + head.w * 0.6),
+        `${id}: rises from below the chin`,
+      );
+      assert.ok(
+        stateOf(id, middle, props).every((pose) => Math.abs(pose.x - head.x) > head.w * 0.55),
+        `${id}: beside the head`,
+      );
       continue;
     }
     assert.ok(stateOf(id, middle, props).some(behindHead), `${id}: something behind the head at the middle frame`);

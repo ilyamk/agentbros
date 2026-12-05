@@ -128,7 +128,10 @@ export const FRAME_BOUNDS: Bounds = { left: 24, top: SAFE.top, right: FRAME.widt
 export const boundsOf = (bounds: "safe" | "frame"): Bounds => (bounds === "frame" ? FRAME_BOUNDS : SAFE);
 /** Whether a centred rectangle (px) reaches past the safe zone: the item bleeds by design. */
 export const pastSafe = (x: number, y: number, w: number, h: number) =>
-  x - w / 2 < SAFE.left - 0.5 || x + w / 2 > SAFE.right + 0.5 || y - h / 2 < SAFE.top - 0.5 || y + h / 2 > SAFE.bottom + 0.5;
+  x - w / 2 < SAFE.left - 0.5 ||
+  x + w / 2 > SAFE.right + 0.5 ||
+  y - h / 2 < SAFE.top - 0.5 ||
+  y + h / 2 > SAFE.bottom + 0.5;
 
 /** Room from `x` to the nearer side of the safe zone, px. */
 export const roomX = (x: number) => Math.max(0, Math.min(x - SAFE.left, SAFE.right - x));

@@ -160,7 +160,8 @@ export const behindLineupState = (frame: number, p: BehindLineupProps): LineupCa
       index,
       depth: rest.depths[index]!,
       x,
-      y: rest.ys[index]! + drop * (1 - rise) + drop * sink - (isChosen ? lift * rest.lift : -lift * rest.h * 0.03) + bob,
+      y:
+        rest.ys[index]! + drop * (1 - rise) + drop * sink - (isChosen ? lift * rest.lift : -lift * rest.h * 0.03) + bob,
       scale: isChosen ? 1 + 0.06 * lift : 1,
       opacity: (frame >= start ? Math.min(1, (frame - start + 1) / 3) : 0) * (1 - sink),
       lift: isChosen ? lift : 0,

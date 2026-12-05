@@ -74,8 +74,7 @@ const spreadColumns = (p: ShortcutRainProps) => {
 };
 /** Keycap side in px at 1080 wide: the prop, or what fits a column beside the head. */
 export const shortcutRainCap = (p: ShortcutRainProps): number => (p.spread ? spreadColumns(p).cap : p.cap);
-const rowsOf = (p: ShortcutRainProps) =>
-  p.spread ? Math.ceil(p.combos.length / 2) : p.combos.length > 3 ? 2 : 1;
+const rowsOf = (p: ShortcutRainProps) => (p.spread ? Math.ceil(p.combos.length / 2) : p.combos.length > 3 ? 2 : 1);
 const shelfHeight = (p: ShortcutRainProps) => rowsOf(p) * shortcutRainCap(p) * 1.25;
 
 /**

@@ -87,7 +87,7 @@ const heroOf = (cues: { frame: number; weight?: string }[]) => {
   return heroes[0]!.frame;
 };
 
-const deterministic = <P,>(state: (frame: number, p: P) => unknown, p: P, frames: number) => {
+const deterministic = <P>(state: (frame: number, p: P) => unknown, p: P, frames: number) => {
   for (let frame = 0; frame <= frames; frame += 1) assert.deepEqual(state(frame, p), state(frame, p));
 };
 
@@ -140,7 +140,11 @@ test("behind-crayon-write: letters fill pass by pass in order, the underline lan
   const mid = crayonWriteState(p.inFrames + Math.floor(p.letterFrames / 2), p);
   assert.ok(mid.letters[0]![0]! > 0 && mid.letters[1]!.every((v) => v === 0));
   assert.equal(heroOf(crayonWriteCues(p)), crayonWriteHit(p));
-  assert.ok(crayonWriteState(crayonWrittenAt(p), p).letters.flat().every((v) => v === 1));
+  assert.ok(
+    crayonWriteState(crayonWrittenAt(p), p)
+      .letters.flat()
+      .every((v) => v === 1),
+  );
   assert.equal(crayonWriteState(crayonWriteHit(p), p).underline, 1);
   assert.equal(crayonWriteState(crayonWriteFrames(p), p).opacity, 0);
   assert.match(passClip([1, 0.5, 0]), /^polygon\(/);
@@ -170,10 +174,14 @@ test("behind-pastel-word: letters start invisible and small, overshoot once, res
   const first = pastelWordState(0, p);
   assert.ok(first.letters.every((l) => l.opacity === 0 && l.scale < 0.5));
   const lastStart = p.inFrames + (first.letters.length - 1) * p.letterStep;
-  const peak = Math.max(...Array.from({ length: p.letterFrames }, (_, k) => pastelWordState(lastStart + k, p).letters.at(-1)!.scale));
+  const peak = Math.max(
+    ...Array.from({ length: p.letterFrames }, (_, k) => pastelWordState(lastStart + k, p).letters.at(-1)!.scale),
+  );
   assert.ok(peak > 1.02 && peak < 1.2, `overshoot ${peak}`);
   assert.equal(heroOf(pastelWordCues(p)), pastelWordHit(p));
-  assert.ok(pastelWordState(pastelWordHit(p), p).letters.every((l) => l.scale === 1 && l.opacity === 1 && l.rise === 0));
+  assert.ok(
+    pastelWordState(pastelWordHit(p), p).letters.every((l) => l.scale === 1 && l.opacity === 1 && l.rise === 0),
+  );
   assert.equal(pastelWordState(pastelWordFrames(p), p).opacity, 0);
   deterministic(pastelWordState, p, pastelWordFrames(p));
 });
@@ -205,7 +213,10 @@ test("behind-headline-wall: rows start off their sides, alternate, brake in by t
   assert.ok(first.rows.every((row) => !row.shown));
   const start = headlineWallState(p.inFrames, p).rows;
   assert.ok(start[0]!.shown && start[0]!.x <= -1000);
-  assert.ok(headlineWallState(p.inFrames + p.rowStep, p).rows[1]!.x >= 1000, "the second row comes from the other side");
+  assert.ok(
+    headlineWallState(p.inFrames + p.rowStep, p).rows[1]!.x >= 1000,
+    "the second row comes from the other side",
+  );
   const hit = headlineWallHit(p);
   assert.equal(heroOf(headlineWallCues(p)), hit);
   const at = headlineWallState(hit, p).rows;

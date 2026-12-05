@@ -167,7 +167,8 @@ export const RedCollage: React.FC<RedCollageProps> = (p) => {
         {glyphs.map((glyph, i) => {
           const scrap = plan[i];
           const pose = s.scraps[i];
-          if (!scrap || !pose) return <span key={i} style={{ display: "inline-block", flexShrink: 0, width: size * 0.4 }} />;
+          if (!scrap || !pose)
+            return <span key={i} style={{ display: "inline-block", flexShrink: 0, width: size * 0.4 }} />;
           const face = faceStyle(FACE_NAMES[scrap.face]!);
           const fill = p.scraps[scrap.colour]!;
           const ink = isLight(fill)

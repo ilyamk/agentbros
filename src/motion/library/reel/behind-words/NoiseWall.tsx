@@ -103,7 +103,6 @@ export const noiseWallCues = (p: NoiseWallProps): Cue[] => [
   { frame: noiseWallHit(p), kind: "hit", weight: "hero", sfx: "impact", label: "one word left" },
 ];
 
-
 /** The noise bleeds off the frame by design (`intendedOverflow`); the box is the final word at rest. */
 export const noiseWallBox = (p: NoiseWallProps) => {
   const h = sizeFor(p) * 0.78;
@@ -174,7 +173,9 @@ export const NoiseWall: React.FC<NoiseWallProps> = (p) => {
               opacity: s.word.opacity,
               transform: `scale(${s.word.scale})`,
               filter:
-                p.shade > 0 ? `drop-shadow(0 ${size * 0.015}px ${size * 0.06}px rgba(0,0,0,${0.5 * p.shade}))` : undefined,
+                p.shade > 0
+                  ? `drop-shadow(0 ${size * 0.015}px ${size * 0.06}px rgba(0,0,0,${0.5 * p.shade}))`
+                  : undefined,
             }}
           >
             {p.spread ? splitGraphemes(shown).map((glyph, i) => <span key={i}>{glyph}</span>) : shown}

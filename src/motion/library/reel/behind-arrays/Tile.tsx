@@ -68,7 +68,8 @@ export const iconSrc = (icon: IconKey, ink: string): string | null => {
 };
 
 /** An item image's URL: a data: or http(s) URL as given, a public/ path through staticFile. */
-export const imageSrc = (src: string): string => (/^(?:data:|https?:)/.test(src) ? src : staticFile(src.replace(/^\/+/, "")));
+export const imageSrc = (src: string): string =>
+  /^(?:data:|https?:)/.test(src) ? src : staticFile(src.replace(/^\/+/, ""));
 
 /** One label size for every tile of an array (the smallest fit), capped and floored so it reads at half size. */
 export const useTileLabelSize = (labels: readonly string[], tileWidth: number, max: number): number | null => {
@@ -146,7 +147,10 @@ export const Tile: React.FC<{
       }}
     >
       {item.src ? (
-        <Img src={imageSrc(item.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+        <Img
+          src={imageSrc(item.src)}
+          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+        />
       ) : src ? (
         <Img src={src} style={{ width: field * 0.56, height: field * 0.56 }} />
       ) : null}

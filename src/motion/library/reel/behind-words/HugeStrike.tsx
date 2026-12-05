@@ -109,9 +109,7 @@ export const HugeStrike: React.FC<HugeStrikeProps> = (p) => {
   const thick = size * p.strikeThickness;
   const barW = width * p.widthShare * 1.12;
   const shade =
-    p.shade > 0
-      ? `drop-shadow(0 ${size * 0.015}px ${size * 0.06}px rgba(0,0,0,${0.5 * p.shade}))`
-      : undefined;
+    p.shade > 0 ? `drop-shadow(0 ${size * 0.015}px ${size * 0.06}px rgba(0,0,0,${0.5 * p.shade}))` : undefined;
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
       <div

@@ -7,7 +7,17 @@ import { splitGraphemes } from "../../../text-split";
 import { intentCurves, progress } from "../../../timing";
 import { brushOutline } from "../../kinetic/line-draw-math";
 import type { Cue } from "../../types";
-import { anchorShape, centredBox, centreY, clamp01, envelopeShape, exitProgress, fitShare, SAFE_WIDTH_SHARE, spreadShape } from "./shared";
+import {
+  anchorShape,
+  centredBox,
+  centreY,
+  clamp01,
+  envelopeShape,
+  exitProgress,
+  fitShare,
+  SAFE_WIDTH_SHARE,
+  spreadShape,
+} from "./shared";
 
 /**
  * A word written letter by letter in crayon behind the speaker: each letter is coloured in by a few horizontal passes,
@@ -158,9 +168,7 @@ export const CrayonWrite: React.FC<CrayonWriteProps> = (p) => {
           height: h,
           opacity: s.opacity,
           filter:
-            p.shade > 0
-              ? `drop-shadow(0 ${size * 0.02}px ${size * 0.05}px rgba(0,0,0,${0.55 * p.shade}))`
-              : undefined,
+            p.shade > 0 ? `drop-shadow(0 ${size * 0.02}px ${size * 0.05}px rgba(0,0,0,${0.55 * p.shade}))` : undefined,
         }}
       >
         <div style={{ filter: `url(#${filterId})`, width: "100%", height: "100%" }}>

@@ -179,7 +179,14 @@ const Phone: React.FC<{
         {src ? (
           <Img
             src={imageSrc(src)}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "top",
+            }}
           />
         ) : null}
         <div

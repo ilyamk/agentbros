@@ -128,7 +128,9 @@ export const LedSign: React.FC<LedSignProps> = (p) => {
               boxShadow: `0 ${pitch * 0.6}px ${pitch * 2.4}px rgba(0,0,0,0.35)`,
             }}
           >
-            <div style={{ position: "absolute", inset: pitch, backgroundColor: p.color, opacity: 0.09, ...dots(pitch) }} />
+            <div
+              style={{ position: "absolute", inset: pitch, backgroundColor: p.color, opacity: 0.09, ...dots(pitch) }}
+            />
           </div>
         ) : null}
         <div
