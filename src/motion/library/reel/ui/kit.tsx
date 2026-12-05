@@ -160,3 +160,45 @@ export const useWrappedText = ({
   }, [key, fontFamily]);
   return state?.key === key ? state.value : null;
 };
+
+/**
+ * The largest size, at most `maxFontSize`, at which every line fits `withinWidth` on one line, or null until the font
+ * is ready (rendering waits). Measured in the DOM with the drawn tracking and optical size: canvas measuring (the
+ * shared `useFittedLinesFontSize`) cannot resolve the `-apple-system` stack or the `opsz` axis.
+ */
+export const useFittedIosLines = ({
+  lines,
+  maxFontSize,
+  withinWidth,
+  fontFamily,
+  fontWeight,
+  letterSpacing,
+  opticalSize,
+}: Omit<WrapRequest, "texts"> & { lines: readonly string[] }): number | null => {
+  const key = `${lines.join("\n")}|${maxFontSize}|${withinWidth}|${fontWeight}|${letterSpacing}|${opticalSize}`;
+  const [state, setState] = useState<{ key: string; size: number } | null>(null);
+  useLayoutEffect(() => {
+    const handle = delayRender(`Fitting "${lines.join(" / ")}"`);
+    let live = true;
+    void document.fonts
+      .load(`${fontWeight} 100px ${primaryFont}`, lines.join(" "))
+      .then(() => {
+        if (!live) return;
+        const style: Partial<CSSStyleDeclaration> = {
+          fontFamily,
+          fontWeight: String(fontWeight),
+          fontSize: "100px",
+          letterSpacing: letterSpacing ?? "normal",
+          fontVariationSettings: opticalSize === undefined ? "normal" : `"opsz" ${opticalSize}`,
+        };
+        const widest = Math.max(1, ...lines.filter(Boolean).map((line) => domWidth(line, style)));
+        setState({ key, size: Math.min(maxFontSize, (100 * withinWidth) / widest) });
+      })
+      .finally(() => continueRender(handle));
+    return () => {
+      live = false;
+      continueRender(handle);
+    };
+  }, [key, fontFamily]);
+  return state?.key === key ? state.size : null;
+};

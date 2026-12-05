@@ -1,11 +1,10 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
-import { useFittedLinesFontSize } from "../../../text";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import { cardPresence } from "../data/glass";
-import { centredBox, IOS_FONT, itemTicks, mixHex, tickSchema, uiTimingSchema } from "./kit";
+import { centredBox, IOS_FONT, itemTicks, mixHex, tickSchema, uiTimingSchema, useFittedIosLines } from "./kit";
 
 /**
  * A replica of an iOS 27 Settings group (reference: iOS Simulator, iPhone 18 Pro, Settings > Camera, light mode,
@@ -155,11 +154,14 @@ export const IosToggles: React.FC<IosTogglesProps> = (p) => {
   const size = pageSize(p);
   const s = iosTogglesState(frame, p);
   const labelRoom = S.pageW - 2 * S.cardInset - S.labelX - S.track.w - S.track.right - 12;
-  const fitted = useFittedLinesFontSize({
+  const fitted = useFittedIosLines({
     lines: p.labels,
+    maxFontSize: S.labelSize * pt,
     withinWidth: labelRoom * pt,
     fontFamily: IOS_FONT,
     fontWeight: 400,
+    letterSpacing: "-0.025em",
+    opticalSize: S.labelSize,
   });
   const fit = fitted === null ? null : { fontSize: Math.min(fitted, S.labelSize * pt) };
   const cardW = S.pageW - 2 * S.cardInset;

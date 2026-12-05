@@ -3,7 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
-import { centredBox, IOS_FONT, uiTimingSchema } from "./kit";
+import { centredBox, IOS_FONT, uiTimingSchema, useFittedIosLines } from "./kit";
 
 /**
  * A replica of iOS 27 Home Screen widgets (reference: iOS Simulator, iPhone 18 Pro, light mode, default wallpaper,
@@ -218,6 +218,26 @@ export const IosWidgets: React.FC<IosWidgetsProps> = (p) => {
   };
   const firstValue = p.rings.findIndex((v) => v !== null);
   const cal = calendarOf(p.calendar);
+  // The day and the note fit the small widget's width: another language or a longer note shrinks, never clips.
+  const calRoom = (W.small - W.calendar.inset - 8) * pt;
+  const dayFit = useFittedIosLines({
+    lines: [cal?.day || " "],
+    maxFontSize: W.calendar.daySize * pt,
+    withinWidth: calRoom,
+    fontFamily: IOS_FONT,
+    fontWeight: 600,
+    opticalSize: W.calendar.daySize,
+  });
+  const noteFit = useFittedIosLines({
+    lines: [cal?.note || " "],
+    maxFontSize: W.calendar.noteSize * pt,
+    withinWidth: calRoom,
+    fontFamily: IOS_FONT,
+    fontWeight: 400,
+    letterSpacing: "-0.02em",
+    opticalSize: W.calendar.noteSize,
+  });
+  const fittedPt = (fitted: number | null, size: number) => (fitted === null ? size : Math.min(size, fitted / pt));
   return (
     <AbsoluteFill style={{ background: ground, fontFamily: IOS_FONT }}>
       <div
@@ -313,9 +333,16 @@ export const IosWidgets: React.FC<IosWidgetsProps> = (p) => {
             >
               {(
                 [
-                  [cal.day, W.calendar.daySize, W.calendar.dayCap, W.colours.day, 600, "0em"],
+                  [cal.day, fittedPt(dayFit, W.calendar.daySize), W.calendar.dayCap, W.colours.day, 600, "0em"],
                   [cal.date, W.calendar.dateSize, W.calendar.dateCap, W.colours.date, 400, "0em"],
-                  [cal.note, W.calendar.noteSize, W.calendar.noteCap, W.colours.note, 400, "-0.02em"],
+                  [
+                    cal.note,
+                    fittedPt(noteFit, W.calendar.noteSize),
+                    W.calendar.noteCap,
+                    W.colours.note,
+                    400,
+                    "-0.02em",
+                  ],
                 ] as const
               ).map(([text, size, cap, colour, weight, spacing]) => (
                 <div
