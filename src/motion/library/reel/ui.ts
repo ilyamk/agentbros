@@ -1,8 +1,272 @@
-import type { LibraryItem } from "../types";
+import { defineItem, type LibraryItem } from "../types";
+import {
+  IosToggles,
+  iosTogglesBox,
+  iosTogglesCues,
+  iosTogglesDefaults,
+  iosTogglesFrames,
+  iosTogglesSchema,
+} from "./ui/IosToggles";
+import {
+  IosWidgets,
+  iosWidgetsBox,
+  iosWidgetsCues,
+  iosWidgetsDefaults,
+  iosWidgetsFrames,
+  iosWidgetsSchema,
+} from "./ui/IosWidgets";
+import {
+  CheckPills,
+  checkPillsBox,
+  checkPillsCues,
+  checkPillsDefaults,
+  checkPillsFrames,
+  checkPillsSchema,
+} from "./ui/CheckPills";
+import { TierList, tierListBox, tierListCues, tierListDefaults, tierListFrames, tierListSchema } from "./ui/TierList";
+import { IMessage, iMessageBox, iMessageCues, iMessageDefaults, iMessageFrames, iMessageSchema } from "./ui/IMessage";
 
 /**
  * Reel FX family F: Pixel-faithful interface replicas from dated reference screenshots: comment, follow tap, messages, toggles, widgets, check pills, tier list.
  * Block files live in ./ui/; register each block here with `defineItem`, never in a category index. Import only
  * block files and shared helpers, never a category `index.ts` (it imports this file) or three.js.
  */
-export const items: LibraryItem[] = [];
+const BASE = "src/motion/library/reel/ui";
+const FRONT =
+  'Timeline overlay on layer below-captions with ground "transparent", anchored below or beside the face; `ticks` from the plan land on the spoken items';
+const REPLICA =
+  'Timeline overlay on layer below-captions with ground "transparent"; a dated replica: the plan gives source {kind: "dated-replica", referencePath, referenceDate}';
+
+export const items: LibraryItem[] = [
+  defineItem({
+    id: "ui-ios-toggles",
+    category: "ui",
+    title: "iOS settings switches flip on",
+    description:
+      "A replica of an iOS 27 Settings group (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): a grey section header over a white grouped card of three to five rows whose green switches flip on one by one on the spoken items. For a list of habits or settings someone turns on, or a before-and-after of a setup.",
+    tags: ["ios", "iphone", "settings", "switch", "toggle", "flip on", "list", "replica", "reel", "footage", "ui"],
+    component: IosToggles,
+    schema: iosTogglesSchema,
+    defaultProps: iosTogglesDefaults,
+    durationInFrames: iosTogglesFrames(iosTogglesDefaults),
+    durationForProps: iosTogglesFrames,
+    formats: ["vertical"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): phone settings toggled on as the speaker lists them (claude-reel-effects family, idea only, no code)",
+      "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Settings > Camera, light mode, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-toggles-2026-12-05.png, git-ignored)",
+    ],
+    importPath: `${BASE}/IosToggles`,
+    usage: `${REPLICA}; \`ticks\` flip the switches on the spoken items`,
+    cues: iosTogglesCues,
+    overlay: {
+      family: "ui",
+      beats: ["list-item", "before-after", "list"],
+      intensity: [2, 5],
+      pairsWith: ["cam-punch"],
+      showcase: {
+        props: { header: "Focus", labels: ["Do Not Disturb", "Silence Notifications", "Grayscale"] },
+        atSec: 1.5,
+        durationSec: iosTogglesFrames(iosTogglesDefaults) / 30,
+      },
+      layers: ["below-captions", "above-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      yieldCaptions: "hide",
+      ui: "dated-replica",
+      ticks: "tickFrames",
+      box: iosTogglesBox(iosTogglesDefaults),
+    },
+    overlayBox: iosTogglesBox,
+  }),
+  defineItem({
+    id: "ui-imessage",
+    category: "ui",
+    title: "iMessage bubbles send one by one",
+    description:
+      'A replica of iOS 27 Messages (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): outgoing blue iMessage bubbles send one after another on the spoken lines under a "Today" timestamp, "Delivered" appearing under the last. Outgoing only: the grey incoming bubble has no reference screenshot yet, so it is not drawn. For a quoted message, a claim someone sent, or a story told in texts.',
+    tags: [
+      "ios",
+      "iphone",
+      "imessage",
+      "messages",
+      "chat",
+      "bubble",
+      "text message",
+      "send",
+      "replica",
+      "reel",
+      "footage",
+      "ui",
+    ],
+    component: IMessage,
+    schema: iMessageSchema,
+    defaultProps: iMessageDefaults,
+    durationInFrames: iMessageFrames(iMessageDefaults),
+    durationForProps: iMessageFrames,
+    formats: ["vertical"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): a text thread appearing beside the speaker (claude-reel-effects family, idea only, no code)",
+      "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Messages, light mode, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/imessage-2026-12-05.png, git-ignored)",
+    ],
+    importPath: `${BASE}/IMessage`,
+    usage: `${REPLICA}; \`ticks\` send each message on its spoken line`,
+    cues: iMessageCues,
+    overlay: {
+      family: "ui",
+      beats: ["quote", "claim", "story-turn", "proof"],
+      intensity: [2, 5],
+      showcase: {
+        props: { messages: ["Are you still editing by hand?", "This took me 10 minutes", "Sending you the link"] },
+        atSec: 1.5,
+        durationSec: iMessageFrames(iMessageDefaults) / 30,
+      },
+      layers: ["below-captions", "above-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      yieldCaptions: "hide",
+      ui: "dated-replica",
+      ticks: "tickFrames",
+      box: iMessageBox(iMessageDefaults),
+    },
+    overlayBox: iMessageBox,
+  }),
+  defineItem({
+    id: "ui-ios-widgets",
+    category: "ui",
+    title: "iOS widget ring fills to a value",
+    description:
+      "A replica of iOS 27 Home Screen widgets (reference screenshot dated 2026-12-05, iPhone 18 Pro simulator, light mode): the medium Batteries widget pops in on a frosted Liquid Glass card, its green ring filling as the percentage counts up, with an optional small Calendar widget under it. The glass is approximated with a blur, tint and rim. For a percentage or progress figure (the plan gives its source) or a phone-feature demo.",
+    tags: [
+      "ios",
+      "iphone",
+      "widget",
+      "home screen",
+      "liquid glass",
+      "frosted",
+      "ring",
+      "progress",
+      "percent",
+      "count up",
+      "calendar",
+      "replica",
+      "reel",
+      "footage",
+      "ui",
+    ],
+    component: IosWidgets,
+    schema: iosWidgetsSchema,
+    defaultProps: iosWidgetsDefaults,
+    durationInFrames: iosWidgetsFrames(iosWidgetsDefaults),
+    durationForProps: iosWidgetsFrames,
+    formats: ["vertical"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): a phone widget popping in beside the speaker (claude-reel-effects family, idea only, no code)",
+      "Reference: iOS Simulator iPhone 18 Pro, iOS 27.0, Home Screen with the Batteries medium widget, light mode, default wallpaper, captured 2026-12-05 (public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-2026-12-05.png, git-ignored)",
+    ],
+    importPath: `${BASE}/IosWidgets`,
+    usage: `${REPLICA}; a number beat also gives the figure's source`,
+    cues: iosWidgetsCues,
+    overlay: {
+      family: "ui",
+      beats: ["number", "product-demo", "proof"],
+      intensity: [2, 5],
+      showcase: {
+        props: { rings: [72, null, null, null] },
+        atSec: 1.5,
+        durationSec: iosWidgetsFrames(iosWidgetsDefaults) / 30,
+      },
+      layers: ["below-captions", "above-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      yieldCaptions: "hide",
+      ui: "dated-replica",
+      box: iosWidgetsBox(iosWidgetsDefaults),
+    },
+    overlayBox: iosWidgetsBox,
+  }),
+  defineItem({
+    id: "ui-check-pills",
+    category: "ui",
+    title: "Check pills tick on spoken items",
+    description:
+      "Generic, unbranded dark frosted pills stack beside the speaker, one per spoken item: each slides in from its side just before its word and its check circle fills and draws a tick on the word. For a short list of tips, steps or wins said aloud, when a full checklist card would be too heavy.",
+    tags: ["check", "pills", "list", "tick", "checklist", "steps", "tips", "stack", "frosted", "reel", "footage", "ui"],
+    component: CheckPills,
+    schema: checkPillsSchema,
+    defaultProps: checkPillsDefaults,
+    durationInFrames: checkPillsFrames(checkPillsDefaults),
+    durationForProps: checkPillsFrames,
+    formats: ["vertical"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): ticked pills stacking beside the face on spoken items (claude-reel-effects family, idea only, no code)",
+      "ui-check-list: the clock-wipe check fill and tick stroke (clockSweep, tickDraw in ui/ui-plan.ts)",
+    ],
+    importPath: `${BASE}/CheckPills`,
+    usage: FRONT,
+    cues: checkPillsCues,
+    overlay: {
+      family: "ui",
+      beats: ["list-item", "list"],
+      intensity: [2, 5],
+      avoidWith: ["ui-check-list"],
+      showcase: {
+        props: { items: ["Write the hook first", "Cut every pause", "Caption everything"] },
+        atSec: 1.5,
+        durationSec: checkPillsFrames(checkPillsDefaults) / 30,
+      },
+      layers: ["below-captions", "above-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      yieldCaptions: "hide",
+      ticks: "tickFrames",
+      box: checkPillsBox(checkPillsDefaults),
+    },
+    overlayBox: checkPillsBox,
+  }),
+  defineItem({
+    id: "ui-tier-list",
+    category: "ui",
+    title: "Tier list: chips drop into S, A, B, C",
+    description:
+      "A generic, unbranded tier list on a dark frosted card: coloured S, A, B and C row labels, and item chips that drop from above into their row one per spoken item, landing with a small overshoot and a tilt that settles. For a ranking said aloud or a comparison of options.",
+    tags: ["tier list", "ranking", "rank", "s tier", "comparison", "chips", "drop", "list", "reel", "footage", "ui"],
+    component: TierList,
+    schema: tierListSchema,
+    defaultProps: tierListDefaults,
+    durationInFrames: tierListFrames(tierListDefaults),
+    durationForProps: tierListFrames,
+    formats: ["vertical"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): a tier list filled while the speaker ranks things (claude-reel-effects family, idea only, no code)",
+      "The tier-list format of internet ranking videos (S to C rows in warm-to-green colours), generic",
+    ],
+    importPath: `${BASE}/TierList`,
+    usage: FRONT,
+    cues: tierListCues,
+    overlay: {
+      family: "ui",
+      beats: ["comparison", "list-item", "list"],
+      intensity: [2, 5],
+      showcase: {
+        props: {
+          title: "Editing habits",
+          items: [
+            { label: "Jump cuts", tier: 0 },
+            { label: "Long intros", tier: 3 },
+            { label: "B-roll", tier: 1 },
+            { label: "Captions", tier: 0 },
+          ],
+        },
+        atSec: 1.5,
+        durationSec: tierListFrames(tierListDefaults) / 30,
+      },
+      layers: ["below-captions", "above-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      yieldCaptions: "hide",
+      ticks: "tickFrames",
+      box: tierListBox(tierListDefaults),
+    },
+    overlayBox: tierListBox,
+  }),
+];
