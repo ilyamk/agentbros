@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "c6ba222efecd4d72020a0d94d6bfe911cc258d48a4b554c5b1207740697e13fe",
+ "sourceHash": "26b2ccf590103df42647fd779e243ca6e9b8dcf936dd24ac4e8d28b906c82761",
  "items": [
   {
    "id": "type-waveform-words",
@@ -8478,7 +8478,7 @@
     "showcase": {
      "props": {
       "text": "Step one",
-      "offsetX": -150,
+      "offsetX": -60,
       "offsetY": 175,
       "rotate": -7
      },
@@ -17573,7 +17573,9 @@
        "Do Not Disturb",
        "Silence Notifications",
        "Grayscale"
-      ]
+      ],
+      "ptScale": 2.2,
+      "page": false
      },
      "atSec": 1.5,
      "durationSec": 3.3333333333333335
@@ -17620,7 +17622,7 @@
    "formats": [
     "vertical"
    ],
-   "durationInFrames": 102,
+   "durationInFrames": 91,
    "importPath": "src/motion/library/reel/ui/IMessage",
    "usage": "Timeline overlay on layer below-captions with ground \"transparent\"; a dated replica: the plan gives source {kind: \"dated-replica\", referencePath, referenceDate}; `ticks` send each message on its spoken line",
    "exports": [
@@ -17683,7 +17685,7 @@
       }
      },
      "firstAt": {
-      "default": 14,
+      "default": 3,
       "type": "integer",
       "minimum": 0,
       "maximum": 120
@@ -17775,7 +17777,7 @@
     "timestamp": "Today 9:41",
     "receipt": "Delivered",
     "panel": true,
-    "firstAt": 14,
+    "firstAt": 3,
     "gap": 16,
     "popFrames": 8,
     "panelWidth": 300,
@@ -17802,19 +17804,19 @@
      "weight": "support"
     },
     {
-     "frame": 18,
+     "frame": 7,
      "kind": "reveal",
      "sfx": "pop",
      "weight": "hero"
     },
     {
-     "frame": 34,
+     "frame": 23,
      "kind": "reveal",
      "sfx": "pop",
      "weight": "support"
     },
     {
-     "frame": 50,
+     "frame": 39,
      "kind": "reveal",
      "sfx": "pop",
      "weight": "support"
@@ -17836,13 +17838,13 @@
     "showcase": {
      "props": {
       "messages": [
-       "Are you still editing by hand?",
+       "Still editing by hand?",
        "This took me 10 minutes",
        "Sending you the link"
       ]
      },
      "atSec": 1.5,
-     "durationSec": 3.4
+     "durationSec": 3.033333333333333
     },
     "layers": [
      "below-captions",
@@ -18134,7 +18136,9 @@
        null,
        null,
        null
-      ]
+      ],
+      "caption": "",
+      "tint": "rgba(28,24,22,0.44)"
      },
      "atSec": 1.5,
      "durationSec": 2.5
@@ -23001,7 +23005,7 @@
    "id": "cam-locked-on",
    "category": "camera",
    "title": "Camera locks onto the face",
-   "description": "The camera eases onto the speaker's face (1.15–1.3, zoom origin on the face so it grows in place) and settles with one small give, the moment `cam-locked-on-brackets` closes four thin corner brackets around it. For introducing oneself, a reveal or the stressed claim; place both on the same word.",
+   "description": "The camera eases onto the speaker's face (1.15–1.3, zoom origin on the face so it grows in place) and lands without a jump (16 frames, soft start, long brake), the moment `cam-locked-on-brackets` closes four thin corner brackets around it. For introducing oneself, a reveal or the stressed claim; place both on the same word.",
    "tags": [
     "lock on",
     "target",
@@ -23018,7 +23022,7 @@
     "square",
     "landscape"
    ],
-   "durationInFrames": 80,
+   "durationInFrames": 82,
    "importPath": "src/motion/library/reel/camera/LockedOn",
    "usage": "Timeline overlay on layer camera, anchor face; pair with cam-locked-on-brackets (same word, same inFrames, zoom = scale). In scene code: camLockedOnAt(frame, props) with cameraCss",
    "exports": [
@@ -23054,7 +23058,7 @@
       "maximum": 1.4
      },
      "inFrames": {
-      "default": 14,
+      "default": 16,
       "type": "integer",
       "minimum": 4,
       "maximum": 30
@@ -23101,7 +23105,7 @@
    },
    "defaultProps": {
     "scale": 1.22,
-    "inFrames": 14,
+    "inFrames": 16,
     "holdFrames": 40,
     "releaseFrames": 10,
     "originX": 0.5,
@@ -23119,7 +23123,7 @@
    },
    "cues": [
     {
-     "frame": 14,
+     "frame": 16,
      "kind": "land",
      "sfx": "none",
      "weight": "hero"
@@ -23180,7 +23184,7 @@
     "square",
     "landscape"
    ],
-   "durationInFrames": 62,
+   "durationInFrames": 64,
    "importPath": "src/motion/library/reel/camera/LockedOn",
    "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor face, on the same word as cam-locked-on: <LockedOnBrackets {...lockedOnBracketsDefaults} anchorX anchorY faceWidth zoom />",
    "exports": [
@@ -23221,13 +23225,13 @@
       "maximum": 1920
      },
      "faceWidth": {
-      "default": 380,
+      "default": 440,
       "type": "number",
       "minimum": 120,
       "maximum": 1080
      },
      "padding": {
-      "default": 0.28,
+      "default": 0.24,
       "type": "number",
       "minimum": 0.1,
       "maximum": 0.6
@@ -23255,7 +23259,7 @@
       "maximum": 0.3
      },
      "inFrames": {
-      "default": 14,
+      "default": 16,
       "type": "integer",
       "minimum": 4,
       "maximum": 30
@@ -23296,13 +23300,13 @@
    "defaultProps": {
     "anchorX": 540,
     "anchorY": 760,
-    "faceWidth": 380,
-    "padding": 0.28,
+    "faceWidth": 440,
+    "padding": 0.24,
     "zoom": 1.22,
     "color": "#ffd23f",
     "strokePx": 7,
     "armShare": 0.2,
-    "inFrames": 14,
+    "inFrames": 16,
     "holdFrames": 40,
     "exitFrames": 8,
     "ground": "#1c1e22"
@@ -23318,7 +23322,7 @@
    },
    "cues": [
     {
-     "frame": 14,
+     "frame": 16,
      "kind": "land",
      "sfx": "click",
      "weight": "hero"
@@ -23340,9 +23344,7 @@
     ],
     "showcase": {
      "props": {
-      "faceWidth": 470,
-      "zoom": 1,
-      "padding": 0.2
+      "padding": 0.26
      },
      "atSec": 2,
      "durationSec": 2,
@@ -23359,10 +23361,10 @@
      "scale": "faceWidth"
     },
     "box": {
-     "x": 0.16517777777777784,
-     "y": 0.18335,
-     "w": 0.6696444444444444,
-     "h": 0.4249666666666666
+     "x": 0.13219259259259256,
+     "y": 0.1609833333333333,
+     "w": 0.7356148148148148,
+     "h": 0.46970000000000006
     },
     "boxKind": "ring"
    }
@@ -23407,7 +23409,7 @@
     "type": "object",
     "properties": {
      "scale": {
-      "default": 1.28,
+      "default": 1.18,
       "type": "number",
       "minimum": 1.08,
       "maximum": 1.5
@@ -23433,7 +23435,7 @@
       "maximum": 1
      },
      "slide": {
-      "default": 0.06,
+      "default": 0.03,
       "type": "number",
       "minimum": 0,
       "maximum": 0.15
@@ -23475,11 +23477,11 @@
     "additionalProperties": false
    },
    "defaultProps": {
-    "scale": 1.28,
+    "scale": 1.18,
     "side": "right",
     "originX": 0.8,
     "originY": 0.62,
-    "slide": 0.06,
+    "slide": 0.03,
     "inFrames": 10,
     "holdFrames": 50,
     "releaseFrames": 10,
@@ -23545,7 +23547,7 @@
    "id": "cam-headline-box",
    "category": "camera",
    "title": "Picture shrinks into a card under a headline",
-   "description": "The whole picture settles into a rounded card in the lower part of the frame on a flat ground colour, keeping the frame's shape (scaled, never squashed), with a gentle zoom on the face inside; the band above it holds `cam-headline-box-title`. For a hook or the one rule of a reel.",
+   "description": "The whole picture shrinks through several sizes and brakes into a rounded card in the lower part of the frame on a flat ground colour, keeping the frame's shape (scaled, never squashed), with a gentle zoom on the face inside; the band above it holds `cam-headline-box-title`. For a hook or the one rule of a reel.",
    "tags": [
     "headline",
     "card",
@@ -23595,7 +23597,7 @@
       "maximum": 0.8
      },
      "top": {
-      "default": 0.265,
+      "default": 0.24,
       "type": "number",
       "minimum": 0.12,
       "maximum": 0.4
@@ -23607,13 +23609,13 @@
       "maximum": 120
      },
      "shadow": {
-      "default": 0.35,
+      "default": 0.22,
       "type": "number",
       "minimum": 0,
       "maximum": 0.8
      },
      "groundColor": {
-      "default": "#f2ede4",
+      "default": "#efe5d8",
       "type": "string"
      },
      "pictureZoom": {
@@ -23635,13 +23637,13 @@
       "maximum": 1
      },
      "inFrames": {
-      "default": 12,
+      "default": 16,
       "type": "integer",
       "minimum": 4,
       "maximum": 30
      },
      "holdFrames": {
-      "default": 62,
+      "default": 58,
       "type": "integer",
       "minimum": 0,
       "maximum": 450
@@ -23670,15 +23672,15 @@
    },
    "defaultProps": {
     "shrink": 0.64,
-    "top": 0.265,
+    "top": 0.24,
     "radius": 44,
-    "shadow": 0.35,
-    "groundColor": "#f2ede4",
+    "shadow": 0.22,
+    "groundColor": "#efe5d8",
     "pictureZoom": 1.12,
     "originX": 0.5,
     "originY": 0.4,
-    "inFrames": 12,
-    "holdFrames": 62,
+    "inFrames": 16,
+    "holdFrames": 58,
     "exitFrames": 10
    },
    "preview": {
@@ -23690,7 +23692,7 @@
    },
    "cues": [
     {
-     "frame": 12,
+     "frame": 16,
      "kind": "land",
      "sfx": "none",
      "weight": "hero"
@@ -23797,7 +23799,7 @@
       "maximum": 0.4
      },
      "bottom": {
-      "default": 0.255,
+      "default": 0.225,
       "type": "number",
       "minimum": 0.15,
       "maximum": 0.5
@@ -23815,7 +23817,7 @@
       "maximum": 1
      },
      "delayFrames": {
-      "default": 4,
+      "default": 8,
       "type": "integer",
       "minimum": 0,
       "maximum": 20
@@ -23827,7 +23829,7 @@
       "maximum": 20
      },
      "holdFrames": {
-      "default": 62,
+      "default": 58,
       "type": "integer",
       "minimum": 0,
       "maximum": 450
@@ -23839,7 +23841,7 @@
       "maximum": 20
      },
      "ground": {
-      "default": "#f2ede4",
+      "default": "#efe5d8",
       "type": "string"
      }
     },
@@ -23864,14 +23866,14 @@
     "ink": "#141414",
     "accent": "#e5342b",
     "top": 0.125,
-    "bottom": 0.255,
+    "bottom": 0.225,
     "widthShare": 0.72,
     "shadow": 0,
-    "delayFrames": 4,
+    "delayFrames": 8,
     "inFrames": 8,
-    "holdFrames": 62,
+    "holdFrames": 58,
     "exitFrames": 10,
-    "ground": "#f2ede4"
+    "ground": "#efe5d8"
    },
    "preview": {
     "image": "docs/library/previews/cam-headline-box-title.jpg",
@@ -23882,7 +23884,7 @@
    },
    "cues": [
     {
-     "frame": 12,
+     "frame": 16,
      "kind": "land",
      "sfx": "pop",
      "weight": "hero"
@@ -23903,10 +23905,6 @@
      "cam-headline-box"
     ],
     "showcase": {
-     "props": {
-      "ink": "#ffffff",
-      "shadow": 1
-     },
      "atSec": 2,
      "durationSec": 2.8
     },
@@ -23919,7 +23917,7 @@
      "x": 0.14,
      "y": 0.125,
      "w": 0.72,
-     "h": 0.13
+     "h": 0.1
     }
    }
   },
@@ -23990,7 +23988,7 @@
       "maximum": 40
      },
      "darken": {
-      "default": 0.5,
+      "default": 0.78,
       "type": "number",
       "minimum": 0,
       "maximum": 0.85
@@ -24029,7 +24027,7 @@
     "depth": 1.7,
     "rotateDeg": 5,
     "fallFrames": 18,
-    "darken": 0.5,
+    "darken": 0.78,
     "blurPx": 8,
     "originX": 0.5,
     "originY": 0.4
@@ -24076,7 +24074,7 @@
      "cam-dutch-tilt"
     ],
     "showcase": {
-     "atSec": 2,
+     "atSec": 6.667,
      "durationSec": 0.63,
      "anchor": "face"
     },
@@ -24174,7 +24172,7 @@
       "type": "string"
      },
      "strokePx": {
-      "default": 5,
+      "default": 9,
       "type": "number",
       "minimum": 2,
       "maximum": 14
@@ -24231,7 +24229,7 @@
     "ratio": 0.74,
     "travel": 2.6,
     "color": "#ffffff",
-    "strokePx": 5,
+    "strokePx": 9,
     "lineOpacity": 0.8,
     "vignette": 0.75,
     "radius": 36,
@@ -24270,11 +24268,8 @@
      "cam-rabbit-hole"
     ],
     "showcase": {
-     "props": {
-      "fallFrames": 40
-     },
-     "atSec": 2,
-     "durationSec": 1.37,
+     "atSec": 6.667,
+     "durationSec": 0.63,
      "anchor": "face"
     },
     "layers": [
@@ -45290,7 +45285,13 @@
     "moodGradeState",
     "moodGradeAt",
     "moodGradeCues",
-    "MoodGradePreview"
+    "MoodGradePreview",
+    "moodGradeVignetteSchema",
+    "moodGradeVignetteDefaults",
+    "moodGradeVignetteFrames",
+    "moodGradeVignetteState",
+    "moodGradeVignetteCues",
+    "MoodGradeVignette"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code)",
@@ -45382,6 +45383,7 @@
      5
     ],
     "pairsWith": [
+     "fx-mood-grade-vignette",
      "cam-punch",
      "cam-slow-push"
     ],
@@ -45401,6 +45403,172 @@
     "class": "camera"
    },
    "camera": true
+  },
+  {
+   "id": "fx-mood-grade-vignette",
+   "category": "effects",
+   "title": "Vignette that closes in with a mood grade",
+   "description": "The frame's edges close in to black around the speaker on the same envelope as `fx-mood-grade`, so a moody or black-and-white grade reads at a glance even on a bright, high-key shot; the face stays untouched. The front half of a moody grade: same word, same span.",
+   "tags": [
+    "vignette",
+    "mood",
+    "grade",
+    "dark",
+    "edges",
+    "low key",
+    "contrast",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/reel/light/MoodGrade",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor face, on the same word and span as fx-mood-grade (look moody or bw)",
+   "exports": [
+    "moodGradeSchema",
+    "moodGradeDefaults",
+    "moodGradeFrames",
+    "moodGradeState",
+    "moodGradeAt",
+    "moodGradeCues",
+    "MoodGradePreview",
+    "moodGradeVignetteSchema",
+    "moodGradeVignetteDefaults",
+    "moodGradeVignetteFrames",
+    "moodGradeVignetteState",
+    "moodGradeVignetteCues",
+    "MoodGradeVignette"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 760,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "strength": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "clear": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.8
+     },
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "ground": {
+      "default": "#0b0b0c",
+      "type": "string"
+     }
+    },
+    "required": [
+     "anchorX",
+     "anchorY",
+     "strength",
+     "clear",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "anchorX": 540,
+    "anchorY": 760,
+    "strength": 0.5,
+    "clear": 0.42,
+    "inFrames": 6,
+    "holdFrames": 60,
+    "exitFrames": 10,
+    "ground": "#0b0b0c"
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-mood-grade-vignette.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-mood-grade-vignette-V",
+     "Lib-fx-mood-grade-vignette-S",
+     "Lib-fx-mood-grade-vignette-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "contrast",
+     "before-after",
+     "story-turn",
+     "emotion"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "fx-mood-grade"
+    ],
+    "avoidWith": [
+     "fx-spotlight",
+     "fx-grade-swipe"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.6,
+     "anchor": "face"
+    },
+    "layers": [
+     "below-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    }
+   }
   },
   {
    "id": "fx-grade-swipe",
@@ -45581,7 +45749,8 @@
     ],
     "showcase": {
      "props": {
-      "look": "bw"
+      "look": "bw",
+      "restShare": 0.62
      },
      "atSec": 2,
      "durationSec": 2.7
@@ -45651,13 +45820,13 @@
       "maximum": 900
      },
      "dim": {
-      "default": 0.62,
+      "default": 0.45,
       "type": "number",
       "minimum": 0,
       "maximum": 0.8
      },
      "desaturate": {
-      "default": 0.3,
+      "default": 0.12,
       "type": "number",
       "minimum": 0,
       "maximum": 1
@@ -45681,7 +45850,7 @@
       "type": "boolean"
      },
      "glitterCount": {
-      "default": 26,
+      "default": 12,
       "type": "integer",
       "minimum": 4,
       "maximum": 60
@@ -45736,13 +45905,13 @@
     "anchorX": 540,
     "anchorY": 760,
     "radius": 420,
-    "dim": 0.62,
-    "desaturate": 0.3,
+    "dim": 0.45,
+    "desaturate": 0.12,
     "light": "#FFD9A8",
     "warmth": 0.5,
     "beam": true,
     "glitter": true,
-    "glitterCount": 26,
+    "glitterCount": 12,
     "seed": "spotlight",
     "inFrames": 10,
     "holdFrames": 56,
@@ -45878,13 +46047,13 @@
       "maximum": 1
      },
      "faceRadius": {
-      "default": 300,
+      "default": 440,
       "type": "number",
       "minimum": 80,
       "maximum": 700
      },
      "edgeDarkness": {
-      "default": 0.86,
+      "default": 0.72,
       "type": "number",
       "minimum": 0.3,
       "maximum": 1
@@ -45935,8 +46104,8 @@
     "angle": 45,
     "ink": "#16131A",
     "inkOpacity": 0.92,
-    "faceRadius": 300,
-    "edgeDarkness": 0.86,
+    "faceRadius": 440,
+    "edgeDarkness": 0.72,
     "growFrames": 14,
     "holdFrames": 6,
     "resolveFrames": 20,
@@ -45997,7 +46166,7 @@
    "id": "fx-film-timeline",
    "category": "effects",
    "title": "Film strip timeline in the bottom third",
-   "description": "A dark film strip with sprocket holes slides into the bottom third; a red playhead with a running timecode sweeps over a row of illustrative frames (tinted blocks, not real footage), lighting the frame under it with a tick each. For an example, a \"here's the edit\" moment or a transition between parts of a story; it hides the captions while it shows.",
+   "description": "A dark film strip with sprocket holes slides into the bottom third; a red playhead with the source timecode (m:ss) sweeps over a row of frames of the speaker's own footage (`media` sampled between fromSec and toSec, or `frames` stills; tinted stand-ins without either), lighting the frame under it with a tick each. For an example, a \"here's the edit\" moment or a transition between parts of a story; it hides the captions while it shows.",
    "tags": [
     "film strip",
     "timeline",
@@ -46015,7 +46184,7 @@
    ],
    "durationInFrames": 82,
    "importPath": "src/motion/library/reel/light/FilmTimeline",
-   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", no anchor (its default sits in the bottom third inside the safe zone); the lower-third anchor point (y 5/6) is below the safe zone",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", no anchor (its default sits in the bottom third inside the safe zone); set media to the clip's source video under public/ with fromSec/toSec (or frames to stills) so the strip shows the real footage",
    "exports": [
     "filmTimelineSchema",
     "filmTimelineDefaults",
@@ -46023,6 +46192,8 @@
     "filmTimelineState",
     "filmTimelineCues",
     "filmTimelineBox",
+    "filmTimecode",
+    "filmFrameTimes",
     "FilmTimeline"
    ],
    "inspiredBy": [
@@ -46057,6 +46228,34 @@
       "minimum": 3,
       "maximum": 9
      },
+     "media": {
+      "type": "string"
+     },
+     "frames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "focusX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focusY": {
+      "default": 0.35,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "frameZoom": {
+      "default": 1.7,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3
+     },
      "tints": {
       "default": [
        "#E39B6F",
@@ -46081,11 +46280,17 @@
       "default": "#FF5A3C",
       "type": "string"
      },
-     "timecodeSeconds": {
+     "fromSec": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 36000
+     },
+     "toSec": {
       "default": 12,
       "type": "number",
-      "minimum": 1,
-      "maximum": 600
+      "minimum": 0.5,
+      "maximum": 36000
      },
      "seed": {
       "default": "film-timeline",
@@ -46119,10 +46324,14 @@
      "anchorY",
      "widthShare",
      "count",
+     "focusX",
+     "focusY",
+     "frameZoom",
      "tints",
      "film",
      "accent",
-     "timecodeSeconds",
+     "fromSec",
+     "toSec",
      "seed",
      "inFrames",
      "holdFrames",
@@ -46136,6 +46345,9 @@
     "anchorY": 1330,
     "widthShare": 0.74,
     "count": 5,
+    "focusX": 0.5,
+    "focusY": 0.35,
+    "frameZoom": 1.7,
     "tints": [
      "#E39B6F",
      "#7FB2BA",
@@ -46146,7 +46358,8 @@
     ],
     "film": "#141316",
     "accent": "#FF5A3C",
-    "timecodeSeconds": 12,
+    "fromSec": 0,
+    "toSec": 12,
     "seed": "film-timeline",
     "inFrames": 12,
     "holdFrames": 60,
@@ -46206,6 +46419,12 @@
      5
     ],
     "showcase": {
+     "props": {
+      "media": "projects/fx-showcase/assets/imported/3e8cbd6d701f1c598fc6f8b965948db75624c0eb6b8e83daf048e7d11d0cd8e2.mp4",
+      "fromSec": 0.5,
+      "toSec": 12.5,
+      "focusX": 0.53
+     },
      "atSec": 2,
      "durationSec": 2.8
     },
@@ -46221,9 +46440,9 @@
     },
     "box": {
      "x": 0.12999999999999998,
-     "y": 0.5927645833333333,
+     "y": 0.5865145833333333,
      "w": 0.74,
-     "h": 0.15613749999999998
+     "h": 0.1623875
     }
    }
   },
@@ -46502,7 +46721,7 @@
       "maximum": 240
      },
      "desaturate": {
-      "default": 0.5,
+      "default": 0.3,
       "type": "number",
       "minimum": 0,
       "maximum": 0.9
@@ -46544,7 +46763,7 @@
    },
    "defaultProps": {
     "holdFrames": 48,
-    "desaturate": 0.5,
+    "desaturate": 0.3,
     "push": 1.04,
     "easeFrames": 3,
     "originX": 0.5,
@@ -46587,7 +46806,7 @@
      "acc-uninstall"
     ],
     "showcase": {
-     "atSec": 2,
+     "atSec": 2.5,
      "durationSec": 1.6,
      "anchor": "face"
     },
@@ -46796,12 +47015,12 @@
     "showcase": {
      "props": {
       "text": "The pendant",
-      "offsetX": 30,
+      "offsetX": 85,
       "offsetY": 290,
       "fromAngle": 140,
       "reach": 330
      },
-     "atSec": 2,
+     "atSec": 2.5,
      "durationSec": 1.6,
      "anchor": "chin"
     },
@@ -46879,13 +47098,13 @@
       "maximum": 8
      },
      "amplitudePx": {
-      "default": 26,
+      "default": 44,
       "type": "number",
       "minimum": 4,
       "maximum": 60
      },
      "hueDeg": {
-      "default": 12,
+      "default": 6,
       "type": "number",
       "minimum": 0,
       "maximum": 30
@@ -46905,8 +47124,8 @@
    },
    "defaultProps": {
     "glitchFrames": 6,
-    "amplitudePx": 26,
-    "hueDeg": 12,
+    "amplitudePx": 44,
+    "hueDeg": 6,
     "seed": "uninstall"
    },
    "preview": {

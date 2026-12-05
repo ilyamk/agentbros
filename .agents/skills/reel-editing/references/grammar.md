@@ -22,7 +22,7 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | comparison, contrast, before-after | `before-after-split` | `before-after-split` | `before-after-split` or `fx-grade-swipe` | `ui-tier-list`, `re-split-headline` | major |
 | negation | skip at 1; `cam-punch` at 2 | `stamp` | `stamp` or `behind-huge-strike` | `acc-uninstall` (only a final "delete") | accent |
 | punchline | `cam-punch` | `cam-punch` + `behind-pop-word` | as 3, plus `camera-shake` at 5 | `behind-red-collage` or `behind-noise-wall` (4–5), `fx-spotlight` | camera + major |
-| emotion | skip | `cam-slow-push` | `cam-punch` or `fx-mood-grade` | `fx-spotlight`, `behind-pastel-word`, `cam-dutch-tilt` (5) | camera |
+| emotion | skip | `cam-slow-push` | `cam-punch` or `fx-mood-grade` (with `fx-mood-grade-vignette`) | `fx-spotlight`, `behind-pastel-word`, `cam-dutch-tilt` (5) | camera |
 | question | skip | `cam-punch` on the question word | `cam-punch` | `acc-scribble` (4–5) | camera / accent |
 | story-turn, transition | hard cut | `whip-pan` or `light-burn` presentation at the cut | same, or `zoom-through` | `fx-mood-grade` step, `acc-pause-point`, `cam-rabbit-hole` (5), `fx-film-timeline` (how it was made) | cut |
 | reveal | `cam-punch` | `re-card-drop` or `fx-dot-reveal` | `fx-dot-reveal` + `camera-shake` at 5 | `acc-pause-point`, `fx-spotlight` | major |

@@ -128,7 +128,7 @@ export const GRAMMAR: readonly GrammarRow[] = [
     beats: ["emotion"],
     low: "skip",
     mid: "`cam-slow-push`",
-    high: "`cam-punch` or `fx-mood-grade`",
+    high: "`cam-punch` or `fx-mood-grade` (with `fx-mood-grade-vignette`)",
     alternatives: "`fx-spotlight`, `behind-pastel-word`, `cam-dutch-tilt` (5)",
     class: "camera",
     soundLow: "none",
