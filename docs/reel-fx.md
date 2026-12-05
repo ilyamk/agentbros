@@ -4,7 +4,22 @@ Last updated: 2026-12-05
 
 Reel FX is the editing layer that puts Reels, Shorts and TikTok effects on an edited video: camera punches, words behind the speaker, cards beside the face, checklists ticking on spoken items, stamps, transitions at cuts, and their sound. Every effect is anchored to a transcript word, not a second, so a recut never silently moves it. The `reel-editor` agent writes the plan ([reel-editing skill](../.agents/skills/reel-editing/SKILL.md)); the user approves its hash and listens.
 
-Status: the chain runs end to end by commands (`subject:track`, `fx:plan`, `fx:check`, `fx:stills`, `fx:apply`, `fx:excerpt`) with the camera blocks, `behind-pop-word`, `hook-text`, `stamp`, `end-card-loop`, `ui-check-list` (word ticks, position, `textScale`), the other overlay blocks, captions that give way to a card, and two cut transitions. Marked *planned* below: the `footage:next` goal `fx`, captions moving below a card, the remaining reel blocks and the playbooks.
+Status: the chain runs end to end by commands (`subject:track`, `fx:plan`, `fx:check`, `fx:stills`, `fx:apply`, `fx:excerpt`, `fx:showcase`) with 68 blocks in eight families, five cut transitions and their sound. Marked *planned* below: the `footage:next` goal `fx`, captions moving below a card, the two Instagram replicas and the playbooks.
+
+## Families
+
+Every block names its family, the beats it serves and its intensity range (`library:list --family <f> --beat <b>`); the beat grammar ([src/lib/fx/grammar.ts](../src/lib/fx/grammar.ts)) picks the first choice and alternatives per beat and level. `pnpm fx:showcase --block <id>` shows one on stock footage, `--all` the whole library as one reel with a contact sheet. A camera block and its drawing half (`cam-locked-on` and `cam-locked-on-brackets`) share a span and are shown together.
+
+| Family | Blocks |
+|---|---|
+| camera | `cam-punch`, `cam-slow-push`, `camera-shake`, `cam-locked-on` (+ brackets), `cam-shoulder-zoom`, `cam-headline-box` (+ title), `cam-rabbit-hole` (+ tunnel), `cam-dutch-tilt` |
+| behind-words | `behind-pop-word`, `behind-huge-strike`, `behind-crayon-write`, `behind-led-sign`, `behind-pastel-word`, `behind-red-collage`, `behind-headline-wall`, `behind-shortcut-rain`, `behind-the-bill`, `behind-noise-wall` |
+| behind-arrays | `behind-orbit`, `behind-carousel`, `behind-fan-build`, `behind-profile-wall`, `behind-phone-fan`, `behind-lineup` |
+| light | `fx-spotlight`, `fx-mood-grade`, `fx-grade-swipe`, `fx-film-timeline`, `fx-dot-reveal` |
+| reframe | `re-split-headline`, `re-card-drop`, `re-broll-split`, `re-reel-frame`, `re-place-in-grid`, `re-cover-star`, `re-halftone-paper` (each but the card drop with its drawing half) |
+| ui | `ui-ios-toggles`, `ui-imessage`, `ui-ios-widgets` (dated iOS replicas), `ui-check-pills`, `ui-tier-list`; `ui-ig-comment` and `ui-follow-tap` *planned* (they need signed-in Instagram screenshots) |
+| data | `ui-check-list`, `data-glass-graph`, `data-select-resize`, `data-countdown-flip`, `data-wave-trim`, `data-stat-odometer` |
+| accents | `hook-text`, `stamp`, `type-lower-third`, `end-card-loop`, `acc-tape-label`, `acc-scribble`, `acc-pause-point` (+ arrow), `acc-uninstall` (+ slices), `acc-logo-link`, `acc-sticker-pop` |
 
 ## Flow
 
@@ -40,9 +55,9 @@ Anchors resolve from `subject-track.json`: the face point (face, chin, head-top,
 
 Overlays gain two layers and three optional fields ([src/types/timeline.ts](../src/types/timeline.ts)); older timelines and their hashes are unchanged.
 
-- **`camera`:** blocks with `cameraAt(frame, props)` move the picture. Active moves compose (scales multiply, offsets add, the strongest blur wins) in `CameraLayer` ([src/components/TimelineFx.tsx](../src/components/TimelineFx.tsx)), which moves the picture, the behind-subject layer and the subject plate together; captions do not move.
+- **`camera`:** blocks with `cameraAt(frame, props)` move the picture. Active moves compose (scales multiply, offsets add, the strongest blur wins, filters chain, the smallest inset card wins and may roll, the earliest freeze holds) in `CameraLayer` ([src/components/TimelineFx.tsx](../src/components/TimelineFx.tsx)), which moves the picture, the behind-subject layer and the subject plate together; captions do not move.
 - **`behind-subject`:** the block draws over the picture, then the same clip is drawn again through the subject's luminance matte, so the speaker covers the block. The plate mounts only while a behind-subject overlay is active and paints nothing on a frame without a matte.
-- **Cut transitions:** `whip-pan` and `zoom-through`, each centred so its swap lands on the cut, where the sound cuts: the incoming clip shows its first frame before the cut, the outgoing clip holds its last frame after it. Other blocks are excluded with a reason; durations keep to each block's range. A zoom-through dives 1.6× unless the plan sets `depth` (at most 2).
+- **Cut transitions:** `whip-pan`, `zoom-through`, `light-burn`, `cut-flash` (one flash frame, never longer than 8 frames) and `match-cut` (the two shots meet on the face: the compiler takes the outgoing and incoming face from the subject track unless the plan sets `originX`/`toX`), each centred so its swap lands on the cut, where the sound cuts: the incoming clip shows its first frame before the cut, the outgoing clip holds its last frame after it. Other blocks are excluded with a reason; durations keep to each block's range. A zoom-through dives 1.6× unless the plan sets `depth` (at most 2).
 - **`anchor`, `yieldCaptions`, `fx`:** a point on the subject (face, chin, above-head, head-top, shoulders, lower-third, frame), how captions give way to a card (they hide while it shows and fade back over 3 frames; `below-card` hides too until captions can move under a card, *planned*), and the plan hash and effect id that placed the overlay.
 
 A block may sit on the `camera` or `behind-subject` layer only when its catalogue entry declares it (`overlay.layers`); behind-subject blocks and anchors need `subject-track.json`. FX layers are refused on talking-head presenter projects. Block metadata rules: [motion library](motion-library.md#reel-fx-overlays).
@@ -63,11 +78,11 @@ Composition: at most one major effect at a time (a camera move plus one overlay 
 
 ## Sound
 
-`fx:apply` turns the cues of placed blocks into sound lanes `fx-sfx-1…N` that never overlap ([src/lib/fx/sound.ts](../src/lib/fx/sound.ts)): the synth pack first, the measured library when present, seeded by the plan hash, with per-level gaps and budgets. A whip-pan or zoom-through gets a whoosh at every level; a plain cut never does. SFX are on from level 3; music is optional and the user's choice. Heavier hits sound lower and longer; a sample never repeats back to back from level 3.
+`fx:apply` turns the cues of placed blocks into sound lanes `fx-sfx-1…N` that never overlap ([src/lib/fx/sound.ts](../src/lib/fx/sound.ts)): the synth pack first, the measured library when present, seeded by the plan hash, with per-level gaps and budgets. A presentation cut sounds at every level, with its own sound on `auto` (a whoosh on a move, an impact on a cut flash); a plain cut never does. SFX are on from level 3; music is optional and the user's choice. Heavier hits sound lower and longer; a sample never repeats back to back from level 3.
 
 ## Checks
 
-`fx:check` sensors (the face comes from the subject track, projected onto every output frame) ([src/lib/fx/check.ts](../src/lib/fx/check.ts)):
+`fx:check` sensors (the face comes from the subject track, projected onto every output frame and moved by the plan's own camera blocks, so a split or a card moves it; a `ring` box such as brackets covers the face only by its band, and a `picture` layout drawn around a moved picture is not checked against face or interface) ([src/lib/fx/check.ts](../src/lib/fx/check.ts)):
 
 - placement: `FX_ORPHANED_WORD`, `FX_EXCLUDED`, `FX_DENSITY`, `FX_OVERLAP_MAJOR`, `FX_OVER_FACE`, `FX_NO_MATTE`, `FX_CAPTION_COLLISION` (a front card on the caption band that keeps the captions);
 - interface zones: `FX_IN_UI_ZONE` (warning) and `FX_IN_AD_ZONE` (error on paid placement);

@@ -4,7 +4,17 @@ import { cutSplit } from "../lib/fx/cut-transitions";
 import { CutPresentation, type CutSide } from "./TimelineCutPresentation";
 import { attenuateAudio } from "../lib/audio/clip-gain";
 import React from "react";
-import { AbsoluteFill, Freeze, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import {
+  AbsoluteFill,
+  continueRender,
+  delayRender,
+  Freeze,
+  Img,
+  Sequence,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
 import { Audio, Video } from "@remotion/media";
 import { SceneSchema } from "../types/video";
 import type { TimelineIR } from "../types/timeline";
@@ -138,8 +148,9 @@ const ClipVisual: React.FC<{
     const maskPosition = `${rect.left}px ${rect.top}px`;
     visual = (
       <>
-        {/* Holds the frame until its matte has loaded, so the CSS mask never paints empty. */}
+        {/* Holds the frame until its matte has loaded and decoded, so the CSS mask never paints empty. */}
         <Img src={staticFile(file)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+        <MatteDecoded key={file} src={staticFile(file)} />
         <AbsoluteFill
           style={{
             maskImage: mask,
@@ -168,6 +179,27 @@ const ClipVisual: React.FC<{
       {visual}
     </AbsoluteFill>
   );
+};
+
+/**
+ * Holds the frame until the matte is decoded, not only loaded: under a busy renderer a CSS mask whose image is still
+ * decoding paints nothing for a frame, and the head drops out from in front of a behind-subject layer.
+ */
+const MatteDecoded: React.FC<{ src: string }> = ({ src }) => {
+  const [handle] = React.useState(() => delayRender(`Decode matte ${src}`));
+  React.useEffect(() => {
+    const image = new Image();
+    image.src = src;
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      continueRender(handle);
+    };
+    image.decode().then(finish, finish);
+    return finish;
+  }, [handle, src]);
+  return null;
 };
 
 /** The matte file of an asset frame, from the window that holds it; none outside every window. */
