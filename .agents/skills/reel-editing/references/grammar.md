@@ -15,10 +15,10 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | hook | `hook-text` | `hook-text` + `behind-pop-word` on the first charged word, else + `cam-punch` | as 3, plus `camera-shake` on the hit at 5 | `acc-logo-link`* (two spoken brands), `cam-locked-on` (introducing oneself), `fx-spotlight`, `acc-pause-point`* | major |
 | claim | skip at 1; `cam-punch` at 2 | `cam-punch` on the stressed word | `behind-pop-word` or `cam-headline-box` | `acc-tape-label`*, `behind-crayon-write` (4–5) | camera / accent |
 | brand | `re-card-drop`* with a real screenshot | `re-card-drop`* | `re-card-drop`* or `behind-led-sign` (the spoken name) | `acc-logo-link`* (spoken, nominative; never in ads without rights), `re-broll-split`*, `re-cover-star`* | major |
-| product-demo | `re-card-drop`* with a real capture (`capture:app`) | same | same | `re-broll-split`*, `data-wave-trim`* (an edit of sound or video) | major |
-| list | `ui-check-list` | `ui-check-list` (one tick per item word through `ticks`) | `ui-check-list` | `data-countdown-flip`*, `ui-ios-toggles`*, `behind-shortcut-rain` (tips and shortcuts, 4–5) | major |
+| product-demo | `re-card-drop`* with a real capture (`capture:app`) | same | same | `re-broll-split`*, `data-wave-trim` (an edit of sound or video) | major |
+| list | `ui-check-list` | `ui-check-list` (one tick per item word through `ticks`) | `ui-check-list` | `data-countdown-flip`, `ui-ios-toggles`*, `behind-shortcut-rain` (tips and shortcuts, 4–5) | major |
 | list-item | a tick in the list card | a tick in the list card | a tick in the list card | `ui-check-pills`*, `acc-sticker-pop`* when there is no list card (4–5) | accent |
-| number | `data-stat-odometer`* with `source` | same | same, plus `cam-punch` on the figure | `data-glass-graph`*, `data-select-resize`*, `behind-the-bill` (a price), `cam-shoulder-zoom` with a card, `ui-ios-widgets`* | major |
+| number | `data-stat-odometer` with `source` | same | same, plus `cam-punch` on the figure | `data-glass-graph`, `data-select-resize`, `behind-the-bill` (a price), `cam-shoulder-zoom` with a card, `ui-ios-widgets`* | major |
 | comparison, contrast, before-after | `before-after-split` | `before-after-split` | `before-after-split` or `fx-grade-swipe` | `ui-tier-list`*, `re-split-headline`* | major |
 | negation | skip at 1; `cam-punch` at 2 | `stamp` | `stamp` or `behind-huge-strike` | `acc-uninstall`* (only a final "delete") | accent |
 | punchline | `cam-punch` | `cam-punch` + `behind-pop-word` | as 3, plus `camera-shake` at 5 | `behind-red-collage` or `behind-noise-wall` (4–5), `fx-spotlight` | camera + major |

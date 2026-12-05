@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "6ce28b24ea1d0c90d968b8276bd28d9c4b79e87a3083438a41ad7d250432e6d8",
+ "sourceHash": "e6aaf77c97dd9b0eb98b2cac6ba35c465fbe572faa19112c7f08a25cc5ac0ae8",
  "items": [
   {
    "id": "type-waveform-words",
@@ -29607,6 +29607,1322 @@
      "weight": "hero"
     }
    ]
+  },
+  {
+   "id": "data-glass-graph",
+   "category": "data",
+   "title": "Glass graph card (or bento stat tiles)",
+   "description": "A dark frosted-glass card with a title, the headline value and a line or bar chart that draws on, its last point pulsing once it lands; `variant: \"bento\"` lays two or three small stat tiles in a grid that pop in one after another. For a number or a comparison beside the speaker; the plan gives every figure a source.",
+   "tags": [
+    "glass",
+    "frosted",
+    "chart",
+    "line chart",
+    "bar chart",
+    "graph",
+    "draw on",
+    "pulse",
+    "bento",
+    "tiles",
+    "stats",
+    "reel",
+    "footage",
+    "data"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 74,
+   "importPath": "src/motion/library/reel/data/GlassGraph",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
+   "exports": [
+    "glassGraphSchema",
+    "glassGraphDefaults",
+    "BENTO_STAGGER",
+    "glassGraphLand",
+    "glassGraphFrames",
+    "glassGraphBox",
+    "glassGraphState",
+    "glassGraphCues",
+    "GlassGraph"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a glass graph and bento stat tiles beside the speaker (claude-reel-effects family, idea only, no code)",
+    "hero-stat-odometer: the drawn line with an area fill and a head dot (smoothPath from data/kit)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "variant": {
+      "default": "chart",
+      "type": "string",
+      "enum": [
+       "chart",
+       "bento"
+      ]
+     },
+     "kind": {
+      "default": "line",
+      "type": "string",
+      "enum": [
+       "line",
+       "bars"
+      ]
+     },
+     "title": {
+      "default": "Weekly signups (example)",
+      "type": "string",
+      "maxLength": 32
+     },
+     "value": {
+      "default": "2,480",
+      "type": "string",
+      "maxLength": 10
+     },
+     "delta": {
+      "default": "+38%",
+      "type": "string",
+      "maxLength": 10
+     },
+     "values": {
+      "default": [
+       12,
+       18,
+       15,
+       24,
+       22,
+       31,
+       36,
+       48
+      ],
+      "minItems": 2,
+      "maxItems": 24,
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "tiles": {
+      "default": [
+       {
+        "label": "Retention",
+        "value": "64%",
+        "delta": "+9 pts"
+       },
+       {
+        "label": "Avg watch",
+        "value": "41s",
+        "delta": "+12s"
+       },
+       {
+        "label": "Shares",
+        "value": "3.1K",
+        "delta": "+52%"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "maxLength": 24
+        },
+        "value": {
+         "type": "string",
+         "maxLength": 8
+        },
+        "delta": {
+         "default": "",
+         "type": "string",
+         "maxLength": 10
+        }
+       },
+       "required": [
+        "label",
+        "value",
+        "delta"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "drawFrames": {
+      "default": 22,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 60
+     },
+     "widthShare": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.74
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1230,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "accent": {
+      "default": "#7CF0B4",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F5F6F2",
+      "type": "string"
+     },
+     "muted": {
+      "default": "#A9AFB8",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(14,16,20,0.6)",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5b6a78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "variant",
+     "kind",
+     "title",
+     "value",
+     "delta",
+     "values",
+     "tiles",
+     "drawFrames",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "accent",
+     "text",
+     "muted",
+     "tint",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "variant": "chart",
+    "kind": "line",
+    "title": "Weekly signups (example)",
+    "value": "2,480",
+    "delta": "+38%",
+    "values": [
+     12,
+     18,
+     15,
+     24,
+     22,
+     31,
+     36,
+     48
+    ],
+    "tiles": [
+     {
+      "label": "Retention",
+      "value": "64%",
+      "delta": "+9 pts"
+     },
+     {
+      "label": "Avg watch",
+      "value": "41s",
+      "delta": "+12s"
+     },
+     {
+      "label": "Shares",
+      "value": "3.1K",
+      "delta": "+52%"
+     }
+    ],
+    "drawFrames": 22,
+    "widthShare": 0.68,
+    "anchorX": 540,
+    "anchorY": 1230,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "accent": "#7CF0B4",
+    "text": "#F5F6F2",
+    "muted": "#A9AFB8",
+    "tint": "rgba(14,16,20,0.6)",
+    "ground": "#5b6a78"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-glass-graph.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-glass-graph-V",
+     "Lib-data-glass-graph-S",
+     "Lib-data-glass-graph-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 31,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "data",
+    "beats": [
+     "number",
+     "comparison",
+     "proof"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "data-stat-odometer"
+    ],
+    "showcase": {
+     "props": {
+      "title": "Weekly signups (example)",
+      "value": "2,480",
+      "delta": "+38%"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.466666666666667
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.15999999999999995,
+     "y": 0.5239583333333333,
+     "w": 0.68,
+     "h": 0.23333333333333334
+    }
+   }
+  },
+  {
+   "id": "data-select-resize",
+   "category": "data",
+   "title": "Selection box resizes to a new value",
+   "description": "A value sits in a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags it larger while the value becomes the new one, a W×H readout ticking under it. For a before-and-after figure or a number made to matter; the plan gives both figures a source.",
+   "tags": [
+    "selection",
+    "resize",
+    "handles",
+    "design tool",
+    "figma",
+    "before after",
+    "number",
+    "grow",
+    "pointer",
+    "reel",
+    "footage",
+    "data"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 72,
+   "importPath": "src/motion/library/reel/data/SelectResize",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
+   "exports": [
+    "selectResizeSchema",
+    "selectResizeDefaults",
+    "selectResizeLand",
+    "selectResizeFrames",
+    "selectResizeState",
+    "selectResizeCues",
+    "selectResizeBox",
+    "SelectResize"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a value resized like an object in a design tool (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "label": {
+      "default": "Views per post (example)",
+      "type": "string",
+      "maxLength": 36
+     },
+     "from": {
+      "default": "1.2K",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10
+     },
+     "to": {
+      "default": "48K",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10
+     },
+     "startScale": {
+      "default": 0.52,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.9
+     },
+     "lookFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "resizeFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 40
+     },
+     "widthShare": {
+      "default": 0.6,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.7
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1240,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "selection": {
+      "default": "#3C8CFF",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F7F7F4",
+      "type": "string"
+     },
+     "muted": {
+      "default": "#D9DEE6",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(14,16,20,0.46)",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5b6a78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "label",
+     "from",
+     "to",
+     "startScale",
+     "lookFrames",
+     "resizeFrames",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "selection",
+     "text",
+     "muted",
+     "tint",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "label": "Views per post (example)",
+    "from": "1.2K",
+    "to": "48K",
+    "startScale": 0.52,
+    "lookFrames": 12,
+    "resizeFrames": 14,
+    "widthShare": 0.6,
+    "anchorX": 540,
+    "anchorY": 1240,
+    "inFrames": 9,
+    "holdFrames": 30,
+    "exitFrames": 7,
+    "selection": "#3C8CFF",
+    "text": "#F7F7F4",
+    "muted": "#D9DEE6",
+    "tint": "rgba(14,16,20,0.46)",
+    "ground": "#5b6a78"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-select-resize.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-select-resize-V",
+     "Lib-data-select-resize-S",
+     "Lib-data-select-resize-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 21,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 35,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "data",
+    "beats": [
+     "before-after",
+     "number",
+     "contrast"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "label": "Views per post (example)",
+      "from": "1.2K",
+      "to": "48K"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.4
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.1814814814814815,
+     "y": 0.5307291666666667,
+     "w": 0.6370370370370371,
+     "h": 0.23020833333333332
+    }
+   }
+  },
+  {
+   "id": "data-countdown-flip",
+   "category": "data",
+   "title": "Split-flap countdown",
+   "description": "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit with a label pill under them. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
+   "tags": [
+    "split flap",
+    "flip",
+    "countdown",
+    "departure board",
+    "digits",
+    "number",
+    "hook",
+    "reel",
+    "footage",
+    "data"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/reel/data/CountdownFlip",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
+   "exports": [
+    "countdownFlipSchema",
+    "countdownFlipDefaults",
+    "countdownFlipHit",
+    "countdownFlipFrames",
+    "countdownColumns",
+    "countdownSchedule",
+    "countdownFlipState",
+    "countdownFlipCues",
+    "countdownFlipBox",
+    "CountdownFlip"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a split-flap number that settles on the hit (claude-reel-effects family, idea only, no code)",
+    "ticker-card: seeded per-item schedules from random(seed)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "from": {
+      "default": 365,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+     },
+     "to": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999
+     },
+     "label": {
+      "default": "days to launch (example)",
+      "type": "string",
+      "maxLength": 40
+     },
+     "flipFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 90
+     },
+     "seed": {
+      "default": "countdown-flip",
+      "type": "string"
+     },
+     "blankZeros": {
+      "default": true,
+      "type": "boolean"
+     },
+     "widthShare": {
+      "default": 0.62,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.74
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1240,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "flap": {
+      "default": "#1A1C21",
+      "type": "string"
+     },
+     "digit": {
+      "default": "#F4F3EE",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#FFC94A",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F5F6F2",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5b6a78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "label",
+     "flipFrames",
+     "seed",
+     "blankZeros",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "flap",
+     "digit",
+     "accent",
+     "text",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "from": 365,
+    "to": 30,
+    "label": "days to launch (example)",
+    "flipFrames": 30,
+    "seed": "countdown-flip",
+    "blankZeros": true,
+    "widthShare": 0.62,
+    "anchorX": 540,
+    "anchorY": 1240,
+    "inFrames": 9,
+    "holdFrames": 30,
+    "exitFrames": 7,
+    "flap": "#1A1C21",
+    "digit": "#F4F3EE",
+    "accent": "#FFC94A",
+    "text": "#F5F6F2",
+    "ground": "#5b6a78"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-countdown-flip.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-countdown-flip-V",
+     "Lib-data-countdown-flip-S",
+     "Lib-data-countdown-flip-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 9,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 39,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "data",
+    "beats": [
+     "number",
+     "hook"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "from": 365,
+      "to": 30,
+      "label": "days to launch (example)"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.533333333333333
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.17888888888888888,
+     "y": 0.540427625,
+     "w": 0.6422222222222222,
+     "h": 0.21081141666666667
+    }
+   }
+  },
+  {
+   "id": "data-wave-trim",
+   "category": "data",
+   "title": "Waveform trim to the part worth keeping",
+   "description": "An audio waveform on a dark glass card; trim handles close in from both ends to the span worth keeping, the cut parts dim, a duration readout counts down to the kept length and a playhead runs through what is left. For \"cut the fluff\", \"keep only this part\" or an editing demo.",
+   "tags": [
+    "waveform",
+    "audio",
+    "trim",
+    "handles",
+    "cut",
+    "edit",
+    "timeline",
+    "fluff",
+    "duration",
+    "reel",
+    "footage",
+    "data"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/reel/data/WaveTrim",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
+   "exports": [
+    "waveTrimSchema",
+    "waveTrimDefaults",
+    "waveTrimLand",
+    "waveTrimFrames",
+    "waveBars",
+    "waveTrimState",
+    "waveTrimCues",
+    "waveTrimBox",
+    "WaveTrim"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a waveform trimmed to the line that matters (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "title": {
+      "default": "Cut the fluff",
+      "type": "string",
+      "maxLength": 32
+     },
+     "totalSec": {
+      "default": 42,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3599
+     },
+     "keepStart": {
+      "default": 0.36,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.9
+     },
+     "keepEnd": {
+      "default": 0.66,
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1
+     },
+     "bars": {
+      "default": 54,
+      "type": "integer",
+      "minimum": 16,
+      "maximum": 96
+     },
+     "seed": {
+      "default": "wave-trim",
+      "type": "string"
+     },
+     "trimFrames": {
+      "default": 20,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 60
+     },
+     "widthShare": {
+      "default": 0.7,
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.74
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1260,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 34,
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "accent": {
+      "default": "#FFD23F",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F5F6F2",
+      "type": "string"
+     },
+     "muted": {
+      "default": "#A9AFB8",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(14,16,20,0.6)",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5b6a78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "totalSec",
+     "keepStart",
+     "keepEnd",
+     "bars",
+     "seed",
+     "trimFrames",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "accent",
+     "text",
+     "muted",
+     "tint",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "title": "Cut the fluff",
+    "totalSec": 42,
+    "keepStart": 0.36,
+    "keepEnd": 0.66,
+    "bars": 54,
+    "seed": "wave-trim",
+    "trimFrames": 20,
+    "widthShare": 0.7,
+    "anchorX": 540,
+    "anchorY": 1260,
+    "inFrames": 9,
+    "holdFrames": 34,
+    "exitFrames": 7,
+    "accent": "#FFD23F",
+    "text": "#F5F6F2",
+    "muted": "#A9AFB8",
+    "tint": "rgba(14,16,20,0.6)",
+    "ground": "#5b6a78"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-wave-trim.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-wave-trim-V",
+     "Lib-data-wave-trim-S",
+     "Lib-data-wave-trim-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 15,
+     "kind": "cut",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 35,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "data",
+    "beats": [
+     "product-demo",
+     "explanation"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "title": "Cut the fluff",
+      "totalSec": 42
+     },
+     "atSec": 1.5,
+     "durationSec": 2.533333333333333
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.15,
+     "y": 0.5796875,
+     "w": 0.7,
+     "h": 0.153125
+    }
+   }
+  },
+  {
+   "id": "data-stat-odometer",
+   "category": "data",
+   "title": "Stat odometer on a glass card",
+   "description": "One big number rolls up on odometer reels in a dark frosted card, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
+   "tags": [
+    "odometer",
+    "stat",
+    "number",
+    "count up",
+    "roll",
+    "delta",
+    "glass",
+    "card",
+    "reel",
+    "footage",
+    "data"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 86,
+   "importPath": "src/motion/library/reel/data/StatOdometer",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
+   "exports": [
+    "statOdometerSchema",
+    "statOdometerDefaults",
+    "statOdometerLand",
+    "statOdometerFrames",
+    "statOdometerState",
+    "statOdometerCues",
+    "statOdometerBox",
+    "StatOdometer"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a stat that rolls up beside the speaker (claude-reel-effects family, idea only, no code)",
+    "hero-stat-odometer and type-odometer-stat: odometer reels from kinetic-math's odometerReels, redrawn on a glass card"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "value": {
+      "default": 12400,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 999999999
+     },
+     "decimals": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "prefix": {
+      "default": "",
+      "type": "string",
+      "maxLength": 3
+     },
+     "suffix": {
+      "default": "",
+      "type": "string",
+      "maxLength": 4
+     },
+     "separator": {
+      "default": ",",
+      "type": "string",
+      "maxLength": 1
+     },
+     "label": {
+      "default": "new followers in 30 days (example)",
+      "type": "string",
+      "maxLength": 48
+     },
+     "delta": {
+      "default": "+38%",
+      "type": "string",
+      "maxLength": 10
+     },
+     "deltaTone": {
+      "default": "up",
+      "type": "string",
+      "enum": [
+       "up",
+       "down",
+       "neutral"
+      ]
+     },
+     "countFrames": {
+      "default": 34,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 90
+     },
+     "widthShare": {
+      "default": 0.66,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.74
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
+     },
+     "anchorY": {
+      "default": 1250,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 36,
+      "type": "integer",
+      "minimum": 32,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "accent": {
+      "default": "#7CF0B4",
+      "type": "string"
+     },
+     "text": {
+      "default": "#F5F6F2",
+      "type": "string"
+     },
+     "muted": {
+      "default": "#A9AFB8",
+      "type": "string"
+     },
+     "tint": {
+      "default": "rgba(14,16,20,0.6)",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#5b6a78",
+      "type": "string"
+     }
+    },
+    "required": [
+     "value",
+     "decimals",
+     "prefix",
+     "suffix",
+     "separator",
+     "label",
+     "delta",
+     "deltaTone",
+     "countFrames",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "accent",
+     "text",
+     "muted",
+     "tint",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "value": 12400,
+    "decimals": 0,
+    "prefix": "",
+    "suffix": "",
+    "separator": ",",
+    "label": "new followers in 30 days (example)",
+    "delta": "+38%",
+    "deltaTone": "up",
+    "countFrames": 34,
+    "widthShare": 0.66,
+    "anchorX": 540,
+    "anchorY": 1250,
+    "inFrames": 9,
+    "holdFrames": 36,
+    "exitFrames": 7,
+    "accent": "#7CF0B4",
+    "text": "#F5F6F2",
+    "muted": "#A9AFB8",
+    "tint": "rgba(14,16,20,0.6)",
+    "ground": "#5b6a78"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-stat-odometer.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-stat-odometer-V",
+     "Lib-data-stat-odometer-S",
+     "Lib-data-stat-odometer-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 43,
+     "kind": "land",
+     "sfx": "impact",
+     "weight": "hero"
+    },
+    {
+     "frame": 46,
+     "kind": "reveal",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "data",
+    "beats": [
+     "number",
+     "proof"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "props": {
+      "value": 12400,
+      "label": "new followers in 30 days (example)",
+      "delta": "+38%"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.8666666666666667
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "yieldCaptions": "hide",
+    "box": {
+     "x": 0.16999999999999996,
+     "y": 0.5479166666666667,
+     "w": 0.66,
+     "h": 0.20625
+    }
+   }
   },
   {
    "id": "scene-hook-title",
