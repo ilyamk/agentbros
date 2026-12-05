@@ -1,6 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderMedia, selectComposition } from "@remotion/renderer";
+import { enableTailwind } from "@remotion/tailwind-v4";
 import { CliErrorObject, emitProgress, parseArgs, runScript } from "../src/lib/cli/index.js";
 import { transcriptHashOf } from "../src/lib/fx/beats.js";
 import { CUT_PRESENTATIONS } from "../src/lib/fx/cut-transitions.js";
@@ -105,31 +109,60 @@ function setup(source: string) {
   return { outputs: [SHOWCASE_DIR], metadata: { source, windows: effects.length } };
 }
 
-/** Renders `frames` of the previewed timeline to `output` with sound (bundle cache off: Node 26's webpack hash). */
-function renderRange(timeline: ReturnType<typeof showcaseTimeline>, from: number, to: number, output: string) {
+/**
+ * One bundle and one browser for the whole run: bundling first (cache off, Node 26's webpack hash) took about a minute a
+ * block. The public folder is linked, not copied.
+ */
+let session: Promise<{ serveUrl: string; browser: Awaited<ReturnType<typeof openBrowser>> }> | undefined;
+const renderSession = () =>
+  (session ??= (async () => {
+    emitProgress("Bundling once for every block");
+    const serveUrl = await bundle({
+      entryPoint: path.resolve("src", "index.ts"),
+      publicDir: path.resolve("public"),
+      outDir: mkdtempSync(path.join(tmpdir(), "fx-showcase-bundle-")),
+      symlinkPublicDir: true,
+      enableCaching: false,
+      webpackOverride: enableTailwind,
+    });
+    return { serveUrl, browser: await openBrowser("chrome", { logLevel: "error" }) };
+  })());
+
+/** Renders `frames` of the previewed timeline to `output` with sound. */
+async function renderRange(timeline: ReturnType<typeof showcaseTimeline>, from: number, to: number, output: string) {
   const job = planProjectRender(SHOWCASE_PROJECT, "vertical", process.cwd(), {
     timeline: true,
     previewTimeline: timeline,
   }).jobs[0]!;
   const end = Math.min(job.durationInFrames - 1, to);
-  const props = `${output}.props.json`;
-  writeFileSync(props, JSON.stringify(job.props));
-  run(
-    "pnpm",
-    [
-      "exec",
-      "remotion",
-      "render",
-      job.compositionId,
-      output,
-      "--props",
-      props,
-      `--frames=${Math.max(0, from)}-${end}`,
-      "--bundle-cache=false",
-      "--log=error",
-    ],
-    `render of ${path.basename(output)}`,
-  );
+  writeFileSync(`${output}.props.json`, JSON.stringify(job.props));
+  const { serveUrl, browser } = await renderSession();
+  const inputProps = job.props as Record<string, unknown>;
+  try {
+    const composition = await selectComposition({
+      serveUrl,
+      id: job.compositionId,
+      inputProps,
+      puppeteerInstance: browser,
+      logLevel: "error",
+    });
+    await renderMedia({
+      serveUrl,
+      composition,
+      inputProps,
+      codec: "h264",
+      frameRange: [Math.max(0, from), end],
+      outputLocation: path.resolve(output),
+      overwrite: true,
+      puppeteerInstance: browser,
+      logLevel: "error",
+    });
+  } catch (error) {
+    throw new CliErrorObject({
+      code: "INTERNAL",
+      message: `render of ${path.basename(output)} failed: ${(error instanceof Error ? error.message : String(error)).slice(0, 800)}`,
+    });
+  }
   return { from: Math.max(0, from), end };
 }
 
@@ -178,7 +211,7 @@ async function showBlock(block: ShowcaseBlock | string, partner?: ShowcaseBlock)
       : { start: preview.effects[0]!.start, end: preview.effects[0]!.end };
   mkdirSync(SHOWCASE_OUT, { recursive: true });
   const video = path.join(SHOWCASE_OUT, `${id}.mp4`);
-  const range = renderRange(
+  const range = await renderRange(
     showcaseTimeline(preview.timeline),
     span.start - Math.round(LEAD * fps),
     span.end + Math.round(TAIL * fps),
@@ -258,7 +291,9 @@ function joinAll(clips: { id: string; video: string; sheet: string }[]) {
       "-y",
       ...clips.flatMap((clip) => ["-i", clip.sheet]),
       "-filter_complex",
-      `${clips.map((_, index) => `[${index}:v]crop=iw/3:ih:iw/3:0,scale=270:-1[t${index}]`).join(";")};${clips.map((_, index) => `[t${index}]`).join("")}xstack=inputs=${clips.length}:layout=${clips.map((_, index) => `${(index % columns) * 270}_${Math.floor(index / columns) * 480}`).join("|")}:fill=black`,
+      clips.length === 1
+        ? "[0:v]crop=iw/3:ih:iw/3:0,scale=270:-1"
+        : `${clips.map((_, index) => `[${index}:v]crop=iw/3:ih:iw/3:0,scale=270:-1[t${index}]`).join(";")};${clips.map((_, index) => `[t${index}]`).join("")}xstack=inputs=${clips.length}:layout=${clips.map((_, index) => `${(index % columns) * 270}_${Math.floor(index / columns) * 480}`).join("|")}:fill=black`,
       "-frames:v",
       "1",
       sheet,
@@ -285,7 +320,8 @@ runScript(async () => {
     {
       name: "reuse",
       type: "boolean",
-      description: "With --all: keep a block's clip already in out/showcase instead of rendering it again",
+      description:
+        "With --all: keep a block's clip already in out/showcase, when it is newer than docs/library/catalogue.json, instead of rendering it again",
     },
   ] as const);
   if (args.setup) return setup(String(args.source));
@@ -304,7 +340,9 @@ runScript(async () => {
         code: "INVALID_INPUT",
         message: `${id} is neither a Reel FX block in docs/library/catalogue.json nor a cut presentation (run pnpm library:catalogue after adding a block)`,
       });
-    const shown = await showBlock(block ?? id, block ? showcasePartner(block, blocks) : undefined);
+    const shown = await showBlock(block ?? id, block ? showcasePartner(block, blocks) : undefined).finally(async () => {
+      if (session) await (await session).browser.close({ silent: true });
+    });
     return { outputs: [shown.video, shown.sheet], metadata: { seconds: shown.seconds } };
   }
   if (args.all) {
@@ -316,13 +354,16 @@ runScript(async () => {
       ...chosen.sort((a, b) => (a.overlay.family ?? "").localeCompare(b.overlay.family ?? "")),
       ...(args.family ? [] : cuts),
     ];
+    // A clip older than the catalogue may show a block as it was before its last change.
+    const libraryAt = statSync(path.join("docs", "library", "catalogue.json")).mtimeMs;
+    const freshClip = (file: string) => existsSync(file) && statSync(file).mtimeMs > libraryAt;
     const clips = [];
     const failed: { id: string; message: string }[] = [];
     for (const block of order) {
       const id = typeof block === "string" ? block : block.id;
       emitProgress(`Showing ${id} (${clips.length + failed.length + 1}/${order.length})`);
       const kept = { id, video: path.join(SHOWCASE_OUT, `${id}.mp4`), sheet: path.join(SHOWCASE_OUT, `${id}.jpg`) };
-      if (args.reuse && existsSync(kept.video) && existsSync(kept.sheet)) {
+      if (args.reuse && freshClip(kept.video) && existsSync(kept.sheet)) {
         clips.push({ ...kept, seconds: 0 });
         continue;
       }
@@ -330,10 +371,12 @@ runScript(async () => {
         clips.push(await showBlock(block, typeof block === "string" ? undefined : showcasePartner(block, blocks)));
       } catch (error) {
         failed.push({ id, message: error instanceof Error ? error.message : String(error) });
+        emitProgress(`${id} failed: ${failed[failed.length - 1]!.message.slice(0, 300)}`);
       }
     }
     if (!clips.length)
       throw new CliErrorObject({ code: "VALIDATION", message: "Nothing could be shown", details: { failed } });
+    if (session) await (await session).browser.close({ silent: true });
     const joined = joinAll(clips);
     return {
       outputs: [joined.reel, joined.sheet],
