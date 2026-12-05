@@ -1,0 +1,147 @@
+{
+  "family": "reframe",
+  "blocks": [
+    {
+      "id": "re-split-headline",
+      "files": ["src/motion/library/reel/reframe/SplitHeadline.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-split-headline-title",
+      "files": ["src/motion/library/reel/reframe/SplitHeadline.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-card-drop",
+      "files": ["src/motion/library/reel/reframe/CardDrop.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture dropped in as a card (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-broll-split",
+      "files": ["src/motion/library/reel/reframe/BrollSplit.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code); src/motion/library/data/BeforeAfterSplit"
+      }
+    },
+    {
+      "id": "re-broll-split-panel",
+      "files": ["src/motion/library/reel/reframe/BrollSplit.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code); src/motion/library/data/BeforeAfterSplit"
+      }
+    },
+    {
+      "id": "re-reel-frame",
+      "files": ["src/motion/library/reel/reframe/ReelFrame.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-reel-frame-chrome",
+      "files": ["src/motion/library/reel/reframe/ReelFrame.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code); lucide-static icons (ISC)"
+      }
+    },
+    {
+      "id": "re-place-in-grid",
+      "files": ["src/motion/library/reel/reframe/PlaceInGrid.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code); src/motion/library/scenes/QuadSplit"
+      }
+    },
+    {
+      "id": "re-place-in-grid-tiles",
+      "files": ["src/motion/library/reel/reframe/PlaceInGrid.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code); src/motion/library/scenes/QuadSplit"
+      }
+    },
+    {
+      "id": "re-cover-star",
+      "files": ["src/motion/library/reel/reframe/CoverStar.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code); src/motion/library/typography/BehindPopWord"
+      }
+    },
+    {
+      "id": "re-cover-star-lines",
+      "files": ["src/motion/library/reel/reframe/CoverStar.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "re-halftone-paper",
+      "files": ["src/motion/library/reel/reframe/HalftonePaper.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage"
+      }
+    },
+    {
+      "id": "re-halftone-paper-print",
+      "files": ["src/motion/library/reel/reframe/HalftonePaper.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage"
+      }
+    }
+  ],
+  "tests": ["tests/reel-reframe.test.ts"],
+  "previews": [
+    "docs/library/previews/re-split-headline.jpg",
+    "docs/library/previews/re-split-headline-title.jpg",
+    "docs/library/previews/re-card-drop.jpg",
+    "docs/library/previews/re-broll-split.jpg",
+    "docs/library/previews/re-broll-split-panel.jpg",
+    "docs/library/previews/re-reel-frame.jpg",
+    "docs/library/previews/re-reel-frame-chrome.jpg",
+    "docs/library/previews/re-place-in-grid.jpg",
+    "docs/library/previews/re-place-in-grid-tiles.jpg",
+    "docs/library/previews/re-cover-star.jpg",
+    "docs/library/previews/re-cover-star-lines.jpg",
+    "docs/library/previews/re-halftone-paper.jpg",
+    "docs/library/previews/re-halftone-paper-print.jpg"
+  ],
+  "showcase": [
+    "out/showcase/re-split-headline.jpg",
+    "out/showcase/re-split-headline-title.jpg",
+    "out/showcase/re-card-drop.jpg",
+    "out/showcase/re-broll-split.jpg",
+    "out/showcase/re-broll-split-panel.jpg",
+    "out/showcase/re-reel-frame.jpg",
+    "out/showcase/re-reel-frame-chrome.jpg",
+    "out/showcase/re-place-in-grid.jpg",
+    "out/showcase/re-place-in-grid-tiles.jpg",
+    "out/showcase/re-cover-star.jpg",
+    "out/showcase/re-cover-star-lines.jpg",
+    "out/showcase/re-halftone-paper.jpg",
+    "out/showcase/re-halftone-paper-print.jpg"
+  ],
+  "weaknesses": [
+    "re-card-drop has no tilt yet: the timeline's inset cannot rotate (CameraState.inset has no rotation and insetCss draws a level card), so the card swings and rests level; cardDropTilt(frame, props) already gives the roll per frame (swing 7° in the air, rest -2.5°) for when insetCss supports it. A top-level camera `rotate` would tilt the picture inside a level card, which is not the look, so it is not used.",
+    "fx:showcase shows one block at a time, so every drawing half (re-split-headline-title, re-broll-split-panel, re-reel-frame-chrome, re-place-in-grid-tiles, re-cover-star-lines, re-halftone-paper-print) is shown over the full, un-inset footage; the headline and the grid tiles then sit over the face there, which never happens with their camera half. The library previews show each camera half with its drawing half over the stand-in speaker.",
+    "fx:check's FX_OVER_FACE tests a front box against the face of the un-inset footage, so re-place-in-grid-tiles (whole grid) and re-split-headline-title (upper band) will be flagged although the camera half moves the face into the card, away from them. re-broll-split-panel's box is a full half and reaches the platform interface zone (FX_IN_UI_ZONE warning); its only text, the label chip, is inside the safe zone (brollLabelBox, tested).",
+    "The drawing halves repeat their camera half's geometry props (side/split/gutter, size/top, grid/cell/gap, timing); a plan must set the same values on both, nothing links them at run time.",
+    "re-halftone-paper is a grade plus a texture, not a true halftone: the picture is greyed and contrasted by CSS filters and a uniform dot screen is laid over it in overlay blend (dots read in the mid-tones, highlights stay paper). halftone-image's real screen needs the picture as a child, which a front layer cannot get. The blends work on the timeline only because the print layer puts mix-blend-mode on each element directly (no wrapper with opacity or transform); a TimelineOverlays wrapper that ever adds opacity, a filter or isolation around front overlays would flatten them into veils.",
+    "re-cover-star depends on the subject matte: on the stock clip the fine hair over the blinds is partly outside the matte, so the masthead's letters show over a few hair strands at the top of the head.",
+    "re-card-drop's fall uses curves.quadIn (gravity accelerates into the hit), not an intentCurves entry: none of them accelerates into its end. The reel frame's progress bar runs linear on purpose (a video's time).",
+    "Beats: the brief's 'example' is not a BeatKindSchema value; re-card-drop and re-broll-split list 'explanation' in its place.",
+    "The camera halves are checked in the vertical format only (re-card-drop and re-halftone-paper also take square and landscape); the split layouts assume a tall frame."
+  ],
+  "requests": [
+    "src/motion/library/types.ts CameraState.inset and src/motion/fx-camera.ts insetCss (plus TimelineFx CameraLayer and the CameraPreview): an optional `rotate` in degrees on the inset, applied to the card about its centre (transform: rotate on inset.card), so re-card-drop can pass cardDropTilt(frame, p) as inset.rotate; combineCameras keeps the winning inset's rotate.",
+    "src/types/fx-plan.ts BeatKindSchema: add 'example' (the brief gives it to re-card-drop and re-broll-split), or confirm 'explanation' as its stand-in; then update the two blocks' beats.",
+    "src/lib/fx/grammar.ts: remove re-split-headline, re-card-drop, re-broll-split, re-reel-frame, re-place-in-grid, re-cover-star, re-halftone-paper from PLANNED_BLOCKS and regenerate the skill's grammar/effects docs (pnpm fx:grammar --write-doc); tests/fx-grammar.test.ts fails on both until then. Review the rows that use re-card-drop for brand, product-demo and proof 'with a real screenshot / capture / source': the brief made re-card-drop the picture itself dropping in as a card, which carries no screenshot; those rows want re-broll-split (media prop) or a future media card.",
+    "src/lib/fx/check.ts FX_OVER_FACE and FX_IN_UI_ZONE: project the face through the active camera overlays (combineCameras + inset, as shownPoint in src/motion/library/reel/reframe/reframe-math.ts does) before testing front boxes, and let a block mark a full-bleed panel (overlay.fullBleed) whose box is a picture region rather than text, so reframe pairs are not flagged.",
+    "scripts/fx-showcase.ts / src/lib/fx/showcase.ts: show a camera block together with its pairsWith drawing half (same span), so the reframe pairs can be judged on footage as a plan places them.",
+    "contrib/protected.json / .github/CODEOWNERS: protect src/motion/library/reel/reframe/*.tsx, reframe-math.ts, MANIFEST.json and tests/reel-reframe.test.ts (tests/workflows.test.ts names them as unprotected).",
+    "credits/<id>.json for the thirteen blocks from the credit lines in this manifest; regenerate docs/library/catalogue.json and the scenes category overview sheet."
+  ]
+}
