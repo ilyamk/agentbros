@@ -57,7 +57,10 @@ export const iosWidgetsSchema = z.object({
   /** A small Calendar widget under the medium one, right-aligned; null leaves it out. */
   calendar: calendarSchema.nullable().default(null),
   ringColour: z.string().default("#30d158"),
-  /** Glass tint over the blurred picture; darker keeps the white number legible on bright footage. */
+  /**
+   * Glass tint over the blurred picture. The default matches the reference over a wallpaper; over bright footage (a
+   * beige or white shirt) a plan sets about rgba(28,24,22,0.44) so the white number stays legible.
+   */
   tint: z.string().default("rgba(36,30,26,0.26)"),
   /** Blur of the picture behind the glass, in points. */
   blur: z.number().min(0).max(30).default(9),
@@ -211,7 +214,7 @@ export const IosWidgets: React.FC<IosWidgetsProps> = (p) => {
     // A thin dark rim with a light specular edge, top-left brighter, as the Liquid Glass edge reads.
     boxShadow: [
       `inset 0 0 0 ${0.6 * pt}px rgba(40,20,5,0.45)`,
-      `inset ${1.2 * pt}px ${1.2 * pt}px ${0.8 * pt}px rgba(255,255,255,0.35)`,
+      `inset ${1.2 * pt}px ${1.2 * pt}px ${0.8 * pt}px rgba(255,255,255,0.5)`,
       `inset -${1 * pt}px -${1 * pt}px ${0.8 * pt}px rgba(255,255,255,0.18)`,
       `0 ${6 * pt}px ${18 * pt}px rgba(0,0,0,0.18)`,
     ].join(", "),

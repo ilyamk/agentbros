@@ -6,7 +6,7 @@ import { useFittedLinesFontSize } from "../../../text";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import { cardPresence } from "../data/glass";
-import { centredBox, itemTicks, tickSchema, uiTimingSchema } from "./kit";
+import { centredBox, exitOpacity, itemTicks, tickSchema, uiTimingSchema } from "./kit";
 
 /**
  * A generic, unbranded tier list: rows of coloured tier labels (S, A, B, C) on a dark frosted card, and item chips
@@ -84,10 +84,12 @@ export const tierListState = (frame: number, p: TierListProps) => {
   const chips = tierListDrops(p).map((at, i) => {
     const fall = progress(frame, at, p.dropFrames, intentCurves.punch);
     const settle = progress(frame, at, p.dropFrames + 6, intentCurves.settle);
-    const tilt = (random(`${p.seed}-${i}`) * 2 - 1) * 9 * (1 - settle);
+    // Small enough that a tilted chip stays inside its clipped row band.
+    const tilt = (random(`${p.seed}-${i}`) * 2 - 1) * 4 * (1 - settle);
     return { fall, opacity: progress(frame, at, 3, "linear"), tilt };
   });
-  return { ...card, chips };
+  // Title, rows and chips fade as one group ahead of the glass, so no chip hangs over the speaker on exit.
+  return { ...card, chips, content: card.opacity * exitOpacity(frame, exitAt, p.exitFrames) };
 };
 
 export const tierListCues = (p: TierListProps): Cue[] => [
@@ -159,7 +161,7 @@ export const TierList: React.FC<TierListProps> = (p) => {
             opacity: s.opacity,
           }}
         />
-        <div style={{ position: "absolute", inset: 0, opacity: s.opacity, overflow: "hidden", borderRadius: u(30) }}>
+        <div style={{ position: "absolute", inset: 0, opacity: s.content, overflow: "hidden", borderRadius: u(30) }}>
           {p.title ? (
             <div
               style={{
@@ -220,36 +222,49 @@ export const TierList: React.FC<TierListProps> = (p) => {
             const c = s.chips[i]!;
             if (c.opacity <= 0 || it.tier >= p.tiers.length) return null;
             const restY = rowY(it.tier) + (p.rowPx - chipH) / 2;
-            // From just above the card, clipped by it: a chip never crosses the speaker above the card.
-            const fromY = -chipH;
+            // Each chip drops less than a row from above its own slot and is clipped to its own row band, so it
+            // never crosses the title or another row's chip.
+            const fromY = restY - 0.8 * p.rowPx;
             const y = fromY + (restY - fromY) * c.fall;
             const x = PAD + labelW + 8 + chipGap + slot[i]! * (chipW + chipGap);
+            const bandTop = rowY(it.tier) - ROW_GAP / 2;
             return (
               <div
                 key={i}
                 style={{
                   position: "absolute",
-                  left: u(x),
-                  top: u(y),
-                  width: u(chipW),
-                  height: u(chipH),
-                  borderRadius: u(12),
-                  background: p.chip,
-                  boxShadow: `0 ${u(6)}px ${u(14)}px rgba(0,0,0,0.25)`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontFamily: cyrillicGroteskFont,
-                  fontWeight: 600,
-                  fontSize: u(chipSize),
-                  lineHeight: 1,
-                  color: p.chipText,
-                  whiteSpace: "nowrap",
-                  opacity: c.opacity,
-                  transform: `rotate(${c.tilt}deg)`,
+                  left: u(PAD + labelW + 8),
+                  top: u(bandTop),
+                  width: u(trackW),
+                  height: u(p.rowPx + ROW_GAP),
+                  overflow: "hidden",
                 }}
               >
-                {it.label}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: u(x - (PAD + labelW + 8)),
+                    top: u(y - bandTop),
+                    width: u(chipW),
+                    height: u(chipH),
+                    borderRadius: u(12),
+                    background: p.chip,
+                    boxShadow: `0 ${u(6)}px ${u(14)}px rgba(0,0,0,0.25)`,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: cyrillicGroteskFont,
+                    fontWeight: 600,
+                    fontSize: u(chipSize),
+                    lineHeight: 1,
+                    color: p.chipText,
+                    whiteSpace: "nowrap",
+                    opacity: c.opacity,
+                    transform: `rotate(${c.tilt}deg)`,
+                  }}
+                >
+                  {it.label}
+                </div>
               </div>
             );
           })}

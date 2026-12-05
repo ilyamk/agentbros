@@ -135,6 +135,7 @@ test("ui-imessage: bubbles send on their ticks, Delivered after the last, the fi
   const sends = iMessageSends(p);
   assert.equal(heroOf(iMessageCues(p)), sends[0]! + IMESSAGE_HIT);
   assert.ok(iMessageState(sends[0]! + IMESSAGE_HIT, p).bubbles[0]!.pop >= 0.95, "first bubble full size at the hero");
+  assert.ok(iMessageState(6, p).bubbles[0]!.opacity >= 1, "the first bubble reads in the first 6 frames");
   assert.equal(iMessageState(sends[2]! - 1, p).bubbles[2]!.opacity, 0, "the last waits for its tick");
   assert.equal(iMessageState(sends[2]! + p.popFrames - 1, p).receipt, 0, "Delivered waits for the last bubble");
   const end = iMessageFrames(p) - 1;

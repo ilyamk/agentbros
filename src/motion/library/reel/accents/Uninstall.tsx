@@ -19,9 +19,9 @@ export const UNINSTALL_MAX_FRAMES = 8;
 export const uninstallSchema = z.object({
   glitchFrames: z.number().int().min(2).max(UNINSTALL_MAX_FRAMES).default(6),
   /** Largest sideways jolt, px at 1080 wide. */
-  amplitudePx: z.number().min(4).max(60).default(26),
+  amplitudePx: z.number().min(4).max(60).default(44),
   /** Largest hue slip, degrees (kept small: skin never turns green). */
-  hueDeg: z.number().min(0).max(30).default(12),
+  hueDeg: z.number().min(0).max(30).default(6),
   seed: z.string().default("uninstall"),
 });
 export type UninstallProps = z.infer<typeof uninstallSchema>;
@@ -90,13 +90,14 @@ export const uninstallBands = (frame: number, p: UninstallSlicesProps): GlitchBa
   const count = Math.max(1, Math.round(p.bands * g.strength));
   return Array.from({ length: count }, (_, i) => {
     const r = (k: string) => random(`${p.seed}-band-${k}-${g.step}-${i}`);
-    const h = 14 + 110 * r("h") ** 2;
+    // Thin tears: the fringes and the dark torn edge carry the effect, not a recoloured slab across the face.
+    const h = 6 + 46 * r("h") ** 2;
     return {
       y: 120 + r("y") * (1920 - 240 - h),
       h,
       shift: (r("s") * 2 - 1) * p.shiftPx * g.strength,
-      hue: (r("hue") > 0.5 ? 1 : -1) * (28 + 30 * r("deg")),
-      fringe: 3 + 9 * r("f"),
+      hue: (r("hue") > 0.5 ? 1 : -1) * (6 + 8 * r("deg")),
+      fringe: Math.min(3 + 9 * r("f"), Math.max(2, h / 2)),
     };
   });
 };
@@ -120,7 +121,7 @@ export const UninstallSlices: React.FC<UninstallSlicesProps> = (p) => {
       {bands.map((band, i) => {
         // The band's picture slips in hue (hue-rotate keeps luminance, so nothing flashes); its displaced edge and the
         // red and cyan fringes either side of it read as the picture torn sideways.
-        const filter = `hue-rotate(${band.hue.toFixed(1)}deg) saturate(1.5) contrast(1.12)`;
+        const filter = `hue-rotate(${band.hue.toFixed(1)}deg) saturate(1.1) contrast(1.12)`;
         const left = band.shift > 0 ? band.shift : 0;
         const right = band.shift < 0 ? -band.shift : 0;
         return (

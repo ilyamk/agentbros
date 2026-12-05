@@ -3,6 +3,7 @@ import { continueRender, delayRender } from "remotion";
 import { z } from "zod";
 import { primaryFont } from "../../../../lib/fonts";
 import { checkFills } from "../../ui/UiCheckList";
+import { intentCurves, progress } from "../../../timing";
 
 /**
  * Shared helpers of Reel FX family F (interface replicas and generic UI): the iOS type stack, the tick schedule every
@@ -21,6 +22,13 @@ export const uiTimingSchema = {
   holdFrames: z.number().int().min(10).max(450).default(36),
   exitFrames: z.number().int().min(0).max(20).default(7),
 };
+
+/**
+ * Opacity of a card's content on exit: it fades over the first half of the card's exit, ahead of the card, so the
+ * content never hangs as a ghost over a card that is already gone.
+ */
+export const exitOpacity = (frame: number, exitAt: number, exitFrames: number) =>
+  exitFrames > 0 ? 1 - progress(frame, exitAt, Math.max(2, Math.ceil(exitFrames * 0.5)), intentCurves.snap) : 1;
 
 /** Tick props: a plan's `ticks` land in `tickFrames` (one per item); without them items follow `firstAt` and `gap`. */
 export const tickSchema = {

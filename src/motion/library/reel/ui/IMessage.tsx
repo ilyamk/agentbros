@@ -4,7 +4,16 @@ import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
 import { cardPresence } from "../data/glass";
-import { centredBox, IOS_FONT, itemTicks, mixHex, tickSchema, uiTimingSchema, useWrappedText } from "./kit";
+import {
+  centredBox,
+  exitOpacity,
+  IOS_FONT,
+  itemTicks,
+  mixHex,
+  tickSchema,
+  uiTimingSchema,
+  useWrappedText,
+} from "./kit";
 
 /**
  * A replica of iOS 27 Messages (reference: iOS Simulator, iPhone 18 Pro, light mode, 2026-12-05): outgoing blue
@@ -61,6 +70,8 @@ export const iMessageSchema = z.object({
   /** Paint the white Messages screen behind the bubbles; off sets them straight on the picture. */
   panel: z.boolean().default(true),
   ...tickSchema,
+  /** The first message sends while the panel pops in (never before frame 3), so the thread never shows empty. */
+  firstAt: z.number().int().min(0).max(120).default(3),
   gap: z.number().int().min(3).max(90).default(16),
   /** Frames a bubble takes to send. */
   popFrames: z.number().int().min(3).max(14).default(8),
@@ -84,7 +95,8 @@ export const iMessageDefaults = iMessageSchema.parse({});
 export const IMESSAGE_HIT = 4;
 const RECEIPT_DELAY = 5;
 
-export const iMessageSends = (p: IMessageProps) => itemTicks(p.messages.length, p, p.inFrames - 2);
+export const iMessageSends = (p: IMessageProps) =>
+  itemTicks(p.messages.length, p, Math.max(0, Math.min(3, p.inFrames - 2)));
 export const iMessageLand = (p: IMessageProps) =>
   Math.max(...iMessageSends(p)) + p.popFrames + (p.receipt ? RECEIPT_DELAY : 0);
 export const iMessageFrames = (p: IMessageProps) => iMessageLand(p) + p.holdFrames + p.exitFrames;
@@ -120,7 +132,9 @@ export const iMessageState = (frame: number, p: IMessageProps) => {
   }));
   const last = sends[sends.length - 1]! + p.popFrames;
   const receipt = p.receipt ? progress(frame, last, RECEIPT_DELAY, "linear") : 0;
-  return { ...panel, bubbles, receipt };
+  // On exit the thread fades as one group inside the panel and ahead of it, so no blue bubble outlasts its screen.
+  const content = exitOpacity(frame, exitAt, p.exitFrames);
+  return { ...panel, bubbles, receipt, content };
 };
 
 export const iMessageCues = (p: IMessageProps): Cue[] => [
@@ -204,103 +218,105 @@ export const IMessage: React.FC<IMessageProps> = (p) => {
           fontVariationSettings: `"opsz" ${M.bodySize}`,
         }}
       >
-        {p.timestamp ? (
-          <div
-            style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: (M.panelTop - 0.152 * M.metaSize) * pt,
-              textAlign: "center",
-              fontSize: M.metaSize * pt,
-              lineHeight: 1,
-              color: M.colours.meta,
-              whiteSpace: "nowrap",
-              fontVariationSettings: `"opsz" ${M.metaSize}`,
-            }}
-          >
-            <span style={{ fontWeight: 600 }}>{first}</span>
-            {rest.length ? ` ${rest.join(" ")}` : ""}
-          </div>
-        ) : null}
-        {p.messages.map((_, i) => {
-          const b = s.bubbles[i]!;
-          if (b.opacity <= 0) return null;
-          const n = lines[i]!;
-          const h = n * M.lineH + 2 * M.padY;
-          const w = n > 1 ? M.maxBubbleW : Math.max(...wrap.widths[i]!) / pt + 2 * M.padX;
-          const top = tops[i]!;
-          const scale = 0.55 + 0.45 * b.pop;
-          return (
+        <div style={{ position: "absolute", inset: 0, opacity: s.content }}>
+          {p.timestamp ? (
             <div
-              key={i}
               style={{
                 position: "absolute",
-                left: (right - w) * pt,
-                top: top * pt,
-                width: w * pt,
-                height: h * pt,
-                opacity: b.opacity,
-                transform: `translateY(${(1 - b.pop) * 10 * pt}px) scale(${scale})`,
-                transformOrigin: "100% 100%",
+                left: 0,
+                right: 0,
+                top: (M.panelTop - 0.152 * M.metaSize) * pt,
+                textAlign: "center",
+                fontSize: M.metaSize * pt,
+                lineHeight: 1,
+                color: M.colours.meta,
+                whiteSpace: "nowrap",
+                fontVariationSettings: `"opsz" ${M.metaSize}`,
               }}
             >
-              {i === last ? (
-                <svg
-                  width={30 * pt}
-                  height={12 * pt}
-                  viewBox="-28 -4 30 12"
-                  style={{ position: "absolute", right: -2 * pt, bottom: -8 * pt, overflow: "visible" }}
-                  aria-hidden
-                >
-                  <path d={TAIL} fill={M.colours.bottom} />
-                </svg>
-              ) : null}
+              <span style={{ fontWeight: 600 }}>{first}</span>
+              {rest.length ? ` ${rest.join(" ")}` : ""}
+            </div>
+          ) : null}
+          {p.messages.map((_, i) => {
+            const b = s.bubbles[i]!;
+            if (b.opacity <= 0) return null;
+            const n = lines[i]!;
+            const h = n * M.lineH + 2 * M.padY;
+            const w = n > 1 ? M.maxBubbleW : Math.max(...wrap.widths[i]!) / pt + 2 * M.padX;
+            const top = tops[i]!;
+            const scale = 0.55 + 0.45 * b.pop;
+            return (
               <div
+                key={i}
                 style={{
                   position: "absolute",
-                  inset: 0,
-                  borderRadius: M.radius * pt,
-                  background: `linear-gradient(180deg, ${fillAt(top)}, ${fillAt(top + h)})`,
-                }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  left: M.padX * pt,
-                  top: M.padY * pt,
-                  fontSize: wrap.fontSize,
-                  lineHeight: `${M.lineH * pt}px`,
-                  color: M.colours.text,
-                  whiteSpace: "pre",
-                  letterSpacing: BODY_TRACKING,
+                  left: (right - w) * pt,
+                  top: top * pt,
+                  width: w * pt,
+                  height: h * pt,
+                  opacity: b.opacity,
+                  transform: `translateY(${(1 - b.pop) * 10 * pt}px) scale(${scale})`,
+                  transformOrigin: "100% 100%",
                 }}
               >
-                {wrap.lines[i]!.join("\n")}
+                {i === last ? (
+                  <svg
+                    width={30 * pt}
+                    height={12 * pt}
+                    viewBox="-28 -4 30 12"
+                    style={{ position: "absolute", right: -2 * pt, bottom: -8 * pt, overflow: "visible" }}
+                    aria-hidden
+                  >
+                    <path d={TAIL} fill={M.colours.bottom} />
+                  </svg>
+                ) : null}
+                <div
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    borderRadius: M.radius * pt,
+                    background: `linear-gradient(180deg, ${fillAt(top)}, ${fillAt(top + h)})`,
+                  }}
+                />
+                <div
+                  style={{
+                    position: "absolute",
+                    left: M.padX * pt,
+                    top: M.padY * pt,
+                    fontSize: wrap.fontSize,
+                    lineHeight: `${M.lineH * pt}px`,
+                    color: M.colours.text,
+                    whiteSpace: "pre",
+                    letterSpacing: BODY_TRACKING,
+                  }}
+                >
+                  {wrap.lines[i]!.join("\n")}
+                </div>
               </div>
+            );
+          })}
+          {p.receipt && s.receipt > 0 ? (
+            <div
+              style={{
+                position: "absolute",
+                left: (right - Math.max(lastW, 120)) * pt,
+                width: (Math.max(lastW, 120) - M.receiptRight) * pt,
+                top: (lastBottom + M.receiptBaseline - 0.857 * M.metaSize) * pt,
+                textAlign: "right",
+                fontSize: M.metaSize * pt,
+                lineHeight: 1,
+                fontWeight: 600,
+                color: M.colours.meta,
+                opacity: s.receipt,
+                whiteSpace: "nowrap",
+                fontVariationSettings: `"opsz" ${M.metaSize}`,
+              }}
+            >
+              {p.receipt}
             </div>
-          );
-        })}
-        {p.receipt && s.receipt > 0 ? (
-          <div
-            style={{
-              position: "absolute",
-              left: (right - Math.max(lastW, 120)) * pt,
-              width: (Math.max(lastW, 120) - M.receiptRight) * pt,
-              top: (lastBottom + M.receiptBaseline - 0.857 * M.metaSize) * pt,
-              textAlign: "right",
-              fontSize: M.metaSize * pt,
-              lineHeight: 1,
-              fontWeight: 600,
-              color: M.colours.meta,
-              opacity: s.receipt,
-              whiteSpace: "nowrap",
-              fontVariationSettings: `"opsz" ${M.metaSize}`,
-            }}
-          >
-            {p.receipt}
-          </div>
-        ) : null}
+          ) : null}
+        </div>
       </div>
     </AbsoluteFill>
   );

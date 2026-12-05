@@ -8,7 +8,7 @@ import { intentCurves, progress } from "../../../timing";
 import { cyrillicCondensedFont } from "../../../../lib/fonts-cyrillic";
 import type { CameraState, Cue } from "../../types";
 import { LightPortrait } from "../light/LightPortrait";
-import { PREVIEW_CHIN, clamp01, placeInSafe, rgba } from "./shared";
+import { PREVIEW_CHIN, clamp01, placeInSafe } from "./shared";
 
 /**
  * Pause and point: the speaker's picture stops on a frame (CameraState.freeze), loses some colour and pushes in a
@@ -23,7 +23,7 @@ export const pausePointSchema = z.object({
   /** Frames the picture stays frozen; the block's whole length. */
   holdFrames: z.number().int().min(8).max(240).default(48),
   /** How much colour the frozen picture loses, 0..1. */
-  desaturate: z.number().min(0).max(0.9).default(0.5),
+  desaturate: z.number().min(0).max(0.9).default(0.3),
   /** Push-in over the hold, a hair so the still never feels dead (1 for none). */
   push: z.number().min(1).max(1.12).default(1.04),
   /** Frames the grade takes to settle in and out. */
@@ -258,7 +258,7 @@ export const PausePointArrow: React.FC<PausePointArrowProps> = (p) => {
                     cx={g.target.x}
                     cy={g.target.y}
                     r={RING * (0.55 + 0.45 * s.ring)}
-                    fill={i === 0 ? "none" : rgba(p.accent, 0.18)}
+                    fill="none"
                     stroke={i === 0 ? line.stroke : p.accent}
                     strokeWidth={i === 0 ? 7 + 6 : 7}
                     opacity={clamp01(s.ring * 1.5)}

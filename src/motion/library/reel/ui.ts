@@ -64,7 +64,12 @@ export const items: LibraryItem[] = [
       intensity: [2, 5],
       pairsWith: ["cam-punch"],
       showcase: {
-        props: { header: "Focus", labels: ["Do Not Disturb", "Silence Notifications", "Grayscale"] },
+        props: {
+          header: "Focus",
+          labels: ["Do Not Disturb", "Silence Notifications", "Grayscale"],
+          ptScale: 2.2,
+          page: false,
+        },
         atSec: 1.5,
         durationSec: iosTogglesFrames(iosTogglesDefaults) / 30,
       },
@@ -116,7 +121,7 @@ export const items: LibraryItem[] = [
       beats: ["example", "quote", "claim", "story-turn", "proof"],
       intensity: [2, 5],
       showcase: {
-        props: { messages: ["Are you still editing by hand?", "This took me 10 minutes", "Sending you the link"] },
+        props: { messages: ["Still editing by hand?", "This took me 10 minutes", "Sending you the link"] },
         atSec: 1.5,
         durationSec: iMessageFrames(iMessageDefaults) / 30,
       },
@@ -171,7 +176,8 @@ export const items: LibraryItem[] = [
       beats: ["number", "product-demo", "proof"],
       intensity: [2, 5],
       showcase: {
-        props: { rings: [72, null, null, null] },
+        // Over a beige blazer the glass needs a deeper tint than over a wallpaper, and the caption has no wallpaper to sit on.
+        props: { rings: [72, null, null, null], caption: "", tint: "rgba(28,24,22,0.44)" },
         atSec: 1.5,
         durationSec: iosWidgetsFrames(iosWidgetsDefaults) / 30,
       },
