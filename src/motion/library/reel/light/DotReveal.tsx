@@ -9,8 +9,8 @@ import { LightPortrait, PORTRAIT_FACE } from "./LightPortrait";
 /**
  * A halftone dot field blooms out of the speaker and resolves into the picture: a ring of print dots grows from the
  * face to the frame's edges (small near the face, solid towards the corners, the halftone ramp), holds a beat, then
- * the dots shrink away from the face outward and leave the footage clean. Near the face the dots stay tiny, so the
- * face is always readable. `originX`/`originY` are the face centre in output pixels.
+ * the dots shrink away from the face outward and leave the footage clean. Inside `faceRadius` there are no dots at all,
+ * so the face is always clean. `originX`/`originY` are the face centre in output pixels.
  */
 export const dotRevealSchema = z.object({
   originX: z.number().min(0).max(1920).default(PORTRAIT_FACE.x),
@@ -22,10 +22,10 @@ export const dotRevealSchema = z.object({
   ink: z.string().default("#16131A"),
   /** Ink opacity, so the footage still breathes under the densest dots. */
   inkOpacity: z.number().min(0.3).max(1).default(0.92),
-  /** Radius around the face (px at 1080 wide) where dots stay tiny. */
-  faceRadius: z.number().min(80).max(700).default(300),
+  /** Radius around the face (px at 1080 wide) kept clean: no dots inside it, a soft ramp just outside. */
+  faceRadius: z.number().min(80).max(700).default(440),
   /** Darkness of the screen at the frame's far corner, 0..1 (1: dots meet). */
-  edgeDarkness: z.number().min(0.3).max(1).default(0.86),
+  edgeDarkness: z.number().min(0.3).max(1).default(0.72),
   growFrames: z.number().int().min(4).max(40).default(14),
   holdFrames: z.number().int().min(0).max(120).default(6),
   resolveFrames: z.number().int().min(6).max(60).default(20),
@@ -64,9 +64,9 @@ export const dotDarkness = (
   };
   const grown = smooth((state.grow - dist) / state.feather);
   const resolved = 1 - smooth((state.resolve - dist) / state.feather);
-  const fromFace = smooth((dist - p.faceRadius * 0.5) / p.faceRadius);
+  const fromFace = smooth((dist - p.faceRadius) / (p.faceRadius * 0.6));
   const ramp = 0.12 + 0.88 * smooth(dist / (reach * 0.85));
-  return p.edgeDarkness * grown * resolved * (0.06 + 0.94 * fromFace) * ramp;
+  return p.edgeDarkness * grown * resolved * fromFace * ramp;
 };
 
 /** The farthest frame corner from the origin, in px at 1080 wide. */

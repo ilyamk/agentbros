@@ -7,7 +7,7 @@ import { LightPortrait, PORTRAIT_FACE } from "./LightPortrait";
 import { envelope } from "./looks";
 
 /**
- * A spotlight on the speaker: the frame around them dims and loses colour (a masked `backdrop-filter` over the
+ * A spotlight on the speaker: the frame around them dims in a warm key and loses a little colour (a masked `backdrop-filter` over the
  * picture, with a soft hole at the face, so the face itself is never darkened or filtered), a warm pool opens on them
  * in soft light, a faint shaft falls from above, and optional seeded glitter specks burst around the pool on the hit.
  * `anchorX`/`anchorY` are the face centre in output pixels. It must sit on a front layer directly over the picture.
@@ -18,15 +18,16 @@ export const spotlightSchema = z.object({
   /** Radius of the pool in px at 1080 wide; about the head's height. */
   radius: z.number().min(150).max(900).default(420),
   /** How far the frame around the pool darkens, 0..0.8 (brightness drops by this share). */
-  dim: z.number().min(0).max(0.8).default(0.62),
+  dim: z.number().min(0).max(0.8).default(0.45),
   /** How much colour the dimmed frame loses, 0..1. */
-  desaturate: z.number().min(0).max(1).default(0.3),
+  desaturate: z.number().min(0).max(1).default(0.12),
   light: z.string().default("#FFD9A8"),
   /** Strength of the warm pool on the face (soft-light, so it never clips to white). */
   warmth: z.number().min(0).max(0.8).default(0.5),
   beam: z.boolean().default(true),
   glitter: z.boolean().default(true),
-  glitterCount: z.number().int().min(4).max(60).default(26),
+  /** Few, large glints read as a deliberate hit; many small ones read as dust. */
+  glitterCount: z.number().int().min(4).max(60).default(12),
   seed: z.string().default("spotlight"),
   inFrames: z.number().int().min(2).max(24).default(10),
   holdFrames: z.number().int().min(0).max(450).default(56),
@@ -38,8 +39,8 @@ export type SpotlightProps = z.infer<typeof spotlightSchema>;
 export const spotlightDefaults = spotlightSchema.parse({});
 export const spotlightFrames = (p: SpotlightProps) => p.inFrames + p.holdFrames + p.exitFrames;
 
-const GLITTER_DELAY = 14;
-const GLITTER_LIFE = [24, 46] as const;
+const GLITTER_DELAY = 32;
+const GLITTER_LIFE = [14, 24] as const;
 
 export type GlitterSpeck = { x: number; y: number; size: number; opacity: number; rotate: number };
 
@@ -67,7 +68,7 @@ export const spotlightState = (
       specks.push({
         x: p.anchorX + Math.cos(angle) * dist,
         y: p.anchorY + Math.sin(angle) * dist * 1.15 - 30 * t,
-        size: (7 + 12 * r("size")) * Math.max(0, twinkle),
+        size: (14 + 18 * r("size")) * Math.max(0, twinkle),
         opacity: Math.max(0, twinkle) * strength,
         rotate: r("rot") * 45 + frame * 2,
       });
@@ -96,7 +97,8 @@ export const Spotlight: React.FC<SpotlightProps> = (p) => {
   const ry = p.radius * unit * 1.18 * s.open;
   const cy = ay - p.radius * unit * 0.05;
   const k = s.strength;
-  const dimFilter = `brightness(${(1 - p.dim * k).toFixed(4)}) saturate(${(1 - p.desaturate * k).toFixed(4)})`;
+  // A touch of sepia before the dim keeps the shadow in the pool's warm key instead of going slate grey.
+  const dimFilter = `sepia(${(0.15 * k).toFixed(4)}) brightness(${(1 - p.dim * k).toFixed(4)}) saturate(${(1 - p.desaturate * k).toFixed(4)})`;
   const hole = `radial-gradient(ellipse ${rx}px ${ry}px at ${ax}px ${cy}px, transparent 0%, transparent 50%, rgba(0,0,0,0.55) 78%, #000 100%)`;
   return (
     <AbsoluteFill>

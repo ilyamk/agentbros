@@ -1,5 +1,6 @@
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { Video } from "@remotion/media";
+import { AbsoluteFill, Freeze, Img, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { cyrillicCondensedFont } from "../../../../lib/fonts-cyrillic";
 import { useFittedFontSize } from "../../../text";
@@ -8,9 +9,10 @@ import type { Cue } from "../../types";
 import { LightPortrait } from "./LightPortrait";
 
 /**
- * A strip of film slides into the bottom third: sprocket holes along both edges, a row of illustrative frames (tinted
- * blocks with a horizon and a subject, not anybody's footage), and a playhead with a running timecode sweeping over
- * them, the frame under it lit. For an example, a "here's the edit" moment or a transition between parts of a story.
+ * A strip of film slides into the bottom third: sprocket holes along both edges, a row of frames of the speaker's own
+ * footage (`media`, a video under public/, sampled evenly between `fromSec` and `toSec`; or `frames`, stills), and a
+ * playhead with the source timecode (m:ss) sweeping over them, the frame under it lit. Without footage the frames fall
+ * back to illustrative tinted blocks. For an example, a "here's the edit" moment or a transition between parts of a story.
  * `anchorX`/`anchorY` are the strip's centre in output pixels; it stays inside the platform's safe zone.
  */
 export const filmTimelineSchema = z.object({
@@ -20,11 +22,23 @@ export const filmTimelineSchema = z.object({
   widthShare: z.number().min(0.4).max(0.74).default(0.74),
   /** Frames visible on the strip. */
   count: z.number().int().min(3).max(9).default(5),
+  /** The source video (a path under public/) the frames are sampled from; the fx compiler can fill it with the clip. */
+  media: z.string().optional(),
+  /** Stills (paths under public/), one per frame, used when there is no `media`. */
+  frames: z.array(z.string()).max(12).optional(),
+  /** Horizontal focus of the footage inside each frame (0 left, 1 right): the speaker's face. */
+  focusX: z.number().min(0).max(1).default(0.5),
+  /** Vertical focus (0 top, 1 bottom): the face, about a third down in a talking-head shot. */
+  focusY: z.number().min(0).max(1).default(0.35),
+  /** How far each frame crops in on the focus: 1 shows the picture's full height. */
+  frameZoom: z.number().min(1).max(3).default(1.7),
+  /** Fallback tints when neither `media` nor `frames` is given. */
   tints: z.array(z.string()).min(1).max(12).default(["#E39B6F", "#7FB2BA", "#D8C27A", "#9C8BB8", "#86A873", "#D9877A"]),
   film: z.string().default("#141316"),
   accent: z.string().default("#FF5A3C"),
-  /** Seconds the playhead's timecode runs over the strip. */
-  timecodeSeconds: z.number().min(1).max(600).default(12),
+  /** Source seconds the strip covers: the first frame is at `fromSec`, the last at `toSec`; the timecode shows them. */
+  fromSec: z.number().min(0).max(36000).default(0),
+  toSec: z.number().min(0.5).max(36000).default(12),
   seed: z.string().default("film-timeline"),
   inFrames: z.number().int().min(4).max(24).default(12),
   holdFrames: z.number().int().min(10).max(450).default(60),
@@ -39,7 +53,7 @@ export const filmTimelineFrames = (p: FilmTimelineProps) => p.inFrames + p.holdF
 /** The strip's size in px at 1080 wide, and the timecode chip's overhang above it. */
 const stripSize = (p: FilmTimelineProps) => {
   const w = p.widthShare * 1080;
-  return { w, h: w * 0.27, overhang: 84 };
+  return { w, h: w * 0.27, overhang: 96 };
 };
 
 /** Playhead travel: from the first frame's start to the last frame's end, as shares of the strip's width. */
@@ -90,12 +104,52 @@ export const filmTimelineBox = (p: FilmTimelineProps) => {
   };
 };
 
-const timecode = (seconds: number) => {
-  const whole = Math.floor(seconds);
-  const frames = Math.floor((seconds - whole) * 30);
-  const mm = Math.floor(whole / 60);
-  const ss = whole % 60;
-  return `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}:${String(frames).padStart(2, "0")}`;
+/** Source time as m:ss (h:mm:ss past an hour). */
+export const filmTimecode = (seconds: number) => {
+  const whole = Math.max(0, Math.floor(seconds));
+  const h = Math.floor(whole / 3600);
+  const m = Math.floor((whole % 3600) / 60);
+  const ss = String(whole % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+};
+
+/** The source second each frame shows: evenly spaced, each at its frame's own middle on the strip. */
+export const filmFrameTimes = (p: Pick<FilmTimelineProps, "count" | "fromSec" | "toSec">) =>
+  Array.from(
+    { length: p.count },
+    (_, i) => p.fromSec + ((Math.max(p.fromSec, p.toSec) - p.fromSec) * (i + 0.5)) / p.count,
+  );
+
+/** One frame of footage: a still, or the video held on its source second. */
+const FootageFrame: React.FC<{
+  media?: string;
+  still?: string;
+  atSec: number;
+  focusX: number;
+  focusY: number;
+  zoom: number;
+  lit: number;
+}> = (props) => {
+  const { fps } = useVideoConfig();
+  // Height-driven, so the picture keeps its own aspect (a video draws to a canvas, where object-fit does not apply),
+  // scaled past the frame and centred on the focus: the speaker, not the room, fills each frame.
+  const fit: React.CSSProperties = {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    height: `${props.zoom * 100}%`,
+    width: "auto",
+    maxWidth: "none",
+    transform: `translate(${-props.focusX * 100}%, ${-props.focusY * 100}%)`,
+    filter: `brightness(${(0.72 + 0.28 * props.lit).toFixed(3)})`,
+  };
+  return props.still ? (
+    <Img src={staticFile(props.still)} style={fit} />
+  ) : (
+    <Freeze frame={0}>
+      <Video src={staticFile(props.media!)} trimBefore={Math.round(props.atSec * fps)} muted style={fit} />
+    </Freeze>
+  );
 };
 
 const Thumb: React.FC<{ tint: string; seed: string; w: number; h: number; lit: number }> = ({
@@ -139,15 +193,21 @@ export const FilmTimeline: React.FC<FilmTimelineProps> = (p) => {
   const thumbH = H - band * 2 - H * 0.04;
   const headX = pad + inner * s.playhead;
   const under = frameUnder(s.playhead, p.count);
-  const code = timecode(s.playhead * p.timecodeSeconds);
+  // The playhead runs from the first frame's middle to the last one's, so the code under it is that frame's source time.
+  const times = filmFrameTimes(p);
+  const headSec =
+    times[0]! +
+    (times[times.length - 1]! - times[0]!) *
+      Math.max(0, Math.min(1, (s.playhead * p.count - 0.5) / Math.max(1, p.count - 1)));
+  const code = filmTimecode(headSec);
   const fitted = useFittedFontSize({
-    text: "00:00:00",
+    text: "00:00",
     withinWidth: 150 * unit,
     fontFamily: cyrillicCondensedFont,
     fontWeight: 800,
     letterSpacing: "0.06em",
   });
-  const codeSize = fitted === null ? null : Math.min(fitted, 34 * unit);
+  const codeSize = fitted === null ? null : Math.min(fitted, 52 * unit);
   const left = p.anchorX * unit - W / 2;
   const top = p.anchorY * unit - H / 2;
   return (
@@ -212,7 +272,19 @@ export const FilmTimeline: React.FC<FilmTimelineProps> = (p) => {
                   outlineOffset: 2 * unit,
                 }}
               >
-                <Thumb tint={p.tints[i % p.tints.length]!} seed={`${p.seed}-${i}`} w={thumbW} h={thumbH} lit={lit} />
+                {p.media || p.frames?.[i] ? (
+                  <FootageFrame
+                    media={p.media}
+                    still={p.media ? undefined : p.frames![i]}
+                    atSec={times[i]!}
+                    focusX={p.focusX}
+                    focusY={p.focusY}
+                    zoom={p.frameZoom}
+                    lit={lit}
+                  />
+                ) : (
+                  <Thumb tint={p.tints[i % p.tints.length]!} seed={`${p.seed}-${i}`} w={thumbW} h={thumbH} lit={lit} />
+                )}
               </div>
             );
           })}

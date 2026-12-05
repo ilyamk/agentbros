@@ -16,14 +16,14 @@ const Unit = z.number().min(0).max(1);
 
 export const camShoulderZoomSchema = z.object({
   /** Zoom at the hold. */
-  scale: z.number().min(1.08).max(1.5).default(1.28),
+  scale: z.number().min(1.08).max(1.5).default(1.18),
   /** The side the card goes on: the camera pushes toward this shoulder and the face slides to the other side. */
   side: z.enum(["left", "right"]).default("right"),
   /** The shoulder on the card's side, as shares of the frame; the fx compiler fills it from the shoulder anchor. */
   originX: Unit.default(0.8),
   originY: Unit.default(0.62),
   /** Extra slide of the face away from the card, as a share of the frame width (capped by the zoom's margin). */
-  slide: z.number().min(0).max(0.15).default(0.06),
+  slide: z.number().min(0).max(0.15).default(0.03),
   inFrames: z.number().int().min(4).max(30).default(10),
   holdFrames: z.number().int().min(0).max(450).default(50),
   releaseFrames: z.number().int().min(0).max(30).default(10),
@@ -45,7 +45,8 @@ const amountAt = (frame: number, p: CamShoulderZoomProps): number => {
 
 const origin = (p: CamShoulderZoomProps) => ({
   x: Math.min(0.95, Math.max(0.05, p.originX)),
-  y: Math.min(0.9, Math.max(0.1, p.originY)),
+  // At least 0.55: an origin above that lifts the crown past the top edge as the picture grows.
+  y: Math.min(0.9, Math.max(0.55, p.originY)),
 });
 
 export const camShoulderZoomAt = (frame: number, p: CamShoulderZoomProps): CameraState => {

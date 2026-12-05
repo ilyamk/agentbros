@@ -156,7 +156,7 @@ test("hero cues sit on the state's impact frame", () => {
   assert.equal(hero(block("cam-locked-on-brackets"))[0]!.frame, lockAt);
   const lock = lockedOnBracketsState(lockAt, lockedOnBracketsDefaults);
   assert.ok(lock.opacity === 1 && lock.spread < 1, "the brackets pinch as they lock");
-  assert.ok(lockedOnBracketsState(lockAt - 4, lockedOnBracketsDefaults).spread > 1.03, "and close in before it");
+  assert.ok(lockedOnBracketsState(lockAt - 6, lockedOnBracketsDefaults).spread > 1.03, "and close in before it");
   // The shoulder push reaches its zoom on its cue.
   const shoulderAt = hero(block("cam-shoulder-zoom"))[0]!.frame;
   assert.ok(
@@ -305,7 +305,7 @@ test("the rabbit hole falls faster every frame, darkens into the cut, and its tu
   const scales = Array.from({ length: p.fallFrames + 1 }, (_, frame) => camRabbitHoleAt(frame, p).scale);
   const steps = scales.slice(1).map((value, index) => Math.log(value) - Math.log(scales[index]!));
   assert.ok(steps[steps.length - 1]! > steps[2]! * 2, "accelerates");
-  assert.match(camRabbitHoleAt(p.fallFrames, p).filter ?? "", /brightness\(0\.5/);
+  assert.match(camRabbitHoleAt(p.fallFrames, p).filter ?? "", /brightness\(0\.22/);
   const tunnel = rabbitHoleTunnelDefaults;
   for (let frame = 1; frame <= tunnel.fallFrames; frame += 1) {
     const a = rabbitHoleTunnelState(frame - 1, tunnel).rings;
@@ -333,4 +333,27 @@ test("states and cameras are deterministic", () => {
     rabbitHoleTunnelState(9, rabbitHoleTunnelDefaults),
     rabbitHoleTunnelState(9, rabbitHoleTunnelDefaults),
   );
+});
+
+test("the lock and the card arrive without a jump: no frame carries more than a quarter of the move", () => {
+  const lockLogs = Array.from({ length: camLockedOnDefaults.inFrames + 1 }, (_, frame) =>
+    Math.log(camLockedOnAt(frame, camLockedOnDefaults).scale),
+  );
+  const cardSizes = Array.from(
+    { length: camHeadlineBoxDefaults.inFrames + 1 },
+    (_, frame) => camHeadlineBoxAt(frame, camHeadlineBoxDefaults).inset?.w ?? 1,
+  );
+  for (const [name, values] of [
+    ["lock", lockLogs],
+    ["card", cardSizes],
+  ] as const) {
+    const total = Math.abs(values[values.length - 1]! - values[0]!);
+    const steps = values.slice(1).map((value, index) => Math.abs(value - values[index]!));
+    assert.ok(Math.max(...steps) <= total * 0.25, `${name}: largest step ${Math.max(...steps) / total}`);
+    // At least four visibly distinct intermediate sizes (each over 5% of the move from the ends).
+    const between = values.filter(
+      (value) => Math.abs(value - values[0]!) > total * 0.05 && Math.abs(values.at(-1)! - value) > total * 0.05,
+    );
+    assert.ok(between.length >= 4, `${name}: ${between.length} intermediate sizes`);
+  }
 });

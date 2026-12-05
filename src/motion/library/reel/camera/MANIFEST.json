@@ -80,19 +80,16 @@
     "out/showcase/cam-dutch-tilt.jpg"
   ],
   "weaknesses": [
-    "cam-locked-on-brackets needs the face width as a prop (faceWidth): the anchor resolver passes only x/y, so a plan must set it by hand; on a close-up (face ~0.45 of the width) the default 380 px is too small.",
-    "cam-locked-on-brackets: fx:check's FX_OVER_FACE tests one rectangle, and the brackets' box surrounds the face, so the check will flag it although only the corners are drawn outside the face oval (tested in tests/reel-camera.test.ts).",
-    "The anchors ignore camera moves, so a front block paired with a camera block lines up only because each camera keeps its anchor fixed (zoom origin on the face or shoulder); cam-locked-on-brackets follows the zoom through its zoom prop, not the actual camera state.",
-    "fx:showcase shows one block at a time, so the paired halves (brackets, headline, tunnel) are never shown together on footage; the library previews show the pairs over the demo scene. On the stock clip the face is large, so cam-locked-on and cam-shoulder-zoom read subtly in three stills.",
-    "cam-headline-box's card bottom (0.905 of the height) reaches into the bottom platform interface zone; it is the picture, not text, so no check covers it.",
-    "cam-rabbit-hole darkens with CSS filters only (no radial vignette in a camera state); the vignette lives in cam-rabbit-hole-tunnel, which needs a matte.",
+    "cam-locked-on and cam-headline-box arrive on landEase (soft start, long brake, no give past the target): no frame carries more than about 15% of the move, so neither reads as a cut, but the lock no longer has the small 'give' the first build had.",
+    "cam-locked-on-brackets: faceWidth now comes from the subject track (anchorProps.scale); at the default 440 with padding 0.24 the box just fits the caption-safe zone, and on a close-up (the showcase uses padding 0.26) the box and its top arms reach past it. The brackets follow the zoom through their zoom prop, not the actual camera state.",
+    "cam-headline-box: the ground is a fixed warm off-white (#efe5d8); a camera state cannot sample the footage, so a plan should set groundColor (and the title's ground) to the clip's tone. The card's bottom (0.88 of the height) still reaches into the bottom platform interface zone; it is the picture, not text, so no check covers it.",
+    "cam-rabbit-hole darkens with CSS filters only (no radial vignette in a camera state); the vignette lives in cam-rabbit-hole-tunnel, which needs a matte. fx:showcase always shows 0.8 s after a block, so its showcase is placed to end on the clip's real cut at 7.3 s; the cut lands on a slightly tighter take of the same wide shot, not a contrasting crop.",
+    "cam-rabbit-hole-tunnel: 9 px outlines with a soft shadow read against the white blinds, but they stay thin lines; on a busy background they can still get lost.",
     "The camera previews use a flat stand-in speaker over DemoSceneA, not footage."
   ],
   "requests": [
-    "src/lib/fx/check.ts FX_OVER_FACE: let a block declare a ring box (e.g. overlay.ring: true or an overlayHole(props)) so cam-locked-on-brackets is checked by its corners, not by the face-surrounding rectangle.",
-    "src/lib/fx/project-io.ts anchorResolver / compile.ts: pass the resolved faceWidthPx into anchorProps.scale so cam-locked-on-brackets can declare anchorProps.scale = 'faceWidth' and size itself from the subject track.",
-    "src/lib/fx/grammar.ts: remove cam-locked-on, cam-shoulder-zoom, cam-headline-box, cam-rabbit-hole, cam-dutch-tilt from PLANNED_BLOCKS and regenerate the skill's grammar/effects docs (pnpm fx:grammar --write-doc); tests/fx-grammar.test.ts fails on both until then.",
-    "contrib/protected.json / .github/CODEOWNERS: protect src/motion/library/reel/camera/*.tsx, camera-cover.ts, MANIFEST.json and tests/reel-camera.test.ts (tests/workflows.test.ts names them as unprotected).",
+    "scripts/fx-showcase.ts: let a block's showcase ask for no tail (e.g. overlay.showcase.tailSec: 0) so a block that ends on a cut (cam-rabbit-hole) can end its clip on its last frame.",
+    "contrib/protected.json / .github/CODEOWNERS: protect src/motion/library/reel/camera/*.tsx, camera-cover.ts, MANIFEST.json and tests/reel-camera.test.ts if tests/workflows.test.ts names them.",
     "credits/<id>.json for the eight blocks from the credit lines in this manifest; regenerate docs/library/catalogue.json and the camera category overview sheet."
   ]
 }
