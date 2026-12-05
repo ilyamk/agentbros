@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "d40fe5318fe6f962e68be5296edd7925694a0799756992c0d0ea33edddcf1cc9",
+ "sourceHash": "e52d42bdd554e0d09156518ce84fa03dcbbc7d82111db745326151be750ea011",
  "items": [
   {
    "id": "type-waveform-words",
@@ -2918,7 +2918,8 @@
    "exports": [
     "lowerThirdSchema",
     "LowerThird",
-    "lowerThirdDefaults"
+    "lowerThirdDefaults",
+    "lowerThirdBox"
    ],
    "inspiredBy": [
     "Broadcast and documentary lower-third convention: name over role, one accent, held still"
@@ -2991,6 +2992,11 @@
       "type": "integer",
       "minimum": -9007199254740991,
       "maximum": 9007199254740991
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 2.2
      }
     },
     "required": [
@@ -3048,7 +3054,20 @@
      "sfx": "none",
      "weight": "support"
     }
-   ]
+   ],
+   "overlay": {
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "box": {
+     "x": 0.05555555555555555,
+     "y": 0.7643229166666666,
+     "w": 0.86,
+     "h": 0.07942708333333333
+    }
+   }
   },
   {
    "id": "hierarchy-reveal",
@@ -5139,6 +5158,733 @@
      "weight": "hero"
     }
    ]
+  },
+  {
+   "id": "behind-pop-word",
+   "category": "typography",
+   "title": "Word pops behind the speaker's head",
+   "description": "One condensed word pops in above the shoulders and the speaker's head covers its lower letters, so it reads as part of the room. The Reels punchline device: one word, the payoff, at most once or twice a reel. Needs the subject track (a matte); never on a face-free shot.",
+   "tags": [
+    "behind the head",
+    "behind subject",
+    "occlusion",
+    "punchline",
+    "reel",
+    "big word",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 42,
+   "importPath": "src/motion/library/typography/BehindPopWord",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\" and anchor head-top or above-head",
+   "exports": [
+    "behindPopWordSchema",
+    "behindPopWordDefaults",
+    "behindPopWordFrames",
+    "behindPopWordState",
+    "behindPopWordCues",
+    "BehindPopWord",
+    "behindPopWordBox"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): text behind the subject (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/SubjectOcclusion (matte plate technique)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "LOOP",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "color": {
+      "default": "#f4f1ea",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.92,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.2
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 620,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "popFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "tracking": {
+      "default": 0.01,
+      "type": "number",
+      "minimum": -0.05,
+      "maximum": 0.2
+     },
+     "align": {
+      "default": "center",
+      "type": "string",
+      "enum": [
+       "center",
+       "bottom"
+      ]
+     },
+     "shade": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "ground": {
+      "default": "#16161a",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "popFrames",
+     "holdFrames",
+     "exitFrames",
+     "tracking",
+     "align",
+     "shade",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "LOOP",
+    "color": "#f4f1ea",
+    "widthShare": 0.92,
+    "anchorX": 540,
+    "anchorY": 620,
+    "popFrames": 6,
+    "holdFrames": 30,
+    "exitFrames": 6,
+    "tracking": 0.01,
+    "align": "center",
+    "shade": 0,
+    "ground": "#16161a"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-pop-word.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-behind-pop-word-V",
+     "Lib-behind-pop-word-S",
+     "Lib-behind-pop-word-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "behind-subject",
+     "above-captions"
+    ],
+    "class": "major",
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.04,
+     "y": 0.24,
+     "w": 0.92,
+     "h": 0.16
+    }
+   }
+  },
+  {
+   "id": "hook-text",
+   "category": "typography",
+   "title": "Reel hook lines on tight boxes",
+   "description": "One to three short upper-case lines, each on its own tight light box (or bare with a heavy shadow), one line in the accent. The first line is already on screen at frame 0, so the reel's first frame reads as its thumbnail; the others pop in 4 frames apart. Use for the hook of a reel in its first 3 seconds; one per reel.",
+   "tags": [
+    "hook",
+    "reel",
+    "headline",
+    "boxes",
+    "title",
+    "first frame",
+    "thumbnail",
+    "footage",
+    "tiktok"
+   ],
+   "formats": [
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 80,
+   "importPath": "src/motion/library/typography/HookText",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchored to frame or lower-third",
+   "exports": [
+    "hookTextSchema",
+    "hookTextDefaults",
+    "hookTextFrames",
+    "hookLineState",
+    "hookTextCues",
+    "hookTextBox",
+    "HookText"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): the boxed text hook of Reels and TikTok (platform-native caption boxes, idea only)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "default": [
+       "THE 3 EDITS",
+       "THAT KEEP PEOPLE",
+       "WATCHING"
+      ],
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 32
+      }
+     },
+     "accentLine": {
+      "default": 2,
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 2
+     },
+     "look": {
+      "default": "box",
+      "type": "string",
+      "enum": [
+       "box",
+       "bare"
+      ]
+     },
+     "ink": {
+      "default": "#111114",
+      "type": "string"
+     },
+     "paper": {
+      "default": "#ffffff",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#ffd43b",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.84,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.95
+     },
+     "maxSize": {
+      "default": 104,
+      "type": "number",
+      "minimum": 40,
+      "maximum": 220
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 560,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "staggerFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "popFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 16
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#2a2c33",
+      "type": "string"
+     }
+    },
+    "required": [
+     "lines",
+     "accentLine",
+     "look",
+     "ink",
+     "paper",
+     "accent",
+     "widthShare",
+     "maxSize",
+     "anchorX",
+     "anchorY",
+     "staggerFrames",
+     "popFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "THE 3 EDITS",
+     "THAT KEEP PEOPLE",
+     "WATCHING"
+    ],
+    "accentLine": 2,
+    "look": "box",
+    "ink": "#111114",
+    "paper": "#ffffff",
+    "accent": "#ffd43b",
+    "widthShare": 0.84,
+    "maxSize": 104,
+    "anchorX": 540,
+    "anchorY": 560,
+    "staggerFrames": 4,
+    "popFrames": 6,
+    "holdFrames": 60,
+    "exitFrames": 6,
+    "ground": "#2a2c33"
+   },
+   "preview": {
+    "image": "docs/library/previews/hook-text.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-hook-text-V",
+     "Lib-hook-text-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 8,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 12,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.08000000000000002,
+     "y": 0.17583666666666667,
+     "w": 0.84,
+     "h": 0.23166000000000003
+    }
+   }
+  },
+  {
+   "id": "stamp",
+   "category": "typography",
+   "title": "Rubber stamp slams onto the picture",
+   "description": "One or two words in a tilted red double frame, thrown in from twice the size and landing with a short shudder and an impact. Use on a spoken negation, a myth or a verdict (\"no\", \"myth\", \"done\"); beside or below the face, never on it.",
+   "tags": [
+    "stamp",
+    "slam",
+    "verdict",
+    "negation",
+    "myth",
+    "reel",
+    "impact",
+    "red",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 41,
+   "importPath": "src/motion/library/typography/Stamp",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchored beside or below the face",
+   "exports": [
+    "stampSchema",
+    "stampDefaults",
+    "stampFrames",
+    "stampState",
+    "stampCues",
+    "stampBox",
+    "Stamp"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): stamp on a negation (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "MYTH",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16
+     },
+     "color": {
+      "default": "#e5342b",
+      "type": "string"
+     },
+     "rotate": {
+      "default": -8,
+      "type": "number",
+      "minimum": -25,
+      "maximum": 25
+     },
+     "widthShare": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.9
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1120,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "slamFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 12
+     },
+     "holdFrames": {
+      "default": 30,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#ece8df",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "rotate",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "slamFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "MYTH",
+    "color": "#e5342b",
+    "rotate": -8,
+    "widthShare": 0.5,
+    "anchorX": 540,
+    "anchorY": 1120,
+    "slamFrames": 5,
+    "holdFrames": 30,
+    "exitFrames": 6,
+    "ground": "#ece8df"
+   },
+   "preview": {
+    "image": "docs/library/previews/stamp.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-stamp-V",
+     "Lib-stamp-S",
+     "Lib-stamp-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 5,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.25,
+     "y": 0.5117708333333334,
+     "w": 0.5,
+     "h": 0.143125
+    }
+   }
+  },
+  {
+   "id": "end-card-loop",
+   "category": "typography",
+   "title": "End card with a call to action that loops",
+   "description": "A dark card with a large call to action and a quieter second line rises in; under it an accent chip's arrow keeps nudging, so the held last frame still lives and the loop back to frame 0 is clean. It never fades out. Use for the closing CTA of a reel.",
+   "tags": [
+    "end card",
+    "cta",
+    "call to action",
+    "follow",
+    "subscribe",
+    "loop",
+    "reel",
+    "outro",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 98,
+   "importPath": "src/motion/library/typography/EndCardLoop",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\", holding to the reel's last frame",
+   "exports": [
+    "endCardLoopSchema",
+    "endCardLoopDefaults",
+    "endCardLoopFrames",
+    "endCardLoopState",
+    "endCardLoopCues",
+    "endCardLoopBox",
+    "EndCardLoop"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a CTA end card that loops (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "title": {
+      "default": "Save this for later",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+     },
+     "subtitle": {
+      "default": "Part 2 tomorrow",
+      "type": "string",
+      "maxLength": 60
+     },
+     "chip": {
+      "default": "Follow",
+      "type": "string",
+      "maxLength": 28
+     },
+     "accent": {
+      "default": "#ffd43b",
+      "type": "string"
+     },
+     "card": {
+      "default": "rgba(14,14,18,0.86)",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#ffffff",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.86,
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 0.95
+     },
+     "maxSize": {
+      "default": 96,
+      "type": "number",
+      "minimum": 48,
+      "maximum": 160
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 560,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "enterFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 90,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600
+     },
+     "ground": {
+      "default": "#3a3d46",
+      "type": "string"
+     }
+    },
+    "required": [
+     "title",
+     "subtitle",
+     "chip",
+     "accent",
+     "card",
+     "ink",
+     "widthShare",
+     "maxSize",
+     "anchorX",
+     "anchorY",
+     "enterFrames",
+     "holdFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "title": "Save this for later",
+    "subtitle": "Part 2 tomorrow",
+    "chip": "Follow",
+    "accent": "#ffd43b",
+    "card": "rgba(14,14,18,0.86)",
+    "ink": "#ffffff",
+    "widthShare": 0.86,
+    "maxSize": 96,
+    "anchorX": 540,
+    "anchorY": 560,
+    "enterFrames": 8,
+    "holdFrames": 90,
+    "ground": "#3a3d46"
+   },
+   "preview": {
+    "image": "docs/library/previews/end-card-loop.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-end-card-loop-V",
+     "Lib-end-card-loop-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 8,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "finish",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.07,
+     "y": 0.16927083333333337,
+     "w": 0.86,
+     "h": 0.24479166666666666
+    }
+   }
   },
   {
    "id": "film-finish",
@@ -12135,9 +12881,11 @@
    "importPath": "src/motion/library/ui/UiCheckList",
    "exports": [
     "uiCheckListSchema",
+    "checkFills",
     "checkListTiming",
     "uiCheckListCues",
-    "UiCheckList"
+    "UiCheckList",
+    "uiCheckListBox"
    ],
    "inspiredBy": [
     "design-reference/library/nexaa: sequential-check-fill 17.79-19.25 s at 24 fps (card settles 6 f; circles fill with a clock wipe in 3-4 f, rows 9 then 7 f apart, linear)",
@@ -12237,6 +12985,36 @@
        "preview",
        "transparent"
       ]
+     },
+     "tickFrames": {
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "centerX": {
+      "type": "number"
+     },
+     "centerY": {
+      "type": "number"
+     },
+     "cardWidth": {
+      "type": "number",
+      "minimum": 200,
+      "maximum": 1800
+     },
+     "textScale": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 2.4
+     },
+     "titleScale": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.6
      }
     },
     "required": [
@@ -12317,7 +13095,25 @@
      "sfx": "tick",
      "weight": "support"
     }
-   ]
+   ],
+   "overlay": {
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "centerX",
+     "y": "centerY"
+    },
+    "ticks": "tickFrames",
+    "box": {
+     "x": 0.046,
+     "y": 0.38,
+     "w": 0.907,
+     "h": 0.24
+    }
+   }
   },
   {
    "id": "ui-parallel-work",
@@ -17227,6 +18023,348 @@
      "weight": "hero"
     }
    ]
+  },
+  {
+   "id": "cam-punch",
+   "category": "camera",
+   "title": "Punch-in on a word",
+   "description": "The picture zooms in on the speaker's face in a few frames, overshoots once, holds and eases back. Reels' basic emphasis: put it on the charged word (align hero-cue), 1.15–1.25 at intensity 3, never two at once.",
+   "tags": [
+    "punch in",
+    "zoom",
+    "emphasis",
+    "reel",
+    "jump cut",
+    "face",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 46,
+   "importPath": "src/motion/library/camera/ReelCamera",
+   "usage": "Timeline overlay on layer camera; anchor face. In scene code: camPunchAt(frame, props) with cameraCss",
+   "exports": [
+    "camPunchSchema",
+    "camPunchAt",
+    "camPunchCues",
+    "camSlowPushSchema",
+    "camSlowPushAt",
+    "cameraShakeSchema",
+    "cameraShakeCues",
+    "items"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): reel camera grammar (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/camera/SnapZoom snapScale (log zoom, blur from speed)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "scale": {
+      "default": 1.18,
+      "type": "number",
+      "minimum": 1.02,
+      "maximum": 1.8
+     },
+     "attackFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15
+     },
+     "holdFrames": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "releaseFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "blur": {
+      "default": true,
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "scale",
+     "attackFrames",
+     "holdFrames",
+     "releaseFrames",
+     "originX",
+     "originY",
+     "blur"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "scale": 1.18,
+    "attackFrames": 4,
+    "holdFrames": 16,
+    "releaseFrames": 6,
+    "originX": 0.5,
+    "originY": 0.4,
+    "blur": true
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-punch.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-punch-V",
+     "Lib-cam-punch-S",
+     "Lib-cam-punch-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 4,
+     "kind": "hit",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "cam-slow-push",
+   "category": "camera",
+   "title": "Slow push under an explanation",
+   "description": "A barely visible push from 1.0 to about 1.1 over several seconds, so a long explanation never sits dead. Use under explanation beats instead of stacking effects; nothing on top fights it.",
+   "tags": [
+    "slow push",
+    "dolly",
+    "drift",
+    "explanation",
+    "breathing",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/camera/ReelCamera",
+   "usage": "Timeline overlay on layer camera; anchor face",
+   "exports": [
+    "camPunchSchema",
+    "camPunchAt",
+    "camPunchCues",
+    "camSlowPushSchema",
+    "camSlowPushAt",
+    "cameraShakeSchema",
+    "cameraShakeCues",
+    "items"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): reel camera grammar (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "from": {
+      "default": 1,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.5
+     },
+     "to": {
+      "default": 1.1,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.6
+     },
+     "durationFrames": {
+      "default": 120,
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 900
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "from",
+     "to",
+     "durationFrames",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "from": 1,
+    "to": 1.1,
+    "durationFrames": 120,
+    "originX": 0.5,
+    "originY": 0.4
+   },
+   "preview": {
+    "image": "docs/library/previews/cam-slow-push.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-cam-slow-push-V",
+     "Lib-cam-slow-push-S",
+     "Lib-cam-slow-push-L"
+    ]
+   },
+   "cues": [],
+   "overlay": {
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "camera-shake",
+   "category": "camera",
+   "title": "Camera kick on a hit",
+   "description": "A seeded handheld kick that decays in a third of a second, with just enough zoom to hide the frame's edges. Pair it with a stamp or impact word at intensity 4–5; it carries an impact sound.",
+   "tags": [
+    "shake",
+    "kick",
+    "impact",
+    "hit",
+    "hype",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 40,
+   "importPath": "src/motion/library/camera/ReelCamera",
+   "usage": "Timeline overlay on layer camera",
+   "exports": [
+    "camPunchSchema",
+    "camPunchAt",
+    "camPunchCues",
+    "camSlowPushSchema",
+    "camSlowPushAt",
+    "cameraShakeSchema",
+    "cameraShakeCues",
+    "items"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): reel camera grammar (claude-reel-effects family, idea only, no code)",
+    "src/motion/camera-math shake, src/motion/kinetic-math hitDecay"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "amplitudePx": {
+      "default": 14,
+      "type": "number",
+      "minimum": 2,
+      "maximum": 40
+     },
+     "frames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 30
+     },
+     "frequency": {
+      "default": 0.35,
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.8
+     },
+     "rollDeg": {
+      "default": 0.6,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     }
+    },
+    "required": [
+     "amplitudePx",
+     "frames",
+     "frequency",
+     "rollDeg"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "amplitudePx": 14,
+    "frames": 9,
+    "frequency": 0.35,
+    "rollDeg": 0.6
+   },
+   "preview": {
+    "image": "docs/library/previews/camera-shake.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-camera-shake-V",
+     "Lib-camera-shake-S",
+     "Lib-camera-shake-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "layers": [
+     "camera"
+    ],
+    "class": "camera"
+   },
+   "camera": true
   },
   {
    "id": "product-model-stage",

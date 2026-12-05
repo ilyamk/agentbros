@@ -29,6 +29,7 @@ import {
 import { SPEED_RAMP_FRAMES, SpeedRampPreview, speedRampCues, speedRampDefaults, speedRampSchema } from "./SpeedRamp";
 
 import { GlassLens, glassLensCues, glassLensDefaults, glassLensSchema } from "./GlassLens";
+import { items as reelCamera } from "./ReelCamera";
 
 export const items: LibraryItem[] = [
   defineItem({
@@ -288,4 +289,5 @@ export const items: LibraryItem[] = [
       );
     },
   }),
+  ...reelCamera,
 ];

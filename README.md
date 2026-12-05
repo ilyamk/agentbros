@@ -153,9 +153,9 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 
 <!-- Keep the three newest user-facing items, dated, each linking to what changed. -->
 
+- **2026-12-05** · Reel effects on your own talk: camera punches, a word behind your head, checklists that tick on the spoken word, stamps and whip-pans, each tied to a word of the transcript, at an intensity from 1 to 5. [Reel FX →](docs/reel-fx.md)
 - **2026-11-16** · Campaigns: one brief becomes many accountable videos, with A/B hooks, one video per catalogue row, monthly series and language versions. [Campaign production →](docs/campaign-production.md)
 - **2026-11-16** · Vork joins Blender as a local GPU renderer for programmable 3D shots and effects (experimental). [Vork →](docs/vork.md)
-- **2026-11-15** · Dozens of new motion blocks studied from reference films: print type, marquee rows, noise-matte wipes, liquid light, UI annotations. [Browse the library →](docs/motion-library.md)
 
 <a id="who-its-for"></a>
 
@@ -887,7 +887,7 @@ Find any command with `pnpm commands --query <word>`; `pnpm next --project <id>`
 | Prepared visualisations (experimental; ELK review pending) | `viz:list`, `viz:prepare`, `viz:mount`; [guide and open items](docs/visualisations.md) |
 | Motion library | `library:list`, `library:preview`; [motion library](docs/motion-library.md) |
 | Agent vision | `motion:still`, `motion:strip`, `motion:render`, `review:sheet`, `motion:check`; [agent vision](docs/agent-vision.md) |
-| Editing your own footage | `footage:next` (what next), `speech:local` or `transcribe`, `recut:plan`, `shorts:*`, `multicam:*`, `reframe:track`, agent `footage-editor`; [footage editing](docs/footage-editing.md) |
+| Editing your own footage | `footage:next` (what next), `speech:local` or `transcribe`, `recut:plan`, `shorts:*`, `multicam:*`, `reframe:track`, agent `footage-editor`; [footage editing](docs/footage-editing.md); effects: `fx:check`, `fx:apply`, agent `reel-editor`, [Reel FX](docs/reel-fx.md) |
 | Shots in footage | `footage:shots`; [footage shots](docs/footage-shots.md) |
 | Several cameras and reframing | `multicam:sync`, `multicam:angles`, `reframe:track`; [multicam and reframing](docs/multicam-reframe.md) |
 | Transcripts and speech masks | `transcribe` (Scribe v3, paid), `speech:local` (Parakeet, Silero VAD, pyannote; free); [speech](docs/speech.md) |

@@ -121,13 +121,18 @@ A user's own recording: transcript (`speech:local` free, `transcribe` paid only 
 
 **Dispatch when:** the user asks to cut, subtitle, shorten, reframe or sync their own footage.
 
+#### reel-editor (opus)
+Reels, Shorts and TikTok effects on a recut (or a narrated reel from scratch): confirms the beats, picks effects by the grammar and intensity 1–5, writes the word-anchored `pipeline/fx-plan.json` and `fx-plan.md`, self-checks with `fx:check` (at most 3 rounds) and `fx:stills`, then stops on the plan hash for the user's approval. Never writes `review`; third-party UI only as dated replicas. Skill: [reel-editing](../skills/reel-editing/SKILL.md). The `fx:*` commands are planned (Reel FX P0–P1).
+
+**Dispatch when:** the footage route reaches step `11-fx-plan` (`footage-editor` stops and reports it), or the user asks to add effects, edit it like a reel or put words behind their head.
+
 ---
 
 ## Model rationale
 
 | Model | Agents | Reason |
 |-------|--------|--------|
-| **Opus** | script-writer, design-director, narrator-director, reference-analyst, qa-reviewer, colourist, concept-director, strategist, creative-director, sound-director, motion-director, motion-engineer, creative-critic, campaign-producer | Creative and architectural decisions where wrong choices compound downstream; narrator-director requires performance judgement that maps emotional arc to delivery cues |
+| **Opus** | reel-editor, script-writer, design-director, narrator-director, reference-analyst, qa-reviewer, colourist, concept-director, strategist, creative-director, sound-director, motion-director, motion-engineer, creative-critic, campaign-producer | Creative and architectural decisions where wrong choices compound downstream; narrator-director requires performance judgement that maps emotional arc to delivery cues |
 | **Sonnet** | brief-collector, category-scout, asset-planner, caption-editor, fixer, footage-editor | Structured generation with clear contracts; deterministic mapping from inputs to outputs; caption-editor is a pure-function transform |
 | **Haiku** | voice-producer | IO-heavy batch execution with no judgement; fast and inexpensive |
 | **Inherit** | blender-critic, blender-advisor | `blender:improve` runs them as fresh Codex sessions with the model it pins itself; under Claude Code they take the session's model |

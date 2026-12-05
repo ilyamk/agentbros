@@ -2086,6 +2086,20 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     ),
   ),
   k(
+    ["subject track", "face track", "behind subject", "text behind head", "anchor", "reel fx", "matte windows"],
+    g(
+      "docs/matte.md",
+      c(
+        "subject:track",
+        "subject-track.ts",
+        "footage",
+        "none",
+        LOCAL_ENGINE,
+        "Per-frame smoothed face track of a recut's picture, plus person mattes of behind-subject windows",
+      ),
+    ),
+  ),
+  k(
     ["ken burns", "photo", "photos", "slideshow", "still", "faces", "crop", "blur fill"],
     c(
       "photo:focus",
@@ -2168,6 +2182,61 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
       "none",
       "captions_export",
       "Sidecar SRT/VTT subtitles from exact caption timings, no ASR; burned-in captions: timeline:edit caption-style",
+    ),
+  ),
+  k(
+    ["reel effects", "viral edit", "effects", "fx", "fx plan", "fx context", "beats"],
+    c(
+      "fx:plan",
+      "fx-plan.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Write the Reel FX context for the reel-editor: word ids by sentence, auto-beats, subject room and cuts, plus a one-frame-per-sentence sheet",
+    ),
+  ),
+  k(
+    ["reel effects", "fx", "fx stills", "contact sheet", "stills"],
+    c(
+      "fx:stills",
+      "fx-stills.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Render the fx plan applied in memory at every effect's middle and hit, every cut transition, the first and last frame",
+    ),
+  ),
+  k(
+    ["reel effects", "fx", "fx excerpt", "listen", "sfx"],
+    c(
+      "fx:excerpt",
+      "fx-excerpt.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Render the densest seconds of the fx plan with sound for the user to listen to",
+    ),
+  ),
+  k(
+    ["reel effects", "viral edit", "effects", "fx", "fx check", "behind the head", "punch in"],
+    c(
+      "fx:check",
+      "fx-check.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Check a word-anchored fx plan (Reel FX) against the timeline: orphaned words, density, face, interface zones, zoom, mattes, hook, CTA",
+    ),
+  ),
+  k(
+    ["reel effects", "apply effects", "fx", "fx apply", "sfx"],
+    c(
+      "fx:apply",
+      "fx-apply.ts",
+      "footage",
+      "none",
+      NOT_YET,
+      "Apply the user-approved fx-plan.json to the timeline: overlays, cut transitions and fx-sfx sound tracks (dry run without --write)",
     ),
   ),
   k(

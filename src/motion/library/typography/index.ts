@@ -1,3 +1,21 @@
+import {
+  BehindPopWord,
+  behindPopWordBox,
+  behindPopWordCues,
+  behindPopWordDefaults,
+  behindPopWordFrames,
+  behindPopWordSchema,
+} from "./BehindPopWord";
+import {
+  EndCardLoop,
+  endCardLoopBox,
+  endCardLoopCues,
+  endCardLoopDefaults,
+  endCardLoopFrames,
+  endCardLoopSchema,
+} from "./EndCardLoop";
+import { HookText, hookTextBox, hookTextCues, hookTextDefaults, hookTextFrames, hookTextSchema } from "./HookText";
+import { Stamp, stampBox, stampCues, stampDefaults, stampFrames, stampSchema } from "./Stamp";
 import type React from "react";
 import { defineItem, type LibraryItem } from "../types";
 import { EditorialLines, editorialLinesDefaults, editorialLinesSchema } from "./EditorialLines";
@@ -27,7 +45,7 @@ import { MarqueeRows, marqueeRowsCues, marqueeRowsDefaults, marqueeRowsSchema } 
 import { GlyphToShape, glyphToShapeCues, glyphToShapeDefaults, glyphToShapeSchema } from "./GlyphToShape";
 import { OdometerStat, odometerStatDefaults, odometerStatSchema } from "./OdometerStat";
 import { WordRotate, wordRotateDefaults, wordRotateSchema } from "./WordRotate";
-import { LowerThird, lowerThirdDefaults, lowerThirdSchema } from "./LowerThird";
+import { LowerThird, lowerThirdBox, lowerThirdDefaults, lowerThirdSchema } from "./LowerThird";
 import { lowerThirdCues } from "./lower-third-plan";
 import { CaretTrack, caretTrackCues, caretTrackDefaults, caretTrackSchema } from "./CaretTrack";
 import {
@@ -496,6 +514,12 @@ export const items: LibraryItem[] = [
     usage:
       '<LowerThird {...lowerThirdDefaults} ground="transparent" name="…" role="…" inAt={12} outAt={130} /> over the footage; as a timeline overlay pass ground "transparent"',
     cues: lowerThirdCues,
+    overlay: {
+      layers: ["above-captions", "below-captions"],
+      class: "accent",
+      box: lowerThirdBox(lowerThirdDefaults),
+    },
+    overlayBox: lowerThirdBox,
   }),
   defineItem({
     id: "hierarchy-reveal",
@@ -773,5 +797,113 @@ export const items: LibraryItem[] = [
     ],
     importPath: `${BASE}/GlyphToShape`,
     cues: glyphToShapeCues,
+  }),
+  defineItem({
+    id: "behind-pop-word",
+    category: "typography",
+    title: "Word pops behind the speaker's head",
+    description:
+      "One condensed word pops in above the shoulders and the speaker's head covers its lower letters, so it reads as part of the room. The Reels punchline device: one word, the payoff, at most once or twice a reel. Needs the subject track (a matte); never on a face-free shot.",
+    tags: ["behind the head", "behind subject", "occlusion", "punchline", "reel", "big word", "footage"],
+    component: BehindPopWord,
+    schema: behindPopWordSchema,
+    defaultProps: behindPopWordDefaults,
+    durationInFrames: behindPopWordFrames(behindPopWordDefaults),
+    durationForProps: behindPopWordFrames,
+    formats: ["vertical", "square", "landscape"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): text behind the subject (claude-reel-effects family, idea only, no code)",
+      "src/motion/library/effects/SubjectOcclusion (matte plate technique)",
+    ],
+    importPath: "src/motion/library/typography/BehindPopWord",
+    usage: 'Timeline overlay on layer behind-subject with ground "transparent" and anchor head-top or above-head',
+    cues: behindPopWordCues,
+    overlay: {
+      layers: ["behind-subject", "above-captions"],
+      class: "major",
+      needsSubject: true,
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      box: { x: 0.04, y: 0.24, w: 0.92, h: 0.16 },
+    },
+    overlayBox: behindPopWordBox,
+  }),
+  defineItem({
+    id: "hook-text",
+    category: "typography",
+    title: "Reel hook lines on tight boxes",
+    description:
+      "One to three short upper-case lines, each on its own tight light box (or bare with a heavy shadow), one line in the accent. The first line is already on screen at frame 0, so the reel's first frame reads as its thumbnail; the others pop in 4 frames apart. Use for the hook of a reel in its first 3 seconds; one per reel.",
+    tags: ["hook", "reel", "headline", "boxes", "title", "first frame", "thumbnail", "footage", "tiktok"],
+    component: HookText,
+    schema: hookTextSchema,
+    defaultProps: hookTextDefaults,
+    durationInFrames: hookTextFrames(hookTextDefaults),
+    durationForProps: hookTextFrames,
+    formats: ["vertical", "square"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): the boxed text hook of Reels and TikTok (platform-native caption boxes, idea only)",
+    ],
+    importPath: "src/motion/library/typography/HookText",
+    usage: 'Timeline overlay on layer above-captions with ground "transparent", anchored to frame or lower-third',
+    cues: hookTextCues,
+    overlay: {
+      layers: ["above-captions", "below-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      box: hookTextBox(hookTextDefaults),
+    },
+    overlayBox: hookTextBox,
+  }),
+  defineItem({
+    id: "stamp",
+    category: "typography",
+    title: "Rubber stamp slams onto the picture",
+    description:
+      'One or two words in a tilted red double frame, thrown in from twice the size and landing with a short shudder and an impact. Use on a spoken negation, a myth or a verdict ("no", "myth", "done"); beside or below the face, never on it.',
+    tags: ["stamp", "slam", "verdict", "negation", "myth", "reel", "impact", "red", "footage"],
+    component: Stamp,
+    schema: stampSchema,
+    defaultProps: stampDefaults,
+    durationInFrames: stampFrames(stampDefaults),
+    durationForProps: stampFrames,
+    formats: ["vertical", "square", "landscape"],
+    inspiredBy: ["Reel FX (docs/reel-fx.md): stamp on a negation (claude-reel-effects family, idea only, no code)"],
+    importPath: "src/motion/library/typography/Stamp",
+    usage: 'Timeline overlay on layer above-captions with ground "transparent", anchored beside or below the face',
+    cues: stampCues,
+    overlay: {
+      layers: ["above-captions", "below-captions"],
+      class: "accent",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      box: stampBox(stampDefaults),
+    },
+    overlayBox: stampBox,
+  }),
+  defineItem({
+    id: "end-card-loop",
+    category: "typography",
+    title: "End card with a call to action that loops",
+    description:
+      "A dark card with a large call to action and a quieter second line rises in; under it an accent chip's arrow keeps nudging, so the held last frame still lives and the loop back to frame 0 is clean. It never fades out. Use for the closing CTA of a reel.",
+    tags: ["end card", "cta", "call to action", "follow", "subscribe", "loop", "reel", "outro", "footage"],
+    component: EndCardLoop,
+    schema: endCardLoopSchema,
+    defaultProps: endCardLoopDefaults,
+    durationInFrames: endCardLoopFrames(endCardLoopDefaults),
+    durationForProps: endCardLoopFrames,
+    formats: ["vertical", "square"],
+    inspiredBy: [
+      "Reel FX (docs/reel-fx.md): a CTA end card that loops (claude-reel-effects family, idea only, no code)",
+    ],
+    importPath: "src/motion/library/typography/EndCardLoop",
+    usage: 'Timeline overlay on layer above-captions with ground "transparent", holding to the reel\'s last frame',
+    cues: endCardLoopCues,
+    overlay: {
+      layers: ["above-captions", "below-captions"],
+      class: "finish",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+      box: endCardLoopBox(endCardLoopDefaults),
+    },
+    overlayBox: endCardLoopBox,
   }),
 ];

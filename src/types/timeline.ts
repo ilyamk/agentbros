@@ -72,6 +72,21 @@ export const TimelineClipSchema = z
       .discriminatedUnion("kind", [
         z.object({ kind: z.literal("cut") }).strict(),
         z.object({ kind: z.literal("fade"), duration: RationalSchema }).strict(),
+        /**
+         * A library transition presentation (whip pan, zoom through…) centred on the cut into the next clip: the
+         * outgoing picture holds its last frame and the incoming its first for half the duration each; sound stays cut.
+         */
+        z
+          .object({
+            kind: z.literal("presentation"),
+            block: z
+              .string()
+              .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+              .max(200),
+            duration: RationalSchema,
+            props: z.record(z.string(), z.unknown()).optional(),
+          })
+          .strict(),
       ])
       .default({ kind: "cut" }),
     captions: z.array(TimelineCaptionSchema).default([]),
@@ -95,7 +110,31 @@ export const TimelineClipSchema = z
   })
   .passthrough();
 export type TimelineClip = z.infer<typeof TimelineClipSchema>;
-export const OverlayLayerSchema = z.enum(["below-captions", "above-captions"]);
+/**
+ * `camera` moves the picture (a punch, push or shake as a pure function of the frame); `behind-subject` draws the block
+ * between the picture and the person cut out by the subject track's matte, so it sits behind the speaker.
+ */
+export const OverlayLayerSchema = z.enum(["below-captions", "above-captions", "camera", "behind-subject"]);
+/** Where an overlay sits relative to the speaker, resolved from the subject track; dx/dy are in face widths. */
+export const OverlayAnchorSchema = z
+  .object({
+    kind: z.enum(["face", "chin", "above-head", "head-top", "shoulder-left", "shoulder-right", "lower-third", "frame"]),
+    dx: z.number().finite().min(-3).max(3).optional(),
+    dy: z.number().finite().min(-3).max(3).optional(),
+    /** Follow the face every frame instead of holding the median over the overlay's window. */
+    follow: z.boolean().optional(),
+  })
+  .strict();
+export type OverlayAnchor = z.infer<typeof OverlayAnchorSchema>;
+/** How burned captions make room while the overlay shows: hidden, or moved below the card the block declares. */
+export const YieldCaptionsSchema = z.enum(["hide", "below-card"]);
+/** The approved FX plan an overlay was compiled from; `fx:apply` replaces exactly the overlays carrying it. */
+export const OverlayFxOriginSchema = z
+  .object({
+    planHash: z.string().regex(/^[a-f0-9]{64}$/),
+    effectId: z.string().min(1).max(100),
+  })
+  .strict();
 /**
  * A motion library block laid over the picture for [start, end) output frames. `props` override the block's
  * defaultProps; `offset` is how many output frames of the block had already played (set when a slice cuts into it).
@@ -112,6 +151,9 @@ export const TimelineOverlaySchema = z
     end: RationalSchema,
     offset: RationalSchema.optional(),
     layer: OverlayLayerSchema,
+    anchor: OverlayAnchorSchema.optional(),
+    yieldCaptions: YieldCaptionsSchema.optional(),
+    fx: OverlayFxOriginSchema.optional(),
   })
   .strict();
 export type TimelineOverlay = z.infer<typeof TimelineOverlaySchema>;
@@ -218,8 +260,11 @@ export type EditCommand =
       start?: Rational;
       end?: Rational;
       layer?: TimelineOverlay["layer"];
+      anchor?: OverlayAnchor;
+      yieldCaptions?: TimelineOverlay["yieldCaptions"];
     }
   | { type: "remove-overlay"; overlayId: string }
+  | { type: "remove-track"; trackId: string }
   | { type: "batch"; commands: EditCommand[] };
 const binding = { trackId: z.string().min(1), clipId: z.string().min(1) };
 export const EditCommandSchema: z.ZodType<EditCommand> = z.lazy(() =>
@@ -316,10 +361,13 @@ export const EditCommandSchema: z.ZodType<EditCommand> = z.lazy(() =>
         start: RationalSchema.optional(),
         end: RationalSchema.optional(),
         layer: OverlayLayerSchema.optional(),
+        anchor: OverlayAnchorSchema.optional(),
+        yieldCaptions: YieldCaptionsSchema.optional(),
       })
       .strict()
       .refine((cmd) => Object.keys(cmd).length > 2, "update-overlay needs at least one field to change"),
     z.object({ type: z.literal("remove-overlay"), overlayId: z.string().min(1).max(200) }).strict(),
+    z.object({ type: z.literal("remove-track"), trackId: z.string().min(1).max(200) }).strict(),
     z
       .object({
         type: z.literal("batch"),

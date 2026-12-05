@@ -88,6 +88,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `multicam:sync` - Put several recordings on one clock by their sound, with a drift check ([guide](../docs/multicam-reframe.md)); MCP
 - `multicam:angles` - Propose which camera to show when; optional timeline add-track command ([guide](../docs/multicam-reframe.md)); MCP
 - `reframe:track` - Landscape-to-vertical or square crop path from face and person tracking ([guide](../docs/multicam-reframe.md)); MCP
+- `subject:track` - Per-frame smoothed face track of a recut's picture, plus person mattes of behind-subject windows ([guide](../docs/matte.md))
 - `photo:focus` - Faces (local YuNet) and start and end crops per format for stills, ready for the photo-move block
 - `matte` - Free local cut-outs (Vision/BiRefNet): PNGs, alpha, ProRes ([guide](../docs/matte.md))
 - `media:ingest` - Import a recording and build its source index; MCP
@@ -101,6 +102,11 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `media:prepare` - Prepare free local speech and screen-text engines outside the repository
 - `media:corpus` - Fixed AI/TTS corpus diagnostics
 - `captions:export` - Sidecar SRT/VTT subtitles from exact caption timings, no ASR; burned-in captions: timeline:edit caption-style; MCP
+- `fx:plan` - Write the Reel FX context for the reel-editor: word ids by sentence, auto-beats, subject room and cuts, plus a one-frame-per-sentence sheet
+- `fx:stills` - Render the fx plan applied in memory at every effect's middle and hit, every cut transition, the first and last frame
+- `fx:excerpt` - Render the densest seconds of the fx plan with sound for the user to listen to
+- `fx:check` - Check a word-anchored fx plan (Reel FX) against the timeline: orphaned words, density, face, interface zones, zoom, mattes, hook, CTA
+- `fx:apply` - Apply the user-approved fx-plan.json to the timeline: overlays, cut transitions and fx-sfx sound tracks (dry run without --write)
 - `captions:place` - Place captions clear of faces, screen text and platform UI; measure legibility; write the caption-style command
 - `video:longform` - Chapters, approved shorts and exact assembly; plans unless --apply; `avc_longform`
 - `speech:replace` - Plan, prepare and apply a reversible, reviewed phrase replacement ([guide](../docs/audio-integrations.md)) **may-spend**

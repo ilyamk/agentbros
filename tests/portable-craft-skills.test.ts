@@ -30,6 +30,7 @@ const skills = [
   "edit-research",
   "reference-preparation",
   "colour-grading",
+  "reel-editing",
 ];
 function markdownFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((e) =>

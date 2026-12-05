@@ -33,6 +33,8 @@ export const lowerThirdSchema = z.object({
   inAt: z.number().int().min(0),
   /** Frame the exit starts; -1 holds to the end of the clip. */
   outAt: z.number().int(),
+  /** Type size multiplier: 1 is the broadcast size; a reel read on a phone wants about 1.6. */
+  scale: z.number().min(0.75).max(2.2).optional(),
 });
 
 export type LowerThirdProps = z.infer<typeof lowerThirdSchema>;
@@ -71,8 +73,9 @@ export const LowerThird: React.FC<LowerThirdProps> = (p) => {
   const face = editorial ? serifFace : groteskFace;
   const weight = editorial ? 400 : 600;
   const canvasWidth = safe.width + safe.side * 2;
-  const nameMax = Math.round((safe.vertical ? 50 : canvasWidth * 0.026) * (editorial ? 1.3 : 1));
-  const roleSize = Math.max(28, Math.round(nameMax * (editorial ? 0.46 : 0.6)));
+  const k = p.scale ?? 1;
+  const nameMax = Math.round((safe.vertical ? 50 : canvasWidth * 0.026) * (editorial ? 1.3 : 1) * k);
+  const roleSize = Math.max(Math.round(28 * k), Math.round(nameMax * (editorial ? 0.46 : 0.6)));
   const maxWidth = safe.width * (safe.vertical ? 0.86 : 0.55);
   const fitted = useSharedFit(
     [{ text: p.name, fontFamily: face, fontWeight: weight, letterSpacing: editorial ? "-0.01em" : "-0.02em" }],
@@ -292,4 +295,17 @@ export const lowerThirdDefaults: LowerThirdProps = {
   ground: "preview",
   inAt: 10,
   outAt: 116,
+};
+
+/**
+ * The box a vertical lower third occupies at rest, as shares of a 1080×1920 frame: the safe side, the anchored edge
+ * and its lift, two lines at the type size (`useSafeArea` and the sizes above). For the Reel FX face and zone checks.
+ */
+export const lowerThirdBox = (p: LowerThirdProps) => {
+  const k = p.scale ?? 1;
+  const h = (50 * k * 1.25 + 30 * k * 1.4 + 48 * k) / 1920;
+  const w = 0.86;
+  const x = p.align === "right" ? 1 - 60 / 1080 - w : 60 / 1080;
+  const y = p.anchor === "top" ? (200 + p.lift) / 1920 : 1 - (300 + p.lift) / 1920 - h;
+  return { x, y, w, h };
 };

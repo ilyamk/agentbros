@@ -1,6 +1,6 @@
 # Library — Agent Rules
 
-Last updated: 2026-11-22
+Last updated: 2026-12-04
 
 [CLIs](../../scripts/AGENTS.md).
 

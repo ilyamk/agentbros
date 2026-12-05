@@ -1,4 +1,7 @@
 import { clipSourceFrame, visualObjectPosition } from "../lib/timeline-ir/reframe";
+import { coverRect, matteFileFor } from "../lib/fx/matte";
+import { cutSplit } from "../lib/fx/cut-transitions";
+import { CutPresentation, type CutSide } from "./TimelineCutPresentation";
 import { attenuateAudio } from "../lib/audio/clip-gain";
 import React from "react";
 import { AbsoluteFill, Freeze, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -16,6 +19,8 @@ import { TalkingHeadLayout } from "../templates/talkinghead/TalkingHeadLayout";
 import { KaraokeCaptions } from "../templates/talkinghead/KaraokeCaptions";
 import { TimelineCaptions } from "./TimelineCaptions";
 import { TimelineOverlays } from "./TimelineOverlays";
+import { CameraLayer } from "./TimelineFx";
+import { captionYieldOpacity, overlayRenders } from "../lib/timeline-ir/overlays";
 import { resolveCaptionStyle, timelineCaptionWords } from "../lib/captions/profiles";
 import { CanvasMoodContext } from "../templates/leftpanel/_canvas";
 import { spacing, captionLayout } from "../lib/design-tokens";
@@ -24,13 +29,31 @@ type Snapshot = ReturnType<typeof compileTimelineIR>;
 type Clip = Snapshot["tracks"][number]["clips"][number];
 const url = (source: string) => (/^https?:\/\//.test(source) ? source : staticFile(source));
 
+/** The burned-caption band, which gives way while a card with `yieldCaptions` owns it (opacity on the band itself, so
+ * the captions' own layout is untouched). */
+const CaptionBand: React.FC<{
+  overlays: TimelineIR["overlays"];
+  timebase: TimelineIR["timebase"];
+  style: React.CSSProperties;
+  children: React.ReactNode;
+}> = ({ overlays, timebase, style, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const opacity = captionYieldOpacity(frame, overlays, timebase, fps);
+  return (
+    <AbsoluteFill style={opacity < 1 ? { ...style, opacity } : style}>{opacity > 0 ? children : null}</AbsoluteFill>
+  );
+};
+
 const ClipVisual: React.FC<{
   clip: Clip;
   props: ProjectVideoProps;
   ownedFrames: number;
   fadeFrames: number;
   incomingFrames: number;
-}> = ({ clip, props, ownedFrames, fadeFrames, incomingFrames }) => {
+  /** Draw only the subject: the picture masked by the matte of its source frame (behind-subject plate). */
+  subjectOnly?: boolean;
+}> = ({ clip, props, ownedFrames, fadeFrames, incomingFrames, subjectOnly }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const asset = props.timelineAssets?.[clip.assetId];
@@ -103,6 +126,38 @@ const ClipVisual: React.FC<{
       </Freeze>
     );
   }
+  if (subjectOnly) {
+    const file = matteFileFor(props.subjectMattes, sourceFrame);
+    // No matte on this frame: the plate paints nothing rather than the whole picture (fx:check FX_NO_MATTE).
+    if (!file) return null;
+    const mask = `url("${staticFile(file)}")`;
+    // The matte goes on the exact rectangle object-fit: cover gives the video, in pixels: CSS mask-size: cover does
+    // not land where the video's cover does in the renderer, so the plate would miss the head.
+    const rect = coverRect(props.subjectMattes!, { width, height }, objectPosition);
+    const maskSize = `${rect.width}px ${rect.height}px`;
+    const maskPosition = `${rect.left}px ${rect.top}px`;
+    visual = (
+      <>
+        {/* Holds the frame until its matte has loaded, so the CSS mask never paints empty. */}
+        <Img src={staticFile(file)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} />
+        <AbsoluteFill
+          style={{
+            maskImage: mask,
+            WebkitMaskImage: mask,
+            maskMode: "luminance",
+            maskSize,
+            WebkitMaskSize: maskSize,
+            maskPosition,
+            WebkitMaskPosition: maskPosition,
+            maskRepeat: "no-repeat",
+            WebkitMaskRepeat: "no-repeat",
+          }}
+        >
+          {visual}
+        </AbsoluteFill>
+      </>
+    );
+  }
   return (
     <AbsoluteFill
       style={{
@@ -115,34 +170,72 @@ const ClipVisual: React.FC<{
   );
 };
 
+/** The matte file of an asset frame, from the window that holds it; none outside every window. */
 export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: TimelineIR }> = (props) => {
   const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
   const snapshot = compileTimelineIR(props.timeline);
   const boundary = (frame: Clip["start"]) => renderBoundary(frame, snapshot.timebase, fps);
-  const visual = snapshot.tracks
-    .filter((track) => track.kind === "visual")
-    .map((track) => (
-      <AbsoluteFill key={track.id}>
-        {track.clips.map((clip, index) => {
-          const start = boundary(clip.start),
-            end = boundary(clip.end);
-          const fade = clip.transition.kind === "fade" ? boundary(clip.transition.duration) : 0;
-          const previous = track.clips[index - 1];
-          const incoming = previous?.transition.kind === "fade" ? boundary(previous.transition.duration) : 0;
-          return (
-            <Sequence key={clip.id} from={start} durationInFrames={end - start + fade}>
+  const visualTracks = (subjectOnly: boolean) =>
+    snapshot.tracks
+      .filter((track) => track.kind === "visual")
+      .map((track) => (
+        <AbsoluteFill key={`${track.id}${subjectOnly ? ":subject" : ""}`}>
+          {track.clips.map((clip, index) => {
+            if (subjectOnly && clip.assetId !== props.subjectMattes?.assetId) return null;
+            const start = boundary(clip.start),
+              end = boundary(clip.end);
+            const fade = clip.transition.kind === "fade" ? boundary(clip.transition.duration) : 0;
+            const previous = track.clips[index - 1];
+            const incoming = previous?.transition.kind === "fade" ? boundary(previous.transition.duration) : 0;
+            // Presentations sit on the cut with their swap on it: the outgoing clip holds its last frame for `rest`
+            // frames after the cut, the incoming one its first frame for `lead` frames before it.
+            const exitCut = clip.transition.kind === "presentation" ? clip.transition : null;
+            const enterCut = previous?.transition.kind === "presentation" ? previous.transition : null;
+            const exitFrames = exitCut ? boundary(exitCut.duration) : 0;
+            const enterFrames = enterCut ? boundary(enterCut.duration) : 0;
+            const exitSplit = exitCut ? cutSplit(exitCut.block, exitFrames) : null;
+            const enterSplit = enterCut ? cutSplit(enterCut.block, enterFrames) : null;
+            const exiting: CutSide | undefined = exitCut
+              ? { block: exitCut.block, props: exitCut.props, frames: exitFrames, from: end - start - exitSplit!.lead }
+              : undefined;
+            const entering: CutSide | undefined = enterCut
+              ? { block: enterCut.block, props: enterCut.props, frames: enterFrames, from: -enterSplit!.lead }
+              : undefined;
+            const picture = (
               <ClipVisual
                 clip={clip}
                 props={props}
                 ownedFrames={end - start}
                 fadeFrames={fade}
                 incomingFrames={incoming}
+                subjectOnly={subjectOnly}
               />
-            </Sequence>
-          );
-        })}
-      </AbsoluteFill>
-    ));
+            );
+            return (
+              <React.Fragment key={clip.id}>
+                {entering && enterSplit!.lead > 0 ? (
+                  <Sequence from={start - enterSplit!.lead} durationInFrames={enterSplit!.lead}>
+                    <CutPresentation entering={{ ...entering, from: 0 }}>
+                      <Freeze frame={0}>{picture}</Freeze>
+                    </CutPresentation>
+                  </Sequence>
+                ) : null}
+                <Sequence from={start} durationInFrames={end - start + fade + (exitSplit?.rest ?? 0)}>
+                  <CutPresentation entering={entering} exiting={exiting}>
+                    {picture}
+                  </CutPresentation>
+                </Sequence>
+              </React.Fragment>
+            );
+          })}
+        </AbsoluteFill>
+      ));
+  const visual = visualTracks(false);
+  // The subject plate mounts only while a behind-subject overlay shows, so a recut without one decodes nothing extra.
+  const behindActive = overlayRenders(snapshot.overlays, "behind-subject", snapshot.timebase, fps).some(
+    (item) => frame >= item.from && frame < item.from + item.durationInFrames,
+  );
   const presenter = snapshot.tracks
     .filter((track) => track.kind === "presenter")
     .flatMap((track) =>
@@ -240,7 +333,7 @@ export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: Timel
       }),
     );
   // In the talking-head layout both layers sit above the whole layout, whose captions are inside it.
-  const overlayLayer = (layer: "below-captions" | "above-captions") => (
+  const overlayLayer = (layer: "below-captions" | "above-captions" | "behind-subject") => (
     <TimelineOverlays overlays={snapshot.overlays} layer={layer} timebase={snapshot.timebase} />
   );
   return (
@@ -259,9 +352,15 @@ export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: Timel
           </>
         ) : (
           <>
-            {visual}
+            <CameraLayer overlays={snapshot.overlays} timebase={snapshot.timebase}>
+              {visual}
+              {overlayLayer("behind-subject")}
+              {behindActive && props.subjectMattes ? visualTracks(true) : null}
+            </CameraLayer>
             {overlayLayer("below-captions")}
-            <AbsoluteFill
+            <CaptionBand
+              overlays={snapshot.overlays}
+              timebase={snapshot.timebase}
               style={{
                 justifyContent: "flex-end",
                 paddingBottom: spacing.safeBottom[props.format],
@@ -272,7 +371,7 @@ export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: Timel
               }}
             >
               {captions}
-            </AbsoluteFill>
+            </CaptionBand>
             {presenter}
             {overlayLayer("above-captions")}
           </>

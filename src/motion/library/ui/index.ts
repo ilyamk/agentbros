@@ -17,7 +17,7 @@ import { DataTable, dataTableCues, dataTableSchema } from "./DataTable";
 import { PromptBar, promptBarCues, promptBarSchema } from "./PromptBar";
 import { TouchHotspot, touchHotspotSchema } from "./TouchHotspot";
 import { touchCues } from "./touch-math";
-import { UiCheckList, uiCheckListCues, uiCheckListSchema } from "./UiCheckList";
+import { UiCheckList, uiCheckListBox, uiCheckListCues, uiCheckListSchema } from "./UiCheckList";
 import { ParallelWork, parallelWorkCues, parallelWorkDefaults, parallelWorkSchema } from "./ParallelWork";
 import { UiAnnotate, uiAnnotateCues, uiAnnotateSchema } from "./UiAnnotate";
 import { UiCardGrid, uiCardGridCues, uiCardGridSchema } from "./UiCardGrid";
@@ -1029,6 +1029,14 @@ export const items: LibraryItem[] = [
     ],
     importPath: "src/motion/library/ui/UiCheckList",
     cues: uiCheckListCues,
+    overlay: {
+      layers: ["above-captions", "below-captions"],
+      class: "major",
+      anchorProps: { x: "centerX", y: "centerY" },
+      ticks: "tickFrames",
+      box: { x: 0.046, y: 0.38, w: 0.907, h: 0.24 },
+    },
+    overlayBox: uiCheckListBox,
   }),
   defineItem({
     id: "ui-parallel-work",

@@ -21,7 +21,7 @@ Order, commands and when to use each: [footage editing](../../docs/footage-editi
 2. **Loop**: run `pnpm footage:next --project SOURCE_ID` and do what it returns, then run it again.
    - `run`: run `commands` in order (`argv` has them as arrays).
    - `ask`: put `question` to the user with `show` and `cost`; run `thenRun` only after they answer. Never answer for them.
-   - `agent-task`: do it yourself (shorts candidates on quoted evidence per [shorts selection](../skills/recording-recut/references/shorts-selection.md); the speaker map from the stills).
+   - `agent-task`: do it yourself (shorts candidates on quoted evidence per [shorts selection](../skills/recording-recut/references/shorts-selection.md); the speaker map from the stills), except step `11-fx-plan` (goal `fx`, planned): that task belongs to `reel-editor`, so stop and report the step, `public/projects/<id>/pipeline/fx-context.md` and the intensity for the orchestrator to dispatch it ([reel-editing](../skills/reel-editing/SKILL.md)). Resume the loop after it reports; the plan hash at `12-fx-approve` is the user's to approve.
    - `stop`: report.
 3. **Present** each plan before its approval: `recut-plan.md` (each cut with its words, protected statements, what was kept), the shorts `proposals.md`. A rerun with `--reject C3,C7 --force` drops refused cuts.
 
