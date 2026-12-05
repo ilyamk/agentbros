@@ -5,6 +5,8 @@ import { CUT_ZOOM_DEPTH, isCutPresentation } from "../lib/fx/cut-transitions";
 import { whipPan, type WhipDirection } from "../motion/transitions";
 import { lightBurn } from "../motion/library/transitions/LightBurn";
 import { zoomThrough } from "../motion/library/transitions/ZoomThrough";
+import { cutFlash } from "../motion/library/reel/accents/CutFlash";
+import { matchCut } from "../motion/library/reel/accents/MatchCut";
 
 type Presentation = TransitionPresentation<Record<string, unknown>>;
 
@@ -21,10 +23,27 @@ const presentationOf = (block: string, props: Record<string, unknown> = {}): Pre
     return lightBurn({
       ...(typeof props.core === "string" ? { core: props.core } : {}),
       ...(typeof props.halo === "string" ? { halo: props.halo } : {}),
-      ...(typeof props.fromX === "number" ? { fromX: props.fromX } : {}),
+      // On footage the front starts at the frame's edge: from inside (the film default 0.15) its one visible frame is a
+      // small orange disc beside the speaker's face.
+      fromX: typeof props.fromX === "number" ? props.fromX : 0,
       // Footage keeps the flash short of white-out; the film default (0.9) burns a talking head's face away.
       intensity: typeof props.intensity === "number" ? props.intensity : 0.75,
     }) as unknown as Presentation;
+  if (block === "cut-flash")
+    return cutFlash({
+      ...(typeof props.color === "string" ? { color: props.color } : {}),
+      ...(typeof props.intensity === "number" ? { intensity: props.intensity } : {}),
+    }) as unknown as Presentation;
+  if (block === "match-cut")
+    return matchCut({
+      ...(typeof props.originX === "number" ? { originX: props.originX } : {}),
+      ...(typeof props.originY === "number" ? { originY: props.originY } : {}),
+      ...(typeof props.toX === "number" ? { toX: props.toX } : {}),
+      ...(typeof props.toY === "number" ? { toY: props.toY } : {}),
+      ...(typeof props.scale === "number" ? { scale: props.scale } : {}),
+      ...(typeof props.maxBlur === "number" ? { maxBlur: props.maxBlur } : {}),
+    }) as unknown as Presentation;
+  if (block !== "zoom-through") return null;
   return zoomThrough({
     ...(typeof props.originX === "number" ? { originX: props.originX } : {}),
     ...(typeof props.originY === "number" ? { originY: props.originY } : {}),
