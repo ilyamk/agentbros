@@ -631,6 +631,16 @@ See [six original 3D animation studies](docs/drei-techniques.md#six-original-dem
       <sub><code>event-recap</code></sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
     </td>
     <td width="50%" valign="top">
+      <!-- ASSET card reel-fx: three stills from pnpm fx:showcase on one stock talk: a split headline,
+           a word struck behind the head, a ticking checklist. Stock footage, Pexels. -->
+      <img alt="reel effects" src="docs/readme/card-reel-fx.jpg" width="100%">
+      <h4>Reel effects</h4>
+      68 effects: punches, words behind your head, cards, lists, grades and cut marks, each on its spoken word. You approve the plan and listen.<br>
+      <sub><code>reel-editor</code> · <a href="docs/reel-fx.md">Reel FX</a> · stock footage, Pexels</sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <!-- ASSET card your-genre: an empty dotted frame with a "+" in the middle. -->
       <img alt="your genre" src="docs/readme/card-your-genre.jpg" width="100%">
       <h4>Your genre</h4>
