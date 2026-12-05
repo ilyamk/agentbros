@@ -243,12 +243,6 @@ export const PLANNED_BLOCKS: ReadonlySet<string> = new Set([
   "ui-ios-widgets",
   "ui-check-pills",
   "ui-tier-list",
-  "acc-tape-label",
-  "acc-scribble",
-  "acc-pause-point",
-  "acc-uninstall",
-  "acc-logo-link",
-  "acc-sticker-pop",
 ]);
 
 /** Every block id a grammar cell names, in order of appearance. */

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "2801ec1f5393578905476b96d7d46c8ae8bd333090a7da8d7b1cf3a42b581724",
+ "sourceHash": "083ac12482979ed026a933db29c944f65d7ba28162353ecd153f382f5b658f95",
  "items": [
   {
    "id": "type-waveform-words",
@@ -8289,6 +8289,680 @@
      "y": 0.2782738095238095,
      "w": 0.7407407407407407,
      "h": 0.19345238095238096
+    }
+   }
+  },
+  {
+   "id": "acc-tape-label",
+   "category": "typography",
+   "title": "Masking-tape label",
+   "description": "A strip of masking tape with a marker-pen note slaps on at an angle beside the speaker, lands with one small give and peels away on the exit; torn ends are seeded. For naming a list item or tagging a claim in a few handwritten words.",
+   "tags": [
+    "tape",
+    "masking tape",
+    "label",
+    "handwritten",
+    "marker",
+    "note",
+    "list item",
+    "claim",
+    "sticker",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 56,
+   "importPath": "src/motion/library/reel/accents/TapeLabel",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; anchor chin or shoulder-left/right. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "tapeLabelSchema",
+    "tapeLabelDefaults",
+    "tapeLabelFrames",
+    "tapeLabelCentre",
+    "tapeLabelBox",
+    "tapeLabelState",
+    "tapeLabelCues",
+    "TapeLabel"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a tape label beside the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/Stamp (angled slap-on with a settle, beside the face, never on it)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "Step one",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28
+     },
+     "tape": {
+      "default": "#EFE3C2",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#1F1C1A",
+      "type": "string"
+     },
+     "rotate": {
+      "default": -6,
+      "type": "number",
+      "minimum": -20,
+      "maximum": 20
+     },
+     "widthShare": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.7
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 170,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "offsetY": {
+      "default": 170,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "seed": {
+      "default": "tape",
+      "type": "string"
+     },
+     "inFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10
+     },
+     "holdFrames": {
+      "default": 45,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "tape",
+     "ink",
+     "rotate",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "seed",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Step one",
+    "tape": "#EFE3C2",
+    "ink": "#1F1C1A",
+    "rotate": -6,
+    "widthShare": 0.4,
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 170,
+    "offsetY": 170,
+    "seed": "tape",
+    "inFrames": 5,
+    "holdFrames": 45,
+    "exitFrames": 6,
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-tape-label.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-tape-label-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 5,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "list-item",
+     "claim",
+     "list"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch",
+     "acc-scribble"
+    ],
+    "showcase": {
+     "props": {
+      "text": "Step one",
+      "offsetX": -150,
+      "offsetY": 175,
+      "rotate": -7
+     },
+     "atSec": 2,
+     "durationSec": 1.8,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.45285849131729944,
+     "y": 0.5778236119772444,
+     "w": 0.4090978321802159,
+     "h": 0.08393610937884463
+    }
+   }
+  },
+  {
+   "id": "acc-logo-link",
+   "category": "typography",
+   "title": "Brand pill beside the speaker",
+   "description": "A pill slides in beside the speaker with a generic mark (a coloured rounded square with the brand's initial), the brand name and an optional small line such as 'link in bio'. Only where the brand is spoken (fx:check FX_TRADEMARK); never a real logo file.",
+   "tags": [
+    "brand",
+    "logo",
+    "pill",
+    "link",
+    "mention",
+    "product",
+    "example",
+    "cta",
+    "link in bio",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 66,
+   "importPath": "src/motion/library/reel/accents/LogoLink",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; anchor chin or a shoulder; add source {kind: \"spoken\"} on the brand's words. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "logoLinkSchema",
+    "logoLinkDefaults",
+    "logoLinkFrames",
+    "logoLinkCentre",
+    "logoLinkBox",
+    "logoLinkState",
+    "logoLinkCues",
+    "LogoLink"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a brand link pill beside the speaker (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "brand": {
+      "default": "Northwind",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "detail": {
+      "default": "",
+      "type": "string",
+      "maxLength": 32
+     },
+     "initial": {
+      "default": "",
+      "type": "string",
+      "maxLength": 2
+     },
+     "markColor": {
+      "default": "#2F6BFF",
+      "type": "string"
+     },
+     "markInk": {
+      "default": "#FFFFFF",
+      "type": "string"
+     },
+     "pill": {
+      "default": "#F7F4EF",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#17171A",
+      "type": "string"
+     },
+     "widthShare": {
+      "default": 0.52,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.74
+     },
+     "side": {
+      "default": "right",
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 80,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "offsetY": {
+      "default": 190,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 10
+     },
+     "holdFrames": {
+      "default": 54,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "brand",
+     "detail",
+     "initial",
+     "markColor",
+     "markInk",
+     "pill",
+     "ink",
+     "widthShare",
+     "side",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "brand": "Northwind",
+    "detail": "",
+    "initial": "",
+    "markColor": "#2F6BFF",
+    "markInk": "#FFFFFF",
+    "pill": "#F7F4EF",
+    "ink": "#17171A",
+    "widthShare": 0.52,
+    "side": "right",
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 80,
+    "offsetY": 190,
+    "inFrames": 6,
+    "holdFrames": 54,
+    "exitFrames": 6,
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-logo-link.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-logo-link-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "brand",
+     "cta",
+     "product-demo"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch"
+    ],
+    "showcase": {
+     "props": {
+      "brand": "Northwind",
+      "detail": "link in bio",
+      "offsetX": 60,
+      "offsetY": 200
+     },
+     "atSec": 2,
+     "durationSec": 2,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.31407407407407406,
+     "y": 0.5936458333333333,
+     "w": 0.52,
+     "h": 0.07312500000000001
+    }
+   }
+  },
+  {
+   "id": "acc-sticker-pop",
+   "category": "typography",
+   "title": "Die-cut sticker pop",
+   "description": "A die-cut sticker (a coloured badge with a line icon and a word, a thick off-white cut margin and a soft shadow) pops on beside the speaker from nothing with one overshoot and a small turn, in five frames. For a hook or a punchline; no emoji.",
+   "tags": [
+    "sticker",
+    "die cut",
+    "badge",
+    "pop",
+    "icon",
+    "hook",
+    "punchline",
+    "label",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 55,
+   "importPath": "src/motion/library/reel/accents/StickerPop",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; anchor chin or a shoulder. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "STICKER_ICONS",
+    "stickerPopSchema",
+    "stickerPopDefaults",
+    "stickerPopFrames",
+    "stickerPopCentre",
+    "stickerPopBox",
+    "stickerPopState",
+    "stickerPopCues",
+    "StickerPop"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a sticker popping on beside the speaker (claude-reel-effects family, idea only, no code)",
+    "lucide-static icons (ISC)",
+    "src/motion/library/typography/Stamp (thrown on with a small turn beside the face)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "HOT TAKE",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 14
+     },
+     "icon": {
+      "default": "flame",
+      "type": "string",
+      "enum": [
+       "flame",
+       "zap",
+       "sparkles",
+       "star",
+       "heart",
+       "trending-up",
+       "rocket",
+       "badge-check",
+       "thumbs-up",
+       "lightbulb",
+       "bell",
+       "trophy"
+      ]
+     },
+     "fill": {
+      "default": "#FF5A1F",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#FFF8EC",
+      "type": "string"
+     },
+     "cut": {
+      "default": "#FBF8F2",
+      "type": "string"
+     },
+     "rotate": {
+      "default": 7,
+      "type": "number",
+      "minimum": -20,
+      "maximum": 20
+     },
+     "widthShare": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.6
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 190,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "offsetY": {
+      "default": 170,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "popFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 10
+     },
+     "holdFrames": {
+      "default": 45,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "icon",
+     "fill",
+     "ink",
+     "cut",
+     "rotate",
+     "widthShare",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "popFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "HOT TAKE",
+    "icon": "flame",
+    "fill": "#FF5A1F",
+    "ink": "#FFF8EC",
+    "cut": "#FBF8F2",
+    "rotate": 7,
+    "widthShare": 0.42,
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 190,
+    "offsetY": 170,
+    "popFrames": 5,
+    "holdFrames": 45,
+    "exitFrames": 5,
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-sticker-pop.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-sticker-pop-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 5,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "hook",
+     "punchline",
+     "emotion",
+     "claim"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch"
+    ],
+    "showcase": {
+     "props": {
+      "text": "Hot take",
+      "icon": "flame",
+      "offsetX": 200,
+      "offsetY": 175
+     },
+     "atSec": 2,
+     "durationSec": 1.6,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.39877468097547064,
+     "y": 0.5550618790603392,
+     "w": 0.46418828198749235,
+     "h": 0.1294595752126549
     }
    }
   },
@@ -41455,6 +42129,878 @@
      "w": 0.74,
      "h": 0.15613749999999998
     }
+   }
+  },
+  {
+   "id": "acc-scribble",
+   "category": "effects",
+   "title": "Marker scribble around a spot",
+   "description": "A red marker circle, underline or arrow (`shape`) draws itself on around a spot beside the speaker in about six frames, with a seeded hand wobble and a rough marker edge, holds and lifts off. For pointing at the thing a claim is about; never on the eyes or mouth.",
+   "tags": [
+    "scribble",
+    "marker",
+    "circle",
+    "underline",
+    "arrow",
+    "hand drawn",
+    "annotate",
+    "emphasis",
+    "reveal",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 52,
+   "importPath": "src/motion/library/reel/accents/Scribble",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; anchor chin or a shoulder, offset onto the spot it marks. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "SCRIBBLE_SHAPES",
+    "scribbleSchema",
+    "scribbleDefaults",
+    "scribbleFrames",
+    "scribbleCentre",
+    "scribbleBox",
+    "scribbleStrokes",
+    "scribbleState",
+    "scribbleCues",
+    "Scribble"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a marker scribble around a detail (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/kinetic/line-draw-math (stroke drawn on with an ease that slows into its end; here a seeded hand loop and a static rough edge)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "shape": {
+      "default": "circle",
+      "type": "string",
+      "enum": [
+       "circle",
+       "underline",
+       "arrow"
+      ]
+     },
+     "color": {
+      "default": "#F2382B",
+      "type": "string"
+     },
+     "size": {
+      "default": 300,
+      "type": "number",
+      "minimum": 80,
+      "maximum": 800
+     },
+     "strokeWidth": {
+      "default": 15,
+      "type": "number",
+      "minimum": 4,
+      "maximum": 40
+     },
+     "fromAngle": {
+      "default": -35,
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 0,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "offsetY": {
+      "default": 300,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "seed": {
+      "default": "scribble",
+      "type": "string"
+     },
+     "drawFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 12
+     },
+     "holdFrames": {
+      "default": 40,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "shape",
+     "color",
+     "size",
+     "strokeWidth",
+     "fromAngle",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "seed",
+     "drawFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "shape": "circle",
+    "color": "#F2382B",
+    "size": 300,
+    "strokeWidth": 15,
+    "fromAngle": -35,
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 0,
+    "offsetY": 300,
+    "seed": "scribble",
+    "drawFrames": 6,
+    "holdFrames": 40,
+    "exitFrames": 6,
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-scribble.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-acc-scribble-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "proof",
+     "claim",
+     "punchline",
+     "reveal"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "acc-tape-label",
+     "cam-punch"
+    ],
+    "showcase": {
+     "props": {
+      "shape": "circle",
+      "offsetX": 30,
+      "offsetY": 290,
+      "size": 260
+     },
+     "atSec": 3,
+     "durationSec": 1.8,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.33055555555555555,
+     "y": 0.609375,
+     "w": 0.3388888888888889,
+     "h": 0.15625
+    }
+   }
+  },
+  {
+   "id": "acc-pause-point",
+   "category": "effects",
+   "title": "Pause frame to point at something",
+   "description": "The speaker's picture stops on a frame, loses half its colour and pushes in a hair while the sound runs on, so the viewer knows the video paused to show something; pair with acc-pause-point-arrow for the arrow and label. For a detail, an example or a reveal worth a second look.",
+   "tags": [
+    "freeze frame",
+    "pause",
+    "stop frame",
+    "desaturate",
+    "point",
+    "example",
+    "reveal",
+    "reel",
+    "footage",
+    "camera"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 48,
+   "importPath": "src/motion/library/reel/accents/PausePoint",
+   "usage": "Timeline overlay on layer camera, anchor face (push origin); place acc-pause-point-arrow on a front layer over the same span. In scene code: pausePointAt(frame, props) with cameraCss and <Freeze>",
+   "exports": [
+    "pausePointSchema",
+    "pausePointDefaults",
+    "pausePointFrames",
+    "pausePointStrength",
+    "pausePointAt",
+    "pausePointCues",
+    "PausePointPreview",
+    "pausePointArrowSchema",
+    "pausePointArrowDefaults",
+    "pausePointArrowFrames",
+    "pausePointArrowGeometry",
+    "pausePointArrowBox",
+    "pausePointArrowState",
+    "pausePointArrowCues",
+    "PausePointArrow"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "holdFrames": {
+      "default": 48,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 240
+     },
+     "desaturate": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.9
+     },
+     "push": {
+      "default": 1.04,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 1.12
+     },
+     "easeFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     },
+     "originX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "originY": {
+      "default": 0.4,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "holdFrames",
+     "desaturate",
+     "push",
+     "easeFrames",
+     "originX",
+     "originY"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "holdFrames": 48,
+    "desaturate": 0.5,
+    "push": 1.04,
+    "easeFrames": 3,
+    "originX": 0.5,
+    "originY": 0.4
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-pause-point.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-acc-pause-point-V",
+     "Lib-acc-pause-point-S",
+     "Lib-acc-pause-point-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "stop",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "product-demo",
+     "proof",
+     "reveal",
+     "explanation"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "acc-pause-point-arrow"
+    ],
+    "avoidWith": [
+     "cam-punch",
+     "acc-uninstall"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 1.6,
+     "anchor": "face"
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY",
+     "unit": "share"
+    }
+   },
+   "camera": true
+  },
+  {
+   "id": "acc-pause-point-arrow",
+   "category": "effects",
+   "title": "Pause-point arrow and label",
+   "description": "An arrow draws from a short condensed label to a spot on the speaker's picture and a yellow ring lands on it, in five frames, held while acc-pause-point holds the frame. The spot sits beside or below the face, never on the eyes or mouth.",
+   "tags": [
+    "arrow",
+    "label",
+    "callout",
+    "point",
+    "ring",
+    "annotation",
+    "freeze frame",
+    "example",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 48,
+   "importPath": "src/motion/library/reel/accents/PausePoint",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; anchor chin, offset onto the spot; over the same span as acc-pause-point. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "pausePointSchema",
+    "pausePointDefaults",
+    "pausePointFrames",
+    "pausePointStrength",
+    "pausePointAt",
+    "pausePointCues",
+    "PausePointPreview",
+    "pausePointArrowSchema",
+    "pausePointArrowDefaults",
+    "pausePointArrowFrames",
+    "pausePointArrowGeometry",
+    "pausePointArrowBox",
+    "pausePointArrowState",
+    "pausePointArrowCues",
+    "PausePointArrow"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "Look here",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "color": {
+      "default": "#FFF6E8",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#FFC531",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 40,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "offsetY": {
+      "default": 300,
+      "type": "number",
+      "minimum": -900,
+      "maximum": 900
+     },
+     "fromAngle": {
+      "default": -40,
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "reach": {
+      "default": 360,
+      "type": "number",
+      "minimum": 140,
+      "maximum": 700
+     },
+     "labelShare": {
+      "default": 0.36,
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 0.5
+     },
+     "drawFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 10
+     },
+     "holdFrames": {
+      "default": 38,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 240
+     },
+     "exitFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "color",
+     "accent",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "fromAngle",
+     "reach",
+     "labelShare",
+     "drawFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Look here",
+    "color": "#FFF6E8",
+    "accent": "#FFC531",
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 40,
+    "offsetY": 300,
+    "fromAngle": -40,
+    "reach": 360,
+    "labelShare": 0.36,
+    "drawFrames": 5,
+    "holdFrames": 38,
+    "exitFrames": 5,
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-pause-point-arrow.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-acc-pause-point-arrow-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 5,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "product-demo",
+     "proof",
+     "reveal",
+     "explanation"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "acc-pause-point"
+    ],
+    "showcase": {
+     "props": {
+      "text": "The pendant",
+      "offsetX": 30,
+      "offsetY": 290,
+      "fromAngle": 140,
+      "reach": 330
+     },
+     "atSec": 2,
+     "durationSec": 1.6,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.49444444444444446,
+     "y": 0.5325523231837739,
+     "w": 0.3685185185185185,
+     "h": 0.17890601014955945
+    }
+   }
+  },
+  {
+   "id": "acc-uninstall",
+   "category": "effects",
+   "title": "Uninstall glitch jolt",
+   "description": "For six frames the speaker's picture jolts sideways on twos with a small hue slip, as if the idea were being deleted; brightness stays level so nothing strobes. Pair with acc-uninstall-slices for the torn RGB bands. On a negation or a hard transition, once.",
+   "tags": [
+    "glitch",
+    "uninstall",
+    "delete",
+    "jolt",
+    "rgb split",
+    "negation",
+    "transition",
+    "signal",
+    "reel",
+    "footage",
+    "camera"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 6,
+   "importPath": "src/motion/library/reel/accents/Uninstall",
+   "usage": "Timeline overlay on layer camera (no anchor), with acc-uninstall-slices on a front layer over the same frames. In scene code: uninstallAt(frame, props) with cameraCss",
+   "exports": [
+    "UNINSTALL_MAX_FRAMES",
+    "uninstallSchema",
+    "uninstallDefaults",
+    "uninstallFrames",
+    "glitchStep",
+    "uninstallAt",
+    "uninstallCues",
+    "UninstallPreview",
+    "uninstallSlicesSchema",
+    "uninstallSlicesDefaults",
+    "uninstallSlicesFrames",
+    "uninstallBands",
+    "uninstallSlicesCues",
+    "UninstallSlices"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/CrtTape and finish/ChromaEdge (red and cyan split decaying in a few frames; here on footage, seeded on twos)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "glitchFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8
+     },
+     "amplitudePx": {
+      "default": 26,
+      "type": "number",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "hueDeg": {
+      "default": 12,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "seed": {
+      "default": "uninstall",
+      "type": "string"
+     }
+    },
+    "required": [
+     "glitchFrames",
+     "amplitudePx",
+     "hueDeg",
+     "seed"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "glitchFrames": 6,
+    "amplitudePx": 26,
+    "hueDeg": 12,
+    "seed": "uninstall"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-uninstall.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-acc-uninstall-V",
+     "Lib-acc-uninstall-S",
+     "Lib-acc-uninstall-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "hit",
+     "sfx": "glass",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "negation",
+     "transition"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "acc-uninstall-slices",
+     "stamp"
+    ],
+    "avoidWith": [
+     "acc-pause-point"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 0.2
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera"
+   },
+   "camera": true
+  },
+  {
+   "id": "acc-uninstall-slices",
+   "category": "effects",
+   "title": "Uninstall glitch slices",
+   "description": "Horizontal bands of the picture tear sideways with red and cyan fringes, jumping on twos for six frames, seeded; the bands slip in hue, not brightness, so it never strobes. The front half of acc-uninstall; also works alone on a transition.",
+   "tags": [
+    "glitch",
+    "slices",
+    "tear",
+    "rgb split",
+    "chromatic",
+    "bands",
+    "negation",
+    "transition",
+    "uninstall",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 6,
+   "importPath": "src/motion/library/reel/accents/Uninstall",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\" (directly over the picture: the bands are backdrop-filters), no anchor",
+   "exports": [
+    "UNINSTALL_MAX_FRAMES",
+    "uninstallSchema",
+    "uninstallDefaults",
+    "uninstallFrames",
+    "glitchStep",
+    "uninstallAt",
+    "uninstallCues",
+    "UninstallPreview",
+    "uninstallSlicesSchema",
+    "uninstallSlicesDefaults",
+    "uninstallSlicesFrames",
+    "uninstallBands",
+    "uninstallSlicesCues",
+    "UninstallSlices"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/finish/ChromaEdge (red/blue fringe; here torn bands through backdrop-filter)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "glitchFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8
+     },
+     "bands": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 14
+     },
+     "shiftPx": {
+      "default": 70,
+      "type": "number",
+      "minimum": 8,
+      "maximum": 160
+     },
+     "red": {
+      "default": "#FF2D55",
+      "type": "string"
+     },
+     "cyan": {
+      "default": "#1FE3FF",
+      "type": "string"
+     },
+     "seed": {
+      "default": "uninstall",
+      "type": "string"
+     },
+     "ground": {
+      "default": "portrait",
+      "type": "string"
+     }
+    },
+    "required": [
+     "glitchFrames",
+     "bands",
+     "shiftPx",
+     "red",
+     "cyan",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "glitchFrames": 6,
+    "bands": 7,
+    "shiftPx": 70,
+    "red": "#FF2D55",
+    "cyan": "#1FE3FF",
+    "seed": "uninstall",
+    "ground": "portrait"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-uninstall-slices.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-acc-uninstall-slices-V",
+     "Lib-acc-uninstall-slices-S",
+     "Lib-acc-uninstall-slices-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "hit",
+     "sfx": "glass",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "negation",
+     "transition"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "pairsWith": [
+     "acc-uninstall"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 0.2
+    },
+    "layers": [
+     "below-captions"
+    ],
+    "class": "accent"
    }
   },
   {
