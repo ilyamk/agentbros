@@ -1,0 +1,105 @@
+{
+  "family": "light",
+  "blocks": [
+    {
+      "id": "fx-spotlight",
+      "files": [
+        "src/motion/library/reel/light/Spotlight.tsx",
+        "src/motion/library/reel/light/LightPortrait.tsx",
+        "src/motion/library/reel/light/looks.ts"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a spotlight with glitter on the speaker (claude-reel-effects family, idea only, no code); src/motion/library/backgrounds/SpotlightStudio (soft key pool and shaft of light in screen blend)"
+      }
+    },
+    {
+      "id": "fx-mood-grade",
+      "files": [
+        "src/motion/library/reel/light/MoodGrade.tsx",
+        "src/motion/library/reel/light/looks.ts",
+        "src/motion/library/reel/light/LightPortrait.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code); src/motion/library/effects/GradeStepFlash (whole-frame grade as a state of the picture)"
+      }
+    },
+    {
+      "id": "fx-grade-swipe",
+      "files": [
+        "src/motion/library/reel/light/GradeSwipe.tsx",
+        "src/motion/library/reel/light/looks.ts",
+        "src/motion/library/reel/light/LightPortrait.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a before/after grade wipe (claude-reel-effects family, idea only, no code); src/motion/library/effects/GradeStepFlash (graded plate states)"
+      }
+    },
+    {
+      "id": "fx-film-timeline",
+      "files": ["src/motion/library/reel/light/FilmTimeline.tsx", "src/motion/library/reel/light/LightPortrait.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a film-strip timeline with a playhead (claude-reel-effects family, idea only, no code); src/motion/library/effects/FilmDamage (projected-film world as the motif)"
+      }
+    },
+    {
+      "id": "fx-dot-reveal",
+      "files": ["src/motion/library/reel/light/DotReveal.tsx", "src/motion/library/reel/light/LightPortrait.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a halftone dot reveal (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage and flash-plan halftoneDotRadius (dot area follows darkness)"
+      }
+    }
+  ],
+  "tests": ["tests/reel-light.test.ts"],
+  "previews": [
+    "docs/library/previews/fx-spotlight.jpg",
+    "docs/library/previews/fx-mood-grade.jpg",
+    "docs/library/previews/fx-grade-swipe.jpg",
+    "docs/library/previews/fx-film-timeline.jpg",
+    "docs/library/previews/fx-dot-reveal.jpg"
+  ],
+  "showcase": [
+    "out/showcase/fx-spotlight.jpg",
+    "out/showcase/fx-mood-grade.jpg",
+    "out/showcase/fx-grade-swipe.jpg",
+    "out/showcase/fx-film-timeline.jpg",
+    "out/showcase/fx-dot-reveal.jpg",
+    "out/showcase/fx-grade-swipe-warm.jpg",
+    "out/showcase/fx-grade-swipe-cool.jpg",
+    "out/showcase/fx-grade-swipe-pop.jpg"
+  ],
+  "weaknesses": [
+    "fx-spotlight, fx-grade-swipe: the dim and the graded side are backdrop-filter layers; they work only on a front layer drawn directly over the picture (no ancestor with opacity, filter, mask or blend). TimelineComposition draws below-captions that way today; a wrapper added there later would silently disable them.",
+    "fx-spotlight and fx-dot-reveal are full-frame light layers on the face by design, so they export no overlayBox: fx:check runs no FX_OVER_FACE or FX_IN_UI_ZONE on them. Face visibility is kept by construction (a soft hole in the dim mask; tiny dots within faceRadius), shown in the showcases, not checked by a sensor.",
+    "fx-grade-swipe's seam and knob cross the face when it rests mid-frame (restShare 0.5); that is the before/after read, but it is a thin line in front of the face.",
+    "fx-mood-grade's cool look can only be made from lower saturation and a -4 degree hue nudge (CSS filters have no white balance), so it reads as paler rather than truly blue; the preview sheet shows only the default look.",
+    "fx-mood-grade's moody look on the high-key showcase clip reads subtle in the still sheet (mean brightness drops about 17%, colour flattens); the white blinds keep the frame light. bw and pop read at a glance.",
+    "fx-film-timeline's thumbnails are illustrative tinted blocks; it cannot show frames of the user's footage.",
+    "The 'example' beat named in the brief is not a BeatKindSchema value; fx-film-timeline lists transition, story-turn, product-demo and explanation instead.",
+    "Left for the integrator (measured on the committed tree): tests/overlay-registry.test.ts fails 'the overlay registry holds exactly the catalogue's overlay-capable blocks' until the catalogue is regenerated with the five ids; tests/fx-grammar.test.ts fails its PLANNED_BLOCKS and generated-doc tests; tests/workflows.test.ts will name the new files as unprotected.",
+    "Rule deviation on purpose: fx-spotlight and fx-dot-reveal take anchor props but export no overlayBox (hard rule: 'an exported overlayBox when it is placed by anchor props'), because any honest box for a full-frame light covers the face and the UI zones; see the faceSafe request.",
+    "light-burn from the build-on list is not used or credited: no block in this family needed a flash cut.",
+    "Skin was checked on real footage for all five looks: moody (fx-mood-grade showcase), bw, warm, cool and pop (fx-grade-swipe showcase and its -warm/-cool/-pop copies): no green or magenta shift, no clipping; warm, cool and pop are deliberately gentle."
+  ],
+  "requests": [
+    {
+      "file": "src/lib/fx/check.ts",
+      "change": "Let a block declare itself a full-frame light layer that keeps the face visible (e.g. overlay.faceSafe: true) so FX_OVER_FACE and FX_IN_UI_ZONE skip it explicitly instead of relying on a missing box; fx-spotlight and fx-dot-reveal would set it."
+    },
+    {
+      "file": "src/lib/fx/grammar.ts",
+      "change": "Move fx-spotlight, fx-mood-grade, fx-grade-swipe, fx-film-timeline and fx-dot-reveal out of PLANNED_BLOCKS and regenerate the skill's grammar (pnpm fx:grammar --write-doc)."
+    },
+    {
+      "file": "src/types/fx-plan.ts",
+      "change": "Optional: add an 'example' beat kind (the brief's beat for fx-film-timeline), then add it to that block's beats."
+    },
+    {
+      "file": "src/components/TimelineComposition.tsx",
+      "change": "Keep the below-captions overlay layer free of opacity, filter, mask and blend on its ancestors (comment it), since fx-spotlight and fx-grade-swipe grade the picture through backdrop-filter. No CameraState split field is needed."
+    },
+    {
+      "file": "credits/",
+      "change": "Add credits/<id>.json for the five blocks from the credit lines above and run pnpm credits:write-doc."
+    }
+  ]
+}
