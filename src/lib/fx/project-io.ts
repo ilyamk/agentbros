@@ -58,7 +58,14 @@ export async function fxBlocks() {
     const item = byId.get(id);
     return item?.overlayBox ? item.overlayBox(propsOf(item, props)) : undefined;
   };
-  return { block, cuesFor, cameraPeak, boxOf, overlayOf: (id: string) => byId.get(id)?.overlay };
+  const cameraOf = (id: string, props: Record<string, unknown>, frame: number, seed: string) => {
+    const item = byId.get(id);
+    if (!item?.cameraAt) return undefined;
+    const parsed = propsOf(item, props);
+    const duration = item.durationForProps?.(parsed) ?? item.durationInFrames;
+    return item.cameraAt(frame, parsed, { fps: 30, durationInFrames: duration, seed });
+  };
+  return { block, cuesFor, cameraPeak, cameraOf, boxOf, overlayOf: (id: string) => byId.get(id)?.overlay };
 }
 
 export type FxProject = {
@@ -177,7 +184,11 @@ export function anchorResolver(dir: string, timeline: TimelineIR): AnchorResolve
     }
     if (!track) return undefined;
     const point = resolveAnchor(snapshot, track, window, anchor, out);
-    return point ? { x: point.x, y: point.y } : undefined;
+    if (!point) return undefined;
+    // The face's width rides along as the anchor's scale, for blocks sized to the face (`anchorProps.scale`).
+    return point.faceWidthPx
+      ? { x: point.x, y: point.y, scale: Math.round(point.faceWidthPx) }
+      : { x: point.x, y: point.y };
   };
 }
 

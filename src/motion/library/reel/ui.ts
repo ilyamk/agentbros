@@ -113,7 +113,7 @@ export const items: LibraryItem[] = [
     cues: iMessageCues,
     overlay: {
       family: "ui",
-      beats: ["quote", "claim", "story-turn", "proof"],
+      beats: ["example", "quote", "claim", "story-turn", "proof"],
       intensity: [2, 5],
       showcase: {
         props: { messages: ["Are you still editing by hand?", "This took me 10 minutes", "Sending you the link"] },

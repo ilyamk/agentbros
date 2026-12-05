@@ -25,7 +25,7 @@ export const behindProfileWallSchema = z.object({
   rows: z.number().int().min(3).max(10).default(7),
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
-  faceWidth: z.number().min(120).max(900).default(460),
+  faceWidth: z.number().min(120).max(1080).default(460),
   /** Ring colours, cycled with a seed. */
   colors: z.array(z.string()).min(1).max(8).default(PALETTE),
   /** Disc fill behind the glyph. */

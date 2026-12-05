@@ -14,9 +14,13 @@ import {
 import { compileTimelineIR } from "../timeline-ir/compiler";
 import { fraction, numeric } from "../timeline-ir/rational";
 import { FX_OVERLAY_PREFIX } from "./compile";
+import { CUT_PRESENTATIONS, isCutPresentation } from "./cut-transitions";
 import { timelineFps } from "./words";
 
 /** Sound tracks `fx:apply` owns and replaces as a whole (`remove-track` accepts only these). */
+/** The sound `auto` puts on a presentation cut. */
+const autoCutSfx = (block: string): SfxKind => (isCutPresentation(block) ? CUT_PRESENTATIONS[block].sfx : "whoosh");
+
 export const FX_SOUND_TRACK_PREFIX = "fx-sfx-";
 
 /** How much sound an intensity level allows (references/sound.md of the reel-editing skill). */
@@ -28,7 +32,8 @@ export type IntensitySound = {
   budgetWindowSec: number;
   trim: { hero: number; support: number };
   /**
-   * A whoosh on a presentation cut (whip-pan, zoom-through) the plan leaves on `auto`. A hard cut is never placed, so
+   * A sound on a presentation cut the plan leaves on `auto` (its `sfx` in CUT_PRESENTATIONS: a whoosh on a move, an
+   * impact on a flash). A hard cut is never placed, so
    * "no whoosh on plain cuts" holds at every level.
    */
   cutWhoosh: boolean;
@@ -134,7 +139,7 @@ export function placedBlocksFromTimeline(
           {
             frame: 0,
             kind: "cut",
-            sfx: choice === "auto" ? "whoosh" : choice,
+            sfx: choice === "auto" ? autoCutSfx(clip.transition.block) : choice,
             weight: "hero",
             ...(choice !== "auto" ? { decided: true } : {}),
           },

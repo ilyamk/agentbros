@@ -67,7 +67,7 @@ export const lockedOnBracketsSchema = z.object({
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(760),
   /** The face's width in output pixels at 1080 wide (brows to chin is 1.2 times as tall). */
-  faceWidth: z.number().min(120).max(900).default(380),
+  faceWidth: z.number().min(120).max(1080).default(380),
   /** Room between the face and the brackets, as a share of the face width on each side. */
   padding: z.number().min(0.1).max(0.6).default(0.28),
   /** The paired camera's zoom: the brackets grow with the face over the same in-frames. 1 without a camera. */

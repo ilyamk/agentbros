@@ -67,6 +67,7 @@ runScript(async () => {
       matteCovers: matteCoverage(project.dir, project.timeline),
       cameraPeak: blocks.cameraPeak,
       boxOf: blocks.boxOf,
+      cameraOf: blocks.cameraOf,
       zone: project.plan.placement === "ad" && zone === "organic" ? "ad" : zone,
       soundEvents,
       wordFrame: (word) => clock.get(word)?.start,

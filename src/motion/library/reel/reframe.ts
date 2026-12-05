@@ -169,7 +169,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "Picture drops in as a card",
     description:
-      "The picture shrinks into a frame-shaped card, flies up out of the frame and drops back onto a pale blue ground, landing with one rebound and a soft shadow; the whole picture shows, unsquashed. For a transition between two thoughts or the start of an example. The card lands level until the timeline's inset can roll (see cardDropTilt).",
+      "The picture shrinks into a frame-shaped card, flies up out of the frame and drops back onto a pale blue ground, landing with one rebound and a soft shadow; the whole picture shows, unsquashed. For a transition between two thoughts or the start of an example.",
     tags: ["card", "drop", "bounce", "inset", "transition", "example", "frame in frame", "reel", "footage"],
     component: ReCardDropPreview,
     schema: reCardDropSchema,
@@ -183,7 +183,7 @@ export const items: LibraryItem[] = [
     cues: reCardDropCues,
     overlay: {
       family: "reframe",
-      beats: ["transition", "explanation"],
+      beats: ["transition", "example", "explanation"],
       intensity: [3, 5],
       pairsWith: ["type-lower-third", "stamp"],
       avoidWith: ["cam-headline-box", "re-split-headline", "re-broll-split", "re-reel-frame", "re-place-in-grid"],
@@ -214,7 +214,7 @@ export const items: LibraryItem[] = [
     cues: reBrollSplitCues,
     overlay: {
       family: "reframe",
-      beats: ["explanation", "product-demo"],
+      beats: ["example", "explanation", "product-demo"],
       intensity: [2, 5],
       pairsWith: ["re-broll-split-panel"],
       avoidWith: ["cam-headline-box", "re-split-headline", "re-card-drop", "re-reel-frame", "re-place-in-grid"],
@@ -245,7 +245,7 @@ export const items: LibraryItem[] = [
     cues: reBrollSplitPanelCues,
     overlay: {
       family: "reframe",
-      beats: ["explanation", "product-demo"],
+      beats: ["example", "explanation", "product-demo"],
       intensity: [2, 5],
       pairsWith: ["re-broll-split"],
       showcase: { atSec: 2.0, durationSec: 2.8 },
@@ -253,6 +253,7 @@ export const items: LibraryItem[] = [
       class: "major",
       yieldCaptions: "hide",
       box: reBrollSplitPanelBox(reBrollSplitPanelDefaults),
+      boxKind: "picture",
     },
     overlayBox: reBrollSplitPanelBox,
   }),
@@ -389,6 +390,7 @@ export const items: LibraryItem[] = [
       class: "major",
       yieldCaptions: "hide",
       box: rePlaceInGridTilesBox(rePlaceInGridTilesDefaults),
+      boxKind: "picture",
     },
     overlayBox: rePlaceInGridTilesBox,
   }),

@@ -4,7 +4,8 @@ import type { LibraryOverlay } from "../src/motion/library/types";
 import { FxPlanSchema } from "../src/types/fx-plan";
 import type { TimelineIR } from "../src/types/timeline";
 import { compileFxPlan, type FxBlockInfo } from "../src/lib/fx/compile";
-import { boxMeetsFace, checkFx, type FxCheckContext } from "../src/lib/fx/check";
+import { boxMeetsFace, checkFx, coversFace, faceThroughCamera, type FxCheckContext } from "../src/lib/fx/check";
+import { combineCameras } from "../src/motion/fx-camera";
 
 const f = (num: number) => ({ num, den: 1 });
 const ids = Array.from({ length: 30 }, (_, i) => `w${i}`);
@@ -41,6 +42,9 @@ const meta: Record<string, LibraryOverlay> = {
   edge: { layers: ["above-captions"], class: "accent", box: { x: 0, y: 0.02, w: 0.4, h: 0.05 } },
   punch: { layers: ["camera"], class: "camera" },
   behind: { layers: ["behind-subject"], class: "major", needsSubject: true },
+  brackets: { layers: ["above-captions"], class: "accent", box: { x: 0.2, y: 0.18, w: 0.6, h: 0.4 }, boxKind: "ring" },
+  tiles: { layers: ["above-captions"], class: "major", box: { x: 0, y: 0, w: 1, h: 1 }, boxKind: "picture" },
+  split: { layers: ["camera"], class: "camera" },
 };
 const info = (id: string): FxBlockInfo | undefined =>
   meta[id] ? { cues: () => [], durationFor: () => 45, overlay: meta[id] } : undefined;
@@ -291,4 +295,29 @@ test("FX_TRADEMARK: a brand's mark only where it is spoken, never in an ad", () 
   const ad = run([effect("e1", "acc-logo-link", "w2", { source: spoken })], { wordFrame }, { placement: "ad" });
   assert.equal(ad.find((x) => x.code === "FX_TRADEMARK")?.severity, "error");
   delete meta["acc-logo-link"];
+});
+
+test("FX_OVER_FACE reads a ring by its band and skips a picture layout; the face moves with the plan's camera", () => {
+  const face = () => ({ cx: 0.5, cy: 0.4, w: 0.3, h: 0.2 });
+  assert.deepEqual(run([effect("e1", "brackets", "w1")], { faceAt: face }), []);
+  assert.equal(coversFace({ x: 0.2, y: 0.2, w: 0.6, h: 0.4 }, { cx: 0.3, cy: 0.4, w: 0.3, h: 0.2 }, "ring"), true);
+  assert.deepEqual(codes(run([effect("e1", "tiles", "w1", { yieldCaptions: "hide" })], { faceAt: face })), []);
+  // A split camera moves the face into the top half: a card on the bottom half no longer covers it.
+  const low = { layers: ["above-captions"], class: "major", box: { x: 0.2, y: 0.55, w: 0.6, h: 0.2 } } as const;
+  meta.low = { ...low, layers: [...low.layers] };
+  const faceLow = () => ({ cx: 0.5, cy: 0.6, w: 0.3, h: 0.2 });
+  assert.deepEqual(codes(run([effect("e1", "low", "w1", { yieldCaptions: "hide" })], { faceAt: faceLow })), [
+    "FX_OVER_FACE",
+  ]);
+  const moved = run([effect("e1", "low", "w1", { yieldCaptions: "hide" }), effect("e2", "split", "w1")], {
+    faceAt: faceLow,
+    cameraOf: () => ({ scale: 1, x: 0, y: -0.3 }),
+  });
+  assert.deepEqual(codes(moved), []);
+  // Through an inset card the face shrinks with it, and a point outside the card is off screen.
+  const card = combineCameras([{ scale: 1, x: 0, y: 0, inset: { x: 0.1, y: 0.1, w: 0.5, h: 0.5 } }]);
+  const shown = faceThroughCamera(face(), card)!;
+  assert.ok(Math.abs(shown.w - 0.15) < 1e-9 && Math.abs(shown.cx - 0.35) < 1e-9);
+  assert.equal(faceThroughCamera({ cx: 1.2, cy: 0.4, w: 0.1, h: 0.1 }, card), undefined);
+  delete meta.low;
 });

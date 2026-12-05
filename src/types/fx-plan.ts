@@ -39,6 +39,7 @@ export const BeatKindSchema = z.enum([
   "proof",
   "reveal",
   "explanation",
+  "example",
   "transition",
   "cta",
   "disclosure",

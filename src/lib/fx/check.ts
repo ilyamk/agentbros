@@ -1,4 +1,5 @@
-import type { LibraryOverlay } from "../../motion/library/types";
+import { combineCameras, shownOnOutput, type CombinedCamera } from "../../motion/fx-camera";
+import type { CameraState, LibraryOverlay } from "../../motion/library/types";
 import type { SoundEvent } from "../audio/cue-sounds";
 import type { FxPlan } from "../../types/fx-plan";
 import type { TimelineIR } from "../../types/timeline";
@@ -55,6 +56,11 @@ export type FxCheckContext = {
   cameraPeak?: (block: string, props: Record<string, unknown>) => number;
   /** The box a block occupies with these props, when its size or place follows them (`overlayBox` on the item). */
   boxOf?: (block: string, props: Record<string, unknown>) => Box | undefined;
+  /**
+   * A camera block's state on a frame relative to its start (`cameraAt` with parsed props). With it the face checks
+   * see the face where the plan's camera moves put it (a zoom, a card, a split), not where the edit left it.
+   */
+  cameraOf?: (block: string, props: Record<string, unknown>, frame: number, seed: string) => CameraState | undefined;
   /** Interface the reel plays under: organic or a paid placement. */
   zone?: CaptionUiZone;
   /** The captions' band on the output frame; a front card that meets it must make the captions yield. */
@@ -89,6 +95,34 @@ const boxesMeet = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y 
 const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
 
 const FRAME = { width: 1080, height: 1920 };
+
+/** The open middle of a ring box: the box less a band of 18% of its shorter side in output pixels. */
+export function ringHole(box: Box): Box {
+  const band = 0.18 * Math.min(box.w * FRAME.width, box.h * FRAME.height);
+  const bx = band / FRAME.width;
+  const by = band / FRAME.height;
+  return { x: box.x + bx, y: box.y + by, w: Math.max(0, box.w - 2 * bx), h: Math.max(0, box.h - 2 * by) };
+}
+
+/** Whether the face's ellipse lies wholly inside a box. */
+const faceInside = (box: Box, face: FaceBox) =>
+  face.cx - face.w / 2 >= box.x &&
+  face.cx + face.w / 2 <= box.x + box.w &&
+  face.cy - face.h / 2 >= box.y &&
+  face.cy + face.h / 2 <= box.y + box.h;
+
+/** Whether a block's box covers the face: a ring only by its band, so a face framed by it is not covered. */
+export function coversFace(box: Box, face: FaceBox, kind: LibraryOverlay["boxKind"] = "solid"): boolean {
+  if (!boxMeetsFace(box, face)) return false;
+  return kind !== "ring" || !faceInside(ringHole(box), face);
+}
+
+/** The face moved by a combined camera; undefined when the camera puts it off screen (out of the card). */
+export function faceThroughCamera(face: FaceBox, camera: CombinedCamera): FaceBox | undefined {
+  const shown = shownOnOutput(camera, { x: face.cx, y: face.cy });
+  if (!shown.visible) return undefined;
+  return { cx: shown.x, cy: shown.y, w: face.w * shown.scale, h: face.h * shown.scale };
+}
 
 /** Whether a box meets the face's ellipse: the nearest point of the box falls inside it. */
 export function boxMeetsFace(box: Box, face: FaceBox): boolean {
@@ -183,15 +217,33 @@ export function checkFx(
     }
   }
 
+  // The plan's camera moves on an output frame, so the face is checked where they put it.
+  const cameras = context.cameraOf ? placed.filter((item) => item.effect.layer === "camera") : [];
+  const cameraOn = (frame: number): CombinedCamera | undefined => {
+    const states: CameraState[] = [];
+    for (const item of cameras) {
+      if (frame < item.start || frame >= item.end) continue;
+      const state = context.cameraOf!(item.overlay.block, item.overlay.props, frame - item.start, item.overlay.id);
+      if (state) states.push(state);
+    }
+    return states.length ? combineCameras(states) : undefined;
+  };
+  const shownFace = (frame: number): FaceBox | undefined => {
+    const face = context.faceAt?.(frame);
+    if (!face) return undefined;
+    const camera = cameraOn(frame);
+    return camera ? faceThroughCamera(face, camera) : face;
+  };
+
   for (const item of placed) {
     const { effect, meta } = item;
     const box = context.boxOf?.(item.overlay.block, item.overlay.props) ?? overlayBox(meta, item.overlay.props);
     const front = effect.layer === "above-captions" || effect.layer === "below-captions";
-    if (front && box && context.faceAt) {
+    if (front && box && context.faceAt && meta?.boxKind !== "picture") {
       let touched = 0;
       for (let frame = item.start; frame < item.end; frame += 1) {
-        const face = context.faceAt(frame);
-        if (face && boxMeetsFace(box, face)) touched += 1;
+        const face = shownFace(frame);
+        if (face && coversFace(box, face, meta?.boxKind)) touched += 1;
       }
       if (touched > FACE_GRACE_FRAMES)
         findings.push({
@@ -203,7 +255,7 @@ export function checkFx(
           fix: "Anchor it beside the face (shoulder-left/right, above-head) or put it behind the subject",
         });
     }
-    if (box && front && effect.anchor?.kind !== "frame") {
+    if (box && front && effect.anchor?.kind !== "frame" && meta?.boxKind !== "picture") {
       const zone = captionSafeZone("vertical", context.zone ?? "organic");
       const px = {
         left: box.x * FRAME.width,

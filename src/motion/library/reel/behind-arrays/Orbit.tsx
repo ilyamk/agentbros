@@ -33,7 +33,7 @@ export const behindOrbitSchema = z.object({
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
   /** The speaker's face width in px at 1080 wide: sizes the ring. */
-  faceWidth: z.number().min(120).max(900).default(460),
+  faceWidth: z.number().min(120).max(1080).default(460),
   /** Ring half-width in face widths (shrunk to keep the tiles inside the safe zone). */
   radius: z.number().min(0.4).max(1.6).default(0.78),
   /** How far the ring is tipped back, degrees (0 faces the viewer). */

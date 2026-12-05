@@ -214,12 +214,33 @@ export function compileFxPlan(plan: FxPlan, timeline: TimelineIR, context: FxCom
       excluded.push({ id, reason: `${durationFrames} frames do not fit both clips around the cut after ${clip.id}` });
       continue;
     }
+    const props = { ...transition.props };
+    // A match cut meets the two shots on the speaker's face: the outgoing face before the cut, the incoming after it.
+    if (transition.block === "match-cut" && context.resolveAnchor) {
+      const cut = Math.round(numeric(clip.end));
+      const share = (point: { x: number; y: number }) => ({
+        x: Number(Math.min(1, Math.max(0, point.x / FX_OUTPUT.width)).toFixed(4)),
+        y: Number(Math.min(1, Math.max(0, point.y / FX_OUTPUT.height)).toFixed(4)),
+      });
+      const before = context.resolveAnchor({ kind: "face" }, { startFrame: Math.max(0, cut - 6), endFrame: cut });
+      const after = context.resolveAnchor({ kind: "face" }, { startFrame: cut, endFrame: cut + 6 });
+      if (before && props.originX === undefined && props.originY === undefined) {
+        const point = share(before);
+        props.originX = point.x;
+        props.originY = point.y;
+      }
+      if (after && props.toX === undefined && props.toY === undefined) {
+        const point = share(after);
+        props.toX = point.x;
+        props.toY = point.y;
+      }
+    }
     transitions.push({
       trackId: track.id,
       clipId: clip.id,
       block: transition.block,
       durationFrames,
-      ...(transition.props ? { props: transition.props } : {}),
+      ...(Object.keys(props).length ? { props } : {}),
     });
   }
 

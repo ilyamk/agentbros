@@ -63,7 +63,14 @@ import {
   noiseWallFrames,
   noiseWallSchema,
 } from "./behind-words/NoiseWall";
-import { TheBill, theBillBox, theBillCues, theBillDefaults, theBillFrames, theBillSchema } from "./behind-words/TheBill";
+import {
+  TheBill,
+  theBillBox,
+  theBillCues,
+  theBillDefaults,
+  theBillFrames,
+  theBillSchema,
+} from "./behind-words/TheBill";
 
 /**
  * Reel FX family B: Words behind the subject: strike, crayon, LED sign, pastel, red collage, headline wall, shortcut rain, the bill, noise wall.
@@ -80,7 +87,7 @@ export const items: LibraryItem[] = [
     category: "typography",
     title: "Huge word struck through behind the speaker",
     description:
-      "One huge condensed word fills the safe width behind the speaker's head; on the hit a thick red bar strikes through it and the word dims, so the head and shoulders cover its middle. Use on a spoken negation or the losing side of a contrast (\"never\", \"not this\"), once. Needs the subject matte.",
+      'One huge condensed word fills the safe width behind the speaker\'s head; on the hit a thick red bar strikes through it and the word dims, so the head and shoulders cover its middle. Use on a spoken negation or the losing side of a contrast ("never", "not this"), once. Needs the subject matte.',
     tags: ["behind the head", "behind subject", "strike", "strikethrough", "negation", "contrast", "big word", "reel"],
     component: HugeStrike,
     schema: hugeStrikeSchema,
@@ -118,7 +125,17 @@ export const items: LibraryItem[] = [
     title: "Word written in crayon behind the speaker",
     description:
       "A word is coloured in letter by letter behind the speaker's head, each letter filled by a few wax-crayon passes with a rough seeded edge, then a brush underline sweeps under it. Use to stress one spoken word or each item of a short list, at a calm-to-lively pace. Needs the subject matte.",
-    tags: ["behind the head", "behind subject", "crayon", "marker", "handwritten", "write on", "emphasis", "list", "reel"],
+    tags: [
+      "behind the head",
+      "behind subject",
+      "crayon",
+      "marker",
+      "handwritten",
+      "write on",
+      "emphasis",
+      "list",
+      "reel",
+    ],
     component: CrayonWrite,
     schema: crayonWriteSchema,
     defaultProps: crayonWriteDefaults,
@@ -130,7 +147,8 @@ export const items: LibraryItem[] = [
       "src/motion/library/kinetic/line-draw-math (brushOutline for the underline)",
     ],
     importPath: `${BASE}/CrayonWrite`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: crayonWriteCues,
     overlay: {
       family: "behind-words",
@@ -155,7 +173,7 @@ export const items: LibraryItem[] = [
     category: "typography",
     title: "LED dot-matrix sign lights up behind the speaker",
     description:
-      "A dark dot-matrix LED panel on the wall behind the speaker lights its word column by column from the left with a warm glow, flashes once when complete and holds. Use on a hook or a spoken number (\"24/7\", \"LIVE\"); any script lights the same way. Needs the subject matte.",
+      'A dark dot-matrix LED panel on the wall behind the speaker lights its word column by column from the left with a warm glow, flashes once when complete and holds. Use on a hook or a spoken number ("24/7", "LIVE"); any script lights the same way. Needs the subject matte.',
     tags: ["behind the head", "behind subject", "led", "dot matrix", "sign", "glow", "hook", "number", "reel"],
     component: LedSign,
     schema: ledSignSchema,
@@ -165,7 +183,8 @@ export const items: LibraryItem[] = [
     formats: ["vertical"],
     inspiredBy: [`Reel FX words behind the speaker: an LED sign ${IDEA}`],
     importPath: `${BASE}/LedSign`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: ledSignCues,
     overlay: {
       family: "behind-words",
@@ -200,7 +219,8 @@ export const items: LibraryItem[] = [
     formats: ["vertical"],
     inspiredBy: [`Reel FX words behind the speaker: a soft pastel word ${IDEA}`],
     importPath: `${BASE}/PastelWord`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: pastelWordCues,
     overlay: {
       family: "behind-words",
@@ -226,7 +246,17 @@ export const items: LibraryItem[] = [
     title: "Cut-paper red collage letters behind the speaker",
     description:
       "A word assembled behind the speaker's head from cut-paper letters: each on its own torn red (or cream) scrap in a face of its own, slapped on from slightly large on twos in a seeded order, each on its own frame, with a paper shadow. Loud: a hook or the punchy side of a contrast at levels 4–5. Needs the subject matte.",
-    tags: ["behind the head", "behind subject", "collage", "ransom", "cut paper", "scrap letters", "red", "hook", "reel"],
+    tags: [
+      "behind the head",
+      "behind subject",
+      "collage",
+      "ransom",
+      "cut paper",
+      "scrap letters",
+      "red",
+      "hook",
+      "reel",
+    ],
     component: RedCollage,
     schema: redCollageSchema,
     defaultProps: redCollageDefaults,
@@ -238,7 +268,8 @@ export const items: LibraryItem[] = [
       "src/motion/library/typography/PrintType scrap mode (scrapPlan, faces) and effects/PaperCollage (paper shadow, on twos)",
     ],
     importPath: `${BASE}/RedCollage`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: redCollageCues,
     overlay: {
       family: "behind-words",
@@ -263,7 +294,7 @@ export const items: LibraryItem[] = [
     category: "typography",
     title: "Wall of newspaper headlines behind the speaker",
     description:
-      "Rows of newspaper headlines on newsprint strips slide in from alternate sides behind the speaker, brake, then keep drifting slowly in opposite directions; one row can take the accent. Use for an example or a comparison (\"everyone is writing about it\"); headlines are illustrative by default, real ones need the plan's source. Needs the subject matte.",
+      'Rows of newspaper headlines on newsprint strips slide in from alternate sides behind the speaker, brake, then keep drifting slowly in opposite directions; one row can take the accent. Use for an example or a comparison ("everyone is writing about it"); headlines are illustrative by default, real ones need the plan\'s source. Needs the subject matte.',
     tags: ["behind the head", "behind subject", "headlines", "newspaper", "press", "wall", "rows", "example", "reel"],
     component: HeadlineWall,
     schema: headlineWallSchema,
@@ -276,7 +307,8 @@ export const items: LibraryItem[] = [
       "src/motion/library/typography/MarqueeRows (rows that brake, then drift)",
     ],
     importPath: `${BASE}/HeadlineWall`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the face; set `source` for real headlines',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the face; set `source` for real headlines',
     cues: headlineWallCues,
     overlay: {
       family: "behind-words",
@@ -297,7 +329,18 @@ export const items: LibraryItem[] = [
     title: "Keyboard-shortcut keycaps rain down behind the speaker",
     description:
       "Keycap combos (⌘ C, ⌘ V…) fall from above the frame behind the speaker, each on its own seeded frame, lane and spin, land with one small bounce and pile up in two rows at shoulder height; the caps by the head hide behind it. Use for a list of tips or a product demo of shortcuts. Needs the subject matte.",
-    tags: ["behind the head", "behind subject", "keyboard", "shortcuts", "keycaps", "fall", "pile", "list", "product demo", "reel"],
+    tags: [
+      "behind the head",
+      "behind subject",
+      "keyboard",
+      "shortcuts",
+      "keycaps",
+      "fall",
+      "pile",
+      "list",
+      "product demo",
+      "reel",
+    ],
     component: ShortcutRain,
     schema: shortcutRainSchema,
     defaultProps: shortcutRainDefaults,
@@ -306,7 +349,8 @@ export const items: LibraryItem[] = [
     formats: ["vertical"],
     inspiredBy: [`Reel FX words behind the speaker: keyboard shortcuts falling behind the speaker ${IDEA}`],
     importPath: `${BASE}/ShortcutRain`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: shortcutRainCues,
     overlay: {
       family: "behind-words",
@@ -358,7 +402,18 @@ export const items: LibraryItem[] = [
     title: "Wall of flickering words clears to one behind the speaker",
     description:
       "A wall of repeated words at mixed sizes and strengths flickers on and off behind the speaker on seeded frames (on twos) as the noise swells, then clears until one word is left, large and still. The overload before the point: a hook, or a negation that cuts through the noise, at levels 4–5. Needs the subject matte.",
-    tags: ["behind the head", "behind subject", "noise", "overload", "flicker", "wall", "words", "hook", "negation", "reel"],
+    tags: [
+      "behind the head",
+      "behind subject",
+      "noise",
+      "overload",
+      "flicker",
+      "wall",
+      "words",
+      "hook",
+      "negation",
+      "reel",
+    ],
     component: NoiseWall,
     schema: noiseWallSchema,
     defaultProps: noiseWallDefaults,
@@ -370,7 +425,8 @@ export const items: LibraryItem[] = [
       "src/motion/library/backgrounds/WordBackdrop (seeded tiles lit at random)",
     ],
     importPath: `${BASE}/NoiseWall`,
-    usage: 'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
+    usage:
+      'Timeline overlay on layer behind-subject with ground "transparent", anchored to the chin with align "bottom"',
     cues: noiseWallCues,
     overlay: {
       family: "behind-words",

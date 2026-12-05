@@ -77,7 +77,7 @@ const behind = (
   family: "behind-arrays",
   layers: ["behind-subject"],
   needsSubject: true,
-  anchorProps: { x: "anchorX", y: "anchorY" },
+  anchorProps: { x: "anchorX", y: "anchorY", scale: "faceWidth" },
   class: o.class,
   beats: o.beats,
   intensity: o.intensity,
@@ -132,8 +132,7 @@ export const items: LibraryItem[] = [
     overlay: own(
       "behind-orbit",
       behind({
-        // "example" is not a BeatKind yet (MANIFEST requests); explanation stands in for it.
-        beats: ["list-item", "list", "explanation"],
+        beats: ["example", "list-item", "list", "explanation"],
         intensity: [3, 5],
         class: "major",
         box: behindOrbitBox(behindOrbitDefaults),
@@ -298,8 +297,7 @@ export const items: LibraryItem[] = [
     overlay: own(
       "behind-phone-fan",
       behind({
-        // "example" is not a BeatKind yet (MANIFEST requests); explanation stands in for it.
-        beats: ["product-demo", "explanation"],
+        beats: ["example", "product-demo", "explanation"],
         intensity: [3, 5],
         class: "major",
         box: behindPhoneFanBox(behindPhoneFanDefaults),

@@ -10,8 +10,8 @@ import { REFRAME_PALETTE, type Inset } from "./reframe-math";
  * coloured ground, landing with one rebound. The card keeps the frame's shape (equal shares on both axes), so the whole
  * picture shows, unsquashed and uncropped. For a transition between two thoughts or the start of an example.
  *
- * The tilt: `cardDropTilt` gives the card's roll per frame (swinging in the air, resting a few degrees off level), but
- * the timeline's inset has no rotation yet (src/motion/fx-camera.ts `insetCss`); until it does, the card lands level.
+ * The tilt: `cardDropTilt` gives the card's roll per frame (swinging in the air, resting a few degrees off level); the
+ * timeline rolls the inset card about its centre (`inset.rotate`).
  */
 
 export const reCardDropSchema = z.object({
@@ -21,7 +21,7 @@ export const reCardDropSchema = z.object({
   top: z.number().min(0.04).max(0.25).default(0.12),
   /** How high the card rebounds after it lands, as a share of the frame height. */
   bounce: z.number().min(0).max(0.08).default(0.035),
-  /** The card's resting roll in degrees, and its roll in the air (needs inset rotation in the timeline). */
+  /** The card's resting roll in degrees, and its roll in the air (the inset's `rotate`). */
   tiltDeg: z.number().min(-6).max(6).default(-2.5),
   swingDeg: z.number().min(-12).max(12).default(7),
   radius: z.number().min(0).max(80).default(36),
@@ -99,6 +99,7 @@ export const reCardDropAt = (frame: number, p: ReCardDropProps): CameraState => 
     radius: p.radius * amount,
     shadow: p.shadow * amount,
     ground: p.groundColor,
+    rotate: cardDropTilt(frame, p),
   };
   return { ...base, inset };
 };

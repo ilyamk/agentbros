@@ -216,7 +216,7 @@ export const items: LibraryItem[] = [
     cues: waveTrimCues,
     overlay: {
       family: "data",
-      beats: ["product-demo", "explanation"],
+      beats: ["example", "product-demo", "explanation"],
       intensity: [2, 5],
       showcase: {
         props: { title: "Cut the fluff", totalSec: 42 },

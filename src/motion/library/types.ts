@@ -65,6 +65,13 @@ export type LibraryOverlay = {
   ui?: "dated-replica" | "real-capture";
   /** Default occupied box, as shares of the frame, for face and safe-zone checks. */
   box?: { x: number; y: number; w: number; h: number };
+  /**
+   * How the checks read `box`: `solid` (the default) covers all it spans; `ring` surrounds the face with an open middle
+   * (brackets, a frame), so only its band can cover the face; `picture` is a full-bleed picture layout drawn around
+   * the footage that its paired camera block moves aside (a b-roll panel, grid tiles): neither face nor interface check
+   * applies, the camera half keeps the face clear.
+   */
+  boxKind?: "solid" | "ring" | "picture";
   /** The prop that receives a plan's `ticks`: one frame per item, relative to the block's start. */
   ticks?: string;
   /** Reel FX family, for agents browsing the library (`library:list --family`). */
@@ -78,9 +85,18 @@ export type LibraryOverlay = {
   avoidWith?: string[];
   /**
    * How `fx:showcase` demonstrates it on stock footage: English props merged over the defaults, the second of the clip
-   * it starts at, how long it runs, and the face anchor it takes.
+   * it starts at, how long it runs, the face anchor it takes and its offset (`anchorDx`, `anchorDy` in face widths).
+   * A camera block and its drawing half (a `pairsWith` id that extends its own) are shown together, on the camera's
+   * span.
    */
-  showcase?: { props?: Record<string, unknown>; atSec?: number; durationSec?: number; anchor?: string };
+  showcase?: {
+    props?: Record<string, unknown>;
+    atSec?: number;
+    durationSec?: number;
+    anchor?: string;
+    anchorDx?: number;
+    anchorDy?: number;
+  };
 };
 
 /** Reel FX families: camera, words behind the subject, arrays behind it, light and grade, reframing, interface
@@ -103,9 +119,19 @@ export type CameraState = {
   /**
    * The picture shrunk into a rectangle (shares of the frame) with rounded corners, as a card, a reel frame or a grid
    * cell shows it; the smallest active inset wins. `radius` is in px at 1080 wide; `shadow` is the shadow's opacity;
-   * `ground` paints the frame around the card (a block's own layout above it draws on the `below-captions` layer).
+   * `ground` paints the frame around the card (a block's own layout above it draws on the `below-captions` layer);
+   * `rotate` rolls the card about its centre, in degrees.
    */
-  inset?: { x: number; y: number; w: number; h: number; radius?: number; shadow?: number; ground?: string };
+  inset?: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    radius?: number;
+    shadow?: number;
+    ground?: string;
+    rotate?: number;
+  };
   /** Hold the picture on this frame, relative to the block's start (a stop-frame); sound keeps running. */
   freeze?: number;
 };

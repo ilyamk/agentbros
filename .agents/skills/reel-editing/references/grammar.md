@@ -29,6 +29,7 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | proof | `re-card-drop` with the source | `acc-tape-label` or `behind-headline-wall` from real sources | same, or `behind-profile-wall` / `behind-orbit` (real work) | `re-card-drop`, `behind-carousel`, `behind-phone-fan`, `behind-fan-build`, `behind-lineup` | accent / major |
 | quote | `type-lower-third` | `acc-tape-label` | `acc-tape-label` or `ui-imessage` (a quoted message, dated replica) | `type-lower-third` | accent |
 | explanation | skip (the breather) | skip, or `cam-slow-push` | `cam-slow-push` | `re-halftone-paper` (the breather at 4–5) | camera |
+| example | skip, or `cam-slow-push` | `re-broll-split` (the example shown beside the speaker) | `re-card-drop` into the example, `ui-imessage` for a quoted message, `behind-phone-fan` for apps | `data-wave-trim`, `fx-film-timeline`, `behind-orbit` | major |
 | cta | `end-card-loop` | `end-card-loop` or a dated-replica `ui-ig-comment`* / `ui-follow-tap`* | same, or `re-reel-frame` / `re-place-in-grid` (the next post) | `acc-sticker-pop` | major |
 | loop | `end-card-loop` | `end-card-loop` | `end-card-loop` | — | finish |
 | disclosure | `type-lower-third` "Ad" / "Paid partnership" 0–3 s, required in `ugc-ad` | same | same | — | accent |
@@ -56,6 +57,7 @@ SFX start at level 3 (the user's policy). With `sfx: "auto"`, a level-1–2 effe
 | proof | none | tape rip; a tick per headline |
 | quote | none | tape rip, or a message tick |
 | explanation | none | none |
+| example | none | whoosh on the card, a tick per item |
 | cta | none | typing ticks, click; no tail on the last frame |
 | loop | none | no tail on the last frame |
 | disclosure | none | none |

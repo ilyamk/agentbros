@@ -41,7 +41,7 @@ export const behindCarouselSchema = z.object({
   level: z.number().min(-0.6).max(0.8).default(0.12),
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
-  faceWidth: z.number().min(120).max(900).default(460),
+  faceWidth: z.number().min(120).max(1080).default(460),
   tileWidth: z.number().min(100).max(260).default(176),
   /** Space between tiles as a share of the tile width. */
   spacing: z.number().min(0.05).max(0.8).default(0.2),

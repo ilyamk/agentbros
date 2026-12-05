@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "668b72ed16718fd759409b7fb3ee39867800421023ab4cd221dbc6dc85a0306b",
+ "sourceHash": "c6ba222efecd4d72020a0d94d6bfe911cc258d48a4b554c5b1207740697e13fe",
  "items": [
   {
    "id": "type-waveform-words",
@@ -17823,6 +17823,7 @@
    "overlay": {
     "family": "ui",
     "beats": [
+     "example",
      "quote",
      "claim",
      "story-turn",
@@ -23223,7 +23224,7 @@
       "default": 380,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "padding": {
       "default": 0.28,
@@ -23354,14 +23355,16 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "box": {
      "x": 0.16517777777777784,
      "y": 0.18335,
      "w": 0.6696444444444444,
      "h": 0.4249666666666666
-    }
+    },
+    "boxKind": "ring"
    }
   },
   {
@@ -32789,6 +32792,7 @@
    "overlay": {
     "family": "data",
     "beats": [
+     "example",
      "product-demo",
      "explanation"
     ],
@@ -36206,7 +36210,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "radius": {
       "default": 0.78,
@@ -36391,10 +36395,12 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
+     "example",
      "list-item",
      "list",
      "explanation"
@@ -36631,7 +36637,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "tileWidth": {
       "default": 176,
@@ -36798,7 +36804,8 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
@@ -36984,7 +36991,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "radius": {
       "default": 0.95,
@@ -37162,7 +37169,8 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
@@ -37287,7 +37295,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "colors": {
       "default": [
@@ -37445,7 +37453,8 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
@@ -37553,7 +37562,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "phoneWidth": {
       "default": 190,
@@ -37693,10 +37702,12 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
+     "example",
      "product-demo",
      "explanation"
     ],
@@ -37882,7 +37893,7 @@
       "default": 460,
       "type": "number",
       "minimum": 120,
-      "maximum": 900
+      "maximum": 1080
      },
      "level": {
       "default": 0.42,
@@ -38071,7 +38082,8 @@
     "needsSubject": true,
     "anchorProps": {
      "x": "anchorX",
-     "y": "anchorY"
+     "y": "anchorY",
+     "scale": "faceWidth"
     },
     "class": "major",
     "beats": [
@@ -38518,7 +38530,7 @@
    "id": "re-card-drop",
    "category": "scenes",
    "title": "Picture drops in as a card",
-   "description": "The picture shrinks into a frame-shaped card, flies up out of the frame and drops back onto a pale blue ground, landing with one rebound and a soft shadow; the whole picture shows, unsquashed. For a transition between two thoughts or the start of an example. The card lands level until the timeline's inset can roll (see cardDropTilt).",
+   "description": "The picture shrinks into a frame-shaped card, flies up out of the frame and drops back onto a pale blue ground, landing with one rebound and a soft shadow; the whole picture shows, unsquashed. For a transition between two thoughts or the start of an example.",
    "tags": [
     "card",
     "drop",
@@ -38709,6 +38721,7 @@
     "family": "reframe",
     "beats": [
      "transition",
+     "example",
      "explanation"
     ],
     "intensity": [
@@ -38895,6 +38908,7 @@
    "overlay": {
     "family": "reframe",
     "beats": [
+     "example",
      "explanation",
      "product-demo"
     ],
@@ -39103,6 +39117,7 @@
    "overlay": {
     "family": "reframe",
     "beats": [
+     "example",
      "explanation",
      "product-demo"
     ],
@@ -39128,7 +39143,8 @@
      "y": 0.502,
      "w": 1,
      "h": 0.498
-    }
+    },
+    "boxKind": "picture"
    }
   },
   {
@@ -39965,7 +39981,8 @@
      "y": 0.029250000000000054,
      "w": 0.952,
      "h": 0.9415
-    }
+    },
+    "boxKind": "picture"
    }
   },
   {
@@ -46180,6 +46197,7 @@
     "beats": [
      "transition",
      "story-turn",
+     "example",
      "product-demo",
      "explanation"
     ],

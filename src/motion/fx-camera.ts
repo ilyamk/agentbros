@@ -148,6 +148,7 @@ export const insetCss = (inset: NonNullable<CameraState["inset"]>, width: number
       height: cardH,
       overflow: "hidden" as const,
       borderRadius: (inset.radius ?? 0) * (width / 1080),
+      ...(inset.rotate ? { transform: `rotate(${inset.rotate}deg)`, transformOrigin: "50% 50%" } : {}),
       ...(inset.shadow
         ? { boxShadow: `0 ${30 * (width / 1080)}px ${90 * (width / 1080)}px rgba(0,0,0,${inset.shadow})` }
         : {}),
@@ -162,4 +163,27 @@ export const insetCss = (inset: NonNullable<CameraState["inset"]>, width: number
       transformOrigin: "0 0",
     },
   };
+};
+
+/**
+ * Where a picture point shows on the output through a combined camera (roll ignored), in shares of the frame, with the
+ * picture's scale there and whether the point is on screen (inside the inset card, when there is one).
+ */
+export const shownOnOutput = (state: CombinedCamera, point: { x: number; y: number }) => {
+  const moved = {
+    x: state.originX + (point.x - state.originX) * state.scale + state.x,
+    y: state.originY + (point.y - state.originY) * state.scale + state.y,
+  };
+  if (!state.inset) {
+    const visible = moved.x >= 0 && moved.x <= 1 && moved.y >= 0 && moved.y <= 1;
+    return { ...moved, scale: state.scale, visible };
+  }
+  const { inset } = state;
+  const s = Math.max(inset.w, inset.h);
+  const left = 0.5 - inset.w / s / 2;
+  const top = 0.5 - inset.h / s / 2;
+  const x = inset.x + (moved.x - left) * s;
+  const y = inset.y + (moved.y - top) * s;
+  const visible = x >= inset.x && x <= inset.x + inset.w && y >= inset.y && y <= inset.y + inset.h;
+  return { x, y, scale: state.scale * s, visible };
 };

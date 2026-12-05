@@ -15,9 +15,34 @@ export type ShowcaseBlock = CatalogueReelBlock & {
   propsSchema?: { properties?: Record<string, unknown> };
   overlay: CatalogueReelBlock["overlay"] & {
     anchorProps?: { x: string; y: string };
-    showcase?: { props?: Record<string, unknown>; atSec?: number; durationSec?: number; anchor?: string };
+    pairsWith?: string[];
+    showcase?: {
+      props?: Record<string, unknown>;
+      atSec?: number;
+      durationSec?: number;
+      anchor?: string;
+      anchorDx?: number;
+      anchorDy?: number;
+    };
   };
 };
+
+/** Whether `half` is the drawing half of `lead`: its id extends the lead's and the two name each other as pairs. */
+const extendsPair = (lead: ShowcaseBlock, half: ShowcaseBlock) =>
+  half.id.startsWith(`${lead.id}-`) &&
+  ((lead.overlay.pairsWith ?? []).includes(half.id) || (half.overlay.pairsWith ?? []).includes(lead.id));
+
+/** The other half of a paired block (a camera move and its drawing), or undefined when it stands alone. */
+export function showcasePartner(block: ShowcaseBlock, blocks: readonly ShowcaseBlock[]): ShowcaseBlock | undefined {
+  return (
+    blocks.find((other) => other.id !== block.id && extendsPair(block, other)) ??
+    blocks.find((other) => other.id !== block.id && extendsPair(other, block))
+  );
+}
+
+/** Whether a block is shown inside its lead's clip (`--all` skips it). */
+export const isDrawingHalf = (block: ShowcaseBlock, blocks: readonly ShowcaseBlock[]) =>
+  blocks.some((other) => other.id !== block.id && extendsPair(other, block));
 
 /** The word a moment of the clip falls in or after, and the offset from its start (within the plan's ±2 s). */
 export function wordAt(words: readonly ClockWord[], frame: number, fps: number): { word: string; offsetMs: number } {
@@ -44,19 +69,52 @@ export function showcaseLayer(block: ShowcaseBlock): FxEffect["layer"] {
 export function showcasePlan(
   block: ShowcaseBlock,
   context: { words: readonly ClockWord[]; fps: number; timelineRevision: number; transcriptHash: string },
+  partner?: ShowcaseBlock,
 ): FxPlan {
-  const show = { ...DEFAULT_SHOWCASE, ...block.overlay.showcase };
+  // A pair runs on its lead's (the camera half's) moment and span.
+  const lead = partner && extendsPair(partner, block) ? partner : block;
+  const show = { ...DEFAULT_SHOWCASE, ...lead.overlay.showcase };
   const at = wordAt(context.words, Math.round(show.atSec * context.fps), context.fps);
-  const anchor = show.anchor ?? (block.overlay.anchorProps && block.overlay.needsSubject ? "head-top" : undefined);
+  const halves = partner ? [lead, lead === block ? partner : block] : [block];
+  return {
+    version: 1,
+    timelineRevision: context.timelineRevision,
+    transcriptHash: context.transcriptHash,
+    intensity: 5,
+    platform: "reels",
+    placement: "organic",
+    subject: "present",
+    beats: [],
+    effects: halves.map((half, index) => showcaseEffect(half, `s${index + 1}`, at, show.durationSec)),
+    transitions: [],
+  } as FxPlan;
+}
+
+/** One block's effect in a showcase plan, at `at` for `durationSec`, with its own showcase props and anchor. */
+function showcaseEffect(
+  block: ShowcaseBlock,
+  id: string,
+  at: { word: string; offsetMs: number },
+  durationSec: number,
+): FxEffect {
+  const show = { ...DEFAULT_SHOWCASE, ...block.overlay.showcase };
+  const kind = show.anchor ?? (block.overlay.anchorProps && block.overlay.needsSubject ? "head-top" : undefined);
+  const anchor = kind
+    ? {
+        kind,
+        ...(show.anchorDx !== undefined ? { dx: show.anchorDx } : {}),
+        ...(show.anchorDy !== undefined ? { dy: show.anchorDy } : {}),
+      }
+    : undefined;
   const layer = showcaseLayer(block);
-  const effect = {
-    id: "s1",
+  return {
+    id,
     block: block.id,
     at: at.offsetMs ? at : { word: at.word },
-    durationMs: Math.max(100, Math.min(15000, Math.round(show.durationSec * 1000))),
+    durationMs: Math.max(100, Math.min(15000, Math.round(durationSec * 1000))),
     align: "onset",
     layer,
-    ...(anchor ? { anchor: { kind: anchor } } : {}),
+    ...(anchor ? { anchor } : {}),
     yieldCaptions: "hide",
     // The footage shows through: every background the block paints is cleared unless the showcase sets it.
     props: {
@@ -72,18 +130,6 @@ export function showcasePlan(
     sfx: "auto",
     reason: `Showcase of ${block.id}`,
   } as FxEffect;
-  return {
-    version: 1,
-    timelineRevision: context.timelineRevision,
-    transcriptHash: context.transcriptHash,
-    intensity: 5,
-    platform: "reels",
-    placement: "organic",
-    subject: "present",
-    beats: [],
-    effects: [effect],
-    transitions: [],
-  } as FxPlan;
 }
 
 /** A plan that puts a cut presentation on the first cut of the clip. */

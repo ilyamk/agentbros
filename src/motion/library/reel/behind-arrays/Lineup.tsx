@@ -39,7 +39,7 @@ export const behindLineupSchema = z.object({
   ticks: z.array(z.number().int().min(0).max(900)).max(MAX_ITEMS).default([]),
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
-  faceWidth: z.number().min(120).max(900).default(460),
+  faceWidth: z.number().min(120).max(1080).default(460),
   /** Card centre at rest below the face centre, in face heights. */
   level: z.number().min(-0.4).max(1.2).default(0.42),
   cardWidth: z.number().min(100).max(240).default(160),

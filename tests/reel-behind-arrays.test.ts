@@ -100,7 +100,7 @@ test("the family registers its six blocks as behind-subject scenes with family, 
     assert.equal(overlay.family, "behind-arrays", item.id);
     assert.deepEqual(overlay.layers, ["behind-subject"], item.id);
     assert.equal(overlay.needsSubject, true, item.id);
-    assert.deepEqual(overlay.anchorProps, { x: "anchorX", y: "anchorY" }, item.id);
+    assert.deepEqual(overlay.anchorProps, { x: "anchorX", y: "anchorY", scale: "faceWidth" }, item.id);
     assert.ok(item.overlayBox, `${item.id}: overlayBox`);
     assert.ok(overlay.beats?.length, `${item.id}: beats`);
     for (const beat of overlay.beats!) assert.ok(BeatKindSchema.options.includes(beat as never), `${item.id}: ${beat}`);

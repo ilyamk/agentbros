@@ -12,6 +12,8 @@ import {
   SHOWCASE_PROJECT,
   showcaseCutPlan,
   showcasePlan,
+  showcasePartner,
+  isDrawingHalf,
   showcaseTimeline,
   type ShowcaseBlock,
 } from "../src/lib/fx/showcase.js";
@@ -152,7 +154,7 @@ function stills(video: string, seconds: number[], output: string) {
   );
 }
 
-async function showBlock(block: ShowcaseBlock | string) {
+async function showBlock(block: ShowcaseBlock | string, partner?: ShowcaseBlock) {
   const { timeline, revision } = readTimelineJournal(SHOWCASE_PROJECT);
   const fps = timelineFps(timeline);
   const words = [...wordClockFromTimeline(timeline).values()].sort((a, b) => a.start - b.start);
@@ -162,7 +164,7 @@ async function showBlock(block: ShowcaseBlock | string) {
   if (typeof block === "string") {
     const visual = compileTimelineIR(timeline).tracks.find((track) => track.kind === "visual")!;
     plan = showcaseCutPlan(block, visual.clips[0]!.id, context);
-  } else plan = showcasePlan(block, context);
+  } else plan = showcasePlan(block, context, partner);
   const preview = await previewFx(SHOWCASE_PROJECT, { plan });
   const excluded = preview.plan.excluded;
   if (excluded.length)
@@ -302,11 +304,14 @@ runScript(async () => {
         code: "INVALID_INPUT",
         message: `${id} is neither a Reel FX block in docs/library/catalogue.json nor a cut presentation (run pnpm library:catalogue after adding a block)`,
       });
-    const shown = await showBlock(block ?? id);
+    const shown = await showBlock(block ?? id, block ? showcasePartner(block, blocks) : undefined);
     return { outputs: [shown.video, shown.sheet], metadata: { seconds: shown.seconds } };
   }
   if (args.all) {
-    const chosen = blocks.filter((block) => !args.family || block.overlay.family === args.family);
+    // A drawing half shows inside its camera half's clip.
+    const chosen = blocks.filter(
+      (block) => (!args.family || block.overlay.family === args.family) && !isDrawingHalf(block, blocks),
+    );
     const order = [
       ...chosen.sort((a, b) => (a.overlay.family ?? "").localeCompare(b.overlay.family ?? "")),
       ...(args.family ? [] : cuts),
@@ -322,7 +327,7 @@ runScript(async () => {
         continue;
       }
       try {
-        clips.push(await showBlock(block));
+        clips.push(await showBlock(block, typeof block === "string" ? undefined : showcasePartner(block, blocks)));
       } catch (error) {
         failed.push({ id, message: error instanceof Error ? error.message : String(error) });
       }

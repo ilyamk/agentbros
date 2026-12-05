@@ -17,7 +17,7 @@ export const behindPhoneFanSchema = z.object({
   screens: z.array(z.string()).min(3).max(5).default(["#4f8cff", "#a46bff", "#ff7a59", "#2fbf71", "#ffb020"]),
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
-  faceWidth: z.number().min(120).max(900).default(460),
+  faceWidth: z.number().min(120).max(1080).default(460),
   /** Phone width in px at 1080 wide; the body is 2.05 times as tall. */
   phoneWidth: z.number().min(120).max(320).default(190),
   /** Distance of the phones from the face centre, in face widths. */

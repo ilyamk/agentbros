@@ -196,6 +196,16 @@ export const GRAMMAR: readonly GrammarRow[] = [
     soundHigh: "none",
   },
   {
+    beats: ["example"],
+    low: "skip, or `cam-slow-push`",
+    mid: "`re-broll-split` (the example shown beside the speaker)",
+    high: "`re-card-drop` into the example, `ui-imessage` for a quoted message, `behind-phone-fan` for apps",
+    alternatives: "`data-wave-trim`, `fx-film-timeline`, `behind-orbit`",
+    class: "major",
+    soundLow: "none",
+    soundHigh: "whoosh on the card, a tick per item",
+  },
+  {
     beats: ["cta"],
     low: "`end-card-loop`",
     mid: "`end-card-loop` or a dated-replica `ui-ig-comment` / `ui-follow-tap`",
@@ -228,10 +238,7 @@ export const GRAMMAR: readonly GrammarRow[] = [
 ];
 
 /** Block ids the grammar names that the library does not have yet; each leaves this list the day it lands. */
-export const PLANNED_BLOCKS: ReadonlySet<string> = new Set([
-  "ui-ig-comment",
-  "ui-follow-tap",
-]);
+export const PLANNED_BLOCKS: ReadonlySet<string> = new Set(["ui-ig-comment", "ui-follow-tap"]);
 
 /** Every block id a grammar cell names, in order of appearance. */
 export function grammarBlocks(rows: readonly GrammarRow[] = GRAMMAR): string[] {

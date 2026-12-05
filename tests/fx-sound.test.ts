@@ -43,7 +43,7 @@ const overlay = (id: string, block: string, start: number): TimelineOverlay => (
   layer: "above-captions",
   fx: { planHash: "d".repeat(64), effectId: id },
 });
-const timeline = (overlays: TimelineOverlay[]): TimelineIR => {
+const timeline = (overlays: TimelineOverlay[], cut = "whip-pan"): TimelineIR => {
   let ir: TimelineIR = {
     version: 1,
     projectId: "fx-sound",
@@ -55,7 +55,7 @@ const timeline = (overlays: TimelineOverlay[]): TimelineIR => {
     type: "transition",
     trackId: "picture",
     clipId: "K1",
-    transition: { kind: "presentation", block: "whip-pan", duration: f(8) },
+    transition: { kind: "presentation", block: cut, duration: f(6) },
   });
   return ir;
 };
@@ -164,4 +164,15 @@ test("the budget keeps one impact per window and planning is deterministic", () 
   assert.ok(a.dropped.some((cue) => /budget/.test(cue.reason)));
   assert.deepEqual(planFxSound(ir, plan(3, effects), options), a);
   assert.deepEqual(packLanes([]), []);
+});
+
+test("auto sound follows the presentation: a cut flash hits, a whip-pan whooshes", () => {
+  const sfxOf = (cut: string) =>
+    placedBlocksFromTimeline(
+      timeline([overlay("e1", "stamp", 30)], cut),
+      plan(3, [{ id: "e1", block: "stamp" }]),
+      cuesFor,
+    ).find((block) => block.blockId === "cut:K1")?.cues[0]?.sfx;
+  assert.equal(sfxOf("whip-pan"), "whoosh");
+  assert.equal(sfxOf("cut-flash"), "impact");
 });

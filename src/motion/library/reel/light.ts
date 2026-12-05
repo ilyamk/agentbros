@@ -201,7 +201,7 @@ export const items: LibraryItem[] = [
     cues: filmTimelineCues,
     overlay: {
       family: "light",
-      beats: ["transition", "story-turn", "product-demo", "explanation"],
+      beats: ["transition", "story-turn", "example", "product-demo", "explanation"],
       intensity: [2, 5],
       showcase: { atSec: 2.0, durationSec: 2.8 },
       layers: ["below-captions", "above-captions"],

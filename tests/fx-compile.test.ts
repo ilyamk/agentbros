@@ -262,3 +262,26 @@ test("the reel-editing skill's example plan parses", () => {
   const parsed = FxPlanSchema.safeParse(example);
   assert.ok(parsed.success, parsed.success ? "" : JSON.stringify(parsed.error.issues.slice(0, 3)));
 });
+
+test("a match cut meets the two shots on the face: origin before the cut, target after it, unless the plan sets them", () => {
+  const seen: { kind: string; startFrame: number }[] = [];
+  // The first call asks for the outgoing face (the window ending on the cut), the second for the incoming one.
+  const resolveAnchor = (anchor: { kind: string }, window: { startFrame: number; endFrame: number }) => {
+    seen.push({ kind: anchor.kind, startFrame: window.startFrame });
+    return seen.length % 2 ? { x: 540, y: 768 } : { x: 324, y: 960 };
+  };
+  const props = (transition: Record<string, unknown>) =>
+    compileFxPlan(plan([], [{ afterClip: "K1", block: "match-cut", ...transition }]), timeline(), {
+      ...context,
+      resolveAnchor,
+    }).transitions[0]?.props;
+  assert.deepEqual(props({}), { originX: 0.5, originY: 0.4, toX: 0.3, toY: 0.5 });
+  assert.ok(seen.every((call) => call.kind === "face"));
+  assert.ok(seen[0]!.startFrame < seen[1]!.startFrame);
+  assert.deepEqual(props({ props: { originX: 0.2, originY: 0.3 } }), {
+    originX: 0.2,
+    originY: 0.3,
+    toX: 0.3,
+    toY: 0.5,
+  });
+});
