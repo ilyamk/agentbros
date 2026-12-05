@@ -321,3 +321,77 @@ test("FX_OVER_FACE reads a ring by its band and skips a picture layout; the face
   assert.equal(faceThroughCamera({ cx: 1.2, cy: 0.4, w: 0.1, h: 0.1 }, card), undefined);
   delete meta.low;
 });
+
+test("FX_DEAD_VISUAL checks every stretch: a long one under a held effect no longer hides a shorter bare one", () => {
+  const picture = timeline();
+  picture.tracks.push({
+    id: "picture",
+    kind: "visual",
+    clips: [
+      {
+        id: "V1",
+        assetId: "talk.mp4",
+        start: f(0),
+        source: { start: f(0), end: f(900), timebase: f(30) },
+        rate: f(1),
+        transition: { kind: "cut" },
+        captions: [],
+      },
+    ],
+  } as TimelineIR["tracks"][number]);
+  const findings = run(
+    [
+      effect("e0", "punch", "w0", { durationMs: 12_000 }),
+      ...["w12", "w17", "w20", "w24", "w28"].map((word, i) => effect(`e${i + 1}`, "punch", word)),
+    ],
+    {},
+    { intensity: 4 },
+    picture,
+  );
+  const dead = findings.filter((finding) => finding.code === "FX_DEAD_VISUAL");
+  assert.deepEqual(
+    dead.map((finding) => finding.frame),
+    [360],
+  );
+});
+
+test("FX_IN_UI_ZONE: a word behind the subject whose top is under the platform's bar or past the frame", () => {
+  meta.word = {
+    layers: ["behind-subject"],
+    class: "major",
+    needsSubject: true,
+    box: { x: 0.1, y: 0.3, w: 0.8, h: 0.1 },
+  };
+  const covered = { matteCovers: () => true };
+  assert.deepEqual(run([effect("e1", "word", "w1")], covered), []);
+  const high = run([effect("e1", "word", "w1")], { ...covered, boxOf: () => ({ x: 0.1, y: -0.02, w: 0.8, h: 0.1 }) });
+  assert.deepEqual(codes(high), ["FX_IN_UI_ZONE"]);
+  assert.match(high[0]!.message, /past the frame's edge/);
+  const under = run([effect("e1", "word", "w1")], { ...covered, boxOf: () => ({ x: 0, y: 0.05, w: 1, h: 0.1 }) });
+  assert.match(under[0]!.message, /top bar/);
+  delete meta.word;
+});
+
+test("FX_CARD_OVERLAP: two front cards on the same pixels at once", () => {
+  meta.chip = { layers: ["above-captions"], class: "accent", box: { x: 0.2, y: 0.42, w: 0.3, h: 0.05 } };
+  const both = [effect("e1", "chip", "w1"), effect("e2", "chip", "w2")];
+  const overlap = run(both);
+  assert.deepEqual(codes(overlap), ["FX_CARD_OVERLAP"]);
+  assert.equal(overlap[0]!.effectId, "e2");
+  const sides = {
+    boxOf: (_: string, props: Record<string, unknown>) => ({ x: props.right ? 0.55 : 0.15, y: 0.42, w: 0.25, h: 0.05 }),
+  };
+  const placedApart = [effect("e1", "chip", "w1"), effect("e2", "chip", "w2", { props: { right: true } })];
+  assert.deepEqual(run(placedApart, sides), []);
+  assert.deepEqual(run([effect("e1", "chip", "w1"), effect("e2", "chip", "w5")]), []);
+  delete meta.chip;
+});
+
+test("FX_SFX_DROPPED and FX_SFX_UNCHECKED: lost sounds and a sound plan that did not build are reported", () => {
+  const dropped = run([effect("e1", "card", "w1")], {
+    droppedCues: [{ blockId: "stamp", cueFrame: 40, reason: "one impact per 6 s" }],
+  });
+  assert.deepEqual(codes(dropped), ["FX_SFX_DROPPED"]);
+  assert.match(dropped[0]!.message, /stamp loses its sound at frame 40: one impact per 6 s/);
+  assert.deepEqual(codes(run([effect("e1", "card", "w1")], { soundUnchecked: "no pack" })), ["FX_SFX_UNCHECKED"]);
+});

@@ -90,7 +90,7 @@ test("without a subject track only frame anchors resolve", () =>
   withProject(false, (dir) => {
     const resolve = anchorResolver(dir, timeline);
     assert.equal(resolve({ kind: "face" }, { startFrame: 0, endFrame: 30 }), undefined);
-    assert.deepEqual(resolve({ kind: "lower-third" }, { startFrame: 0, endFrame: 30 }), { x: 540, y: 1600 });
+    assert.deepEqual(resolve({ kind: "lower-third" }, { startFrame: 0, endFrame: 30 }), { x: 540, y: 1440 });
     assert.equal(faceOnOutput(dir, timeline), undefined);
   }));
 

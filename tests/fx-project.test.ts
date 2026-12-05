@@ -170,7 +170,7 @@ test("resolveAnchor: median over the window, faces under conf 0.5 ignored, offse
   assert.equal(resolveAnchor(snapshot, track, { startFrame: 150, endFrame: 155 }, { kind: "face" }, OUT), null);
   assert.deepEqual(resolveAnchor(snapshot, track, { startFrame: 0, endFrame: 1 }, { kind: "lower-third" }, OUT), {
     x: 540,
-    y: 1600,
+    y: 1440,
     faceWidthPx: null,
     frames: 0,
   });

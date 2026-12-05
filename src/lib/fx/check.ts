@@ -1,6 +1,6 @@
 import { combineCameras, shownOnOutput, type CombinedCamera } from "../../motion/fx-camera";
 import type { CameraState, LibraryOverlay } from "../../motion/library/types";
-import type { SoundEvent } from "../audio/cue-sounds";
+import type { DroppedCue, SoundEvent } from "../audio/cue-sounds";
 import type { FxPlan } from "../../types/fx-plan";
 import type { TimelineIR } from "../../types/timeline";
 import { captionSafeZone, type CaptionUiZone } from "../captions/readability";
@@ -25,6 +25,9 @@ export const FX_FINDING_CODES = [
   "FX_DEAD_VISUAL",
   "FX_SFX_REPEAT",
   "FX_SFX_OFF_PEAK",
+  "FX_SFX_DROPPED",
+  "FX_SFX_UNCHECKED",
+  "FX_CARD_OVERLAP",
   "FX_FAKE_UI",
   "FX_UNSOURCED_NUMBER",
   "FX_TRADEMARK",
@@ -67,6 +70,10 @@ export type FxCheckContext = {
   captionBand?: Box;
   /** The sound events `fx:apply` would place, for the repeat and peak checks. */
   soundEvents?: readonly Pick<SoundEvent, "file" | "cueFrame" | "startFrame" | "durationInFrames" | "blockId">[];
+  /** Cues the sound plan dropped (budget, spacing), so a lost impact is reported, not silent. */
+  droppedCues?: readonly Pick<DroppedCue, "blockId" | "cueFrame" | "reason">[];
+  /** Why the sound plan could not be built, when it could not: the sound checks then did not run. */
+  soundUnchecked?: string;
   /** Output frame of a transcript word, for the brand check. */
   wordFrame?: (word: string) => number | undefined;
   /** Today's date (YYYY-MM-DD), for the age of a replica's reference screenshot. */
@@ -275,6 +282,21 @@ export function checkFx(
         });
       }
     }
+    // Behind the subject a word may bleed off the sides, but its top under the platform's bar (or past the frame's
+    // edge) is lost: a head-top anchor too high for the footage puts it there.
+    if (box && effect.layer === "behind-subject" && meta?.boxKind !== "picture" && box.h < 0.9) {
+      const zone = captionSafeZone("vertical", context.zone ?? "organic");
+      const top = box.y * FRAME.height;
+      if (top < zone.top)
+        findings.push({
+          code: "FX_IN_UI_ZONE",
+          severity: "warn",
+          effectId: effect.id,
+          frame: item.start,
+          message: `${effect.id}'s top is at y ${Math.round(top)}${top < 0 ? ", past the frame's edge" : ", under the platform's top bar"} (safe from ${zone.top})`,
+          fix: "Move it down (anchor dy) or make it smaller; check the stills for the real head top",
+        });
+    }
     if (effect.layer === "behind-subject" && !(context.matteCovers?.(item.start, item.end) ?? false))
       findings.push({
         code: "FX_NO_MATTE",
@@ -285,6 +307,34 @@ export function checkFx(
         fix: "Run pnpm subject:track --project <id> --windows-from fx-plan",
       });
   }
+
+  // Two front cards on the same pixels at once read as one muddle: the later should wait or move.
+  const fronts = placed
+    .filter(
+      (item) =>
+        (item.effect.layer === "above-captions" || item.effect.layer === "below-captions") &&
+        item.meta?.boxKind !== "picture",
+    )
+    .map((item) => ({
+      item,
+      box: context.boxOf?.(item.overlay.block, item.overlay.props) ?? overlayBox(item.meta, item.overlay.props),
+    }))
+    .filter((entry): entry is { item: (typeof placed)[number]; box: Box } => entry.box !== undefined)
+    .sort((a, b) => a.item.start - b.item.start);
+  for (let index = 0; index < fronts.length; index += 1)
+    for (let other = index + 1; other < fronts.length; other += 1) {
+      const [a, b] = [fronts[index]!, fronts[other]!];
+      const shared = Math.min(a.item.end, b.item.end) - b.item.start;
+      if (shared > 0 && boxesMeet(a.box, b.box))
+        findings.push({
+          code: "FX_CARD_OVERLAP",
+          severity: "warn",
+          effectId: b.item.effect.id,
+          frame: b.item.start,
+          message: `${b.item.effect.id} lands on ${a.item.effect.id} for ${shared} frame${shared === 1 ? "" : "s"}`,
+          fix: `Start ${b.item.effect.id} after ${a.item.effect.id} ends, or place them apart`,
+        });
+    }
 
   if (context.cameraPeak) {
     const cameras = placed.filter((item) => item.effect.layer === "camera");
@@ -390,21 +440,21 @@ export function checkFx(
       ...ends.slice(0, -1).map((end) => Math.round(end)),
       duration,
     ].sort((a, b) => a - b);
-    let worst = { from: 0, length: 0 };
+    // Every stretch, not only the longest: the longest may be covered by a slow push while a shorter one is bare.
     for (let index = 1; index < marks.length; index += 1) {
-      const length = marks[index]! - marks[index - 1]!;
-      if (length > worst.length) worst = { from: marks[index - 1]!, length };
-    }
-    // Something still on screen (a long card, a slow push) keeps the picture alive.
-    const covered = placed.some((item) => item.start <= worst.from && item.end >= worst.from + worst.length);
-    if (!covered && worst.length > deadLimit * fps)
+      const from = marks[index - 1]!;
+      const length = marks[index]! - from;
+      if (length <= deadLimit * fps) continue;
+      // Something still on screen (a long card, a slow push) keeps the picture alive.
+      if (placed.some((item) => item.start <= from && item.end >= from + length)) continue;
       findings.push({
         code: "FX_DEAD_VISUAL",
         severity: "warn",
-        frame: worst.from,
-        message: `${(worst.length / fps).toFixed(1)} s with nothing new on screen from frame ${worst.from}; intensity ${plan.intensity} allows ${deadLimit} s`,
+        frame: from,
+        message: `${(length / fps).toFixed(2)} s with nothing new on screen from frame ${from}; intensity ${plan.intensity} allows ${deadLimit} s`,
         fix: "Add a camera move or an accent on a beat in that stretch, or a cut transition",
       });
+    }
   }
 
   // Sound: never the same file twice in a row from level 3, and every sound peaks on its picture event.
@@ -428,6 +478,22 @@ export function checkFx(
         message: `${sound.file} for ${sound.blockId} does not peak on its event (starts ${sound.startFrame}, event ${sound.cueFrame})`,
         fix: "Choose a sound whose attack fits the cue, or move the effect",
       });
+
+  for (const cue of context.droppedCues ?? [])
+    findings.push({
+      code: "FX_SFX_DROPPED",
+      severity: "warn",
+      frame: cue.cueFrame,
+      message: `${cue.blockId} loses its sound at frame ${cue.cueFrame}: ${cue.reason}`,
+      fix: "Space the effects, mark one cue silent on purpose (sfx: none), or accept it in fx-plan.md",
+    });
+  if (context.soundUnchecked)
+    findings.push({
+      code: "FX_SFX_UNCHECKED",
+      severity: "warn",
+      message: `the sound plan could not be built, so repeats, peaks and dropped cues were not checked: ${context.soundUnchecked}`,
+      fix: "Fix the cause, then run fx:check again",
+    });
 
   // Interfaces of other products: a replica needs a dated reference screenshot, a capture needs its file.
   for (const item of placed) {

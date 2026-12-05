@@ -150,8 +150,9 @@ export function primarySubject(samples: Detections["samples"], shots: readonly F
 
 /**
  * Head geometry from a face box, in units of the box (pixels, not normalised): detectors box the face from the brows to
- * the chin, about 1.2 times as tall as wide. The skull top sits 0.3 face heights above the box, "above the head" half a
- * face height higher; shoulders lie half a face height below the chin and 1.5 face widths either side of the centre.
+ * the chin, about 1.2 times as tall as wide. The skull top sits 0.3 face heights above the box (`HEAD_TOP_ABOVE_BOX`
+ * per engine), "above the head" half a face height higher; shoulders lie half a face height below the chin and 1.5 face
+ * widths either side of the centre.
  */
 export const FACE_GEOMETRY = {
   aspect: 1.2,
@@ -160,6 +161,16 @@ export const FACE_GEOMETRY = {
   shoulderBelowChin: 0.5,
   shoulderSide: 1.5,
 } as const;
+
+/**
+ * Skull top above the face box, in face heights, by face engine. Apple Vision boxes the forehead too: on a stock
+ * close-up its matte's head top sat 0.085–0.12 face heights above the box over the whole clip (7 frames measured,
+ * 2026-12-05), where the brows-to-chin model's 0.3 put head-top anchors about 90 source px into the background.
+ */
+export const HEAD_TOP_ABOVE_BOX: Record<SubjectTrack["engine"], number> = {
+  vision: 0.1,
+  yunet: FACE_GEOMETRY.headTopAboveBox,
+};
 
 export type FacePointKind = "face" | "chin" | "head-top" | "above-head" | "shoulder-left" | "shoulder-right";
 export type FaceAt = {
@@ -176,7 +187,10 @@ export type FaceAt = {
 };
 
 /** The track's face at a source frame (clamped to the track), with derived head and shoulder points. */
-export function faceAt(track: Pick<SubjectTrack, "width" | "height" | "face">, frame: number): FaceAt | null {
+export function faceAt(
+  track: Pick<SubjectTrack, "width" | "height" | "face"> & Partial<Pick<SubjectTrack, "engine">>,
+  frame: number,
+): FaceAt | null {
   const length = track.face.cx.length;
   if (!length) return null;
   const index = Math.min(length - 1, Math.max(0, Math.round(frame) - track.face.startFrame));
@@ -189,7 +203,8 @@ export function faceAt(track: Pick<SubjectTrack, "width" | "height" | "face">, f
   const x = cx * width,
     y = cy * height;
   const chin = y + heightPx / 2;
-  const headTop = y - heightPx * (0.5 + FACE_GEOMETRY.headTopAboveBox);
+  const above = track.engine ? HEAD_TOP_ABOVE_BOX[track.engine] : FACE_GEOMETRY.headTopAboveBox;
+  const headTop = y - heightPx * (0.5 + above);
   const shoulderY = chin + heightPx * FACE_GEOMETRY.shoulderBelowChin;
   const point = (px: number, py: number) => ({ x: px / width, y: py / height });
   return {

@@ -209,8 +209,11 @@ const median = (values: number[]) => {
     mid = sorted.length >> 1;
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 };
-/** Frame anchors that need no face: the centre of the lower third and of the frame. */
-export const FRAME_ANCHORS = { "lower-third": { x: 0.5, y: 5 / 6 }, frame: { x: 0.5, y: 0.5 } } as const;
+/**
+ * Frame anchors that need no face: the lower third (inside the platform's safe zone: on a vertical reel the bottom
+ * interface starts at 1520 of 1920, so the lower third's 5/6 sat under it) and the frame's centre.
+ */
+export const FRAME_ANCHORS = { "lower-third": { x: 0.5, y: 0.75 }, frame: { x: 0.5, y: 0.5 } } as const;
 
 /**
  * Where an overlay anchored to `anchor` sits over output frames [startFrame, endFrame): the median projected point of

@@ -120,6 +120,11 @@ test("faceAt derives head and shoulder points in pixel space", () => {
   close(face.points["shoulder-right"].x, (960 + 288) / 1920); // 0.65
   close(face.points["shoulder-right"].y, (432 + 115.2 + 115.2) / 1080); // 0.61333
   assert.equal(faceAt({ ...track, face: { startFrame: 0, cx: [], cy: [], w: [], conf: [] } }, 0), null);
+  // Apple Vision boxes the forehead too: its skull top is 0.1 face heights above the box, not 0.3.
+  const vision = faceAt({ ...track, engine: "vision" }, 99)!;
+  close(vision.points["head-top"].y, (432 - 230.4 * 0.6) / 1080); // 0.272
+  close(vision.points["above-head"].y, (432 - 230.4 * 1.1) / 1080); // 0.16533
+  close(faceAt({ ...track, engine: "yunet" }, 99)!.points["head-top"].y, (432 - 230.4 * 0.8) / 1080);
 });
 
 test("matteWindows pads, merges near spans, keeps far ones apart and clamps to the asset", () => {

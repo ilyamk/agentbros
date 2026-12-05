@@ -24,7 +24,7 @@ export const GRAMMAR: readonly GrammarRow[] = [
   {
     beats: ["hook"],
     low: "`hook-text`",
-    mid: "`hook-text` + `behind-pop-word` on the first charged word, else + `cam-punch`",
+    mid: "`hook-text` + `cam-punch` on the first charged word (one major and a camera move); `behind-pop-word` waits for the next charged word after the card leaves",
     high: "as 3, plus `camera-shake` on the hit at 5",
     alternatives:
       "`acc-logo-link` (two spoken brands), `cam-locked-on` (introducing oneself), `fx-spotlight`, `acc-pause-point`",
@@ -66,8 +66,8 @@ export const GRAMMAR: readonly GrammarRow[] = [
   {
     beats: ["list"],
     low: "`ui-check-list`",
-    mid: "`ui-check-list` (one tick per item word through `ticks`)",
-    high: "`ui-check-list`",
+    mid: "`ui-check-list` (one tick per item word through `ticks`) when the frame has room beside the speaker; on a centred close-up `ui-check-pills` (short pills under the face, captions hidden only while they land)",
+    high: "as 3",
     alternatives: "`data-countdown-flip`, `ui-ios-toggles`, `behind-shortcut-rain` (tips and shortcuts, 4–5)",
     class: "major",
     soundLow: "quiet tick at 2",

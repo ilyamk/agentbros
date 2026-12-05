@@ -40,13 +40,14 @@ runScript(async () => {
       orphans: orphanContext(project.dir),
       resolveAnchor: anchorResolver(project.dir, project.timeline),
     });
-    // The sounds fx:apply would place, for the repeat and peak checks; a plan that cannot be placed yet has none.
-    const soundEvents = (() => {
+    // The sounds fx:apply would place, for the repeat, peak and dropped-cue checks; a plan that cannot be placed yet
+    // has none, and a sound plan that fails to build is reported, not skipped in silence.
+    const soundCheck = (() => {
       const catalogue = readCatalogue();
-      if (!catalogue || compiled.excluded.length) return undefined;
+      if (!catalogue || compiled.excluded.length) return {};
       try {
         const sound = soundSources();
-        return planFxApply(project.plan, project.timeline, {
+        const planned = planFxApply(project.plan, project.timeline, {
           planHash: project.planHash,
           block: blocks.block,
           cuesFor: blocks.cuesFor,
@@ -55,9 +56,10 @@ runScript(async () => {
           subjectTrack: project.hasSubjectTrack,
           sound: { pack: sound.pack, library: sound.library, packBase: sound.packBase },
           project: id,
-        }).sound?.events;
-      } catch {
-        return undefined;
+        }).sound;
+        return { soundEvents: planned?.events, droppedCues: planned?.dropped };
+      } catch (error) {
+        return { soundUnchecked: (error instanceof Error ? error.message : String(error)).slice(0, 300) };
       }
     })();
     const clock = wordClockFromTimeline(project.timeline);
@@ -69,7 +71,7 @@ runScript(async () => {
       boxOf: blocks.boxOf,
       cameraOf: blocks.cameraOf,
       zone: project.plan.placement === "ad" && zone === "organic" ? "ad" : zone,
-      soundEvents,
+      ...soundCheck,
       wordFrame: (word) => clock.get(word)?.start,
       today: new Date().toISOString().slice(0, 10),
     });
