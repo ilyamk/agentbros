@@ -214,6 +214,11 @@ test("acc-uninstall: seeded, at most 8 frames of distortion, level brightness, n
   assert.ok(tornFrames <= UNINSTALL_MAX_FRAMES);
   assert.deepEqual(uninstallBands(2, s), uninstallBands(2, s));
   for (const band of uninstallBands(0, s)) assert.ok(band.y >= 0 && band.y + band.h <= 1920);
+  for (let f = 0; f < s.glitchFrames; f++)
+    for (const band of uninstallBands(f, s)) {
+      assert.ok(band.h <= 52, "thin tears, never a slab across the face");
+      assert.ok(Math.abs(band.hue) <= 14, "a small hue slip: skin never turns olive or pink");
+    }
 });
 
 test("cut-flash is one pulse peaking on the cut; match-cut meets at the same scale on both sides", () => {

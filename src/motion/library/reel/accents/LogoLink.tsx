@@ -107,7 +107,8 @@ export const LogoLink: React.FC<LogoLinkProps> = (p) => {
   const centre = logoLinkCentre(p);
   const initial = (p.initial || p.brand.trim().charAt(0) || "N").toUpperCase();
   const nameSize = name === null ? 0 : Math.min(name, h * (p.detail ? 0.42 : 0.5));
-  const detailSize = detailFit === null ? 0 : Math.min(detailFit, h * 0.22);
+  // The detail line reads at half size: at least 30 px at 1080 wide unless the fit needs it smaller.
+  const detailSize = detailFit === null ? 0 : Math.min(detailFit, Math.max(30, h * 0.24));
   return (
     <AbsoluteFill>
       {p.ground === "portrait" ? (
@@ -186,7 +187,7 @@ export const LogoLink: React.FC<LogoLinkProps> = (p) => {
                   fontSize: detailSize * unit,
                   lineHeight: 1.15,
                   color: p.ink,
-                  opacity: 0.62,
+                  opacity: 0.82,
                   whiteSpace: "pre",
                   marginTop: 2 * unit,
                 }}

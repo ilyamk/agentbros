@@ -113,7 +113,7 @@ export const items: LibraryItem[] = [
       intensity: [2, 5],
       pairsWith: ["cam-punch", "acc-scribble"],
       showcase: {
-        props: { text: "Step one", offsetX: -150, offsetY: 175, rotate: -7 },
+        props: { text: "Step one", offsetX: -60, offsetY: 175, rotate: -7 },
         atSec: 2.0,
         durationSec: 1.8,
         anchor: "chin",
@@ -210,7 +210,8 @@ export const items: LibraryItem[] = [
       intensity: [2, 5],
       pairsWith: ["acc-pause-point-arrow"],
       avoidWith: ["cam-punch", "acc-uninstall"],
-      showcase: { atSec: 2.0, durationSec: 1.6, anchor: "face" },
+      // 2.5 s: eyes open (the clip blinks at 2.0 s and 3.2 s).
+      showcase: { atSec: 2.5, durationSec: 1.6, anchor: "face" },
       layers: ["camera"],
       class: "camera",
       anchorProps: { x: "originX", y: "originY", unit: "share" },
@@ -240,8 +241,8 @@ export const items: LibraryItem[] = [
       intensity: [2, 5],
       pairsWith: ["acc-pause-point"],
       showcase: {
-        props: { text: "The pendant", offsetX: 30, offsetY: 290, fromAngle: 140, reach: 330 },
-        atSec: 2.0,
+        props: { text: "The pendant", offsetX: 85, offsetY: 290, fromAngle: 140, reach: 330 },
+        atSec: 2.5,
         durationSec: 1.6,
         anchor: "chin",
       },
