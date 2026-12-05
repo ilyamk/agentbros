@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "e6aaf77c97dd9b0eb98b2cac6ba35c465fbe572faa19112c7f08a25cc5ac0ae8",
+ "sourceHash": "2801ec1f5393578905476b96d7d46c8ae8bd333090a7da8d7b1cf3a42b581724",
  "items": [
   {
    "id": "type-waveform-words",
@@ -33896,6 +33896,2053 @@
      "weight": "support"
     }
    ]
+  },
+  {
+   "id": "behind-orbit",
+   "category": "scenes",
+   "title": "Tiles orbit behind the speaker's head",
+   "description": "Five to eight labelled tiles come out from behind the speaker's head and orbit it on a tilted ellipse, the far arc smaller and dimmer, the head covering each tile as it crosses; they fall back behind the head at the end. For a run of examples or an 'all of these' line; once per reel.",
+   "tags": [
+    "orbit",
+    "ring",
+    "tiles",
+    "behind the head",
+    "behind subject",
+    "list",
+    "examples",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 114,
+   "importPath": "src/motion/library/reel/behind-arrays/Orbit",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). items: 5–8 { label, icon, color }, one-word labels.",
+   "exports": [
+    "behindOrbitSchema",
+    "behindOrbitDefaults",
+    "behindOrbitFormedAt",
+    "behindOrbitFrames",
+    "behindOrbitRing",
+    "behindOrbitState",
+    "behindOrbitCues",
+    "behindOrbitBox",
+    "BehindOrbit"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): items orbiting behind the speaker's head (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/OrbitRing (orbitPoints: tipped ellipse with perspective)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "items": {
+      "default": [
+       {
+        "label": "Video",
+        "icon": "video",
+        "color": "#ff7a59"
+       },
+       {
+        "label": "Photos",
+        "icon": "camera",
+        "color": "#4f8cff"
+       },
+       {
+        "label": "Podcast",
+        "icon": "mic",
+        "color": "#a46bff"
+       },
+       {
+        "label": "Shop",
+        "icon": "bag",
+        "color": "#2fbf71"
+       },
+       {
+        "label": "Games",
+        "icon": "game",
+        "color": "#ffb020"
+       },
+       {
+        "label": "Mail",
+        "icon": "mail",
+        "color": "#ff5c8a"
+       }
+      ],
+      "minItems": 5,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 14
+        },
+        "icon": {
+         "default": "none",
+         "type": "string",
+         "enum": [
+          "none",
+          "rocket",
+          "camera",
+          "video",
+          "mic",
+          "heart",
+          "star",
+          "zap",
+          "globe",
+          "mail",
+          "calendar",
+          "book",
+          "coffee",
+          "bag",
+          "game",
+          "palette",
+          "code",
+          "pin",
+          "bulb",
+          "target",
+          "users",
+          "sparkles",
+          "briefcase",
+          "dumbbell",
+          "pencil"
+         ]
+        },
+        "color": {
+         "default": "#4f8cff",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "icon",
+        "color"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "radius": {
+      "default": 0.78,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.6
+     },
+     "tilt": {
+      "default": 68,
+      "type": "number",
+      "minimum": 30,
+      "maximum": 85
+     },
+     "roll": {
+      "default": -9,
+      "type": "number",
+      "minimum": -30,
+      "maximum": 30
+     },
+     "lift": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 1.2
+     },
+     "spin": {
+      "default": 38,
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "tileWidth": {
+      "default": 150,
+      "type": "number",
+      "minimum": 90,
+      "maximum": 260
+     },
+     "tone": {
+      "default": "dark",
+      "type": "string",
+      "enum": [
+       "dark",
+       "light"
+      ]
+     },
+     "inFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "gapFrames": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "seed": {
+      "default": "orbit",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "items",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "radius",
+     "tilt",
+     "roll",
+     "lift",
+     "spin",
+     "tileWidth",
+     "tone",
+     "inFrames",
+     "gapFrames",
+     "holdFrames",
+     "exitFrames",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "items": [
+     {
+      "label": "Video",
+      "icon": "video",
+      "color": "#ff7a59"
+     },
+     {
+      "label": "Photos",
+      "icon": "camera",
+      "color": "#4f8cff"
+     },
+     {
+      "label": "Podcast",
+      "icon": "mic",
+      "color": "#a46bff"
+     },
+     {
+      "label": "Shop",
+      "icon": "bag",
+      "color": "#2fbf71"
+     },
+     {
+      "label": "Games",
+      "icon": "game",
+      "color": "#ffb020"
+     },
+     {
+      "label": "Mail",
+      "icon": "mail",
+      "color": "#ff5c8a"
+     }
+    ],
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "radius": 0.78,
+    "tilt": 68,
+    "roll": -9,
+    "lift": 0.42,
+    "spin": 38,
+    "tileWidth": 150,
+    "tone": "dark",
+    "inFrames": 14,
+    "gapFrames": 3,
+    "holdFrames": 66,
+    "exitFrames": 10,
+    "seed": "orbit",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-orbit.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-orbit-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 29,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 95,
+     "kind": "exit",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "list-item",
+     "list",
+     "explanation"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.13906857083424662,
+     "w": 0.7407407407407407,
+     "h": 0.2585295249981734
+    },
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-carousel",
+     "behind-fan-build",
+     "behind-profile-wall",
+     "behind-phone-fan",
+     "behind-lineup"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500,
+      "tileWidth": 140,
+      "items": [
+       {
+        "label": "Video",
+        "icon": "video",
+        "color": "#ff7a59"
+       },
+       {
+        "label": "Photos",
+        "icon": "camera",
+        "color": "#4f8cff"
+       },
+       {
+        "label": "Podcast",
+        "icon": "mic",
+        "color": "#a46bff"
+       },
+       {
+        "label": "Shop",
+        "icon": "bag",
+        "color": "#2fbf71"
+       },
+       {
+        "label": "Games",
+        "icon": "game",
+        "color": "#ffb020"
+       },
+       {
+        "label": "Mail",
+        "icon": "mail",
+        "color": "#ff5c8a"
+       },
+       {
+        "label": "Notes",
+        "icon": "book",
+        "color": "#22b8cf"
+       }
+      ]
+     },
+     "atSec": 1.5,
+     "durationSec": 3.933333333333333,
+     "anchor": "face"
+    }
+   }
+  },
+  {
+   "id": "behind-carousel",
+   "category": "scenes",
+   "title": "Strip of tiles slides behind the speaker",
+   "description": "A horizontal strip of labelled tiles slides in behind the speaker's head and neck and stops with the chosen tile above one shoulder; the chosen tile lifts with an accent ring while the rest dim. For 'out of all these, this one': a pick from a list, or one option compared with others.",
+   "tags": [
+    "carousel",
+    "strip",
+    "slide",
+    "pick",
+    "choice",
+    "behind the head",
+    "behind subject",
+    "comparison",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/reel/behind-arrays/Carousel",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). items: 3–8 tiles, chosen: the index that stops above the shoulder, side: left or right.",
+   "exports": [
+    "behindCarouselSchema",
+    "behindCarouselDefaults",
+    "behindCarouselStopAt",
+    "behindCarouselFrames",
+    "behindCarouselRest",
+    "behindCarouselState",
+    "behindCarouselCues",
+    "behindCarouselBox",
+    "BehindCarousel"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a carousel of cards passing behind the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "items": {
+      "default": [
+       {
+        "label": "Email",
+        "icon": "mail",
+        "color": "#ff5c8a"
+       },
+       {
+        "label": "Blog",
+        "icon": "pencil",
+        "color": "#22b8cf"
+       },
+       {
+        "label": "Ads",
+        "icon": "target",
+        "color": "#ffb020"
+       },
+       {
+        "label": "Video",
+        "icon": "video",
+        "color": "#ff7a59"
+       },
+       {
+        "label": "Podcast",
+        "icon": "mic",
+        "color": "#a46bff"
+       },
+       {
+        "label": "Events",
+        "icon": "calendar",
+        "color": "#2fbf71"
+       }
+      ],
+      "minItems": 3,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 14
+        },
+        "icon": {
+         "default": "none",
+         "type": "string",
+         "enum": [
+          "none",
+          "rocket",
+          "camera",
+          "video",
+          "mic",
+          "heart",
+          "star",
+          "zap",
+          "globe",
+          "mail",
+          "calendar",
+          "book",
+          "coffee",
+          "bag",
+          "game",
+          "palette",
+          "code",
+          "pin",
+          "bulb",
+          "target",
+          "users",
+          "sparkles",
+          "briefcase",
+          "dumbbell",
+          "pencil"
+         ]
+        },
+        "color": {
+         "default": "#4f8cff",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "icon",
+        "color"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "chosen": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+     },
+     "side": {
+      "default": "right",
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "level": {
+      "default": 0.12,
+      "type": "number",
+      "minimum": -0.6,
+      "maximum": 0.8
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "tileWidth": {
+      "default": 176,
+      "type": "number",
+      "minimum": 100,
+      "maximum": 260
+     },
+     "spacing": {
+      "default": 0.2,
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.8
+     },
+     "slideFrames": {
+      "default": 20,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 40
+     },
+     "trailFrames": {
+      "default": 1.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+     },
+     "liftFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 16
+     },
+     "holdFrames": {
+      "default": 54,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "accent": {
+      "default": "#ffd45a",
+      "type": "string"
+     },
+     "tone": {
+      "default": "dark",
+      "type": "string",
+      "enum": [
+       "dark",
+       "light"
+      ]
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "items",
+     "chosen",
+     "side",
+     "level",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "tileWidth",
+     "spacing",
+     "slideFrames",
+     "trailFrames",
+     "liftFrames",
+     "holdFrames",
+     "exitFrames",
+     "accent",
+     "tone",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "items": [
+     {
+      "label": "Email",
+      "icon": "mail",
+      "color": "#ff5c8a"
+     },
+     {
+      "label": "Blog",
+      "icon": "pencil",
+      "color": "#22b8cf"
+     },
+     {
+      "label": "Ads",
+      "icon": "target",
+      "color": "#ffb020"
+     },
+     {
+      "label": "Video",
+      "icon": "video",
+      "color": "#ff7a59"
+     },
+     {
+      "label": "Podcast",
+      "icon": "mic",
+      "color": "#a46bff"
+     },
+     {
+      "label": "Events",
+      "icon": "calendar",
+      "color": "#2fbf71"
+     }
+    ],
+    "chosen": 3,
+    "side": "right",
+    "level": 0.12,
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "tileWidth": 176,
+    "spacing": 0.2,
+    "slideFrames": 20,
+    "trailFrames": 1.5,
+    "liftFrames": 8,
+    "holdFrames": 54,
+    "exitFrames": 10,
+    "accent": "#ffd45a",
+    "tone": "dark",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-carousel.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-carousel-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 23,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 85,
+     "kind": "exit",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "list-item",
+     "comparison"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "box": {
+     "x": 0.304888888888889,
+     "y": 0.3258966666666667,
+     "w": 0.5654814814814814,
+     "h": 0.12451999999999994
+    },
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-orbit",
+     "behind-fan-build",
+     "behind-profile-wall",
+     "behind-phone-fan",
+     "behind-lineup"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500
+     },
+     "atSec": 1.5,
+     "durationSec": 3.3333333333333335,
+     "anchor": "face"
+    }
+   }
+  },
+  {
+   "id": "behind-fan-build",
+   "category": "scenes",
+   "title": "Cards fan out from behind the head, one per item",
+   "description": "Labelled cards slide out from behind the speaker's head one at a time and fan into an arc around it, each landing on its own frame: one per spoken item when a plan gives ticks. For a list said aloud (steps, ingredients, reasons), up to eight items.",
+   "tags": [
+    "fan",
+    "cards",
+    "arc",
+    "build",
+    "list",
+    "steps",
+    "ticks",
+    "behind the head",
+    "behind subject",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 105,
+   "importPath": "src/motion/library/reel/behind-arrays/FanBuild",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). items: 2–8 cards; ticks: each card's landing frame (the plan's ticks, one per spoken item).",
+   "exports": [
+    "behindFanBuildSchema",
+    "behindFanBuildDefaults",
+    "behindFanBuildLands",
+    "behindFanBuildFrames",
+    "behindFanBuildState",
+    "behindFanBuildCues",
+    "behindFanBuildBox",
+    "BehindFanBuild"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): cards fanning out from behind the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "items": {
+      "default": [
+       {
+        "label": "Plan",
+        "icon": "calendar",
+        "color": "#4f8cff"
+       },
+       {
+        "label": "Write",
+        "icon": "pencil",
+        "color": "#22b8cf"
+       },
+       {
+        "label": "Film",
+        "icon": "video",
+        "color": "#ff7a59"
+       },
+       {
+        "label": "Edit",
+        "icon": "sparkles",
+        "color": "#a46bff"
+       },
+       {
+        "label": "Post",
+        "icon": "rocket",
+        "color": "#2fbf71"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 14
+        },
+        "icon": {
+         "default": "none",
+         "type": "string",
+         "enum": [
+          "none",
+          "rocket",
+          "camera",
+          "video",
+          "mic",
+          "heart",
+          "star",
+          "zap",
+          "globe",
+          "mail",
+          "calendar",
+          "book",
+          "coffee",
+          "bag",
+          "game",
+          "palette",
+          "code",
+          "pin",
+          "bulb",
+          "target",
+          "users",
+          "sparkles",
+          "briefcase",
+          "dumbbell",
+          "pencil"
+         ]
+        },
+        "color": {
+         "default": "#4f8cff",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "icon",
+        "color"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "ticks": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 900
+      }
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "radius": {
+      "default": 0.95,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.6
+     },
+     "spread": {
+      "default": 116,
+      "type": "number",
+      "minimum": 30,
+      "maximum": 170
+     },
+     "turn": {
+      "default": 0.45,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "tileWidth": {
+      "default": 150,
+      "type": "number",
+      "minimum": 100,
+      "maximum": 240
+     },
+     "travelFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 24
+     },
+     "gapFrames": {
+      "default": 8,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 45,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "tone": {
+      "default": "dark",
+      "type": "string",
+      "enum": [
+       "dark",
+       "light"
+      ]
+     },
+     "seed": {
+      "default": "fan",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "items",
+     "ticks",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "radius",
+     "spread",
+     "turn",
+     "tileWidth",
+     "travelFrames",
+     "gapFrames",
+     "holdFrames",
+     "exitFrames",
+     "tone",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "items": [
+     {
+      "label": "Plan",
+      "icon": "calendar",
+      "color": "#4f8cff"
+     },
+     {
+      "label": "Write",
+      "icon": "pencil",
+      "color": "#22b8cf"
+     },
+     {
+      "label": "Film",
+      "icon": "video",
+      "color": "#ff7a59"
+     },
+     {
+      "label": "Edit",
+      "icon": "sparkles",
+      "color": "#a46bff"
+     },
+     {
+      "label": "Post",
+      "icon": "rocket",
+      "color": "#2fbf71"
+     }
+    ],
+    "ticks": [],
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "radius": 0.95,
+    "spread": 116,
+    "turn": 0.45,
+    "tileWidth": 150,
+    "travelFrames": 10,
+    "gapFrames": 8,
+    "holdFrames": 45,
+    "exitFrames": 9,
+    "tone": "dark",
+    "seed": "fan",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-fan-build.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-fan-build-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 18,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 26,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 34,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "list-item",
+     "list"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.11458333333333333,
+     "w": 0.7407407407407407,
+     "h": 0.18586199772561188
+    },
+    "ticks": "ticks",
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-orbit",
+     "behind-carousel",
+     "behind-profile-wall",
+     "behind-phone-fan",
+     "behind-lineup"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500
+     },
+     "atSec": 1.5,
+     "durationSec": 3.5,
+     "anchor": "face"
+    }
+   }
+  },
+  {
+   "id": "behind-profile-wall",
+   "category": "scenes",
+   "title": "Wall of profile circles behind the speaker",
+   "description": "A wall of avatar-like circles (coloured rings, a generic person glyph, initials on up to eight) spreads out from behind the speaker's head to fill the wall, then pulses in waves running outward. For a crowd: an audience, a community, 'thousands of people'; put the sourced number in captions or a data block.",
+   "tags": [
+    "crowd",
+    "audience",
+    "community",
+    "avatars",
+    "profiles",
+    "wall",
+    "pulse",
+    "behind subject",
+    "number",
+    "hook",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 94,
+   "importPath": "src/motion/library/reel/behind-arrays/ProfileWall",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). featured: up to 8 initials; columns and rows set the crowd's density.",
+   "exports": [
+    "behindProfileWallSchema",
+    "behindProfileWallDefaults",
+    "behindProfileWallGrid",
+    "behindProfileWallFullAt",
+    "behindProfileWallFrames",
+    "behindProfileWallState",
+    "behindProfileWallCues",
+    "behindProfileWallBox",
+    "BehindProfileWall"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a wall of profiles behind the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "featured": {
+      "default": [
+       "AK",
+       "JM",
+       "SR",
+       "LT",
+       "NB",
+       "CW"
+      ],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 3
+      }
+     },
+     "columns": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 8
+     },
+     "rows": {
+      "default": 7,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 10
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "colors": {
+      "default": [
+       "#ff7a59",
+       "#4f8cff",
+       "#a46bff",
+       "#2fbf71",
+       "#ffb020",
+       "#ff5c8a",
+       "#22b8cf",
+       "#8c9eff"
+      ],
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "disc": {
+      "default": "#23252b",
+      "type": "string"
+     },
+     "ringFrames": {
+      "default": 2,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8
+     },
+     "popFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "waveEvery": {
+      "default": 28,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 90
+     },
+     "waveFrames": {
+      "default": 22,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 66,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "seed": {
+      "default": "wall",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "featured",
+     "columns",
+     "rows",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "colors",
+     "disc",
+     "ringFrames",
+     "popFrames",
+     "waveEvery",
+     "waveFrames",
+     "holdFrames",
+     "exitFrames",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "featured": [
+     "AK",
+     "JM",
+     "SR",
+     "LT",
+     "NB",
+     "CW"
+    ],
+    "columns": 6,
+    "rows": 7,
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "colors": [
+     "#ff7a59",
+     "#4f8cff",
+     "#a46bff",
+     "#2fbf71",
+     "#ffb020",
+     "#ff5c8a",
+     "#22b8cf",
+     "#8c9eff"
+    ],
+    "disc": "#23252b",
+    "ringFrames": 2,
+    "popFrames": 9,
+    "waveEvery": 28,
+    "waveFrames": 22,
+    "holdFrames": 66,
+    "exitFrames": 10,
+    "seed": "wall",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-profile-wall.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-profile-wall-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "riser",
+     "weight": "support"
+    },
+    {
+     "frame": 17,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 83,
+     "kind": "exit",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "number",
+     "hook",
+     "proof"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "box": {
+     "x": 0.13874643874643877,
+     "y": 0.11971153846153847,
+     "w": 0.7225071225071226,
+     "h": 0.43846153846153846
+    },
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-orbit",
+     "behind-carousel",
+     "behind-fan-build",
+     "behind-phone-fan",
+     "behind-lineup"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500
+     },
+     "atSec": 1.5,
+     "durationSec": 3.1333333333333333,
+     "anchor": "face"
+    }
+   }
+  },
+  {
+   "id": "behind-phone-fan",
+   "category": "scenes",
+   "title": "Phones fan out behind the speaker",
+   "description": "Three to five generic phone frames (plain bodies, blank tinted screens, no real device's features) rise from behind the speaker's head and fan out around it, the centre one first. For an app or product that lives on phones, or 'on every device'; real screens of the product go in front with a ui block.",
+   "tags": [
+    "phones",
+    "devices",
+    "fan",
+    "app",
+    "product",
+    "mobile",
+    "behind the head",
+    "behind subject",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 107,
+   "importPath": "src/motion/library/reel/behind-arrays/PhoneFan",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). screens: 3–5 tints, one per phone.",
+   "exports": [
+    "behindPhoneFanSchema",
+    "behindPhoneFanDefaults",
+    "behindPhoneFanOpenAt",
+    "behindPhoneFanFrames",
+    "behindPhoneFanState",
+    "behindPhoneFanCues",
+    "behindPhoneFanBox",
+    "BehindPhoneFan"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): phones fanning out behind the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "screens": {
+      "default": [
+       "#4f8cff",
+       "#a46bff",
+       "#ff7a59",
+       "#2fbf71",
+       "#ffb020"
+      ],
+      "minItems": 3,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "phoneWidth": {
+      "default": 190,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 320
+     },
+     "radius": {
+      "default": 0.85,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.6
+     },
+     "spread": {
+      "default": 110,
+      "type": "number",
+      "minimum": 30,
+      "maximum": 160
+     },
+     "turn": {
+      "default": 0.35,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "body": {
+      "default": "#16171b",
+      "type": "string"
+     },
+     "inFrames": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "gapFrames": {
+      "default": 4,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "seed": {
+      "default": "phones",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "screens",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "phoneWidth",
+     "radius",
+     "spread",
+     "turn",
+     "body",
+     "inFrames",
+     "gapFrames",
+     "holdFrames",
+     "exitFrames",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "screens": [
+     "#4f8cff",
+     "#a46bff",
+     "#ff7a59",
+     "#2fbf71",
+     "#ffb020"
+    ],
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "phoneWidth": 190,
+    "radius": 0.85,
+    "spread": 110,
+    "turn": 0.35,
+    "body": "#16171b",
+    "inFrames": 16,
+    "gapFrames": 4,
+    "holdFrames": 60,
+    "exitFrames": 10,
+    "seed": "phones",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-phone-fan.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-phone-fan-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 32,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 92,
+     "kind": "exit",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "product-demo",
+     "explanation"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "box": {
+     "x": 0.12962962962962962,
+     "y": 0.11458333333333333,
+     "w": 0.7407407407407407,
+     "h": 0.24526747990010442
+    },
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-orbit",
+     "behind-carousel",
+     "behind-fan-build",
+     "behind-profile-wall",
+     "behind-lineup"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500
+     },
+     "atSec": 1.5,
+     "durationSec": 3.566666666666667,
+     "anchor": "face"
+    }
+   }
+  },
+  {
+   "id": "behind-lineup",
+   "category": "scenes",
+   "title": "Line-up of tall cards rises behind the shoulders",
+   "description": "A row of tall labelled cards rises from behind the speaker's shoulders one after another, labels on top, then the chosen card lifts higher with an accent ring while the rest dim. For options compared (plans, tools, candidates) and the pick; cards can rise on the plan's ticks.",
+   "tags": [
+    "line-up",
+    "cards",
+    "options",
+    "compare",
+    "pick",
+    "ranking",
+    "rise",
+    "behind subject",
+    "comparison",
+    "reel",
+    "footage"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 107,
+   "importPath": "src/motion/library/reel/behind-arrays/Lineup",
+   "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor face (fills anchorX/anchorY); set faceWidth to the speaker's face width in px (fx-context.md gives it as a share of the width). items: 2–8 cards, chosen: the index that lifts; ticks: each card's rise frame.",
+   "exports": [
+    "behindLineupSchema",
+    "behindLineupDefaults",
+    "behindLineupRisen",
+    "behindLineupPickAt",
+    "behindLineupFrames",
+    "behindLineupRest",
+    "behindLineupState",
+    "behindLineupCues",
+    "behindLineupBox",
+    "BehindLineup"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a line-up of cards rising behind the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/typography/BehindPopWord (behind-subject layer, matte in front)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "items": {
+      "default": [
+       {
+        "label": "Basic",
+        "icon": "star",
+        "color": "#8c9eff"
+       },
+       {
+        "label": "Plus",
+        "icon": "zap",
+        "color": "#22b8cf"
+       },
+       {
+        "label": "Team",
+        "icon": "users",
+        "color": "#a46bff"
+       },
+       {
+        "label": "Pro",
+        "icon": "rocket",
+        "color": "#ff7a59"
+       }
+      ],
+      "minItems": 2,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 14
+        },
+        "icon": {
+         "default": "none",
+         "type": "string",
+         "enum": [
+          "none",
+          "rocket",
+          "camera",
+          "video",
+          "mic",
+          "heart",
+          "star",
+          "zap",
+          "globe",
+          "mail",
+          "calendar",
+          "book",
+          "coffee",
+          "bag",
+          "game",
+          "palette",
+          "code",
+          "pin",
+          "bulb",
+          "target",
+          "users",
+          "sparkles",
+          "briefcase",
+          "dumbbell",
+          "pencil"
+         ]
+        },
+        "color": {
+         "default": "#4f8cff",
+         "type": "string"
+        }
+       },
+       "required": [
+        "label",
+        "icon",
+        "color"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "chosen": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7
+     },
+     "ticks": {
+      "default": [],
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 900
+      }
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 700,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "faceWidth": {
+      "default": 460,
+      "type": "number",
+      "minimum": 120,
+      "maximum": 900
+     },
+     "level": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 1.2
+     },
+     "cardWidth": {
+      "default": 160,
+      "type": "number",
+      "minimum": 100,
+      "maximum": 240
+     },
+     "aspect": {
+      "default": 2,
+      "type": "number",
+      "minimum": 1.4,
+      "maximum": 2.6
+     },
+     "riseFrames": {
+      "default": 11,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 24
+     },
+     "gapFrames": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "liftFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16
+     },
+     "beforeLift": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "default": 50,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "accent": {
+      "default": "#ffd45a",
+      "type": "string"
+     },
+     "tone": {
+      "default": "dark",
+      "type": "string",
+      "enum": [
+       "dark",
+       "light"
+      ]
+     },
+     "seed": {
+      "default": "lineup",
+      "type": "string"
+     },
+     "ground": {
+      "default": "#cfd6dc",
+      "type": "string"
+     }
+    },
+    "required": [
+     "items",
+     "chosen",
+     "ticks",
+     "anchorX",
+     "anchorY",
+     "faceWidth",
+     "level",
+     "cardWidth",
+     "aspect",
+     "riseFrames",
+     "gapFrames",
+     "liftFrames",
+     "beforeLift",
+     "holdFrames",
+     "exitFrames",
+     "accent",
+     "tone",
+     "seed",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "items": [
+     {
+      "label": "Basic",
+      "icon": "star",
+      "color": "#8c9eff"
+     },
+     {
+      "label": "Plus",
+      "icon": "zap",
+      "color": "#22b8cf"
+     },
+     {
+      "label": "Team",
+      "icon": "users",
+      "color": "#a46bff"
+     },
+     {
+      "label": "Pro",
+      "icon": "rocket",
+      "color": "#ff7a59"
+     }
+    ],
+    "chosen": 3,
+    "ticks": [],
+    "anchorX": 540,
+    "anchorY": 700,
+    "faceWidth": 460,
+    "level": 0.42,
+    "cardWidth": 160,
+    "aspect": 2,
+    "riseFrames": 11,
+    "gapFrames": 5,
+    "liftFrames": 9,
+    "beforeLift": 6,
+    "holdFrames": 50,
+    "exitFrames": 10,
+    "accent": "#ffd45a",
+    "tone": "dark",
+    "seed": "lineup",
+    "ground": "#cfd6dc"
+   },
+   "preview": {
+    "image": "docs/library/previews/behind-lineup.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-behind-lineup-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 11,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 16,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 21,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 26,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 41,
+     "kind": "peak",
+     "sfx": "pop",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "behind-arrays",
+    "layers": [
+     "behind-subject"
+    ],
+    "needsSubject": true,
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "class": "major",
+    "beats": [
+     "comparison",
+     "list-item"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "box": {
+     "x": 0.1340740740740741,
+     "y": 0.36033333333333334,
+     "w": 0.7362962962962963,
+     "h": 0.2083333333333334
+    },
+    "ticks": "ticks",
+    "avoidWith": [
+     "behind-pop-word",
+     "behind-orbit",
+     "behind-carousel",
+     "behind-fan-build",
+     "behind-profile-wall",
+     "behind-phone-fan"
+    ],
+    "showcase": {
+     "props": {
+      "faceWidth": 500
+     },
+     "atSec": 1.5,
+     "durationSec": 3.566666666666667,
+     "anchor": "face"
+    }
+   }
   },
   {
    "id": "kinetic-binary-text",

@@ -259,6 +259,11 @@ runScript(async () => {
     { name: "block", description: "Reel FX block id, or a cut presentation (whip-pan, zoom-through, light-burn)" },
     { name: "all", type: "boolean", description: "Every Reel FX block and cut presentation, joined into one reel" },
     { name: "family", description: "With --all: only this family" },
+    {
+      name: "reuse",
+      type: "boolean",
+      description: "With --all: keep a block's clip already in out/showcase instead of rendering it again",
+    },
   ] as const);
   if (args.setup) return setup(String(args.source));
   if (!existsSync(path.join(SHOWCASE_DIR, "pipeline", "subject-track.json")))
@@ -290,6 +295,11 @@ runScript(async () => {
     for (const block of order) {
       const id = typeof block === "string" ? block : block.id;
       emitProgress(`Showing ${id} (${clips.length + failed.length + 1}/${order.length})`);
+      const kept = { id, video: path.join(SHOWCASE_OUT, `${id}.mp4`), sheet: path.join(SHOWCASE_OUT, `${id}.jpg`) };
+      if (args.reuse && existsSync(kept.video) && existsSync(kept.sheet)) {
+        clips.push({ ...kept, seconds: 0 });
+        continue;
+      }
       try {
         clips.push(await showBlock(block));
       } catch (error) {

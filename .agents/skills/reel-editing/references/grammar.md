@@ -26,7 +26,7 @@ Read the row of the beat and the column of the level: that cell is the first cho
 | question | skip | `cam-punch` on the question word | `cam-punch` | `acc-scribble`* (4–5) | camera / accent |
 | story-turn, transition | hard cut | `whip-pan` or `light-burn` presentation at the cut | same, or `zoom-through` | `fx-mood-grade` step, `acc-pause-point`*, `cam-rabbit-hole` (5), `fx-film-timeline` (how it was made) | cut |
 | reveal | `cam-punch` | `re-card-drop`* or `fx-dot-reveal` | `fx-dot-reveal` + `camera-shake` at 5 | `acc-pause-point`*, `fx-spotlight` | major |
-| proof | `re-card-drop`* with the source | `acc-tape-label`* or `behind-headline-wall` from real sources | same, or `behind-profile-wall`* / `behind-orbit`* (real work) | `re-card-drop`*, `behind-carousel`*, `behind-phone-fan`*, `behind-fan-build`*, `behind-lineup`* | accent / major |
+| proof | `re-card-drop`* with the source | `acc-tape-label`* or `behind-headline-wall` from real sources | same, or `behind-profile-wall` / `behind-orbit` (real work) | `re-card-drop`*, `behind-carousel`, `behind-phone-fan`, `behind-fan-build`, `behind-lineup` | accent / major |
 | quote | `type-lower-third` | `acc-tape-label`* | `acc-tape-label`* or `ui-imessage`* (a quoted message, dated replica) | `type-lower-third` | accent |
 | explanation | skip (the breather) | skip, or `cam-slow-push` | `cam-slow-push` | `re-halftone-paper`* (the breather at 4–5) | camera |
 | cta | `end-card-loop` | `end-card-loop` or a dated-replica `ui-ig-comment`* / `ui-follow-tap`* | same, or `re-reel-frame`* / `re-place-in-grid`* (the next post) | `acc-sticker-pop`* | major |
