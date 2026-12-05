@@ -34,11 +34,13 @@ export const hugeStrikeSchema = z.object({
   /** Frame (from the start) the bar starts crossing, and the frames it takes; it lands on the hero cue. */
   strikeAt: z.number().int().min(0).max(120).default(9),
   strikeFrames: z.number().int().min(2).max(12).default(4),
+  /** Thickness of the bar as a share of the font size; thick enough that its ends read beside the head. */
+  strikeThickness: z.number().min(0.05).max(0.3).default(0.18),
   /** A soft dark halo around the letters, 0–1, for a light word over a bright wall. */
   shade: z.number().min(0).max(1).default(0.5),
   ...spreadShape,
   ...anchorShape({ anchorX: 540, anchorY: 720 }),
-  ...envelopeShape({ inFrames: 6, holdFrames: 30, exitFrames: 6 }),
+  ...envelopeShape({ inFrames: 4, holdFrames: 30, exitFrames: 6 }),
   /** Paints behind the word in previews; an overlay sets "transparent" so the footage shows. */
   ground: z.string().default("#16161a"),
 });
@@ -49,21 +51,25 @@ export const hugeStrikeDefaults = hugeStrikeSchema.parse({});
 export const hugeStrikeHit = (p: HugeStrikeProps): number => Math.max(p.inFrames, p.strikeAt) + p.strikeFrames;
 export const hugeStrikeFrames = (p: HugeStrikeProps): number => hugeStrikeHit(p) + p.holdFrames + p.exitFrames;
 
-/** Word scale and opacity, bar length 0..1, the word's dimming under the bar, and a short recoil after the hit. */
+/**
+ * Word scale and opacity, bar length 0..1, the word's dimming under the bar, and a short recoil after the hit. The word
+ * slams in: invisible on frame 0, then full strength from frame 1 at 1.25 times its size, snapping to rest by
+ * `inFrames` (no fade, so it hits as one cut).
+ */
 export const hugeStrikeState = (
   frame: number,
   p: HugeStrikeProps,
 ): { scale: number; opacity: number; strike: number; dim: number; recoil: number } => {
   const hit = hugeStrikeHit(p);
   const out = exitProgress(frame, hit, p.holdFrames, p.exitFrames);
-  const enter = progress(frame, 0, p.inFrames, intentCurves.brake);
+  const enter = progress(frame, 1, Math.max(1, p.inFrames - 1), intentCurves.snap);
   const strike = progress(frame, hit - p.strikeFrames, p.strikeFrames, intentCurves.brake);
   const after = frame - hit;
   // One small push down and back after the bar lands: the word takes the hit (pure function of the frame).
   const recoil = after >= 0 && after < 6 ? Math.sin((after / 6) * Math.PI) * (1 - after / 6) : 0;
   return {
-    scale: (1.1 - 0.1 * enter) * (1 - 0.06 * out),
-    opacity: clamp01(Math.min(1, frame / Math.max(1, p.inFrames * 0.5)) * (1 - out)),
+    scale: (1.25 - 0.25 * enter) * (1 - 0.06 * out),
+    opacity: clamp01((frame >= 1 ? 1 : 0) * (1 - out)),
     strike,
     dim: 1 - 0.28 * strike,
     recoil,
@@ -100,8 +106,8 @@ export const HugeStrike: React.FC<HugeStrikeProps> = (p) => {
   if (fitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
   const size = Math.min(fitted, height * 0.3);
   const s = hugeStrikeState(frame, p);
-  const thick = size * 0.13;
-  const barW = width * p.widthShare * 1.08;
+  const thick = size * p.strikeThickness;
+  const barW = width * p.widthShare * 1.12;
   const shade =
     p.shade > 0
       ? `drop-shadow(0 ${size * 0.015}px ${size * 0.06}px rgba(0,0,0,${0.5 * p.shade}))`
@@ -151,7 +157,8 @@ export const HugeStrike: React.FC<HugeStrikeProps> = (p) => {
               width: barW,
               height: thick,
               transform: `rotate(${p.strikeAngle}deg)`,
-              transformOrigin: "left center",
+              // Turned about the word's centre, so both ends cross the letters at the same height off the middle.
+              transformOrigin: "center",
             }}
           >
             <div

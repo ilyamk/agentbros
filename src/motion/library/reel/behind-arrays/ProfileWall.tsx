@@ -6,21 +6,25 @@ import { primaryFont } from "../../../../lib/fonts";
 import { useFittedFontSize } from "../../../text";
 import { intentCurves, progress, stagger } from "../../../timing";
 import type { Cue } from "../../types";
-import { MAX_ITEMS, PALETTE, SAFE, boxOfRects, clamp, headOf, timingSchema } from "./array-plan";
+import { FRAME, MAX_ITEMS, PALETTE, SAFE, boxOfRects, clamp, headOf, timingSchema } from "./array-plan";
+import { intendedOverflow } from "../../overflow";
 import { BehindStage } from "./Tile";
 
 /**
  * `behind-profile-wall`: a wall of avatar-like circles fills the space behind the speaker (a crowd, an audience, a
  * community). Avatars pop in (`punch`) in rings spreading out from the head, then brighter waves keep travelling out
  * through the wall from behind the head, so the crowd pulses. Up to eight avatars carry initials (`featured`); the rest
- * are plain tinted discs with a generic person glyph and a coloured ring, a texture rather than items to read. No
- * photos of people.
+ * are plain warm-grey discs with a generic person glyph and a coloured ring, a texture rather than items to read. With
+ * `bleed` (the default) the wall runs past both edges of the frame, as a crowd bigger than the screen (the plain discs
+ * past the safe zone are `intendedOverflow`); the initials always sit inside the safe zone. No photos of people.
  */
 export const behindProfileWallSchema = z.object({
   /** Initials on up to eight avatars, placed where the head leaves them visible. */
   featured: z.array(z.string().min(1).max(3)).max(MAX_ITEMS).default(["AK", "JM", "SR", "LT", "NB", "CW"]),
-  /** Avatars per row across the safe zone. */
-  columns: z.number().int().min(4).max(8).default(6),
+  /** Avatars per row: across the frame and past its edges with `bleed`, else across the safe zone. */
+  columns: z.number().int().min(4).max(10).default(8),
+  /** Run the wall past both edges of the frame (texture only: the initials stay inside the safe zone). */
+  bleed: z.boolean().default(true),
   /** Rows, from the top of the safe zone down (clamped to the safe zone). */
   rows: z.number().int().min(3).max(10).default(7),
   anchorX: z.number().min(0).max(1920).default(540),
@@ -29,7 +33,7 @@ export const behindProfileWallSchema = z.object({
   /** Ring colours, cycled with a seed. */
   colors: z.array(z.string()).min(1).max(8).default(PALETTE),
   /** Disc fill behind the glyph. */
-  disc: z.string().default("#23252b"),
+  disc: z.string().default("#8a8079"),
   /** Frames between rings of the pop-in. */
   ringFrames: z.number().int().min(1).max(8).default(2),
   popFrames: timingSchema.inFrames.default(9),
@@ -48,28 +52,37 @@ export const behindProfileWallDefaults = behindProfileWallSchema.parse({});
 export const behindProfileWallGrid = (p: BehindProfileWallProps) => {
   const head = headOf(p);
   // Half a pitch of slack, so every other row can shift by half a cell: a honeycomb that reads as a crowd, not a table.
-  const pitch = (SAFE.right - SAFE.left) / (p.columns + 0.5);
+  // Bled, the rows start and end 0.3 of a pitch past the frame's edges, so the edge discs are cut by the frame.
+  const pitch = p.bleed ? FRAME.width / (p.columns - 0.1) : (SAFE.right - SAFE.left) / (p.columns + 0.5);
+  const start = p.bleed ? -pitch * 0.3 : SAFE.left;
   const size = pitch * 0.84;
   const rows = Math.min(p.rows, Math.floor((SAFE.bottom - SAFE.top) / pitch));
   const cells = [];
   for (let row = 0; row < rows; row++)
     for (let column = 0; column < p.columns; column++) {
-      const x = SAFE.left + pitch * (column + 0.5 + (row % 2) * 0.5);
+      const x = start + pitch * (column + 0.5 + (row % 2) * 0.5);
       const y = SAFE.top + pitch * (row + 0.5);
       cells.push({ x, y, d: Math.hypot(x - head.cx, y - head.cy) });
     }
   return { cells, size, pitch, head };
 };
 
-/** Featured avatars: the cells furthest outside the head's oval (most visible), in a seeded order. */
+/** Whether an avatar of diameter `size` at the cell lies wholly inside the safe zone. */
+const inSafe = (cell: { x: number; y: number }, size: number) =>
+  cell.x - size / 2 >= SAFE.left - 1e-6 &&
+  cell.x + size / 2 <= SAFE.right + 1e-6 &&
+  cell.y - size / 2 >= SAFE.top - 1e-6 &&
+  cell.y + size / 2 <= SAFE.bottom + 1e-6;
+
+/** Featured avatars: the safe cells furthest outside the head's oval (most visible), in a seeded order. */
 const featuredCells = (p: BehindProfileWallProps) => {
-  const { cells, head } = behindProfileWallGrid(p);
+  const { cells, head, size } = behindProfileWallGrid(p);
   const score = (cell: { x: number; y: number }) =>
     Math.hypot((cell.x - head.cx) / (head.w * 0.75), (cell.y - head.cy) / (head.h * 0.9)) +
     random(`${p.seed}-feature-${cell.x}-${cell.y}`) * 0.4 -
     (cell.y > head.chin ? 2 : 0);
   return cells
-    .map((cell, index) => ({ index, score: score(cell) }))
+    .map((cell, index) => ({ index, score: inSafe(cell, size) ? score(cell) : -Infinity }))
     .sort((a, b) => b.score - a.score)
     .slice(0, p.featured.length)
     .map((entry) => entry.index);
@@ -125,9 +138,12 @@ export const behindProfileWallCues = (p: BehindProfileWallProps): Cue[] => [
   { frame: exitAt(p), kind: "exit", weight: "support", sfx: "none", label: "the wall fades" },
 ];
 
+/** The wall's readable core: the avatars wholly inside the safe zone (a bled wall runs on past it as texture). */
 export const behindProfileWallBox = (p: BehindProfileWallProps) => {
   const { cells, size } = behindProfileWallGrid(p);
-  return boxOfRects(cells.map((cell) => ({ x: cell.x, y: cell.y, w: size, h: size })));
+  return boxOfRects(
+    cells.filter((cell) => inSafe(cell, size)).map((cell) => ({ x: cell.x, y: cell.y, w: size, h: size })),
+  );
 };
 
 const glyph = (ink: string) =>
@@ -137,7 +153,7 @@ export const BehindProfileWall: React.FC<BehindProfileWallProps> = (p) => {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
   const unit = width / 1080;
-  const { size } = behindProfileWallGrid(p);
+  const { size, cells } = behindProfileWallGrid(p);
   const d = size * unit;
   const fitted = useFittedFontSize({ text: "WW", withinWidth: d * 0.56, fontFamily: primaryFont, fontWeight: 800 });
   const featured = featuredCells(p);
@@ -155,6 +171,7 @@ export const BehindProfileWall: React.FC<BehindProfileWallProps> = (p) => {
             return (
               <div
                 key={avatar.index}
+                {...intendedOverflow(!inSafe(cells[avatar.index]!, size), "the crowd runs past the frame by design")}
                 style={{
                   position: "absolute",
                   left: avatar.x * unit - d / 2,
@@ -171,7 +188,7 @@ export const BehindProfileWall: React.FC<BehindProfileWallProps> = (p) => {
                   justifyContent: "center",
                   fontFamily: primaryFont,
                   fontWeight: 800,
-                  fontSize: Math.min(fitted, d * 0.34),
+                  fontSize: Math.min(fitted, d * 0.36),
                   color: "#fbf8f2",
                   letterSpacing: "0.01em",
                 }}

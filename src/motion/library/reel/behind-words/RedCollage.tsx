@@ -105,9 +105,17 @@ export const redCollageCues = (p: RedCollageProps): Cue[] => [
   { frame: redCollageHit(p), kind: "hit", weight: "hero", sfx: "impact", label: "last scrap pressed down" },
 ];
 
-/** Scraps with mixed faces average about 0.78 em wide per glyph; a scrap is about 1.2 em tall with its tilt. */
+/**
+ * Share of the fitted size the scraps' letters take: set tight, the scraps' padding and the wide faces need the rest;
+ * spread edge to edge, the letters have the head's gap between them, so they can take more of it.
+ */
+const scrapShare = (p: RedCollageProps) => (p.spread ? 0.8 : 0.62);
+/** Scraps with mixed faces average about 0.78 em wide per glyph at 0.62; a scrap is about 1.2 em tall with its tilt. */
 const sizeFor = (p: RedCollageProps) =>
-  Math.min((fitShare(p) * 1080) / (Math.max(1, splitGraphemes(p.text).length) * 0.78), 1920 * 0.16);
+  Math.min(
+    ((fitShare(p) * 1080) / (Math.max(1, splitGraphemes(p.text).length) * 0.78)) * (scrapShare(p) / 0.62),
+    1920 * 0.16,
+  );
 
 export const redCollageBox = (p: RedCollageProps) => {
   const h = sizeFor(p) * 1.25;
@@ -126,7 +134,7 @@ export const RedCollage: React.FC<RedCollageProps> = (p) => {
   const { width } = useVideoConfig();
   const unit = width / 1080;
   const glyphs = splitGraphemes(p.text);
-  // Fitted on a heavy grotesk and kept to 62% of it: the scraps' padding and the wide face take the rest.
+  // Fitted on a heavy grotesk and kept to a share of it (scrapShare): the scraps' padding and the wide face take the rest.
   const fitted = useFittedFontSize({
     text: p.text.toUpperCase(),
     withinWidth: width * fitShare(p),
@@ -134,7 +142,7 @@ export const RedCollage: React.FC<RedCollageProps> = (p) => {
     fontWeight: 900,
   });
   if (fitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
-  const size = Math.min(fitted * 0.62, 1920 * 0.16 * unit);
+  const size = Math.min(fitted * scrapShare(p), 1920 * 0.16 * unit);
   const plan = redCollagePlan(p);
   const s = redCollageState(frame, p);
   const boxW = width * p.widthShare;

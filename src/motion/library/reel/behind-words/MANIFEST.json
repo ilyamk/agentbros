@@ -3,53 +3,81 @@
   "blocks": [
     {
       "id": "behind-huge-strike",
-      "files": ["src/motion/library/reel/behind-words/HugeStrike.tsx"],
-      "credit": { "inspiredBy": "Reel FX words behind the speaker: a huge word struck through (claude-reel-effects family, idea only, no code)" }
+      "files": [
+        "src/motion/library/reel/behind-words/HugeStrike.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: a huge word struck through (claude-reel-effects family, idea only, no code)"
+      }
     },
     {
       "id": "behind-crayon-write",
-      "files": ["src/motion/library/reel/behind-words/CrayonWrite.tsx"],
+      "files": [
+        "src/motion/library/reel/behind-words/CrayonWrite.tsx"
+      ],
       "credit": {
         "inspiredBy": "Reel FX words behind the speaker: a word written in crayon (claude-reel-effects family, idea only, no code); underline from src/motion/library/kinetic/line-draw-math brushOutline"
       }
     },
     {
       "id": "behind-led-sign",
-      "files": ["src/motion/library/reel/behind-words/LedSign.tsx"],
-      "credit": { "inspiredBy": "Reel FX words behind the speaker: an LED sign (claude-reel-effects family, idea only, no code)" }
+      "files": [
+        "src/motion/library/reel/behind-words/LedSign.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: an LED sign (claude-reel-effects family, idea only, no code)"
+      }
     },
     {
       "id": "behind-pastel-word",
-      "files": ["src/motion/library/reel/behind-words/PastelWord.tsx"],
-      "credit": { "inspiredBy": "Reel FX words behind the speaker: a soft pastel word (claude-reel-effects family, idea only, no code)" }
+      "files": [
+        "src/motion/library/reel/behind-words/PastelWord.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: a soft pastel word (claude-reel-effects family, idea only, no code)"
+      }
     },
     {
       "id": "behind-red-collage",
-      "files": ["src/motion/library/reel/behind-words/RedCollage.tsx"],
+      "files": [
+        "src/motion/library/reel/behind-words/RedCollage.tsx"
+      ],
       "credit": {
         "inspiredBy": "Reel FX words behind the speaker: red cut-paper collage letters (claude-reel-effects family, idea only, no code); scrapPlan and faces from typography/PrintType, paper shadow and twos from effects/PaperCollage"
       }
     },
     {
       "id": "behind-headline-wall",
-      "files": ["src/motion/library/reel/behind-words/HeadlineWall.tsx"],
+      "files": [
+        "src/motion/library/reel/behind-words/HeadlineWall.tsx"
+      ],
       "credit": {
         "inspiredBy": "Reel FX words behind the speaker: a wall of headlines (claude-reel-effects family, idea only, no code); rows that brake then drift after typography/MarqueeRows"
       }
     },
     {
       "id": "behind-shortcut-rain",
-      "files": ["src/motion/library/reel/behind-words/ShortcutRain.tsx"],
-      "credit": { "inspiredBy": "Reel FX words behind the speaker: keyboard shortcuts falling behind the speaker (claude-reel-effects family, idea only, no code)" }
+      "files": [
+        "src/motion/library/reel/behind-words/ShortcutRain.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: keyboard shortcuts falling behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
     },
     {
       "id": "behind-the-bill",
-      "files": ["src/motion/library/reel/behind-words/TheBill.tsx"],
-      "credit": { "inspiredBy": "Reel FX words behind the speaker: the bill printing out (claude-reel-effects family, idea only, no code)" }
+      "files": [
+        "src/motion/library/reel/behind-words/TheBill.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: the bill printing out (claude-reel-effects family, idea only, no code)"
+      }
     },
     {
       "id": "behind-noise-wall",
-      "files": ["src/motion/library/reel/behind-words/NoiseWall.tsx"],
+      "files": [
+        "src/motion/library/reel/behind-words/NoiseWall.tsx"
+      ],
       "credit": {
         "inspiredBy": "Reel FX words behind the speaker: a noise wall of words (claude-reel-effects family, idea only, no code); seeded lit tiles after backgrounds/WordBackdrop"
       }
@@ -59,7 +87,9 @@
     "src/motion/library/reel/behind-words/shared.ts",
     "src/motion/library/reel/behind-words.ts"
   ],
-  "tests": ["tests/reel-behind-words.test.ts"],
+  "tests": [
+    "tests/reel-behind-words.test.ts"
+  ],
   "previews": [
     "docs/library/previews/behind-huge-strike.jpg",
     "docs/library/previews/behind-crayon-write.jpg",
@@ -88,10 +118,14 @@
     "behind-crayon-write is coloured in by horizontal passes per letter, not true stroke order: no single-line font with Cyrillic is loaded, so real pen paths per glyph are out of reach.",
     "behind-led-sign draws a condensed face through a round dot mask, so dots at glyph edges are partial (not a true 5x7 matrix); it works for any script.",
     "behind-shortcut-rain relies on Inter (with a system-ui fallback) for the ⌘ ⇧ ⌥ glyphs; on a renderer without them the fallback face draws them.",
-    "behind-the-bill on this clip: with `side: \"right\"` the head covers the labels and only the amounts and total read; the numbers in defaults are illustrative and need the plan's `source`.",
     "behind-headline-wall and behind-noise-wall bleed off the frame by design (`intendedOverflow` on their rows and words); their `overlayBox` is the readable core (the safe width, or the final word), not the whole wall. Row and noise text sizes come from `rowHeight` and seeded sizes, not the fitting helpers (texture, not reading text).",
-    "Matte dropouts: when two or three `fx:showcase` renders ran at once, the subject plate lost its matte on some frames (the head vanished behind the overlay: about 10 of 70 frames on behind-headline-wall, 1 of 72 on behind-huge-strike). The same block rendered alone had none. The jpgs here are from clean frames; headline-wall, shortcut-rain and noise-wall were re-rendered alone. The mp4s of the other blocks may still have a dropped frame; re-render them one at a time before judging motion.",
-    "Two requested beats are not values of BeatKindSchema: `emphasis` (crayon-write, pastel-word) is mapped to `claim`, and `example` (headline-wall) to `proof`."
+    "Two requested beats are not values of BeatKindSchema: `emphasis` (crayon-write, pastel-word) is mapped to `claim`, and `example` (headline-wall) to `proof`.",
+    "behind-the-bill showcase uses `labels: false` (amounts and a red total) at paperWidth 180 inside the safe width; the speaker leans right later in the clip and the ear then covers the first digit of the amounts (still 3). Numbers in defaults are illustrative and need the plan's `source`.",
+    "behind-shortcut-rain `spread` keeps every combo clear of the head, but inside the safe width the room beside a close-up head is ~150 px, so the caps shrink to about 80 px (40 px at half size).",
+    "behind-pastel-word: pastel fills cannot reach 3:1 luminance against a pale wall (pink on pale blue blinds is about 1.2:1); separation comes from the warm hue, a thin deep edge (`edge`) and the soft shade, which read clearly in the showcase but do not meet the critique's 3:1 number.",
+    "behind-crayon-write now fills each letter over 12 frames, 8 apart; the 6 fps strip shows the fill in progress on 2 frames (the critique asked for 3) because a two-letter word is written in under a second.",
+    "behind-red-collage: scraps are about 260 px on the showcase (widthShare stays at the safe width 0.74; the spread mode now gives the letters 0.8 of the fitted size instead of 0.62); the inner edge of each scrap still tucks behind the cheeks.",
+    "Matte dropouts are a renderer issue (see requests): renders here ran one at a time."
   ],
   "requests": [
     {
@@ -129,6 +163,11 @@
       "file": "credits/",
       "change": "a credits entry for the claude-reel-effects skill pack (ideas only, PolyForm Shield, no code) covering the nine behind-words blocks, with the per-block inspiredBy lines above",
       "why": "no credits file names the pack yet"
+    },
+    {
+      "file": ".agents/skills/reel-editing/references (fx:grammar --write-doc)",
+      "change": "regenerate the grammar and effects catalogue: the descriptions of behind-shortcut-rain, behind-the-bill and behind-phone-fan changed",
+      "why": "tests/fx-grammar.test.ts compares the generated doc with the data"
     }
   ],
   "integrator": [

@@ -104,8 +104,22 @@ const own = (id: string, overlay: LibraryOverlay): LibraryOverlay => ({
   avoidWith: overlay.avoidWith?.filter((other) => other !== id),
 });
 
-const ORBIT_SHOWCASE = [...SAMPLE_ITEMS, { label: "Notes", icon: "book" as const, color: "#22b8cf" }];
-const orbitShow = { tileWidth: 140, items: ORBIT_SHOWCASE };
+/** On the close-up stock clip the head leaves ~150 px of safe width each side: showcases use the frame's width. */
+const orbitShow = { tileWidth: 180, radius: 1, items: SAMPLE_ITEMS.slice(0, 5), bounds: "frame" };
+const carouselShow = { chosen: 4 };
+const fanShow = { bounds: "frame" };
+const lineupShow = { cardWidth: 140, bounds: "frame" };
+/** Dated iOS screenshots of the fx-showcase project (git-ignored reference-ui assets), as the plan's real screens. */
+const REEL_UI = "projects/fx-showcase/assets/reference-ui/reel-ui";
+const phoneShow = {
+  screens: [
+    { tint: "#f2f2f7", src: `${REEL_UI}/ios-toggles-2026-12-05.png` },
+    { tint: "#ffffff", src: `${REEL_UI}/imessage-2026-12-05.png` },
+    { tint: "#9db4c8", src: `${REEL_UI}/ios-widgets-2026-12-05.png` },
+  ],
+  phoneWidth: 230,
+  bounds: "frame",
+};
 
 export const items: LibraryItem[] = [
   defineItem({
@@ -177,7 +191,8 @@ export const items: LibraryItem[] = [
         intensity: [3, 5],
         class: "major",
         box: behindCarouselBox(behindCarouselDefaults),
-        frames: behindCarouselFrames(behindCarouselDefaults),
+        props: carouselShow,
+        frames: behindCarouselFrames(behindCarouselSchema.parse(carouselShow)),
       }),
     ),
     overlayBox: behindCarouselBox,
@@ -219,7 +234,8 @@ export const items: LibraryItem[] = [
         class: "major",
         ticks: "ticks",
         box: behindFanBuildBox(behindFanBuildDefaults),
-        frames: behindFanBuildFrames(behindFanBuildDefaults),
+        props: fanShow,
+        frames: behindFanBuildFrames(behindFanBuildSchema.parse(fanShow)),
       }),
     ),
     overlayBox: behindFanBuildBox,
@@ -271,7 +287,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "Phones fan out behind the speaker",
     description:
-      "Three to five generic phone frames (plain bodies, blank tinted screens, no real device's features) rise from behind the speaker's head and fan out around it, the centre one first. For an app or product that lives on phones, or 'on every device'; real screens of the product go in front with a ui block.",
+      "Three to five generic phone frames (plain bodies, no real device's features) rise from behind the speaker's head and fan out around it, the centre one first; each screen is a tint or the product's real, dated screenshot (`screens[].src`). For an app or product that lives on phones, or 'on every device'.",
     tags: [
       "phones",
       "devices",
@@ -301,7 +317,8 @@ export const items: LibraryItem[] = [
         intensity: [3, 5],
         class: "major",
         box: behindPhoneFanBox(behindPhoneFanDefaults),
-        frames: behindPhoneFanFrames(behindPhoneFanDefaults),
+        props: phoneShow,
+        frames: behindPhoneFanFrames(behindPhoneFanSchema.parse(phoneShow)),
       }),
     ),
     overlayBox: behindPhoneFanBox,
@@ -343,7 +360,8 @@ export const items: LibraryItem[] = [
         class: "major",
         ticks: "ticks",
         box: behindLineupBox(behindLineupDefaults),
-        frames: behindLineupFrames(behindLineupDefaults),
+        props: lineupShow,
+        frames: behindLineupFrames(behindLineupSchema.parse(lineupShow)),
       }),
     ),
     overlayBox: behindLineupBox,

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img } from "remotion";
+import { AbsoluteFill, Img, staticFile } from "remotion";
 import {
   BookOpen,
   Briefcase,
@@ -28,6 +28,7 @@ import {
 } from "lucide-static";
 import { primaryFont } from "../../../../lib/fonts";
 import { useFittedLinesFontSize } from "../../../text";
+import { intendedOverflow } from "../../overflow";
 import { Speaker } from "../camera/CameraPreview";
 import { TONES, type ArrayItem, type IconKey } from "./array-plan";
 
@@ -66,6 +67,9 @@ export const iconSrc = (icon: IconKey, ink: string): string | null => {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg.trim())}`;
 };
 
+/** An item image's URL: a data: or http(s) URL as given, a public/ path through staticFile. */
+export const imageSrc = (src: string): string => (/^(?:data:|https?:)/.test(src) ? src : staticFile(src.replace(/^\/+/, "")));
+
 /** One label size for every tile of an array (the smallest fit), capped and floored so it reads at half size. */
 export const useTileLabelSize = (labels: readonly string[], tileWidth: number, max: number): number | null => {
   const fitted = useFittedLinesFontSize({
@@ -99,6 +103,8 @@ export const Tile: React.FC<{
   dim?: number;
   /** Height as a multiple of the width (1.12 a square-ish tile, 2 a tall card). */
   aspect?: number;
+  /** The tile reaches past the safe zone by design (an array with `bounds: "frame"`, or a strip's edge). */
+  overflow?: boolean;
 }> = ({
   item,
   x,
@@ -114,6 +120,7 @@ export const Tile: React.FC<{
   accent,
   dim = 0,
   aspect = 1.12,
+  overflow = false,
 }) => {
   const t = TONES[tone];
   const h = w * aspect;
@@ -130,6 +137,7 @@ export const Tile: React.FC<{
         height: tall ? h - labelSize * 1.6 - w * 0.3 : field,
         borderRadius: field * 0.24,
         background: `linear-gradient(160deg, ${item.color}, ${item.color}bb)`,
+        overflow: "hidden",
         display: "flex",
         alignItems: tall ? "flex-start" : "center",
         justifyContent: "center",
@@ -137,7 +145,11 @@ export const Tile: React.FC<{
         boxSizing: "border-box",
       }}
     >
-      {src ? <Img src={src} style={{ width: field * 0.56, height: field * 0.56 }} /> : null}
+      {item.src ? (
+        <Img src={imageSrc(item.src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+      ) : src ? (
+        <Img src={src} style={{ width: field * 0.56, height: field * 0.56 }} />
+      ) : null}
     </div>
   );
   const label = (
@@ -157,6 +169,7 @@ export const Tile: React.FC<{
   );
   return (
     <div
+      {...intendedOverflow(overflow, "array item past the safe zone by design (bounds frame or a strip's edge)")}
       style={{
         position: "absolute",
         left: x - w / 2,

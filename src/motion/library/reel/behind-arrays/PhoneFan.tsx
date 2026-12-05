@@ -1,20 +1,36 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
-import { arcPoses, boxOfRects, floatOffset, headOf, staggerStarts, timingSchema } from "./array-plan";
-import { BehindStage } from "./Tile";
+import {
+  arcPoses,
+  boundsOf,
+  boundsSchema,
+  boxOfRects,
+  floatOffset,
+  headOf,
+  pastSafe,
+  staggerStarts,
+  timingSchema,
+} from "./array-plan";
+import { BehindStage, imageSrc } from "./Tile";
+import { intendedOverflow } from "../../overflow";
 
 /**
  * `behind-phone-fan`: three to five generic phone frames (a plain rounded body with an even bezel and a blank tinted
  * screen; no notch, island or buttons of any real model) rise as a stack from behind the speaker's head and fan out
  * around it, outer phones last, each settling (`settle`) on its own frame. For a product that lives on phones, an
- * app's screens or "on every device". Put real screens in with a ui block in front only when they are the product's.
+ * app's screens or "on every device". A screen is a tint, or `{ tint, src }` with `src` the product's real, dated
+ * screenshot (a public/ path, drawn through staticFile, covering the screen from its top); never a made-up screen.
  */
 export const behindPhoneFanSchema = z.object({
-  /** Screen tints, one per phone (3–5). */
-  screens: z.array(z.string()).min(3).max(5).default(["#4f8cff", "#a46bff", "#ff7a59", "#2fbf71", "#ffb020"]),
+  /** One screen per phone (3–5): a tint, or a tint with a real screenshot (`src`) drawn over it. */
+  screens: z
+    .array(z.union([z.string(), z.object({ tint: z.string().default("#1d1e22"), src: z.string().min(1).optional() })]))
+    .min(3)
+    .max(5)
+    .default(["#4f8cff", "#a46bff", "#ff7a59", "#2fbf71", "#ffb020"]),
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(700),
   faceWidth: z.number().min(120).max(1080).default(460),
@@ -25,6 +41,10 @@ export const behindPhoneFanSchema = z.object({
   spread: z.number().min(30).max(160).default(110),
   turn: z.number().min(0).max(1).default(0.35),
   body: z.string().default("#16171b"),
+  /** Height of the fan's arc as a share of its width (less lays the phones beside a head with no room above it). */
+  squash: z.number().min(0.3).max(1).default(1),
+  /** Keep the phones in the safe zone, or let them use the frame's width on a close-up (array-plan `boundsSchema`). */
+  bounds: boundsSchema,
   /** Frames a phone takes to rise and fan to its place. */
   inFrames: timingSchema.inFrames.default(16),
   gapFrames: timingSchema.gapFrames.default(4),
@@ -69,6 +89,8 @@ const rest = (p: BehindPhoneFanProps) => {
       turn: p.turn,
       w: p.phoneWidth,
       h: p.phoneWidth * ASPECT,
+      squash: p.squash,
+      bounds: boundsOf(p.bounds),
     }),
   };
 };
@@ -117,15 +139,18 @@ const Phone: React.FC<{
   y: number;
   w: number;
   tint: string;
+  src?: string;
   body: string;
   rotate: number;
   scale: number;
   opacity: number;
-}> = ({ x, y, w, tint, body, rotate, scale, opacity }) => {
+  overflow: boolean;
+}> = ({ x, y, w, tint, src, body, rotate, scale, opacity, overflow }) => {
   const h = w * ASPECT;
   const bezel = w * 0.045;
   return (
     <div
+      {...intendedOverflow(overflow, "phone past the safe zone by design (bounds frame)")}
       style={{
         position: "absolute",
         left: x - w / 2,
@@ -146,16 +171,22 @@ const Phone: React.FC<{
           width: "100%",
           height: "100%",
           borderRadius: w * 0.12,
-          background: `linear-gradient(165deg, ${tint} 0%, ${tint}cc 55%, ${tint}88 100%)`,
+          background: src ? tint : `linear-gradient(165deg, ${tint} 0%, ${tint}cc 55%, ${tint}88 100%)`,
           overflow: "hidden",
           position: "relative",
         }}
       >
+        {src ? (
+          <Img
+            src={imageSrc(src)}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }}
+          />
+        ) : null}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(120deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 38%)",
+            background: `linear-gradient(120deg, rgba(255,255,255,${src ? 0.12 : 0.22}) 0%, rgba(255,255,255,0) 38%)`,
           }}
         />
       </div>
@@ -174,17 +205,21 @@ export const BehindPhoneFan: React.FC<BehindPhoneFanProps> = (p) => {
     <BehindStage ground={p.ground} anchorX={p.anchorX} anchorY={p.anchorY} faceWidth={p.faceWidth}>
       {drawOrder.map((index) => {
         const phone = phones[index]!;
+        const screen = p.screens[index]!;
+        const h = p.phoneWidth * ASPECT;
         return phone.opacity <= 0.001 ? null : (
           <Phone
             key={index}
             x={phone.x * unit}
             y={phone.y * unit}
             w={p.phoneWidth * unit}
-            tint={p.screens[index]!}
+            tint={typeof screen === "string" ? screen : screen.tint}
+            src={typeof screen === "string" ? undefined : screen.src}
             body={p.body}
             rotate={phone.rotate}
             scale={phone.scale}
             opacity={phone.opacity}
+            overflow={pastSafe(phone.x, phone.y, p.phoneWidth * phone.scale, h * phone.scale)}
           />
         );
       })}

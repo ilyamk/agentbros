@@ -20,8 +20,8 @@ export const crayonWriteSchema = z.object({
   /** Share of the frame width the word takes. */
   widthShare: z.number().min(0.3).max(SAFE_WIDTH_SHARE).default(0.64),
   /** Frames one letter takes to fill, and frames between two letters starting. */
-  letterFrames: z.number().int().min(2).max(20).default(5),
-  letterStep: z.number().int().min(1).max(12).default(3),
+  letterFrames: z.number().int().min(2).max(20).default(12),
+  letterStep: z.number().int().min(1).max(12).default(8),
   /** Crayon passes per letter, top to bottom. */
   passes: z.number().int().min(1).max(5).default(3),
   /** Brush underline after the last letter, and the frames it takes. */
@@ -30,7 +30,7 @@ export const crayonWriteSchema = z.object({
   /** How rough the crayon edge is, 0 (clean) to 2. */
   roughness: z.number().min(0).max(2).default(1),
   /** Wax gaps in the fill, 0 (solid) to 1. */
-  grain: z.number().min(0).max(1).default(0.55),
+  grain: z.number().min(0).max(1).default(0.75),
   /** Seed of the crayon texture (feTurbulence seed). */
   seed: z.number().int().min(0).max(9999).default(7),
   /** A soft dark halo, 0–1, so a light crayon reads on a bright wall. */

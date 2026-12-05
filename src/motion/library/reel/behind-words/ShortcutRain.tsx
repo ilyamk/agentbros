@@ -4,7 +4,18 @@ import { z } from "zod";
 import { primaryFont } from "../../../../lib/fonts";
 import { intentCurves, progress } from "../../../timing";
 import type { Cue } from "../../types";
-import { anchorShape, centredBox, centreY, envelopeShape, exitProgress, SAFE_WIDTH_SHARE } from "./shared";
+import {
+  anchorShape,
+  centredBox,
+  centreY,
+  envelopeShape,
+  exitProgress,
+  FRAME_H,
+  FRAME_W,
+  SAFE_PX,
+  SAFE_WIDTH_SHARE,
+  spreadShape,
+} from "./shared";
 
 /**
  * Keyboard-shortcut keycaps rain down behind the speaker and settle in two rows on a shelf at the shoulders: each
@@ -23,6 +34,12 @@ export const shortcutRainSchema = z.object({
   fallFrames: z.number().int().min(4).max(30).default(11),
   step: z.number().int().min(1).max(12).default(4),
   seed: z.string().default("shortcuts"),
+  /**
+   * With `spread`, the combos pile in two columns beside the head instead of one shelf across it: each combo lies
+   * wholly left or wholly right of a middle gap of `spreadGap` times the shelf width, so the head never splits one.
+   * Keycaps shrink to fit the narrower side.
+   */
+  ...spreadShape,
   ...anchorShape({ anchorX: 540, anchorY: 860 }),
   ...envelopeShape({ inFrames: 2, holdFrames: 40, exitFrames: 6 }),
   /** Paints behind the caps in previews; an overlay sets "transparent" so the footage shows. */
@@ -32,16 +49,43 @@ export type ShortcutRainProps = z.infer<typeof shortcutRainSchema>;
 export const shortcutRainDefaults = shortcutRainSchema.parse({});
 
 const BOUNCE = 7;
-const rowsOf = (n: number) => (n > 3 ? 2 : 1);
-const shelfHeight = (p: ShortcutRainProps) => rowsOf(p.combos.length) * p.cap * 1.25;
+const keysOf = (combo: string) => combo.split(/\s+/).filter(Boolean);
+/** A combo's width in caps (each key one cap, a 0.1 cap gap between keys; a long key label is a little wider). */
+const capsWide = (combo: string) => {
+  const keys = keysOf(combo);
+  return keys.reduce((sum, key) => sum + ([...key].length > 1 ? 1.3 : 1), 0) + 0.1 * Math.max(0, keys.length - 1);
+};
+
+/**
+ * The spread layout's two columns (px at 1080 wide), held inside the safe width, and the keycap side that fits the
+ * widest combo in the narrower of them. Left combos are the even ranks of the seeded order, right ones the odd.
+ */
+const spreadColumns = (p: ShortcutRainProps) => {
+  const shelfW = p.widthShare * FRAME_W;
+  const half = (shelfW * p.spreadGap) / 2;
+  const left = { from: Math.max(SAFE_PX.left, p.anchorX - shelfW / 2), to: p.anchorX - half };
+  const right = { from: p.anchorX + half, to: Math.min(SAFE_PX.right, p.anchorX + shelfW / 2) };
+  const room = Math.max(1, Math.min(left.to - left.from, right.to - right.from));
+  const widest = Math.max(...p.combos.map(capsWide));
+  // A small margin either side of a combo so its tilt does not push it over the column's edge.
+  const cap = Math.min(p.cap, room / (widest + 0.25));
+  const perSide = Math.ceil(p.combos.length / 2);
+  return { left, right, cap, perSide };
+};
+/** Keycap side in px at 1080 wide: the prop, or what fits a column beside the head. */
+export const shortcutRainCap = (p: ShortcutRainProps): number => (p.spread ? spreadColumns(p).cap : p.cap);
+const rowsOf = (p: ShortcutRainProps) =>
+  p.spread ? Math.ceil(p.combos.length / 2) : p.combos.length > 3 ? 2 : 1;
+const shelfHeight = (p: ShortcutRainProps) => rowsOf(p) * shortcutRainCap(p) * 1.25;
 
 /**
  * Where each combo rests (centre, px at 1080 wide, on the 1080×1920 frame), its resting tilt, the spin it falls with,
  * and the frame it lands. Lanes are shuffled by the seed so the order of the fall does not read left to right.
  */
 export const shortcutRainPlan = (p: ShortcutRainProps) => {
+  if (p.spread) return spreadPlan(p);
   const n = p.combos.length;
-  const rows = rowsOf(n);
+  const rows = rowsOf(p);
   const perRow = Math.ceil(n / rows);
   const shelfW = p.widthShare * 1080;
   const shelfH = shelfHeight(p);
@@ -59,10 +103,46 @@ export const shortcutRainPlan = (p: ShortcutRainProps) => {
     const jitter = Math.round(random(`${p.seed}-t-${i}`) * (p.step - 1));
     return {
       combo,
-      keys: combo.split(/\s+/).filter(Boolean),
+      keys: keysOf(combo),
       x,
       y,
       tilt: (random(`${p.seed}-tilt-${i}`) * 2 - 1) * 9,
+      spin: (random(`${p.seed}-spin-${i}`) * 2 - 1) * 40,
+      start: p.inFrames + i * p.step + jitter,
+      land: p.inFrames + i * p.step + jitter + p.fallFrames,
+    };
+  });
+};
+
+/**
+ * The spread layout: combos alternate sides in a seeded order, each side piling up from the shelf's bottom one combo a
+ * row, each combo set against the outer side of its column (away from the head) with a seeded nudge, and a gentler
+ * tilt than the shelf's so its keys stay level enough to read.
+ */
+const spreadPlan = (p: ShortcutRainProps) => {
+  const { left, right, cap } = spreadColumns(p);
+  const shelfH = shelfHeight(p);
+  const bottom = centreY(p.anchorY, p.align, shelfH) + shelfH / 2;
+  const order = p.combos
+    .map((_, i) => i)
+    .sort((a, b) => random(`${p.seed}-lane-${a}`) - random(`${p.seed}-lane-${b}`) || a - b);
+  return p.combos.map((combo, i) => {
+    const rank = order.indexOf(i);
+    const side = rank % 2 === 0 ? left : right;
+    const row = Math.floor(rank / 2);
+    const w = capsWide(combo) * cap;
+    const slack = Math.max(0, side.to - side.from - w - cap * 0.25);
+    // Outer edge first: the left column's combos sit to the left, the right column's to the right.
+    const nudge = random(`${p.seed}-x-${i}`) * slack * 0.35;
+    const x = side === left ? side.from + cap * 0.12 + w / 2 + nudge : side.to - cap * 0.12 - w / 2 - nudge;
+    const y = bottom - cap * 0.6 - row * cap * 1.25;
+    const jitter = Math.round(random(`${p.seed}-t-${i}`) * (p.step - 1));
+    return {
+      combo,
+      keys: keysOf(combo),
+      x,
+      y,
+      tilt: (random(`${p.seed}-tilt-${i}`) * 2 - 1) * 5,
       spin: (random(`${p.seed}-spin-${i}`) * 2 - 1) * 40,
       start: p.inFrames + i * p.step + jitter,
       land: p.inFrames + i * p.step + jitter + p.fallFrames,
@@ -80,13 +160,14 @@ export const shortcutRainState = (
   frame: number,
   p: ShortcutRainProps,
 ): { combos: { dy: number; rotate: number; shown: boolean }[]; opacity: number } => {
+  const cap = shortcutRainCap(p);
   const combos = shortcutRainPlan(p).map((combo) => {
     const fall = progress(frame, combo.start, p.fallFrames, "quadIn");
     const after = frame - combo.land;
     // One bounce of a tenth of a cap, settled within BOUNCE frames.
-    const bounce = after > 0 && after < BOUNCE ? Math.sin((after / BOUNCE) * Math.PI) * p.cap * 0.12 : 0;
+    const bounce = after > 0 && after < BOUNCE ? Math.sin((after / BOUNCE) * Math.PI) * cap * 0.12 : 0;
     const settle = progress(frame, combo.land, BOUNCE, intentCurves.settle);
-    const drop = combo.y + p.cap * 1.5;
+    const drop = combo.y + cap * 1.5;
     return {
       dy: (fall - 1) * drop - bounce,
       rotate: combo.tilt + combo.spin * (1 - fall) + (fall >= 1 ? (combo.spin > 0 ? 4 : -4) * (1 - settle) : 0),
@@ -107,7 +188,11 @@ export const shortcutRainCues = (p: ShortcutRainProps): Cue[] => {
 
 export const shortcutRainBox = (p: ShortcutRainProps) => {
   const h = shelfHeight(p);
-  return centredBox(p.anchorX, centreY(p.anchorY, p.align, h), p.widthShare * 1080, h);
+  if (!p.spread) return centredBox(p.anchorX, centreY(p.anchorY, p.align, h), p.widthShare * 1080, h);
+  // The two columns' outer edges and the pile's height.
+  const { left, right } = spreadColumns(p);
+  const top = centreY(p.anchorY, p.align, h) - h / 2;
+  return { x: left.from / FRAME_W, y: top / FRAME_H, w: (right.to - left.from) / FRAME_W, h: h / FRAME_H };
 };
 
 const Keycap: React.FC<{ label: string; cap: number; tone: "light" | "dark" }> = ({ label, cap, tone }) => {
@@ -147,7 +232,7 @@ export const ShortcutRain: React.FC<ShortcutRainProps> = (p) => {
   const unit = width / 1080;
   const plan = shortcutRainPlan(p);
   const s = shortcutRainState(frame, p);
-  const cap = p.cap * unit;
+  const cap = shortcutRainCap(p) * unit;
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
       <AbsoluteFill style={{ opacity: s.opacity }}>

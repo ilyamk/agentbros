@@ -29,9 +29,16 @@ export const theBillSchema = z.object({
   total: z.string().max(14).default("$77.98"),
   paper: z.string().default("#f7f4ec"),
   ink: z.string().default("#24221e"),
+  /** Ink of the total, the line the eye should land on. */
+  totalColor: z.string().default("#e5342b"),
+  /**
+   * Print the line labels. Off, the strip shows amounts only (right-aligned) and the total: a narrow receipt that fits
+   * the room beside a close-up head, with numbers big enough to read.
+   */
+  labels: z.boolean().default(true),
   /** Width of the strip in px at 1080 wide, and the height of one printed line. */
-  paperWidth: z.number().min(260).max(800).default(430),
-  rowHeight: z.number().min(30).max(90).default(52),
+  paperWidth: z.number().min(160).max(800).default(430),
+  rowHeight: z.number().min(30).max(100).default(52),
   /** Where the strip stands against the anchor: centred on it, or beside the head on the left or right. */
   side: z.enum(["center", "left", "right"]).default("right"),
   /** Frames between two lines feeding out, and frames one feed takes. */
@@ -106,13 +113,23 @@ export const TheBill: React.FC<TheBillProps> = (p) => {
   const paperW = p.paperWidth * unit;
   const rowH = p.rowHeight * unit;
   const inner = paperW * 0.86;
-  const longest = [...p.lines.map((line) => `${line.label}  ${line.amount}`), `${p.totalLabel}  ${p.total}`].reduce(
-    (a, b) => (b.length > a.length ? b : a),
-    "",
-  );
+  const longest = [
+    ...p.lines.map((line) => (p.labels ? `${line.label}  ${line.amount}` : line.amount)),
+    // The total prints 12% larger: fit it as if a little longer.
+    p.labels ? `${p.totalLabel}  ${p.total}` : `${p.total}0`,
+  ].reduce((a, b) => (b.length > a.length ? b : a), "");
   const fitted = useFittedFontSize({ text: longest.toUpperCase(), withinWidth: inner, fontFamily: primaryFont, fontWeight: 600 });
-  if (fitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
-  const font = Math.min(fitted, rowH * 0.5);
+  const titleFitted = useFittedFontSize({
+    text: p.title.toUpperCase(),
+    withinWidth: inner,
+    fontFamily: primaryFont,
+    fontWeight: 800,
+    letterSpacing: "0.2em",
+  });
+  if (fitted === null || titleFitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
+  // Amounts alone are the reading text: they take more of the row than a label line does.
+  const font = Math.min(fitted, rowH * (p.labels ? 0.5 : 0.62));
+  const titleFont = Math.min(font * 1.1, titleFitted);
   const totalH = paperHeight(p) * unit;
   const slot = (centreY(p.anchorY, p.align, totalH / unit) * unit + totalH / 2);
   const x = theBillX(p) * unit;
@@ -124,13 +141,14 @@ export const TheBill: React.FC<TheBillProps> = (p) => {
         height: rowH,
         display: "flex",
         alignItems: "center",
-        justifyContent: "space-between",
-        fontWeight: bold ? 800 : 500,
+        justifyContent: p.labels ? "space-between" : "flex-end",
+        fontWeight: bold ? 800 : p.labels ? 500 : 600,
         fontSize: bold ? font * 1.12 : font,
+        color: bold ? p.totalColor : undefined,
         visibility: visible ? "visible" : "hidden",
       }}
     >
-      <span>{label.toUpperCase()}</span>
+      {p.labels ? <span>{label.toUpperCase()}</span> : null}
       <span>{amount}</span>
     </div>
   );
@@ -179,7 +197,7 @@ export const TheBill: React.FC<TheBillProps> = (p) => {
               alignItems: "flex-end",
               justifyContent: "center",
               fontWeight: 800,
-              fontSize: font * 1.1,
+              fontSize: titleFont,
               letterSpacing: "0.2em",
             }}
           >

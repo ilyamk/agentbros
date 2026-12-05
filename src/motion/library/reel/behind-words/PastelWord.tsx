@@ -25,10 +25,18 @@ import {
  */
 export const pastelWordSchema = z.object({
   text: z.string().min(1).max(16).default("gently"),
-  /** Pastel fills, cycled over the letters. */
-  colors: z.array(z.string()).min(1).max(6).default(["#f6b9c9", "#b9dcf3", "#cdeab5", "#f8dfa3", "#d9c8f2"]),
-  /** Pale rim around each letter. */
-  rim: z.string().default("#fffaf4"),
+  /**
+   * Pastel fills, cycled over the letters: warm pink, peach and lilac, which stay apart from the cool pale walls (blue
+   * blinds, white offices) a talking head usually stands against. Pastels cannot out-contrast a pale wall by luminance,
+   * so the edge below and the shade carry the separation.
+   */
+  colors: z.array(z.string()).min(1).max(6).default(["#f59fbd", "#ffb88c", "#b99af0"]),
+  /** Warm rim around each letter. */
+  rim: z.string().default("#f3e6da"),
+  /** A thin deeper line outside the rim, so the letter's outline reads on a pale wall. */
+  edge: z.string().default("#6a4a63"),
+  /** A soft dark shadow under the word, 0–1. */
+  shade: z.number().min(0).max(1).default(0.35),
   widthShare: z.number().min(0.3).max(SAFE_WIDTH_SHARE).default(0.66),
   /** Frames each letter takes to grow in, and frames between letters. */
   letterFrames: z.number().int().min(3).max(24).default(10),
@@ -122,7 +130,13 @@ export const PastelWord: React.FC<PastelWordProps> = (p) => {
           lineHeight: 1,
           letterSpacing: p.spread ? 0 : "0.02em",
           whiteSpace: "pre",
-          filter: `drop-shadow(0 ${size * 0.04}px ${size * 0.07}px rgba(40,30,60,0.28))`,
+          // A tight deep outline first (the letter's edge on a pale wall), then the soft shadow.
+          filter: [
+            `drop-shadow(0 0 ${Math.max(1.5, size * 0.012)}px ${p.edge})`,
+            p.shade > 0 ? `drop-shadow(0 ${size * 0.03}px ${size * 0.07}px rgba(30,20,40,${(0.9 * p.shade).toFixed(3)}))` : "",
+          ]
+            .filter(Boolean)
+            .join(" "),
         }}
       >
         {glyphs.map((glyph, i) => {

@@ -50,6 +50,7 @@ import {
   headlineWallState,
 } from "../src/motion/library/reel/behind-words/HeadlineWall";
 import {
+  shortcutRainCap,
   shortcutRainCues,
   shortcutRainFrames,
   shortcutRainHit,
@@ -234,6 +235,31 @@ test("behind-shortcut-rain: caps start above the frame, land on seeded frames, s
   assert.deepEqual(shortcutRainPlan(p), shortcutRainPlan(p));
   assert.equal(shortcutRainState(shortcutRainFrames(p), p).opacity, 0);
   deterministic(shortcutRainState, p, shortcutRainFrames(p));
+});
+
+test("behind-shortcut-rain spread: every combo lies wholly left or right of the head's gap, inside the safe width", () => {
+  const p = shortcutRainSchema.parse({
+    combos: ["⌘ C", "⌘ V", "⌘ Z", "⌘ K", "⇧ ⌘ P"],
+    spread: true,
+    spreadGap: 0.5,
+    anchorX: 500,
+  });
+  const cap = shortcutRainCap(p);
+  assert.ok(cap < p.cap, "caps shrink to the room beside the head");
+  const gap = (p.widthShare * 1080 * p.spreadGap) / 2;
+  const plan = shortcutRainPlan(p);
+  const sides = new Set<string>();
+  for (const combo of plan) {
+    const keys = combo.keys.length;
+    const half = ((keys + 0.1 * (keys - 1)) * cap) / 2;
+    const left = combo.x + half <= p.anchorX - gap + 1e-6;
+    const right = combo.x - half >= p.anchorX + gap - 1e-6;
+    assert.ok(left || right, `${combo.combo} clear of the gap`);
+    assert.ok(combo.x - half >= 140 - 1e-6 && combo.x + half <= 940 + 1e-6, `${combo.combo} inside the safe width`);
+    sides.add(left ? "left" : "right");
+  }
+  assert.equal(sides.size, 2, "both sides used");
+  assert.ok(shortcutRainState(shortcutRainHit(p), p).combos.every((combo) => combo.dy === 0));
 });
 
 test("behind-the-bill: nothing out at frame 0, feeds row by row, the whole strip out when the total prints", () => {
