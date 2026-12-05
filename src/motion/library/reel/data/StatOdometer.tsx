@@ -80,11 +80,14 @@ export const statOdometerCues = (p: StatOdometerProps): Cue[] => [
     : []),
 ];
 
+/** Opacity of a leading reel the value has not reached yet (a ghost zero). */
+const GHOST = 0.18;
+
 const integerColumns = (p: StatOdometerProps) => String(Math.floor(p.value)).length;
 /** Card height in output px: number line, label, chip row, padding. */
 const cardHeight = (p: StatOdometerProps) => {
   const w = p.widthShare * 1080;
-  return Math.round(w * 0.25 + 60 + 58 + (p.delta ? 76 : 0) + 24);
+  return Math.round(w * 0.25 + 60 + 64 + (p.delta ? 88 : 0) + 24);
 };
 
 export const statOdometerBox = (p: StatOdometerProps) =>
@@ -105,8 +108,9 @@ const Reels: React.FC<{ p: StatOdometerProps; value: number; speed: number; size
       {reels.map((reel, column) => {
         const fromRight = columns - 1 - column;
         const intPlace = fromRight - p.decimals;
-        // Leading columns keep their width (nothing re-centres) and show once the value reaches them.
-        const hidden = intPlace > 0 && value * scale < 10 ** fromRight - 0.5;
+        // Leading columns keep their width (nothing re-centres): until the value reaches them they show as ghost zeros,
+        // so the number fills the card from the first frame instead of a lone digit at its right.
+        const ghost = intPlace > 0 && value * scale < 10 ** fromRight - 0.5;
         const digit = Math.floor(reel) % 10;
         const offset = reel - Math.floor(reel);
         return (
@@ -118,7 +122,7 @@ const Reels: React.FC<{ p: StatOdometerProps; value: number; speed: number; size
                 width: "0.62em",
                 height,
                 overflow: "hidden",
-                opacity: hidden ? 0 : 1,
+                opacity: ghost ? GHOST : 1,
                 maskImage: "linear-gradient(transparent 0, black 16%, black 84%, transparent 100%)",
                 WebkitMaskImage: "linear-gradient(transparent 0, black 16%, black 84%, transparent 100%)",
               }}
@@ -140,7 +144,9 @@ const Reels: React.FC<{ p: StatOdometerProps; value: number; speed: number; size
               </span>
             </span>
             {intPlace > 0 && intPlace % 3 === 0 && p.separator ? (
-              <span style={{ display: "inline-block", width: "0.26em", textAlign: "center", opacity: hidden ? 0 : 1 }}>
+              <span
+                style={{ display: "inline-block", width: "0.26em", textAlign: "center", opacity: ghost ? GHOST : 1 }}
+              >
                 {p.separator}
               </span>
             ) : null}
@@ -177,7 +183,7 @@ export const StatOdometer: React.FC<StatOdometerProps> = (p) => {
     fontFamily: primaryFont,
     fontWeight: 600,
   });
-  const labelSize = Math.min(labelFit ?? 0, 38 * unit);
+  const labelSize = Math.min(labelFit ?? 0, 44 * unit);
   const chipColour = p.deltaTone === "up" ? p.accent : p.deltaTone === "down" ? "#FF7A6B" : p.muted;
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
@@ -192,7 +198,16 @@ export const StatOdometer: React.FC<StatOdometerProps> = (p) => {
           presence={s}
           padding={30}
         >
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", height: "100%" }}>
+          {/* Centred in the card (the chip keeps its place while hidden), so no empty band sits under the label. */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              height: "100%",
+            }}
+          >
             <div
               style={{
                 display: "flex",
@@ -236,7 +251,7 @@ export const StatOdometer: React.FC<StatOdometerProps> = (p) => {
                   borderRadius: 999,
                   fontFamily: primaryFont,
                   fontWeight: 800,
-                  fontSize: 34 * unit,
+                  fontSize: 0.04 * 1080 * unit,
                   fontVariantNumeric: "tabular-nums",
                   color: "#0E1014",
                   backgroundColor: chipColour,

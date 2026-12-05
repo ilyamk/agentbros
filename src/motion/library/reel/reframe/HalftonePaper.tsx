@@ -70,10 +70,20 @@ export const reHalftonePaperCues = (p: ReHalftonePaperProps): Cue[] => [
 export const reHalftonePaperPrintSchema = z.object({
   ...printTiming,
   /** Cell of the dot screen in px at 1080 wide, and its angle. */
-  dotSize: z.number().min(6).max(40).default(16),
+  dotSize: z.number().min(6).max(40).default(10),
   angle: z.number().min(-90).max(90).default(45),
   /** How hard the screen bites (overlay opacity). */
-  screen: z.number().min(0).max(1).default(0.55),
+  screen: z.number().min(0).max(1).default(0.35),
+  /**
+   * Keep the face in continuous tone: the dot screen is cut out of a soft oval around the face, so the dots print the
+   * background and the clothes and skin never reads as a screen-door mesh. Needs the face anchor (faceX, faceY,
+   * faceWidth); with faceWidth 0 the screen covers the whole frame.
+   */
+  clearFace: z.boolean().default(true),
+  /** The face's centre as shares of the frame and its width in px; the fx compiler fills them from the `face` anchor. */
+  faceX: z.number().min(0).max(1).default(0.5),
+  faceY: z.number().min(0).max(1).default(0.3),
+  faceWidth: z.number().min(0).max(1080).default(0),
   /** The paper's colour (multiplied over the print) and the fibre grain's strength. */
   paper: z.string().default(REFRAME_PALETTE.cream),
   grain: z.number().min(0).max(0.6).default(0.28),
@@ -115,12 +125,36 @@ const PaperGrain: React.FC<{ id: string; strength: number }> = ({ id, strength }
   </svg>
 );
 
+/**
+ * The face's oval cut out of the dot screen, as a CSS mask in the screen element's own (rotated, side × side) space:
+ * clear inside the oval, a soft edge, full screen outside. Undefined when the face is unknown or the cut is off.
+ */
+export const halftoneFaceHole = (
+  p: Pick<ReHalftonePaperPrintProps, "clearFace" | "faceX" | "faceY" | "faceWidth" | "angle">,
+  width: number,
+  height: number,
+  side: number,
+): string | undefined => {
+  if (!p.clearFace || p.faceWidth <= 0) return undefined;
+  // The face in frame px, relative to the frame's centre, turned back by the screen's angle into its own space.
+  const fw = p.faceWidth * (width / 1080);
+  const dx = p.faceX * width - width / 2;
+  const dy = p.faceY * height - height / 2;
+  const r = (-p.angle * Math.PI) / 180;
+  const cx = side / 2 + dx * Math.cos(r) - dy * Math.sin(r);
+  const cy = side / 2 + dx * Math.sin(r) + dy * Math.cos(r);
+  // A circle a little wider than the face (hair and ears included); the mask's rotation does not change a circle.
+  const radius = fw * 0.75;
+  return `radial-gradient(circle ${fixed(radius)}px at ${fixed(cx)}px ${fixed(cy)}px, transparent 0%, transparent 72%, black 100%)`;
+};
+
 export const ReHalftonePaperPrint: React.FC<ReHalftonePaperPrintProps> = (p) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const state = reHalftonePaperPrintState(frame, p);
   const cell = p.dotSize * (width / 1080);
   const side = Math.hypot(width, height) + cell * 4;
+  const hole = halftoneFaceHole(p, width, height, side);
   return (
     <AbsoluteFill style={{ backgroundColor: p.ground }}>
       {/* Each layer blends straight onto the picture: no wrapper with opacity or a transform, which would isolate the
@@ -140,6 +174,7 @@ export const ReHalftonePaperPrint: React.FC<ReHalftonePaperPrintProps> = (p) => 
               transform: `rotate(${p.angle}deg) scale(${state.scale})`,
               mixBlendMode: "overlay",
               opacity: p.screen * state.opacity,
+              ...(hole ? { maskImage: hole, WebkitMaskImage: hole } : {}),
             }}
           />
           <AbsoluteFill style={{ backgroundColor: p.paper, mixBlendMode: "multiply", opacity: state.opacity }} />
@@ -166,6 +201,9 @@ export const ReHalftonePaperPreview: React.FC<ReHalftonePaperProps> = (p) => (
       <Sequence from={6} layout="none">
         <ReHalftonePaperPrint
           {...reHalftonePaperPrintDefaults}
+          faceX={0.5}
+          faceY={0.4}
+          faceWidth={0.42 * 1080}
           inFrames={p.inFrames}
           holdFrames={p.holdFrames}
           exitFrames={p.exitFrames}

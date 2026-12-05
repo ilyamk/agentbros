@@ -257,8 +257,16 @@ test("card drop: a frame-shaped card lands on its hero cue, rebounds once, and i
     const inset = CD.reCardDropAt(frame, p).inset;
     if (inset) assert.ok(Math.abs(inset.w - inset.h) < 1e-12, `frame ${frame}: frame-shaped`);
   }
-  // The lift empties the frame for a moment: the card is out of the top before it falls.
-  assert.ok(CD.reCardDropAt(p.liftFrames, p).inset!.y + p.shrink < 0.01);
+  // The lift takes the card out of the top, but a sliver stays in: the frame never shows the bare ground alone.
+  const top = CD.reCardDropAt(p.liftFrames, p).inset!;
+  assert.ok(top.y + top.h > 0.1 && top.y + top.h < 0.3, `card bottom at ${top.y + top.h}`);
+  for (let frame = 1; frame < land; frame += 1) {
+    const inset = CD.reCardDropAt(frame, p).inset!;
+    assert.ok(inset.y + inset.h > 0.1, `frame ${frame}: part of the card shows`);
+  }
+  // The fall blurs on its fast frames and the hold is sharp.
+  assert.ok(CD.cardDropBlur(land - 1, p) > 1, "blur on the hit");
+  assert.equal(CD.cardDropBlur(land + p.reboundFrames + 4, p), 0);
   const rest = CD.cardDropTilt(land + p.reboundFrames + 12, p);
   assert.ok(Math.abs(rest - p.tiltDeg) < 0.1, `rests at ${rest}`);
   assert.equal(CD.cardDropTilt(0, p), 0);
@@ -360,6 +368,23 @@ test("place in grid: frame-shaped cells inside the frame, the picture lands in i
       assert.equal(hero(block("re-place-in-grid-tiles"), tiles)[0]!.frame, Math.max(...lands));
     }
   }
+  // Tiles arrive one at a time (a 2×2 grid is a single ring), each sliding out of the picture's cell as it lands.
+  for (const grid of [2, 3] as const)
+    for (let cell = 0; cell < grid * grid; cell += 1) {
+      const tiles = PG.rePlaceInGridTilesSchema.parse({ grid, cell });
+      const lands = PG.tileLandFrames(tiles).filter((frame) => frame >= 0);
+      assert.equal(new Set(lands).size, lands.length, `${grid}/${cell}: one tile per frame`);
+    }
+  {
+    const tiles = PG.rePlaceInGridTilesDefaults;
+    const lands = PG.tileLandFrames(tiles);
+    const index = lands.findIndex((frame) => frame >= 0);
+    const mid = PG.rePlaceInGridTilesState(lands[index]! - 4, tiles).tiles[index]!;
+    const dir = PG.tileDirections(tiles)[index]!;
+    assert.ok(mid.dx * dir.x + mid.dy * dir.y < 0, "starts toward the picture's cell");
+    const landed = PG.rePlaceInGridTilesState(lands[index]!, tiles).tiles[index]!;
+    assert.ok(Math.abs(landed.dx) < 1e-9 && Math.abs(landed.dy) < 1e-9, "and lands in its own");
+  }
   const first = PG.rePlaceInGridTilesState(0, PG.rePlaceInGridTilesDefaults);
   assert.ok(first.tiles.every((tile) => tile.opacity === 0));
 });
@@ -415,6 +440,12 @@ test("halftone paper: a plain CSS grade (no url filter) that swaps in on its cue
   const t = HP.reHalftonePaperPrintDefaults;
   assert.equal(HP.reHalftonePaperPrintState(0, t).opacity, 0);
   assert.equal(HP.reHalftonePaperPrintState(t.inFrames, t).opacity, 1);
+  // The dots clear the face: a mask only with a known face, centred on it when the screen is not turned.
+  assert.equal(HP.halftoneFaceHole(t, 1080, 1920, 2400), undefined, "no face, no cut");
+  assert.equal(HP.halftoneFaceHole({ ...t, faceWidth: 400, clearFace: false }, 1080, 1920, 2400), undefined);
+  const hole = HP.halftoneFaceHole({ ...t, faceWidth: 400, faceX: 0.5, faceY: 0.5, angle: 0 }, 1080, 1920, 2400)!;
+  assert.match(hole, /circle 300px at 1200px 1200px/);
+  assert.deepEqual(print.overlay!.anchorProps, { x: "faceX", y: "faceY", scale: "faceWidth", unit: "share" });
 });
 
 test("states and cameras are deterministic", () => {

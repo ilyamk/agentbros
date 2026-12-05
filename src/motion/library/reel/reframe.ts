@@ -230,7 +230,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "B-roll panel in the other half",
     description:
-      "A B-roll panel slides into the half of the frame `re-broll-split` leaves free, its edge moving with the picture's, with a slow push on its content and a small navy label chip. Shows `media` (an image or a muted clip from public/); by default a sand placeholder with drifting stripes, no external media.",
+      "A B-roll panel slides into the half of the frame `re-broll-split` leaves free, its edge moving with the picture's, with a slow push on its content and an optional navy label chip. Shows `media` (an image or a muted clip from public/, such as a real screen capture); without it a sand placeholder with drifting stripes stands in, so a plan should always pass media.",
     tags: ["b-roll", "panel", "split screen", "placeholder", "media", "example", "product demo", "reel", "footage"],
     component: ReBrollSplitPanelPreview,
     schema: reBrollSplitPanelSchema,
@@ -248,7 +248,11 @@ export const items: LibraryItem[] = [
       beats: ["example", "explanation", "product-demo"],
       intensity: [2, 5],
       pairsWith: ["re-broll-split"],
-      showcase: { atSec: 2.0, durationSec: 2.8 },
+      showcase: {
+        props: { media: "projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-default-2026-12-05.png" },
+        atSec: 2.0,
+        durationSec: 2.8,
+      },
       layers: ["below-captions", "above-captions"],
       class: "major",
       yieldCaptions: "hide",
@@ -367,7 +371,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "Placeholder tiles fill the grid around the picture",
     description:
-      "Tinted placeholder tiles (sand, pale blue, slate, camel, with faint stripes and two caption bars) settle into every cell of the grid except the picture's, rippling outward from it, and leave just before the picture grows back. The drawing half of `re-place-in-grid`.",
+      "Tinted placeholder tiles (sand, pale blue, slate, camel, with faint stripes) settle into every cell of the grid except the picture's one at a time, clockwise and ring by ring outward from it, each sliding out of the picture's cell as it lands, and leave just before the picture grows back. The drawing half of `re-place-in-grid`.",
     tags: ["grid", "tiles", "placeholder", "ripple", "stagger", "comparison", "list", "reel", "footage"],
     component: RePlaceInGridTilesPreview,
     schema: rePlaceInGridTilesSchema,
@@ -399,7 +403,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "Magazine masthead behind the speaker's head",
     description:
-      'A huge invented masthead ("REEL", terracotta) drops in letter by letter across the top of the frame behind the speaker, so the head stands in front of it as on a magazine cover; pair with `re-cover-star-lines` for cover lines low beside the body. For a hook or a reveal about the speaker. Generic, no real magazine.',
+      'A huge invented masthead ("CREATOR", terracotta) drops in letter by letter across the top of the frame behind the speaker, so the head stands in front of it as on a magazine cover; pair with `re-cover-star-lines` for cover lines low beside the body. For a hook or a reveal about the speaker. Generic, no real magazine.',
     tags: ["magazine", "cover", "masthead", "behind", "title", "hook", "reveal", "reel", "footage"],
     component: ReCoverStarPreview,
     schema: reCoverStarSchema,
@@ -492,7 +496,7 @@ export const items: LibraryItem[] = [
     category: "scenes",
     title: "Dot screen and paper over the picture",
     description:
-      "A rotated dot screen in overlay, a warm cream paper and static fibre grain in multiply, and a soft edge burn lie evenly over the whole frame, so the graded picture of `re-halftone-paper` reads as a print on paper. A texture, not a card: no text, no box.",
+      "A fine rotated dot screen in overlay, a warm cream paper and static fibre grain in multiply, and a soft edge burn lie over the whole frame, so the graded picture of `re-halftone-paper` reads as a print on paper; the dots are cut out of a soft oval round the face (from the face anchor), so the skin stays continuous tone while the background and clothes print. A texture, not a card: no text, no box.",
     tags: ["halftone", "dots", "paper", "grain", "texture", "print", "contrast", "before after", "reel", "footage"],
     component: ReHalftonePaperPrintPreview,
     schema: reHalftonePaperPrintSchema,
@@ -503,16 +507,17 @@ export const items: LibraryItem[] = [
     inspiredBy: [IDEA("the speaker turned into a halftone print"), "src/motion/library/effects/HalftoneImage"],
     importPath: `${BASE}/HalftonePaper`,
     usage:
-      'Timeline overlay on layer below-captions with ground "transparent", anchor frame, over the same span as re-halftone-paper',
+      'Timeline overlay on layer below-captions with ground "transparent", anchor face (the dots clear the face), over the same span as re-halftone-paper',
     cues: reHalftonePaperPrintCues,
     overlay: {
       family: "reframe",
       beats: ["contrast", "before-after"],
       intensity: [2, 5],
       pairsWith: ["re-halftone-paper"],
-      showcase: { atSec: 2.0, durationSec: 2.8 },
+      showcase: { atSec: 2.0, durationSec: 2.8, anchor: "face" },
       layers: ["below-captions", "above-captions"],
       class: "finish",
+      anchorProps: { x: "faceX", y: "faceY", scale: "faceWidth", unit: "share" },
     },
   }),
 ];

@@ -21,6 +21,8 @@ import {
   glassGraphSchema,
   glassGraphState,
   glassGraphBox,
+  countedValue,
+  DRAW_START,
 } from "../src/motion/library/reel/data/GlassGraph";
 import {
   selectResizeBox,
@@ -30,6 +32,7 @@ import {
   selectResizeLand,
   selectResizeSchema,
   selectResizeState,
+  selectResizeFigure,
 } from "../src/motion/library/reel/data/SelectResize";
 import {
   countdownFlipCues,
@@ -38,6 +41,7 @@ import {
   countdownFlipHit,
   countdownFlipSchema,
   countdownFlipState,
+  FOLD_FRAMES,
   countdownSchedule,
 } from "../src/motion/library/reel/data/CountdownFlip";
 import {
@@ -152,6 +156,15 @@ test("data-glass-graph: draws on, lands on the hero cue, pulses only the point",
     assert.ok(box.y + box.h <= 1520 / 1920 && box.y >= 220 / 1920);
   }
   assert.deepEqual(glassGraphState(17, p), glassGraphState(17, p));
+  // The line is already moving in the card's first frames, and the value counts up with it to land exactly.
+  assert.ok(glassGraphState(DRAW_START + 3, p).draw > 0.15, "the line leaves its first point at once");
+  assert.equal(glassGraphState(0, p).count, 0);
+  assert.equal(glassGraphState(land, p).count, 1);
+  assert.equal(countedValue("2,480", 1), "2,480");
+  assert.equal(countedValue("2,480", 0), "0");
+  assert.equal(countedValue("2,480", 0.5), "1,240");
+  assert.equal(countedValue("$1.25K", 0.5), "$0.62K");
+  assert.equal(countedValue("n/a", 0.5), "n/a");
 });
 
 test("data-select-resize: grows from the start size to the final size on the hero cue", () => {
@@ -167,6 +180,12 @@ test("data-select-resize: grows from the start size to the final size on the her
   const end = selectResizeState(land, p);
   assert.ok(Math.abs(start.boxW / end.boxW - p.startScale) < 1e-9);
   assert.equal(end.swap, 1);
+  // The figure counts with the drag: from exactly the old value to exactly the new one through values in between.
+  assert.equal(first.figure, p.from);
+  assert.equal(end.figure, p.to);
+  const mid = selectResizeState(p.inFrames + p.lookFrames + Math.round(p.resizeFrames / 3), p).figure!;
+  assert.ok(mid !== p.from && mid !== p.to && /K$/.test(mid), `mid-drag ${mid}`);
+  assert.equal(selectResizeFigure({ from: "slow", to: "fast" }, 0.5), null, "text crossfades instead");
   assert.ok(selectResizeState(land - 3, p).boxW < end.boxW);
   stillFrom(
     (f) => selectResizeState(f, p),
@@ -198,7 +217,11 @@ test("data-countdown-flip: seeded per-digit schedules all lock on the hit", () =
   assert.ok(landed.every((c) => c.phase === 0));
   assert.notDeepEqual(countdownFlipState(hit - 12, p).columns, landed, "still flipping before the hit");
   stillFrom((f) => countdownFlipState(f, p).columns, hit, 20);
-  stillFrom((f) => countdownFlipState(f, p), hit + 6, 20);
+  stillFrom((f) => countdownFlipState(f, p), hit + Math.max(6, FOLD_FRAMES), 20);
+  // The blank flap folds away after the lock; the digits stay.
+  assert.deepEqual(countdownFlipState(hit, p).folds, [0, 0, 0]);
+  assert.deepEqual(countdownFlipState(hit + FOLD_FRAMES, p).folds, [1, 0, 0]);
+  assert.deepEqual(countdownFlipState(hit + FOLD_FRAMES, { ...p, blankZeros: false }).folds, [0, 0, 0]);
   // Seeded: the same seed gives the same schedule, another seed another one.
   assert.deepEqual(countdownSchedule(p), countdownSchedule({ ...p }));
   const other = ["a", "b", "c", "d", "e"].map((seed) => JSON.stringify(countdownSchedule({ ...p, seed })));

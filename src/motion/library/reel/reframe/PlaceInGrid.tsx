@@ -94,7 +94,7 @@ export const rePlaceInGridTilesSchema = z.object({
     .max(8)
     .default([REFRAME_PALETTE.sand, REFRAME_PALETTE.mist, REFRAME_PALETTE.slate, REFRAME_PALETTE.camel]),
   radius: z.number().min(0).max(60).default(22),
-  /** Frames between rings of tiles as they ripple outward from the picture's cell. */
+  /** Frames between tiles as they ripple outward from the picture's cell, clockwise within a ring. */
   staggerFrames: z.number().int().min(1).max(12).default(3),
   /** Frames after the block starts before the first ring of tiles, so the picture moves first. */
   delayFrames: z.number().int().min(0).max(30).default(6),
@@ -116,16 +116,64 @@ export const tileRings = (p: Pick<GridShape, "grid" | "cell">) => {
   );
 };
 
+/** Per tile: the unit direction from the picture's cell to it (in cell steps: column, row); zero for the picture's. */
+export const tileDirections = (p: Pick<GridShape, "grid" | "cell">) => {
+  const n = p.grid;
+  const home = Math.min(p.cell, n * n - 1);
+  return Array.from({ length: n * n }, (_, index) => {
+    const dx = (index % n) - (home % n);
+    const dy = Math.floor(index / n) - Math.floor(home / n);
+    const length = Math.hypot(dx, dy);
+    return length === 0 ? { x: 0, y: 0 } : { x: dx / length, y: dy / length };
+  });
+};
+
+/**
+ * Per tile: the order it lands in, ring by ring outward, clockwise within a ring starting from straight up of the
+ * picture's cell (so even a 2×2 grid, a single ring, arrives one tile at a time); -1 for the picture's cell.
+ */
+export const tileOrder = (p: Pick<GridShape, "grid" | "cell">) => {
+  const rings = tileRings(p);
+  const directions = tileDirections(p);
+  // Clockwise angle from up, on screen (y grows downward).
+  const angle = (index: number) => {
+    const d = directions[index]!;
+    const a = Math.atan2(d.x, -d.y);
+    return a < 0 ? a + 2 * Math.PI : a;
+  };
+  const sorted = rings
+    .map((ring, index) => ({ ring, index }))
+    .filter((tile) => tile.ring > 0)
+    .sort((a, b) => a.ring - b.ring || angle(a.index) - angle(b.index) || a.index - b.index);
+  const order = rings.map(() => -1);
+  sorted.forEach((tile, rank) => {
+    order[tile.index] = rank;
+  });
+  return order;
+};
+
 /** Per tile: the frame it lands; the picture's own cell gets -1 (no tile). */
 export const tileLandFrames = (p: RePlaceInGridTilesProps) =>
-  tileRings(p).map((ring) => (ring === 0 ? -1 : p.delayFrames + (ring - 1) * p.staggerFrames + p.tileFrames));
+  tileOrder(p).map((rank) => (rank < 0 ? -1 : p.delayFrames + rank * p.staggerFrames + p.tileFrames));
 
-/** Per tile: scale (settling into place) and opacity; the whole layer's exit fade. */
+/** How far a tile slides out from the picture's cell as it lands, as a share of the frame width (60 px at 1080). */
+const TILE_SLIDE = 60 / 1080;
+
+/** Per tile: scale and slide (settling into place, pushed out from the picture's cell) and opacity; the exit fade. */
 export const rePlaceInGridTilesState = (frame: number, p: RePlaceInGridTilesProps) => {
-  const tiles = tileLandFrames(p).map((land) => {
-    if (land < 0) return { scale: 0, opacity: 0 };
+  const directions = tileDirections(p);
+  const tiles = tileLandFrames(p).map((land, index) => {
+    if (land < 0) return { scale: 0, opacity: 0, dx: 0, dy: 0 };
     const t = progress(frame, land - p.tileFrames, p.tileFrames, intentCurves.settle);
-    return { scale: 0.82 + 0.18 * t, opacity: Math.min(1, progress(frame, land - p.tileFrames, 4, intentCurves.snap)) };
+    const d = directions[index]!;
+    const away = (1 - t) * TILE_SLIDE;
+    return {
+      scale: 0.82 + 0.18 * t,
+      opacity: Math.min(1, progress(frame, land - p.tileFrames, 4, intentCurves.snap)),
+      // Starts nearer the picture's cell and slides out into its own (shares of the frame width).
+      dx: -d.x * away,
+      dy: -d.y * away,
+    };
   });
   const end = rePlaceInGridTilesFrames(p);
   const fadeFrames = Math.min(8, p.holdFrames);
@@ -146,7 +194,7 @@ export const rePlaceInGridTilesBox = (p: RePlaceInGridTilesProps): Box => {
   return { x: first.x, y: first.y, w: last.x + last.w - first.x, h: last.y + last.h - first.y };
 };
 
-/** A placeholder tile: its tint as a soft vertical gradient, faint stripes and two caption bars near the bottom. */
+/** A placeholder tile: its tint as a soft vertical gradient with faint stripes. */
 const Tile: React.FC<{ box: Box; tint: string; radius: number; width: number; height: number; index: number }> = ({
   box,
   tint,
@@ -172,22 +220,7 @@ const Tile: React.FC<{ box: Box; tint: string; radius: number; width: number; he
         backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.12)), repeating-linear-gradient(${index % 2 ? 45 : 135}deg, rgba(255,255,255,0.10) 0 ${step * 0.3}px, transparent ${step * 0.3}px ${step}px)`,
         boxShadow: `0 ${0.012 * w}px ${0.06 * w}px rgba(0,0,0,0.12)`,
       }}
-    >
-      {[0.62, 0.4].map((share, bar) => (
-        <div
-          key={bar}
-          style={{
-            position: "absolute",
-            left: w * 0.1,
-            bottom: h * (0.07 + bar * 0.045),
-            width: w * share,
-            height: h * 0.022,
-            borderRadius: h,
-            backgroundColor: "rgba(242,234,219,0.55)",
-          }}
-        />
-      ))}
-    </div>
+    />
   );
 };
 
@@ -210,7 +243,7 @@ export const RePlaceInGridTiles: React.FC<RePlaceInGridTilesProps> = (p) => {
                 position: "absolute",
                 inset: 0,
                 opacity: tile.opacity,
-                transform: `scale(${tile.scale})`,
+                transform: `translate(${tile.dx * width}px, ${tile.dy * width}px) scale(${tile.scale})`,
                 transformOrigin: `${(box.x + box.w / 2) * 100}% ${(box.y + box.h / 2) * 100}%`,
               }}
             >

@@ -28,7 +28,7 @@ export const reSplitHeadlineSchema = z.object({
   /** The panel colour, painted around the card. */
   groundColor: z.string().default(REFRAME_PALETTE.navy),
   /** Zoom about the face inside the card, so the speaker fills the smaller window. */
-  pictureZoom: z.number().min(1).max(1.5).default(1.15),
+  pictureZoom: z.number().min(1).max(1.5).default(1.05),
   /** The face, as shares of the frame; the fx compiler fills it from the `face` anchor. */
   originX: Unit.default(0.5),
   originY: Unit.default(0.36),
@@ -90,7 +90,7 @@ export const reSplitHeadlineTitleSchema = z.object({
   /** Soft dark shadow behind the letters, for light ink straight on footage; 0 on the panel. */
   shadow: z.number().min(0).max(1).default(0),
   /** Frames after the block starts before the first line rises, so the card moves first. */
-  delayFrames: z.number().int().min(0).max(20).default(5),
+  delayFrames: z.number().int().min(0).max(20).default(7),
   inFrames: z.number().int().min(3).max(20).default(9),
   holdFrames: z.number().int().min(0).max(450).default(60),
   exitFrames: z.number().int().min(0).max(20).default(8),
@@ -148,7 +148,7 @@ export const ReSplitHeadlineTitle: React.FC<ReSplitHeadlineTitleProps> = (p) => 
   });
   const state = reSplitHeadlineTitleState(frame, p);
   if (fitted === null) return <AbsoluteFill style={{ backgroundColor: p.ground }} />;
-  const kickerSize = Math.round(width * 0.03);
+  const kickerSize = Math.round(width * 0.04);
   const kickerH = p.kicker ? kickerSize * 1.9 : 0;
   // Lines at 0.92 line height fill the band under the kicker.
   const size = Math.min(fitted, (bandH - kickerH) / (lines.length * 0.92));
