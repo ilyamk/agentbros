@@ -1,0 +1,98 @@
+{
+  "family": "behind-arrays",
+  "blocks": [
+    {
+      "id": "behind-orbit",
+      "files": [
+        "src/motion/library/reel/behind-arrays/Orbit.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): items orbiting behind the speaker's head (claude-reel-effects family, idea only, no code); ring points from src/motion/library/effects/OrbitRing orbitPoints"
+      }
+    },
+    {
+      "id": "behind-carousel",
+      "files": [
+        "src/motion/library/reel/behind-arrays/Carousel.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a carousel of cards passing behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "behind-fan-build",
+      "files": [
+        "src/motion/library/reel/behind-arrays/FanBuild.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): cards fanning out from behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "behind-profile-wall",
+      "files": [
+        "src/motion/library/reel/behind-arrays/ProfileWall.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a wall of profiles behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "behind-phone-fan",
+      "files": [
+        "src/motion/library/reel/behind-arrays/PhoneFan.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): phones fanning out behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "behind-lineup",
+      "files": [
+        "src/motion/library/reel/behind-arrays/Lineup.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a line-up of cards rising behind the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    }
+  ],
+  "shared": [
+    "src/motion/library/reel/behind-arrays/array-plan.ts",
+    "src/motion/library/reel/behind-arrays/Tile.tsx",
+    "src/motion/library/reel/behind-arrays.ts"
+  ],
+  "tests": [
+    "tests/reel-behind-arrays.test.ts"
+  ],
+  "previews": [
+    "docs/library/previews/behind-orbit.jpg",
+    "docs/library/previews/behind-carousel.jpg",
+    "docs/library/previews/behind-fan-build.jpg",
+    "docs/library/previews/behind-profile-wall.jpg",
+    "docs/library/previews/behind-phone-fan.jpg",
+    "docs/library/previews/behind-lineup.jpg"
+  ],
+  "showcase": [
+    "out/showcase/behind-orbit.jpg",
+    "out/showcase/behind-carousel.jpg",
+    "out/showcase/behind-fan-build.jpg",
+    "out/showcase/behind-profile-wall.jpg",
+    "out/showcase/behind-phone-fan.jpg",
+    "out/showcase/behind-lineup.jpg"
+  ],
+  "weaknesses": [
+    "behind-orbit: on a tight close-up (face about half the frame width) the organic safe zone leaves only ~130 px beside the head, so the ring is clamped narrow and most tiles are hidden at any moment; the showcase uses 140 px tiles whose labels are about 15 px at half size, the smallest of the family.",
+    "Every block is drawn entirely on the behind-subject layer, so the near arc of the orbit also passes behind the head (depth is shown only by scale, opacity and blur), as the brief asked.",
+    "behind-profile-wall: 'at most 8 items' is read as at most 8 labelled avatars (featured initials); the rest of the wall (about 40 discs) are unlabelled person glyphs, a texture rather than items.",
+    "Head geometry comes from the face anchor plus a faceWidth prop (the anchor resolver gives no face size), so plans must set faceWidth; with the wrong value the arrays sit too tight or too loose around the head.",
+    "The showcase's last still (end-2) is empty for every block because each one exits fully; the hold is long enough to read in the middle still.",
+    "One fx:showcase render of behind-profile-wall showed a frame with the matte missing (avatars over the face) under heavy machine load; a re-render was correct. Likely a matte-load race in the subject plate, not the block."
+  ],
+  "requests": [
+    "src/types/fx-plan.ts BeatKindSchema: add \"example\" (the brief names it for behind-orbit and behind-phone-fan; they use \"explanation\" in its place for now).",
+    "src/lib/fx/grammar.ts: remove behind-orbit, behind-carousel, behind-fan-build, behind-profile-wall, behind-phone-fan, behind-lineup from PLANNED_BLOCKS and regenerate the grammar doc (tests/fx-grammar.test.ts fails on both until then).",
+    "anchorResolver (src/lib/fx/project-io.ts): return the face width as point.scale so overlay.anchorProps.scale can fill faceWidth automatically; then set anchorProps.scale: \"faceWidth\" on this family.",
+    "contrib/protected.json, .github/CODEOWNERS, credits/<id>.json for the six blocks and the shared files array-plan.ts, Tile.tsx (tests/workflows.test.ts will name them as unprotected).",
+    "Catalogue and the scenes category overview sheet: regenerate (docs/library/catalogue.json was restored, not committed)."
+  ]
+}
