@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "26b2ccf590103df42647fd779e243ca6e9b8dcf936dd24ac4e8d28b906c82761",
+ "sourceHash": "2d53d7234bde57ec375974592f0d6fd6d2a009ce965aca4680f7419d0e11848d",
  "items": [
   {
    "id": "type-waveform-words",
@@ -31773,10 +31773,10 @@
    "id": "data-glass-graph",
    "category": "data",
    "title": "Glass graph card (or bento stat tiles)",
-   "description": "A dark frosted-glass card with a title, the headline value and a line or bar chart that draws on, its last point pulsing once it lands; `variant: \"bento\"` lays two or three small stat tiles in a grid that pop in one after another. For a number or a comparison beside the speaker; the plan gives every figure a source.",
+   "description": "A solid near-black card with a title, the headline value counting up as a gold line or bar chart draws on, its last point pulsing once it lands; `variant: \"bento\"` lays two or three small stat tiles in a grid that pop in one after another. For a number or a comparison beside the speaker; the plan gives every figure a source.",
    "tags": [
     "glass",
-    "frosted",
+    "dark card",
     "chart",
     "line chart",
     "bar chart",
@@ -31804,9 +31804,11 @@
     "BENTO_STAGGER",
     "glassGraphLand",
     "glassGraphFrames",
+    "DRAW_START",
     "glassGraphBox",
     "glassGraphState",
     "glassGraphCues",
+    "countedValue",
     "GlassGraph"
    ],
    "inspiredBy": [
@@ -31955,7 +31957,7 @@
       "maximum": 20
      },
      "accent": {
-      "default": "#7CF0B4",
+      "default": "#F2C14E",
       "type": "string"
      },
      "text": {
@@ -31967,7 +31969,7 @@
       "type": "string"
      },
      "tint": {
-      "default": "rgba(14,16,20,0.6)",
+      "default": "rgba(20,18,16,0.86)",
       "type": "string"
      },
      "ground": {
@@ -32038,10 +32040,10 @@
     "inFrames": 9,
     "holdFrames": 36,
     "exitFrames": 7,
-    "accent": "#7CF0B4",
+    "accent": "#F2C14E",
     "text": "#F5F6F2",
     "muted": "#A9AFB8",
-    "tint": "rgba(14,16,20,0.6)",
+    "tint": "rgba(20,18,16,0.86)",
     "ground": "#5b6a78"
    },
    "preview": {
@@ -32055,7 +32057,7 @@
    },
    "cues": [
     {
-     "frame": 6,
+     "frame": 2,
      "kind": "reveal",
      "sfx": "whoosh",
      "weight": "support"
@@ -32102,9 +32104,9 @@
     "yieldCaptions": "hide",
     "box": {
      "x": 0.15999999999999995,
-     "y": 0.5239583333333333,
+     "y": 0.5203125,
      "w": 0.68,
-     "h": 0.23333333333333334
+     "h": 0.240625
     }
    }
   },
@@ -32112,7 +32114,7 @@
    "id": "data-select-resize",
    "category": "data",
    "title": "Selection box resizes to a new value",
-   "description": "A value sits in a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags it larger while the value becomes the new one, a W×H readout ticking under it. For a before-and-after figure or a number made to matter; the plan gives both figures a source.",
+   "description": "A value sits in a dashed design-tool selection box with eight handles; a pointer grabs the corner and drags it larger while the value counts from the old figure to the new one with the drag, a W×H readout ticking under it. For a before-and-after figure or a number made to matter; the plan gives both figures a source.",
    "tags": [
     "selection",
     "resize",
@@ -32140,6 +32142,7 @@
     "selectResizeDefaults",
     "selectResizeLand",
     "selectResizeFrames",
+    "selectResizeFigure",
     "selectResizeState",
     "selectResizeCues",
     "selectResizeBox",
@@ -32349,7 +32352,7 @@
    "id": "data-countdown-flip",
    "category": "data",
    "title": "Split-flap countdown",
-   "description": "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit with a label pill under them. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
+   "description": "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit; a blank leading flap then folds away so the number re-centres, a label pill under it. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
    "tags": [
     "split flap",
     "flip",
@@ -32367,7 +32370,7 @@
     "square",
     "landscape"
    ],
-   "durationInFrames": 76,
+   "durationInFrames": 94,
    "importPath": "src/motion/library/reel/data/CountdownFlip",
    "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchored beside or below the face; the plan gives every figure a `source`",
    "exports": [
@@ -32376,6 +32379,7 @@
     "countdownFlipHit",
     "countdownFlipFrames",
     "countdownColumns",
+    "FOLD_FRAMES",
     "countdownSchedule",
     "countdownFlipState",
     "countdownFlipCues",
@@ -32446,7 +32450,7 @@
       "maximum": 20
      },
      "holdFrames": {
-      "default": 30,
+      "default": 48,
       "type": "integer",
       "minimum": 20,
       "maximum": 450
@@ -32466,7 +32470,7 @@
       "type": "string"
      },
      "accent": {
-      "default": "#FFC94A",
+      "default": "#F2C14E",
       "type": "string"
      },
      "text": {
@@ -32510,11 +32514,11 @@
     "anchorX": 540,
     "anchorY": 1240,
     "inFrames": 9,
-    "holdFrames": 30,
+    "holdFrames": 48,
     "exitFrames": 7,
     "flap": "#1A1C21",
     "digit": "#F4F3EE",
-    "accent": "#FFC94A",
+    "accent": "#F2C14E",
     "text": "#F5F6F2",
     "ground": "#5b6a78"
    },
@@ -32558,7 +32562,7 @@
       "label": "days to launch (example)"
      },
      "atSec": 1.5,
-     "durationSec": 2.533333333333333
+     "durationSec": 3.1333333333333333
     },
     "layers": [
      "below-captions",
@@ -32699,7 +32703,7 @@
       "maximum": 20
      },
      "accent": {
-      "default": "#FFD23F",
+      "default": "#F2C14E",
       "type": "string"
      },
      "text": {
@@ -32711,7 +32715,7 @@
       "type": "string"
      },
      "tint": {
-      "default": "rgba(14,16,20,0.6)",
+      "default": "rgba(20,18,16,0.86)",
       "type": "string"
      },
      "ground": {
@@ -32755,10 +32759,10 @@
     "inFrames": 9,
     "holdFrames": 34,
     "exitFrames": 7,
-    "accent": "#FFD23F",
+    "accent": "#F2C14E",
     "text": "#F5F6F2",
     "muted": "#A9AFB8",
-    "tint": "rgba(14,16,20,0.6)",
+    "tint": "rgba(20,18,16,0.86)",
     "ground": "#5b6a78"
    },
    "preview": {
@@ -32825,7 +32829,7 @@
    "id": "data-stat-odometer",
    "category": "data",
    "title": "Stat odometer on a glass card",
-   "description": "One big number rolls up on odometer reels in a dark frosted card, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
+   "description": "One big number rolls up on odometer reels in a solid dark card, its unreached digits waiting as ghost zeros so the number fills the card from the start, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
    "tags": [
     "odometer",
     "stat",
@@ -32954,7 +32958,7 @@
       "maximum": 20
      },
      "accent": {
-      "default": "#7CF0B4",
+      "default": "#F2C14E",
       "type": "string"
      },
      "text": {
@@ -32966,7 +32970,7 @@
       "type": "string"
      },
      "tint": {
-      "default": "rgba(14,16,20,0.6)",
+      "default": "rgba(20,18,16,0.86)",
       "type": "string"
      },
      "ground": {
@@ -33014,10 +33018,10 @@
     "inFrames": 9,
     "holdFrames": 36,
     "exitFrames": 7,
-    "accent": "#7CF0B4",
+    "accent": "#F2C14E",
     "text": "#F5F6F2",
     "muted": "#A9AFB8",
-    "tint": "rgba(14,16,20,0.6)",
+    "tint": "rgba(20,18,16,0.86)",
     "ground": "#5b6a78"
    },
    "preview": {
@@ -33080,9 +33084,9 @@
     "yieldCaptions": "hide",
     "box": {
      "x": 0.16999999999999996,
-     "y": 0.5479166666666667,
+     "y": 0.5432291666666667,
      "w": 0.66,
-     "h": 0.20625
+     "h": 0.215625
     }
    }
   },
@@ -38193,7 +38197,7 @@
       "type": "string"
      },
      "pictureZoom": {
-      "default": 1.15,
+      "default": 1.05,
       "type": "number",
       "minimum": 1,
       "maximum": 1.5
@@ -38250,7 +38254,7 @@
     "radius": 40,
     "shadow": 0.3,
     "groundColor": "#1c2634",
-    "pictureZoom": 1.15,
+    "pictureZoom": 1.05,
     "originX": 0.5,
     "originY": 0.36,
     "inFrames": 10,
@@ -38327,7 +38331,7 @@
    "formats": [
     "vertical"
    ],
-   "durationInFrames": 82,
+   "durationInFrames": 84,
    "importPath": "src/motion/library/reel/reframe/SplitHeadline",
    "usage": "Timeline overlay on layer above-captions with ground \"transparent\", anchor frame, over the same span as re-split-headline",
    "exports": [
@@ -38409,7 +38413,7 @@
       "maximum": 1
      },
      "delayFrames": {
-      "default": 5,
+      "default": 7,
       "type": "integer",
       "minimum": 0,
       "maximum": 20
@@ -38465,7 +38469,7 @@
     "bottom": 0.44,
     "align": "left",
     "shadow": 0,
-    "delayFrames": 5,
+    "delayFrames": 7,
     "inFrames": 9,
     "holdFrames": 60,
     "exitFrames": 8,
@@ -38480,7 +38484,7 @@
    },
    "cues": [
     {
-     "frame": 17,
+     "frame": 19,
      "kind": "land",
      "sfx": "pop",
      "weight": "hero"
@@ -38552,6 +38556,7 @@
     "cardDropLandFrame",
     "cardDropGeometry",
     "cardDropTilt",
+    "cardDropBlur",
     "reCardDropAt",
     "reCardDropCues",
     "ReCardDropPreview"
@@ -38813,7 +38818,7 @@
       "maximum": 0.65
      },
      "gutter": {
-      "default": 0.004,
+      "default": 0.012,
       "type": "number",
       "minimum": 0,
       "maximum": 0.02
@@ -38841,7 +38846,7 @@
       "type": "string"
      },
      "pictureZoom": {
-      "default": 1.1,
+      "default": 1,
       "type": "number",
       "minimum": 1,
       "maximum": 1.5
@@ -38853,7 +38858,7 @@
       "maximum": 1
      },
      "originY": {
-      "default": 0.36,
+      "default": 0.4,
       "type": "number",
       "minimum": 0,
       "maximum": 1
@@ -38876,14 +38881,14 @@
    "defaultProps": {
     "side": "top",
     "split": 0.5,
-    "gutter": 0.004,
+    "gutter": 0.012,
     "inFrames": 9,
     "holdFrames": 66,
     "exitFrames": 9,
     "groundColor": "#f2eadb",
-    "pictureZoom": 1.1,
+    "pictureZoom": 1,
     "originX": 0.5,
-    "originY": 0.36
+    "originY": 0.4
    },
    "preview": {
     "image": "docs/library/previews/re-broll-split.jpg",
@@ -38942,7 +38947,7 @@
    "id": "re-broll-split-panel",
    "category": "scenes",
    "title": "B-roll panel in the other half",
-   "description": "A B-roll panel slides into the half of the frame `re-broll-split` leaves free, its edge moving with the picture's, with a slow push on its content and a small navy label chip. Shows `media` (an image or a muted clip from public/); by default a sand placeholder with drifting stripes, no external media.",
+   "description": "A B-roll panel slides into the half of the frame `re-broll-split` leaves free, its edge moving with the picture's, with a slow push on its content and an optional navy label chip. Shows `media` (an image or a muted clip from public/, such as a real screen capture); without it a sand placeholder with drifting stripes stands in, so a plan should always pass media.",
    "tags": [
     "b-roll",
     "panel",
@@ -39001,7 +39006,7 @@
       "maximum": 0.65
      },
      "gutter": {
-      "default": 0.004,
+      "default": 0.012,
       "type": "number",
       "minimum": 0,
       "maximum": 0.02
@@ -39037,7 +39042,7 @@
       "type": "string"
      },
      "label": {
-      "default": "B-ROLL",
+      "default": "",
       "type": "string",
       "maxLength": 24
      },
@@ -39081,14 +39086,14 @@
    "defaultProps": {
     "side": "top",
     "split": 0.5,
-    "gutter": 0.004,
+    "gutter": 0.012,
     "inFrames": 9,
     "holdFrames": 66,
     "exitFrames": 9,
     "media": "",
     "tint": "#dcc7a5",
     "stripe": "#a87a4c",
-    "label": "B-ROLL",
+    "label": "",
     "labelInk": "#f2eadb",
     "labelChip": "#1c2634",
     "push": 0.06,
@@ -39124,6 +39129,9 @@
      "re-broll-split"
     ],
     "showcase": {
+     "props": {
+      "media": "projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-default-2026-12-05.png"
+     },
      "atSec": 2,
      "durationSec": 2.8
     },
@@ -39135,9 +39143,9 @@
     "yieldCaptions": "hide",
     "box": {
      "x": 0,
-     "y": 0.502,
+     "y": 0.506,
      "w": 1,
-     "h": 0.498
+     "h": 0.494
     },
     "boxKind": "picture"
    }
@@ -39545,9 +39553,9 @@
     "yieldCaptions": "hide",
     "box": {
      "x": 0.18500000000000003,
-     "y": 0.4549999999999999,
+     "y": 0.3849999999999999,
      "w": 0.6299999999999999,
-     "h": 0.312
+     "h": 0.382
     }
    }
   },
@@ -39586,6 +39594,8 @@
     "rePlaceInGridTilesDefaults",
     "rePlaceInGridTilesFrames",
     "tileRings",
+    "tileDirections",
+    "tileOrder",
     "tileLandFrames",
     "rePlaceInGridTilesState",
     "rePlaceInGridTilesCues",
@@ -39766,7 +39776,7 @@
    "id": "re-place-in-grid-tiles",
    "category": "scenes",
    "title": "Placeholder tiles fill the grid around the picture",
-   "description": "Tinted placeholder tiles (sand, pale blue, slate, camel, with faint stripes and two caption bars) settle into every cell of the grid except the picture's, rippling outward from it, and leave just before the picture grows back. The drawing half of `re-place-in-grid`.",
+   "description": "Tinted placeholder tiles (sand, pale blue, slate, camel, with faint stripes) settle into every cell of the grid except the picture's one at a time, clockwise and ring by ring outward from it, each sliding out of the picture's cell as it lands, and leave just before the picture grows back. The drawing half of `re-place-in-grid`.",
    "tags": [
     "grid",
     "tiles",
@@ -39796,6 +39806,8 @@
     "rePlaceInGridTilesDefaults",
     "rePlaceInGridTilesFrames",
     "tileRings",
+    "tileDirections",
+    "tileOrder",
     "tileLandFrames",
     "rePlaceInGridTilesState",
     "rePlaceInGridTilesCues",
@@ -39942,7 +39954,7 @@
    },
    "cues": [
     {
-     "frame": 15,
+     "frame": 21,
      "kind": "land",
      "sfx": "pop",
      "weight": "hero"
@@ -39984,7 +39996,7 @@
    "id": "re-cover-star",
    "category": "scenes",
    "title": "Magazine masthead behind the speaker's head",
-   "description": "A huge invented masthead (\"REEL\", terracotta) drops in letter by letter across the top of the frame behind the speaker, so the head stands in front of it as on a magazine cover; pair with `re-cover-star-lines` for cover lines low beside the body. For a hook or a reveal about the speaker. Generic, no real magazine.",
+   "description": "A huge invented masthead (\"CREATOR\", terracotta) drops in letter by letter across the top of the frame behind the speaker, so the head stands in front of it as on a magazine cover; pair with `re-cover-star-lines` for cover lines low beside the body. For a hook or a reveal about the speaker. Generic, no real magazine.",
    "tags": [
     "magazine",
     "cover",
@@ -39999,7 +40011,7 @@
    "formats": [
     "vertical"
    ],
-   "durationInFrames": 92,
+   "durationInFrames": 98,
    "importPath": "src/motion/library/reel/reframe/CoverStar",
    "usage": "Timeline overlay on layer behind-subject with ground \"transparent\", anchor frame; pair with re-cover-star-lines",
    "exports": [
@@ -40032,7 +40044,7 @@
     "type": "object",
     "properties": {
      "text": {
-      "default": "REEL",
+      "default": "CREATOR",
       "type": "string",
       "minLength": 1,
       "maxLength": 10
@@ -40103,7 +40115,7 @@
     "additionalProperties": false
    },
    "defaultProps": {
-    "text": "REEL",
+    "text": "CREATOR",
     "color": "#d4572e",
     "top": 0.11458333333333333,
     "height": 0.2,
@@ -40123,7 +40135,7 @@
    },
    "cues": [
     {
-     "frame": 14,
+     "frame": 20,
      "kind": "land",
      "sfx": "impact",
      "weight": "hero"
@@ -40432,6 +40444,7 @@
     "reHalftonePaperPrintDefaults",
     "reHalftonePaperPrintCues",
     "reHalftonePaperPrintState",
+    "halftoneFaceHole",
     "ReHalftonePaperPrint",
     "ReHalftonePaperPreview",
     "ReHalftonePaperPrintPreview"
@@ -40548,7 +40561,7 @@
    "id": "re-halftone-paper-print",
    "category": "scenes",
    "title": "Dot screen and paper over the picture",
-   "description": "A rotated dot screen in overlay, a warm cream paper and static fibre grain in multiply, and a soft edge burn lie evenly over the whole frame, so the graded picture of `re-halftone-paper` reads as a print on paper. A texture, not a card: no text, no box.",
+   "description": "A fine rotated dot screen in overlay, a warm cream paper and static fibre grain in multiply, and a soft edge burn lie over the whole frame, so the graded picture of `re-halftone-paper` reads as a print on paper; the dots are cut out of a soft oval round the face (from the face anchor), so the skin stays continuous tone while the background and clothes print. A texture, not a card: no text, no box.",
    "tags": [
     "halftone",
     "dots",
@@ -40568,7 +40581,7 @@
    ],
    "durationInFrames": 84,
    "importPath": "src/motion/library/reel/reframe/HalftonePaper",
-   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor frame, over the same span as re-halftone-paper",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor face (the dots clear the face), over the same span as re-halftone-paper",
    "exports": [
     "reHalftonePaperSchema",
     "reHalftonePaperDefaults",
@@ -40580,6 +40593,7 @@
     "reHalftonePaperPrintDefaults",
     "reHalftonePaperPrintCues",
     "reHalftonePaperPrintState",
+    "halftoneFaceHole",
     "ReHalftonePaperPrint",
     "ReHalftonePaperPreview",
     "ReHalftonePaperPrintPreview"
@@ -40611,7 +40625,7 @@
       "maximum": 20
      },
      "dotSize": {
-      "default": 16,
+      "default": 10,
       "type": "number",
       "minimum": 6,
       "maximum": 40
@@ -40623,10 +40637,32 @@
       "maximum": 90
      },
      "screen": {
-      "default": 0.55,
+      "default": 0.35,
       "type": "number",
       "minimum": 0,
       "maximum": 1
+     },
+     "clearFace": {
+      "default": true,
+      "type": "boolean"
+     },
+     "faceX": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "faceY": {
+      "default": 0.3,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "faceWidth": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1080
      },
      "paper": {
       "default": "#f2eadb",
@@ -40650,6 +40686,10 @@
      "dotSize",
      "angle",
      "screen",
+     "clearFace",
+     "faceX",
+     "faceY",
+     "faceWidth",
      "paper",
      "grain",
      "ground"
@@ -40660,9 +40700,13 @@
     "inFrames": 6,
     "holdFrames": 72,
     "exitFrames": 6,
-    "dotSize": 16,
+    "dotSize": 10,
     "angle": 45,
-    "screen": 0.55,
+    "screen": 0.35,
+    "clearFace": true,
+    "faceX": 0.5,
+    "faceY": 0.3,
+    "faceWidth": 0,
     "paper": "#f2eadb",
     "grain": 0.28,
     "ground": "#5f7487"
@@ -40699,13 +40743,20 @@
     ],
     "showcase": {
      "atSec": 2,
-     "durationSec": 2.8
+     "durationSec": 2.8,
+     "anchor": "face"
     },
     "layers": [
      "below-captions",
      "above-captions"
     ],
-    "class": "finish"
+    "class": "finish",
+    "anchorProps": {
+     "x": "faceX",
+     "y": "faceY",
+     "scale": "faceWidth",
+     "unit": "share"
+    }
    }
   },
   {
