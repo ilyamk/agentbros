@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "895fb8c9d9e0bc52368e99923e0a68c8175618c0dd95fd860a925ea9660f9191",
+ "sourceHash": "d4a78581c27753e3f3c99e8c9b07f1a06bf13f67696e2e19ef051f87ac18d954",
  "items": [
   {
    "id": "type-waveform-words",
@@ -34809,6 +34809,975 @@
      "weight": "support"
     }
    ]
+  },
+  {
+   "id": "fx-mood-grade",
+   "category": "effects",
+   "title": "Mood grade on the footage",
+   "description": "The speaker's own picture is regraded for a beat: moody (darker, flatter colour), bw (silver print), warm, cool or pop, eased in over a few frames, held and eased out; captions stay ungraded. Skin-safe looks (no hue shift that turns skin green or magenta). Use on a contrast or a before/after said in one take, at most one at a time.",
+   "tags": [
+    "grade",
+    "colour",
+    "mood",
+    "black and white",
+    "warm",
+    "cool",
+    "pop",
+    "filter",
+    "contrast",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/reel/light/MoodGrade",
+   "usage": "Timeline overlay on layer camera (no anchor). In scene code: moodGradeAt(frame, props) with cameraCss",
+   "exports": [
+    "moodGradeSchema",
+    "moodGradeDefaults",
+    "moodGradeFrames",
+    "moodGradeState",
+    "moodGradeAt",
+    "moodGradeCues",
+    "MoodGradePreview"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/GradeStepFlash (whole-frame grade as a state of the picture; here a held, eased look)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "look": {
+      "default": "moody",
+      "type": "string",
+      "enum": [
+       "moody",
+       "bw",
+       "warm",
+       "cool",
+       "pop"
+      ]
+     },
+     "amount": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1
+     },
+     "inFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     }
+    },
+    "required": [
+     "look",
+     "amount",
+     "inFrames",
+     "holdFrames",
+     "exitFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "look": "moody",
+    "amount": 1,
+    "inFrames": 6,
+    "holdFrames": 60,
+    "exitFrames": 10
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-mood-grade.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-mood-grade-V",
+     "Lib-fx-mood-grade-S",
+     "Lib-fx-mood-grade-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "contrast",
+     "before-after",
+     "story-turn",
+     "emotion"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-punch",
+     "cam-slow-push"
+    ],
+    "avoidWith": [
+     "fx-grade-swipe"
+    ],
+    "showcase": {
+     "props": {
+      "look": "moody"
+     },
+     "atSec": 2,
+     "durationSec": 2.6
+    },
+    "layers": [
+     "camera"
+    ],
+    "class": "camera"
+   },
+   "camera": true
+  },
+  {
+   "id": "fx-grade-swipe",
+   "category": "effects",
+   "title": "Before/after grade swipe",
+   "description": "A thin bright seam with a slider knob sweeps across the speaker's picture; the side it has passed is graded (bw, moody, warm, cool or pop) and the other stays as shot, with small BEFORE and AFTER pills at the top. It rests mid-frame for the comparison, then the grade fades back. For a before/after or a comparison said over one shot.",
+   "tags": [
+    "before after",
+    "comparison",
+    "split",
+    "seam",
+    "slider",
+    "grade",
+    "swipe",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 80,
+   "importPath": "src/motion/library/reel/light/GradeSwipe",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\" (directly over the picture: the graded side is a backdrop-filter)",
+   "exports": [
+    "gradeSwipeSchema",
+    "gradeSwipeDefaults",
+    "gradeSwipeFrames",
+    "gradeSwipeState",
+    "gradeSwipeCues",
+    "GradeSwipe"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a before/after grade wipe (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/GradeStepFlash (graded plate states; here split by a seam through backdrop-filter)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "look": {
+      "default": "bw",
+      "type": "string",
+      "enum": [
+       "moody",
+       "bw",
+       "warm",
+       "cool",
+       "pop"
+      ]
+     },
+     "amount": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1
+     },
+     "from": {
+      "default": "left",
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "restShare": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1
+     },
+     "knobY": {
+      "default": 1180,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "seam": {
+      "default": "#FFF4E0",
+      "type": "string"
+     },
+     "beforeLabel": {
+      "default": "BEFORE",
+      "type": "string",
+      "maxLength": 14
+     },
+     "afterLabel": {
+      "default": "AFTER",
+      "type": "string",
+      "maxLength": 14
+     },
+     "sweepFrames": {
+      "default": 16,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 40
+     },
+     "holdFrames": {
+      "default": 54,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#0b0b0c",
+      "type": "string"
+     }
+    },
+    "required": [
+     "look",
+     "amount",
+     "from",
+     "restShare",
+     "knobY",
+     "seam",
+     "beforeLabel",
+     "afterLabel",
+     "sweepFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "look": "bw",
+    "amount": 1,
+    "from": "left",
+    "restShare": 0.5,
+    "knobY": 1180,
+    "seam": "#FFF4E0",
+    "beforeLabel": "BEFORE",
+    "afterLabel": "AFTER",
+    "sweepFrames": 16,
+    "holdFrames": 54,
+    "exitFrames": 10,
+    "ground": "#0b0b0c"
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-grade-swipe.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-grade-swipe-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 16,
+     "kind": "stop",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "before-after",
+     "comparison",
+     "contrast"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "avoidWith": [
+     "fx-mood-grade"
+    ],
+    "showcase": {
+     "props": {
+      "look": "bw"
+     },
+     "atSec": 2,
+     "durationSec": 2.7
+    },
+    "layers": [
+     "below-captions"
+    ],
+    "class": "major"
+   }
+  },
+  {
+   "id": "fx-spotlight",
+   "category": "effects",
+   "title": "Spotlight on the speaker",
+   "description": "The frame around the speaker dims and loses colour while a soft warm pool opens on their face under a faint shaft of light, with an optional burst of seeded glitter specks around the pool on the hit (`glitter`). The face itself is never darkened. For a reveal, a hook or the moment the speaker becomes the point.",
+   "tags": [
+    "spotlight",
+    "light",
+    "pool",
+    "dim",
+    "glitter",
+    "sparkle",
+    "reveal",
+    "hook",
+    "stage",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 78,
+   "importPath": "src/motion/library/reel/light/Spotlight",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor face (directly over the picture: the dim is a masked backdrop-filter)",
+   "exports": [
+    "spotlightSchema",
+    "spotlightDefaults",
+    "spotlightFrames",
+    "spotlightState",
+    "spotlightCues",
+    "Spotlight"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a spotlight with glitter on the speaker (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/backgrounds/SpotlightStudio (soft key pool and shaft of light in screen blend; here on footage, masked at the face)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 760,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "radius": {
+      "default": 420,
+      "type": "number",
+      "minimum": 150,
+      "maximum": 900
+     },
+     "dim": {
+      "default": 0.62,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "desaturate": {
+      "default": 0.3,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "light": {
+      "default": "#FFD9A8",
+      "type": "string"
+     },
+     "warmth": {
+      "default": 0.5,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.8
+     },
+     "beam": {
+      "default": true,
+      "type": "boolean"
+     },
+     "glitter": {
+      "default": true,
+      "type": "boolean"
+     },
+     "glitterCount": {
+      "default": 26,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "seed": {
+      "default": "spotlight",
+      "type": "string"
+     },
+     "inFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 24
+     },
+     "holdFrames": {
+      "default": 56,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+     },
+     "ground": {
+      "default": "#0b0b0c",
+      "type": "string"
+     }
+    },
+    "required": [
+     "anchorX",
+     "anchorY",
+     "radius",
+     "dim",
+     "desaturate",
+     "light",
+     "warmth",
+     "beam",
+     "glitter",
+     "glitterCount",
+     "seed",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "anchorX": 540,
+    "anchorY": 760,
+    "radius": 420,
+    "dim": 0.62,
+    "desaturate": 0.3,
+    "light": "#FFD9A8",
+    "warmth": 0.5,
+    "beam": true,
+    "glitter": true,
+    "glitterCount": 26,
+    "seed": "spotlight",
+    "inFrames": 10,
+    "holdFrames": 56,
+    "exitFrames": 12,
+    "ground": "#0b0b0c"
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-spotlight.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-spotlight-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "reveal",
+     "sfx": "chime",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "reveal",
+     "hook",
+     "emotion",
+     "punchline"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "pairsWith": [
+     "cam-slow-push",
+     "cam-punch"
+    ],
+    "avoidWith": [
+     "fx-dot-reveal",
+     "fx-mood-grade"
+    ],
+    "showcase": {
+     "props": {
+      "radius": 480
+     },
+     "atSec": 2,
+     "durationSec": 2.6,
+     "anchor": "face"
+    },
+    "layers": [
+     "below-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    }
+   }
+  },
+  {
+   "id": "fx-dot-reveal",
+   "category": "effects",
+   "title": "Halftone dot reveal",
+   "description": "A halftone dot screen blooms out of the speaker to the frame's edges (tiny dots near the face, near-solid print towards the corners), holds a beat and resolves away from the face outward into the clean picture. For a reveal or a hook in a print or editorial look; the face stays readable throughout.",
+   "tags": [
+    "halftone",
+    "dots",
+    "print",
+    "reveal",
+    "hook",
+    "bloom",
+    "screen",
+    "editorial",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 40,
+   "importPath": "src/motion/library/reel/light/DotReveal",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", anchor face",
+   "exports": [
+    "dotRevealSchema",
+    "dotRevealDefaults",
+    "dotRevealFrames",
+    "dotRevealState",
+    "dotDarkness",
+    "dotReach",
+    "dotRevealCues",
+    "DotReveal"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a halftone dot reveal (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/HalftoneImage and flash-plan halftoneDotRadius (dot area follows darkness; here a dot field on footage)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "originX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "originY": {
+      "default": 760,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "cell": {
+      "default": 34,
+      "type": "number",
+      "minimum": 16,
+      "maximum": 80
+     },
+     "angle": {
+      "default": 45,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 90
+     },
+     "ink": {
+      "default": "#16131A",
+      "type": "string"
+     },
+     "inkOpacity": {
+      "default": 0.92,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "faceRadius": {
+      "default": 300,
+      "type": "number",
+      "minimum": 80,
+      "maximum": 700
+     },
+     "edgeDarkness": {
+      "default": 0.86,
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "growFrames": {
+      "default": 14,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 40
+     },
+     "holdFrames": {
+      "default": 6,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     },
+     "resolveFrames": {
+      "default": 20,
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 60
+     },
+     "ground": {
+      "default": "#0b0b0c",
+      "type": "string"
+     }
+    },
+    "required": [
+     "originX",
+     "originY",
+     "cell",
+     "angle",
+     "ink",
+     "inkOpacity",
+     "faceRadius",
+     "edgeDarkness",
+     "growFrames",
+     "holdFrames",
+     "resolveFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "originX": 540,
+    "originY": 760,
+    "cell": 34,
+    "angle": 45,
+    "ink": "#16131A",
+    "inkOpacity": 0.92,
+    "faceRadius": 300,
+    "edgeDarkness": 0.86,
+    "growFrames": 14,
+    "holdFrames": 6,
+    "resolveFrames": 20,
+    "ground": "#0b0b0c"
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-dot-reveal.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-dot-reveal-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "reveal",
+     "sfx": "riser",
+     "weight": "support"
+    },
+    {
+     "frame": 14,
+     "kind": "peak",
+     "sfx": "glass",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "reveal",
+     "hook",
+     "transition"
+    ],
+    "intensity": [
+     3,
+     5
+    ],
+    "avoidWith": [
+     "fx-spotlight"
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 1.4,
+     "anchor": "face"
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "anchorProps": {
+     "x": "originX",
+     "y": "originY"
+    }
+   }
+  },
+  {
+   "id": "fx-film-timeline",
+   "category": "effects",
+   "title": "Film strip timeline in the bottom third",
+   "description": "A dark film strip with sprocket holes slides into the bottom third; a red playhead with a running timecode sweeps over a row of illustrative frames (tinted blocks, not real footage), lighting the frame under it with a tick each. For an example, a \"here's the edit\" moment or a transition between parts of a story; it hides the captions while it shows.",
+   "tags": [
+    "film strip",
+    "timeline",
+    "playhead",
+    "timecode",
+    "edit",
+    "sprockets",
+    "example",
+    "transition",
+    "footage",
+    "reel"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 82,
+   "importPath": "src/motion/library/reel/light/FilmTimeline",
+   "usage": "Timeline overlay on layer below-captions with ground \"transparent\", no anchor (its default sits in the bottom third inside the safe zone); the lower-third anchor point (y 5/6) is below the safe zone",
+   "exports": [
+    "filmTimelineSchema",
+    "filmTimelineDefaults",
+    "filmTimelineFrames",
+    "filmTimelineState",
+    "filmTimelineCues",
+    "filmTimelineBox",
+    "FilmTimeline"
+   ],
+   "inspiredBy": [
+    "Reel FX (docs/reel-fx.md): a film-strip timeline with a playhead (claude-reel-effects family, idea only, no code)",
+    "src/motion/library/effects/FilmDamage (projected-film world: sprockets and frames as the motif, no damage)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1330,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "widthShare": {
+      "default": 0.74,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.74
+     },
+     "count": {
+      "default": 5,
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 9
+     },
+     "tints": {
+      "default": [
+       "#E39B6F",
+       "#7FB2BA",
+       "#D8C27A",
+       "#9C8BB8",
+       "#86A873",
+       "#D9877A"
+      ],
+      "minItems": 1,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "film": {
+      "default": "#141316",
+      "type": "string"
+     },
+     "accent": {
+      "default": "#FF5A3C",
+      "type": "string"
+     },
+     "timecodeSeconds": {
+      "default": 12,
+      "type": "number",
+      "minimum": 1,
+      "maximum": 600
+     },
+     "seed": {
+      "default": "film-timeline",
+      "type": "string"
+     },
+     "inFrames": {
+      "default": 12,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 24
+     },
+     "holdFrames": {
+      "default": 60,
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 10,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+     },
+     "ground": {
+      "default": "#0b0b0c",
+      "type": "string"
+     }
+    },
+    "required": [
+     "anchorX",
+     "anchorY",
+     "widthShare",
+     "count",
+     "tints",
+     "film",
+     "accent",
+     "timecodeSeconds",
+     "seed",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "anchorX": 540,
+    "anchorY": 1330,
+    "widthShare": 0.74,
+    "count": 5,
+    "tints": [
+     "#E39B6F",
+     "#7FB2BA",
+     "#D8C27A",
+     "#9C8BB8",
+     "#86A873",
+     "#D9877A"
+    ],
+    "film": "#141316",
+    "accent": "#FF5A3C",
+    "timecodeSeconds": 12,
+    "seed": "film-timeline",
+    "inFrames": 12,
+    "holdFrames": 60,
+    "exitFrames": 10,
+    "ground": "#0b0b0c"
+   },
+   "preview": {
+    "image": "docs/library/previews/fx-film-timeline.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-fx-film-timeline-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 12,
+     "kind": "land",
+     "sfx": "whoosh",
+     "weight": "hero"
+    },
+    {
+     "frame": 29,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 37,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 44,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 52,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    }
+   ],
+   "overlay": {
+    "family": "light",
+    "beats": [
+     "transition",
+     "story-turn",
+     "product-demo",
+     "explanation"
+    ],
+    "intensity": [
+     2,
+     5
+    ],
+    "showcase": {
+     "atSec": 2,
+     "durationSec": 2.8
+    },
+    "layers": [
+     "below-captions",
+     "above-captions"
+    ],
+    "class": "major",
+    "yieldCaptions": "hide",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.12999999999999998,
+     "y": 0.5927645833333333,
+     "w": 0.74,
+     "h": 0.15613749999999998
+    }
+   }
   },
   {
    "id": "caption-outline-pop",
