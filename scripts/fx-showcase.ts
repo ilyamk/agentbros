@@ -195,9 +195,18 @@ async function showBlock(block: ShowcaseBlock | string) {
 /** Every clip in order with its id burned in the corner, joined into one reel, plus a contact sheet of the middles. */
 function joinAll(clips: { id: string; video: string; sheet: string }[]) {
   const list = path.join(SHOWCASE_OUT, "reel-fx-all.txt");
+  // Some ffmpeg builds lack drawtext (no freetype): the reel is then joined without the id labels.
+  const canLabel = run("ffmpeg", ["-hide_banner", "-filters"], "ffmpeg filters").includes(" drawtext ");
   const labelled = clips.map((clip) => {
     const out = path.join(SHOWCASE_OUT, "labelled", `${clip.id}.mp4`);
     mkdirSync(path.dirname(out), { recursive: true });
+    // Every clip gets one stereo track (silence where the block has no sound), so the copy-join keeps sync.
+    const hasAudio = run(
+      "ffprobe",
+      ["-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_type", "-of", "csv=p=0", clip.video],
+      `probe ${clip.id}`,
+    ).includes("audio");
+    const label = `drawtext=fontfile=/System/Library/Fonts/SFNSMono.ttf:text='${clip.id}':x=36:y=h-96:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14,`;
     run(
       "ffmpeg",
       [
@@ -207,10 +216,22 @@ function joinAll(clips: { id: string; video: string; sheet: string }[]) {
         "-y",
         "-i",
         clip.video,
+        ...(hasAudio ? [] : ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]),
         "-vf",
-        `drawtext=fontfile=/System/Library/Fonts/SFNSMono.ttf:text='${clip.id}':x=36:y=h-96:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14`,
+        `${canLabel ? label : ""}fps=30,format=yuv420p`,
+        ...(hasAudio ? [] : ["-map", "0:v", "-map", "1:a", "-shortest"]),
+        "-c:v",
+        "libx264",
+        "-preset",
+        "veryfast",
+        "-crf",
+        "20",
         "-c:a",
-        "copy",
+        "aac",
+        "-ar",
+        "48000",
+        "-ac",
+        "2",
         out,
       ],
       `label ${clip.id}`,
