@@ -9,6 +9,11 @@ export const CUT_PRESENTATIONS = {
   "zoom-through": { peak: 0.6, minFrames: 8, maxFrames: 30 },
   // The sweep's peak (LIGHT_BURN_PEAK in src/motion/library/transitions/LightBurn.tsx): the cut hides in the flash.
   "light-burn": { peak: 0.55, minFrames: 8, maxFrames: 20 },
+  // One flash frame on the cut (CUT_FLASH_PEAK in src/motion/library/reel/accents/CutFlash.tsx): a single pulse, never
+  // longer than 8 frames, so it cannot strobe.
+  "cut-flash": { peak: 0.4, minFrames: 4, maxFrames: 8 },
+  // The shots meet on the face at the deepest push (MATCH_CUT_PEAK in src/motion/library/reel/accents/MatchCut.tsx).
+  "match-cut": { peak: 0.5, minFrames: 6, maxFrames: 12 },
 } as const;
 
 export type CutPresentationBlock = keyof typeof CUT_PRESENTATIONS;
