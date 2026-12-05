@@ -1,0 +1,139 @@
+{
+  "family": "behind-words",
+  "blocks": [
+    {
+      "id": "behind-huge-strike",
+      "files": ["src/motion/library/reel/behind-words/HugeStrike.tsx"],
+      "credit": { "inspiredBy": "Reel FX words behind the speaker: a huge word struck through (claude-reel-effects family, idea only, no code)" }
+    },
+    {
+      "id": "behind-crayon-write",
+      "files": ["src/motion/library/reel/behind-words/CrayonWrite.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: a word written in crayon (claude-reel-effects family, idea only, no code); underline from src/motion/library/kinetic/line-draw-math brushOutline"
+      }
+    },
+    {
+      "id": "behind-led-sign",
+      "files": ["src/motion/library/reel/behind-words/LedSign.tsx"],
+      "credit": { "inspiredBy": "Reel FX words behind the speaker: an LED sign (claude-reel-effects family, idea only, no code)" }
+    },
+    {
+      "id": "behind-pastel-word",
+      "files": ["src/motion/library/reel/behind-words/PastelWord.tsx"],
+      "credit": { "inspiredBy": "Reel FX words behind the speaker: a soft pastel word (claude-reel-effects family, idea only, no code)" }
+    },
+    {
+      "id": "behind-red-collage",
+      "files": ["src/motion/library/reel/behind-words/RedCollage.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: red cut-paper collage letters (claude-reel-effects family, idea only, no code); scrapPlan and faces from typography/PrintType, paper shadow and twos from effects/PaperCollage"
+      }
+    },
+    {
+      "id": "behind-headline-wall",
+      "files": ["src/motion/library/reel/behind-words/HeadlineWall.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: a wall of headlines (claude-reel-effects family, idea only, no code); rows that brake then drift after typography/MarqueeRows"
+      }
+    },
+    {
+      "id": "behind-shortcut-rain",
+      "files": ["src/motion/library/reel/behind-words/ShortcutRain.tsx"],
+      "credit": { "inspiredBy": "Reel FX words behind the speaker: keyboard shortcuts falling behind the speaker (claude-reel-effects family, idea only, no code)" }
+    },
+    {
+      "id": "behind-the-bill",
+      "files": ["src/motion/library/reel/behind-words/TheBill.tsx"],
+      "credit": { "inspiredBy": "Reel FX words behind the speaker: the bill printing out (claude-reel-effects family, idea only, no code)" }
+    },
+    {
+      "id": "behind-noise-wall",
+      "files": ["src/motion/library/reel/behind-words/NoiseWall.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX words behind the speaker: a noise wall of words (claude-reel-effects family, idea only, no code); seeded lit tiles after backgrounds/WordBackdrop"
+      }
+    }
+  ],
+  "shared": [
+    "src/motion/library/reel/behind-words/shared.ts",
+    "src/motion/library/reel/behind-words.ts"
+  ],
+  "tests": ["tests/reel-behind-words.test.ts"],
+  "previews": [
+    "docs/library/previews/behind-huge-strike.jpg",
+    "docs/library/previews/behind-crayon-write.jpg",
+    "docs/library/previews/behind-led-sign.jpg",
+    "docs/library/previews/behind-pastel-word.jpg",
+    "docs/library/previews/behind-red-collage.jpg",
+    "docs/library/previews/behind-headline-wall.jpg",
+    "docs/library/previews/behind-shortcut-rain.jpg",
+    "docs/library/previews/behind-the-bill.jpg",
+    "docs/library/previews/behind-noise-wall.jpg"
+  ],
+  "showcase": [
+    "out/showcase/behind-huge-strike.jpg",
+    "out/showcase/behind-crayon-write.jpg",
+    "out/showcase/behind-led-sign.jpg",
+    "out/showcase/behind-pastel-word.jpg",
+    "out/showcase/behind-red-collage.jpg",
+    "out/showcase/behind-headline-wall.jpg",
+    "out/showcase/behind-shortcut-rain.jpg",
+    "out/showcase/behind-the-bill.jpg",
+    "out/showcase/behind-noise-wall.jpg",
+    "out/showcase/behind-pop-word.jpg"
+  ],
+  "weaknesses": [
+    "The showcase clip is a tight close-up: the head covers the middle ~45% of the safe width from y 270 to 920 and there is no room above it (head top about y 270, safe top 220). A long word behind the head loses its middle letters, so every single-word showcase uses a two-letter word with `spread: true` (letters sized to the width less a 55% middle gap, set edge to edge) and anchor `chin` + `align: \"bottom\"`. On a medium shot use `spread: false` and a longer word.",
+    "behind-crayon-write is coloured in by horizontal passes per letter, not true stroke order: no single-line font with Cyrillic is loaded, so real pen paths per glyph are out of reach.",
+    "behind-led-sign draws a condensed face through a round dot mask, so dots at glyph edges are partial (not a true 5x7 matrix); it works for any script.",
+    "behind-shortcut-rain relies on Inter (with a system-ui fallback) for the ⌘ ⇧ ⌥ glyphs; on a renderer without them the fallback face draws them.",
+    "behind-the-bill on this clip: with `side: \"right\"` the head covers the labels and only the amounts and total read; the numbers in defaults are illustrative and need the plan's `source`.",
+    "behind-headline-wall and behind-noise-wall bleed off the frame by design (`intendedOverflow` on their rows and words); their `overlayBox` is the readable core (the safe width, or the final word), not the whole wall. Row and noise text sizes come from `rowHeight` and seeded sizes, not the fitting helpers (texture, not reading text).",
+    "Matte dropouts: when two or three `fx:showcase` renders ran at once, the subject plate lost its matte on some frames (the head vanished behind the overlay: about 10 of 70 frames on behind-headline-wall, 1 of 72 on behind-huge-strike). The same block rendered alone had none. The jpgs here are from clean frames; headline-wall, shortcut-rain and noise-wall were re-rendered alone. The mp4s of the other blocks may still have a dropped frame; re-render them one at a time before judging motion.",
+    "Two requested beats are not values of BeatKindSchema: `emphasis` (crayon-write, pastel-word) is mapped to `claim`, and `example` (headline-wall) to `proof`."
+  ],
+  "requests": [
+    {
+      "file": "src/motion/library/typography/index.ts",
+      "change": "behind-pop-word showcase, verified with fx:showcase --block behind-pop-word: the word stands on the chin, below the cropped top, the head covering its middle letter and the inner edge of the last",
+      "value": "showcase: { props: { text: \"WOW\", align: \"bottom\", widthShare: 0.74, tracking: 0.2, shade: 0.6, holdFrames: 60 }, atSec: 1.5, durationSec: 2.0, anchor: \"chin\" }",
+      "why": "head-top + align center put the word's centre at about y 150 on this clip: cropped at the top and above the head. widthShare 0.74 keeps the box in the organic safe zone; holdFrames 60 keeps the word on to the effect's end so the third still is not the exit."
+    },
+    {
+      "file": "tests/motion-library.test.ts",
+      "change": "allow reel blocks' importPath under src/motion/library/reel/<family>/ (the test requires it to start with src/motion/library/<category>/), e.g. accept `item.importPath.startsWith(\"src/motion/library/reel/\")` for items from reelItems",
+      "why": "family files live in reel/behind-words/ by the recipe; the test fails for all nine blocks otherwise"
+    },
+    {
+      "file": "src/types/fx-plan.ts",
+      "change": "optional: add `emphasis` and `example` to BeatKindSchema if the grammar wants them; until then the blocks use claim and proof",
+      "why": "the family brief names these beats"
+    },
+    {
+      "file": "src/lib/fx/grammar.ts",
+      "change": "remove the nine behind-words ids from PLANNED_BLOCKS and regenerate the skill's grammar (tests/fx-grammar.test.ts names them)",
+      "why": "they landed"
+    },
+    {
+      "file": "src/components/TimelineComposition.tsx",
+      "change": "investigate the subject plate under load: the matte is applied as a CSS mask-image url() while an <Img> of the same file is awaited; under concurrent renders the mask sometimes paints before decode, dropping the head for a frame. Consider drawing the plate through an awaited image in an SVG mask or canvas",
+      "why": "head vanishing behind behind-subject overlays on some frames when renders run in parallel"
+    },
+    {
+      "file": "docs/reel-fx-block-recipe.md",
+      "change": "in a worktree, copy (APFS clone: `cp -c -R <main>/public/projects/fx-showcase public/projects/`) instead of symlinking the showcase project",
+      "why": "fx:showcase refuses the symlink: `Project configuration symlink escapes projects/` (render-plan.ts)"
+    },
+    {
+      "file": "credits/",
+      "change": "a credits entry for the claude-reel-effects skill pack (ideas only, PolyForm Shield, no code) covering the nine behind-words blocks, with the per-block inspiredBy lines above",
+      "why": "no credits file names the pack yet"
+    }
+  ],
+  "integrator": [
+    "tests/workflows.test.ts will name the new files as unprotected (contrib/protected.json, CODEOWNERS)",
+    "tests/fx-grammar.test.ts fails on PLANNED_BLOCKS and the generated skill catalogue until the grammar is regenerated",
+    "tests/motion-library.test.ts fails on importPath (see requests) and on the catalogue until it is regenerated"
+  ]
+}
