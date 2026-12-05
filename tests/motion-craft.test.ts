@@ -1,11 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { loadLibrary } from "../src/lib/library/load";
 import { breathPose, cameraBreathCues, cameraBreathDefaults } from "../src/motion/library/camera/CameraBreath";
 import { rampBlur, speedRampCues, speedRampDefaults } from "../src/motion/library/camera/SpeedRamp";
 import { chromaEdgeDefaults, chromaOffset } from "../src/motion/library/finish/ChromaEdge";
 import { FILM_FINISH_DEFAULTS, finishPresets, resolveFinish } from "../src/motion/library/finish/presets";
 import { scanBandAt, textureSeed } from "../src/motion/library/finish/TextureOverlay";
-import { items as transitionItems } from "../src/motion/library/transitions";
 import { demoCutCue } from "../src/motion/library/transitions/demo";
 import { matchCutCues, matchCutDefaults, matchCutPose } from "../src/motion/library/transitions/MatchCut";
 import {
@@ -134,7 +134,11 @@ test("hierarchy reveal lands the headline before the sub and the details", () =>
   assert.equal(cues.filter((cue) => cue.label === "detail").length, hierarchyRevealDefaults.details.length);
 });
 
-test("every transition block that takes seamFrame puts its cut cue there", () => {
+test("every transition block that takes seamFrame puts its cut cue there", async () => {
+  // The category index brings in Reel FX blocks that play clips through @remotion/media, which resolves in node only
+  // through the library loader's hook.
+  await loadLibrary();
+  const { items: transitionItems } = await import("../src/motion/library/transitions");
   const seamed = transitionItems.filter(
     (item) =>
       item.schema.safeParse({ ...item.defaultProps, seamFrame: 7 }).success &&

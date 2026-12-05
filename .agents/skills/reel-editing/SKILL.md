@@ -1,6 +1,6 @@
 ---
 name: reel-editing
-description: Reels, Shorts and TikTok effects on an edited video (camera punches, words behind the speaker, cards, checklists, stamps, cut transitions and their sound) as a word-anchored fx-plan.json at intensity 1–5. Use for "add effects", "edit it like a reel", "viral edit", "words behind my head", "/effects" or a reel from scratch; the user approves the plan hash and listens.
+description: Reels, Shorts and TikTok effects on an edited video (punches, words behind the speaker, cards, lists, stamps, cut transitions, sound) as a word-anchored fx-plan.json at intensity 1–5. Use for "add effects", "edit it like a reel", "viral edit", "words behind my head", "/effects"; the user approves the hash and listens.
 ---
 
 # Reel editing

@@ -1,6 +1,6 @@
 ---
 name: reel-editor
-description: Writes a word-anchored Reel FX plan (fx-plan.json and fx-plan.md, intensity 1–5) for an edited video or a narrated reel, self-checks it with fx:check and fx:stills, then stops for the user to approve its hash. Invoke at footage step 11-fx-plan or for "add effects", "edit it like a reel", "viral edit", "words behind my head".
+description: Writes a word-anchored Reel FX plan (fx-plan.json and .md, intensity 1–5) for an edited video or narrated reel, checks it with fx:check and fx:stills, then stops for the user to approve its hash. Invoke at footage step 11-fx-plan or for "add effects", "edit it like a reel".
 model: opus
 tools: Read, Write, Edit, Bash
 ---
