@@ -5,10 +5,11 @@ import { zoomBlur } from "../../../fx-camera";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { landEase } from "./camera-cover";
 
 /**
  * `cam-locked-on`: the camera eases onto the speaker's face (zoom origin on the face, so the face stays where it is and
- * grows) and settles with one small give, while `cam-locked-on-brackets`, a front block, closes four thin corner
+ * grows) over 16 frames on a soft-start brake, so the face passes through several sizes rather than jumping, while `cam-locked-on-brackets`, a front block, closes four thin corner
  * brackets around the face and locks them with a short pinch. The brackets only draw corners, outside the face's
  * oval: eyes and mouth stay clear. The two share their in-frames and zoom, so the brackets grow with the face.
  */
@@ -19,7 +20,7 @@ export const camLockedOnSchema = z.object({
   /** Zoom at the hold; 1.15–1.3 reads as a lock, not a punch. */
   scale: z.number().min(1.05).max(1.4).default(1.22),
   /** Frames of the ease onto the face; the lock lands at the end. */
-  inFrames: z.number().int().min(4).max(30).default(14),
+  inFrames: z.number().int().min(4).max(30).default(16),
   holdFrames: z.number().int().min(0).max(450).default(40),
   /** Frames back to 1; 0 cuts back at the end. */
   releaseFrames: z.number().int().min(0).max(30).default(10),
@@ -32,14 +33,14 @@ export type CamLockedOnProps = z.infer<typeof camLockedOnSchema>;
 export const camLockedOnDefaults = camLockedOnSchema.parse({});
 export const camLockedOnFrames = (p: CamLockedOnProps) => p.inFrames + p.holdFrames + p.releaseFrames;
 
-/** Log zoom: eases in on `settle` (one small give at the lock), holds, glides back. */
+/** Log zoom: eases in on `landEase` (soft start, long brake, no frame over ~15% of the move), holds, glides back. */
 export const lockedOnLogAt = (
   frame: number,
   p: Pick<CamLockedOnProps, "scale" | "inFrames" | "holdFrames" | "releaseFrames">,
 ): number => {
   const target = Math.log(p.scale);
   if (frame < 0) return 0;
-  if (frame < p.inFrames) return target * progress(frame, 0, p.inFrames, intentCurves.settle);
+  if (frame < p.inFrames) return target * progress(frame, 0, p.inFrames, landEase);
   const releaseAt = p.inFrames + p.holdFrames;
   if (frame < releaseAt) return target;
   if (p.releaseFrames === 0 || frame >= releaseAt + p.releaseFrames) return 0;
@@ -66,10 +67,13 @@ export const lockedOnBracketsSchema = z.object({
   /** The face's centre in output pixels; the fx compiler fills it from the `face` anchor. */
   anchorX: z.number().min(0).max(1920).default(540),
   anchorY: z.number().min(0).max(1920).default(760),
-  /** The face's width in output pixels at 1080 wide (brows to chin is 1.2 times as tall). */
-  faceWidth: z.number().min(120).max(1080).default(380),
+  /**
+   * The face's width in output pixels at 1080 wide (brows to chin is 1.2 times as tall); the fx compiler fills it from
+   * the subject track. 440 suits a vertical talking head; the box then just fits the caption-safe zone.
+   */
+  faceWidth: z.number().min(120).max(1080).default(440),
   /** Room between the face and the brackets, as a share of the face width on each side. */
-  padding: z.number().min(0.1).max(0.6).default(0.28),
+  padding: z.number().min(0.1).max(0.6).default(0.24),
   /** The paired camera's zoom: the brackets grow with the face over the same in-frames. 1 without a camera. */
   zoom: z.number().min(1).max(1.4).default(1.22),
   color: z.string().default("#ffd23f"),
@@ -77,7 +81,7 @@ export const lockedOnBracketsSchema = z.object({
   strokePx: z.number().min(3).max(16).default(7),
   /** Arm length of each corner, as a share of the box's shorter side. */
   armShare: z.number().min(0.1).max(0.3).default(0.2),
-  inFrames: z.number().int().min(4).max(30).default(14),
+  inFrames: z.number().int().min(4).max(30).default(16),
   holdFrames: z.number().int().min(0).max(450).default(40),
   exitFrames: z.number().int().min(0).max(20).default(8),
   /** Paints behind the brackets in previews; an overlay sets "transparent" so the footage shows. */
@@ -116,7 +120,7 @@ export const lockedOnBracketsState = (
     const out = progress(frame, exitAt, p.exitFrames, intentCurves.snap);
     return { spread: 1 + 0.25 * out, zoom, opacity: 1 - out };
   }
-  // `snap`: the brackets travel and stop exactly on the lock, where the click and the camera's settle land.
+  // `snap`: the brackets travel and stop exactly on the lock, where the click and the camera's landing meet.
   const t = progress(frame, 0, p.inFrames, intentCurves.snap);
   const after = frame - p.inFrames;
   const pinch = after >= 0 && after < PINCH_FRAMES ? 0.04 * (1 - after / PINCH_FRAMES) ** 2 : 0;
@@ -197,7 +201,7 @@ export const LockedOnBrackets: React.FC<LockedOnBracketsProps> = (p) => {
 export const CamLockedOnPreview: React.FC<CamLockedOnProps> = (p) => (
   <CameraPreview
     state={(f) => camLockedOnAt(f - PREVIEW_LEAD, p)}
-    face={{ x: p.originX, y: p.originY, w: 380 / 1080 }}
+    face={{ x: p.originX, y: p.originY, w: lockedOnBracketsDefaults.faceWidth / 1080 }}
     front={
       <Sequence from={PREVIEW_LEAD} layout="none">
         <LockedOnBrackets

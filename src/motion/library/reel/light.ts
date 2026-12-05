@@ -12,6 +12,11 @@ import {
 import { Spotlight, spotlightCues, spotlightDefaults, spotlightFrames, spotlightSchema } from "./light/Spotlight";
 import {
   MoodGradePreview,
+  MoodGradeVignette,
+  moodGradeVignetteCues,
+  moodGradeVignetteDefaults,
+  moodGradeVignetteFrames,
+  moodGradeVignetteSchema,
   moodGradeAt,
   moodGradeCues,
   moodGradeDefaults,
@@ -64,13 +69,43 @@ export const items: LibraryItem[] = [
       family: "light",
       beats: ["contrast", "before-after", "story-turn", "emotion"],
       intensity: [2, 5],
-      pairsWith: ["cam-punch", "cam-slow-push"],
+      pairsWith: ["fx-mood-grade-vignette", "cam-punch", "cam-slow-push"],
       avoidWith: ["fx-grade-swipe"],
       showcase: { props: { look: "moody" }, atSec: 2.0, durationSec: 2.6 },
       layers: ["camera"],
       class: "camera",
     },
     cameraAt: (frame, p) => moodGradeAt(frame, p),
+  }),
+  defineItem({
+    id: "fx-mood-grade-vignette",
+    category: "effects",
+    title: "Vignette that closes in with a mood grade",
+    description:
+      "The frame's edges close in to black around the speaker on the same envelope as `fx-mood-grade`, so a moody or black-and-white grade reads at a glance even on a bright, high-key shot; the face stays untouched. The front half of a moody grade: same word, same span.",
+    tags: ["vignette", "mood", "grade", "dark", "edges", "low key", "contrast", "footage", "reel"],
+    component: MoodGradeVignette,
+    schema: moodGradeVignetteSchema,
+    defaultProps: moodGradeVignetteDefaults,
+    durationInFrames: moodGradeVignetteFrames(moodGradeVignetteDefaults),
+    durationForProps: moodGradeVignetteFrames,
+    formats: ["vertical", "square", "landscape"],
+    inspiredBy: [IDEA("a mood grade on a contrast beat")],
+    importPath: "src/motion/library/reel/light/MoodGrade",
+    usage:
+      'Timeline overlay on layer below-captions with ground "transparent", anchor face, on the same word and span as fx-mood-grade (look moody or bw)',
+    cues: moodGradeVignetteCues,
+    overlay: {
+      family: "light",
+      beats: ["contrast", "before-after", "story-turn", "emotion"],
+      intensity: [2, 5],
+      pairsWith: ["fx-mood-grade"],
+      avoidWith: ["fx-spotlight", "fx-grade-swipe"],
+      showcase: { atSec: 2.0, durationSec: 2.6, anchor: "face" },
+      layers: ["below-captions"],
+      class: "major",
+      anchorProps: { x: "anchorX", y: "anchorY" },
+    },
   }),
   defineItem({
     id: "fx-grade-swipe",
@@ -98,7 +133,8 @@ export const items: LibraryItem[] = [
       beats: ["before-after", "comparison", "contrast"],
       intensity: [2, 5],
       avoidWith: ["fx-mood-grade"],
-      showcase: { props: { look: "bw" }, atSec: 2.0, durationSec: 2.7 },
+      // On a centred talking head the seam rests on the cheek edge, both eyes on one side, not through the nose.
+      showcase: { props: { look: "bw", restShare: 0.62 }, atSec: 2.0, durationSec: 2.7 },
       layers: ["below-captions"],
       class: "major",
     },
@@ -172,7 +208,7 @@ export const items: LibraryItem[] = [
     category: "effects",
     title: "Film strip timeline in the bottom third",
     description:
-      'A dark film strip with sprocket holes slides into the bottom third; a red playhead with a running timecode sweeps over a row of illustrative frames (tinted blocks, not real footage), lighting the frame under it with a tick each. For an example, a "here\'s the edit" moment or a transition between parts of a story; it hides the captions while it shows.',
+      "A dark film strip with sprocket holes slides into the bottom third; a red playhead with the source timecode (m:ss) sweeps over a row of frames of the speaker's own footage (`media` sampled between fromSec and toSec, or `frames` stills; tinted stand-ins without either), lighting the frame under it with a tick each. For an example, a \"here's the edit\" moment or a transition between parts of a story; it hides the captions while it shows.",
     tags: [
       "film strip",
       "timeline",
@@ -197,13 +233,24 @@ export const items: LibraryItem[] = [
     ],
     importPath: "src/motion/library/reel/light/FilmTimeline",
     usage:
-      'Timeline overlay on layer below-captions with ground "transparent", no anchor (its default sits in the bottom third inside the safe zone); the lower-third anchor point (y 5/6) is below the safe zone',
+      'Timeline overlay on layer below-captions with ground "transparent", no anchor (its default sits in the bottom third inside the safe zone); set media to the clip\'s source video under public/ with fromSec/toSec (or frames to stills) so the strip shows the real footage',
     cues: filmTimelineCues,
     overlay: {
       family: "light",
       beats: ["transition", "story-turn", "example", "product-demo", "explanation"],
       intensity: [2, 5],
-      showcase: { atSec: 2.0, durationSec: 2.8 },
+      // Frames of the showcase clip's own source (the recut's imported take), the speaker's face at 0.53 of its width.
+      showcase: {
+        props: {
+          media:
+            "projects/fx-showcase/assets/imported/3e8cbd6d701f1c598fc6f8b965948db75624c0eb6b8e83daf048e7d11d0cd8e2.mp4",
+          fromSec: 0.5,
+          toSec: 12.5,
+          focusX: 0.53,
+        },
+        atSec: 2.0,
+        durationSec: 2.8,
+      },
       layers: ["below-captions", "above-captions"],
       class: "major",
       yieldCaptions: "hide",

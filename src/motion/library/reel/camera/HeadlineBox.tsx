@@ -6,6 +6,7 @@ import { useFittedLinesFontSize } from "../../../text";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { landEase } from "./camera-cover";
 
 /**
  * `cam-headline-box`: the whole picture shrinks into a rounded card in the lower part of the frame, on a flat ground,
@@ -20,30 +21,33 @@ export const camHeadlineBoxSchema = z.object({
   /** The card's size as a share of the frame, the same on both axes so the frame's shape is kept. */
   shrink: z.number().min(0.45).max(0.8).default(0.64),
   /** The card's top edge as a share of the frame height; the headline sits above it. */
-  top: z.number().min(0.12).max(0.4).default(0.265),
+  top: z.number().min(0.12).max(0.4).default(0.24),
   /** Corner radius in px at 1080 wide at full size. */
   radius: z.number().min(0).max(120).default(44),
   /** The card's shadow opacity on the ground. */
-  shadow: z.number().min(0).max(0.8).default(0.35),
-  /** The flat colour around the card. */
-  groundColor: z.string().default("#f2ede4"),
+  shadow: z.number().min(0).max(0.8).default(0.22),
+  /**
+   * The flat colour around the card: a warm off-white (a beige jacket at about 15% over paper), so it sits with skin and
+   * warm footage rather than reading as a template page. Set it from the footage's dominant warm or cool tone.
+   */
+  groundColor: z.string().default("#efe5d8"),
   /** Zoom on the face inside the card, so the speaker stays readable at the smaller size. */
   pictureZoom: z.number().min(1).max(1.4).default(1.12),
   /** The face, as shares of the frame; the fx compiler fills it from the `face` anchor. */
   originX: Unit.default(0.5),
   originY: Unit.default(0.4),
-  inFrames: z.number().int().min(4).max(30).default(12),
-  holdFrames: z.number().int().min(0).max(450).default(62),
+  inFrames: z.number().int().min(4).max(30).default(16),
+  holdFrames: z.number().int().min(0).max(450).default(58),
   exitFrames: z.number().int().min(0).max(30).default(10),
 });
 export type CamHeadlineBoxProps = z.infer<typeof camHeadlineBoxSchema>;
 export const camHeadlineBoxDefaults = camHeadlineBoxSchema.parse({});
 export const camHeadlineBoxFrames = (p: CamHeadlineBoxProps) => p.inFrames + p.holdFrames + p.exitFrames;
 
-/** 0 → 1 → 0: in on `settle` (the card arrives with one small give), hold, back to full frame on `glide`. */
+/** 0 → 1 → 0: in on `landEase` (the picture shrinks through several sizes and brakes into the card), hold, back on `glide`. */
 export const headlineBoxAmount = (frame: number, p: CamHeadlineBoxProps): number => {
   if (frame < 0) return 0;
-  if (frame < p.inFrames) return progress(frame, 0, p.inFrames, intentCurves.settle);
+  if (frame < p.inFrames) return progress(frame, 0, p.inFrames, landEase);
   const exitAt = p.inFrames + p.holdFrames;
   if (frame < exitAt) return 1;
   if (p.exitFrames === 0 || frame >= exitAt + p.exitFrames) return 0;
@@ -55,7 +59,6 @@ export const camHeadlineBoxAt = (frame: number, p: CamHeadlineBoxProps): CameraS
   const zoom = Math.exp(Math.log(p.pictureZoom) * Math.min(1, a));
   const base: CameraState = { scale: zoom, x: 0, y: 0, originX: p.originX, originY: p.originY };
   if (a <= 0) return base;
-  // The card's size share; `settle` passes 1 by a few percent, which only makes the card a touch smaller.
   const size = 1 - (1 - p.shrink) * a;
   const top = Math.min(1 - size, p.top * Math.min(1, a));
   return {
@@ -86,18 +89,18 @@ export const headlineBoxTitleSchema = z.object({
   accent: z.string().default("#e5342b"),
   /** The band the headline fills, as shares of the frame height: from the safe zone's top to above the card. */
   top: z.number().min(0.1).max(0.4).default(0.125),
-  bottom: z.number().min(0.15).max(0.5).default(0.255),
+  bottom: z.number().min(0.15).max(0.5).default(0.225),
   /** Share of the frame width the headline may span. */
   widthShare: z.number().min(0.4).max(0.74).default(0.72),
   /** Soft dark shadow behind light ink on footage; 0 on a flat ground. */
   shadow: z.number().min(0).max(1).default(0),
-  /** Frames after the block starts before the headline rises, so the card moves first. */
-  delayFrames: z.number().int().min(0).max(20).default(4),
+  /** Frames after the block starts before the headline rises: the card has cleared about three quarters of its band. */
+  delayFrames: z.number().int().min(0).max(20).default(8),
   inFrames: z.number().int().min(3).max(20).default(8),
-  holdFrames: z.number().int().min(0).max(450).default(62),
+  holdFrames: z.number().int().min(0).max(450).default(58),
   exitFrames: z.number().int().min(0).max(20).default(10),
   /** Paints behind the headline in previews; an overlay sets "transparent". */
-  ground: z.string().default("#f2ede4"),
+  ground: z.string().default("#efe5d8"),
 });
 export type HeadlineBoxTitleProps = z.infer<typeof headlineBoxTitleSchema>;
 export const headlineBoxTitleDefaults = headlineBoxTitleSchema.parse({});

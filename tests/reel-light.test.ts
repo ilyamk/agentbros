@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { CAPTION_SAFE_ZONE } from "../src/lib/captions/readability";
 import { combineCameras } from "../src/motion/fx-camera";
-import { items } from "../src/motion/library/reel/light";
 import {
   dotDarkness,
   dotReach,
@@ -11,13 +10,6 @@ import {
   dotRevealFrames,
   dotRevealState,
 } from "../src/motion/library/reel/light/DotReveal";
-import {
-  filmTimelineBox,
-  filmTimelineCues,
-  filmTimelineDefaults,
-  filmTimelineFrames,
-  filmTimelineState,
-} from "../src/motion/library/reel/light/FilmTimeline";
 import {
   gradeSwipeCues,
   gradeSwipeDefaults,
@@ -31,6 +23,10 @@ import {
   moodGradeDefaults,
   moodGradeFrames,
   moodGradeState,
+  moodGradeVignetteCues,
+  moodGradeVignetteDefaults,
+  moodGradeVignetteFrames,
+  moodGradeVignetteState,
 } from "../src/motion/library/reel/light/MoodGrade";
 import {
   spotlightCues,
@@ -39,8 +35,27 @@ import {
   spotlightState,
 } from "../src/motion/library/reel/light/Spotlight";
 import { BeatKindSchema } from "../src/types/fx-plan";
+import type { LibraryItem } from "../src/motion/library/types";
+import { loadOverlayRegistry } from "../src/lib/library/load";
 
-const IDS = ["fx-spotlight", "fx-mood-grade", "fx-grade-swipe", "fx-film-timeline", "fx-dot-reveal"];
+// The film strip draws footage frames through @remotion/media, which resolves in node only through the library
+// loader's hook; the family and the strip load after it.
+let items: LibraryItem[] = [];
+let FT!: typeof import("../src/motion/library/reel/light/FilmTimeline");
+test.before(async () => {
+  await loadOverlayRegistry();
+  items = (await import("../src/motion/library/reel/light")).items;
+  FT = await import("../src/motion/library/reel/light/FilmTimeline");
+});
+
+const IDS = [
+  "fx-spotlight",
+  "fx-mood-grade",
+  "fx-mood-grade-vignette",
+  "fx-grade-swipe",
+  "fx-film-timeline",
+  "fx-dot-reveal",
+];
 const item = (id: string) => {
   const found = items.find((entry) => entry.id === id);
   assert.ok(found, `${id} is registered`);
@@ -52,7 +67,7 @@ const hero = (cues: { weight?: string; frame: number }[]) => {
   return heroes[0]!.frame;
 };
 
-test("family D registers its five blocks with defaults that parse and durations that match", () => {
+test("family D registers its six blocks with defaults that parse and durations that match", () => {
   assert.deepEqual(items.map((entry) => entry.id).sort(), [...IDS].sort());
   for (const id of IDS) {
     const entry = item(id);
@@ -159,9 +174,14 @@ test("fx-spotlight: dark at first, opens on the hero cue, seeded glitter, gone a
     for (const speck of spotlightState(f, p).specks)
       assert.ok(Math.hypot(speck.x - p.anchorX, speck.y - p.anchorY) > p.radius * 0.8);
   assert.equal(item("fx-spotlight").overlayBox, undefined, "full-frame light: no card box");
+  // Few, large glints: at most eight at once, each at least 14 px (7 px at half size) at its peak.
+  for (let f = 0; f < spotlightFrames(p); f++) {
+    const visible = spotlightState(f, p).specks.filter((speck) => speck.size > 2);
+    assert.ok(visible.length <= 8 || f < hit, `frame ${f}: ${visible.length} glints`);
+  }
 });
 
-test("fx-dot-reveal: nothing at the ends, the screen fills on the hero cue, the face keeps tiny dots", () => {
+test("fx-dot-reveal: nothing at the ends, the screen fills on the hero cue, the face stays clean", () => {
   const p = dotRevealDefaults;
   const reach = dotReach(p);
   const darkAt = (frame: number, dist: number) => dotDarkness(dist, p, dotRevealState(frame, p, reach), reach);
@@ -169,24 +189,47 @@ test("fx-dot-reveal: nothing at the ends, the screen fills on the hero cue, the 
   const hit = hero(dotRevealCues(p));
   assert.ok(darkAt(hit, reach * 0.9) > 0.6, "far field near solid at the hit");
   assert.equal(darkAt(dotRevealFrames(p) - 1, reach * 0.9), 0, "last frame clean");
-  for (let f = 0; f < dotRevealFrames(p); f++) assert.ok(darkAt(f, p.faceRadius * 0.5) < 0.05, "face clear");
+  for (let f = 0; f < dotRevealFrames(p); f++) assert.equal(darkAt(f, p.faceRadius), 0, "no dots on the face");
   assert.equal(darkAt(hit + 2, 600), darkAt(hit + 2, 600), "deterministic");
 });
 
 test("fx-film-timeline: slides in to land on the hero cue, ticks per frame, box inside the safe zone", () => {
-  const p = filmTimelineDefaults;
-  assert.equal(filmTimelineState(0, p).opacity, 0);
-  const cues = filmTimelineCues(p);
-  const land = filmTimelineState(hero(cues), p);
+  const p = FT.filmTimelineDefaults;
+  assert.equal(FT.filmTimelineState(0, p).opacity, 0);
+  const cues = FT.filmTimelineCues(p);
+  const land = FT.filmTimelineState(hero(cues), p);
   assert.equal(land.slide, 0);
   assert.equal(land.opacity, 1);
   assert.equal(cues.filter((cue) => cue.sfx === "tick").length, p.count - 1, "a tick per frame boundary");
-  assert.equal(filmTimelineState(filmTimelineFrames(p), p).opacity, 0);
-  assert.deepEqual(filmTimelineState(40, p), filmTimelineState(40, p));
-  const box = filmTimelineBox(p);
+  assert.equal(FT.filmTimelineState(FT.filmTimelineFrames(p), p).opacity, 0);
+  assert.deepEqual(FT.filmTimelineState(40, p), FT.filmTimelineState(40, p));
+  const box = FT.filmTimelineBox(p);
   const zone = CAPTION_SAFE_ZONE.vertical;
   assert.ok(box.x * 1080 >= zone.left && (box.x + box.w) * 1080 <= zone.right, "inside horizontally");
   assert.ok(box.y * 1920 >= zone.top && (box.y + box.h) * 1920 <= zone.bottom, "inside vertically");
   assert.deepEqual(item("fx-film-timeline").overlay!.box, box);
   assert.equal(item("fx-film-timeline").overlay!.yieldCaptions, "hide");
+});
+
+test("fx-film-timeline: frames sampled evenly from the source, the code reads source m:ss", () => {
+  assert.deepEqual(FT.filmFrameTimes({ count: 4, fromSec: 10, toSec: 18 }), [11, 13, 15, 17]);
+  assert.equal(FT.filmTimecode(0), "0:00");
+  assert.equal(FT.filmTimecode(75.9), "1:15");
+  assert.equal(FT.filmTimecode(3725), "1:02:05");
+  const p = FT.filmTimelineSchema.parse({ media: "projects/x/clip.mp4", fromSec: 2, toSec: 12 });
+  assert.equal(p.media, "projects/x/clip.mp4");
+});
+
+test("fx-mood-grade-vignette: the front half shares the grade's envelope and lands silently with it", () => {
+  const grade = moodGradeDefaults;
+  const vignette = moodGradeVignetteDefaults;
+  assert.equal(moodGradeFrames(grade), moodGradeVignetteFrames(vignette));
+  for (let f = 0; f <= moodGradeFrames(grade); f++)
+    assert.ok(
+      Math.abs(moodGradeVignetteState(f, vignette).darkness / vignette.strength - moodGradeState(f, grade).strength) <
+        1e-9,
+      `frame ${f}`,
+    );
+  assert.equal(moodGradeVignetteCues(vignette)[0]!.sfx, "none");
+  assert.ok(item("fx-mood-grade").overlay!.pairsWith!.includes("fx-mood-grade-vignette"));
 });

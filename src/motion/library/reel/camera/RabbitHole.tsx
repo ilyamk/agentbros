@@ -9,8 +9,8 @@ import { coverScale, rollPivot } from "./camera-cover";
 
 /**
  * `cam-rabbit-hole`: falling into the speaker. The camera accelerates toward the face (log zoom on `quadIn`, the fall),
- * rolls a few degrees (the scale never drops below what hides the frame's edges at that roll) and darkens and blurs as
- * it reaches the cut. `cam-rabbit-hole-tunnel`, a behind-subject block, draws the tunnel: frame-shaped outlines that
+ * rolls a few degrees (the scale never drops below what hides the frame's edges at that roll) and darkens toward black
+ * (losing colour, not gaining it) and blurs as it reaches the cut. `cam-rabbit-hole-tunnel`, a behind-subject block, draws the tunnel: frame-shaped outlines that
  * recede toward the face behind the speaker, faster and faster, under a closing vignette. One inset per frame is all a
  * camera state carries, so the tunnel is drawn, not nested.
  */
@@ -25,7 +25,7 @@ export const camRabbitHoleSchema = z.object({
   /** Frames of the fall; the cut lands on its last frame. */
   fallFrames: z.number().int().min(6).max(40).default(18),
   /** How far the picture darkens at the bottom (0 none, 0.8 nearly black). */
-  darken: z.number().min(0).max(0.85).default(0.5),
+  darken: z.number().min(0).max(0.85).default(0.78),
   /** Motion blur at the bottom, px at 1080 wide. */
   blurPx: z.number().min(0).max(20).default(8),
   /** The face, as shares of the frame; the fx compiler fills it from the `face` anchor. */
@@ -50,7 +50,7 @@ export const camRabbitHoleAt = (frame: number, p: CamRabbitHoleProps): CameraSta
   const late = progress(frame, 0, p.fallFrames, curves.quadIn);
   const filter =
     late > 0.001
-      ? `brightness(${(1 - p.darken * late).toFixed(3)}) contrast(${(1 + 0.18 * late).toFixed(3)}) saturate(${(1 + 0.25 * late).toFixed(3)})`
+      ? `brightness(${(1 - p.darken * late).toFixed(3)}) contrast(${(1 + 0.18 * late).toFixed(3)}) saturate(${(1 - 0.3 * late).toFixed(3)})`
       : "";
   const speedBlur = zoomBlur((f) => Math.log(p.depth) * fallAt(f, p), frame, 1080, p.blurPx);
   return {
@@ -83,7 +83,7 @@ export const rabbitHoleTunnelSchema = z.object({
   /** Outlines that pass by over the fall: the tunnel's speed. */
   travel: z.number().min(0.5).max(6).default(2.6),
   color: z.string().default("#ffffff"),
-  strokePx: z.number().min(2).max(14).default(5),
+  strokePx: z.number().min(2).max(14).default(9),
   /** Outlines' opacity at their brightest. */
   lineOpacity: z.number().min(0.1).max(1).default(0.8),
   /** Darkness of the vignette at the bottom of the fall. */
@@ -119,7 +119,7 @@ export const rabbitHoleTunnelState = (
   }).filter((ring) => ring.size > INNER * 0.5);
   return {
     rings,
-    vignette: p.vignette * progress(frame, 0, p.fallFrames, curves.quadIn),
+    vignette: p.vignette * progress(frame, 0, p.fallFrames, curves.drift),
     opacity: progress(frame, 0, Math.min(3, p.fallFrames), curves.linear),
   };
 };
@@ -147,7 +147,13 @@ export const RabbitHoleTunnel: React.FC<RabbitHoleTunnelProps> = (p) => {
           background: `radial-gradient(ellipse ${width * 0.75}px ${height * 0.5}px at ${ax}px ${ay}px, rgba(0,0,0,0) 30%, rgba(0,0,0,${state.vignette}) 100%)`,
         }}
       />
-      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} style={{ position: "absolute", inset: 0 }}>
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        // A soft dark edge keeps the light outlines legible on bright footage (white blinds, a window).
+        style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 ${2 * unit}px ${6 * unit}px rgba(0,0,0,0.5))` }}
+      >
         {state.rings.map((ring, index) => {
           // Each outline is the frame scaled toward the vanishing point: the outer edge is the frame, the inner ones
           // converge on the face.
@@ -166,7 +172,7 @@ export const RabbitHoleTunnel: React.FC<RabbitHoleTunnelProps> = (p) => {
               fill="none"
               stroke={p.color}
               strokeOpacity={ring.opacity}
-              strokeWidth={p.strokePx * unit * Math.max(0.5, ring.size)}
+              strokeWidth={p.strokePx * unit * Math.max(0.7, ring.size)}
             />
           );
         })}

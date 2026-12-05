@@ -1,3 +1,4 @@
+import { Easing } from "remotion";
 import type { CameraState } from "../../types";
 
 /**
@@ -83,3 +84,10 @@ export const rollPivot = (originX: number, originY: number) => ({
   x: Math.min(0.7, Math.max(0.3, originX)),
   y: Math.min(0.7, Math.max(0.3, originY)),
 });
+
+/**
+ * The camera family's arrival ease: a soft start and a long brake, so no single frame carries more than about 15% of
+ * the move (a front-loaded ease reads as a jump cut on a full-frame zoom or a card) and the move passes through several
+ * visibly intermediate sizes before it lands. Stays inside 0..1: no give past the target.
+ */
+export const landEase = Easing.bezier(0.25, 0.1, 0.2, 1);

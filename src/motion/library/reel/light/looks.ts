@@ -25,12 +25,14 @@ const IDENTITY: Record<FilterFn, number> = {
 
 /** Each look's filter chain at full strength, in the order Chrome applies it. */
 export const LOOK_STEPS: Record<Look, readonly Step[]> = {
-  // Low key: darker, flatter colour, a touch of warmth so skin stays alive in the shadow.
+  // Low key: clearly darker, much flatter colour and harder contrast, a touch of warmth so skin stays alive in the
+  // shadow. Strong on purpose: on a phone a gentle grade on a high-key shot passes unnoticed (about 30% darker on
+  // light walls); harder contrast would clip fair skin toward yellow. `fx-mood-grade-vignette` closes the edges.
   moody: [
-    ["saturate", 0.6],
-    ["sepia", 0.08],
-    ["contrast", 1.2],
-    ["brightness", 0.78],
+    ["saturate", 0.55],
+    ["sepia", 0.06],
+    ["contrast", 1.26],
+    ["brightness", 0.64],
   ],
   // Silver print: no colour, a little punch.
   bw: [
