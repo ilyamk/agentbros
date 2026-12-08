@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Bug fixes
+
+- Remotion 4.0.547: browser checks no longer fail with an installed Chromium, and exact-version licence reviews cover the new packages
+
+### Contributors
+
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.3.0
 
 ### Motion library
