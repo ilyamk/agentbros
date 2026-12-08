@@ -329,7 +329,7 @@ Includes production, development, optional/platform packages and the package man
 | @tanstack/virtual-core | 3.17.7 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/dom | 10.4.2 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/react | 16.3.3 | MIT | allowed | 1 | Automatic policy |
-| @testing-library/user-event | 14.6.12 | MIT | allowed | 1 | Automatic policy |
+| @testing-library/user-event | 14.6.13 | MIT | allowed | 1 | Automatic policy |
 | @tweenjs/tween.js | 23.1.3 | MIT | allowed | 1 | Automatic policy |
 | @tybys/wasm-util | 0.10.5 | MIT | allowed | 1 | supported |
 | @types/aria-query | 5.0.4 | MIT | allowed | 1 | Automatic policy |
@@ -357,11 +357,11 @@ Includes production, development, optional/platform packages and the package man
 | @types/eslint | 9.6.1 | MIT | allowed | 1 | Automatic policy |
 | @types/estree | 1.0.10 | MIT | allowed | 1 | Automatic policy |
 | @types/json-schema | 7.0.15 | MIT | allowed | 1 | Automatic policy |
-| @types/node | 26.6.6 | MIT | allowed | 1 | Automatic policy |
+| @types/node | 26.6.11 | MIT | allowed | 1 | Automatic policy |
 | @types/offscreencanvas | 2019.7.3 | MIT | allowed | 1 | Automatic policy |
 | @types/react-dom | 19.3.0 | MIT | allowed | 1 | Automatic policy |
 | @types/react-reconciler | 0.28.9 | MIT | allowed | 1 | Automatic policy |
-| @types/react | 19.3.0 | MIT | allowed | 1 | Automatic policy |
+| @types/react | 19.3.3 | MIT | allowed | 1 | Automatic policy |
 | @types/stats.js | 0.17.4 | MIT | allowed | 1 | Automatic policy |
 | @types/three | 0.187.0 | MIT | allowed | 1 | Automatic policy |
 | @types/use-sync-external-store | 0.0.6 | MIT | allowed | 1 | Automatic policy |
@@ -390,8 +390,8 @@ Includes production, development, optional/platform packages and the package man
 | @use-gesture/core | 10.3.1 | MIT | allowed | 1 | Automatic policy |
 | @use-gesture/react | 10.3.1 | MIT | allowed | 1 | Automatic policy |
 | @vitejs/plugin-react | 6.3.0 | MIT | allowed | 1 | Automatic policy |
-| @vitest/mocker | 5.1.0 | MIT | allowed | 1 | Automatic policy |
-| @vitest/spy | 5.1.0 | MIT | allowed | 1 | Automatic policy |
+| @vitest/mocker | 5.1.2 | MIT | allowed | 1 | Automatic policy |
+| @vitest/spy | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/ast | 1.14.1 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/floating-point-hex-parser | 1.13.2 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/helper-api-error | 1.13.2 | MIT | allowed | 1 | Automatic policy |
@@ -446,7 +446,7 @@ Includes production, development, optional/platform packages and the package man
 | convert-source-map | 2.0.0 | MIT | allowed | 1 | Automatic policy |
 | cosmiconfig | 8.3.6 | MIT | allowed | 1 | Automatic policy |
 | cross-env | 7.0.3 | MIT | allowed | 1 | Automatic policy |
-| cross-spawn | 7.0.6 | MIT | allowed | 1 | Automatic policy |
+| cross-spawn | 7.1.2 | MIT | allowed | 1 | Automatic policy |
 | css-loader | 7.1.4 | MIT | allowed | 1 | Automatic policy |
 | csstype | 3.2.3 | MIT | allowed | 1 | Automatic policy |
 | d3-array | 2.12.1 | BSD-3-Clause | allowed | 1 | Automatic policy |
@@ -586,8 +586,8 @@ Includes production, development, optional/platform packages and the package man
 | lru-cache | 11.5.3 | BlueOak-1.0.0 | allowed | 1 | Automatic policy |
 | lru-cache | 5.1.1 | ISC | allowed | 1 | Automatic policy |
 | lru-cache | 6.0.0 | ISC | allowed | 1 | Automatic policy |
-| lucide-react | 1.74.0 | ISC | allowed | 1 | Automatic policy |
-| lucide-static | 1.74.0 | ISC | allowed | 1 | Automatic policy |
+| lucide-react | 1.84.0 | ISC | allowed | 1 | Automatic policy |
+| lucide-static | 1.84.0 | ISC | allowed | 1 | Automatic policy |
 | lz-string | 1.5.0 | MIT | allowed | 1 | Automatic policy |
 | maath | 0.10.8 | MIT | allowed | 0 | conditional |
 | magic-string | 0.30.21 | MIT | allowed | 1 | Automatic policy |
@@ -690,7 +690,7 @@ Includes production, development, optional/platform packages and the package man
 | tailwindcss | 4.3.5 | MIT | allowed | 1 | Automatic policy |
 | tapable | 2.3.4 | MIT | allowed | 1 | Automatic policy |
 | terser-webpack-plugin | 5.6.1 | MIT | allowed | 1 | Automatic policy |
-| terser | 5.51.2 | BSD-2-Clause | allowed | 1 | Automatic policy |
+| terser | 5.51.4 | BSD-2-Clause | allowed | 1 | Automatic policy |
 | three-mesh-bvh | 0.8.3 | MIT | allowed | 1 | Automatic policy |
 | three-stdlib | 2.36.1 | MIT | allowed | 1 | Automatic policy |
 | three | 0.187.0 | MIT | allowed | 1 | Automatic policy |
@@ -721,7 +721,7 @@ Includes production, development, optional/platform packages and the package man
 | utility-types | 3.11.0 | MIT | allowed | 1 | Automatic policy |
 | victory-vendor | 37.4.1 | MIT AND ISC AND BSD-3-Clause | allowed | 1 | Automatic policy |
 | vite | 8.3.8 | MIT | allowed | 1 | Automatic policy |
-| vitest | 5.1.0 | MIT | allowed | 1 | Automatic policy |
+| vitest | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | w3c-xmlserializer | 6.0.0 | MIT | allowed | 1 | Automatic policy |
 | wasm-feature-detect | 1.10.1 | Apache-2.0 | allowed | 1 | Automatic policy |
 | watchpack | 2.6.4 | MIT | allowed | 1 | Automatic policy |
@@ -734,7 +734,6 @@ Includes production, development, optional/platform packages and the package man
 | whatwg-url | 17.3.0 | MIT | allowed | 1 | Automatic policy |
 | which | 2.0.2 | ISC | allowed | 1 | Automatic policy |
 | why-is-node-running | 3.2.1 | MIT | allowed | 1 | Automatic policy |
-| ws | 8.21.0 | MIT | allowed | 1 | Automatic policy |
 | ws | 8.23.0 | MIT | allowed | 1 | Automatic policy |
 | xml-name-validator | 5.0.0 | Apache-2.0 | allowed | 1 | Automatic policy |
 | xmlchars | 2.2.0 | MIT | allowed | 1 | Automatic policy |
