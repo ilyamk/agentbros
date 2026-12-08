@@ -648,7 +648,25 @@
     "6037b7fb3042374cf4be7aed6181b099f9d6a784e7ffec3ef31f70224713e965": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"bb29645b351711f165e3fd0924f55c6e8e694d14\",\"tarball\":\"https://registry.npmjs.org/@remotion/studio-protocol/-/studio-protocol-4.0.547.tgz\",\"fileCount\":29,\"integrity\":\"sha512-Aof6WAYOWS00E3wwi2j9ifsYj07cWaTPOW8Cd97GpaMnbKLOojMEyjCSD+uZZg5P1kWAVRHfJFHgo/R3fsxTlg==\",\"signatures\":[{\"sig\":\"MEQCIAqhaaQN5vXE3P1mwinshAQp7fnI46Z4oW9t2/58w+a4AiB/cOz89zf7pRbqCR99K8kyZzs99JMTCPkUI2jQ0iI5GA==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQDfgq3BKtdTzmQnYAt0dGWmuiHIAANnvqAHnFknCPCz6wIgMtLgHJuHHfOtLWVx+WEy4Esu1zzJqMko54hMHgw41g0=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":322799},\"main\":\"dist/index.cjs\",\"name\":\"@remotion/studio-protocol\",\"type\":\"module\",\"types\":\"dist/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"bb29645b351711f165e3fd0924f55c6e8e694d14\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.cjs\"},\"./package.json\":\"./package.json\"},\"license\":\"SEE LICENSE IN LICENSE.md\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test\",\"watch\":\"node ../.monorepo/tsrs.cjs -w\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/studio-protocol\",\"keywords\":[\"remotion\",\"studio\",\"protocol\",\"elements\",\"drag-and-drop\"],\"_integrity\":\"sha512-Aof6WAYOWS00E3wwi2j9ifsYj07cWaTPOW8Cd97GpaMnbKLOojMEyjCSD+uZZg5P1kWAVRHfJFHgo/R3fsxTlg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/studio-protocol\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Create Element payloads and request installation into Remotion Studio\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"zod\":\"4.6.7\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/studio-protocol_4.0.547_1795539227085_0.017087665852883016\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/studio-protocol@4.0.547\",\"version\":\"4.0.547\"}",
     "eced2b65de5bc3a8c9a3a9e23a864a896c7a68aa64cc6df62d40f352bc34ac63": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"4b8770ca85dd97e349594690b37ed941627b1ac5\",\"tarball\":\"https://registry.npmjs.org/@remotion/transitions/-/transitions-4.0.547.tgz\",\"fileCount\":116,\"integrity\":\"sha512-NZdFS+6HyihcU3+xMUxjp3SGDq13/+/Kq59xjg8ey8fII0c7FgXg9tiZ3/qXWrHCMeOG/muyPdXhBPOefJkmgA==\",\"signatures\":[{\"sig\":\"MEUCIFew+piSUiiVfiM5aV+rxkf3KHlwmtckPnLDv1D05foNAiEAyGiANSVeXuZkeImbmO6iBXP7indDp/QoWSjmMthjoWM=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIHpf4qVovbISUQUvx6KnfgFbL6/xoQlRuqbYX7NTEpipAiEA3Do25s9CejQCIeWCB0hjhvEgLPrKuig/8eAzbD9le80=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":585910},\"main\":\"dist/esm/index.mjs\",\"name\":\"@remotion/transitions\",\"types\":\"dist/index.d.ts\",\"author\":\"Jonny Burger\",\"module\":\"dist/esm/index.js\",\"shasum\":\"4b8770ca85dd97e349594690b37ed941627b1ac5\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./cube\":{\"types\":\"./dist/presentations/cube.d.ts\",\"import\":\"./dist/esm/cube.mjs\",\"module\":\"./dist/esm/cube.mjs\",\"require\":\"./dist/presentations/cube.js\"},\"./fade\":{\"types\":\"./dist/presentations/fade.d.ts\",\"import\":\"./dist/esm/fade.mjs\",\"module\":\"./dist/esm/fade.mjs\",\"require\":\"./dist/presentations/fade.js\"},\"./flip\":{\"types\":\"./dist/presentations/flip.d.ts\",\"import\":\"./dist/esm/flip.mjs\",\"module\":\"./dist/esm/flip.mjs\",\"require\":\"./dist/presentations/flip.js\"},\"./iris\":{\"types\":\"./dist/presentations/iris.d.ts\",\"import\":\"./dist/esm/iris.mjs\",\"module\":\"./dist/esm/iris.mjs\",\"require\":\"./dist/presentations/iris.js\"},\"./none\":{\"types\":\"./dist/presentations/none.d.ts\",\"import\":\"./dist/esm/none.mjs\",\"module\":\"./dist/esm/none.mjs\",\"require\":\"./dist/presentations/none.js\"},\"./swap\":{\"types\":\"./dist/presentations/swap.d.ts\",\"import\":\"./dist/esm/swap.mjs\",\"module\":\"./dist/esm/swap.mjs\",\"require\":\"./dist/presentations/swap.js\"},\"./wipe\":{\"types\":\"./dist/presentations/wipe.d.ts\",\"import\":\"./dist/esm/wipe.mjs\",\"module\":\"./dist/esm/wipe.mjs\",\"require\":\"./dist/presentations/wipe.js\"},\"./slide\":{\"types\":\"./dist/presentations/slide.d.ts\",\"import\":\"./dist/esm/slide.mjs\",\"module\":\"./dist/esm/slide.mjs\",\"require\":\"./dist/presentations/slide.js\"},\"./ripple\":{\"types\":\"./dist/presentations/ripple.d.ts\",\"import\":\"./dist/esm/ripple.mjs\",\"module\":\"./dist/esm/ripple.mjs\",\"require\":\"./dist/presentations/ripple.js\"},\"./dissolve\":{\"types\":\"./dist/presentations/dissolve.d.ts\",\"import\":\"./dist/esm/dissolve.mjs\",\"module\":\"./dist/esm/dissolve.mjs\",\"require\":\"./dist/presentations/dissolve.js\"},\"./push-cut\":{\"types\":\"./dist/presentations/push-cut.d.ts\",\"import\":\"./dist/esm/push-cut.mjs\",\"module\":\"./dist/esm/push-cut.mjs\",\"require\":\"./dist/presentations/push-cut.js\"},\"./book-flip\":{\"types\":\"./dist/presentations/book-flip.d.ts\",\"import\":\"./dist/esm/book-flip.mjs\",\"module\":\"./dist/esm/book-flip.mjs\",\"require\":\"./dist/presentations/book-flip.js\"},\"./crosswarp\":{\"types\":\"./dist/presentations/crosswarp.d.ts\",\"import\":\"./dist/esm/crosswarp.mjs\",\"module\":\"./dist/esm/crosswarp.mjs\",\"require\":\"./dist/presentations/crosswarp.js\"},\"./film-burn\":{\"types\":\"./dist/presentations/film-burn.d.ts\",\"import\":\"./dist/esm/film-burn.mjs\",\"module\":\"./dist/esm/film-burn.mjs\",\"require\":\"./dist/presentations/film-burn.js\"},\"./zoom-blur\":{\"types\":\"./dist/presentations/zoom-blur.d.ts\",\"import\":\"./dist/esm/zoom-blur.mjs\",\"module\":\"./dist/esm/zoom-blur.mjs\",\"require\":\"./dist/presentations/zoom-blur.js\"},\"./blur-slide\":{\"types\":\"./dist/presentations/blur-slide.d.ts\",\"import\":\"./dist/esm/blur-slide.mjs\",\"module\":\"./dist/esm/blur-slide.mjs\",\"require\":\"./dist/presentations/blur-slide.js\"},\"./clock-wipe\":{\"types\":\"./dist/presentations/clock-wipe.d.ts\",\"import\":\"./dist/esm/clock-wipe.mjs\",\"module\":\"./dist/esm/clock-wipe.mjs\",\"require\":\"./dist/presentations/clock-wipe.js\"},\"./cross-zoom\":{\"types\":\"./dist/presentations/cross-zoom.d.ts\",\"import\":\"./dist/esm/cross-zoom.mjs\",\"module\":\"./dist/esm/cross-zoom.mjs\",\"require\":\"./dist/presentations/cross-zoom.js\"},\"./dreamy-zoom\":{\"types\":\"./dist/presentations/dreamy-zoom.d.ts\",\"import\":\"./dist/esm/dreamy-zoom.mjs\",\"module\":\"./dist/esm/dreamy-zoom.mjs\",\"require\":\"./dist/presentations/dreamy-zoom.js\"},\"./linear-blur\":{\"types\":\"./dist/presentations/linear-blur.d.ts\",\"import\":\"./dist/esm/linear-blur.mjs\",\"module\":\"./dist/esm/linear-blur.mjs\",\"require\":\"./dist/presentations/linear-blur.js\"},\"./zoom-in-out\":{\"types\":\"./dist/presentations/zoom-in-out.d.ts\",\"import\":\"./dist/esm/zoom-in-out.mjs\",\"module\":\"./dist/esm/zoom-in-out.mjs\",\"require\":\"./dist/presentations/zoom-in-out.js\"},\"./package.json\":\"./package.json\"},\"license\":\"SEE LICENSE IN LICENSE.md\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/transitions\",\"keywords\":[\"remotion\",\"transitions\"],\"_integrity\":\"sha512-NZdFS+6HyihcU3+xMUxjp3SGDq13/+/Kq59xjg8ey8fII0c7FgXg9tiZ3/qXWrHCMeOG/muyPdXhBPOefJkmgA==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/transitions\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Library for creating transitions in Remotion\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\",\"@remotion/paths\":\"4.0.547\",\"@remotion/shapes\":\"4.0.547\",\"@remotion/motion-blur\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"cube\":[\"dist/presentations/cube.d.ts\"],\"fade\":[\"dist/presentations/fade.d.ts\"],\"flip\":[\"dist/presentations/flip.d.ts\"],\"iris\":[\"dist/presentations/iris.d.ts\"],\"none\":[\"dist/presentations/none.d.ts\"],\"swap\":[\"dist/presentations/swap.d.ts\"],\"wipe\":[\"dist/presentations/wipe.d.ts\"],\"slide\":[\"dist/presentations/slide.d.ts\"],\"ripple\":[\"dist/presentations/ripple.d.ts\"],\"dissolve\":[\"dist/presentations/dissolve.d.ts\"],\"push-cut\":[\"dist/presentations/push-cut.d.ts\"],\"book-flip\":[\"dist/presentations/book-flip.d.ts\"],\"crosswarp\":[\"dist/presentations/crosswarp.d.ts\"],\"film-burn\":[\"dist/presentations/film-burn.d.ts\"],\"zoom-blur\":[\"dist/presentations/zoom-blur.d.ts\"],\"blur-slide\":[\"dist/presentations/blur-slide.d.ts\"],\"clock-wipe\":[\"dist/presentations/clock-wipe.d.ts\"],\"cross-zoom\":[\"dist/presentations/cross-zoom.d.ts\"],\"dreamy-zoom\":[\"dist/presentations/dreamy-zoom.d.ts\"],\"linear-blur\":[\"dist/presentations/linear-blur.d.ts\"],\"zoom-in-out\":[\"dist/presentations/zoom-in-out.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"remotion\":\"4.0.547\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@webgpu/types\":\"0.1.74\",\"@remotion/player\":\"4.0.547\",\"@remotion/test-utils\":\"4.0.547\",\"@happy-dom/global-registrator\":\"14.5.1\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/transitions_4.0.547_1795539196185_0.10602095078523055\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/transitions@4.0.547\",\"version\":\"4.0.547\"}",
     "5d6beda09719e8a1a5a22a46fe56cbc8e0169a2cd35c2f44c5ec6ac6e36a5c81": "{\"dist\":{\"shasum\":\"ced1eaa988da91204341345833233ee7e21b89ec\",\"tarball\":\"https://registry.npmjs.org/@remotion/web-renderer/-/web-renderer-4.0.547.tgz\",\"fileCount\":110,\"integrity\":\"sha512-IJq24tzI2UQXTs7V9I6iUit694KU41j8rKcp6nhcXClVOPMHwOQwYnEuAWpQemaNgxuBh3OyeTDk0ooYblrB/Q==\",\"signatures\":[{\"sig\":\"MEQCIA2IQ4/KFVATT5BRsPkRoJdygUmR2T5uzpb1Izha+4/YAiBCVRVuHpDZ40c5sUjNqTIOVUYhniRAz7rWKYOC7OZqTA==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEYCIQDjK4SBWCxwdtDfFvhURxUraNv3AQF+ZN2IoPGt5N2baAIhANNOkovby/5AyOwJJWcSFyQoc3WFovjaYTGrsyzpEkon\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":383146},\"main\":\"dist/index.js\",\"name\":\"@remotion/web-renderer\",\"type\":\"module\",\"author\":\"Remotion <jonny@remotion.dev>\",\"shasum\":\"ced1eaa988da91204341345833233ee7e21b89ec\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\"},\"./package.json\":\"./package.json\"},\"license\":\"SEE LICENSE IN LICENSE.md\",\"scripts\":{\"lint\":\"eslint src test\",\"make\":\"node ../.monorepo/tsrs.cjs && bun --env-file=../.env.bundle bundle.ts\",\"watch\":\"node ../.monorepo/tsrs.cjs -w\",\"format\":\"oxfmt src test\",\"studio\":\"cd ../example && bunx remotion studio ../web-renderer/src/test/studio.ts --public-dir=../example-videos/videos\",\"remotion\":\"cd ../example && bunx remotion studio ../web-renderer/src/test/studio.ts --public-dir=../example-videos/videos\",\"formatting\":\"oxfmt src test --check\",\"testwebrenderer\":\"bun test ./test && bun ./test/browser-info.ts && bun ./test/run-browser-projects.ts\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/web-renderer/\",\"keywords\":[\"remotion\",\"renderer\",\"web\"],\"_integrity\":\"sha512-IJq24tzI2UQXTs7V9I6iUit694KU41j8rKcp6nhcXClVOPMHwOQwYnEuAWpQemaNgxuBh3OyeTDk0ooYblrB/Q==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/web-renderer\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Render videos in the browser\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{\"remotion\":\"4.0.547\",\"mediabunny\":\"1.66.0\",\"@remotion/licensing\":\"4.0.547\",\"@mediabunny/aac-encoder\":\"1.66.0\",\"@mediabunny/mp3-encoder\":\"1.66.0\",\"@mediabunny/flac-encoder\":\"1.66.0\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"zod\":\"4.6.7\",\"pngjs\":\"7.0.0\",\"react\":\"19.3.1\",\"three\":\"0.178.0\",\"eslint\":\"9.19.0\",\"vitest\":\"5.0.3\",\"react-dom\":\"19.3.1\",\"playwright\":\"1.65.1\",\"typescript\":\"7.1.0-beta\",\"@types/pngjs\":\"6.0.5\",\"@types/three\":\"0.170.0\",\"@remotion/fonts\":\"4.0.547\",\"@remotion/media\":\"4.0.547\",\"@remotion/paths\":\"4.0.547\",\"@remotion/three\":\"4.0.547\",\"@remotion/player\":\"4.0.547\",\"@remotion/shapes\":\"4.0.547\",\"@remotion/effects\":\"4.0.547\",\"@react-three/fiber\":\"9.2.0\",\"@vitejs/plugin-react\":\"4.3.4\",\"@remotion/transitions\":\"4.0.547\",\"@vitest/browser-playwright\":\"5.0.3\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=18.0.0\",\"react-dom\":\">=18.0.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/web-renderer_4.0.547_1795539254522_0.250897247114961\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/web-renderer@4.0.547\",\"version\":\"4.0.547\"}",
-    "07fb1a57e0dd56d7647c0c77aaa359979922fe023bb6f86edbfbd292b195ac28": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"80a2f649d26bc5b5839cc58812bcf95dcb312f9a\",\"tarball\":\"https://registry.npmjs.org/remotion/-/remotion-4.0.547.tgz\",\"fileCount\":520,\"integrity\":\"sha512-71q/xWImdmMIpqp7nebkrRszltpwROrzxPbwnteDbR8S0Ny0WNCMuP/B/Zz4nHMdR687aiyx08ssL3zmw2yGmQ==\",\"signatures\":[{\"sig\":\"MEUCIDtinoXSndhTOc/gcKA11DbQ+xLmpjr4cWGH2nOqXy3XAiEAr/d+/lnC3UHzRFixIkPaE8+akEJcxpIMlI78hLdBJNQ=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIAT7ePoSKaY0CYI1pl+iariBdRNiH2c1wW6liDkrkeY4AiEA8GqHRvbLFZtzsAdpEn9eVCizNfPDQEd6UWjoQbRLwUw=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":2176476},\"main\":\"dist/cjs/index.js\",\"name\":\"remotion\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"80a2f649d26bc5b5839cc58812bcf95dcb312f9a\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./version\":{\"types\":\"./dist/cjs/version.d.ts\",\"import\":\"./dist/esm/version.mjs\",\"module\":\"./dist/esm/version.mjs\",\"require\":\"./dist/cjs/version.js\"},\"./no-react\":{\"types\":\"./dist/cjs/no-react.d.ts\",\"import\":\"./dist/esm/no-react.mjs\",\"module\":\"./dist/esm/no-react.mjs\",\"require\":\"./dist/cjs/no-react.js\"},\"./package.json\":\"./package.json\"},\"license\":\"SEE LICENSE IN LICENSE.md\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\",\"prepublishOnly\":\"bun ensure-correct-version.ts && cp ../../README.md . && cp ../../LICENSE.md .\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/remotion\",\"keywords\":[\"video\",\"creation\",\"editor\",\"react\",\"player\"],\"_integrity\":\"sha512-71q/xWImdmMIpqp7nebkrRszltpwROrzxPbwnteDbR8S0Ny0WNCMuP/B/Zz4nHMdR687aiyx08ssL3zmw2yGmQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/core\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Make videos programmatically\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"version\":[\"dist/cjs/version.d.ts\"],\"no-react\":[\"dist/cjs/no-react.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"zod\":\"4.6.7\",\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"webpack\":\"5.105.0\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@testing-library/dom\":\"10.4.0\",\"@types/dom-webcodecs\":\"0.1.11\",\"@testing-library/react\":\"16.1.0\",\"@happy-dom/global-registrator\":\"14.5.1\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/remotion_4.0.547_1795539262036_0.5869342216166332\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"remotion@4.0.547\",\"version\":\"4.0.547\"}"
+    "07fb1a57e0dd56d7647c0c77aaa359979922fe023bb6f86edbfbd292b195ac28": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"80a2f649d26bc5b5839cc58812bcf95dcb312f9a\",\"tarball\":\"https://registry.npmjs.org/remotion/-/remotion-4.0.547.tgz\",\"fileCount\":520,\"integrity\":\"sha512-71q/xWImdmMIpqp7nebkrRszltpwROrzxPbwnteDbR8S0Ny0WNCMuP/B/Zz4nHMdR687aiyx08ssL3zmw2yGmQ==\",\"signatures\":[{\"sig\":\"MEUCIDtinoXSndhTOc/gcKA11DbQ+xLmpjr4cWGH2nOqXy3XAiEAr/d+/lnC3UHzRFixIkPaE8+akEJcxpIMlI78hLdBJNQ=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIAT7ePoSKaY0CYI1pl+iariBdRNiH2c1wW6liDkrkeY4AiEA8GqHRvbLFZtzsAdpEn9eVCizNfPDQEd6UWjoQbRLwUw=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":2176476},\"main\":\"dist/cjs/index.js\",\"name\":\"remotion\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"80a2f649d26bc5b5839cc58812bcf95dcb312f9a\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./version\":{\"types\":\"./dist/cjs/version.d.ts\",\"import\":\"./dist/esm/version.mjs\",\"module\":\"./dist/esm/version.mjs\",\"require\":\"./dist/cjs/version.js\"},\"./no-react\":{\"types\":\"./dist/cjs/no-react.d.ts\",\"import\":\"./dist/esm/no-react.mjs\",\"module\":\"./dist/esm/no-react.mjs\",\"require\":\"./dist/cjs/no-react.js\"},\"./package.json\":\"./package.json\"},\"license\":\"SEE LICENSE IN LICENSE.md\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\",\"prepublishOnly\":\"bun ensure-correct-version.ts && cp ../../README.md . && cp ../../LICENSE.md .\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/remotion\",\"keywords\":[\"video\",\"creation\",\"editor\",\"react\",\"player\"],\"_integrity\":\"sha512-71q/xWImdmMIpqp7nebkrRszltpwROrzxPbwnteDbR8S0Ny0WNCMuP/B/Zz4nHMdR687aiyx08ssL3zmw2yGmQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/core\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Make videos programmatically\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"version\":[\"dist/cjs/version.d.ts\"],\"no-react\":[\"dist/cjs/no-react.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"zod\":\"4.6.7\",\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"webpack\":\"5.105.0\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@testing-library/dom\":\"10.4.0\",\"@types/dom-webcodecs\":\"0.1.11\",\"@testing-library/react\":\"16.1.0\",\"@happy-dom/global-registrator\":\"14.5.1\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/remotion_4.0.547_1795539262036_0.5869342216166332\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"remotion@4.0.547\",\"version\":\"4.0.547\"}",
+    "72165cae6dbef9f365e62500fd02b0a65c60dbf5be875ba4df1057a6c8041c49": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"7e570d8cccb213f5707b98b253c0d70543891f08\",\"tarball\":\"https://registry.npmjs.org/@remotion/captions/-/captions-4.0.547.tgz\",\"fileCount\":17,\"integrity\":\"sha512-LzEzv+8BfRYlRXkxplJ7puOVHl2Ib4zEJq3oCRBc0L+a31zFWBG5Ygtgy7Lapr35GeIYKTx9D1A8StxKYZMlWg==\",\"signatures\":[{\"sig\":\"MEUCIQCZ8cyN+T0AAMrkf7yGVL8XtU0iryPf31U+wISFc5HSKgIgJi/sbRdOPoNhfwxUTsdwuQUZAq5eNVv7pBOyNLa1wAE=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEYCIQDvw6GGCFuczN1sVoWsAV2JG1JTzEsikEcFUPH/3jwC+gIhAJSB4TagqmxoyqDlGM1B03gZ/YAcaps7scFj1Ea8MTtp\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":34332},\"main\":\"dist/index.js\",\"name\":\"@remotion/captions\",\"types\":\"dist/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"7e570d8cccb213f5707b98b253c0d70543891f08\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://remotion.dev/docs/captions/api\",\"keywords\":[\"remotion\"],\"_integrity\":\"sha512-LzEzv+8BfRYlRXkxplJ7puOVHl2Ib4zEJq3oCRBc0L+a31zFWBG5Ygtgy7Lapr35GeIYKTx9D1A8StxKYZMlWg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/captions\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Primitives for dealing with captions\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{},\"_npmOperationalInternal\":{\"tmp\":\"tmp/captions_4.0.547_1795539257110_0.19090398160915323\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/captions@4.0.547\",\"version\":\"4.0.547\"}",
+    "107b26055db25500f8f40e25d52e0b122c58d0718d3a95fc29fbf8adf3fe1e35": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"8d3df9e7656d9138e90506447ea4e032eda64343\",\"tarball\":\"https://registry.npmjs.org/@remotion/codemods/-/codemods-4.0.547.tgz\",\"fileCount\":124,\"integrity\":\"sha512-huPrf9BC6gLceKrYr9UEMsdVSXtD5nLKpJuKXrLwJe35xaR5ZBZztEgYC5yB27cK+tsWSoqpAFDpOG3qZRdkhg==\",\"signatures\":[{\"sig\":\"MEUCIQDTVDvws4S9j8ehHqi1vneObEXGL0zjNusg3MhqgS6PJwIgMSzeHQ6f5o0RPXdeIa/Fj3NHB5Gy65K7ukiHFuxKmho=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIBm6AwEhOXMs7QWYOge2k2SV00u5INtbHqF4f3EmkgvCAiEAmnnhlqCgCqs0AkZhSVimcRu8LgceoHaRaLkCw2SqUNc=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":5358712},\"main\":\"dist/index.cjs\",\"name\":\"@remotion/codemods\",\"type\":\"module\",\"types\":\"dist/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"8d3df9e7656d9138e90506447ea4e032eda64343\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.cjs\"},\"./package.json\":\"./package.json\",\"./resolve-composition-component-location\":{\"types\":\"./dist/resolve-composition-component-location.d.ts\",\"import\":\"./dist/esm/resolve-composition-component-location.mjs\",\"module\":\"./dist/esm/resolve-composition-component-location.mjs\",\"require\":\"./dist/resolve-composition-component-location.cjs\"}},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test\",\"watch\":\"node ../.monorepo/tsrs.cjs -w\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/codemods\",\"keywords\":[\"remotion\",\"studio\",\"codemod\"],\"_integrity\":\"sha512-huPrf9BC6gLceKrYr9UEMsdVSXtD5nLKpJuKXrLwJe35xaR5ZBZztEgYC5yB27cK+tsWSoqpAFDpOG3qZRdkhg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/codemods\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Codemods for Remotion projects\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"recast\":\"0.23.21\",\"remotion\":\"4.0.547\",\"ast-types\":\"0.16.1\",\"@babel/types\":\"7.24.0\",\"@babel/parser\":\"7.24.1\",\"@remotion/studio-shared\":\"4.0.547\",\"@remotion/studio-protocol\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"prettier\":\"3.8.1\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/codemods_4.0.547_1795539353148_0.24448307819130888\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/codemods@4.0.547\",\"version\":\"4.0.547\"}",
+    "2e76fec7667079c80dda1a7c50a7ec3626068971e7de285e352b36c9ff7ebbb3": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"fb76a96802419139b4e50a4e1a5edb645a3c276c\",\"tarball\":\"https://registry.npmjs.org/@remotion/elevenlabs/-/elevenlabs-4.0.547.tgz\",\"fileCount\":11,\"integrity\":\"sha512-+V8QmazjpO0oRmx9DnJ/sgbn84+SnZ9a7ZNjoLNJAHOyof3zjAEnIY4MfHpR5UxkxpAvYvflD8z/WehRdXSDMA==\",\"signatures\":[{\"sig\":\"MEQCIBi+n41J4NeUL3o9nvHNYPLTjaVtzvCEFN2iuMtehoHZAiBTHAcceiQI/pyhyNcYO3Cposl8brigO2fvSJ0tVcbnxQ==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEYCIQDKLu2ieU/DUbhF6BqeBsorv4Z3fOeCzwPlIekAUHg/YAIhAOdMOPj6VworNlewxKNdx+8LZEQNO43pDpbWXl2ZvHDr\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":15851},\"main\":\"dist/index.js\",\"name\":\"@remotion/elevenlabs\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"fb76a96802419139b4e50a4e1a5edb645a3c276c\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/elevenlabs\",\"keywords\":[\"remotion\",\"elevenlabs\"],\"_integrity\":\"sha512-+V8QmazjpO0oRmx9DnJ/sgbn84+SnZ9a7ZNjoLNJAHOyof3zjAEnIY4MfHpR5UxkxpAvYvflD8z/WehRdXSDMA==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/elevenlabs\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Work with the output of the ElevenLabs API\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{\"zod\":\"4.6.7\",\"@remotion/captions\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{},\"_npmOperationalInternal\":{\"tmp\":\"tmp/elevenlabs_4.0.547_1795539160669_0.5161942403695463\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/elevenlabs@4.0.547\",\"version\":\"4.0.547\"}",
+    "7203ece4b79ffc545668c781357ec4abf5b10a13ef495ff720c7295561d8ceaa": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"e88ff9280bdb9b753c565fe1a5af7cc9017063e3\",\"tarball\":\"https://registry.npmjs.org/@remotion/fonts/-/fonts-4.0.547.tgz\",\"fileCount\":9,\"integrity\":\"sha512-tGZbQXCxCV7EpsflNR0S4bsoKr70qY6V0khLY6JosTVtVAeDq5Zn0ACvgqAmo9A5o+qVLTTgxrmo2b5h7Vulqw==\",\"signatures\":[{\"sig\":\"MEYCIQCaQb8wJ47w2RIkuKnSQ108wP+Xkz7RhgiOTr3qGnBSLwIhALag/ulLA0nAgx9CXlbhoUDap/ZEjCIkBOv7DxWw5+xj\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCICO/MZ5SS7KZyj6t30Nxd/tGLBp0ny0CvS0Fn1RXQtIaAiEAuaeXGg9ryx5o7gpEYzY3zT97pRrap/Ei59heSmwQQqQ=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":11141},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/fonts\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Lucas Benya <bitup.games@gmail.com>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"e88ff9280bdb9b753c565fe1a5af7cc9017063e3\",\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/fonts-api\",\"keywords\":[\"remotion\",\"fonts\"],\"_integrity\":\"sha512-tGZbQXCxCV7EpsflNR0S4bsoKr70qY6V0khLY6JosTVtVAeDq5Zn0ACvgqAmo9A5o+qVLTTgxrmo2b5h7Vulqw==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/fonts\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Helpers for loading local fonts into Remotion\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/fonts_4.0.547_1795539176844_0.7651372757822718\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/fonts@4.0.547\",\"version\":\"4.0.547\"}",
+    "dea4b4c834f7f4eac39212165aff6147ca39acbf0f24eb2ca3d783aa1294d59a": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"5b27014fb870b120384934a1d85d4e0437188f0b\",\"tarball\":\"https://registry.npmjs.org/@remotion/gsap/-/gsap-4.0.547.tgz\",\"fileCount\":6,\"integrity\":\"sha512-EILLfjeId1lTlxPsVIUVYMA2BLLm7LBlL6igaQvRBVYwiy0W+tZDC4EQpT1768/aVTDWH4OCzpOqsbW3AUor4g==\",\"signatures\":[{\"sig\":\"MEQCIBD+Zs+EL4tc1rk6XjqY569MifeT5p8xD45d0J7I4+pFAiAc604vP6RAtYpGURA3KRr4GaX5OXgbZ5/Gas1/cUzYiw==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQD51cMP0ZbN+clqa4ZdIjIdeDj1Nn2u2Md6iLr+RtlGEgIgcawUnhYY/AD7+noTTk6Ii9Ny05scUITUUZkOOuLIMWs=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":18118},\"main\":\"dist/index.js\",\"name\":\"@remotion/gsap\",\"type\":\"module\",\"types\":\"dist/index.d.ts\",\"author\":\"Brayden Blackwell\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"5b27014fb870b120384934a1d85d4e0437188f0b\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test\",\"watch\":\"node ../.monorepo/tsrs.cjs -w\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/gsap\",\"keywords\":[\"remotion\",\"gsap\",\"animation\",\"video\",\"react\"],\"_integrity\":\"sha512-EILLfjeId1lTlxPsVIUVYMA2BLLm7LBlL6igaQvRBVYwiy0W+tZDC4EQpT1768/aVTDWH4OCzpOqsbW3AUor4g==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/gsap\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Use GSAP timelines in Remotion\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"gsap\":\"3.15.0\",\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@types/react\":\"19.3.0\",\"@types/react-dom\":\"19.3.0\",\"@happy-dom/global-registrator\":\"14.5.1\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"gsap\":\">=3.12.0 <4\",\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/gsap_4.0.547_1795539253463_0.04167969028539409\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/gsap@4.0.547\",\"version\":\"4.0.547\"}",
+    "3a50d05f528a23501b0458845788de2252327eaa063e87cde1422c007f8e0136": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"261b5aa6f95472224aa2e2b42e1732597b3cde84\",\"tarball\":\"https://registry.npmjs.org/@remotion/layout-utils/-/layout-utils-4.0.547.tgz\",\"fileCount\":13,\"integrity\":\"sha512-uu2yeBnjxoF9hf6/Ul4Td/d6YId39V0PmYQ5O9O4CwfSfABkMCHlDfWfGx2Jy+RwSLLCx3f8nQZjA4YtIkmoyQ==\",\"signatures\":[{\"sig\":\"MEQCIAy4nfszSLTqqc+JU44gWZ84hL3Aq3drvcE1BnEhwCzXAiBVOenSCk8dj5HARvecyDPnIe6OaVY0vW4DhtaYYcwCSA==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQDGvuRkOJ0kddBEEPHLgwhqbItPEfPX0pkb2nxk8UWu7AIgBk0jzUzEu1aYdGTMrKYQ2UyM4tJrK1e6BkPJaX+54Uo=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":106084},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/layout-utils\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Yehor Misiats (https://github.com/satelllte)\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"261b5aa6f95472224aa2e2b42e1732597b3cde84\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"format\":\"oxfmt src\",\"studio\":\"cd ../example && bunx remotion studio ../layout-utils/src/test/studio.ts --public-dir=../example-videos/videos\",\"remotion\":\"cd ../example && bunx remotion studio ../layout-utils/src/test/studio.ts --public-dir=../example-videos/videos\",\"formatting\":\"oxfmt src --check\",\"testlayoututils\":\"vitest src/test --browser --run\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/layout-utils\",\"keywords\":[\"remotion\",\"layout-utils\"],\"_integrity\":\"sha512-uu2yeBnjxoF9hf6/Ul4Td/d6YId39V0PmYQ5O9O4CwfSfABkMCHlDfWfGx2Jy+RwSLLCx3f8nQZjA4YtIkmoyQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/layout-utils\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Utilities for working with layouts\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"vitest\":\"5.0.3\",\"remotion\":\"4.0.547\",\"react-dom\":\"19.3.1\",\"playwright\":\"1.65.1\",\"typescript\":\"7.1.0-beta\",\"@vitejs/plugin-react\":\"4.3.4\",\"@vitest/browser-playwright\":\"5.0.3\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/layout-utils_4.0.547_1795539229483_0.7695297420250128\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/layout-utils@4.0.547\",\"version\":\"4.0.547\"}",
+    "44b0a1920a0ea868b5294a5e7e260eb21ccf8359591d4c39a07c62c0ec96a59c": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"9a3f8bbf0923e35a29252ad99617a48a5459e47d\",\"tarball\":\"https://registry.npmjs.org/@remotion/licensing/-/licensing-4.0.547.tgz\",\"fileCount\":11,\"integrity\":\"sha512-pHwYkDkYvuvIDDk3mGGRWLovlHoAz9FzkzPaWaG7GhFIK45aE93glIrG224XY540AKEbOUWbNBug8PEpHejaMQ==\",\"signatures\":[{\"sig\":\"MEQCIEJNwJul2CXukkKgZn1E1JsqX8oVJEII17DhR+iggs2DAiBSlNeR9psDLPHRXzAlPr3h7ezzsnTQu9V71bgISR1eJw==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQDcFs89j4FURELnBTqeWMdlWt5+9BQ50s/NcghUNdGkjgIgaB+yXQW9JjW4mKVVTAwjL8MzZmYvXyToAkZ8ujBSKaU=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":16176},\"main\":\"dist\",\"name\":\"@remotion/licensing\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"shasum\":\"9a3f8bbf0923e35a29252ad99617a48a5459e47d\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src/test/prod-domain.test.ts src/test/register-usage-event-retry.test.ts\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/licensing\",\"_integrity\":\"sha512-pHwYkDkYvuvIDDk3mGGRWLovlHoAz9FzkzPaWaG7GhFIK45aE93glIrG224XY540AKEbOUWbNBug8PEpHejaMQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/licensing\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Manage your Remotion license\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"msw\":\"2.12.7\",\"eslint\":\"9.19.0\",\"remotion\":\"4.0.547\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/licensing_4.0.547_1795539284379_0.011055013673019642\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/licensing@4.0.547\",\"version\":\"4.0.547\"}",
+    "ae2c0d8def6cbef0e4a7c70a2ea111b89ea19ebc11fac48e1d8e9a8847af8233": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"90a2a8a032e311e6cffa49702a0f838a3b3add1d\",\"tarball\":\"https://registry.npmjs.org/@remotion/motion-blur/-/motion-blur-4.0.547.tgz\",\"fileCount\":15,\"integrity\":\"sha512-HEH03+jepFWvmAChznx7SadJ0cS5/Cw4uTG81G/OuT+pKMfGPs9CBNuzDYGMyi9SmT/6CVyM6A3Xy5izvkoPxw==\",\"signatures\":[{\"sig\":\"MEYCIQDC5kvfkVAJNY695XBOTTl26Rc1XxA3IbwYZ9DMj3r6DwIhAJAs9i5tFL0jjJGr71x2VArTIqICvN7mQnK5pv4c3mba\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIDGDy7twBKYtUnhtBwGvQ4xz13N/YCOZt72dQDKB6/qSAiEAkNfvpZJm82qBn+DaupPHI9bFQedtkqQSexBNC06Rb8g=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":67540},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/motion-blur\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Matt McGillivray, Ilija Boshkov <ilija@codechem.com>, Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"90a2a8a032e311e6cffa49702a0f838a3b3add1d\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/motion-blur/api\",\"keywords\":[\"remotion\",\"motion\",\"blur\"],\"_integrity\":\"sha512-HEH03+jepFWvmAChznx7SadJ0cS5/Cw4uTG81G/OuT+pKMfGPs9CBNuzDYGMyi9SmT/6CVyM6A3Xy5izvkoPxw==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/motion-blur\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Motion blur effect for Remotion\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"remotion\":\"4.0.547\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@webgpu/types\":\"0.1.74\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/motion-blur_4.0.547_1795539170405_0.5952288428208162\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/motion-blur@4.0.547\",\"version\":\"4.0.547\"}",
+    "cc8fd0597adb1234f52b67ed93f7b4dac4d6fc0ce2506d0310e11989b0c99549": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"9223975195199ff0af36383ce06f74c860bc1b1f\",\"tarball\":\"https://registry.npmjs.org/@remotion/noise/-/noise-4.0.547.tgz\",\"fileCount\":5,\"integrity\":\"sha512-g17+6fZC6GUvgqyeJxaq5M2dNd0T06y09ich2zjM0aQ7P/ngCWROBn3ChLvQiS3c3xNlOIlytyQjwtrr+18OZA==\",\"signatures\":[{\"sig\":\"MEUCIQDSNVX+xNIUrfUUAw9Li2uVn0teFbchi8O0PARBUfzvOAIgVfI2hdvtGvX+52rsRihmnhwIdtNiZ3kzxh72CXs47s0=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQCN1hQHySQLgFI7qxGH/q1JzlS8f3sZD6H9RQC9LyfejQIgVTH+n3fLePAEZanZbI5BN4DQTxsTFxth49N/pMKf2rA=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":5977},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/noise\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Yehor Misiats (https://github.com/satelllte)\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"9223975195199ff0af36383ce06f74c860bc1b1f\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/noise\",\"keywords\":[\"remotion\",\"noise\"],\"_integrity\":\"sha512-g17+6fZC6GUvgqyeJxaq5M2dNd0T06y09ich2zjM0aQ7P/ngCWROBn3ChLvQiS3c3xNlOIlytyQjwtrr+18OZA==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/noise\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Noise generation functions\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\",\"simplex-noise\":\"4.0.1\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/noise_4.0.547_1795539185815_0.7316401690089637\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/noise@4.0.547\",\"version\":\"4.0.547\"}",
+    "13324482fcb256acd810544c1548a1602068edede0bb3dcac4bb87def5919386": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"96ad5ab75e6b013310b398dbf186896fa2c3f9e9\",\"tarball\":\"https://registry.npmjs.org/@remotion/openai-whisper/-/openai-whisper-4.0.547.tgz\",\"fileCount\":11,\"integrity\":\"sha512-nlN2CwG4GxEZAeubx2t3A84uCX4H5OVyDOMqFIphRhm8aGncAvvU1eR/i/BWpGKMhqHqeFPjY9Qbytv9rewKAg==\",\"signatures\":[{\"sig\":\"MEQCIEmDtoqqflSMZWgu/zj11OF5EN9AI50D3Ao5x4l6tnPjAiARCqwAXri9YctyqIbiV8Rnfs/QDA1MnoPAb+rbSuOhVQ==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEQCIDh3ulD9xZYxWBPBoNTHN8na7BAD/X5S3eNz2HM2lMzcAiAByfuQjX4SVhCVebuLXGn2PHp8Xony9BR8pnmdUVoYKQ==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":17190},\"main\":\"dist/index.js\",\"name\":\"@remotion/openai-whisper\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"96ad5ab75e6b013310b398dbf186896fa2c3f9e9\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/openai-whisper\",\"keywords\":[\"remotion\"],\"_integrity\":\"sha512-nlN2CwG4GxEZAeubx2t3A84uCX4H5OVyDOMqFIphRhm8aGncAvvU1eR/i/BWpGKMhqHqeFPjY9Qbytv9rewKAg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/openai-whisper\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Work with the output of the OpenAI Whisper API\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{\"zod\":\"4.6.7\",\"@remotion/captions\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"openai\":\"4.67.1\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{},\"_npmOperationalInternal\":{\"tmp\":\"tmp/openai-whisper_4.0.547_1795539262246_0.13182188058814026\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/openai-whisper@4.0.547\",\"version\":\"4.0.547\"}",
+    "2df40905a2baea4cbcd79278b4e1030121759da7855c3e2d7c966fa6ead218c7": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"4f53812709dd23bac76cb808c56e8fb0bc2e524b\",\"tarball\":\"https://registry.npmjs.org/@remotion/streaming/-/streaming-4.0.547.tgz\",\"fileCount\":9,\"integrity\":\"sha512-vuYdV1V0g9yG3cgf4UNed5uP9Qjao+iZI2PkPsFHCaAOKWbGUMVNj1T3ClotkZdKONukh+PzN7Cft6WdCGtoLw==\",\"signatures\":[{\"sig\":\"MEUCIDA3pUaVvV0wW6TOTPLWtmN8bhPPo7qAQx+zRG1gt1XbAiEAq/wDMglfSR0TRzkFtmLKo49cG/Iyf10ZWBW/DkOouiw=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIEoYffs3nk1pEwsTRYgNaUT2xWxeR+nyi3TNh1yOc540AiEAvLsSIAcFWlUaQI3IopAGeGtzxCfL7xooWqMkAxI+j4Q=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":19969},\"main\":\"dist\",\"name\":\"@remotion/streaming\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"shasum\":\"4f53812709dd23bac76cb808c56e8fb0bc2e524b\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"_integrity\":\"sha512-vuYdV1V0g9yG3cgf4UNed5uP9Qjao+iZI2PkPsFHCaAOKWbGUMVNj1T3ClotkZdKONukh+PzN7Cft6WdCGtoLw==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/streaming\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Utilities for streaming data between programs\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/streaming_4.0.547_1795539160834_0.06872732093698686\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/streaming@4.0.547\",\"version\":\"4.0.547\"}",
+    "fd19de334bc1de6258197fe1a6c8be6a4dbd8d32c572a102cf8d44766877800f": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"59e19bcadad4c21232bf112c625c95f87a774bc4\",\"tarball\":\"https://registry.npmjs.org/@remotion/studio-server/-/studio-server-4.0.547.tgz\",\"fileCount\":472,\"integrity\":\"sha512-1Fn2mujOnKdJcVrS8RygEu8b9Et7T4WUw7mjTY27G901e87gq2HQaU9njZy31DmT/2IIYUD37N/isdffYtMANQ==\",\"signatures\":[{\"sig\":\"MEUCIQDHUs6U0C07ugHEjKA2E6mRjCngLB1BHr6jfubSsUk7LgIgczhng1YSlfN3CEo8hHRqYBq0nCVkhaFDLv1aNKJbA8k=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIAnAzHaT48AnyWrq0iTRYP/tDxFYHSMDB0zmPiEYb2G/AiEApOVgS04nB7i3q6hM/5SPMx1Q+GmLrd1mZSwCyYWtSZA=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":1499722},\"main\":\"dist\",\"name\":\"@remotion/studio-server\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"shasum\":\"59e19bcadad4c21232bf112c625c95f87a774bc4\",\"exports\":{\".\":\"./dist/index.js\",\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"_integrity\":\"sha512-1Fn2mujOnKdJcVrS8RygEu8b9Et7T4WUw7mjTY27G901e87gq2HQaU9njZy31DmT/2IIYUD37N/isdffYtMANQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/studio-server\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Run a Remotion Studio with a server backend\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"zod\":\"4.6.7\",\"open\":\"8.4.2\",\"memfs\":\"3.4.3\",\"recast\":\"0.23.21\",\"semver\":\"7.5.3\",\"remotion\":\"4.0.547\",\"@svgr/core\":\"8.1.0\",\"kiwi-schema\":\"0.5.0\",\"@babel/types\":\"7.24.0\",\"@babel/parser\":\"7.24.1\",\"@svgr/plugin-jsx\":\"8.1.0\",\"@remotion/bundler\":\"4.0.547\",\"@remotion/codemods\":\"4.0.547\",\"@remotion/renderer\":\"4.0.547\",\"@remotion/studio-shared\":\"4.0.547\",\"@remotion/studio-protocol\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"prettier\":\"3.8.1\",\"ast-types\":\"0.16.1\",\"typescript\":\"7.1.0-beta\",\"@types/node\":\"20.12.14\",\"@types/semver\":\"7.5.3\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/studio-server_4.0.547_1795539404632_0.4300566883389373\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/studio-server@4.0.547\",\"version\":\"4.0.547\"}",
+    "c919311267ec9c1dcf2393120b3016387f0392a0daa6c013b093903ea8e4062b": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"9f60735afe1862825e6163095c0a4375b2dcf0da\",\"tarball\":\"https://registry.npmjs.org/@remotion/studio-shared/-/studio-shared-4.0.547.tgz\",\"fileCount\":143,\"integrity\":\"sha512-hExmmCKSKZy5U2McLBy4Fz5zp0/4CaFZgf3EM/zMsvoTInfgj8YP+BfwOsRIgfhsKCGh+pgBbVXOTxcR4GyVNg==\",\"signatures\":[{\"sig\":\"MEUCIE38yxNSFru3iVu6VsAO1G1N+W2JTZZbuwfb/3gWtRb8AiEAiYGQ80BPSH7dGnRJ2BI1jESS7mTz6HMuM3Jn+Xx6nNM=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEQCICedt0XKe7HNV5526nf5snSarA5NCeckCdvtjK13WXXjAiAmn9I6uUL99U/6bjTOrCQGBjcSBeXs0rKMZsQm+4+vfg==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":550330},\"main\":\"dist\",\"name\":\"@remotion/studio-shared\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"9f60735afe1862825e6163095c0a4375b2dcf0da\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./studio-html\":{\"types\":\"./dist/studio-html.d.ts\",\"import\":\"./dist/esm/studio-html.mjs\",\"module\":\"./dist/esm/studio-html.mjs\",\"require\":\"./dist/studio-html.js\"},\"./package.json\":\"./package.json\",\"./studio-entry-points\":{\"types\":\"./dist/studio-entry-points.d.ts\",\"import\":\"./dist/esm/studio-entry-points.mjs\",\"module\":\"./dist/esm/studio-entry-points.mjs\",\"require\":\"./dist/studio-entry-points.js\"},\"./canvas-capture-handoff\":{\"types\":\"./dist/canvas-capture-handoff.d.ts\",\"import\":\"./dist/esm/canvas-capture-handoff.mjs\",\"module\":\"./dist/esm/canvas-capture-handoff.mjs\",\"require\":\"./dist/canvas-capture-handoff.js\"},\"./keyframe-easing-presets\":{\"types\":\"./dist/keyframe-easing-presets.d.ts\",\"import\":\"./dist/esm/keyframe-easing-presets.mjs\",\"module\":\"./dist/esm/keyframe-easing-presets.mjs\",\"require\":\"./dist/keyframe-easing-presets.js\"},\"./parse-spring-easing-config\":{\"types\":\"./dist/parse-spring-easing-config.d.ts\",\"import\":\"./dist/esm/parse-spring-easing-config.mjs\",\"module\":\"./dist/esm/parse-spring-easing-config.mjs\",\"require\":\"./dist/parse-spring-easing-config.js\"},\"./keyframe-interpolation-function\":{\"types\":\"./dist/keyframe-interpolation-function.d.ts\",\"import\":\"./dist/esm/keyframe-interpolation-function.mjs\",\"module\":\"./dist/esm/keyframe-interpolation-function.mjs\",\"require\":\"./dist/keyframe-interpolation-function.js\"}},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"_integrity\":\"sha512-hExmmCKSKZy5U2McLBy4Fz5zp0/4CaFZgf3EM/zMsvoTInfgj8YP+BfwOsRIgfhsKCGh+pgBbVXOTxcR4GyVNg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/studio-shared\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Internal package for shared objects between the Studio backend and frontend\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"studio-html\":[\"./dist/studio-html.d.ts\"],\"studio-entry-points\":[\"./dist/studio-entry-points.d.ts\"],\"canvas-capture-handoff\":[\"./dist/canvas-capture-handoff.d.ts\"],\"keyframe-easing-presets\":[\"./dist/keyframe-easing-presets.d.ts\"],\"parse-spring-easing-config\":[\"./dist/parse-spring-easing-config.d.ts\"],\"keyframe-interpolation-function\":[\"./dist/keyframe-interpolation-function.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/renderer\":\"4.0.547\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/studio-shared_4.0.547_1795539276504_0.9361926686611449\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/studio-shared@4.0.547\",\"version\":\"4.0.547\"}",
+    "362ea9b5eb2bf4a3700d1c9e91c744ac131a5247d82cbfdbcef6388fd1295e2e": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"82c6ee2bcfc3fd6af7e57d0ab45a12ed5ad5d409\",\"tarball\":\"https://registry.npmjs.org/@remotion/studio/-/studio-4.0.547.tgz\",\"fileCount\":2180,\"integrity\":\"sha512-Qz6/ys0KJZYmUu5BgBzcNs9+9GzMmGlgv1ohfhFlMWDGWhwqT2nqI/jsWQvoY2ULRGe0SQsuRyqMhKLADc7ByQ==\",\"signatures\":[{\"sig\":\"MEUCIQD0MqomP6ItdOPjWAzMih6Qfpeikx4LlNyNyXY6QbaHwwIgErrb1Vt7BLApHsMaRL5s2ZnQnlukcm4ew3G+9938jWo=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIEKoq03hbASvGMCcN84VFZgvk+rvrN4Zc1IowcqryAs/AiEA/5aN2uk+rvJSzv1kPCHitfmqeL6X9AisxPjkIxiFlQI=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":14613989},\"main\":\"dist\",\"name\":\"@remotion/studio\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"shasum\":\"82c6ee2bcfc3fd6af7e57d0ab45a12ed5ad5d409\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./internals\":{\"types\":\"./dist/internals.d.ts\",\"import\":\"./dist/esm/internals.mjs\",\"module\":\"./dist/esm/internals.mjs\",\"require\":\"./dist/internals.js\"},\"./renderEntry\":{\"types\":\"./dist/renderEntry.d.ts\",\"import\":\"./dist/esm/renderEntry.mjs\",\"module\":\"./dist/esm/renderEntry.mjs\",\"require\":\"./dist/renderEntry.js\"},\"./package.json\":\"./package.json\",\"./previewEntry\":{\"types\":\"./dist/previewEntry.d.ts\",\"import\":\"./dist/esm/previewEntry.mjs\",\"module\":\"./dist/esm/previewEntry.mjs\",\"require\":\"./dist/previewEntry.js\"},\"./previewBootstrap\":{\"types\":\"./dist/previewBootstrap.d.ts\",\"import\":\"./dist/esm/previewBootstrap.mjs\",\"module\":\"./dist/esm/previewBootstrap.mjs\",\"require\":\"./dist/previewBootstrap.js\"}},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/studio/api\",\"_integrity\":\"sha512-Qz6/ys0KJZYmUu5BgBzcNs9+9GzMmGlgv1ohfhFlMWDGWhwqT2nqI/jsWQvoY2ULRGe0SQsuRyqMhKLADc7ByQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/studio\"},\"_npmVersion\":\"10.8.3\",\"description\":\"APIs for interacting with the Remotion Studio\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"zod\":\"4.6.7\",\"open\":\"8.4.2\",\"memfs\":\"3.4.3\",\"semver\":\"7.5.3\",\"prismjs\":\"1.30.0\",\"remotion\":\"4.0.547\",\"client-zip\":\"2.5.1\",\"mediabunny\":\"1.66.0\",\"@remotion/sdk\":\"4.0.547\",\"@remotion/media\":\"4.0.547\",\"@remotion/paths\":\"4.0.547\",\"@remotion/player\":\"4.0.547\",\"@remotion/effects\":\"4.0.547\",\"@remotion/captions\":\"4.0.547\",\"@remotion/codemods\":\"4.0.547\",\"@remotion/renderer\":\"4.0.547\",\"@remotion/zod-types\":\"4.0.547\",\"@remotion/elevenlabs\":\"4.0.547\",\"@remotion/media-utils\":\"4.0.547\",\"@remotion/web-renderer\":\"4.0.547\",\"@remotion/studio-shared\":\"4.0.547\",\"@tanstack/react-virtual\":\"3.14.9\",\"@remotion/openai-whisper\":\"4.0.547\",\"@remotion/timeline-utils\":\"4.0.547\",\"@jridgewell/trace-mapping\":\"0.3.31\",\"@remotion/studio-protocol\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"internals\":[\"./dist/internals.d.ts\"],\"renderEntry\":[\"./dist/renderEntry.d.ts\"],\"previewEntry\":[\"./dist/previewEntry.d.ts\"],\"previewBootstrap\":[\"./dist/previewBootstrap.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"eslint\":\"9.19.0\",\"react-dom\":\"19.3.1\",\"typescript\":\"7.1.0-beta\",\"@types/semver\":\"7.5.3\",\"@types/prismjs\":\"1.26.4\",\"@testing-library/react\":\"16.1.0\",\"@remotion/video-matting\":\"4.0.547\",\"@remotion/whisper-webgpu\":\"4.0.547\",\"@happy-dom/global-registrator\":\"14.5.1\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"react-dom\":\">=16.8.0\",\"@remotion/video-matting\":\"4.0.547\",\"@remotion/whisper-webgpu\":\"4.0.547\"},\"peerDependenciesMeta\":{\"@remotion/video-matting\":{\"optional\":true},\"@remotion/whisper-webgpu\":{\"optional\":true}},\"_npmOperationalInternal\":{\"tmp\":\"tmp/studio_4.0.547_1795539984093_0.8978126949779569\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/studio@4.0.547\",\"version\":\"4.0.547\"}",
+    "457ac967e75df20190edde967547ad3a42f46f90d2c1e3b99d64ab96da92b43b": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"d2cef555e10e330fe7d757a270daf2ffdfac15f3\",\"tarball\":\"https://registry.npmjs.org/@remotion/tailwind-v4/-/tailwind-v4-4.0.547.tgz\",\"fileCount\":7,\"integrity\":\"sha512-tGUMQZnFQw5Y0tNgMngNiy2PNBEGz8tEKmtGYR6EJ677JkWBjX3lW2WgLYV9Kk9/VK5bQVmKCDVpVW//3J5H9Q==\",\"signatures\":[{\"sig\":\"MEYCIQD2dJlC/Z0/66I5hw/UrI22mGtQyGJIoW7MkhrmlLCZAwIhAN84X9hneivL1qYKL9gfDDAQHovRJzvwnj59YcTEFR+L\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEYCIQCh+G7P3c2D0MR4sDEeH/mX9OxqcbfmUgxAyI6HrGVKJQIhAITSHgytMfP2tVCmJ0xkkgZMaHRTp5EJAvUJutinl88y\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":6451},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/tailwind-v4\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"d2cef555e10e330fe7d757a270daf2ffdfac15f3\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/tailwind/tailwind\",\"keywords\":[\"remotion\",\"tailwind\"],\"_integrity\":\"sha512-tGUMQZnFQw5Y0tNgMngNiy2PNBEGz8tEKmtGYR6EJ677JkWBjX3lW2WgLYV9Kk9/VK5bQVmKCDVpVW//3J5H9Q==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/tailwind-v4\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Enable TailwindCSS support in Remotion (TailwindCSS v4)\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"css-loader\":\"7.1.4\",\"tailwindcss\":\"4.2.0\",\"style-loader\":\"4.0.0\",\"@tailwindcss/webpack\":\"4.2.0\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/bundler\":\"4.0.547\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"@remotion/bundler\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/tailwind-v4_4.0.547_1795539232208_0.022565529006266072\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/tailwind-v4@4.0.547\",\"version\":\"4.0.547\"}",
+    "4b4a56514ee427796efae8056c23af0f292719a3fc92557cf30950b68cf09d43": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"8c251f5e2e0285ef5a5afc962f6771f7b84114ea\",\"tarball\":\"https://registry.npmjs.org/@remotion/three/-/three-4.0.547.tgz\",\"fileCount\":18,\"integrity\":\"sha512-vxM8S7hpmKBQb1njmO+Mx+1uSjtEUauoLUydgnXdABCTHjS8JkciHTynayu/1lY3L9RNYFPRGzLHC1+XQPK+NQ==\",\"signatures\":[{\"sig\":\"MEQCIDWk0MhE5qoxx1oWeLPWMTQRqBVknCZ0aTv4DYm1iqVxAiAQSFANtglyb80WXhmlFfVzugNSe7mNIoauyScwsJvLNQ==\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEMCIBSF+V1UzJXUOdpW2c4IORoQNOE5k/Q9FTLgr5cvMvs7Ah8RPm77YWGL/mgHWnSa4MNEJp3DZRogeT9jKxdAMf88\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":54263},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/three\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Björn Zeutzheim\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"8c251f5e2e0285ef5a5afc962f6771f7b84114ea\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./webgpu\":{\"types\":\"./dist/cjs/webgpu.d.ts\",\"import\":\"./dist/esm/webgpu.mjs\",\"module\":\"./dist/esm/webgpu.mjs\",\"require\":\"./dist/cjs/webgpu.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/three\",\"keywords\":[\"remotion\",\"ffmpeg\",\"video\",\"react\",\"three\",\"player\"],\"_integrity\":\"sha512-vxM8S7hpmKBQb1njmO+Mx+1uSjtEUauoLUydgnXdABCTHjS8JkciHTynayu/1lY3L9RNYFPRGzLHC1+XQPK+NQ==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/three\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Include React Three Fiber components in a Remotion video\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"webgpu\":[\"dist/cjs/webgpu.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"react\":\"19.3.1\",\"three\":\"0.178.0\",\"eslint\":\"9.19.0\",\"remotion\":\"4.0.547\",\"react-dom\":\"19.3.1\",\"@types/web\":\"0.0.166\",\"typescript\":\"7.1.0-beta\",\"@types/three\":\"0.170.0\",\"@react-three/fiber\":\"9.2.0\",\"@types/react-reconciler\":\"0.32.0\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"peerDependencies\":{\"react\":\">=16.8.0\",\"three\":\">=0.137.0\",\"remotion\":\"4.0.547\",\"react-dom\":\">=16.8.0\",\"@react-three/fiber\":\">=8.0.0\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/three_4.0.547_1795539332614_0.9826868743917802\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/three@4.0.547\",\"version\":\"4.0.547\"}",
+    "c04d6dff1932526de23d92f455a2f19af6285e413c063c4c129f508ae4c747f2": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"c5dc218566036c4ec89ffee56e619e4e1a9475b4\",\"tarball\":\"https://registry.npmjs.org/@remotion/timeline-utils/-/timeline-utils-4.0.547.tgz\",\"fileCount\":66,\"integrity\":\"sha512-nVvvHaHap94apT6Q0FFdzfdr+0uStsAWe6/CRs0x8q2y5RPB9eBiYyrUZYsEbdSICeZoamVeoK1jdpuyCIwyHA==\",\"signatures\":[{\"sig\":\"MEUCIAJjlgmf8XPRIJHR/XuEW/+TDwAzrdGabEd38Vz/1byqAiEA5TSXkNJl7kUj7zLSwGwnKDv9xbGBTnQPJKBgUisnkLo=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQDKCdrwzeJgQSAmQuwVi6YLXz7ejvgJby01BKctN/LPYgIgKx3WIJPPQMr+zSIpZtkr232ESTpiW+eqkJ0nEgT8xhA=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":218425},\"main\":\"dist/index.js\",\"name\":\"@remotion/timeline-utils\",\"types\":\"dist/index.d.ts\",\"author\":\"Jonny Burger <jonny@remotion.dev>\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"c5dc218566036c4ec89ffee56e619e4e1a9475b4\",\"exports\":{\".\":{\"types\":\"./dist/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/index.js\"},\"./package.json\":\"./package.json\",\"./audio-waveform-worker\":{\"types\":\"./dist/audio-waveform-worker.d.ts\",\"import\":\"./dist/esm/audio-waveform-worker.mjs\",\"module\":\"./dist/esm/audio-waveform-worker.mjs\",\"require\":\"./dist/audio-waveform-worker.js\"}},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"test\":\"bun test src\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"_integrity\":\"sha512-nVvvHaHap94apT6Q0FFdzfdr+0uStsAWe6/CRs0x8q2y5RPB9eBiYyrUZYsEbdSICeZoamVeoK1jdpuyCIwyHA==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/timeline-utils\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Internal utilities for rendering Remotion timelines\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"dependencies\":{\"remotion\":\"4.0.547\",\"mediabunny\":\"1.66.0\"},\"publishConfig\":{\"access\":\"public\"},\"typesVersions\":{\">=1.0\":{\"audio-waveform-worker\":[\"./dist/audio-waveform-worker.d.ts\"]}},\"_hasShrinkwrap\":false,\"devDependencies\":{\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@mediabunny/server\":\"1.66.0\",\"@remotion/example-videos\":\"4.0.547\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/timeline-utils_4.0.547_1795539210790_0.2412756988595457\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/timeline-utils@4.0.547\",\"version\":\"4.0.547\"}",
+    "62c0be8a3471871b6f4172e0d83cdd1012a3a1184b11d1c779a7040f9733e058": "{\"bugs\":{\"url\":\"https://github.com/remotion-dev/remotion/issues\"},\"dist\":{\"shasum\":\"69140113f3940b6be7c351ec2f16894fa84dab6b\",\"tarball\":\"https://registry.npmjs.org/@remotion/zod-types/-/zod-types-4.0.547.tgz\",\"fileCount\":11,\"integrity\":\"sha512-iUAqcHUPqtP9DQ7ZCMSs/QTQmflSTcNurL7yHS1h7VeFoh0UtGJgPT6XEIzzmKkIBP8eANsyL++K5WC9Sf07Hg==\",\"signatures\":[{\"sig\":\"MEUCIDxA/AKpuyzmBLrXCjn7WD1C6rm6Pt27Ls4dQ0lzZvDqAiEAtU6QDpQtXWC6NIG/uw6hELPuppqeUiULDa06xcFkBWg=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"},{\"sig\":\"MEUCIQCCz0QEUnYCWYBuHlnP0SiGkAogPiyLKHBR1raWE9mPrgIgcm3EIZOR7GJlVLwp74VxewE4dF1W4BR7FVDSiHl7dlg=\",\"keyid\":\"SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U\"}],\"unpackedSize\":7105},\"main\":\"dist/cjs/index.js\",\"name\":\"@remotion/zod-types\",\"types\":\"dist/cjs/index.d.ts\",\"author\":\"Jonny Burger\",\"module\":\"dist/esm/index.mjs\",\"shasum\":\"69140113f3940b6be7c351ec2f16894fa84dab6b\",\"exports\":{\".\":{\"types\":\"./dist/cjs/index.d.ts\",\"import\":\"./dist/esm/index.mjs\",\"module\":\"./dist/esm/index.mjs\",\"require\":\"./dist/cjs/index.js\"},\"./package.json\":\"./package.json\"},\"license\":\"MIT\",\"scripts\":{\"lint\":\"eslint src\",\"make\":\"node ../.monorepo/tsrs.cjs -d && bun --env-file=../.env.bundle bundle.ts\",\"format\":\"oxfmt src\",\"formatting\":\"oxfmt src --check\"},\"_npmUser\":{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"},\"homepage\":\"https://www.remotion.dev/docs/zod-types\",\"keywords\":[\"zod\",\"color\",\"remotion\"],\"_integrity\":\"sha512-iUAqcHUPqtP9DQ7ZCMSs/QTQmflSTcNurL7yHS1h7VeFoh0UtGJgPT6XEIzzmKkIBP8eANsyL++K5WC9Sf07Hg==\",\"repository\":{\"url\":\"https://github.com/remotion-dev/remotion/tree/main/packages/zod-types\"},\"_npmVersion\":\"10.8.3\",\"description\":\"Zod types for Remotion\",\"directories\":{},\"maintainers\":[{\"name\":\"jonny\",\"email\":\"jonathanburger11@gmail.com\"}],\"_nodeVersion\":\"26.3.0\",\"contributors\":[],\"dependencies\":{\"remotion\":\"4.0.547\"},\"publishConfig\":{\"access\":\"public\"},\"_hasShrinkwrap\":false,\"devDependencies\":{\"zod\":\"4.6.7\",\"eslint\":\"9.19.0\",\"typescript\":\"7.1.0-beta\",\"@remotion/eslint-config-internal\":\"4.0.547\"},\"_npmOperationalInternal\":{\"tmp\":\"tmp/zod-types_4.0.547_1795539173482_0.4323027712079798\",\"host\":\"s3://npm-registry-packages-npm-production\"},\"_id\":\"@remotion/zod-types@4.0.547\",\"version\":\"4.0.547\"}"
   },
   "packages": [
     {
@@ -5727,6 +5745,44 @@
       }
     },
     {
+      "name": "@remotion/captions",
+      "version": "4.0.547",
+      "lockHash": "39007fb518e18bf9aedc39726277640a90a7dfbccffe1e701ad336d672c9ea29",
+      "integrity": "sha512-LzEzv+8BfRYlRXkxplJ7puOVHl2Ib4zEJq3oCRBc0L+a31zFWBG5Ygtgy7Lapr35GeIYKTx9D1A8StxKYZMlWg==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/captions/-/captions-4.0.547.tgz",
+      "archiveBytes": 7425,
+      "packageJsonSha256": "ed110896f16668543d6631753dea729f14e955769931f52ecc6192199dabe30b",
+      "observedEvidenceSha256": "bb2485d9a875207591f0049517b3c1f50b251a05472c602f061ef38aa3ef8f8c",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fcaptions/4.0.547",
+          "sha256": "72165cae6dbef9f365e62500fd02b0a65c60dbf5be875ba4df1057a6c8041c49",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/captions"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/cli",
       "version": "4.0.539",
       "lockHash": "5f6d5473fba5676eb24323aa618a7f1b36d1e520b82beed73951ba0745a6b6ca",
@@ -5929,6 +5985,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Fcodemods/4.0.544",
           "sha256": "b3cf0f4eca6ae9bfb0c4e0fc80d6cdfa48d89c27fde6f39d92eebb204690a5df",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/codemods"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/codemods",
+      "version": "4.0.547",
+      "lockHash": "c3c86f83f3dc20f5d700aea46da2e4237cc68b3bf5ab9c49d6fea14abd37849a",
+      "integrity": "sha512-huPrf9BC6gLceKrYr9UEMsdVSXtD5nLKpJuKXrLwJe35xaR5ZBZztEgYC5yB27cK+tsWSoqpAFDpOG3qZRdkhg==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/codemods/-/codemods-4.0.547.tgz",
+      "archiveBytes": 1059332,
+      "packageJsonSha256": "cd1e659247dbc2de2731c5a4d5f29fdf1311d485ebc8a694282e163c76b70e9d",
+      "observedEvidenceSha256": "d93ef530539a6ba5e30101ba65e857faa5431af6999bed9b848c3f08083147ef",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fcodemods/4.0.547",
+          "sha256": "107b26055db25500f8f40e25d52e0b122c58d0718d3a95fc29fbf8adf3fe1e35",
           "role": "documentation"
         },
         {
@@ -7243,6 +7337,44 @@
       }
     },
     {
+      "name": "@remotion/elevenlabs",
+      "version": "4.0.547",
+      "lockHash": "7b53ffbd59950e6f69501e75dc0726bba0f3659569814db7327f4b99ffde6095",
+      "integrity": "sha512-+V8QmazjpO0oRmx9DnJ/sgbn84+SnZ9a7ZNjoLNJAHOyof3zjAEnIY4MfHpR5UxkxpAvYvflD8z/WehRdXSDMA==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/elevenlabs/-/elevenlabs-4.0.547.tgz",
+      "archiveBytes": 3926,
+      "packageJsonSha256": "b95c1ffb0acf087634284b1ba9c34fa940ed1078c01dae2eb94cba0d0a4107db",
+      "observedEvidenceSha256": "703c57f9c1b37a3501ef208da0144672ef7d94fe2faaeab4aa2650b9c7964077",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Felevenlabs/4.0.547",
+          "sha256": "2e76fec7667079c80dda1a7c50a7ec3626068971e7de285e352b36c9ff7ebbb3",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/elevenlabs"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/fonts",
       "version": "4.0.539",
       "lockHash": "1ecddb8cdb283b9c579cdd7adbce2547337899a01b6fa8ce04272cc1848ce6fd",
@@ -7301,6 +7433,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Ffonts/4.0.544",
           "sha256": "ca0984139dcf3c8fe74e20f6a621978d9ee7c5fef73457c08a8619e6701a1ab4",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/fonts"
+        },
+        "author": "Lucas Benya <bitup.games@gmail.com>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/fonts",
+      "version": "4.0.547",
+      "lockHash": "a9255a5ccdc0d9e299bc532503234940d34797412b4d53d0bbef9454134935e1",
+      "integrity": "sha512-tGZbQXCxCV7EpsflNR0S4bsoKr70qY6V0khLY6JosTVtVAeDq5Zn0ACvgqAmo9A5o+qVLTTgxrmo2b5h7Vulqw==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/fonts/-/fonts-4.0.547.tgz",
+      "archiveBytes": 3301,
+      "packageJsonSha256": "a88410da5382b22035894fa62da802a2d060baa71fedf066911c789bed34ad60",
+      "observedEvidenceSha256": "e10b2570807661158016700984bc002f22cc45c52774844eb36c1f090b9b1867",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Ffonts/4.0.547",
+          "sha256": "7203ece4b79ffc545668c781357ec4abf5b10a13ef495ff720c7295561d8ceaa",
           "role": "documentation"
         },
         {
@@ -7635,6 +7805,44 @@
       }
     },
     {
+      "name": "@remotion/gsap",
+      "version": "4.0.547",
+      "lockHash": "a0c14947180310aa1335ae71685ef021f4c5790368e704ee5435ac23a8decaca",
+      "integrity": "sha512-EILLfjeId1lTlxPsVIUVYMA2BLLm7LBlL6igaQvRBVYwiy0W+tZDC4EQpT1768/aVTDWH4OCzpOqsbW3AUor4g==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/gsap/-/gsap-4.0.547.tgz",
+      "archiveBytes": 5496,
+      "packageJsonSha256": "55afbc397e001bd8215c4c1eb5b1904d69d94b2f276c1ee2b20c9b35eac742d2",
+      "observedEvidenceSha256": "943929e56630d3d7a5ddf467c69f3b6f3fa3ec83d9e9728edbe5518dac6fcee8",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fgsap/4.0.547",
+          "sha256": "dea4b4c834f7f4eac39212165aff6147ca39acbf0f24eb2ca3d783aa1294d59a",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/gsap"
+        },
+        "author": "Brayden Blackwell",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/layout-utils",
       "version": "4.0.539",
       "lockHash": "6bd0711dfb376d1f1fa7305a60ae24b9eb5b524b7cb279d5c5af2fc6b6053b8b",
@@ -7711,6 +7919,44 @@
       }
     },
     {
+      "name": "@remotion/layout-utils",
+      "version": "4.0.547",
+      "lockHash": "2ac955659876e181f524e0b78660e48d13c7bc406c2bdf4c1eec11bfb0625b33",
+      "integrity": "sha512-uu2yeBnjxoF9hf6/Ul4Td/d6YId39V0PmYQ5O9O4CwfSfABkMCHlDfWfGx2Jy+RwSLLCx3f8nQZjA4YtIkmoyQ==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/layout-utils/-/layout-utils-4.0.547.tgz",
+      "archiveBytes": 25570,
+      "packageJsonSha256": "afe05f4d7c1868f62bdb12f4b2a834d609c3846ba2970d5a13f31caf9333ae42",
+      "observedEvidenceSha256": "91db64624761188e8626ac56193e635fee6533d744727fab4d37fe3166e0e09e",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Flayout-utils/4.0.547",
+          "sha256": "3a50d05f528a23501b0458845788de2252327eaa063e87cde1422c007f8e0136",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/layout-utils"
+        },
+        "author": "Yehor Misiats (https://github.com/satelllte)",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/licensing",
       "version": "4.0.539",
       "lockHash": "fd854d1edf93acecc45cc87ae3ca5587823f5716b131b927e283ea9ca4269f59",
@@ -7769,6 +8015,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Flicensing/4.0.544",
           "sha256": "e6872da6b918b595f02078f10e6a95d48f0291626d864459741a773d85592b4b",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/licensing"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/licensing",
+      "version": "4.0.547",
+      "lockHash": "2235168996737c461999bc8df4b5e6ce9427d9fe9051666fc9ed7ab33ac911f3",
+      "integrity": "sha512-pHwYkDkYvuvIDDk3mGGRWLovlHoAz9FzkzPaWaG7GhFIK45aE93glIrG224XY540AKEbOUWbNBug8PEpHejaMQ==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/licensing/-/licensing-4.0.547.tgz",
+      "archiveBytes": 4512,
+      "packageJsonSha256": "ca343ce7c447bf2b6b8988d074c55bb972e5003a1ebbdb8836999a484de9f68b",
+      "observedEvidenceSha256": "8112f2e0fda128b9b846b338aa1de6ed7f90e1ef14f940c6a0c7b8ea87e40eb9",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Flicensing/4.0.547",
+          "sha256": "44b0a1920a0ea868b5294a5e7e260eb21ccf8359591d4c39a07c62c0ec96a59c",
           "role": "documentation"
         },
         {
@@ -8280,6 +8564,44 @@
       }
     },
     {
+      "name": "@remotion/motion-blur",
+      "version": "4.0.547",
+      "lockHash": "5353299266a4db675280ef2cce106328950940a1902f5fd7bb28839e5a286689",
+      "integrity": "sha512-HEH03+jepFWvmAChznx7SadJ0cS5/Cw4uTG81G/OuT+pKMfGPs9CBNuzDYGMyi9SmT/6CVyM6A3Xy5izvkoPxw==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/motion-blur/-/motion-blur-4.0.547.tgz",
+      "archiveBytes": 14412,
+      "packageJsonSha256": "502f4a013f712789dc212a95eeb3b0b13e34dd667d998fb3422ff2e56f0e5685",
+      "observedEvidenceSha256": "f24d94a6fb80273dd496b90a142de0fa2e3ecaac3c578c9964a288d0245c711b",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fmotion-blur/4.0.547",
+          "sha256": "ae2c0d8def6cbef0e4a7c70a2ea111b89ea19ebc11fac48e1d8e9a8847af8233",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/motion-blur"
+        },
+        "author": "Matt McGillivray, Ilija Boshkov <ilija@codechem.com>, Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/noise",
       "version": "4.0.539",
       "lockHash": "ed4ee70c8d2ba209f506c78eab160c94ae16d2912648a6f451bca98088e45395",
@@ -8356,6 +8678,44 @@
       }
     },
     {
+      "name": "@remotion/noise",
+      "version": "4.0.547",
+      "lockHash": "e9f89a75f7ed4103fb3db914a111ed52d120466818e07f566d06dd0c29bd6b09",
+      "integrity": "sha512-g17+6fZC6GUvgqyeJxaq5M2dNd0T06y09ich2zjM0aQ7P/ngCWROBn3ChLvQiS3c3xNlOIlytyQjwtrr+18OZA==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/noise/-/noise-4.0.547.tgz",
+      "archiveBytes": 1799,
+      "packageJsonSha256": "bf00abb018ffd9b381afa2ddcd19b683181934aadb80002371186052a66f7d9e",
+      "observedEvidenceSha256": "929dddb1a4e643775b9ce248844536282486ed6f915efb83f3b859fd2b8ce7cb",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fnoise/4.0.547",
+          "sha256": "cc8fd0597adb1234f52b67ed93f7b4dac4d6fc0ce2506d0310e11989b0c99549",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/noise"
+        },
+        "author": "Yehor Misiats (https://github.com/satelllte)",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/openai-whisper",
       "version": "4.0.539",
       "lockHash": "f6bec64f638445536df63a00b8d47536f482239fe6fafc07d6b3338f504da6de",
@@ -8414,6 +8774,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Fopenai-whisper/4.0.544",
           "sha256": "98ccc539020372ce484674f095a46a3ed87d127c8cfb972bc3d3abc03b44e8e9",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/openai-whisper"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/openai-whisper",
+      "version": "4.0.547",
+      "lockHash": "239a899616e85cc49d42ac72727a90777049b4545cc7caf656374f823bf7e75b",
+      "integrity": "sha512-nlN2CwG4GxEZAeubx2t3A84uCX4H5OVyDOMqFIphRhm8aGncAvvU1eR/i/BWpGKMhqHqeFPjY9Qbytv9rewKAg==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/openai-whisper/-/openai-whisper-4.0.547.tgz",
+      "archiveBytes": 4550,
+      "packageJsonSha256": "3a1d86ab58d92459016a874d2ee1fbe95fead01a350db5c88fc17dfdb9f4b3b3",
+      "observedEvidenceSha256": "f9eacdeb0e207917482cf43d663fedbc995ad53fdcce87d4fb01cb11ea525324",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fopenai-whisper/4.0.547",
+          "sha256": "13324482fcb256acd810544c1548a1602068edede0bb3dcac4bb87def5919386",
           "role": "documentation"
         },
         {
@@ -8945,6 +9343,44 @@
       }
     },
     {
+      "name": "@remotion/streaming",
+      "version": "4.0.547",
+      "lockHash": "7afb2f9b1df860d00dedaf5f4520f05160e7a1f5ad04b374b567487359807c13",
+      "integrity": "sha512-vuYdV1V0g9yG3cgf4UNed5uP9Qjao+iZI2PkPsFHCaAOKWbGUMVNj1T3ClotkZdKONukh+PzN7Cft6WdCGtoLw==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/streaming/-/streaming-4.0.547.tgz",
+      "archiveBytes": 4148,
+      "packageJsonSha256": "150d192e2e792bf800da1b82ab3e4792c0d2c1dbf72380c41a1164c03cfad8c5",
+      "observedEvidenceSha256": "ba2d67fb95f86c4d030317cda4e6c9ec2037a5fe69b5e94b605d69295c7512a5",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fstreaming/4.0.547",
+          "sha256": "2df40905a2baea4cbcd79278b4e1030121759da7855c3e2d7c966fa6ead218c7",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/streaming"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/studio-protocol",
       "version": "4.0.539",
       "lockHash": "4280396a0a626801400ad4f00df87e0be165ace9f7656bb08c7ceb6605c733dc",
@@ -9155,6 +9591,44 @@
       }
     },
     {
+      "name": "@remotion/studio-server",
+      "version": "4.0.547",
+      "lockHash": "0b5fcbe0492f02a1a48e8381a85e5dccac328afc6cea045a5331b06c4833d316",
+      "integrity": "sha512-1Fn2mujOnKdJcVrS8RygEu8b9Et7T4WUw7mjTY27G901e87gq2HQaU9njZy31DmT/2IIYUD37N/isdffYtMANQ==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/studio-server/-/studio-server-4.0.547.tgz",
+      "archiveBytes": 426203,
+      "packageJsonSha256": "f6f5e78043b11182825459d0ce9e181496cf4cc8e0d13f1c6935b14accb03bae",
+      "observedEvidenceSha256": "1b08673402b7c113371480282f1a6554c0b240a110a97320d9f1aea70fc6f40e",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fstudio-server/4.0.547",
+          "sha256": "fd19de334bc1de6258197fe1a6c8be6a4dbd8d32c572a102cf8d44766877800f",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/studio-server"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/studio-shared",
       "version": "4.0.539",
       "lockHash": "55f58b175e6bb444eae4b263271b86f13101b254bf072d095ea2b169daac3d01",
@@ -9213,6 +9687,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Fstudio-shared/4.0.544",
           "sha256": "0f1c1f19dc8b69b4c7502192e85795f2de87e5945037c0e0d77e0bc09065b7ca",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/studio-shared"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/studio-shared",
+      "version": "4.0.547",
+      "lockHash": "3f8741fb596a36eb6bd2c1b258636af9b8db6728e53b59bca5d64cdf17e227e8",
+      "integrity": "sha512-hExmmCKSKZy5U2McLBy4Fz5zp0/4CaFZgf3EM/zMsvoTInfgj8YP+BfwOsRIgfhsKCGh+pgBbVXOTxcR4GyVNg==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/studio-shared/-/studio-shared-4.0.547.tgz",
+      "archiveBytes": 112170,
+      "packageJsonSha256": "79f6f1e2c1b6d354aaf6ed3502935df42f4fe0e1091f0b30ba7fb98fa206c652",
+      "observedEvidenceSha256": "6cf9e8fdffd4ef5b10decc8fcf59538a6a74c5949d829c26de41d2481aafccb8",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fstudio-shared/4.0.547",
+          "sha256": "c919311267ec9c1dcf2393120b3016387f0392a0daa6c013b093903ea8e4062b",
           "role": "documentation"
         },
         {
@@ -9307,6 +9819,44 @@
       }
     },
     {
+      "name": "@remotion/studio",
+      "version": "4.0.547",
+      "lockHash": "fb47c43df2fc04c0bb8e7f5d08043bf4af84ed30b12dc10af14d2639eafb82ed",
+      "integrity": "sha512-Qz6/ys0KJZYmUu5BgBzcNs9+9GzMmGlgv1ohfhFlMWDGWhwqT2nqI/jsWQvoY2ULRGe0SQsuRyqMhKLADc7ByQ==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/studio/-/studio-4.0.547.tgz",
+      "archiveBytes": 2822593,
+      "packageJsonSha256": "2ac7099c602c22e4a21f737a8a4d526d33b7cfeb64bcc1ba73a5619f07824e45",
+      "observedEvidenceSha256": "60f0c4fc0ca02fa78cbcf74891c6baa7dd6908959700c82eb8f813602def20e3",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fstudio/4.0.547",
+          "sha256": "362ea9b5eb2bf4a3700d1c9e91c744ac131a5247d82cbfdbcef6388fd1295e2e",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/studio"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/tailwind-v4",
       "version": "4.0.539",
       "lockHash": "6bc0f5d3d325bff1c1dca7a072875fddd2d717d79981e06ff005b7914aac8064",
@@ -9365,6 +9915,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Ftailwind-v4/4.0.544",
           "sha256": "b9583d1423b1fac719bd57ce65e15c8f1136cf61182016778a7c3fc279fc4ff8",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/tailwind-v4"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/tailwind-v4",
+      "version": "4.0.547",
+      "lockHash": "55b6d6199476d960df10ab86987b45d8d8f1054bfbc4f3028b96ade38d4eb7e2",
+      "integrity": "sha512-tGUMQZnFQw5Y0tNgMngNiy2PNBEGz8tEKmtGYR6EJ677JkWBjX3lW2WgLYV9Kk9/VK5bQVmKCDVpVW//3J5H9Q==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/tailwind-v4/-/tailwind-v4-4.0.547.tgz",
+      "archiveBytes": 2188,
+      "packageJsonSha256": "069585b14bf7eed1c77d01ee2b19fd9a9a68e367e934580147abde34a7d32c04",
+      "observedEvidenceSha256": "699a6b55ee3603cd5bc550cb3b0c9026b0bc435ad149009604bcc60108df65da",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Ftailwind-v4/4.0.547",
+          "sha256": "457ac967e75df20190edde967547ad3a42f46f90d2c1e3b99d64ab96da92b43b",
           "role": "documentation"
         },
         {
@@ -9459,6 +10047,44 @@
       }
     },
     {
+      "name": "@remotion/three",
+      "version": "4.0.547",
+      "lockHash": "2d27b8d8fd113470a22a8d7aa07cf107177d06b49ecf9ed568f81c7d4a98dcae",
+      "integrity": "sha512-vxM8S7hpmKBQb1njmO+Mx+1uSjtEUauoLUydgnXdABCTHjS8JkciHTynayu/1lY3L9RNYFPRGzLHC1+XQPK+NQ==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/three/-/three-4.0.547.tgz",
+      "archiveBytes": 10028,
+      "packageJsonSha256": "2fb8cd5a5d4866a1b6fe25b2a634aa74b80e75a174b334dd9109613142e78905",
+      "observedEvidenceSha256": "237f91d100cf52b0b4759876efcdf6d3dc7066ad40e657d1c43cab0d57d0f090",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fthree/4.0.547",
+          "sha256": "4b4a56514ee427796efae8056c23af0f292719a3fc92557cf30950b68cf09d43",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/three"
+        },
+        "author": "Björn Zeutzheim",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
       "name": "@remotion/timeline-utils",
       "version": "4.0.539",
       "lockHash": "235b16bceb8fb5e45e049e0e138eeaebe6e6676ae97778fde046b072c6a66149",
@@ -9517,6 +10143,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Ftimeline-utils/4.0.544",
           "sha256": "1ef3a4c24e45e005da11a61b5d7d3546dd59513bd18764896e47d986342ddbb2",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/timeline-utils"
+        },
+        "author": "Jonny Burger <jonny@remotion.dev>",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/timeline-utils",
+      "version": "4.0.547",
+      "lockHash": "5749e690e759c0cf912a6acdb3bd9c3bbdf15a548515b8a52e744ced8b1a6274",
+      "integrity": "sha512-nVvvHaHap94apT6Q0FFdzfdr+0uStsAWe6/CRs0x8q2y5RPB9eBiYyrUZYsEbdSICeZoamVeoK1jdpuyCIwyHA==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/timeline-utils/-/timeline-utils-4.0.547.tgz",
+      "archiveBytes": 44641,
+      "packageJsonSha256": "f783adf6a071b65814b21e119cd9aac716985b5ae384766be11213497133fb89",
+      "observedEvidenceSha256": "a5598b3b506aabe9084496fe104b4929a00d57415f628e423849f85295e79581",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Ftimeline-utils/4.0.547",
+          "sha256": "c04d6dff1932526de23d92f455a2f19af6285e413c063c4c129f508ae4c747f2",
           "role": "documentation"
         },
         {
@@ -9895,6 +10559,44 @@
         {
           "url": "https://registry.npmjs.org/%40remotion%2Fzod-types/4.0.544",
           "sha256": "bb887c0b2a0da0ca2fcce18f48338738b66ef85e571f56d296a19fb4788b7286",
+          "role": "documentation"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/MIT.txt",
+          "sha256": "b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5",
+          "role": "licence"
+        }
+      ],
+      "metadata": {
+        "repository": {
+          "url": "https://github.com/remotion-dev/remotion/tree/main/packages/zod-types"
+        },
+        "author": "Jonny Burger",
+        "scripts": {},
+        "files": []
+      }
+    },
+    {
+      "name": "@remotion/zod-types",
+      "version": "4.0.547",
+      "lockHash": "d760c20e9c7b579af1492e6d9eba49736e9de131576609e61ea787baf24325a1",
+      "integrity": "sha512-iUAqcHUPqtP9DQ7ZCMSs/QTQmflSTcNurL7yHS1h7VeFoh0UtGJgPT6XEIzzmKkIBP8eANsyL++K5WC9Sf07Hg==",
+      "tarballUrl": "https://registry.npmjs.org/@remotion/zod-types/-/zod-types-4.0.547.tgz",
+      "archiveBytes": 2351,
+      "packageJsonSha256": "f47ce1ca13764cd291d17e7a93a12640d7e6cf4c65bc05782ce1657566ab7e7b",
+      "observedEvidenceSha256": "abeab5234faaee1c999329afe1aa0003260120670de000d7956b6dd1266450da",
+      "declaration": "MIT",
+      "selectedLicence": "MIT",
+      "decision": "conditional",
+      "rationale": "The exact archive declares MIT. This technical review covers references from our BUSL-1.1 and commercially licensed source, without redistributing or relicensing the package payload.",
+      "obligations": [
+        "Keep upstream copyright, licence and attribution notices. Third-party code is not relicensed by this repository.",
+        "No package-root notice was present in this exact archive. Recover applicable upstream notices before distributing dependencies in a bundle, image or installer; this record covers source references only."
+      ],
+      "references": [
+        {
+          "url": "https://registry.npmjs.org/%40remotion%2Fzod-types/4.0.547",
+          "sha256": "62c0be8a3471871b6f4172e0d83cdd1012a3a1184b11d1c779a7040f9733e058",
           "role": "documentation"
         },
         {
