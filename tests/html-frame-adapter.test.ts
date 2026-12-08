@@ -6,9 +6,10 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
-import { openBrowser, ensureBrowser } from "@remotion/renderer";
+import { openBrowser } from "@remotion/renderer";
 import { captureHtml, HtmlCaptureSchema } from "../src/lib/backends/html";
 import { digest } from "../src/lib/jobs/model-artifacts";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 
 const require = createRequire(import.meta.url);
 const { buildSync } = require(require.resolve("esbuild", { paths: [require.resolve("tsx")] })) as {
@@ -216,11 +217,9 @@ test(
   { skip: !enabled || process.platform === "win32", timeout: 120000 },
   async () => {
     const { root, file, base } = setup();
-    const installed = await ensureBrowser({
+    const installed = await ensureInstalledBrowser({
+      message: "Offline installed browser required",
       logLevel: "error",
-      onBrowserDownload: () => {
-        throw Error("Offline installed browser required");
-      },
     });
     assert.ok("path" in installed);
     const unrelated = await openBrowser("chrome", { logLevel: "error", browserExecutable: installed.path });

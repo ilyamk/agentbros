@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { ensureBrowser, openBrowser } from "@remotion/renderer";
+import { openBrowser } from "@remotion/renderer";
 import { HtmlCaptureSchema } from "../src/lib/backends/html";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 const root = path.resolve("tests/fixtures/hyperframes-engine");
 const pin = JSON.parse(readFileSync(path.join(root, "provenance.json"), "utf8"));
 const hash = (b: Buffer) => createHash("sha256").update(b).digest("hex");
@@ -44,12 +45,7 @@ async function auditFullPlayer(patched = false) {
   assert.equal(hash(engine), activePin.engineSha256);
   assert.equal(engine.length, activePin.engineBytes);
   assert.equal(hash(gsap), pin.gsapSha256);
-  const installed = await ensureBrowser({
-    logLevel: "error",
-    onBrowserDownload: () => {
-      throw Error("Installed Chrome only");
-    },
-  });
+  const installed = await ensureInstalledBrowser({ message: "Installed Chrome only", logLevel: "error" });
   assert.ok("path" in installed);
   const browser = await openBrowser("chrome", { logLevel: "error", browserExecutable: installed.path });
   const deadline = setTimeout(() => {

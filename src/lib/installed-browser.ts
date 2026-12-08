@@ -1,0 +1,28 @@
+import { RenderInternals, type ensureBrowser } from "@remotion/renderer";
+
+export type InstalledBrowserStatus = Awaited<ReturnType<typeof ensureBrowser>>;
+
+/**
+ * Returns the installed Chromium and never downloads one; throws `message` when none is installed.
+ *
+ * Since Remotion 4.0.547 the public `ensureBrowser()` calls `onBrowserDownload` on every call to ask which version to
+ * prefer, even when a browser is already installed, so a callback that throws to forbid downloads fails every time.
+ * The internal call with `preferRequestedVersion: false` keeps the earlier contract: an installed browser or a
+ * user-defined path is returned without asking, and the callback runs only when a download would be needed.
+ */
+export async function ensureInstalledBrowser(options: {
+  message: string;
+  browserExecutable?: string | null;
+  logLevel?: "trace" | "verbose" | "info" | "warn" | "error";
+}): Promise<InstalledBrowserStatus> {
+  return RenderInternals.internalEnsureBrowser({
+    browserExecutable: options.browserExecutable ?? null,
+    indent: false,
+    logLevel: options.logLevel ?? "error",
+    chromeMode: "headless-shell",
+    preferRequestedVersion: false,
+    onBrowserDownload: () => {
+      throw new Error(options.message);
+    },
+  });
+}

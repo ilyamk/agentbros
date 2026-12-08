@@ -1,7 +1,8 @@
-import { ensureBrowser, openBrowser } from "@remotion/renderer";
+import { openBrowser } from "@remotion/renderer";
 import { readFileSync, writeFileSync } from "node:fs";
 import { encodeLosslessWebp } from "./webp";
 import { parseIconSvg } from "./svg";
+import { ensureInstalledBrowser } from "../installed-browser";
 
 async function main() {
   const [input, output, format] = process.argv.slice(2);
@@ -10,10 +11,8 @@ async function main() {
     doc = parseIconSvg(svg),
     size = Number(doc.documentElement!.getAttribute("width"));
   if (!Number.isInteger(size) || size < 16 || size > 4096) throw Error("Invalid raster dimensions");
-  await ensureBrowser({
-    onBrowserDownload: () => {
-      throw Error("Chromium is missing; prepare it with pnpm exec remotion browser ensure before exporting");
-    },
+  await ensureInstalledBrowser({
+    message: "Chromium is missing; prepare it with pnpm exec remotion browser ensure before exporting",
   });
   const browser = await openBrowser("chrome", { logLevel: "error" });
   const terminate = () => {

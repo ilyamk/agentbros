@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, unlinkSync
 import { execFileSync } from "node:child_process";
 import { bundle } from "@remotion/bundler";
 import { enableTailwind } from "@remotion/tailwind-v4";
-import { ensureBrowser, openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
+import { openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
 import { readSourceIndex } from "../src/lib/ingest";
 import { hashFile, importAsset, readAssetRegistry } from "../src/lib/assets/registry";
 import { TimelineEditStore } from "../src/lib/timeline-ir/store";
@@ -13,6 +13,7 @@ import { planBroll, applyBroll } from "../src/lib/ingest/broll";
 import { digest } from "../src/lib/jobs/model-artifacts";
 import { ProjectVideoSchema } from "../src/lib/project-props";
 import { stableHash } from "../src/lib/longform/plans";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 test(
   "actual native image retrieval → rendered muted cutaway preserves synthetic speech PCM, captions, clocks and undo",
   { skip: process.env.RUN_LOCAL_VISUAL_RENDER_TESTS !== "1", timeout: 240000 },
@@ -113,11 +114,9 @@ test(
       save("broll-plan.json", plan);
       applyBroll(plan, review, { rootDir: root, dryRun: true });
       assert.deepEqual(store.read(), before);
-      const installed = await ensureBrowser({
+      const installed = await ensureInstalledBrowser({
+        message: "Installed Chromium required; no downloads",
         logLevel: "error",
-        onBrowserDownload: () => {
-          throw new Error("Installed Chromium required; no downloads");
-        },
       });
       if (!("path" in installed)) throw new Error("Installed Chromium required");
       browser = await openBrowser("chrome", { browserExecutable: installed.path, logLevel: "error" });

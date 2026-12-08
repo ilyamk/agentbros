@@ -6,11 +6,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { bundle } from "@remotion/bundler";
-import { selectComposition, renderMedia, ensureBrowser, openBrowser } from "@remotion/renderer";
+import { selectComposition, renderMedia, openBrowser } from "@remotion/renderer";
 import { enableTailwind } from "@remotion/tailwind-v4";
 import { audioProject, amplitude } from "./helpers/review-audio";
 import { planProjectRender } from "../src/lib/render-plan";
 import { ReviewService } from "../src/lib/review-ui/service";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 test(
   "actual TimelineComposition inward SFX trim preserves protected speech/music, expected audible windows and exact Undo PCM",
   { skip: process.env.RUN_AUDIO_POSITION_RENDER_TESTS !== "1", timeout: 120000 },
@@ -18,12 +19,7 @@ test(
     const root = mkdtempSync(path.join(tmpdir(), "review-position-render-"));
     let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
     try {
-      const installed = await ensureBrowser({
-        logLevel: "error",
-        onBrowserDownload: () => {
-          throw Error("No browser downloads");
-        },
-      });
+      const installed = await ensureInstalledBrowser({ message: "No browser downloads", logLevel: "error" });
       if (!("path" in installed)) throw Error("Installed browser required");
       browser = await openBrowser("chrome", { browserExecutable: installed.path, logLevel: "error" });
       const { store } = audioProject(root),

@@ -16,12 +16,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import childProcess, { execFileSync, type ChildProcess } from "node:child_process";
 import { syncBuiltinESMExports } from "node:module";
-import { openBrowser, ensureBrowser } from "@remotion/renderer";
+import { openBrowser } from "@remotion/renderer";
 import {fullPlayerPrelude,HYPERFRAMES_PLAYER_PIN} from "../../src/lib/backends/hyperframes-player";
 import { flattenHtmlTiming } from "../../src/lib/backends/html-timing";
 import { mixHtmlAudio,mixNativeAudio } from "../../src/lib/backends/html-audio";
 import { mediaProbe } from "../../src/lib/audio/analysis";
 import type { HtmlWorkerRequest, HtmlFrameAdapter } from "../../src/lib/backends/html-types";
+import { ensureInstalledBrowser } from "../../src/lib/installed-browser";
 async function main() {
   const request: HtmlWorkerRequest = JSON.parse(
     readFileSync(process.argv[2], "utf8"),
@@ -71,7 +72,7 @@ async function main() {
     const receipt=path.join(request.directory,'native-preparation/receipt.json');nativeNormalizationReceipt=nativeFilePin(receipt,request.directory,256*1024);
     nativeSources=verifyNativePreparedMedia(readNativeJson(receipt,request.directory),request.directory);
   }else nativeSources=request.playerRuntime?.mediaProfile?probeNativeMedia(request.assetMap):undefined;
-  const installed = await ensureBrowser({logLevel:'error', onBrowserDownload:()=>{throw new Error('Installed Chromium required; offline capture never downloads a browser');}});
+  const installed = await ensureInstalledBrowser({ message: 'Installed Chromium required; offline capture never downloads a browser', logLevel: 'error' });
   if (!('path' in installed)) throw new Error('Installed Chromium required');
   const originalSpawn = childProcess.spawn;
   childProcess.spawn = ((...args: Parameters<typeof childProcess.spawn>) => {

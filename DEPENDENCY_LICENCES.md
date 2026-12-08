@@ -199,48 +199,48 @@ Includes production, development, optional/platform packages and the package man
 | @react-three/fiber | 9.8.2 | MIT | allowed | 0 | conditional |
 | @react-three/postprocessing | 3.2.2 | MIT | allowed | 1 | Automatic policy |
 | @reduxjs/toolkit | 2.14.0 | MIT | allowed | 1 | Automatic policy |
-| @remotion/bundler | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/captions | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/cli | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/codemods | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/compositor-darwin-arm64 | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-darwin-x64 | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-gnu | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-musl | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-gnu | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-musl | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-win32-x64-msvc | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/effects | 4.0.544 | UNLICENSED | refused | 0 | conditional |
-| @remotion/elevenlabs | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/fonts | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/gif | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/google-fonts | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/gsap | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/layout-utils | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/licensing | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/light-leaks | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/lottie | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/media-utils | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/media | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/motion-blur | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/noise | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/openai-whisper | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/paths | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/player | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/renderer | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/sdk | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/shapes | 4.0.544 | MIT | allowed | 1 | Automatic policy |
-| @remotion/streaming | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio-protocol | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/studio-server | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio-shared | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/studio | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/tailwind-v4 | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/three | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/timeline-utils | 4.0.544 | MIT | allowed | 0 | conditional |
-| @remotion/transitions | 4.0.544 | UNLICENSED | refused | 1 | conditional |
-| @remotion/web-renderer | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/zod-types | 4.0.544 | MIT | allowed | 0 | conditional |
+| @remotion/bundler | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/captions | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/cli | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/codemods | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/compositor-darwin-arm64 | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-darwin-x64 | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-arm64-gnu | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-arm64-musl | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-x64-gnu | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-x64-musl | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-win32-x64-msvc | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/effects | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/elevenlabs | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/fonts | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/gif | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/google-fonts | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/gsap | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/layout-utils | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/licensing | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/light-leaks | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/lottie | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/media-utils | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/media | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/motion-blur | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/noise | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/openai-whisper | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/paths | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/player | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/sdk | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/shapes | 4.0.547 | MIT | allowed | 1 | Automatic policy |
+| @remotion/streaming | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio-protocol | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/studio-server | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio-shared | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/studio | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/tailwind-v4 | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/three | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/timeline-utils | 4.0.547 | MIT | allowed | 0 | Automatic policy |
+| @remotion/transitions | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 2 | conditional |
+| @remotion/web-renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/zod-types | 4.0.547 | MIT | allowed | 0 | Automatic policy |
 | @rolldown/binding-android-arm-eabi | 1.2.19 | MIT | allowed | 0 | conditional |
 | @rolldown/binding-android-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
 | @rolldown/binding-darwin-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
@@ -652,7 +652,7 @@ Includes production, development, optional/platform packages and the package man
 | recharts | 3.10.1 | MIT | allowed | 1 | Automatic policy |
 | redux-thunk | 3.1.0 | MIT | allowed | 1 | Automatic policy |
 | redux | 5.0.1 | MIT | allowed | 1 | Automatic policy |
-| remotion | 4.0.544 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| remotion | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
 | require-from-string | 2.0.2 | MIT | allowed | 1 | Automatic policy |
 | reselect | 5.2.0 | MIT | allowed | 1 | Automatic policy |
 | resolve-from | 4.0.0 | MIT | allowed | 1 | Automatic policy |

@@ -7,7 +7,6 @@ import { PYTHON_VERSION, pythonUv } from "../python";
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { ensureBrowser } from "@remotion/renderer";
 import { probeBlender, probeYtDlp } from "../backends/probe";
 import { listSessions } from "../backends/blender-live";
 import { FAMILIES, assetStatus, loadAssets } from "../shared-assets";
@@ -26,6 +25,7 @@ import {
   type HostOs,
   type Tool,
 } from "./index";
+import { ensureInstalledBrowser } from "../installed-browser";
 
 const os = detectOs(process.platform, existsSync("/etc/os-release") ? readFileSync("/etc/os-release", "utf8") : "");
 
@@ -67,12 +67,7 @@ function installedPackages(): { passed: boolean; detail: string } {
 
 async function chromium(): Promise<{ passed: boolean | "warn"; detail: string }> {
   try {
-    const status = await ensureBrowser({
-      logLevel: "error",
-      onBrowserDownload: () => {
-        throw new Error("download refused");
-      },
-    });
+    const status = await ensureInstalledBrowser({ message: "download refused", logLevel: "error" });
     return { passed: true, detail: "path" in status ? status.path : status.type };
   } catch {
     return {

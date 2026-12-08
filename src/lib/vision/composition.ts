@@ -3,7 +3,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import {
-  ensureBrowser,
   openBrowser,
   makeCancelSignal,
   renderMedia,
@@ -19,6 +18,7 @@ import { ensureAssetsForCli } from "../shared-assets/cli";
 import { needsForComposition } from "../shared-assets/needs";
 import { CliErrorObject, emitProgress } from "../cli";
 import { childProcesses, killGroups, SETUP_TIMEOUT_MS, type Watchdog } from "../sensors/watchdog";
+import { ensureInstalledBrowser } from "../installed-browser";
 
 export const DEFAULT_ENTRY = "src/index.ts";
 export const GL_CHOICES = ["angle", "swangle", "swiftshader", "egl", "vulkan", "angle-egl"] as const;
@@ -87,12 +87,10 @@ export async function withComposition<T>(
     });
     const installed =
       process.env.AGENTBROS_NO_SPEND === "1"
-        ? await ensureBrowser({
+        ? await ensureInstalledBrowser({
+            message: "Installed Chromium required; downloads are forbidden",
             browserExecutable: process.env.AGENTBROS_WORKFLOW_BROWSER,
             logLevel: "error",
-            onBrowserDownload: () => {
-              throw new Error("Installed Chromium required; downloads are forbidden");
-            },
           })
         : undefined;
     if (installed && !("path" in installed)) throw new Error("Installed Chromium required; downloads are forbidden");
