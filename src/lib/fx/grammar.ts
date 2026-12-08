@@ -341,7 +341,7 @@ export function effectsCatalogueMarkdown(
         const o = block.overlay;
         const levels = o.intensity ? `${o.intensity[0]}–${o.intensity[1]}` : "any";
         const needs = [o.needsSubject ? "subject" : "", o.ui ? o.ui : ""].filter(Boolean).join(", ") || "—";
-        return `| \`${block.id}\` | ${block.description.replace(/\|/g, "\\|")} | ${o.layers.join(", ")} | ${o.class} | ${(o.beats ?? []).join(", ") || "—"} | ${levels} | ${needs} | [sheet](../../../../docs/library/previews/${block.id}.jpg) |`;
+        return `| \`${block.id}\` | ${block.description.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")} | ${o.layers.join(", ")} | ${o.class} | ${(o.beats ?? []).join(", ") || "—"} | ${levels} | ${needs} | [sheet](../../../../docs/library/previews/${block.id}.jpg) |`;
       });
     return rows.length
       ? [
