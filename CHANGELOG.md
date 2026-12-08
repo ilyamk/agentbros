@@ -18,13 +18,15 @@
 
 - Every line a bespoke film reads or speaks is shown: scripts give each line a typed picture (lines-pictured, material-covers-lines, plan:check line-picture, critic lineMatch), sealed work only advises; makers and critics study the user's reference (guideReference) and plan:check warns on a pace far from it; the user's own words may go on past a critic that judged the exact artefact, and film:approve takes --adopt and --choice; ref:analyze measures a finish layer; film:pilot records an approved pilot ([#86](https://github.com/ilyamk/agentbros/pull/86))
 
+- Refresh the fal and Higgsfield catalogues and prices of 2026-12-07 and re-trust 131 verified fal schemas after fal changed every endpoint's queue cancel response; the Seedance 2.5 schemas also add an optional return_last_frame input and last_frame output, and FLUX.2 [max] adds WebP output, both still refused by the operation snapshots ([#71](https://github.com/ilyamk/agentbros/pull/71))
+
 - motion:check ends a hung frame or run with a TIMEOUT naming the stage, prints frame N/M, closes only the browser it started, and --output keeps the film chain's result through a refused or failed run
 
 - Free-stock music: production-quality gates (clipping, loudness, encode, author, licence, open-upload archives), an honest not-credible shortlist that offers Pixabay, YouTube Audio Library or the user's own track, Internet Archive's uploaded MP3 over its 64 kbps copy, and Incompetech reachable again (Node's 500 ms per-address connect) ([#76](https://github.com/ilyamk/agentbros/pull/76))
 
 ### Security fixes
 
-- Override ws and bump the Python filelock to 4.3.3 so the npm and Python audits pass, and refresh cross-spawn, terser, lucide, vitest, user-event and the Node and React types
+- Override ws and bump the Python filelock to 4.3.3 so the npm and Python audits pass, and refresh cross-spawn, terser, lucide, vitest, user-event and the Node and React types ([#94](https://github.com/ilyamk/agentbros/pull/94))
 
 ### Contributors
 
