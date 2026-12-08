@@ -22,10 +22,15 @@
 
 - Free-stock music: production-quality gates (clipping, loudness, encode, author, licence, open-upload archives), an honest not-credible shortlist that offers Pixabay, YouTube Audio Library or the user's own track, Internet Archive's uploaded MP3 over its 64 kbps copy, and Incompetech reachable again (Node's 500 ms per-address connect) ([#76](https://github.com/ilyamk/agentbros/pull/76))
 
+### Security fixes
+
+- Override ws and bump the Python filelock to 4.3.3 so the npm and Python audits pass, and refresh cross-spawn, terser, lucide, vitest, user-event and the Node and React types
+
 ### Contributors
 
 - Task playbooks: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.2.0
 
