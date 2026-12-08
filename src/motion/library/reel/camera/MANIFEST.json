@@ -1,0 +1,95 @@
+{
+  "family": "camera",
+  "blocks": [
+    {
+      "id": "cam-locked-on",
+      "files": ["src/motion/library/reel/camera/LockedOn.tsx", "src/motion/library/reel/camera/CameraPreview.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-locked-on-brackets",
+      "files": ["src/motion/library/reel/camera/LockedOn.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-shoulder-zoom",
+      "files": ["src/motion/library/reel/camera/ShoulderZoom.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a shoulder push that frames a side card (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-headline-box",
+      "files": ["src/motion/library/reel/camera/HeadlineBox.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-headline-box-title",
+      "files": ["src/motion/library/reel/camera/HeadlineBox.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-rabbit-hole",
+      "files": ["src/motion/library/reel/camera/RabbitHole.tsx", "src/motion/library/reel/camera/camera-cover.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-rabbit-hole-tunnel",
+      "files": ["src/motion/library/reel/camera/RabbitHole.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "cam-dutch-tilt",
+      "files": ["src/motion/library/reel/camera/DutchTilt.tsx", "src/motion/library/reel/camera/camera-cover.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a dutch tilt on a beat (claude-reel-effects family, idea only, no code)"
+      }
+    }
+  ],
+  "tests": ["tests/reel-camera.test.ts"],
+  "previews": [
+    "docs/library/previews/cam-locked-on.jpg",
+    "docs/library/previews/cam-locked-on-brackets.jpg",
+    "docs/library/previews/cam-shoulder-zoom.jpg",
+    "docs/library/previews/cam-headline-box.jpg",
+    "docs/library/previews/cam-headline-box-title.jpg",
+    "docs/library/previews/cam-rabbit-hole.jpg",
+    "docs/library/previews/cam-rabbit-hole-tunnel.jpg",
+    "docs/library/previews/cam-dutch-tilt.jpg"
+  ],
+  "showcase": [
+    "out/showcase/cam-locked-on.jpg",
+    "out/showcase/cam-locked-on-brackets.jpg",
+    "out/showcase/cam-shoulder-zoom.jpg",
+    "out/showcase/cam-headline-box.jpg",
+    "out/showcase/cam-headline-box-title.jpg",
+    "out/showcase/cam-rabbit-hole.jpg",
+    "out/showcase/cam-rabbit-hole-tunnel.jpg",
+    "out/showcase/cam-dutch-tilt.jpg"
+  ],
+  "weaknesses": [
+    "cam-locked-on and cam-headline-box arrive on landEase (soft start, long brake, no give past the target): no frame carries more than about 15% of the move, so neither reads as a cut, but the lock no longer has the small 'give' the first build had.",
+    "cam-locked-on-brackets: faceWidth now comes from the subject track (anchorProps.scale); at the default 440 with padding 0.24 the box just fits the caption-safe zone, and on a close-up (the showcase uses padding 0.26) the box and its top arms reach past it. The brackets follow the zoom through their zoom prop, not the actual camera state.",
+    "cam-headline-box: the ground is a fixed warm off-white (#efe5d8); a camera state cannot sample the footage, so a plan should set groundColor (and the title's ground) to the clip's tone. The card's bottom (0.88 of the height) still reaches into the bottom platform interface zone; it is the picture, not text, so no check covers it.",
+    "cam-rabbit-hole darkens with CSS filters only (no radial vignette in a camera state); the vignette lives in cam-rabbit-hole-tunnel, which needs a matte. fx:showcase always shows 0.8 s after a block, so its showcase is placed to end on the clip's real cut at 7.3 s; the cut lands on a slightly tighter take of the same wide shot, not a contrasting crop.",
+    "cam-rabbit-hole-tunnel: 9 px outlines with a soft shadow read against the white blinds, but they stay thin lines; on a busy background they can still get lost.",
+    "The camera previews use a flat stand-in speaker over DemoSceneA, not footage."
+  ],
+  "requests": [
+    "scripts/fx-showcase.ts: let a block's showcase ask for no tail (e.g. overlay.showcase.tailSec: 0) so a block that ends on a cut (cam-rabbit-hole) can end its clip on its last frame.",
+    "contrib/protected.json / .github/CODEOWNERS: protect src/motion/library/reel/camera/*.tsx, camera-cover.ts, MANIFEST.json and tests/reel-camera.test.ts if tests/workflows.test.ts names them.",
+    "credits/<id>.json for the eight blocks from the credit lines in this manifest; regenerate docs/library/catalogue.json and the camera category overview sheet."
+  ]
+}

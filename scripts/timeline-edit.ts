@@ -34,7 +34,9 @@ runScript(async () => {
     if (overlayIds.length) {
       const catalogue = readCatalogue();
       if (!catalogue) throw new Error(`${CATALOGUE_PATH} is missing; run pnpm library:catalogue`);
-      assertOverlayBlocks(timeline, catalogue.items, overlayIds);
+      assertOverlayBlocks(timeline, catalogue.items, overlayIds, {
+        subjectTrack: existsSync(path.resolve("public", "projects", id, "pipeline", "subject-track.json")),
+      });
     }
   });
   try {

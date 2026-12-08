@@ -1,0 +1,143 @@
+{
+  "family": "reframe",
+  "blocks": [
+    {
+      "id": "re-split-headline",
+      "files": ["src/motion/library/reel/reframe/SplitHeadline.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-split-headline-title",
+      "files": ["src/motion/library/reel/reframe/SplitHeadline.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture split under a bold headline (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-card-drop",
+      "files": ["src/motion/library/reel/reframe/CardDrop.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture dropped in as a card (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-broll-split",
+      "files": ["src/motion/library/reel/reframe/BrollSplit.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code); src/motion/library/data/BeforeAfterSplit"
+      }
+    },
+    {
+      "id": "re-broll-split-panel",
+      "files": ["src/motion/library/reel/reframe/BrollSplit.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker beside B-roll in a split frame (claude-reel-effects family, idea only, no code); src/motion/library/data/BeforeAfterSplit"
+      }
+    },
+    {
+      "id": "re-reel-frame",
+      "files": ["src/motion/library/reel/reframe/ReelFrame.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code); src/motion/library/reel/camera/HeadlineBox"
+      }
+    },
+    {
+      "id": "re-reel-frame-chrome",
+      "files": ["src/motion/library/reel/reframe/ReelFrame.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker framed as a vertical video (claude-reel-effects family, idea only, no code); lucide-static icons (ISC)"
+      }
+    },
+    {
+      "id": "re-place-in-grid",
+      "files": ["src/motion/library/reel/reframe/PlaceInGrid.tsx", "src/motion/library/reel/reframe/reframe-math.ts"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code); src/motion/library/scenes/QuadSplit"
+      }
+    },
+    {
+      "id": "re-place-in-grid-tiles",
+      "files": ["src/motion/library/reel/reframe/PlaceInGrid.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the picture placed in a grid of others (claude-reel-effects family, idea only, no code); src/motion/library/scenes/QuadSplit"
+      }
+    },
+    {
+      "id": "re-cover-star",
+      "files": ["src/motion/library/reel/reframe/CoverStar.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code); src/motion/library/typography/BehindPopWord"
+      }
+    },
+    {
+      "id": "re-cover-star-lines",
+      "files": ["src/motion/library/reel/reframe/CoverStar.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker as a magazine cover star (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "re-halftone-paper",
+      "files": ["src/motion/library/reel/reframe/HalftonePaper.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage"
+      }
+    },
+    {
+      "id": "re-halftone-paper-print",
+      "files": ["src/motion/library/reel/reframe/HalftonePaper.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): the speaker turned into a halftone print (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage"
+      }
+    }
+  ],
+  "tests": ["tests/reel-reframe.test.ts"],
+  "previews": [
+    "docs/library/previews/re-split-headline.jpg",
+    "docs/library/previews/re-split-headline-title.jpg",
+    "docs/library/previews/re-card-drop.jpg",
+    "docs/library/previews/re-broll-split.jpg",
+    "docs/library/previews/re-broll-split-panel.jpg",
+    "docs/library/previews/re-reel-frame.jpg",
+    "docs/library/previews/re-reel-frame-chrome.jpg",
+    "docs/library/previews/re-place-in-grid.jpg",
+    "docs/library/previews/re-place-in-grid-tiles.jpg",
+    "docs/library/previews/re-cover-star.jpg",
+    "docs/library/previews/re-cover-star-lines.jpg",
+    "docs/library/previews/re-halftone-paper.jpg",
+    "docs/library/previews/re-halftone-paper-print.jpg"
+  ],
+  "showcase": [
+    "out/showcase/re-split-headline.jpg",
+    "out/showcase/re-split-headline-title.jpg",
+    "out/showcase/re-card-drop.jpg",
+    "out/showcase/re-broll-split.jpg",
+    "out/showcase/re-broll-split-panel.jpg",
+    "out/showcase/re-reel-frame.jpg",
+    "out/showcase/re-reel-frame-chrome.jpg",
+    "out/showcase/re-place-in-grid.jpg",
+    "out/showcase/re-place-in-grid-tiles.jpg",
+    "out/showcase/re-cover-star.jpg",
+    "out/showcase/re-cover-star-lines.jpg",
+    "out/showcase/re-halftone-paper.jpg",
+    "out/showcase/re-halftone-paper-print.jpg"
+  ],
+  "weaknesses": [
+    "re-card-drop's motion blur is the camera's isotropic CSS blur on the picture inside the card (the card's edges stay sharp); it reads as speed on the fast frames of the fall but is not a directional streak. Its fall is a custom accelerating ease (thrown down, then faster into the hit), not an intentCurves entry: none of them accelerates into its end. The reel frame's progress bar runs linear on purpose (a video's time).",
+    "re-broll-split-panel without `media` draws a striped sand placeholder: a plan must pass real B-roll or a capture. The showcase passes a dated iOS home-screen capture from the showcase project.",
+    "fx:check's FX_OVER_FACE tests a front box against the face of the un-inset footage, so re-split-headline-title (upper band) can still be flagged although the camera half moves the face into the card, away from it (the tiles and the b-roll panel are boxKind \"picture\").",
+    "The drawing halves repeat their camera half's geometry props (side/split/gutter, size/top, grid/cell/gap, timing); a plan must set the same values on both, nothing links them at run time.",
+    "re-halftone-paper is a grade plus a texture, not a true halftone: the picture is greyed and contrasted by CSS filters and a dot screen is laid over it in overlay blend. The face's clear oval comes from the face anchor, resolved once per effect, so it is static: a speaker who moves far during the span takes the face out of the oval and gets dots on it. The blends work on the timeline only because the print layer puts mix-blend-mode on each element directly (no wrapper with opacity or transform).",
+    "re-cover-star depends on the subject matte: on the stock clip the fine hair over the blinds is partly outside the matte, so the masthead's letters show over a few hair strands at the top of the head. The masthead keeps its top at the safe zone's (0.115 of the height), not 0.10, so it stays out of the platform's top interface; with the 7-letter default the head covers about two middle letters and five stay readable.",
+    "The camera halves are checked in the vertical format only (re-card-drop and re-halftone-paper also take square and landscape); the split layouts assume a tall frame."
+  ],
+  "requests": [
+    "src/lib/fx/grammar.ts: remove re-split-headline, re-card-drop, re-broll-split, re-reel-frame, re-place-in-grid, re-cover-star, re-halftone-paper from PLANNED_BLOCKS if still listed and regenerate the skill's grammar/effects docs (pnpm fx:grammar --write-doc).",
+    "src/lib/fx/check.ts FX_OVER_FACE: project the face through the active camera overlays (combineCameras + inset, as shownPoint in src/motion/library/reel/reframe/reframe-math.ts does) before testing front boxes, so re-split-headline-title is not flagged.",
+    "An anchor that follows the face per frame (a face track as props) would let re-halftone-paper-print's clear oval move with the speaker.",
+    "contrib/protected.json / .github/CODEOWNERS: protect src/motion/library/reel/reframe/*.tsx, reframe-math.ts, MANIFEST.json and tests/reel-reframe.test.ts.",
+    "credits/<id>.json for the thirteen blocks from the credit lines in this manifest; regenerate docs/library/catalogue.json and the scenes category overview sheet."
+  ]
+}

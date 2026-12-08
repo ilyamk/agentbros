@@ -38,7 +38,7 @@ export function validateTimeline(input: unknown): TimelineIR {
         throw new Error(`Invalid interval: ${clip.id}`);
       const next = clips[i + 1];
       if (next && compare(end, next.start) > 0) throw new Error(`Overlapping clips on ${track.id}: ${clip.id}`);
-      if (clip.transition.kind === "fade") {
+      if (clip.transition.kind === "fade" || clip.transition.kind === "presentation") {
         const fade = clip.transition.duration;
         if (
           !next ||
@@ -49,7 +49,11 @@ export function validateTimeline(input: unknown): TimelineIR {
         )
           throw new Error(`Invalid transition: ${clip.id}`);
         if (track.kind !== "visual")
-          throw new Error("Speech and caption tracks cannot crossfade; use explicit audio automation");
+          throw new Error(
+            clip.transition.kind === "fade"
+              ? "Speech and caption tracks cannot crossfade; use explicit audio automation"
+              : "Presentation transitions are valid only on visual tracks",
+          );
       }
       const wordIds = new Set<string>();
       for (const word of clip.captions) {

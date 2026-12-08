@@ -9,7 +9,21 @@ export const OVERLAY_CATEGORIES = ["typography", "data", "ui", "kinetic"] as con
 /** Props through which a block paints its own background; an overlay must set each one, so a default never hides the footage. */
 export const BACKGROUND_PROPS = ["ground", "groundBefore", "background", "backdrop"] as const;
 
-type CatalogueEntry = { id: string; category: string; propsSchema: unknown };
+/** Layers whose blocks must declare them in their catalogue `overlay.layers`: they move or cut the picture itself. */
+export const FX_LAYERS = ["camera", "behind-subject"] as const;
+
+type CatalogueEntry = {
+  id: string;
+  category: string;
+  propsSchema: unknown;
+  /** Reel FX metadata: a block outside `OVERLAY_CATEGORIES` stands over a picture only on the layers it lists. */
+  overlay?: { layers?: readonly string[]; needsSubject?: boolean };
+};
+
+export type OverlayCheckOptions = {
+  /** Whether the project has a subject track (`pipeline/subject-track.json`); behind-subject and anchored overlays need one. */
+  subjectTrack?: boolean;
+};
 
 /** Overlay IDs a command adds or changes, through batches. Undo and redo re-check the original command against the current catalogue, as render does. */
 export function touchedOverlayIds(command: EditCommand): string[] {
@@ -24,14 +38,31 @@ export function touchedOverlayIds(command: EditCommand): string[] {
  * (`OVERLAY_CATEGORIES`), every given prop matches the block's props schema (unknown props are refused), and every
  * background prop (`BACKGROUND_PROPS`) is set.
  */
-export function assertOverlayBlocks(timeline: TimelineIR, items: readonly CatalogueEntry[], ids?: readonly string[]) {
+export function assertOverlayBlocks(
+  timeline: TimelineIR,
+  items: readonly CatalogueEntry[],
+  ids?: readonly string[],
+  options: OverlayCheckOptions = {},
+) {
   for (const overlay of timeline.overlays ?? []) {
     if (ids && !ids.includes(overlay.id)) continue;
     const item = items.find((entry) => entry.id === overlay.block);
     if (!item) throw new Error(`Overlay ${overlay.id}: unknown library block ${overlay.block}; see pnpm library:list`);
-    if (!(OVERLAY_CATEGORIES as readonly string[]).includes(item.category))
+    const declared = item.overlay?.layers ?? [];
+    if ((FX_LAYERS as readonly string[]).includes(overlay.layer)) {
+      if (!declared.includes(overlay.layer))
+        throw new Error(
+          `Overlay ${overlay.id}: block ${item.id} does not declare the ${overlay.layer} layer; see pnpm library:list`,
+        );
+    } else if (!(OVERLAY_CATEGORIES as readonly string[]).includes(item.category) && !declared.includes(overlay.layer))
       throw new Error(
         `Overlay ${overlay.id}: ${item.category} block ${item.id} cannot stand over a picture; use one of ${OVERLAY_CATEGORIES.join(", ")}`,
+      );
+    const needsSubject =
+      overlay.layer === "behind-subject" || overlay.anchor !== undefined || item.overlay?.needsSubject === true;
+    if (needsSubject && !options.subjectTrack)
+      throw new Error(
+        `Overlay ${overlay.id}: ${overlay.layer === "behind-subject" ? "the behind-subject layer" : overlay.anchor ? `anchor ${overlay.anchor.kind}` : `block ${item.id}`} needs the subject track; run pnpm subject:track --project <id> first`,
       );
     const schema = z.fromJSONSchema(item.propsSchema as Parameters<typeof z.fromJSONSchema>[0]);
     if (!(schema instanceof z.ZodObject))
@@ -78,6 +109,29 @@ export function overlayRenders(
       const offsetFrames = overlay.offset ? Math.round((numeric(overlay.offset) * fps) / numeric(timebase)) : 0;
       return [{ id: overlay.id, block: overlay.block, props: overlay.props, from, durationInFrames, offsetFrames }];
     });
+}
+
+/**
+ * Opacity of the burned captions at `frame`: 0 while any overlay with `yieldCaptions` shows (the card owns the caption
+ * band), back to 1 over `fadeFrames` after it ends. `below-card` hides too until captions can move under a card.
+ */
+export function captionYieldOpacity(
+  frame: number,
+  overlays: readonly TimelineOverlay[] | undefined,
+  timebase: Rational,
+  fps: number,
+  fadeFrames = 3,
+): number {
+  let opacity = 1;
+  for (const overlay of overlays ?? []) {
+    if (!overlay.yieldCaptions) continue;
+    const from = renderBoundary(overlay.start, timebase, fps);
+    const to = renderBoundary(overlay.end, timebase, fps);
+    if (to <= from || frame < from) continue;
+    if (frame < to) return 0;
+    if (frame < to + fadeFrames) opacity = Math.min(opacity, (frame - to + 1) / (fadeFrames + 1));
+  }
+  return opacity;
 }
 
 export type OverlayPiece = { start: Rational; end: Rational; at: Rational };

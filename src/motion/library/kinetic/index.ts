@@ -5,10 +5,11 @@ import { LineDraw, lineDrawCues, lineDrawDefaults, lineDrawSchema } from "./Line
 import { MorphMark, morphMarkCues, morphMarkDefaults, morphMarkSchema } from "./MorphMark";
 import { PathTravel, pathTravelCues, pathTravelDefaults, pathTravelSchema } from "./PathTravel";
 import { SplitReveal, splitRevealCues, splitRevealDefaults, splitRevealSchema } from "./SplitReveal";
+import { reelItemsIn } from "../reel";
 
 const BASE = "src/motion/library/kinetic";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "kinetic-binary-text",
     category: "kinetic",
@@ -189,3 +190,6 @@ export const items: LibraryItem[] = [
     cues: pathTravelCues,
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("kinetic")];

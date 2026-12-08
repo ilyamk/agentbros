@@ -43,7 +43,7 @@ export function buildVisualSplitProposal(
   if (clip.captions.length) throw Error("Split proposal preserves captions by refusing caption-bearing visual clips");
   const sorted = [...track.clips].sort((a, b) => compare(a.start, b.start)),
     prior = sorted[sorted.indexOf(clip) - 1];
-  if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+  if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
     throw Error("Split proposal requires no attached incoming or outgoing transition");
   if (context.kind === "video" && (clip.payload?.scene !== undefined || clip.payload?.loop === true))
     throw Error(

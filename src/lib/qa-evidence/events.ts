@@ -30,7 +30,7 @@ export function planEvidenceEvents(
             add(startWord, `${clip.id}/${word.id}:caption-start`);
             add(Math.floor((startWord + endWord) / 2), `${clip.id}/${word.id}:caption-active`);
           }
-        if (clip.transition.kind === "fade") {
+        if (clip.transition.kind === "fade" || clip.transition.kind === "presentation") {
           const fade = renderBoundary(clip.transition.duration, compiled.timebase, fps);
           for (const offset of [0, Math.floor(fade / 2), fade - 1]) add(end + offset, `${clip.id}:transition`);
         }

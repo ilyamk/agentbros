@@ -1,3 +1,4 @@
+import { SubjectTrackSchema } from "../types/subject-track";
 import { selectVizVariants } from "./viz/timeline";
 import { ChapterInspectionInputs, UnsupportedChapterInspection } from "./longform/inspection-inputs";
 import { buildProjectAudioMix, readProjectAudioAutomation } from "./audio/project-mix-plan";
@@ -89,6 +90,11 @@ export function planProjectRender(
     captions?: "on" | "off";
     /** Internal local inspection only; never exposed by CLI/API request schemas. */
     readonlyInspection?: ChapterInspectionInputs;
+    /**
+     * Internal fx preview only (`fx:stills`, `fx:excerpt`): render this timeline, a validated edit of the journal's
+     * that is never written, in place of the journal's own. Never exposed by CLI/API request schemas.
+     */
+    previewTimeline?: TimelineIR;
   } = {},
 ): {
   projectId: string;
@@ -209,6 +215,7 @@ export function planProjectRender(
         ? inspection.read(journal, projectDir, 8 * 1024 * 1024)
         : readWorkflowEvidence(journal, projectDir, 8 * 1024 * 1024);
       timeline = parseTimelineEditDocument(JSON.parse(timelineInput.text)).timeline;
+      if (options.previewTimeline) timeline = options.previewTimeline;
       if (timeline.projectId !== projectId)
         throw new Error("Timeline project binding does not match requested project");
       const snapshot = compileTimelineIR(timeline);
@@ -301,7 +308,9 @@ export function planProjectRender(
       if (timeline.overlays) {
         const catalogueFile = path.resolve(import.meta.dirname, "../..", CATALOGUE_PATH);
         if (!existsSync(catalogueFile)) throw new Error(`${CATALOGUE_PATH} is missing; run pnpm library:catalogue`);
-        assertOverlayBlocks(timeline, (JSON.parse(readFileSync(catalogueFile, "utf8")) as Catalogue).items);
+        assertOverlayBlocks(timeline, (JSON.parse(readFileSync(catalogueFile, "utf8")) as Catalogue).items, undefined, {
+          subjectTrack: existsSync(path.join(projectDir, "pipeline", "subject-track.json")),
+        });
       }
     } catch (error) {
       throw new CliErrorObject({
@@ -340,6 +349,12 @@ export function planProjectRender(
         validatePublicAsset(instance.props.imageUrl, rootDir);
     }
   if (!timeline && project.talkingHead?.enabled) validatePublicAsset(project.talkingHead.presenterVideo, rootDir);
+  const fxLayer = timeline?.overlays?.find((o) => o.layer === "camera" || o.layer === "behind-subject");
+  if (fxLayer && project.talkingHead?.enabled)
+    throw new CliErrorObject({
+      code: "VALIDATION",
+      message: `Overlay ${fxLayer.id} is on the ${fxLayer.layer} layer, which the talking-head layout does not render; remove it or render without talkingHead`,
+    });
   const embedded = project.talkingHead?.enabled && project.talkingHead.audioSource === "embedded";
   const voiceFiles = project.scenes.map((s) => path.join(projectDir, "voiceover", `${s.id}.mp3`));
   const voiceoverEnabled = !embedded && voiceFiles.some((f) => existsSync(f));
@@ -425,11 +440,30 @@ export function planProjectRender(
       message: "Chart declaration/source correspondence blocks rendering",
       details: { chartQuantities },
     });
+  let subjectMattes: ProjectVideoProps["subjectMattes"];
+  if (timeline?.overlays?.some((overlay) => overlay.layer === "behind-subject")) {
+    const file = path.join(projectDir, "pipeline", "subject-track.json");
+    if (!existsSync(file))
+      throw new CliErrorObject({
+        code: "VALIDATION",
+        message: `Behind-subject overlays need pipeline/subject-track.json; run pnpm subject:track --project ${projectId}`,
+      });
+    const track = SubjectTrackSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+    for (const window of track.mattes)
+      validatePublicAsset(window.pattern.replace("%05d", String(window.startFrame).padStart(5, "0")), rootDir);
+    subjectMattes = {
+      assetId: track.assetId,
+      width: track.width,
+      height: track.height,
+      windows: track.mattes.map(({ startFrame, endFrame, pattern }) => ({ startFrame, endFrame, pattern })),
+    };
+  }
   const jobs = formats.map((fmt) => {
     const props = freezeRenderData({
       ...projectToVideoProps(project, projectId, fmt, voiceoverEnabled),
       timeline: timeline ? selectVizVariants(timeline, fmt) : undefined,
       timelineAssets,
+      ...(subjectMattes ? { subjectMattes } : {}),
       audioMaster,
       captionsEnabled: options.captions !== "off",
     });

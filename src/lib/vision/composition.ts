@@ -81,6 +81,8 @@ export async function withComposition<T>(
       publicDir,
       outDir,
       symlinkPublicDir: true,
+      // A stale persistent webpack cache crashes its wasm hash (Node 24 and 26) once a source changes: build fresh.
+      enableCaching: false,
       webpackOverride: enableTailwind,
     });
     const installed =

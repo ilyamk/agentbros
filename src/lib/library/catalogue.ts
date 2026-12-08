@@ -31,6 +31,10 @@ export type CatalogueItem = {
   cues: Pick<Cue, "frame" | "kind" | "sfx" | "weight">[];
   /** Present on stock-looking devices: why and when one is still justified. Agents never pick these by default. */
   sparing?: string;
+  /** Reel FX: the layers, class and needs of a block placed over footage. */
+  overlay?: LibraryItem["overlay"];
+  /** True when the block moves the picture's camera (`cameraAt`). */
+  camera?: true;
 };
 export type Catalogue = {
   version: 1;
@@ -89,6 +93,8 @@ export function buildCatalogue(items: LibraryItem[], styles: LibraryStyle[]): Ca
         ...(weight ? { weight } : {}),
       })),
       ...(item.sparing ? { sparing: item.sparing } : {}),
+      ...(item.overlay ? { overlay: item.overlay } : {}),
+      ...(item.cameraAt ? { camera: true as const } : {}),
     })),
     styles,
   };

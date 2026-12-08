@@ -1,12 +1,10 @@
-import { pythonRequirementsHash } from "../src/lib/python";
-import { appleVideoDetections } from "../src/lib/apple/detections";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { CliErrorObject, emitProgress, parseArgs, requireFile, runScript } from "../src/lib/cli";
+import { CliErrorObject, parseArgs, requireFile, runScript } from "../src/lib/cli";
 import { toSource } from "../src/lib/multicam/angles";
 import { probe, sha256File } from "../src/lib/multicam/media";
-import { ensureModel, YUNET } from "../src/lib/multicam/models";
+import { DetectionsSchema, detectFaces, detectorLabels, type DetectorEngine } from "../src/lib/multicam/detect";
 import {
   DEFAULT_REFRAME_RULES,
   followFromTranscript,
@@ -18,7 +16,6 @@ import {
   type Follow,
 } from "../src/lib/multicam/reframe";
 import { parseTimelineEditDocument } from "../src/lib/timeline-ir/store";
-import { runMulticamWorker } from "../src/lib/multicam/worker";
 import { TranscriptSchema } from "../src/types/transcript";
 import {
   AngleMapSchema,
@@ -97,20 +94,6 @@ const SPECS = [
   },
 ] as const;
 
-const DetectionsSchema = z.object({
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-  fps: z.number().positive(),
-  frameCount: z.number().int().positive(),
-  samples: z.array(
-    z.object({
-      frame: z.number().int().nonnegative(),
-      faces: z.array(z.object({ x: z.number(), y: z.number(), w: z.number(), h: z.number(), score: z.number() })),
-      people: z.array(z.object({ x: z.number(), y: z.number(), w: z.number(), h: z.number(), score: z.number() })),
-    }),
-  ),
-});
-
 const RecordingEditSchema = z
   .object({
     request: z.object({ source: z.object({ sha256: z.string() }).passthrough() }).passthrough(),
@@ -159,23 +142,10 @@ void runScript(async () => {
   const sha256 = sha256File(args.input!);
   let detections: Detections;
   if (args.detections) detections = DetectionsSchema.parse(readJson(args.detections));
-  else if (args.detector === "vision") {
-    detections = DetectionsSchema.parse(await appleVideoDetections(args.input!, args["sample-fps"]));
-    if (args["save-detections"])
-      writeFileSync(path.resolve(args["save-detections"]), `${JSON.stringify(detections)}\n`);
-  } else {
-    const model = await ensureModel(YUNET, "reframe", ".onnx");
-    emitProgress(`Detecting faces and people at ${args["sample-fps"]} samples per second`);
-    detections = DetectionsSchema.parse(
-      runMulticamWorker("detect", {
-        media: path.resolve(args.input!),
-        model,
-        sampleFps: args["sample-fps"],
-        maxWidth: 640,
-        faceScore: 0.6,
-        personScore: 0.5,
-      }),
-    );
+  else {
+    detections = (
+      await detectFaces(args.input!, { engine: args.detector as DetectorEngine, sampleFps: args["sample-fps"] })
+    ).detections;
     if (args["save-detections"])
       writeFileSync(path.resolve(args["save-detections"]), `${JSON.stringify(detections)}\n`);
   }
@@ -264,11 +234,7 @@ void runScript(async () => {
     },
     format: args.format,
     crop: planned.crop,
-    detector: {
-      face: `${YUNET.name} (opencv_zoo, MIT) via OpenCV (uv.lock ${pythonRequirementsHash()})`,
-      person: "OpenCV HOG people detector",
-      sampleFps: args["sample-fps"],
-    },
+    detector: { ...detectorLabels(args.detector as DetectorEngine), sampleFps: args["sample-fps"] },
     rules,
     shots: planned.shots,
     keyframes: planned.keyframes,

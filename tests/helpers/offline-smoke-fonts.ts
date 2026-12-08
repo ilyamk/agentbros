@@ -5,6 +5,7 @@ export function offlineSmokeFontAliases(checkout: string): Record<string, string
     "Anton",
     "Archivo",
     "BebasNeue",
+    "Caveat",
     "DMSans",
     "Geist",
     "GeistMono",

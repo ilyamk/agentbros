@@ -33,6 +33,9 @@ export function reframeablePayload(payload: Record<string, unknown> | undefined)
   );
 }
 
+/** Tracks `remove-track` may delete: the sound lanes `fx:apply` generates, rebuilt whole on every apply. */
+const REMOVABLE_TRACK = /^fx-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 type OverlayCommand = Extract<EditCommand, { type: "add-overlay" | "update-overlay" | "remove-overlay" }>;
 /** Overlays never move with other edits; an empty list is removed so the timeline hashes as one that never had any. */
 function editOverlay(ir: TimelineIR, cmd: OverlayCommand) {
@@ -87,6 +90,15 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
       else placedOverlays.add(cmd.type === "add-overlay" ? cmd.overlay.id : cmd.overlayId);
       return;
     }
+    if (cmd.type === "remove-track") {
+      const index = ir.tracks.findIndex((t) => t.id === cmd.trackId);
+      if (index < 0) throw new Error(`Track not found: ${cmd.trackId}`);
+      const target = ir.tracks[index]!;
+      if (!REMOVABLE_TRACK.test(target.id) || (target.kind !== "sfx" && target.kind !== "music"))
+        throw Error("Only generated fx- sound tracks can be removed; edit other tracks clip by clip");
+      ir.tracks.splice(index, 1);
+      return;
+    }
     const track = ir.tracks.find((t) => t.id === cmd.trackId);
     if (!track) throw new Error(`Track not found: ${cmd.trackId}`);
     if (cmd.type === "ripple") {
@@ -120,7 +132,7 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
           throw Error("Reframe original metadata checksum unavailable");
         const ordered = [...track.clips].sort((a, b) => compare(a.start, b.start)),
           prior = ordered[ordered.indexOf(clip) - 1];
-        if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+        if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
           throw Error("Reframe cannot retarget attached fades");
         const positions = VisualReframesSchema.parse(clip.payload?.reframe ?? {});
         if (cmd.position === null) {
@@ -148,7 +160,7 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
           throw Error("Visual remove original metadata checksum unavailable");
         const ordered = [...track.clips].sort((a, b) => compare(a.start, b.start)),
           prior = ordered[ordered.indexOf(clip) - 1];
-        if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+        if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
           throw Error("Visual remove cannot discard attached fades");
         track.clips.splice(track.clips.indexOf(clip), 1);
         removedVisual = true;
@@ -169,7 +181,7 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
           throw new Error("Transfer clip ID already exists on target track");
         const ordered = [...track.clips].sort((a, b) => compare(a.start, b.start));
         const prior = ordered[ordered.indexOf(clip) - 1];
-        if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+        if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
           throw new Error("Transfer cannot retarget an attached fade; explicitly edit transitions first");
         track.clips.splice(track.clips.indexOf(clip), 1);
         clip.start = cmd.start;
@@ -235,7 +247,7 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
             throw Error("Reframed split original metadata checksum unavailable");
           const ordered = [...track.clips].sort((a, b) => compare(a.start, b.start)),
             prior = ordered[ordered.indexOf(clip) - 1];
-          if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+          if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
             throw Error("Reframed split requires no attached fades");
         }
         const end = add(clip.start, clipDuration(clip, ir.timebase));

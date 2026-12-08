@@ -77,7 +77,7 @@ export function renderPatchDependencies(job: RenderJob, identity: RenderIdentity
             JSON.stringify([track.id, clip.id]),
             {
               start: boundary(clip.start),
-              end: boundary(clip.end) + (clip.transition.kind === "fade" ? boundary(clip.transition.duration) : 0),
+              end: boundary(clip.end) + (clip.transition.kind !== "cut" ? boundary(clip.transition.duration) : 0),
             },
           ] as const,
       ),

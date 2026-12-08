@@ -1,0 +1,138 @@
+{
+  "family": "accents",
+  "blocks": [
+    {
+      "id": "acc-tape-label",
+      "files": ["src/motion/library/reel/accents/TapeLabel.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a tape label beside the speaker (claude-reel-effects family, idea only, no code); angled slap-on after typography/Stamp"
+      }
+    },
+    {
+      "id": "acc-scribble",
+      "files": ["src/motion/library/reel/accents/Scribble.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a marker scribble around a detail (claude-reel-effects family, idea only, no code); draw-on ease after kinetic/line-draw-math"
+      }
+    },
+    {
+      "id": "acc-pause-point",
+      "files": ["src/motion/library/reel/accents/PausePoint.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "acc-pause-point-arrow",
+      "files": ["src/motion/library/reel/accents/PausePoint.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "acc-uninstall",
+      "files": ["src/motion/library/reel/accents/Uninstall.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code); red/cyan split decaying in a few frames after effects/CrtTape and finish/ChromaEdge"
+      }
+    },
+    {
+      "id": "acc-uninstall-slices",
+      "files": ["src/motion/library/reel/accents/Uninstall.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code); fringe after finish/ChromaEdge"
+      }
+    },
+    {
+      "id": "acc-logo-link",
+      "files": ["src/motion/library/reel/accents/LogoLink.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a brand link pill beside the speaker (claude-reel-effects family, idea only, no code); invented brand Northwind in defaults and showcase"
+      }
+    },
+    {
+      "id": "acc-sticker-pop",
+      "files": ["src/motion/library/reel/accents/StickerPop.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a sticker popping on beside the speaker (claude-reel-effects family, idea only, no code); icons from lucide-static (ISC)"
+      }
+    }
+  ],
+  "cutPresentations": [
+    {
+      "id": "cut-flash",
+      "files": [
+        "src/motion/library/reel/accents/CutFlash.tsx",
+        "src/lib/fx/cut-transitions.ts",
+        "src/components/TimelineCutPresentation.tsx"
+      ],
+      "limits": {
+        "peak": 0.4,
+        "minFrames": 4,
+        "maxFrames": 8
+      }
+    },
+    {
+      "id": "match-cut",
+      "files": [
+        "src/motion/library/reel/accents/MatchCut.tsx",
+        "src/lib/fx/cut-transitions.ts",
+        "src/components/TimelineCutPresentation.tsx"
+      ],
+      "limits": {
+        "peak": 0.5,
+        "minFrames": 6,
+        "maxFrames": 12
+      }
+    }
+  ],
+  "shared": ["src/motion/library/reel/accents/shared.ts", "src/motion/library/reel/accents.ts"],
+  "fonts": [
+    "Caveat (OFL, @remotion/google-fonts, latin and cyrillic) for the tape label's marker hand, loaded in accents/shared.ts"
+  ],
+  "tests": ["tests/reel-accents.test.ts", "tests/fx-cut-transitions.test.ts"],
+  "previews": [
+    "docs/library/previews/acc-tape-label.jpg",
+    "docs/library/previews/acc-scribble.jpg",
+    "docs/library/previews/acc-pause-point.jpg",
+    "docs/library/previews/acc-pause-point-arrow.jpg",
+    "docs/library/previews/acc-uninstall.jpg",
+    "docs/library/previews/acc-uninstall-slices.jpg",
+    "docs/library/previews/acc-logo-link.jpg",
+    "docs/library/previews/acc-sticker-pop.jpg"
+  ],
+  "showcase": [
+    "out/showcase/acc-tape-label.jpg",
+    "out/showcase/acc-scribble.jpg",
+    "out/showcase/acc-pause-point.jpg",
+    "out/showcase/acc-pause-point-arrow.jpg",
+    "out/showcase/acc-uninstall.jpg",
+    "out/showcase/acc-uninstall-slices.jpg",
+    "out/showcase/acc-logo-link.jpg",
+    "out/showcase/acc-sticker-pop.jpg",
+    "out/showcase/cut-flash.jpg",
+    "out/showcase/match-cut.jpg",
+    "out/showcase/light-burn.jpg"
+  ],
+  "weaknesses": [
+    "acc-pause-point and acc-uninstall are camera blocks with paired front blocks (acc-pause-point-arrow, acc-uninstall-slices); fx:showcase --block now shows each pair together on the camera half's moment, so the two showcases of a pair are the same clip.",
+    "acc-uninstall-slices cannot shift the picture (a front layer only sees it through backdrop-filter): the tear is a thin hue-slipped band (6 to 52 px, 6 to 14 degrees) with a displaced dark edge and red/cyan fringes; a thin red fringe can still cross the lips for a frame or two.",
+    "acc-uninstall alone stays a short jolt (44 px, 6 degree hue slip, 6 frames); it reads as an 'uninstall' only with its slices half.",
+    "Accents clamp themselves into the vertical caption safe zone, because shoulder anchors resolve off-frame on tight shots (the compiler does not clamp px anchors). A clamp can pull an accent toward the face on very wide faces; fx:check FX_OVER_FACE still catches it.",
+    "match-cut has no face anchor: originX/originY/toX/toY default to (0.5, 0.34) unless the plan sets them.",
+    "light-burn: on footage the sweep is visible on only one frame before the cut, because LightBurn.tsx's expoIn front is tuned for films. I moved the timeline default fromX to 0 so that frame is an edge crescent, not a disc beside the face; the curve itself is outside this family.",
+    "The first match-cut render in the batch failed with an exit code but no message kept; an immediate rerun succeeded.",
+    "acc-logo-link: the rounded initial mark on a cream pill is deliberately an invented, generic brand; with a real brand's mark it needs that brand's logo file.",
+    "acc-pause-point: the showcase freezes at 2.5 s, chosen from the stock clip's frames for open eyes (it blinks at 2.0 s and 3.2 s); a plan on other footage cannot see blinks, so a freeze can still land on closed eyes."
+  ],
+  "requests": [
+    "src/lib/fx/grammar.ts: remove acc-tape-label, acc-scribble, acc-pause-point, acc-uninstall, acc-logo-link and acc-sticker-pop from PLANNED_BLOCKS; consider naming acc-pause-point-arrow and acc-uninstall-slices beside their camera halves, and cut-flash / match-cut in the transition row.",
+    "Regenerate the effects catalogue (pnpm fx:grammar --write-doc): CUT_PRESENTATIONS gained cut-flash and match-cut, so tests/fx-grammar.test.ts fails its EFFECTS_DOC equality until then.",
+    "src/lib/fx/sound.ts: a cut-flash on sfx auto gets a whoosh; an impact or glass sound fits a flash better (maybe an sfx field per CUT_PRESENTATIONS entry).",
+    "src/lib/fx/compile.ts: resolve match-cut originX/originY (outgoing face) and toX/toY (incoming face) from the subject track when the plan omits them.",
+    "fx:showcase: show paired blocks together (acc-pause-point with acc-pause-point-arrow, acc-uninstall with acc-uninstall-slices), and allow anchor dx/dy in overlay.showcase.",
+    "docs/reel-fx.md and src/components/AGENTS.md still list only whip-pan and zoom-through (and light-burn) as cut transitions; add cut-flash and match-cut.",
+    "contrib/protected.json, CODEOWNERS and credits/ entries for the new files; the Caveat font (OFL) loaded in accents/shared.ts may need a credits/licence line.",
+    "tests/workflows.test.ts will name the new files as unprotected."
+  ]
+}

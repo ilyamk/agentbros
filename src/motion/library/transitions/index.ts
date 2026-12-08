@@ -53,8 +53,9 @@ import { WHIP_PAN_FRAMES, WHIP_PAN_PEAK, WhipPanPreview, whipPanSchema } from ".
 import { ZOOM_THROUGH_FRAMES, ZOOM_THROUGH_PEAK, ZoomThroughPreview, zoomThroughSchema } from "./ZoomThrough";
 
 import { PageTurnPreview, pageTurnCues, pageTurnDefaults, pageTurnSchema } from "./PageTurn";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "page-turn",
     category: "transitions",
@@ -509,3 +510,6 @@ export const items: LibraryItem[] = [
     },
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("transitions")];

@@ -5,6 +5,7 @@ import { applyEdit } from "../src/lib/timeline-ir/commands";
 import { compileTimelineIR, validateTimeline } from "../src/lib/timeline-ir/compiler";
 import {
   assertOverlayBlocks,
+  captionYieldOpacity,
   overlayRenders,
   rebaseOverlays,
   touchedOverlayIds,
@@ -262,4 +263,27 @@ test("chapters and shorts keep overlays on their own clock", () => {
     `a-long-short-id-0-${longId}`,
     "a renamed overlay id may pass 200 characters",
   );
+});
+
+test("captions give way while a yielding overlay shows and fade back after it", () => {
+  const overlay = (id: string, start: number, end: number, yieldCaptions?: "hide" | "below-card") =>
+    TimelineOverlaySchema.parse({
+      id,
+      block: "hook-text",
+      props: {},
+      start: f(start),
+      end: f(end),
+      layer: "above-captions",
+      ...(yieldCaptions ? { yieldCaptions } : {}),
+    });
+  const overlays = [overlay("plain", 0, 300), overlay("card", 30, 60, "hide"), overlay("end", 90, 120, "below-card")];
+  const at = (frame: number) => captionYieldOpacity(frame, overlays, f(30), 30);
+  assert.equal(at(29), 1);
+  assert.equal(at(30), 0);
+  assert.equal(at(59), 0);
+  assert.equal(at(60), 0.25);
+  assert.equal(at(62), 0.75);
+  assert.equal(at(63), 1);
+  assert.equal(at(100), 0);
+  assert.equal(captionYieldOpacity(40, undefined, f(30), 30), 1);
 });

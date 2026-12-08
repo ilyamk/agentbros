@@ -6,6 +6,14 @@ import { groteskFace, serifFace } from "./faces";
 import { useSharedFit } from "./fit";
 import { LOWER_THIRD_IN, LOWER_THIRD_OUT, LOWER_THIRD_STAGGER, lowerThirdTimes } from "./lower-third-plan";
 import { ARRIVE, EXIT, Stage, useSafeArea } from "./Stage";
+import { CAPTION_SAFE_ZONE } from "../../../lib/captions/readability";
+
+/**
+ * Margins of a vertical lower third: the platform's interface (CAPTION_SAFE_ZONE) draws over the bottom 400 px, the top
+ * 220 px and 140 px at each side of a 1080×1920 reel, so the plate stays inside it.
+ */
+const REEL = CAPTION_SAFE_ZONE.vertical;
+const REEL_MARGIN = { top: REEL.top, bottom: 1920 - REEL.bottom, side: REEL.left, width: REEL.right - REEL.left };
 
 export { lowerThirdCues, lowerThirdTimes } from "./lower-third-plan";
 
@@ -33,6 +41,8 @@ export const lowerThirdSchema = z.object({
   inAt: z.number().int().min(0),
   /** Frame the exit starts; -1 holds to the end of the clip. */
   outAt: z.number().int(),
+  /** Type size multiplier: 1 is the broadcast size; a reel read on a phone wants about 1.6. */
+  scale: z.number().min(0.75).max(2.2).optional(),
 });
 
 export type LowerThirdProps = z.infer<typeof lowerThirdSchema>;
@@ -64,16 +74,18 @@ const ease = (frame: number, from: number, duration: number, curve: (t: number) 
  */
 export const LowerThird: React.FC<LowerThirdProps> = (p) => {
   const frame = useCurrentFrame();
-  const safe = useSafeArea();
+  const stage = useSafeArea();
+  const safe = stage.vertical ? { ...stage, ...REEL_MARGIN } : stage;
   const t = lowerThirdTimes(p.inAt, p.outAt);
   const { ink, muted, plate } = INK[p.tone];
   const editorial = p.look === "editorial";
   const face = editorial ? serifFace : groteskFace;
   const weight = editorial ? 400 : 600;
-  const canvasWidth = safe.width + safe.side * 2;
-  const nameMax = Math.round((safe.vertical ? 50 : canvasWidth * 0.026) * (editorial ? 1.3 : 1));
-  const roleSize = Math.max(28, Math.round(nameMax * (editorial ? 0.46 : 0.6)));
-  const maxWidth = safe.width * (safe.vertical ? 0.86 : 0.55);
+  const canvasWidth = stage.width + stage.side * 2;
+  const k = p.scale ?? 1;
+  const nameMax = Math.round((safe.vertical ? 50 : canvasWidth * 0.026) * (editorial ? 1.3 : 1) * k);
+  const roleSize = Math.max(Math.round(28 * k), Math.round(nameMax * (editorial ? 0.46 : 0.6)));
+  const maxWidth = safe.width * (safe.vertical ? 0.8 : 0.55);
   const fitted = useSharedFit(
     [{ text: p.name, fontFamily: face, fontWeight: weight, letterSpacing: editorial ? "-0.01em" : "-0.02em" }],
     maxWidth,
@@ -292,4 +304,18 @@ export const lowerThirdDefaults: LowerThirdProps = {
   ground: "preview",
   inAt: 10,
   outAt: 116,
+};
+
+/**
+ * The box a vertical lower third occupies at rest, as shares of a 1080×1920 frame: the reel's safe side, the anchored
+ * edge and its lift, two lines at the type size (`REEL_MARGIN` and the sizes above). For the Reel FX face and zone
+ * checks.
+ */
+export const lowerThirdBox = (p: LowerThirdProps) => {
+  const k = p.scale ?? 1;
+  const h = (50 * k * 1.25 + 30 * k * 1.4 + 48 * k) / 1920;
+  const w = REEL_MARGIN.width / 1080;
+  const x = REEL_MARGIN.side / 1080;
+  const y = p.anchor === "top" ? (REEL_MARGIN.top + p.lift) / 1920 : 1 - (REEL_MARGIN.bottom + p.lift) / 1920 - h;
+  return { x, y, w, h };
 };

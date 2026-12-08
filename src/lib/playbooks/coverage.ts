@@ -74,9 +74,21 @@ export const NON_PRODUCTION_SECTIONS: Partial<Record<CommandSection, string>> = 
 
 /** Commands that serve every playbook, each with why no single playbook owns it. */
 export const GENERAL_COMMANDS: Record<string, string> = {
+  "fx:check":
+    "checks a word-anchored Reel FX plan on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
+  "fx:apply":
+    "applies the user-approved Reel FX plan to any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
+  "fx:plan":
+    "writes the Reel FX context the reel-editor plans from, on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
+  "fx:stills":
+    "renders a Reel FX plan's stills before approval on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
+  "fx:excerpt":
+    "renders the densest seconds of a Reel FX plan for listening on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
   "harness:setup":
     "connects the user's coding agents to the skills and MCP server for every playbook; docs/harnesses.md",
   "step:unlock": "the step lease's escape hatch on any film or footage project; docs/step-lease.md",
+  "subject:track":
+    "face track and behind-subject mattes of any recut a Reel FX plan anchors to, until the talking-head-reel playbook names it; docs/matte.md",
   "film:versions": "disk housekeeping of any bespoke film's kept renders; docs/cleanup.md",
   "narration:check":
     "the narration step of any voiced film type (explainer, ui-demo, ai-video); docs/production-chain/narration.md",
@@ -159,6 +171,8 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "library:list": "the motion library catalogue every film starts from",
   "library:preview": "maintains the library's contact sheets, not a film",
   "library:catalogue": "regenerates the library catalogue, not a film",
+  "fx:grammar": "regenerates the reel-editing skill's grammar and effects catalogue from data, not a film",
+  "fx:showcase": "renders the Reel FX blocks' demo clips over stock footage, not a film; docs/reel-fx-block-recipe.md",
   "film:route": "the film chain's machinery, run by film:next for every film-route playbook",
   "film:brief": "the film chain's machinery, run by film:next for every film-route playbook",
   "film:show": "the film chain's machinery, named in every owner and fixer brief film:brief writes",

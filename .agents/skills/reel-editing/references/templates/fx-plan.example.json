@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "timelineRevision": 7,
+  "transcriptHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "intensity": 3,
+  "platform": "reels",
+  "placement": "organic",
+  "subject": "present",
+  "beats": [
+    { "id": "b1", "kind": "hook", "words": ["w0", "w7"] },
+    { "id": "b2", "kind": "list", "words": ["w31", "w58"], "items": [["w33", "w36"], ["w41", "w44"], ["w50", "w55"]] },
+    { "id": "b3", "kind": "number", "words": ["w62", "w66"] },
+    { "id": "b4", "kind": "negation", "words": ["w70", "w72"] },
+    { "id": "b5", "kind": "punchline", "words": ["w86", "w90"] },
+    { "id": "b6", "kind": "explanation", "words": ["w91", "w118"] },
+    { "id": "b7", "kind": "cta", "words": ["w120", "w131"] }
+  ],
+  "effects": [
+    {
+      "id": "e1", "beat": "b1", "block": "hook-text",
+      "at": { "word": "w0" }, "until": { "word": "w7", "padMs": 250 }, "align": "onset",
+      "layer": "above-captions", "anchor": { "kind": "above-head" },
+      "props": { "text": "3 edits that doubled my views" },
+      "class": "major", "sfx": "none", "sfxReason": "The spoken first word carries the hook; silence keeps it clean.",
+      "reason": "Hook: \"three edits that doubled my views\" stated as text from frame 0."
+    },
+    {
+      "id": "e2", "beat": "b1", "block": "cam-punch",
+      "at": { "word": "w3" }, "durationMs": 700, "align": "hero-cue",
+      "layer": "camera", "anchor": { "kind": "face" },
+      "props": { "scale": 1.25, "ease": "punch" },
+      "class": "camera", "sfx": "none", "sfxReason": "Camera moves carry no sound at level 3.",
+      "reason": "First charged word \"doubled\" gets the punch; the text hook is the hook's one major."
+    },
+    {
+      "id": "e3", "beat": "b2", "block": "fx-checklist",
+      "at": { "word": "w31" }, "until": { "word": "w58" }, "align": "onset",
+      "ticks": [{ "word": "w33" }, { "word": "w41" }, { "word": "w50" }],
+      "layer": "below-captions", "anchor": { "kind": "shoulder-right", "dx": 0.2 }, "yieldCaptions": "below-card",
+      "props": { "items": ["Cut the intro", "Caption every word", "End on the loop"] },
+      "class": "major", "sfx": "auto",
+      "reason": "Enumeration \"first… second… third…\": one tick on each item's word."
+    },
+    {
+      "id": "e4", "beat": "b3", "block": "stat-odometer-card",
+      "at": { "word": "w64" }, "durationMs": 2200, "align": "hero-cue",
+      "layer": "above-captions", "anchor": { "kind": "shoulder-left", "dx": -0.2 },
+      "props": { "value": 2, "suffix": "×", "label": "views" },
+      "source": { "kind": "spoken", "words": ["w62", "w66"] },
+      "class": "major", "sfx": "auto",
+      "reason": "Number \"twice the views\", sourced to the spoken words; card sits beside the face."
+    },
+    {
+      "id": "e5", "beat": "b4", "block": "stamp",
+      "at": { "word": "w71" }, "durationMs": 900, "align": "hero-cue",
+      "layer": "above-captions", "anchor": { "kind": "lower-third" },
+      "props": { "text": "NO" },
+      "class": "accent", "sfx": "auto",
+      "reason": "Negation \"don't add music first\": stamp lands on \"don't\"."
+    },
+    {
+      "id": "e6", "beat": "b5", "block": "behind-pop-word",
+      "at": { "word": "w88" }, "until": { "word": "w90", "padMs": 300 }, "align": "hero-cue",
+      "layer": "behind-subject", "anchor": { "kind": "head-top" },
+      "props": { "text": "LOOP" },
+      "class": "major", "sfx": "auto",
+      "reason": "Punchline \"the loop does the work\": the word behind the head; room above the head 0.18 of the height."
+    },
+    {
+      "id": "e7", "beat": "b7", "block": "end-card-loop",
+      "at": { "word": "w120" }, "until": { "word": "w131", "padMs": 200 }, "align": "onset",
+      "layer": "above-captions", "anchor": { "kind": "frame" },
+      "props": { "line": "Comment LOOP for the checklist" },
+      "class": "major", "sfx": "auto",
+      "reason": "CTA \"comment loop and I'll send the checklist\", on screen 3.1 s; last frame not faded."
+    }
+  ],
+  "transitions": [
+    { "afterClip": "keep-12", "block": "whip-pan", "durationMs": 267 }
+  ],
+  "music": { "track": null, "duckDb": -9 }
+}

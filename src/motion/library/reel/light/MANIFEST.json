@@ -1,0 +1,120 @@
+{
+  "family": "light",
+  "blocks": [
+    {
+      "id": "fx-spotlight",
+      "files": [
+        "src/motion/library/reel/light/Spotlight.tsx",
+        "src/motion/library/reel/light/LightPortrait.tsx",
+        "src/motion/library/reel/light/looks.ts"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a spotlight with glitter on the speaker (claude-reel-effects family, idea only, no code); src/motion/library/backgrounds/SpotlightStudio (soft key pool and shaft of light in screen blend)"
+      }
+    },
+    {
+      "id": "fx-mood-grade",
+      "files": [
+        "src/motion/library/reel/light/MoodGrade.tsx",
+        "src/motion/library/reel/light/looks.ts",
+        "src/motion/library/reel/light/LightPortrait.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code); src/motion/library/effects/GradeStepFlash (whole-frame grade as a state of the picture)"
+      }
+    },
+    {
+      "id": "fx-mood-grade-vignette",
+      "files": [
+        "src/motion/library/reel/light/MoodGrade.tsx",
+        "src/motion/library/reel/light/looks.ts",
+        "src/motion/library/reel/light/LightPortrait.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a mood grade on a contrast beat (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "fx-grade-swipe",
+      "files": [
+        "src/motion/library/reel/light/GradeSwipe.tsx",
+        "src/motion/library/reel/light/looks.ts",
+        "src/motion/library/reel/light/LightPortrait.tsx"
+      ],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a before/after grade wipe (claude-reel-effects family, idea only, no code); src/motion/library/effects/GradeStepFlash (graded plate states)"
+      }
+    },
+    {
+      "id": "fx-film-timeline",
+      "files": ["src/motion/library/reel/light/FilmTimeline.tsx", "src/motion/library/reel/light/LightPortrait.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a film-strip timeline with a playhead (claude-reel-effects family, idea only, no code); src/motion/library/effects/FilmDamage (projected-film world as the motif)"
+      }
+    },
+    {
+      "id": "fx-dot-reveal",
+      "files": ["src/motion/library/reel/light/DotReveal.tsx", "src/motion/library/reel/light/LightPortrait.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX (docs/reel-fx.md): a halftone dot reveal (claude-reel-effects family, idea only, no code); src/motion/library/effects/HalftoneImage and flash-plan halftoneDotRadius (dot area follows darkness)"
+      }
+    }
+  ],
+  "tests": ["tests/reel-light.test.ts"],
+  "previews": [
+    "docs/library/previews/fx-spotlight.jpg",
+    "docs/library/previews/fx-mood-grade.jpg",
+    "docs/library/previews/fx-mood-grade-vignette.jpg",
+    "docs/library/previews/fx-grade-swipe.jpg",
+    "docs/library/previews/fx-film-timeline.jpg",
+    "docs/library/previews/fx-dot-reveal.jpg"
+  ],
+  "showcase": [
+    "out/showcase/fx-spotlight.jpg",
+    "out/showcase/fx-mood-grade.jpg",
+    "out/showcase/fx-mood-grade-vignette.jpg",
+    "out/showcase/fx-grade-swipe.jpg",
+    "out/showcase/fx-film-timeline.jpg",
+    "out/showcase/fx-dot-reveal.jpg",
+    "out/showcase/fx-grade-swipe-warm.jpg",
+    "out/showcase/fx-grade-swipe-cool.jpg",
+    "out/showcase/fx-grade-swipe-pop.jpg"
+  ],
+  "weaknesses": [
+    "fx-spotlight, fx-grade-swipe: the dim and the graded side are backdrop-filter layers; they work only on a front layer drawn directly over the picture (no ancestor with opacity, filter, mask or blend). TimelineComposition draws below-captions that way today; a wrapper added there later would silently disable them.",
+    "fx-spotlight, fx-dot-reveal and fx-mood-grade-vignette are full-frame light layers on the face by design, so they export no overlayBox: fx:check runs no FX_OVER_FACE or FX_IN_UI_ZONE on them. Face visibility is kept by construction (a soft hole in the dim mask, no dots inside faceRadius, a clear vignette centre), shown in the showcases, not checked by a sensor.",
+    "fx-spotlight: the dim keeps the jacket's hue and saturation (sepia in the dim) but it is still about half as bright; that is the light, not a grade fault.",
+    "fx-dot-reveal: the face and neck are now clean, but dot size still follows distance from the face, not the picture's tone (a front layer cannot read the footage), so the lower body goes close to solid print and reads as an overlay screen rather than a halftone of the shot.",
+    "fx-grade-swipe: on a centred talking head restShare 0.62 (showcase) puts the seam on the cheek edge; the default 0.5 still runs it through the nose.",
+    "fx-mood-grade's moody look is now about 30% darker on light walls (34% mean luma drop on the showcase with its vignette); harder contrast clips fair skin toward yellow, so the strength comes from brightness and the vignette. The cool look can only be made from lower saturation and a -4 degree hue nudge, so it reads paler rather than blue.",
+    "fx-mood-grade-vignette is a separate front-layer block because a camera state carries only a CSS filter; a plan must place it on the same word and span as fx-mood-grade.",
+    "fx-film-timeline shows real footage only when a plan sets media (or frames); the fx compiler does not fill it yet, so a plan without it falls back to tinted stand-ins. Its showcase props name the showcase project's imported take by its hash path, which exists only where public/projects/fx-showcase does.",
+    "light-burn from the build-on list is not used or credited: no block in this family needed a flash cut."
+  ],
+  "requests": [
+    {
+      "file": "src/lib/fx/compile.ts",
+      "change": "Fill fx-film-timeline's media with the effect clip's source video path (under public/), fromSec/toSec with a source range around the effect (e.g. the clip's span) and focusX/focusY from the face anchor, so the strip shows the speaker's own frames without hand-set props."
+    },
+    {
+      "file": "src/lib/fx/check.ts",
+      "change": "Let a block declare itself a full-frame light layer that keeps the face visible (e.g. overlay.faceSafe: true) so FX_OVER_FACE and FX_IN_UI_ZONE skip it explicitly instead of relying on a missing box; fx-spotlight, fx-dot-reveal and fx-mood-grade-vignette would set it."
+    },
+    {
+      "file": "src/lib/fx/grammar.ts",
+      "change": "Add fx-mood-grade-vignette next to fx-mood-grade where the grammar names the grade (contrast, before-after rows), and regenerate the docs (pnpm fx:grammar --write-doc)."
+    },
+    {
+      "file": "docs/library/catalogue.json, tests/overlay-registry.test.ts",
+      "change": "Regenerate the catalogue with the new fx-mood-grade-vignette id (overlay-registry fails on it until then)."
+    },
+    {
+      "file": "src/components/TimelineComposition.tsx",
+      "change": "Keep the below-captions overlay layer free of opacity, filter, mask and blend on its ancestors (comment it), since fx-spotlight and fx-grade-swipe grade the picture through backdrop-filter."
+    },
+    {
+      "file": "credits/",
+      "change": "Add credits/<id>.json for the six blocks from the credit lines above and run pnpm credits:write-doc."
+    }
+  ]
+}

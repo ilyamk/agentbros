@@ -68,6 +68,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 [**The Studio**](#the-studio) &nbsp;·&nbsp;
 [**Models**](#models) &nbsp;·&nbsp;
 [**Now Showing**](#now-showing) &nbsp;·&nbsp;
+[**Shorts**](#shorts-editing) &nbsp;·&nbsp;
 [**For teams**](#for-teams) &nbsp;·&nbsp;
 [**FAQ**](#faq) &nbsp;·&nbsp;
 [**For agents**](#for-agents) &nbsp;·&nbsp;
@@ -153,9 +154,9 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 
 <!-- Keep the three newest user-facing items, dated, each linking to what changed. -->
 
+- **2026-12-05** · Reel effects on your own talk: camera punches, a word behind your head, checklists that tick on the spoken word, stamps and whip-pans, each tied to a word of the transcript, at an intensity from 1 to 5. [Reel FX →](docs/reel-fx.md)
 - **2026-11-16** · Campaigns: one brief becomes many accountable videos, with A/B hooks, one video per catalogue row, monthly series and language versions. [Campaign production →](docs/campaign-production.md)
 - **2026-11-16** · Vork joins Blender as a local GPU renderer for programmable 3D shots and effects (experimental). [Vork →](docs/vork.md)
-- **2026-11-15** · Dozens of new motion blocks studied from reference films: print type, marquee rows, noise-matte wipes, liquid light, UI annotations. [Browse the library →](docs/motion-library.md)
 
 <a id="who-its-for"></a>
 
@@ -643,6 +644,16 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
       <sub><code>event-recap</code></sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
     </td>
     <td width="50%" valign="top">
+      <!-- ASSET card reel-fx: three stills from pnpm fx:showcase on one stock talk: a split headline,
+           a word struck behind the head, a ticking checklist. Stock footage, Pexels. -->
+      <img alt="reel effects" src="docs/readme/card-reel-fx.jpg" width="100%">
+      <h4>Reel effects</h4>
+      68 effects: punches, words behind your head, cards, lists, grades and cut marks, each on its spoken word. You approve the plan and listen.<br>
+      <sub><code>reel-editor</code> · <a href="docs/reel-fx.md">Reel FX</a> · stock footage, Pexels</sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <!-- ASSET card your-genre: an empty dotted frame with a "+" in the middle. -->
       <img alt="your genre" src="docs/readme/card-your-genre.jpg" width="100%">
       <h4>Your genre</h4>
@@ -651,6 +662,19 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
     </td>
   </tr>
 </table>
+
+<p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
+
+<a id="shorts-editing"></a>
+
+## ✂️ Shorts editing
+
+<p align="center"><img alt="Shorts editing: 42 of the edit moves, each rendered on the same vertical take" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
+<p align="center"><sub>Real frames from <code>pnpm fx:showcase</code>: one stock talk, one move per tile. Stock footage, Pexels.</sub></p>
+
+Shorts editing turns a long recording, or a talk you already cut, into vertical clips that stand alone. The crew transcribes the take and tightens it to short-form pace. It ranks candidate clips by their hook, places captions and a vertical crop that follows the speaker, then writes a word-anchored effects plan at an intensity from 1 to 5. Every step is a reviewable file: you approve the clips and the plan's hash, and you listen before anything ships. Method: [`shorts-from-long`](playbooks/shorts-from-long/AGENTS.md) · [footage editing](docs/footage-editing.md) · [Reel FX](docs/reel-fx.md).
+
+**Every move we have:** **Clips:** hook inside 3 s, ranked by `shorts:rank` · stands alone · ends on the payoff · clean loop end · short-form pace (pauses, fillers, retakes) · chapters and series · multicam angles · vertical crop that follows the speaker · platform safe zones. **Captions:** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter. **Camera:** punch-in · slow push · camera kick · locked-on brackets · shoulder zoom · headline box · rabbit hole · Dutch tilt. **Cuts:** whip pan · zoom-through · light burn · cut flash · match cut. **Words behind the speaker:** pop word · huge strike · crayon write · LED sign · pastel word · red collage · headline wall · shortcut rain · the bill · noise wall. **Arrays behind the speaker:** orbit · carousel · fan build · profile wall · phone fan · line-up. **Light and grade:** mood grade · vignette · grade swipe · spotlight · dot reveal · film strip. **Reframe:** split headline · card drop · B-roll split · reel frame · place in grid · cover star · halftone paper. **UI:** checklist · check pills · tier list · settings toggles · message bubbles · widget rings. **Data:** glass graph and bento · select and resize · countdown flip · wave trim · stat odometer. **Accents:** hook text · lower third · stamp · end-card loop · tape label · brand pill · sticker pop · scribble · pause and point · uninstall glitch.
 
 <p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
 
@@ -899,7 +923,7 @@ Find any command with `pnpm commands --query <word>`; `pnpm next --project <id>`
 | Prepared visualisations (experimental; ELK review pending) | `viz:list`, `viz:prepare`, `viz:mount`; [guide and open items](docs/visualisations.md) |
 | Motion library | `library:list`, `library:preview`; [motion library](docs/motion-library.md) |
 | Agent vision | `motion:still`, `motion:strip`, `motion:render`, `review:sheet`, `motion:check`; [agent vision](docs/agent-vision.md) |
-| Editing your own footage | `footage:next` (what next), `speech:local` or `transcribe`, `recut:plan`, `shorts:*`, `multicam:*`, `reframe:track`, agent `footage-editor`; [footage editing](docs/footage-editing.md) |
+| Editing your own footage | `footage:next` (what next), `speech:local` or `transcribe`, `recut:plan`, `shorts:*`, `multicam:*`, `reframe:track`, agent `footage-editor`; [footage editing](docs/footage-editing.md); effects: `fx:check`, `fx:apply`, agent `reel-editor`, [Reel FX](docs/reel-fx.md) |
 | Shots in footage | `footage:shots`; [footage shots](docs/footage-shots.md) |
 | Several cameras and reframing | `multicam:sync`, `multicam:angles`, `reframe:track`; [multicam and reframing](docs/multicam-reframe.md) |
 | Transcripts and speech masks | `transcribe` (Scribe v3, paid), `speech:local` (Parakeet, Silero VAD, pyannote; free); [speech](docs/speech.md) |
