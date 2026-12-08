@@ -27,7 +27,7 @@ import { derivativeFixture, hasFfmpeg } from "./helpers/reference-derive";
 const media = { skip: hasFfmpeg ? false : "needs ffmpeg and ffprobe" } as const;
 const REPO = process.cwd();
 const TSX = path.join(REPO, "node_modules/tsx/dist/cli.mjs");
-const SCHEMA = "94936c3ade9dc5010618fe1cd64f0c7dc17e0d3a02ab87587f777d63b8b90c0f"; // fal-ai/deepfilternet3
+const SCHEMA = "0e1b026b7a9c75d266dde1acb079f4496fabe941cf0d6a5471e07b515b3f7016"; // fal-ai/deepfilternet3
 
 /** Only deepfilternet3's recorded schema is cached; every other endpoint reports SCHEMA_NOT_CACHED. Offline. */
 function schemaCache(t: import("node:test").TestContext) {
