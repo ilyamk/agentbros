@@ -195,12 +195,12 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-30: product-promo (108,919) and explainer (118,509) raised: the planned-carry and film-defect sensor notes the run reads (build gates, carry reference); boot unchanged.
  * 2026-11-30: product-promo (108,937) and explainer (118,527) raised again: the line-to-picture pointers in the agents and film notes the run reads; boot unchanged.
  * 2026-11-30: explainer raised (118,730): the ui-parallel-work, replay and Field Atlas pointers in the infographic playbook and motion-library skill; boot unchanged.
- * 2026-12-05: product-promo raised for the boot row (108,248): the reel-editing skill and reel-editor agent descriptions,
- * shortened first; needs the context-growth-approved label.
+ * 2026-12-08: product-promo raised for the boot row (109,136) and explainer (118,933), about +200 over main: the reel-editing skill and reel-editor agent
+ * descriptions, shortened first; context-growth-approved.
  */
 const RUN_CEILINGS: Record<string, number> = {
-  "product-promo": 108_937,
-  explainer: 118_730,
+  "product-promo": 109_136,
+  explainer: 118_933,
   "shorts-from-long": 81_500,
 };
 

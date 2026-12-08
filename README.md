@@ -68,6 +68,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 [**The Studio**](#the-studio) &nbsp;·&nbsp;
 [**Models**](#models) &nbsp;·&nbsp;
 [**Now Showing**](#now-showing) &nbsp;·&nbsp;
+[**Shorts**](#shorts-editing) &nbsp;·&nbsp;
 [**For teams**](#for-teams) &nbsp;·&nbsp;
 [**FAQ**](#faq) &nbsp;·&nbsp;
 [**For agents**](#for-agents) &nbsp;·&nbsp;
@@ -661,6 +662,19 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
     </td>
   </tr>
 </table>
+
+<p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
+
+<a id="shorts-editing"></a>
+
+## ✂️ Shorts editing
+
+<p align="center"><img alt="Shorts editing: 42 of the edit moves, each rendered on the same vertical take" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
+<p align="center"><sub>Real frames from <code>pnpm fx:showcase</code>: one stock talk, one move per tile. Stock footage, Pexels.</sub></p>
+
+Shorts editing turns a long recording, or a talk you already cut, into vertical clips that stand alone. The crew transcribes the take and tightens it to short-form pace. It ranks candidate clips by their hook, places captions and a vertical crop that follows the speaker, then writes a word-anchored effects plan at an intensity from 1 to 5. Every step is a reviewable file: you approve the clips and the plan's hash, and you listen before anything ships. Method: [`shorts-from-long`](playbooks/shorts-from-long/AGENTS.md) · [footage editing](docs/footage-editing.md) · [Reel FX](docs/reel-fx.md).
+
+**Every move we have:** **Clips:** hook inside 3 s, ranked by `shorts:rank` · stands alone · ends on the payoff · clean loop end · short-form pace (pauses, fillers, retakes) · chapters and series · multicam angles · vertical crop that follows the speaker · platform safe zones. **Captions:** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter. **Camera:** punch-in · slow push · camera kick · locked-on brackets · shoulder zoom · headline box · rabbit hole · Dutch tilt. **Cuts:** whip pan · zoom-through · light burn · cut flash · match cut. **Words behind the speaker:** pop word · huge strike · crayon write · LED sign · pastel word · red collage · headline wall · shortcut rain · the bill · noise wall. **Arrays behind the speaker:** orbit · carousel · fan build · profile wall · phone fan · line-up. **Light and grade:** mood grade · vignette · grade swipe · spotlight · dot reveal · film strip. **Reframe:** split headline · card drop · B-roll split · reel frame · place in grid · cover star · halftone paper. **UI:** checklist · check pills · tier list · settings toggles · message bubbles · widget rings. **Data:** glass graph and bento · select and resize · countdown flip · wave trim · stat odometer. **Accents:** hook text · lower third · stamp · end-card loop · tape label · brand pill · sticker pop · scribble · pause and point · uninstall glitch.
 
 <p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
 
