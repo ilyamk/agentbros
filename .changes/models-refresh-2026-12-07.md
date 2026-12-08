@@ -1,5 +1,5 @@
 ---
-category: provider
+category: fix
 bump: patch
 breaking: false
 pr: 71
