@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-04
+Last updated: 2026-12-08
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
