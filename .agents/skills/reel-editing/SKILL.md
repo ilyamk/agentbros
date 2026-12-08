@@ -31,7 +31,7 @@ Then render and deliver as usual ([strict local delivery](../../../docs/delivery
 - **Brands only when spoken**, within ±2 s of the effect, used nominatively, and never in a paid ad (`placement: "ad"`) without rights. Logos come from `icon-resources`.
 - **Agents cannot hear.** Sound is placed by rule and measured; the user judges it.
 - Word anchors only. `recut` keeps word order: the hook is never moved forward by FX; use a text hook or a pickup take instead.
-- Paid steps (`generate:music`, paid transcription) follow the [budget rules](../../../src/lib/AGENTS.md) and need the user's yes.
+- Paid steps (generated music, paid transcription) follow the [budget rules](../../../src/lib/AGENTS.md) and need the user's yes.
 
 ## References
 

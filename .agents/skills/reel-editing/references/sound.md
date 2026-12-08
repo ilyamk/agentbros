@@ -30,7 +30,7 @@ Heavier means lower and longer: an impact or sub-drop for a stamp, a pop or tick
 ## Levels and music
 
 - SFX 0.3–0.5 as a starting gain (root AGENTS.md).
-- Music is the user's choice (`--music <file|generate|none>` on the planned `fx` goal); `generate:music` is paid and needs a budget and the user's yes.
+- Music is the user's choice (`--music <file|generate|none>` on the planned `fx` goal); generated music is paid and needs a budget and the user's yes.
 - Music sits about 11 dB under the voice (range 9–14 dB, Herk); duck it about 9 dB and ramp it out before a stinger. Voice 10–15 dB over music is the practical rule (idea from mattypark, no licence: ideas only).
 - Never fade the last spoken word.
 - Master: −14 LUFS integrated, true peak ≤ −1.5 dBTP, measured on the encoded stereo file (the `social` profile).
