@@ -1,5 +1,44 @@
 # Changelog
 
+## 0.3.0
+
+### Motion library
+
+- Reel FX: 68 word-anchored effects in eight families (camera, words and arrays behind the speaker, light, reframe, UI, data, accents) with cut transitions, subject tracking per face engine, fx:check sensors, fx:showcase renders and the reel-editor agent; the READMEs gain a Shorts editing section with a grid of real showcase frames. ([#95](https://github.com/ilyamk/agentbros/pull/95))
+
+### Task playbooks
+
+- Add the product-hud-story playbook (draft): animated product HUD loops, camera-flight stories, localised versions and a logo intro, with three example GIFs in the READMEs ([#75](https://github.com/ilyamk/agentbros/pull/75))
+
+### Bug fixes
+
+- Add the frame-driven ui-parallel-work cursor block, recorded workflow replay into its props, prepared edge pulses, a captured Canvas plate and the offline Field Atlas showcase; the film chain's script-on-music check no longer fails a beat sum that matches the track up to floating-point noise. ([#88](https://github.com/ilyamk/agentbros/pull/88))
+
+- Film chain: the user's go-on at the critic's ask is read, bound to the judged film and measurement; sound-cues.json belongs to the sound step, so sfx:cues no longer unseals the build; a lease made stale only by another step's seal is refreshed in place with the same tools; past the active-hours limit alone, a free render and measure of a built film still finishes ([#79](https://github.com/ilyamk/agentbros/pull/79))
+
+- Film chain: the user's feedback decisions reach the critic and fixer briefs as protected items; the critic judges only their execution and the fixer marks a conflicting action not attempted for the user ([#77](https://github.com/ilyamk/agentbros/pull/77))
+
+- Sensors catch what the user saw first on a real product film: motion:check counts text under an opaque box and stray near-black blocks; cue sheets mark carries that film:measure judges by motion; film types give default targets for near-still share and picture and sound dips; agent-time claims cite measured active time (journal:active); tournament packets promise a reference row only when the strips have one ([#84](https://github.com/ilyamk/agentbros/pull/84))
+
+- Every line a bespoke film reads or speaks is shown: scripts give each line a typed picture (lines-pictured, material-covers-lines, plan:check line-picture, critic lineMatch), sealed work only advises; makers and critics study the user's reference (guideReference) and plan:check warns on a pace far from it; the user's own words may go on past a critic that judged the exact artefact, and film:approve takes --adopt and --choice; ref:analyze measures a finish layer; film:pilot records an approved pilot ([#86](https://github.com/ilyamk/agentbros/pull/86))
+
+- Refresh the fal and Higgsfield catalogues and prices of 2026-12-07 and re-trust 131 verified fal schemas after fal changed every endpoint's queue cancel response; the Seedance 2.5 schemas also add an optional return_last_frame input and last_frame output, and FLUX.2 [max] adds WebP output, both still refused by the operation snapshots ([#71](https://github.com/ilyamk/agentbros/pull/71))
+
+- motion:check ends a hung frame or run with a TIMEOUT naming the stage, prints frame N/M, closes only the browser it started, and --output keeps the film chain's result through a refused or failed run
+
+- Free-stock music: production-quality gates (clipping, loudness, encode, author, licence, open-upload archives), an honest not-credible shortlist that offers Pixabay, YouTube Audio Library or the user's own track, Internet Archive's uploaded MP3 over its 64 kbps copy, and Incompetech reachable again (Node's 500 ms per-address connect) ([#76](https://github.com/ilyamk/agentbros/pull/76))
+
+### Security fixes
+
+- Override ws and bump the Python filelock to 4.3.3 so the npm and Python audits pass, and refresh cross-spawn, terser, lucide, vitest, user-event and the Node and React types ([#94](https://github.com/ilyamk/agentbros/pull/94))
+
+### Contributors
+
+- Motion library: [@ilyamk](https://github.com/ilyamk)
+- Task playbooks: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.2.0
 
 ### Agent and skill definitions
