@@ -39,6 +39,13 @@ const SPECS = [
     type: "boolean",
     description: "Leave out stock-looking devices marked `sparing` (otherwise listed last)",
   },
+  {
+    name: "family",
+    choices: ["camera", "behind-words", "behind-arrays", "light", "reframe", "ui", "data", "accents"],
+    description: "Only Reel FX blocks of this family",
+  },
+  { name: "beat", description: "Only Reel FX blocks that serve this beat kind (hook, list, negation, number…)" },
+  { name: "reel", type: "boolean", description: "Only blocks a reel may place over footage (Reel FX overlays)" },
   { name: "styles", type: "boolean", description: "List the library styles instead of items" },
   { name: "live", type: "boolean", description: "Load the registry (slow) instead of docs/library/catalogue.json" },
 ] as const;
@@ -89,6 +96,9 @@ void runScript(async () => {
     if (args["no-sparing"] && item.sparing) return false;
     if (args.category && item.category !== args.category) return false;
     if (args.format && !item.formats.includes(args.format as never)) return false;
+    if (args.reel && !item.overlay?.class) return false;
+    if (args.family && item.overlay?.family !== args.family) return false;
+    if (args.beat && !item.overlay?.beats?.includes(String(args.beat))) return false;
     const haystack = [item.id, item.title, item.description, ...item.tags].join(" ").toLowerCase();
     return terms.every((term) => haystack.includes(term));
   });
@@ -129,6 +139,7 @@ void runScript(async () => {
           preview,
           sparing,
           cues,
+          overlay,
         }) => ({
           ...(sparing ? { sparing: `SPARING: ${sparing}` } : {}),
           id,
@@ -141,6 +152,20 @@ void runScript(async () => {
           importPath,
           ...(usage ? { usage } : {}),
           cueKinds: [...new Set((cues ?? []).map((cue) => cue.kind))],
+          ...(overlay?.class
+            ? {
+                reel: {
+                  family: overlay.family,
+                  class: overlay.class,
+                  layers: overlay.layers,
+                  beats: overlay.beats,
+                  intensity: overlay.intensity,
+                  ...(overlay.pairsWith ? { pairsWith: overlay.pairsWith } : {}),
+                  ...(overlay.avoidWith ? { avoidWith: overlay.avoidWith } : {}),
+                  showcase: existsSync(`out/showcase/${id}.mp4`) ? `out/showcase/${id}.mp4` : null,
+                },
+              }
+            : {}),
           preview: existsSync(preview.image) ? preview.image : null,
         }),
       ),

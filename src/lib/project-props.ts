@@ -24,6 +24,19 @@ export const ProjectVideoSchema = VideoSchema.extend({
       }),
     )
     .optional(),
+  /**
+   * Reel FX: the subject's matted windows of one picture asset (`pipeline/subject-track.json`), for behind-subject
+   * overlays. Mask files are numbered by the asset's own frame.
+   */
+  subjectMattes: z
+    .object({
+      assetId: z.string(),
+      /** The matted picture's size: the plate places each matte on the same cover rectangle as the video. */
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+      windows: z.array(z.object({ startFrame: z.number().int(), endFrame: z.number().int(), pattern: z.string() })),
+    })
+    .optional(),
 });
 export type ProjectVideoProps = ReturnType<typeof ProjectVideoSchema.parse>;
 

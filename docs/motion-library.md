@@ -106,6 +106,17 @@ Sheets are about 1200 px wide JPEGs of 20–40 KB, committed with the code so th
 - `tests/motion-library.test.ts`: unique kebab-case ids, schemas that parse their defaults, non-empty formats, positive durations, existing import paths inside the category directory, unique style ids, and `catalogue.json` ids matching the registry (slow: loads the live registry).
 - `pnpm lint`: no CSS animation, GSAP, framer-motion, `requestAnimationFrame` or timers anywhere under `src/motion/`. Every frame is a pure function of the frame number, so renders are repeatable.
 
+## Reel FX overlays
+
+Blocks a user's edited footage carries on its timeline ([Reel FX](reel-fx.md), 2026-12-05). The four `OVERLAY_CATEGORIES` (typography, data, ui, kinetic) stand over a picture as before; any other block does so only through `overlay` on its item:
+
+- `overlay.layers`: the timeline layers it may sit on. `camera` and `behind-subject` must be declared; `assertOverlayBlocks` refuses the rest, and refuses `behind-subject`, an anchor or `needsSubject` without the project's `pipeline/subject-track.json`.
+- `overlay.class` (`major`, `accent`, `camera`, `finish`, `cut`) feeds the density and overlap checks of `fx:check`; `anchorProps` names the props the fx compiler fills with an anchor's position; `box` is the default occupied box for face and safe-zone checks, and `overlayBox(props)` on the item, when present, gives the box for the plan's actual props; `ticks` names the prop that receives a plan's per-item tick frames (a block without it ignores ticks with a warning); `ui` marks an interface replica.
+- A camera block adds `cameraAt(frame, props, { fps, durationInFrames, seed })`, a pure function returning scale, offset, roll, blur and origin. `CameraLayer` (src/components/TimelineFx.tsx) composes every active one: logs of scale add, offsets add. Its component is only a preview.
+- Navigation for agents: `family`, `beats`, `intensity`, `pairsWith`/`avoidWith` and `showcase` (English props for `fx:showcase`); `boxKind` says how the checks read the box (`ring` for brackets, `picture` for a full-bleed layout around a moved picture); `anchorProps.scale` receives the face width from the subject track. A camera block may also return a `filter`, an `inset` card (with `rotate`) and a `freeze`.
+- Reel FX blocks live in family folders `src/motion/library/reel/<family>/`, registered by `src/motion/library/reel/<family>.ts`; the category indexes and the overlay registry include them. Build one by the [block recipe](reel-fx-block-recipe.md); the families and their blocks are listed in [Reel FX](reel-fx.md#families).
+- Register a Reel FX block's own file in `src/motion/library/overlay-registry.ts`, never a category index, so timeline renders do not load three.js (`tests/overlay-registry.test.ts`).
+
 ## Adding a block
 
 See [src/motion/library/AGENTS.md](../src/motion/library/AGENTS.md) for the contract and the steps: component and schema, `defineItem` entry, a look at every format, `pnpm library:catalogue`, the preview sheet, the test.

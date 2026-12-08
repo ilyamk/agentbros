@@ -1,0 +1,69 @@
+{
+  "family": "data",
+  "blocks": [
+    {
+      "id": "data-glass-graph",
+      "files": ["src/motion/library/reel/data/GlassGraph.tsx", "src/motion/library/reel/data/glass.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a glass graph and bento stat tiles beside the speaker (claude-reel-effects family, idea only, no code); hero-stat-odometer's drawn line (smoothPath from data/kit)"
+      }
+    },
+    {
+      "id": "data-select-resize",
+      "files": ["src/motion/library/reel/data/SelectResize.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a value resized like an object in a design tool (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "data-countdown-flip",
+      "files": ["src/motion/library/reel/data/CountdownFlip.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a split-flap number that settles on the hit (claude-reel-effects family, idea only, no code); ticker-card's seeded per-item schedules"
+      }
+    },
+    {
+      "id": "data-wave-trim",
+      "files": ["src/motion/library/reel/data/WaveTrim.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a waveform trimmed to the line that matters (claude-reel-effects family, idea only, no code)"
+      }
+    },
+    {
+      "id": "data-stat-odometer",
+      "files": ["src/motion/library/reel/data/StatOdometer.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a stat that rolls up beside the speaker (claude-reel-effects family, idea only, no code); hero-stat-odometer and type-odometer-stat reels via kinetic-math odometerReels"
+      }
+    }
+  ],
+  "tests": ["tests/reel-data.test.ts"],
+  "previews": [
+    "docs/library/previews/data-glass-graph.jpg",
+    "docs/library/previews/data-select-resize.jpg",
+    "docs/library/previews/data-countdown-flip.jpg",
+    "docs/library/previews/data-wave-trim.jpg",
+    "docs/library/previews/data-stat-odometer.jpg"
+  ],
+  "showcase": [
+    "out/showcase/data-glass-graph.jpg",
+    "out/showcase/data-select-resize.jpg",
+    "out/showcase/data-countdown-flip.jpg",
+    "out/showcase/data-wave-trim.jpg",
+    "out/showcase/data-stat-odometer.jpg"
+  ],
+  "weaknesses": [
+    "The showcase sheets' late frame falls in each card's exit fade, so the held result shows only in the middle frame; the mp4s show the full hold.",
+    "Every card sits on the chest below the face by its default anchor (x 540, y about 1230-1260) and meets the caption band, so it is registered with yieldCaptions \"hide\"; a plan that keeps captions must anchor it higher or beside the face.",
+    "Every card is centred on x 540 by default; a plan that wants it beside the face must move anchorX.",
+    "data-glass-graph's bento variant and bars kind are not in the generated preview (defaults are the line chart); checked by stills only.",
+    "data-wave-trim's waveform is seeded decoration, not the clip's real audio.",
+    "Value strings in glass-graph, select-resize and bento tiles are free text: the block cannot check them against the plan's source. glass-graph counts up only a plain figure (\"2,480\", \"$1.2\"); select-resize counts only between compact figures with the same prefix and suffix (\"1.2K\" to \"48K\") and crossfades over the drag otherwise; bento tile values do not count."
+  ],
+  "requests": [
+    "src/lib/fx/grammar.ts: remove the five data-* ids from PLANNED_BLOCKS (tests/fx-grammar.test.ts fails on it) and regenerate the skill's effects catalogue with pnpm fx:grammar --write-doc (the second fx-grammar failure).",
+    "contrib/protected.json and .github/CODEOWNERS: protect src/motion/library/reel/data/ and tests/reel-data.test.ts (tests/workflows.test.ts names them as unprotected).",
+    "credits/: write the five credit entries above.",
+    "Optional: split the pure helpers of src/motion/library/data/kit.tsx (smoothPath, niceScale) into a React-free file; GlassGraph imports smoothPath from kit.tsx (no three.js on that path)."
+  ]
+}

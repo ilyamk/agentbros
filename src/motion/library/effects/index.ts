@@ -56,8 +56,9 @@ import {
   printRegistrationDefaults,
   printRegistrationSchema,
 } from "./PrintRegistration";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "print-registration",
     category: "effects",
@@ -507,3 +508,6 @@ export const items: LibraryItem[] = [
     cues: (props) => audioPulseDemoCues(props as Parameters<typeof audioPulseDemoCues>[0]),
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("effects")];

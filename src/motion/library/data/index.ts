@@ -14,8 +14,9 @@ import { LineChartReveal, lineChartRevealDefaults, lineChartRevealSchema } from 
 const importPath = (file: string): string => `src/motion/library/data/${file}`;
 
 import { BarsFormNumber, barsFormNumberCues, barsFormNumberDefaults, barsFormNumberSchema } from "./BarsFormNumber";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "bars-form-number",
     category: "data",
@@ -287,3 +288,6 @@ export const items: LibraryItem[] = [
     cues: (props) => tickerCardCues(props as Parameters<typeof tickerCardCues>[0]),
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("data")];

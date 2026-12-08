@@ -17,7 +17,7 @@ import { DataTable, dataTableCues, dataTableSchema } from "./DataTable";
 import { PromptBar, promptBarCues, promptBarSchema } from "./PromptBar";
 import { TouchHotspot, touchHotspotSchema } from "./TouchHotspot";
 import { touchCues } from "./touch-math";
-import { UiCheckList, uiCheckListCues, uiCheckListSchema } from "./UiCheckList";
+import { UiCheckList, uiCheckListBox, uiCheckListCues, uiCheckListSchema } from "./UiCheckList";
 import { ParallelWork, parallelWorkCues, parallelWorkDefaults, parallelWorkSchema } from "./ParallelWork";
 import { UiAnnotate, uiAnnotateCues, uiAnnotateSchema } from "./UiAnnotate";
 import { UiCardGrid, uiCardGridCues, uiCardGridSchema } from "./UiCardGrid";
@@ -42,8 +42,9 @@ import {
   variationSelectSchema,
 } from "./VariationSelect";
 import { DeviceHandoff, deviceHandoffCues, deviceHandoffDefaults, deviceHandoffSchema } from "./DeviceHandoff";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "ui-inspector-geometry",
     category: "ui",
@@ -1029,6 +1030,18 @@ export const items: LibraryItem[] = [
     ],
     importPath: "src/motion/library/ui/UiCheckList",
     cues: uiCheckListCues,
+    overlay: {
+      family: "data",
+      beats: ["list", "list-item"],
+      intensity: [1, 5],
+      showcase: { atSec: 1.0, durationSec: 4.0 },
+      layers: ["above-captions", "below-captions"],
+      class: "major",
+      anchorProps: { x: "centerX", y: "centerY" },
+      ticks: "tickFrames",
+      box: { x: 0.046, y: 0.38, w: 0.907, h: 0.24 },
+    },
+    overlayBox: uiCheckListBox,
   }),
   defineItem({
     id: "ui-parallel-work",
@@ -1234,3 +1247,6 @@ export const items: LibraryItem[] = [
     cues: chipWallCues,
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("ui")];

@@ -8,7 +8,7 @@ let hooked = false;
  * (such as `@remotion/media`) export only an ESM entry; resolve those through the `import` condition.
  * Import lazily, after argument parsing: the component graph takes several seconds to load.
  */
-export async function loadLibrary(): Promise<{ items: LibraryItem[]; styles: LibraryStyle[] }> {
+function hookResolve() {
   if (!hooked) {
     registerHooks({
       resolve(specifier, context, next) {
@@ -22,6 +22,16 @@ export async function loadLibrary(): Promise<{ items: LibraryItem[]; styles: Lib
     });
     hooked = true;
   }
+}
+
+export async function loadLibrary(): Promise<{ items: LibraryItem[]; styles: LibraryStyle[] }> {
+  hookResolve();
   const registry = await import("../../motion/library/registry");
   return { items: registry.libraryItems, styles: registry.libraryStyles };
+}
+
+/** Loads only the blocks a timeline may place over footage (src/motion/library/overlay-registry.ts). */
+export async function loadOverlayRegistry(): Promise<readonly LibraryItem[]> {
+  hookResolve();
+  return (await import("../../motion/library/overlay-registry")).overlayBlocks;
 }

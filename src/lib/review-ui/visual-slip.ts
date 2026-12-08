@@ -38,7 +38,7 @@ export function buildVisualSlipProposal(rawTimeline: unknown, raw: unknown, cont
     throw Error("Source slip original metadata checksum unavailable");
   const sorted = [...track.clips].sort((a, b) => compare(a.start, b.start)),
     prior = sorted[sorted.indexOf(clip) - 1];
-  if (clip.transition.kind !== "cut" || prior?.transition.kind === "fade")
+  if (clip.transition.kind !== "cut" || (prior !== undefined && prior.transition.kind !== "cut"))
     throw Error("Source slip requires no attached fades");
   if (input.delta.num === 0) throw Error("Source slip makes no change");
   if (

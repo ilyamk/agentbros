@@ -2,6 +2,10 @@
 
 ## 0.3.0
 
+### Motion library
+
+- Reel FX: 68 word-anchored effects in eight families (camera, words and arrays behind the speaker, light, reframe, UI, data, accents) with cut transitions, subject tracking per face engine, fx:check sensors, fx:showcase renders and the reel-editor agent; the READMEs gain a Shorts editing section with a grid of real showcase frames.
+
 ### Task playbooks
 
 - Add the product-hud-story playbook (draft): animated product HUD loops, camera-flight stories, localised versions and a logo intro, with three example GIFs in the READMEs ([#75](https://github.com/ilyamk/agentbros/pull/75))
@@ -30,6 +34,7 @@
 
 ### Contributors
 
+- Motion library: [@ilyamk](https://github.com/ilyamk)
 - Task playbooks: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)

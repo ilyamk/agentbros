@@ -40,6 +40,103 @@ export type Cue = {
   label?: string;
 };
 
+/** What an overlay does to a reel's rhythm: one major at a time, accents around it, camera moves, finish, cut marks. */
+export type OverlayClass = "major" | "accent" | "camera" | "finish" | "cut";
+/** Timeline overlay layers (`OverlayLayerSchema` in src/types/timeline.ts). */
+export type OverlayLayerName = "below-captions" | "above-captions" | "camera" | "behind-subject";
+
+/**
+ * How a block stands over a user's footage on the timeline (Reel FX). A block with it may be placed on the layers it
+ * lists, whatever its category; the fx compiler and checks read the rest.
+ */
+export type LibraryOverlay = {
+  layers: OverlayLayerName[];
+  class: OverlayClass;
+  /** Needs the subject track: a matte (behind-subject) or face positions. */
+  needsSubject?: boolean;
+  /**
+   * Props that receive an anchor's position, in output pixels or (`unit: "share"`) as shares of the output frame, as
+   * a camera's zoom origin is; the fx compiler fills them. `scale` receives the face's width, `headRise` the height
+   * from the face's centre up to the skull top (both px), from the subject track's head model.
+   */
+  anchorProps?: { x: string; y: string; scale?: string; headRise?: string; unit?: "px" | "share" };
+  /** What captions do while the block shows; a plan may override it per effect. */
+  yieldCaptions?: "hide" | "below-card";
+  /** A replica of a product interface (dated reference screenshot) or a real capture; checked by FX_FAKE_UI. */
+  ui?: "dated-replica" | "real-capture";
+  /** Default occupied box, as shares of the frame, for face and safe-zone checks. */
+  box?: { x: number; y: number; w: number; h: number };
+  /**
+   * How the checks read `box`: `solid` (the default) covers all it spans; `ring` surrounds the face with an open middle
+   * (brackets, a frame), so only its band can cover the face; `picture` is a full-bleed picture layout drawn around
+   * the footage that its paired camera block moves aside (a b-roll panel, grid tiles): neither face nor interface check
+   * applies, the camera half keeps the face clear.
+   */
+  boxKind?: "solid" | "ring" | "picture";
+  /** The prop that receives a plan's `ticks`: one frame per item, relative to the block's start. */
+  ticks?: string;
+  /** Reel FX family, for agents browsing the library (`library:list --family`). */
+  family?: ReelFamily;
+  /** The beat kinds (`BeatKindSchema` in src/types/fx-plan.ts) the block serves, first the one it serves best. */
+  beats?: string[];
+  /** The intensity levels (1–5) the block suits, inclusive. */
+  intensity?: [number, number];
+  /** Blocks it combines well with in the same few seconds, and ones it must not share the screen with. */
+  pairsWith?: string[];
+  avoidWith?: string[];
+  /**
+   * How `fx:showcase` demonstrates it on stock footage: English props merged over the defaults, the second of the clip
+   * it starts at, how long it runs, the face anchor it takes and its offset (`anchorDx`, `anchorDy` in face widths).
+   * A camera block and its drawing half (a `pairsWith` id that extends its own) are shown together, on the camera's
+   * span.
+   */
+  showcase?: {
+    props?: Record<string, unknown>;
+    atSec?: number;
+    durationSec?: number;
+    anchor?: string;
+    anchorDx?: number;
+    anchorDy?: number;
+  };
+};
+
+/** Reel FX families: camera, words behind the subject, arrays behind it, light and grade, reframing, interface
+ * replicas, lists and data, accents and cut marks. */
+export type ReelFamily = "camera" | "behind-words" | "behind-arrays" | "light" | "reframe" | "ui" | "data" | "accents";
+
+/** The picture's camera at one frame: multiplied scale, offset in shares of the frame, optional roll and motion blur. */
+export type CameraState = {
+  scale: number;
+  x: number;
+  y: number;
+  rotate?: number;
+  /** Motion blur in px at 1080 wide. */
+  blur?: number;
+  /** Zoom origin in shares of the frame; defaults to the centre (or the anchor). */
+  originX?: number;
+  originY?: number;
+  /** A CSS filter on the picture (a grade, a tone, a blur); active filters chain in order. */
+  filter?: string;
+  /**
+   * The picture shrunk into a rectangle (shares of the frame) with rounded corners, as a card, a reel frame or a grid
+   * cell shows it; the smallest active inset wins. `radius` is in px at 1080 wide; `shadow` is the shadow's opacity;
+   * `ground` paints the frame around the card (a block's own layout above it draws on the `below-captions` layer);
+   * `rotate` rolls the card about its centre, in degrees.
+   */
+  inset?: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    radius?: number;
+    shadow?: number;
+    ground?: string;
+    rotate?: number;
+  };
+  /** Hold the picture on this frame, relative to the block's start (a stop-frame); sound keeps running. */
+  freeze?: number;
+};
+
 /**
  * One reusable, parameterised building block. Every item renders on its own as a preview
  * composition `Lib-<id>` from `src/motion/library/index.tsx`, so an agent can look at it before use.
@@ -81,6 +178,18 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
    */
   sparing?: string;
   shotTechnique?: { id: string; functions: TechniqueFunction[]; experiment?: ExperimentId };
+  /** Set on blocks a timeline may place over a user's footage beyond `OVERLAY_CATEGORIES` (Reel FX). */
+  overlay?: LibraryOverlay;
+  /**
+   * Camera blocks (`overlay.layers` has "camera"): the picture's camera at a frame relative to the block's start, a
+   * pure function of frame and props; the timeline composes all active ones. `seed` is the overlay id.
+   */
+  cameraAt?: (frame: number, props: P, context: { fps: number; durationInFrames: number; seed: string }) => CameraState;
+  /**
+   * Reel FX blocks whose size or place follows their props: the box they occupy at rest on a 1080×1920 frame, as shares
+   * of it, for the face and safe-zone checks. Without it the checks use `overlay.box`, moved to the anchor.
+   */
+  overlayBox?: (props: P) => { x: number; y: number; w: number; h: number };
 };
 
 /** A complete look: palette, type pairing and motion personality. Scenes read it through props. */

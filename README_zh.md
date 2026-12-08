@@ -65,6 +65,7 @@
 [**工作室**](#the-studio) &nbsp;·&nbsp;
 [**模型**](#models) &nbsp;·&nbsp;
 [**正在上映**](#now-showing) &nbsp;·&nbsp;
+[**短视频**](#shorts-editing) &nbsp;·&nbsp;
 [**团队方案**](#for-teams) &nbsp;·&nbsp;
 [**常见问题**](#faq) &nbsp;·&nbsp;
 [**致智能体**](#for-agents) &nbsp;·&nbsp;
@@ -644,6 +645,19 @@ flowchart LR
 </table>
 
 <p align="right"><sub><a href="#top">返回顶部 ↑</a></sub></p>
+
+<a id="shorts-editing"></a>
+
+## ✂️ 短视频剪辑
+
+<p align="center"><img alt="短视频剪辑：42 种剪辑手法，全部渲染在同一段竖屏素材上" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
+<p align="center"><sub>来自 <code>pnpm fx:showcase</code> 的真实画面：同一段库存演讲，每格一种手法。Stock footage, Pexels.</sub></p>
+
+短视频剪辑把一段长录像，或已剪好的演讲，切成可以独立观看的竖屏短片。剧组先转写素材并按短视频节奏收紧，再按开场钩子为候选片段排序，放上字幕和跟随说话人的竖屏裁切，最后写出与台词逐词对应、强度 1 到 5 的特效方案。每一步都是可审阅的文件：由你批准片段和方案的哈希，并在发布前亲自试听。方法：[`shorts-from-long`](playbooks/shorts-from-long/AGENTS.md) · [剪辑自己的素材](docs/footage-editing.md) · [Reel FX](docs/reel-fx.md)。
+
+**我们拥有的全部手法：** **剪切：** 3 秒内的钩子（`shorts:rank` 排序）· 片段独立成立 · 结尾落在要点 · 干净的循环结尾 · 短视频节奏（停顿、口头禅、重录）· 章节与系列 · 多机位 · 跟随说话人的竖屏裁切 · 平台安全区。**字幕：** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter。**镜头：** 推近强调 · 缓推 · 镜头冲击 · 锁定人脸角框 · 推向肩部 · 标题卡片 · 兔子洞 · 荷兰角。**转场：** 甩镜 · 穿越变焦 · 光晕烧白 · 闪白 · 匹配剪辑。**人物背后的文字：** 弹出字 · 巨型划线字 · 蜡笔字 · LED 灯牌 · 粉彩字 · 红色拼贴 · 头条墙 · 快捷键雨 · 小票 · 噪声墙。**人物背后的阵列：** 环绕 · 轮播 · 扇形卡片 · 头像墙 · 手机扇 · 卡片列队。**光线与调色：** 情绪调色 · 暗角 · 前后对比划变 · 聚光灯 · 网点显现 · 胶片条。**重构画面：** 分屏标题 · 卡片落下 · B-roll 分屏 · 短视频框 · 网格单元 · 杂志封面 · 网点印刷。**界面：** 清单 · 勾选胶囊 · 分级榜 · 设置开关 · 消息气泡 · 小组件圆环。**数据：** 玻璃图表与 bento · 选框缩放 · 翻页倒计时 · 波形裁剪 · 数字滚动计数。**点缀：** 钩子文字 · 人名条 · 印章 · 循环结尾卡 · 纸胶带标签 · 品牌胶囊 · 贴纸弹出 · 马克笔圈画 · 暂停指向 · 卸载故障。
+
+<p align="right"><sub><a href="#top">回到顶部 ↑</a></sub></p>
 
 ## 🪞 AI 视频为何显得廉价，片场上又由谁来把关
 

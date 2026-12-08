@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-11-30
+Last updated: 2026-12-05
 
 Capture-based product demos use real before/after plates, camera stops and an optional carried control in landscape and portrait. The showcase can perform the captured ground-swap and caused-morph pair. The same frame plan schedules its local sound accents. [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
@@ -25,6 +25,7 @@ pnpm exec tsx --test tests/motion-library.test.ts  # contract checks for every i
 | `ui/ui-plan.ts` | Pure numbers of the interface-motion blocks (placeholder schedules, check fills, annotation build order, fan-out poses, chip-wall push, answer-pill and prompt-jump timings), tested in `tests/motion-blocks-gap-ui.test.ts`. Other blocks reuse `placeholder-resolve` through `resolvePlan`, `PlaceholderTile` and `PlaceholderRegions`; the API is in the header of `ui/PlaceholderResolve.tsx`. |
 | `scenes/scene-plan.ts`, `data/ticker-plan.ts`, `camera/camera-plan.ts` | Pure numbers of the scene, data and camera gap blocks (quad-split cut planner, hero snap, aligned-burst focus, ticker swaps and pull-back, image card, video wall pose and tiles, defocus ramp), tested in `tests/motion-blocks-gap-scenes.test.ts`. `camera/VideoWall.tsx` holds the wall so `PopulatePullOut.tsx` stays importable in node tests. |
 | `three/plate-plan.ts` | `plateSchema` and `plateSource` (block frame to plate file, hold-last): the optional `plate` prop of `shaded-orb`, `printing-slip`, `depth-card-flythrough` (fan) and `studio-product-stage` (array), played by `three/PlateLayer.tsx`. The plates come from `scripts/blender/` shots that keep the block's timing keys (`tests/blender-plates.test.ts`); defaults never name a plate, so previews need no render. |
+| `overlay-registry.ts` | [Reel FX](../../../docs/motion-library.md#reel-fx-overlays) |
 | `finish/presets.ts` | `finishPresets` (`clean`, `filmic`, `tactile`) and `resolveFinish`: defaults, then the preset, then explicit props. `FilmFinish` takes `preset`; with neither preset nor props it is grain 0.04 only, as before. |
 
 Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through `src/lib/library/load.ts`, which resolves ESM-only render packages. Load it lazily, after argument parsing: the component graph takes seconds. That is why `library:list` reads `docs/library/catalogue.json`, written by `library:catalogue` (`src/lib/library/catalogue.ts`).
@@ -33,7 +34,7 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 ## Adding an item
 
-- One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory.
+- One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory; a Reel FX block lives in `src/motion/library/reel/<family>/` instead ([block recipe](../../../docs/reel-fx-block-recipe.md)).
 - `id` kebab-case and unique; `description` says what the viewer sees and when to use it, in one or two sentences; `tags` carry mood, motion verb and use case.
 - `defaultProps` must parse with the schema and look good with no other input: it is the preview and the starting point for every agent.
 - List in `formats` only what you have looked at. The first format is the preview sheet's.

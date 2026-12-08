@@ -1,0 +1,102 @@
+{
+  "family": "ui",
+  "blocks": [
+    {
+      "id": "ui-ios-toggles",
+      "files": ["src/motion/library/reel/ui/IosToggles.tsx", "src/motion/library/reel/ui/kit.tsx"],
+      "reference": {
+        "path": "public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-toggles-2026-12-05.png",
+        "date": "2026-12-05"
+      },
+      "credit": {
+        "inspiredBy": "Reel FX: phone settings toggled on as the speaker lists them (claude-reel-effects family, idea only, no code); replica of iOS 27 Settings > Camera from a dated simulator screenshot (2026-12-05)"
+      }
+    },
+    {
+      "id": "ui-imessage",
+      "files": ["src/motion/library/reel/ui/IMessage.tsx", "src/motion/library/reel/ui/kit.tsx"],
+      "reference": {
+        "path": "public/projects/fx-showcase/assets/reference-ui/reel-ui/imessage-2026-12-05.png",
+        "date": "2026-12-05"
+      },
+      "credit": {
+        "inspiredBy": "Reel FX: a text thread appearing beside the speaker (claude-reel-effects family, idea only, no code); replica of iOS 27 Messages from a dated simulator screenshot (2026-12-05)"
+      }
+    },
+    {
+      "id": "ui-ios-widgets",
+      "files": ["src/motion/library/reel/ui/IosWidgets.tsx", "src/motion/library/reel/ui/kit.tsx"],
+      "reference": {
+        "path": "public/projects/fx-showcase/assets/reference-ui/reel-ui/ios-widgets-2026-12-05.png",
+        "date": "2026-12-05"
+      },
+      "credit": {
+        "inspiredBy": "Reel FX: a phone widget popping in beside the speaker (claude-reel-effects family, idea only, no code); replica of the iOS 27 Batteries and Calendar widgets from a dated simulator screenshot (2026-12-05)"
+      }
+    },
+    {
+      "id": "ui-check-pills",
+      "files": ["src/motion/library/reel/ui/CheckPills.tsx", "src/motion/library/reel/ui/kit.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: ticked pills stacking beside the face on spoken items (claude-reel-effects family, idea only, no code); ui-check-list's clock-wipe check and tick (ui/ui-plan.ts)"
+      }
+    },
+    {
+      "id": "ui-tier-list",
+      "files": ["src/motion/library/reel/ui/TierList.tsx", "src/motion/library/reel/ui/kit.tsx"],
+      "credit": {
+        "inspiredBy": "Reel FX: a tier list filled while the speaker ranks things (claude-reel-effects family, idea only, no code); the generic S-to-C tier-list format"
+      }
+    }
+  ],
+  "planned": [
+    {
+      "id": "ui-ig-comment",
+      "reason": "No Instagram comment reference: comments are behind a login wall on mobile web (ig-post-loginwall-2026-12-05.png). Needs a user-provided, dated screenshot of an Instagram app comment thread (light and/or dark) before it can be built as a dated replica."
+    },
+    {
+      "id": "ui-follow-tap",
+      "reason": "No Follow/Following button reference: Instagram renders no Follow button to logged-out visitors (ig-profile-loggedout-2026-12-05.png). Needs user-provided, dated screenshots from the Instagram app, signed in, of a profile before and after tapping Follow."
+    }
+  ],
+  "tests": ["tests/reel-ui.test.ts"],
+  "previews": [
+    "docs/library/previews/ui-ios-toggles.jpg",
+    "docs/library/previews/ui-imessage.jpg",
+    "docs/library/previews/ui-ios-widgets.jpg",
+    "docs/library/previews/ui-check-pills.jpg",
+    "docs/library/previews/ui-tier-list.jpg"
+  ],
+  "showcase": [
+    "out/showcase/ui-ios-toggles.jpg",
+    "out/showcase/ui-imessage.jpg",
+    "out/showcase/ui-ios-widgets.jpg",
+    "out/showcase/ui-check-pills.jpg",
+    "out/showcase/ui-tier-list.jpg"
+  ],
+  "weaknesses": [
+    "SF Pro is not bundled: the replicas use -apple-system/system-ui, which Chrome maps to SF Pro on macOS (the measurements above). On another OS the text falls back to Inter, a little wider; the text is fitted (toggles labels, message wrap) so it shrinks instead of overflowing, but widths no longer match the reference.",
+    "Corners are circular border-radius, not iOS's continuous (squircle) curve: the reference corners differ by 1-2 px around the curve.",
+    "ui-ios-widgets: the Liquid Glass is approximated (backdrop blur, tint, thin rim with a light top-left edge); iOS refracts and bends the picture behind the widget, which CSS cannot, so the glass lacks the reference's depth. The default tint matches the reference over a wallpaper; over bright footage a plan sets a deeper tint (the showcase uses rgba(28,24,22,0.44)) and an empty caption, since the white caption cannot be read on a white shirt. The '100%' glyphs are about 4% narrower than the reference (SF light weight with +0.06 em tracking as the closest match).",
+    "Fixed iOS sizes (no fitting) remain only where the schema limits leave ample room: the widget value and widget captions, the iMessage timestamp and \"Delivered\", and the toggles header. Toggles labels, the calendar day and note, message wrapping, pills and tier chips are fitted; the iOS texts are measured in the DOM with their drawn tracking and optical size (canvas fitting cannot resolve the -apple-system stack), checked with a 40-character label and a Russian note.",
+    "ui-imessage: outgoing bubbles only; the grey incoming bubble has no reference (the simulator has no second party). The default crops the screen to 300 pt (`panelWidth`) so bubbles draw at 2.6 px/pt; the timestamp centres on the crop, not on the full screen. The node box estimates line counts (26 characters a line) and is conservative; the drawn panel can be shorter than the box.",
+    "ui-ios-toggles and ui-imessage paint the white/grey iOS screen behind themselves (a cropped screen, `page`/`panel`), which is the reference's colour but reads as a light card over footage; the quality bar's 'no pure white boxes' is waived for dated replicas. Both sit on the chest under the chin by default (anchorY about 1230) with yieldCaptions \"hide\".",
+    "The showcase sheets' late frame falls after each block's exit, so the held result shows only in the middle frame; the mp4s show the full hold.",
+    "ui-tier-list: a row holding one chip leaves its right half as empty track (room for a second chip); chips drop from just above their own row, clipped to that row's band, so the fall is short (0.8 row) and the tilt is small (4 degrees).",
+    "ui-ios-toggles: the showcase draws the card alone at 2.2 px/pt (796 px, the widest the 800 px organic safe zone allows); 17 pt labels have a 12 pt cap, 26 px full size and 13 px at half size, so the critic's 14 px half-size target cannot be met inside the safe zone without leaving the measured 17 pt.",
+    "ui-imessage and ui-tier-list exit: the content fades over the first half of the exit, ahead of the panel or glass, so the last exit frames show an empty white panel (iMessage) or empty glass (tier list) fading, never bubbles or chips over the speaker."
+  ],
+  "requests": [
+    "src/lib/fx/grammar.ts: remove ui-ios-toggles, ui-imessage, ui-ios-widgets, ui-check-pills and ui-tier-list from PLANNED_BLOCKS (tests/fx-grammar.test.ts fails on it) and regenerate the skill's effects catalogue with pnpm fx:grammar --write-doc (the second fx-grammar failure). Keep ui-ig-comment and ui-follow-tap planned.",
+    "Beat kind: the brief gave ui-imessage the beat \"example\", which BeatKindSchema lacks; it is registered with [\"quote\", \"claim\", \"story-turn\", \"proof\"]. Add \"example\" to BeatKindSchema (src/types/fx-plan.ts) if wanted, then prepend it.",
+    "contrib/protected.json and .github/CODEOWNERS: protect src/motion/library/reel/ui/, src/motion/library/reel/ui.ts and tests/reel-ui.test.ts (tests/workflows.test.ts names them as unprotected).",
+    "credits/: write the five credit entries above (the replicas credit the dated simulator screenshots as their reference).",
+    "ui-ig-comment and ui-follow-tap: ask the user for dated screenshots from the Instagram app (signed in): a comment thread (light and/or dark), and a profile before and after tapping Follow. Store them in public/projects/fx-showcase/assets/reference-ui/reel-ui/ with meta.json entries, then build them as dated replicas."
+  ],
+  "sideBySide": {
+    "method": "Each replica rendered at 1206×2622 with ptScale 2.6866 (3 px per pt, the reference's @3x) and its measured state, cropped with ffmpeg next to the same crop of the reference (out/qa/reel-ui/sbs-*.png, git-ignored), then compared by pixel runs, not by eye.",
+    "ui-ios-toggles": "Card top, bottom, separators (y 255/414/573), track 916..1103 and thumbs match to 1 px; colours #f2f2f7, #ffffff, #e8e8e8, #c5c5c7, #34c759, #85858b are the measured ones. Label line widths within 7 px of 566 (SF Pro Text, -0.025 em), header within 6 px, cap heights equal.",
+    "ui-imessage": "Bubble boxes match to 1 px (720..1157 × 696..815 and 432..1157 × 829..1009 in the reference), radius 20 pt, cap height 36 px equal, text start within 1 px, Delivered baseline exact and its right edge within 3 px, tail within 3-4 px. Fill is the measured screen-wide gradient #46b7fb to #3baefc. Measured with the full 402 pt screen (panelWidth 402) before the default became the 300 pt crop; the bubbles are anchored to the right edge, so the geometry is the same in the crop.",
+    "ui-ios-widgets": "Medium widget box, ring (65 pt, 6 pt stroke, #30d158) and value cap height match to 1 px; the '100%' runs 158..300 vs 152..307 (glyphs slightly narrower). Calendar widget box and its three lines within 1-3 px (SATURDAY #ff383c, '5', No Events Today #8a8a8e)."
+  }
+}

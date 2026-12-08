@@ -1,18 +1,11 @@
 import React from "react";
 import { AbsoluteFill, Sequence, useVideoConfig } from "remotion";
-import { items as data } from "../motion/library/data";
-import { items as kinetic } from "../motion/library/kinetic";
-import { items as typography } from "../motion/library/typography";
-import { items as ui } from "../motion/library/ui";
-import type { LibraryItem } from "../motion/library/types";
+import { overlayBlock } from "../motion/library/overlay-registry";
 import { overlayRenders } from "../lib/timeline-ir/overlays";
 import type { Rational, TimelineOverlay } from "../types/timeline";
 
-// The categories in OVERLAY_CATEGORIES; the full registry would pull 3D and effects into every timeline render.
-const overlayBlocks: LibraryItem[] = [...typography, ...data, ...ui, ...kinetic];
-
 const OverlayBlock: React.FC<{ block: string; props: Record<string, unknown> }> = ({ block, props }) => {
-  const item = overlayBlocks.find((entry) => entry.id === block);
+  const item = overlayBlock(block);
   if (!item) throw new Error(`Overlay block is not renderable over a picture: ${block}`);
   const Component = item.component;
   return <Component {...item.schema.parse({ ...item.defaultProps, ...props })} />;

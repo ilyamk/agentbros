@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
@@ -31,7 +31,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `video.ts` | `project.json` | `project:new`, `composer` |
 | `transcript.ts`, `speech-mask.ts` | `transcript.json`, `speech-mask.json` | `transcribe` (Scribe/fal), `speech:local` |
 | `footage-goals.ts`, `footage-shots.ts`, `multicam.ts`, `shorts.ts` | `pipeline/footage-goals.json`, shots, sync and angles, shorts | `footage:next`, `footage:shots`, `multicam:*`, `reframe:track`, `shorts:*` |
-| `timeline.ts`, `authored-copy.ts`, `caption-style.ts` | `pipeline/timeline-edit.json` (TimelineIR, its `overlays` of library blocks) and its commands | `timeline:edit`, `video:workflow`, review UI |
+| `timeline.ts`, `authored-copy.ts`, `caption-style.ts`, `fx-plan.ts` | `pipeline/timeline-edit.json` (TimelineIR, `overlays`), commands; Reel FX plans | `timeline:edit`, `video:workflow`, review UI |
 | `feedback.ts` | `pipeline/feedback/fb-NNN.json` (the user's quoted items on a watched render, routed by code) and `pipeline/feedback/open/<step>.json` (a step's open items, its tracked input) | `pnpm feedback`; film:done settles items |
 | `policy.ts` | `pipeline/policy.json` (autonomy policy, revisions appended), `pipeline/decisions.jsonl` (decision ledger), `pipeline/guard.jsonl` (guard log) | `film:policy`, `film:approve --policy`, `film:revert`; film:brief, film:done, film:approve, feedback |
 | `tournament.ts` | `pipeline/tournament/<shot>.json` (a hero shot's variants, packets, decision), the critic's results, and `memory/usage/<project>.json` (blocks a film used) | `shot:tournament`, `library:usage`, film:done on build |

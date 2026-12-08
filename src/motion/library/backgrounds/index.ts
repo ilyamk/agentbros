@@ -26,10 +26,11 @@ import {
 } from "./WordBackdrop";
 import { PaperFibre, paperFibreSchema } from "./PaperFibre";
 import { SpotlightStudioPreview, spotlightStudioSchema } from "./SpotlightStudio";
+import { reelItemsIn } from "../reel";
 
 const formats: LibraryItem["formats"] = ["landscape", "vertical", "square"];
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "mesh-gradient",
     category: "backgrounds",
@@ -253,3 +254,6 @@ export const items: LibraryItem[] = [
     cues: liquidLightCues,
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("backgrounds")];

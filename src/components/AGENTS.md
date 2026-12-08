@@ -1,6 +1,6 @@
 # Components — Agent Rules
 
-Last updated: 2026-11-18
+Last updated: 2026-12-05
 
 Compositions and scene components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here.
 
@@ -9,7 +9,9 @@ Compositions and scene components. The Remotion-only animation and media rules i
 | File | Role |
 |------|------|
 | `GenericProject.tsx` | Canonical renderer for `project.json`, registered in `src/Root.tsx` as `ProjectVertical`, `ProjectSquare`, `ProjectLandscape`; retained `TalkingHeadDemo` delegates to the same landscape renderer (`src/lib/project-props.ts`) |
-| `TimelineComposition.tsx`, `TimelineOverlays.tsx` | Renders edited timelines; burned captions follow the timeline's `captionStyle` (karaoke when absent); `overlays` draw library blocks below or above the captions |
+| `TimelineComposition.tsx`, `TimelineOverlays.tsx` | Renders edited timelines (the subject plate waits for its matte to decode, so the head never drops out); burned captions follow the timeline's `captionStyle` (karaoke when absent); `overlays` draw library blocks below or above the captions |
+| `TimelineFx.tsx` | `CameraLayer`: moves the picture by `camera` overlays (filters, an inset card that may roll, a freeze) |
+| `TimelineCutPresentation.tsx` | whip-pan, zoom-through, light-burn, cut-flash and match-cut on a cut, swap on the cut |
 | `TimelineCaptions.tsx` | Every non-karaoke caption profile for one timeline clip: `phrase`, `keyword`, `bilingual` templates and the `captions` library blocks ([caption delivery](../../docs/caption-delivery.md)) |
 | `TalkingHeadComposition.tsx`, `TalkingHeadScene.tsx` | Talking-head format ([src/templates/AGENTS.md](../templates/AGENTS.md)) |
 | `PromoVideo.tsx` | Older scene-list composition behind `Vertical`, `Square` and named legacy compositions |

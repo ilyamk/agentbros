@@ -115,7 +115,7 @@ export function sliceTimeline(
       const next = track.clips[i + 1],
         duration = clipDuration(clip, ir.timebase);
       if (
-        clip.transition.kind === "fade" &&
+        (clip.transition.kind === "fade" || clip.transition.kind === "presentation") &&
         (!next ||
           compare(add(clip.start, duration), next.start) !== 0 ||
           compare(clip.transition.duration, duration) >= 0 ||

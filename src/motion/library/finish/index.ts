@@ -10,8 +10,9 @@ import {
   chromaEdgeSchema,
 } from "./ChromaEdge";
 import { TEXTURE_OVERLAY_FRAMES, TextureOverlayPreview, textureOverlaySchema } from "./TextureOverlay";
+import { reelItemsIn } from "../reel";
 
-export const items: LibraryItem[] = [
+const own: LibraryItem[] = [
   defineItem({
     id: "film-finish",
     category: "finish",
@@ -181,3 +182,6 @@ export const items: LibraryItem[] = [
     cues: (props) => chromaEdgeCues(props as Parameters<typeof chromaEdgeCues>[0]),
   }),
 ];
+
+/** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
+export const items: LibraryItem[] = [...own, ...reelItemsIn("finish")];
