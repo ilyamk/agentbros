@@ -3,10 +3,10 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { ensureBrowser } from "@remotion/renderer";
 import type { BackendProbe } from "./handoff";
 import { toolRoot } from "../hyperframes/render";
 import { probeVork } from "../vork/runtime";
+import { ensureInstalledBrowser } from "../installed-browser";
 export { probeVork };
 export type BlenderProbe = BackendProbe & { path?: string; routes: string[]; searched?: string[] };
 export type ToolProbe = BackendProbe & { installed: boolean; path?: string; routes: string[] };
@@ -210,11 +210,9 @@ export function probeResolve(python = "python3", runner: ProcessRunner = runLoca
 /** Checks the bundled Chromium without permitting a download or remote request. */
 export async function probeHtml(): Promise<BackendProbe> {
   try {
-    const status = await ensureBrowser({
+    const status = await ensureInstalledBrowser({
+      message: "Installed Chromium required; no download attempted",
       logLevel: "error",
-      onBrowserDownload: () => {
-        throw new Error("Installed Chromium required; no download attempted");
-      },
     });
     return {
       backend: "hyperframes-html",

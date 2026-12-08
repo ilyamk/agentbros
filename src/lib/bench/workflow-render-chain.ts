@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { enableTailwind } from "@remotion/tailwind-v4";
-import { ensureBrowser, openBrowser, selectComposition, renderMedia, makeCancelSignal } from "@remotion/renderer";
+import { openBrowser, selectComposition, renderMedia, makeCancelSignal } from "@remotion/renderer";
 import { TranscriptSchema } from "../../types/transcript";
 import { ScriptSchema, StoryboardSchema } from "../../types/pipeline";
 import { DeliveryRequestSchema } from "../../types/delivery";
@@ -17,6 +17,7 @@ import { fixtureJson } from "./workflow-fixtures";
 import { observedHandoff } from "./workflow-assertions";
 import { contained, fail } from "./io";
 import type { WorkflowObserver } from "./workflow-observer";
+import { ensureInstalledBrowser } from "../installed-browser";
 
 type DraftResult = Pick<ReturnType<typeof checkDelivery>, "productionReady" | "manifest" | "blockers">;
 export function assertRenderedDraft(
@@ -267,13 +268,7 @@ export async function renderWorkflowChain(
   }
   let browserPath: string;
   try {
-    const installed = await ensureBrowser({
-      browserExecutable: process.env.AGENTBROS_WORKFLOW_BROWSER,
-      logLevel: "error",
-      onBrowserDownload: () => {
-        throw new Error("No installed Chromium; download forbidden");
-      },
-    });
+    const installed = await ensureInstalledBrowser({ message: "No installed Chromium; download forbidden", browserExecutable: process.env.AGENTBROS_WORKFLOW_BROWSER, logLevel: "error" });
     if (!("path" in installed)) return { skip: "No installed Chromium; download forbidden" };
     browserPath = installed.path;
   } catch (error) {

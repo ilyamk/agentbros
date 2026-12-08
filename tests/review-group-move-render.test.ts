@@ -6,11 +6,12 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { bundle } from "@remotion/bundler";
 import { enableTailwind } from "@remotion/tailwind-v4";
-import { ensureBrowser, openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
+import { openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
 import { TimelineEditStore } from "../src/lib/timeline-ir/store";
 import { buildVisualGroupMove } from "../src/lib/review-ui/group-move";
 import { ProjectVideoSchema } from "../src/lib/project-props";
 import { rational as r } from "./helpers/review-group-move";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 
 test(
   "actual visual atomic group move renders source boundaries, immutable originals, protected PCM and exact Undo pixels",
@@ -114,11 +115,9 @@ test(
     };
     let browser: Awaited<ReturnType<typeof openBrowser>> | undefined;
     try {
-      const installed = await ensureBrowser({
+      const installed = await ensureInstalledBrowser({
+        message: "Installed Chrome required; no downloads",
         logLevel: "error",
-        onBrowserDownload: () => {
-          throw Error("Installed Chrome required; no downloads");
-        },
       });
       if (!("path" in installed)) throw Error("Installed Chrome unavailable");
       browser = await openBrowser("chrome", { browserExecutable: installed.path, logLevel: "error" });

@@ -60,12 +60,10 @@ const KEYS: Record<string, { code: string; keyCode: number; text?: string }> = {
 };
 
 export const defaultChromePath = async (): Promise<string> => {
-  const { ensureBrowser } = await import("@remotion/renderer");
-  const status = await ensureBrowser({
+  const { ensureInstalledBrowser } = await import("../installed-browser");
+  const status = await ensureInstalledBrowser({
+    message: "Installed Chromium required; run `pnpm exec remotion browser ensure` first",
     logLevel: "error",
-    onBrowserDownload: () => {
-      throw new Error("Installed Chromium required; run `pnpm exec remotion browser ensure` first");
-    },
   });
   if (!("path" in status) || typeof status.path !== "string")
     throw new CliErrorObject({

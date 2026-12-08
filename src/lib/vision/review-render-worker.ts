@@ -1,8 +1,9 @@
-import { ensureBrowser, openBrowser } from "@remotion/renderer";
+import { openBrowser } from "@remotion/renderer";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { assertPathWithin } from "../cli";
+import { ensureInstalledBrowser } from "../installed-browser";
 
 async function main() {
   const [root, job] = process.argv.slice(2);
@@ -15,11 +16,7 @@ async function main() {
     width: number;
     height: number;
   }>;
-  await ensureBrowser({
-    onBrowserDownload: () => {
-      throw new Error("Chromium missing; run pnpm exec remotion browser ensure.");
-    },
-  });
+  await ensureInstalledBrowser({ message: "Chromium missing; run pnpm exec remotion browser ensure." });
   const browser = await openBrowser("chrome", { logLevel: "error" });
   const terminate = () => {
     void browser.close({ silent: true }).finally(() => process.exit(1));

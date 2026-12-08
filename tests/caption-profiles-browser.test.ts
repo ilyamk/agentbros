@@ -7,12 +7,13 @@ import path from "node:path";
 import test from "node:test";
 import { bundle } from "@remotion/bundler";
 import { enableTailwind } from "@remotion/tailwind-v4";
-import { ensureBrowser, openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { ProjectVideoSchema } from "../src/lib/project-props";
 import { CAPTION_SAFE_ZONE } from "../src/lib/captions/readability";
 import { CaptionProfileIdSchema, type CaptionProfileId } from "../src/types/caption-style";
 import { captionBlocks } from "../src/motion/library/captions";
 import type { TimelineIR } from "../src/types/timeline";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 
 const words = ["Most", "people", "quit", "right", "before", "it", "works."];
 const timeline = (captionStyle?: Record<string, unknown>): TimelineIR =>
@@ -57,11 +58,9 @@ test(
     const checkout = process.cwd();
     const keep = process.env.CAPTION_PROFILES_OUT;
     const root = keep ?? mkdtempSync(path.join(os.tmpdir(), "caption-profiles-"));
-    const installed = await ensureBrowser({
+    const installed = await ensureInstalledBrowser({
+      message: "Installed Chromium required; no downloads",
       logLevel: "error",
-      onBrowserDownload: () => {
-        throw new Error("Installed Chromium required; no downloads");
-      },
     });
     if (!("path" in installed)) throw new Error("Installed Chromium required");
     const browser = await openBrowser("chrome", { browserExecutable: installed.path, logLevel: "error" });

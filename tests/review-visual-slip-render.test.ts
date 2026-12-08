@@ -6,11 +6,12 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { bundle } from "@remotion/bundler";
 import { enableTailwind } from "@remotion/tailwind-v4";
-import { ensureBrowser, openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
+import { openBrowser, selectComposition, renderMedia, renderStill } from "@remotion/renderer";
 import { slipProject } from "./helpers/review-visual-slip";
 import { r } from "./helpers/review-visual-split";
 import { ReviewService } from "../src/lib/review-ui/service";
 import { planProjectRender } from "../src/lib/render-plan";
+import { ensureInstalledBrowser } from "../src/lib/installed-browser";
 test(
   "actual plain video slip changes only source window and preserves protected PCM/Undo",
   { skip: process.env.RUN_VISUAL_SLIP_RENDER_TESTS !== "1", timeout: 180000 },
@@ -65,11 +66,9 @@ test(
       captionShaBefore,
     };
     try {
-      const installed = await ensureBrowser({
+      const installed = await ensureInstalledBrowser({
+        message: "Installed Chrome required; no downloads",
         logLevel: "error",
-        onBrowserDownload: () => {
-          throw Error("Installed Chrome required; no downloads");
-        },
       });
       if (!("path" in installed)) throw Error("Installed browser required");
       browser = await openBrowser("chrome", { browserExecutable: installed.path, logLevel: "error" });
