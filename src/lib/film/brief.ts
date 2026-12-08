@@ -21,6 +21,7 @@ import {
   productOnlyProofs,
   projectRubricVersion,
   reviewFile,
+  reviewRounds,
   stimulusSeed,
 } from "./studio";
 import { writeStimuli } from "./stimuli";
@@ -37,6 +38,7 @@ import {
   FIXER_AGENT,
   FORBIDDEN_FOR_ALL,
   P,
+  GUIDE_DIR,
   REFERENCE_DIR,
   RENDER,
   STEP_RULES,
@@ -46,7 +48,7 @@ import {
   type ChainStep,
 } from "./chain";
 import { appendUserWords, readUserWords } from "./spine";
-import { feedbackWhere, openFeedbackFile, readOpenFeedback } from "../feedback/store";
+import { feedbackWhere, openFeedbackFile, readOpenFeedback, userDecisions } from "../feedback/store";
 import { latestRatings, readRatings } from "../console/ratings";
 import { memoryFields } from "../pipeline/route";
 import { absentOutputs, chainFor, resolveRoute, toolLines, toolsFor, typeMenu, type ResolvedRoute } from "./routes";
@@ -145,6 +147,8 @@ function resolveStepInputs(project: FilmProject, step: ChainStep, tokens: Tokens
     existsSync(path.join(project.rootDir, fill(P("music-decision.json"), tokens) ?? ""));
   const route = routeFor(project, tokens);
   const absent = absentOutputs(route.type, route.secondary);
+  const listed = new Set<string>();
+  let guided = false;
   return inputs.flatMap((input) => {
     if (input.onlyFor && !input.onlyFor.includes(route.type)) return [];
     if (input.unlessSilence && silent) return [];
@@ -152,9 +156,19 @@ function resolveStepInputs(project: FilmProject, step: ChainStep, tokens: Tokens
     const file = fill(input.path, tokens);
     if (file === undefined) return input.optional ? [] : [inputLine(input.path, input.what)];
     if (input.optional && !existsSync(path.join(project.rootDir, file))) return [];
-    return [inputLine(file, input.what, input.optional)];
+    // A reference's blueprint can come in both as the targets' tracked input and as the guide's untracked one.
+    if (listed.has(file)) return [];
+    listed.add(file);
+    const firstGuide = input.path.startsWith(GUIDE_DIR) && !guided;
+    if (firstGuide) guided = true;
+    const what = firstGuide ? `${input.what}${guideNote(tokens)}` : input.what;
+    return [inputLine(file, what, input.optional)];
   });
 }
+
+/** Says which reference the guide inputs come from, so the choice is visible to the agent and the user. */
+const guideNote = (tokens: Tokens) =>
+  tokens["guideReferenceFrom"] === "brief" ? " (the brief's first reference: the targets were set by hand)" : "";
 
 const LIBRARY_LINE =
   '- the motion library: `pnpm library:list --query "<what>"`, then import the block from its importPath; wrap the film in FilmFinish';
@@ -468,20 +482,63 @@ function ownerBrief(project: FilmProject, step: ChainStep, state: StepState, tok
   ].join("\n");
 }
 
-/** Holds only the artefact, the brief, the references and the critic pack, so the judgement stays independent. */
+/** The section title for the user's standing decisions in a critic's and a fixer's brief. */
+export const PROTECTED_TITLE = "The user's decisions (protected)";
+/** The tag a critic's action carries when it touches a protected element, so a fixer or orchestrator can find it. */
+export const PROTECTED_TAG = "(protected fb-NNN iN: execution only)";
+
+/**
+ * The user's feedback, as fixed decisions (keep this, add this, remove this): their words and where they pointed,
+ * never routing, status or watched paths. A critic judges how a protected element is executed, never whether it stays;
+ * a fixer sends an action that would undo one to the user.
+ */
+function protectedDecisionLines(project: FilmProject, role: "critic" | "fixer"): string[] {
+  const decisions = userDecisions(project.projectDir);
+  if (!decisions.length) return [];
+  return [
+    "The user asked for these in their own words, after watching an earlier render. Each is a fixed decision about the film: what they asked to keep, add or remove stays as they asked.",
+    "",
+    ...decisions.map(
+      (item) =>
+        `- ${item.feedbackId} ${item.itemId} (${item.aspect}, ${item.severity}${feedbackWhere(item)}): "${item.quote}"`,
+    ),
+    "",
+    "Times and frames are on the render the user watched, which may be an earlier cut: find the element by what is on screen and heard, not by the timecode alone. Where two decisions conflict, the later feedback id stands.",
+    ...(role === "critic"
+      ? [
+          `Never propose an action that removes, reverses or replaces a protected element, and never score it down for being there. You may still judge how it is executed (timing, legibility, motion, sound) and propose how to execute it better: such an action ends with ${PROTECTED_TAG}, naming the ids.`,
+        ]
+      : [
+          "Do not carry out an action that would remove, reverse or replace a protected element, even if it is ranked first: mark it `not attempted — conflicts with fb-NNN iN` and put it under `for the user`.",
+        ]),
+  ];
+}
+
+/** Holds only the artefact, the brief, the references, the critic pack and the user's protected decisions, so the judgement stays independent of how the film was made. */
 function criticBrief(project: FilmProject, step: ChainStep, state: StepState, tokens: Tokens): string {
   const critic = step.critic!;
   const round = state.critic!.round;
   const roundTokens: Tokens = { ...tokens, round: String(round) };
   const target = fill(critic.target, tokens)!;
   const packDir = fill(CRITIC_PACK_DIR, roundTokens)!;
-  const referenceDir = tokens["referenceId"] ? fill(REFERENCE_DIR, tokens) : undefined;
+  const referenceDir = tokens["referenceId"]
+    ? fill(REFERENCE_DIR, tokens)
+    : tokens["guideReference"]
+      ? fill(GUIDE_DIR, tokens)
+      : undefined;
   const output = `${tokens["dir"]}/pipeline/critique/${critic.prefix}${round}.json`;
   const inputs = [
     inputLine(target, "what you judge"),
     inputLine(fill(BRIEF, tokens)!, "the brief, as the user approved it"),
     inputLine(fill(TARGETS, tokens)!, "the targets; advisory when the brief's profile is promo", true),
-    ...(referenceDir ? [inputLine(referenceDir, "the reference film's measured and judged layers")] : []),
+    ...(referenceDir
+      ? [
+          inputLine(
+            referenceDir,
+            `the reference film's measured and judged layers; open its frames in visuals/ (contact-sheet-*.jpg) and judge the work beside them${guideNote(tokens)}`,
+          ),
+        ]
+      : []),
     ...(critic.pack
       ? [
           inputLine(
@@ -520,6 +577,7 @@ function criticBrief(project: FilmProject, step: ChainStep, state: StepState, to
       "Judge what is on screen and what is heard, against the brief and the reference. Open the frames: a score without frames you looked at does not count.",
     ]),
     ...section("Inputs, and nothing else", inputs),
+    ...section(PROTECTED_TITLE, protectedDecisionLines(project, "critic")),
     ...section("Commands, in order", commandLines(pack, packTokens)),
     ...section(
       `Look hardest at, for a ${routeFor(project, tokens).type} film`,
@@ -696,6 +754,7 @@ function fixerBrief(project: FilmProject, step: ChainStep, state: StepState, tok
     ...section("Goal", ["Do what the findings below say, as written, then render and measure again."]),
     ...section("Inputs", [...resolveStepInputs(project, step, stepTokens, step.fixerInputs), ...userFeedback.input]),
     ...section("The user's feedback on the film (fix it in this round, where they pointed)", userFeedback.lines),
+    ...section(PROTECTED_TITLE, protectedDecisionLines(project, "fixer")),
     ...section("Rules, read before you start", ruleLines(project, tokens, "fixer")),
     ...section(routeLines(project, tokens, "build").title, routeLines(project, tokens, "build").lines),
     ...section(
@@ -886,10 +945,25 @@ export function buildBrief(
     throw new ChainRefusal(`Step ${stepId} is ${state.status}: ${state.reasons.join(" ")}`);
   if (state.status === "stale" && state.openUpstream.length)
     throw new ChainRefusal(`Step ${stepId} must wait: ${state.reasons.join(" ")}`);
-  // A stale pool's first lane brief opens the new round (studio.ts); the other lanes then see it as due.
-  if (step.fanOut && role === "owner" && state.status === "stale")
+  // A stale pool's first lane brief opens the new round (studio.ts); the other lanes then see it as due. So does a lane
+  // brief whose round is already reviewed, whatever the step's status (failing on a changed input, say): otherwise the
+  // authors rewrite a judged round and the pool refuses their files as already passed.
+  const reviewed =
+    step.fanOut !== undefined &&
+    reviewRounds(project.projectDir, step.fanOut.kind).some(
+      (entry) => entry.round === authorRound(project.projectDir, step.fanOut!.kind),
+    );
+  if (step.fanOut && role === "owner" && (state.status === "stale" || reviewed))
     try {
-      openPoolRound(project.projectDir, step.fanOut.kind, state.reasons);
+      openPoolRound(
+        project.projectDir,
+        step.fanOut.kind,
+        state.status === "stale"
+          ? state.reasons
+          : [
+              `The lanes were briefed again after round ${authorRound(project.projectDir, step.fanOut.kind)} was reviewed.`,
+            ],
+      );
     } catch (error) {
       if (error instanceof StudioRefusal) throw new ChainRefusal(error.message);
       throw error;

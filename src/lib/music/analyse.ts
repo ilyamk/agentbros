@@ -4,6 +4,7 @@ import path from "node:path";
 import { readAudioMap } from "../audio-map/analyse";
 import { emitProgress } from "../cli";
 import { fitFromAudioMap } from "./fit";
+import { measureAudioQuality } from "./quality";
 import type { MusicHttp } from "./http";
 import { downloadPreview } from "./shortlist";
 import type { MusicBrief, MusicHit } from "./types";
@@ -97,7 +98,15 @@ export async function analyseHits(
           wholeTrack: wholeTrack && hit.provider !== "jamendo",
           trackLengthSec: Math.max(hit.durationSec ?? 0, lengthSec ?? 0) || map.source.durationSec,
         });
-        results.set(hit.id, { ...hit, previewPath, audioMapPath: mapRelative, fit });
+        // The production gates read the file the user would hear; rankHit turns this into a verdict.
+        const measured = hit.quality?.measured ?? measureAudioQuality(absolute, ANALYSE_SECONDS);
+        results.set(hit.id, {
+          ...hit,
+          previewPath,
+          audioMapPath: mapRelative,
+          fit,
+          ...(measured ? { quality: { verdict: "pass", penalty: 0, issues: [], measured } } : {}),
+        });
       } catch (error) {
         failures.push({ id: hit.id, reason: error instanceof Error ? error.message : String(error) });
       }

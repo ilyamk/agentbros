@@ -446,17 +446,27 @@ export const routeOf = (type: FilmType): FilmTypeRoute => FILM_ROUTES[type];
 export const chainFor = (type: FilmType): ChainStep[] =>
   FILM_CHAIN.filter((step) => !step.onlyFor || step.onlyFor.includes(type));
 
-/** Whether a step runs for this type (and its hybrid partner). */
-export function stepEnabled(stepId: string, type: FilmType, secondary?: FilmType): boolean {
+/** Types whose voice is never a narrator's: the presenter's own, or the copied film's. */
+const NO_NARRATOR: readonly FilmType[] = ["talking-head", "replica"];
+
+/**
+ * Whether a step runs for this type (and its hybrid partner). `voiced`: the script has a voiceover, which switches
+ * narration on for a type without a narrator of its own (motion graphics, footage), never for talking-head or replica.
+ */
+export function stepEnabled(stepId: string, type: FilmType, secondary?: FilmType, voiced = false): boolean {
   const onlyFor = FILM_CHAIN.find((step) => step.id === stepId)?.onlyFor;
   if (onlyFor && !onlyFor.includes(type)) return false;
   const routes = [routeOf(type), ...(secondary ? [routeOf(secondary)] : [])];
   if (stepId === "material") return routes.some((route) => route.material !== undefined);
-  if (stepId === "narration") return routes.some((route) => route.narration !== undefined);
+  if (stepId === "narration")
+    return (
+      routes.some((route) => route.narration !== undefined) ||
+      (voiced && ![type, secondary].some((kind) => kind !== undefined && NO_NARRATOR.includes(kind)))
+    );
   return !routes[0]!.off.includes(stepId);
 }
 
-export function toolsFor(stepId: string, type: FilmType, secondary?: FilmType): RouteTool[] {
+export function toolsFor(stepId: string, type: FilmType, secondary?: FilmType, voiced = false): RouteTool[] {
   const visualisationTools: RouteTool[] = ["motion", "animatic", "build", "qa"].includes(stepId)
     ? ["viz:list", "viz:prepare", "viz:preview", "viz:render", "viz:mount", "viz:check"].map((id) => ({
         kind: "command",
@@ -470,6 +480,7 @@ export function toolsFor(stepId: string, type: FilmType, secondary?: FilmType): 
     ...referenceTools,
     ...(routeOf(type).tools[stepId] ?? []),
     ...(secondary ? (routeOf(secondary).tools[stepId] ?? []) : []),
+    ...(stepId === "narration" && voiced ? NARRATION_TOOLS : []),
   ];
   return tools.filter(
     (tool, index) => tools.findIndex((other) => other.kind === tool.kind && other.id === tool.id) === index,
@@ -477,30 +488,30 @@ export function toolsFor(stepId: string, type: FilmType, secondary?: FilmType): 
 }
 
 /** Paths only a disabled step produces: a consumer reads them as optional. */
-export function absentOutputs(type: FilmType, secondary?: FilmType): Set<string> {
-  const enabled = FILM_CHAIN.filter((step) => stepEnabled(step.id, type, secondary));
+export function absentOutputs(type: FilmType, secondary?: FilmType, voiced = false): Set<string> {
+  const enabled = FILM_CHAIN.filter((step) => stepEnabled(step.id, type, secondary, voiced));
   const made = new Set(enabled.flatMap((step) => step.outputs.map((output) => output.path)));
   return new Set(
-    FILM_CHAIN.filter((step) => !stepEnabled(step.id, type, secondary))
+    FILM_CHAIN.filter((step) => !stepEnabled(step.id, type, secondary, voiced))
       .flatMap((step) => step.outputs.map((output) => output.path))
       .filter((file) => !made.has(file)),
   );
 }
 
-export function resolveRoute(type: FilmType | undefined, secondary?: FilmType): ResolvedRoute {
+export function resolveRoute(type: FilmType | undefined, secondary?: FilmType, voiced = false): ResolvedRoute {
   const chosen = type ?? DEFAULT_FILM_TYPE;
   const partner =
     secondary && secondary !== chosen && !STANDALONE_TYPES.includes(chosen) && !STANDALONE_TYPES.includes(secondary)
       ? secondary
       : undefined;
   const route = routeOf(chosen);
-  const absent = absentOutputs(chosen, partner);
+  const absent = absentOutputs(chosen, partner, voiced);
   const materials = [route.material, partner ? routeOf(partner).material : undefined].filter(
     (line): line is string => line !== undefined,
   );
   const chain = chainFor(chosen);
   const steps = chain
-    .filter((step) => stepEnabled(step.id, chosen, partner))
+    .filter((step) => stepEnabled(step.id, chosen, partner, voiced))
     .map((step) => ({
       id: step.id,
       title: step.title,
@@ -520,7 +531,7 @@ export function resolveRoute(type: FilmType | undefined, secondary?: FilmType): 
         optional: Boolean(output.optional),
       })),
       rules: STEP_RULES[step.id] ?? [],
-      tools: toolsFor(step.id, chosen, partner),
+      tools: toolsFor(step.id, chosen, partner, voiced),
     }));
   return {
     type: chosen,
@@ -532,7 +543,7 @@ export function resolveRoute(type: FilmType | undefined, secondary?: FilmType): 
     qa: [...route.qa, ...(partner ? routeOf(partner).qa : [])],
     ...(route.workflow ? { workflow: route.workflow } : {}),
     steps,
-    skipped: chain.filter((step) => !stepEnabled(step.id, chosen, partner)).map((step) => step.id),
+    skipped: chain.filter((step) => !stepEnabled(step.id, chosen, partner, voiced)).map((step) => step.id),
   };
 }
 
@@ -629,7 +640,7 @@ export function routesMarkdown(): string {
       return `| [\`${type}\`](film-types/${type}.md) | ${route.line} | ${route.material ?? "none: library, code and 3D"} | ${resolved.skipped.join(", ") || "none"} |`;
     }),
     "",
-    "A hybrid sets `secondaryFilmType`: its material switches the material step on and its tools join the primary type's. A brief with no type is routed as `motion-graphics`, and `film:next` says so.",
+    "A hybrid sets `secondaryFilmType`: its material switches the material step on and its tools join the primary type's. A brief with no type is routed as `motion-graphics`, and `film:next` says so. A script with a voiceover switches narration on for any type but talking-head and replica.",
     "",
   ];
   const sample = resolveRoute("ui-demo");

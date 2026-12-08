@@ -21,6 +21,7 @@ import {
   motionCheckSensor,
   judgeTournament,
   measureShot,
+  chooseReference,
   nearestTechnique,
   noteTournamentDecision,
   packetDir,
@@ -249,15 +250,24 @@ void runScript(async () => {
   const seed = tournamentSeed(projectId, args.shot, measured);
   const labels = assignLabels(seed, measured);
   const durationSec = shot.durationFrames / plan.fps;
-  const reference = nearestTechnique(corpus, shot.function, durationSec);
-  let referenceMedia: string | undefined;
-  if (reference) {
-    try {
-      referenceMedia = resolveVersusMedia(path.join(args.library!, reference.refId)).media;
-    } catch (error) {
-      emitProgress(`No reference strip: ${error instanceof Error ? error.message : String(error)}`);
-    }
-  }
+  // The strips sit against the nearest technique whose film is on this machine, so the packets' reference row exists.
+  const mediaOf = new Map<string, string | undefined>();
+  const localMedia = (refId: string) => {
+    if (!mediaOf.has(refId))
+      try {
+        mediaOf.set(refId, relative(resolveVersusMedia(path.join(args.library!, refId)).media));
+      } catch {
+        mediaOf.set(refId, undefined);
+      }
+    return mediaOf.get(refId);
+  };
+  const reference = chooseReference(corpus, shot.function, durationSec, localMedia);
+  const referenceMedia = reference?.media;
+  if (reference?.missingMedia) emitProgress(reference.missingMedia);
+  else if (reference && reference.refId !== nearestTechnique(corpus, shot.function, durationSec)?.refId)
+    emitProgress(
+      `The nearest reference has no film on this machine; the strips sit against ${reference.refId}/${reference.techniqueId}.`,
+    );
   for (const [index, variant] of measured.entries()) {
     const render = path.join(out, `variant-${labels[index]}.mp4`);
     renameSync(variant.temp, render);
@@ -281,8 +291,8 @@ void runScript(async () => {
     variants: measured.map(({ temp: _temp, ...variant }) => variant),
     ...(corpus ? { corpus } : {}),
     packetDir: relative(out),
+    referenceMedia: localMedia,
   });
-  if (prepared.reference && referenceMedia) prepared.reference.media = relative(referenceMedia);
   writeJsonAtomic(record, prepared);
   const packets = writePackets(prepared, ".");
   for (const variant of prepared.variants)
@@ -297,6 +307,10 @@ void runScript(async () => {
     record: path.resolve(record),
     packets,
     survivors: prepared.variants.filter((variant) => !variant.failed).map((variant) => variant.label),
+    // Whether the packets carry a reference row, and what restores one when they do not.
+    referenceRow: Boolean(referenceMedia),
+    ...(reference ? { reference: `${reference.refId}/${reference.techniqueId}` } : {}),
+    ...(reference?.missingMedia ? { missingMedia: reference.missingMedia } : {}),
     ...(prepared.decision ? { decision: prepared.decision } : {}),
     ...(prepared.undecided ? { undecided: prepared.undecided } : {}),
   };

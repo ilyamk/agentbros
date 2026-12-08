@@ -15,12 +15,15 @@ import { userWordsProblem } from "../cli/user-words";
 import { autonomousPolicy, musicRecordCommand, policyBasis, POLICY_ANSWER_PREFIX } from "./autonomy";
 import { currentPolicy } from "../autonomy/policy";
 import { ledgerLines, readDecisions, revokedDecisionIds } from "./decisions";
-import { guardCheck, raiseCommand, stopping, type CrossedLimit, type GuardCheck } from "./guard";
+import { guardCheck, paidInFlight, raiseCommand, stopping, type CrossedLimit, type GuardCheck } from "./guard";
+import { COMMAND_REGISTRY } from "../cli/commands";
+import { aliasesIn } from "../step-lease/lease";
 import { bestFilmVersion, critiqueTotal } from "./versions";
 import { repeatedAspects, revisionSince, settleOpenFeedback } from "../feedback/store";
 import { SAFE_ZONE_PROFILES } from "../sensors/text-checks";
 import { UNSCORED_PLAN_DIMENSIONS } from "./plan-check";
 import { heroTournamentProblems } from "./tournament";
+import { scriptTimeProblems, truthTimeProblems } from "./time-claims";
 import { selectionProblems } from "../audio/sfx-selection-check";
 import { SfxSelectionSchema } from "../../types/sfx-selection";
 import { formatFinding, lintProjectCode } from "../verification/lint";
@@ -58,6 +61,7 @@ import { StrategySchema } from "../../types/studio";
 import { ConceptBoardsSchema, CreativePoolSchema } from "../../types/studio";
 import {
   conceptFromReviewProblems,
+  isUserIdea,
   judgedRecord,
   laneStates,
   latestReviewPath,
@@ -113,7 +117,10 @@ import {
   type ChainCommand,
   type ChainStep,
   type DoneCheckId,
+  VARIANT_FILE,
 } from "./chain";
+import { SCRIPT_VARIANTS } from "../../types/studio";
+import { checkLinePictures, typedPicture, type PicturedLine } from "./line-picture";
 import { REFERENCES_FILE, referencesReadyFailures } from "../references/plan";
 import type { FileMemo } from "../file-memo";
 
@@ -260,6 +267,26 @@ function candidateFile(project: FilmProject, tokens: Tokens, decision: MusicDeci
   return existsSync(abs(project, inProject)) ? inProject : file;
 }
 
+/**
+ * The reference makers and critics study: the one the targets were measured from, else the first of the brief's
+ * references that the library holds. Manual targets carry no referenceId, and without this no brief ever named the
+ * reference the user gave.
+ */
+export function guideReference(
+  project: FilmProject,
+  tokens: Tokens,
+): { id: string; from: "targets" | "brief" } | undefined {
+  const inLibrary = (id: string) => existsSync(path.join(project.libraryRoot, id));
+  const measured = tokens["referenceId"];
+  if (measured && inLibrary(measured)) return { id: measured, from: "targets" };
+  const brief = readJson(abs(project, fill(BRIEF, tokens)!));
+  const listed = isRecord(brief) && Array.isArray(brief["references"]) ? brief["references"] : [];
+  const id = listed.find(
+    (entry): entry is string => typeof entry === "string" && /^[\w.-]+$/.test(entry) && inLibrary(entry),
+  );
+  return id ? { id, from: "brief" } : undefined;
+}
+
 export function baseTokens(project: FilmProject): Tokens {
   const tokens: Tokens = {
     id: project.id,
@@ -268,6 +295,11 @@ export function baseTokens(project: FilmProject): Tokens {
   };
   const targets = readJson(abs(project, fill(TARGETS, tokens)!));
   if (isRecord(targets) && typeof targets["referenceId"] === "string") tokens["referenceId"] = targets["referenceId"];
+  const guide = guideReference(project, tokens);
+  if (guide) {
+    tokens["guideReference"] = guide.id;
+    tokens["guideReferenceFrom"] = guide.from;
+  }
   const rights = parsed(project, tokens, RIGHTS, ReplicaRightsSchema);
   if (rights) {
     tokens["rightsStatus"] = rights.status;
@@ -321,7 +353,35 @@ type CheckContext = {
   advisories?: string[];
   /** The step being checked, and whether film:done has sealed it. */ step?: string;
   sealed?: boolean;
+  /** Sealed, and its outputs are still the ones film:done recorded. */
+  sealedAsIs?: boolean;
 };
+
+/** A newer check on work sealed before it existed: advisories, not failures, so an approved step does not reopen. */
+function grandfathered(context: CheckContext, failures: string[], why: string): string[] {
+  if (!failures.length || !context.sealedAsIs) return failures;
+  context.advisories?.push(...failures.map((text) => `advisory (${why}): ${text}`));
+  return [];
+}
+
+type ScriptLike = { beats?: { id?: unknown; text?: unknown; onScreen?: { text?: unknown }[]; picture?: unknown }[] };
+
+/** The lines of a script: a beat's spoken text and its read on-screen copy. */
+function scriptLines(script: ScriptLike | undefined): PicturedLine[] {
+  return (script?.beats ?? []).map((beat) => ({
+    id: String(beat.id ?? "?"),
+    text: [String(beat.text ?? ""), ...(beat.onScreen ?? []).map((line) => String(line.text ?? ""))].join(" "),
+    picture: beat.picture,
+  }));
+}
+
+/** Every line has a typed picture, enough of them are shown, and no long run is left to mood (line-picture.ts). */
+function linePictureProblems(script: ScriptLike | undefined, label: string): string[] {
+  return checkLinePictures(scriptLines(script), { label: "beat" }).problems.map((problem) => `${label}: ${problem}`);
+}
+
+/** Sources a material item has to supply: everything but type and code-built graphics. */
+const SOURCED_PICTURES = new Set(["product-ui", "third-party-ui", "archival-news", "stock", "staged", "generated"]);
 
 /** plan:check dimensions and film:measure legs that compare with the reference's numbers. Advisory in the promo profile. */
 export const REFERENCE_PLAN_DIMENSIONS = ["shot-length", "shot-count", "shot-variety"] as const;
@@ -342,6 +402,12 @@ export function filmTypes(project: FilmProject, tokens: Tokens): { type?: FilmTy
   const type = filmTypeOf(brief?.["filmType"]);
   const secondary = filmTypeOf(brief?.["secondaryFilmType"]);
   return { ...(type ? { type } : {}), ...(secondary ? { secondary } : {}) };
+}
+
+/** Whether the script, as it stands, has a voiceover: switches narration on for a type without a narrator. */
+export function scriptVoiced(project: FilmProject, tokens: Tokens): boolean {
+  const script = raw({ project, tokens, silence: false }, SCRIPT) as { voiceoverEnabled?: unknown } | undefined;
+  return script?.voiceoverEnabled === true;
 }
 
 export const isPromo = (project: FilmProject, tokens: Tokens) =>
@@ -486,6 +552,24 @@ export const DONE_CHECKS: Record<DoneCheckId, (context: CheckContext) => string[
       ...(truth.claims.some((claim) => claim.status === "working") ? [] : ["no claim is marked working"]),
     ];
   },
+  "time-claims-measured": (context) => {
+    // Each step judges its own artefact: the truth step its claims, the script step its words against those claims.
+    const truth = raw(context, TRUTH);
+    const problems =
+      context.step === "script"
+        ? (() => {
+            const script = raw(context, SCRIPT);
+            return script ? scriptTimeProblems(script, truth) : [];
+          })()
+        : truthTimeProblems(truth);
+    // The check arrived after some films sealed these steps: a step sealed as it stands is told, not reopened with its
+    // downstream; once its file is edited, the check fails until the claim is right.
+    if (context.sealedAsIs && problems.length) {
+      context.advisories?.push(...problems.map((text) => `advisory (sealed before time claims were checked): ${text}`));
+      return [];
+    }
+    return problems;
+  },
   "reference-usable": (context) => {
     const targets = raw(context, TARGETS) as FilmTargets;
     if (targets.source === "manual") return targets.reason?.trim() ? [] : ["manual targets need a reason"];
@@ -524,14 +608,44 @@ export const DONE_CHECKS: Record<DoneCheckId, (context: CheckContext) => string[
   },
   "teams-ready": (context) => lanesNotReady(context.project.projectDir, "ideas"),
   "variants-ready": (context) => lanesNotReady(context.project.projectDir, "scripts"),
+  "lines-pictured": (context) => {
+    const files =
+      context.step === "script-variants"
+        ? SCRIPT_VARIANTS.map((variant) => fill(VARIANT_FILE, { ...context.tokens, lane: variant })!).filter((file) =>
+            isFile(abs(context.project, file)),
+          )
+        : [fill(SCRIPT, context.tokens)!];
+    const failures = files.flatMap((file) => {
+      const content = raw(context, file) as { script?: ScriptLike } & ScriptLike;
+      return linePictureProblems(content?.script ?? content, path.basename(file));
+    });
+    return grandfathered(context, failures, "written before the line-picture contract");
+  },
+  "material-covers-lines": (context) => {
+    const material = raw(context, MATERIAL) as { items: { id: string; shots: string[] }[] };
+    const script = raw(context, SCRIPT) as ScriptLike | undefined;
+    const served = new Set(material.items.flatMap((item) => item.shots));
+    const failures = (script?.beats ?? []).flatMap((beat) => {
+      const picture = typedPicture(beat.picture);
+      if (!picture || !picture.source.some((source) => SOURCED_PICTURES.has(source))) return [];
+      const id = String(beat.id);
+      return served.has(id)
+        ? []
+        : [
+            `beat ${id} shows "${picture.shows}" from ${picture.source.join(", ")}, but no material item lists it in shots: find material for what the beat shows, not for a type of person`,
+          ];
+    });
+    return grandfathered(context, failures, "sourced before the line-picture contract");
+  },
   "idea-pool-current": (context) => poolProblems(context.project.projectDir, "ideas"),
   "script-pool-current": (context) => poolProblems(context.project.projectDir, "scripts"),
   "concept-from-review": (context) => conceptFromReviewProblems(context.project.projectDir),
   "boards-rendered": (context) => {
     const boards = ConceptBoardsSchema.parse(raw(context, BOARDS));
-    const concept = raw(context, CONCEPT) as { candidates: { id: string }[] };
+    const concept = raw(context, CONCEPT) as { candidates: { id: string; origin?: { by?: string } }[] };
     const failures: string[] = [];
-    const ids = concept.candidates.map((candidate) => candidate.id);
+    // A user-adopted idea is shown by its own evidence (a test cut), not by boards.
+    const ids = concept.candidates.filter((candidate) => !isUserIdea(candidate)).map((candidate) => candidate.id);
     for (const id of ids) {
       const board = boards.candidates.find((candidate) => candidate.id === id);
       if (!board) {
@@ -1046,6 +1160,15 @@ function approvedBy(project: FilmProject, stepId: string, outputs: Record<string
   };
 }
 
+/**
+ * What a gate's approval binds: the step's outputs, or, for a self-sealing critic step with no outputs of its own
+ * (critic), its inputs: the exact film and measurement the critic judged. An approval bound to `{}` matches nothing.
+ */
+export const gateArtefacts = (
+  step: Pick<ChainStep, "selfSealing" | "critic">,
+  state: Pick<StepState, "inputs" | "outputs">,
+): Record<string, string> => (step.selfSealing && step.critic ? state.inputs : state.outputs);
+
 const proxyNote = (approval: ApprovedBy) =>
   approval.by === "proxy"
     ? `Passed by a benchmark proxy, not by the user${approval.reason ? `: ${approval.reason}` : ""}.`
@@ -1221,7 +1344,24 @@ function evaluateReview(
   return { gate: { ...base, action: "fix", why: outcome.why } };
 }
 
-type Routing = { type: FilmType; secondary?: FilmType; absent: Set<string> };
+/**
+ * Files that moved from one step's receipt to another's: an older receipt that still hashes one is read without it
+ * when the step no longer declares it (sound-cues.json moved from build to sound on 2026-11-27). Nothing else is dropped.
+ */
+const MOVED_FILES = [SOUND_CUES] as const;
+
+function declaredOnly(step: ChainStep, tokens: Tokens, receipt: Receipt): Receipt {
+  const moved = MOVED_FILES.flatMap((template) => {
+    const file = fill(template, tokens);
+    return file && ![...step.inputs, ...step.outputs].some((item) => item.path === template) ? [file] : [];
+  });
+  if (!moved.length) return receipt;
+  const keep = (hashes: Record<string, string>) =>
+    Object.fromEntries(Object.entries(hashes).filter(([file]) => !moved.includes(file)));
+  return { ...receipt, inputs: keep(receipt.inputs), outputs: keep(receipt.outputs) };
+}
+
+type Routing = { type: FilmType; secondary?: FilmType; voiced: boolean; absent: Set<string> };
 
 function evaluate(
   project: FilmProject,
@@ -1241,7 +1381,7 @@ function evaluate(
     openUpstream: [],
   };
   if (step.skipWhenSilence && silence) return { ...base, status: "skipped", reasons: ["The user chose silence."] };
-  if (!stepEnabled(step.id, routing.type, routing.secondary))
+  if (!stepEnabled(step.id, routing.type, routing.secondary, routing.voiced))
     return { ...base, status: "skipped", reasons: [`Not in the ${routing.type} route.`] };
   const skip = step.skippable ? readSkip(project, step.id) : undefined;
   if (skip) return { ...base, status: "skipped", reasons: [`Skipped: ${skip.reason}`] };
@@ -1280,6 +1420,16 @@ function evaluate(
     if (step.critic) {
       const { gate, invalid } = evaluateCritic(project, step, tokens);
       if (invalid) return { ...base, status: "invalid", reasons: [invalid] };
+      // The user's go-on past the critic counts only at the critic's ask, and only for the film and measurement judged.
+      const goOn = gate?.action === "ask" ? approvedBy(project, step.id, gateArtefacts(step, base)) : undefined;
+      if (goOn)
+        return {
+          ...base,
+          status: "done",
+          critic: gate,
+          reasons: [proxyNote(goOn) ?? "The user decided to go on with this exact film, past the critic."],
+          ...(goOn.by !== "user" ? { proxied: true } : {}),
+        };
       return gate?.action === "closed"
         ? { ...base, status: "done", critic: gate, reasons: [gate.why] }
         : { ...base, status: "awaiting-gate", critic: gate!, reasons: [gate!.why] };
@@ -1334,14 +1484,14 @@ function evaluate(
     }
   }
 
-  const receipt = readReceipt(project, step.id);
-  if (!present.length && !receipt)
+  const sealed = readReceipt(project, step.id);
+  if (!present.length && !sealed)
     return {
       ...base,
       status: blocked ? "blocked" : "ready",
       reasons: blocked ? blockedReasons : ["Nothing has been produced yet."],
     };
-  if (receipt && base.openUpstream.length)
+  if (sealed && base.openUpstream.length)
     return {
       ...base,
       status: "stale",
@@ -1369,14 +1519,17 @@ function evaluate(
     promo: isPromo(project, tokens),
     advisories: [],
     step: step.id,
-    sealed: Boolean(receipt),
+    sealed: Boolean(sealed),
+    sealedAsIs: Boolean(sealed) && sameHashes(sealed!.outputs, base.outputs),
   };
   const failures = step.done.checks.flatMap((check) => DONE_CHECKS[check](context));
   if (context.advisories!.length) base.advisories = context.advisories;
   if (failures.length) return { ...base, status: "failing", reasons: failures };
 
-  if (!receipt)
-    return { ...base, status: "unsealed", reasons: ["Outputs are valid; film:done has not recorded them."] };
+  if (!sealed) return { ...base, status: "unsealed", reasons: ["Outputs are valid; film:done has not recorded them."] };
+  // A receipt written before a file left this step's declared inputs or outputs (sound-cues.json moved from build to
+  // sound) is read without that file: it is no longer this step's to bind, and its new owner seals it.
+  const receipt = declaredOnly(step, tokens, sealed);
   const inputsSame = sameHashes(receipt.inputs, base.inputs);
   const outputsSame = sameHashes(receipt.outputs, base.outputs);
   if (!outputsSame)
@@ -1438,6 +1591,8 @@ export type ChainState = {
   current?: StepState;
   filmType: FilmType;
   secondaryFilmType?: FilmType;
+  /** The script has a voiceover: narration runs even where the type has no narrator. */
+  voiced: boolean;
   typeDefaulted: boolean;
 };
 
@@ -1447,11 +1602,13 @@ export function deriveChain(project: FilmProject): ChainState {
   const tokens = baseTokens(project);
   const prior = new Map<string, StepState>();
   const { type, secondary } = filmTypes(project, tokens);
-  const route = resolveRoute(type, secondary);
+  const voiced = scriptVoiced(project, tokens);
+  const route = resolveRoute(type, secondary, voiced);
   const routing: Routing = {
     type: route.type,
     ...(route.secondary ? { secondary: route.secondary } : {}),
-    absent: absentOutputs(route.type, route.secondary),
+    voiced,
+    absent: absentOutputs(route.type, route.secondary, voiced),
   };
   for (const step of FILM_CHAIN) prior.set(step.id, evaluate(project, step, tokens, prior, routing));
   const steps = chainFor(route.type).map((step) => prior.get(step.id)!);
@@ -1462,6 +1619,7 @@ export function deriveChain(project: FilmProject): ChainState {
     ...(current ? { current } : {}),
     filmType: route.type,
     ...(route.secondary ? { secondaryFilmType: route.secondary } : {}),
+    voiced,
     typeDefaulted: route.defaulted,
   };
 }
@@ -1587,11 +1745,7 @@ export function nextAction(project: FilmProject): NextAction {
  * best kept version, what is unresolved and the spend, with the command that raises the limit on the user's words.
  * Round limits stop only a dispatch; re-entries, active hours and spend stop everything. Silent while nothing is crossed.
  */
-export function guardStop(
-  project: FilmProject,
-  decided: Pick<NextAction, "action" | "step">,
-  check?: GuardCheck,
-): NextAction | undefined {
+export function guardStop(project: FilmProject, decided: NextAction, check?: GuardCheck): NextAction | undefined {
   let guard: GuardCheck;
   try {
     guard = check ?? guardCheck(project.projectDir);
@@ -1604,6 +1758,8 @@ export function guardStop(
   }
   const crossed = stopping(guard, decided.action);
   if (!crossed.length) return undefined;
+  const finishing = finishingPastHours(project, decided, crossed);
+  if (finishing) return { ...decided, advisories: [...(decided.advisories ?? []), finishing] };
   const best = bestFilmVersion(project);
   const measure = parsed(project, baseTokens(project), MEASURE, ARTEFACT_SCHEMAS["film-measure"]);
   const failingLegs =
@@ -1652,12 +1808,42 @@ export function guardStop(
   };
 }
 
+/** Steps that only render and measure a film already built and mixed. */
+const FINISHING_STEPS: readonly string[] = ["measure", "replica-compare"];
+
+/**
+ * The one exception to the active-hours limit: rendering and measuring a film that is already built and mixed, when
+ * nothing paid runs. It holds only when active hours is the sole limit that stops, the action runs (never a
+ * dispatch: a fixer or a critic after it still stops), the step is measure or replica-compare with every upstream
+ * step closed, every command is registered with no spend, and no paid job is reserved or in flight. Returns the
+ * note for the user, or undefined when the stop stands.
+ */
+export function finishingPastHours(
+  project: FilmProject,
+  decided: Pick<NextAction, "action" | "step" | "commands">,
+  crossed: readonly CrossedLimit[],
+): string | undefined {
+  if (!crossed.length || crossed.some((limit) => limit.name !== "maxActiveHours")) return undefined;
+  if (decided.action !== "run" || !decided.step || !FINISHING_STEPS.includes(decided.step)) return undefined;
+  const aliases = (decided.commands ?? []).flatMap(aliasesIn);
+  if (!aliases.length) return undefined;
+  const free = aliases.every((alias) => {
+    const entries = COMMAND_REGISTRY.filter((entry) => entry.alias === alias);
+    return entries.length > 0 && entries.every((entry) => entry.paid === "none");
+  });
+  if (!free || paidInFlight(project.projectDir)) return undefined;
+  const state = deriveChain(project).steps.find((item) => item.id === decided.step);
+  if (!state || state.openUpstream.length || state.missingInputs.length) return undefined;
+  const hours = crossed[0]!;
+  return `The active-hours limit is reached (${hours.used}/${hours.max}), but this step only renders and measures the film already built and mixed, with nothing paid, so it finishes; the next dispatch stops and the user decides (${raiseCommand(project.id, hours)}).`;
+}
+
 /** Steps whose question is a pick among options rather than a yes or no on one artefact. */
 const CHOICE_STEPS = new Set(["concept", "music"]);
 
 /** decideAction tags what the user's answer would be: a choice (a pick, or how to go on past a critic or fixer), a verdict, or the delivery once the chain is closed. */
 function decideAction(project: FilmProject): NextAction & { captureMoment?: CaptureMoment } {
-  const { tokens, current, steps, filmType, secondaryFilmType, typeDefaulted } = deriveChain(project);
+  const { tokens, current, steps, filmType, secondaryFilmType, voiced, typeDefaulted } = deriveChain(project);
   const advisories = [
     ...(typeDefaulted
       ? [`intake: brief.filmType is not set, so the film is routed as ${filmType}. Ask the user for the type.`]
@@ -1683,7 +1869,7 @@ function decideAction(project: FilmProject): NextAction & { captureMoment?: Capt
   const why = current.reasons.join(" ");
   const policy = autonomousPolicy(project.projectDir);
   const forbiddenShared = policy ? FORBIDDEN_UNDER_POLICY : FORBIDDEN_FOR_ALL;
-  const tools = toolLines(toolsFor(step.id, filmType, secondaryFilmType));
+  const tools = toolLines(toolsFor(step.id, filmType, secondaryFilmType, voiced));
   const shared = {
     ...noted,
     step: step.id,
@@ -2092,9 +2278,10 @@ export function approveStep(
   const notWords = proxy ? undefined : userWordsProblem(answer, { hints: approvalHints(step) });
   if (notWords) throw new ChainRefusal(`An approval needs the user's own words, verbatim: ${notWords}.`);
   const state = stepState(project, stepId);
+  const artefacts = gateArtefacts(step, state);
   if (
     expectedOutputs &&
-    JSON.stringify(Object.entries(expectedOutputs).sort()) !== JSON.stringify(Object.entries(state.outputs).sort())
+    JSON.stringify(Object.entries(expectedOutputs).sort()) !== JSON.stringify(Object.entries(artefacts).sort())
   )
     throw new ChainRefusal("Campaign approval artefacts changed; review a new package.");
   if (decisionId) {
@@ -2103,14 +2290,22 @@ export function approveStep(
       if (
         existing.answer !== answer.trim() ||
         existing.at !== at ||
-        !sameHashes(existing.artefacts, state.outputs) ||
+        !sameHashes(existing.artefacts, artefacts) ||
         existing.proxy
       )
         throw new ChainRefusal("Decision ID is bound to another approval.");
       return existing;
     }
   }
-  if (step.gate === "critic" && state.status === "awaiting-gate" && state.critic?.action !== "ask")
+  // Quality is the user's judgement: once a critic has judged this exact artefact, the user's own words may go on
+  // past any verdict. A proxy or policy still waits for the critic's ask, and nobody passes an unjudged artefact.
+  const judgedHere = Object.values(state.outputs).includes(state.critic?.latest?.renderSha256 ?? "");
+  if (
+    step.gate === "critic" &&
+    (state.status === "awaiting-gate" || (step.selfSealing && state.status === "done")) &&
+    state.critic?.action !== "ask" &&
+    (proxy || !judgedHere)
+  )
     throw new ChainRefusal(`Step ${stepId} is with its critic, not the user: ${state.reasons.join(" ")}`);
   if (state.status !== "awaiting-gate" && state.status !== "done")
     throw new ChainRefusal(
@@ -2120,10 +2315,12 @@ export function approveStep(
     throw new ChainRefusal(`Step ${stepId} has no decision to approve yet: ${state.reasons.join(" ")}`);
   if (proxy?.kind === "policy" && (state.status !== "awaiting-gate" || step.gate !== "user"))
     throw new ChainRefusal(`Step ${stepId} has no open user gate for the policy to pass.`);
+  if (step.selfSealing && step.critic && !Object.keys(artefacts).length)
+    throw new ChainRefusal(`Step ${stepId} has no judged film to bind the go-on to: ${state.reasons.join(" ")}`);
   const event = {
     answer: answer.trim(),
     at,
-    artefacts: state.outputs,
+    artefacts,
     ...(proxy ? { proxy: PROXY_KINDS[proxy.kind], reason: proxy.reason.trim() } : {}),
     ...(decisionId ? { decisionId } : {}),
     ...(proxy ? {} : wordsChannel()),

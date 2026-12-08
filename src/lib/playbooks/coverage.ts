@@ -92,6 +92,7 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "film:versions": "disk housekeeping of any bespoke film's kept renders; docs/cleanup.md",
   "narration:check":
     "the narration step of any voiced film type (explainer, ui-demo, ai-video); docs/production-chain/narration.md",
+  "journal:active": "agent active time behind any film's time claims; src/lib/film/AGENTS.md",
   "step:violations": "the step lease's out-of-step report on any film or footage project; docs/step-lease.md",
   "studio:open": "the user's live Remotion Studio of any project, opened from the console; docs/console.md",
 
@@ -178,6 +179,7 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "film:done": "the film chain's machinery, run by film:next for every film-route playbook",
   feedback: "the human step's route for the user's changes, in every film-route playbook",
   "film:policy": "the user's autonomy policy and guard limits, for any film- or footage-route playbook",
+  "film:pilot": "a pilot the user approved as a bespoke film's direction, for any film-route playbook",
   "footage:policy-apply":
     "answers a footage:next question from the user's policy, run by footage:next for any footage-route playbook",
   "film:revert": "revokes a policy decision on the user's words, for any film- or footage-route playbook",

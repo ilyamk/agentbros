@@ -1,3 +1,4 @@
+import { Agent } from "undici";
 import { readResourceResponse, resourceJson, ResourceHttpError } from "../resources/http";
 import { OpenverseClient, type OpenverseCredentials } from "../resources/openverse";
 
@@ -29,6 +30,32 @@ export function isAllowedHost(url: string): boolean {
   return ALLOWED_HOSTS.some((host) => parsed.hostname === host || parsed.hostname.endsWith(`.${host}`));
 }
 
+/**
+ * Node tries each address of a host for only a few hundred milliseconds before giving up on it
+ * (happy eyeballs). incompetech.com can take over a second to accept a connection, so every
+ * address timed out and the search reported a bare "fetch failed". The default transport waits
+ * longer per address; an injected `fetch` (tests) is left alone.
+ */
+export const CONNECT_ATTEMPT_TIMEOUT_MS = 3_000;
+let slowHostDispatcher: Agent | undefined;
+export function musicDispatcher(): Agent {
+  slowHostDispatcher ??= new Agent({
+    connect: { autoSelectFamily: true, autoSelectFamilyAttemptTimeout: CONNECT_ATTEMPT_TIMEOUT_MS, timeout: 20_000 },
+  });
+  return slowHostDispatcher;
+}
+const patientFetch: typeof fetch = (input, init) =>
+  globalThis.fetch(input, { ...init, dispatcher: musicDispatcher() } as RequestInit & { dispatcher: Agent });
+
+/** "fetch failed" hides the reason; the cause's code (UND_ERR_CONNECT_TIMEOUT, ENOTFOUND, ...) names it. */
+export function describeFetchError(error: unknown): string {
+  if (!(error instanceof Error)) return String(error);
+  const cause = (error as Error & { cause?: { code?: unknown; message?: unknown } }).cause;
+  const code = cause && typeof cause.code === "string" ? cause.code : undefined;
+  const detail = !code && cause && typeof cause.message === "string" && cause.message ? cause.message : undefined;
+  return code || detail ? `${error.message} (${code ?? detail})` : error.message;
+}
+
 export type MusicHttpOptions = {
   fetch?: typeof fetch;
   now?: () => string;
@@ -43,7 +70,7 @@ export class MusicHttp {
   private openverse: OpenverseClient;
 
   constructor(options: MusicHttpOptions = {}) {
-    this.request = options.fetch ?? globalThis.fetch;
+    this.request = options.fetch ?? patientFetch;
     this.now = options.now ?? (() => new Date().toISOString());
     this.userAgent = options.userAgent ?? "AI-Video-Creator/1.0 (local resource metadata client)";
     this.openverse = new OpenverseClient({ fetch: options.fetch, credentials: options.openverseCredentials });

@@ -263,9 +263,10 @@ export function nearestTechnique(
   corpus: ReferenceCorpus | undefined,
   fn: TechniqueFunction | undefined,
   durationSec: number,
+  usable: (refId: string) => boolean = () => true,
 ): ShotTournament["reference"] {
   const ranked = entriesOf(corpus, fn)
-    .filter((entry) => entry.spans.length)
+    .filter((entry) => entry.spans.length && usable(entry.refId))
     .map((entry) => ({ entry, span: entry.spans[0]!, gap: Math.abs(spanLength(entry.spans[0]!) - durationSec) }))
     .sort(
       (a, b) =>
@@ -305,7 +306,29 @@ export type PrepareInput = {
   /** Packet files are written by the caller; this names where they go, relative to the root. */
   packetDir: string;
   at?: string;
+  /**
+   * The reference's local media, root-relative, or undefined when it is not on this machine. With it, the record names the
+   * nearest technique whose film can be shown, so the strips carry the reference row the packets promise.
+   */
+  referenceMedia?: (refId: string) => string | undefined;
 };
+
+/** The nearest technique whose film is on this machine, or the nearest one with why its row is missing. */
+export function chooseReference(
+  corpus: ReferenceCorpus | undefined,
+  fn: TechniqueFunction | undefined,
+  durationSec: number,
+  referenceMedia: ((refId: string) => string | undefined) | undefined,
+): ShotTournament["reference"] {
+  const nearest = nearestTechnique(corpus, fn, durationSec);
+  if (!nearest || !referenceMedia) return nearest;
+  const shown = nearestTechnique(corpus, fn, durationSec, (refId) => referenceMedia(refId) !== undefined);
+  if (shown) return { ...shown, media: referenceMedia(shown.refId)! };
+  return {
+    ...nearest,
+    missingMedia: `No reference of function ${fn} has its film on this machine (design-reference/library/<id>/media/ is git-ignored), so the strips have no reference row. Restore the nearest with pnpm ref:add --file <the film> --id ${nearest.refId}, then prepare again.`,
+  };
+}
 
 /** Builds the tournament record: seeded labels, sensor exclusions, corpus distance, packets among the survivors in both orders. */
 export function prepareTournament(input: PrepareInput): ShotTournament {
@@ -349,8 +372,8 @@ export function prepareTournament(input: PrepareInput): ShotTournament {
     frames: { start: shot.startFrame, end: shot.startFrame + shot.durationFrames - 1 },
     fps: plan.fps,
     seed,
-    ...(nearestTechnique(input.corpus, shot.function, durationSec)
-      ? { reference: nearestTechnique(input.corpus, shot.function, durationSec)! }
+    ...(chooseReference(input.corpus, shot.function, durationSec, input.referenceMedia)
+      ? { reference: chooseReference(input.corpus, shot.function, durationSec, input.referenceMedia)! }
       : {}),
     variants,
     packets,
@@ -366,6 +389,7 @@ const failedSensors = (variant: TournamentVariant) =>
 
 /** What the critic opens: labels, strips and the reference, never a composition id. */
 export function packetContent(record: ShotTournament, packet: ShotTournament["packets"][number]) {
+  const row = record.reference?.media !== undefined;
   const side = (label: string) => {
     const variant = record.variants.find((item) => item.label === label)!;
     // The clip by its label, where prepare renames each render: a record's render path is never shown.
@@ -382,18 +406,22 @@ export function packetContent(record: ShotTournament, packet: ShotTournament["pa
     pairId: packet.pairId,
     order: packet.order,
     ...(record.function ? { function: record.function } : {}),
-    ...(record.reference
+    ...(row
       ? {
           reference: {
-            name: record.reference.name,
-            refId: record.reference.refId,
-            spanSec: [record.reference.startSec, record.reference.endSec],
+            name: record.reference!.name,
+            refId: record.reference!.refId,
+            spanSec: [record.reference!.startSec, record.reference!.endSec],
           },
         }
       : {}),
+    referenceRow: row,
     first: side(packet.first),
     second: side(packet.second),
-    ask: "Which of the two does this shot's job better, next to the reference row above each strip? Judge craft against the slop catalogue, not taste. Answer {pairId, order, winner (label or tie), reason}.",
+    // The ask promises a reference row only when the strips were built against one.
+    ask: row
+      ? "Which of the two does this shot's job better, next to the reference row above each strip? Judge craft against the slop catalogue, not taste. Answer {pairId, order, winner (label or tie), reason}."
+      : "Which of the two does this shot's job better? These strips have no reference row, so judge the shot's job and its craft against the slop catalogue, not taste. Answer {pairId, order, winner (label or tie), reason}.",
   };
 }
 

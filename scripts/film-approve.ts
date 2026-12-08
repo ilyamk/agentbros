@@ -5,7 +5,10 @@
  * --policy passes the gate under the autonomous policy the user granted (pipeline/policy.json), only on a basis the
  * code finds itself (src/lib/film/autonomy.ts), and records the decision in pipeline/decisions.jsonl.
  * --expect with --answer refuses an approval of artefacts that changed since the user saw them (RFC 0004 FR3).
- * --choice <idea id> on step concept records which idea the user picked as concept.json's selectedId before approving.
+ * --choice <idea id> on step concept records which idea the user picked as concept.json's selectedId before approving;
+ * on step script, the runner-up (pool id or variant letter) becomes script.json and the winner moves beside it.
+ * --adopt <file.json> on step concept adds an idea the user brought themselves (one ConceptCandidate with origin
+ * {by: "user", quote, evidence}, e.g. a test cut they approved) beside the director's ideas and selects it.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -27,7 +30,7 @@ import {
   type FilmProject,
   type ProxyKind,
 } from "../src/lib/film/state";
-import { chooseIdea, StudioRefusal } from "../src/lib/film/studio";
+import { adoptIdea, chooseIdea, chooseScript, StudioRefusal } from "../src/lib/film/studio";
 import { noteApproval } from "../src/lib/memory/capture";
 
 void runScript(async () => {
@@ -56,9 +59,19 @@ void runScript(async () => {
     {
       name: "choice",
       description:
-        "Step concept, with --answer: the id of the idea the user chose; it becomes concept.json's selectedId (the step is sealed again) before the approval",
+        "With --answer. Step concept: the id of the idea the user chose; it becomes concept.json's selectedId. Step script: the winner or runner-up (pool id or variant letter) the user chose; it becomes script.json. The step is sealed again before the approval",
+    },
+    {
+      name: "adopt",
+      description:
+        'Step concept, with --answer: a JSON file with one idea the user brought themselves (origin {by: "user", quote, evidence}); it joins concept.json beside the director\'s ideas and becomes selectedId',
     },
   ] as const);
+  if (args.adopt !== undefined && (args.policy || args.proxy || args.choice !== undefined))
+    throw new CliErrorObject({
+      code: "INVALID_INPUT",
+      message: "--adopt is the user's own idea: it goes with --answer alone, not --policy, --proxy or --choice.",
+    });
   if (args.choice !== undefined && args.policy)
     throw new CliErrorObject({
       code: "INVALID_INPUT",
@@ -158,7 +171,12 @@ void runScript(async () => {
   }
   const proxy = args.proxy ? { kind: args.proxy as ProxyKind, reason: args.reason! } : undefined;
   const answer = proxy ? `proxy (${proxy.kind}): ${proxy.reason}` : args.answer!;
-  const chosen = args.choice !== undefined ? choose(project, args.step!, args.choice) : undefined;
+  const chosen =
+    args.adopt !== undefined
+      ? choose(project, args.step!, { adopt: args.adopt })
+      : args.choice !== undefined
+        ? choose(project, args.step!, { id: args.choice })
+        : undefined;
   let event: ReturnType<typeof approveStep>;
   try {
     event = refusals(() => approveStep(project, args.step!, answer, undefined, proxy));
@@ -176,7 +194,7 @@ void runScript(async () => {
       projectId: project.id,
       step: args.step,
       approval: event,
-      ...(chosen ? { selectedId: args.choice } : {}),
+      ...(chosen ? { selectedId: chosen.id } : {}),
       ...(proxy ? { countsAsUserApproval: false } : {}),
       ...(memoryWarning ? { memoryWarning } : {}),
     },
@@ -184,22 +202,47 @@ void runScript(async () => {
 });
 
 /**
- * `--choice`: the idea the user picked becomes concept.json's selectedId and the step is sealed again on it, only while
- * the concept waits for the user. Returns how to put concept.json and its receipt back if the approval is refused.
+ * `--choice` / `--adopt`: the idea the user picked (or brought) becomes concept.json's selectedId and the step is sealed
+ * again on it, only while the concept waits for the user. Returns how to put concept.json and its receipt back if the
+ * approval is refused.
  */
-function choose(project: FilmProject, step: string, id: string): { restore: () => void } {
+function choose(
+  project: FilmProject,
+  step: string,
+  pick: { id: string } | { adopt: string },
+): { restore: () => void; id: string } {
+  const flag = "adopt" in pick ? "--adopt" : "--choice";
+  if (step === "script" && "id" in pick) return chooseScriptStep(project, pick.id);
   if (step !== "concept")
-    throw new CliErrorObject({ code: "INVALID_INPUT", message: "--choice applies to step concept (the user's idea)." });
-  if (!id.trim()) throw new CliErrorObject({ code: "INVALID_INPUT", message: "--choice needs the idea's id." });
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: `${flag} applies to step concept (the user's idea).` });
+  if ("id" in pick && !pick.id.trim())
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: "--choice needs the idea's id." });
   const state = refusals(() => stepState(project, step));
   if (state.status !== "awaiting-gate")
     throw new CliErrorObject({
       code: "STAGE_INCOMPLETE",
       message: `Step concept is ${state.status}, not waiting for the user's choice: ${state.reasons.join(" ")}`,
     });
-  let picked: ReturnType<typeof chooseIdea>;
+  let picked: { changed: boolean; previous: string; file: string };
+  let id: string;
   try {
-    picked = chooseIdea(project.projectDir, id);
+    if ("adopt" in pick) {
+      const file = path.resolve(project.rootDir, pick.adopt);
+      if (!existsSync(file))
+        throw new CliErrorObject({ code: "INVALID_INPUT", message: `--adopt: ${pick.adopt} does not exist.` });
+      let input: unknown;
+      try {
+        input = JSON.parse(readFileSync(file, "utf8"));
+      } catch {
+        throw new CliErrorObject({ code: "INVALID_INPUT", message: `--adopt: ${pick.adopt} is not JSON.` });
+      }
+      const adopted = adoptIdea(project.projectDir, project.rootDir, input);
+      picked = adopted;
+      id = adopted.id;
+    } else {
+      picked = chooseIdea(project.projectDir, pick.id);
+      id = pick.id;
+    }
   } catch (error) {
     if (error instanceof StudioRefusal) throw new CliErrorObject({ code: "INVALID_INPUT", message: error.message });
     throw error;
@@ -220,5 +263,40 @@ function choose(project: FilmProject, step: string, id: string): { restore: () =
     }
     emitProgress(`concept.json: idea ${id} selected; step concept sealed again.`);
   }
-  return { restore };
+  return { restore, id };
+}
+
+/** `--choice` on step script: the user's pick of the review's top two becomes script.json; sealed again on it. */
+function chooseScriptStep(project: FilmProject, choice: string): { restore: () => void; id: string } {
+  if (!choice.trim()) throw new CliErrorObject({ code: "INVALID_INPUT", message: "--choice needs the script's id." });
+  const state = refusals(() => stepState(project, "script"));
+  if (state.status !== "awaiting-gate")
+    throw new CliErrorObject({
+      code: "STAGE_INCOMPLETE",
+      message: `Step script is ${state.status}, not waiting for the user's choice: ${state.reasons.join(" ")}`,
+    });
+  let picked: ReturnType<typeof chooseScript>;
+  try {
+    picked = chooseScript(project.projectDir, choice);
+  } catch (error) {
+    if (error instanceof StudioRefusal) throw new CliErrorObject({ code: "INVALID_INPUT", message: error.message });
+    throw error;
+  }
+  const receipt = path.join(project.projectDir, "pipeline", "chain", "script.json");
+  const receiptBefore = existsSync(receipt) ? readFileSync(receipt, "utf8") : undefined;
+  const restore = () => {
+    if (!picked.changed) return;
+    picked.restore();
+    if (receiptBefore !== undefined) writeFileSync(receipt, receiptBefore);
+  };
+  if (picked.changed) {
+    try {
+      refusals(() => sealStep(project, "script"));
+    } catch (error) {
+      restore();
+      throw error;
+    }
+    emitProgress(`script.json: ${picked.id} chosen by the user; step script sealed again.`);
+  }
+  return { restore, id: picked.id };
 }

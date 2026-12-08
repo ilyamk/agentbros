@@ -25,7 +25,7 @@ import {
   writeLease,
   type AdmissionInput,
 } from "../src/lib/step-lease/lease";
-import { benchmarkProxyRun, effectiveGuardMode } from "../src/lib/step-lease/guard";
+import { benchmarkProxyRun, checkStep, effectiveGuardMode } from "../src/lib/step-lease/guard";
 import { COMMANDS } from "../src/mcp/catalog";
 import { prepareCommand } from "../src/mcp/bridge";
 import type { StepLease, StepViolation } from "../src/types/step-lease";
@@ -279,6 +279,59 @@ test("film:next and film:brief write the lease; the guard warns, enforces, admit
   assert.equal(brief.json.metadata.stepLease.role, "owner");
   const after = readLease(dir);
   assert.ok(after && "lease" in after && after.lease.issuedBy === "film:brief");
+});
+
+test("a lease made stale only by another step's record is refreshed in place; its own step's record is not", (t) => {
+  const { root, dir } = film(t);
+  const project = openFilmProject(dir, { rootDir: root });
+  issueBriefLease(project, { step: "critic", role: "fixer", agent: "fixer", prompt: "pnpm film:render" });
+  const issued = readLease(dir);
+  assert.ok(issued && "lease" in issued && issued.lease.stepRecords);
+  const render = COMMAND_REGISTRY.filter((entry) => entry.alias === "film:render");
+  const check = () =>
+    checkStep({
+      rootDir: root,
+      project: "film",
+      entries: render,
+      dryRun: false,
+      via: "cli",
+      env: { AGENTBROS_STEP_GUARD: "enforce" },
+      record: "none",
+    });
+
+  // A fixer at critic re-seals the build (seen on a real film, 2026-11-27): its render is admitted, the lease refreshed.
+  mkdirSync(path.join(dir, "pipeline/chain"), { recursive: true });
+  writeFileSync(path.join(dir, "pipeline/chain/build.json"), "{}");
+  const refreshed = check();
+  assert.equal(refreshed.verdict, "admitted", JSON.stringify(refreshed));
+  assert.ok("refreshed" in refreshed && refreshed.refreshed);
+  const after = readLease(dir);
+  assert.ok(after && "lease" in after);
+  assert.equal(after.lease.chainHash, chainHash(dir, "film"));
+  const { chainHash: _old, ...kept } = issued.lease;
+  const { chainHash: _new, ...same } = after.lease;
+  assert.deepEqual(same, kept, "step, role, tools, lanes, expiry and spend are unchanged");
+
+  // The leased step's own record changed: no refresh, and the refusal names the command that issues a fresh lease.
+  mkdirSync(path.join(dir, "pipeline/approvals"), { recursive: true });
+  writeFileSync(path.join(dir, "pipeline/approvals/critic.json"), "{}");
+  const own = check();
+  assert.equal(own.verdict, "refuse");
+  assert.ok(!("refreshed" in own));
+  assert.match(
+    "message" in own ? (own.message ?? "") : "",
+    /pnpm film:brief --project film --step critic --role fixer` again/,
+    "a briefed fixer is told its own brief, whose tools film:next would not give it",
+  );
+  rmSync(path.join(dir, "pipeline/approvals/critic.json"));
+
+  // An expired lease and a lease without step records (issued before this change) are never refreshed.
+  writeFileSync(path.join(dir, "pipeline/chain/intake.json"), "{}");
+  writeLease(dir, { ...issued.lease, expiresAt: new Date(Date.now() - 1000).toISOString() });
+  assert.equal(check().verdict, "refuse");
+  const { stepRecords: _records, ...old } = issued.lease;
+  writeLease(dir, old);
+  assert.equal(check().verdict, "refuse");
 });
 
 test("no lease: the guard is a no-op; clearLease only clears the named step", (t) => {

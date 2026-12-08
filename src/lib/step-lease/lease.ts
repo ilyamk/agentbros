@@ -140,6 +140,32 @@ export function chainHash(projectDir: string, route: StepLease["route"]): string
   return sha256(`${route}\n${lines.join("\n")}`);
 }
 
+/** Film: the leased step's own records (pipeline/{chain,approvals,skips}/<step>.json), absent ones included. */
+export function stepRecordsHash(projectDir: string, step: string): string {
+  const pipeline = path.join(projectDir, "pipeline");
+  const lines = ["chain", "approvals", "skips"].map((dir) => {
+    const file = path.join(pipeline, dir, `${step}.json`);
+    return `${dir}\0${existsSync(file) ? sha256(readFileSync(file)) : "-"}`;
+  });
+  return sha256(`${step}\n${lines.join("\n")}`);
+}
+
+/**
+ * A stale film lease that may be refreshed: another step's record changed, this step's own did not. runScript's guard
+ * also checks that the step is still open before it refreshes (step-lease/guard.ts); the hook defers to it.
+ */
+export const refreshable = (projectDir: string, lease: StepLease): boolean =>
+  lease.route === "film" &&
+  lease.stepRecords !== undefined &&
+  lease.stepRecords === stepRecordsHash(projectDir, lease.step);
+
+/** The command that issues a fresh lease for this one's holder: its own brief for a briefed agent, else the next-step answer. */
+export function refreshCommand(lease: StepLease): string {
+  if (lease.route === "film" && lease.issuedBy === "film:brief")
+    return `run \`pnpm film:brief --project ${lease.project} --step ${lease.step}${lease.role === "owner" ? "" : ` --role ${lease.role}`}\` again for a fresh one (a new round if the step's inputs changed), or ask the orchestrator to run \`pnpm film:next --project ${lease.project}\``;
+  return `run \`pnpm ${lease.route === "film" ? "film:next" : "footage:next"} --project ${lease.project}\` for a fresh one`;
+}
+
 const readJsonl = <T>(file: string, parse: (value: unknown) => T | undefined): T[] => {
   if (!existsSync(file)) return [];
   return readFileSync(file, "utf8")
@@ -354,7 +380,7 @@ export function admit(input: AdmissionInput): Admission {
       : input.currentHash !== lease.chainHash
         ? {
             code: "stale",
-            reason: `the chain changed since the lease for step ${lease.step} was issued (a step was sealed, approved or skipped)`,
+            reason: `the chain changed since the lease for step ${lease.step} was issued (a step was sealed, approved or skipped) and the lease could not be refreshed; ${refreshCommand(lease)}`,
           }
         : !allowed
           ? { code: "not-in-step", reason: `\`pnpm ${alias}\` is not a tool of step ${lease.step}` }

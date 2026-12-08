@@ -46,6 +46,13 @@ test("narration runs for voiced types and hybrids, never for talking-head or mot
   for (const type of ["motion-graphics", "talking-head", "footage", "collage", "replica"] as const)
     assert.ok(!stepEnabled("narration", type), type);
   assert.ok(stepEnabled("narration", "motion-graphics", "explainer"));
+  // A voiced script switches narration on where the type has no narrator, never for a presenter's or a copied voice.
+  assert.ok(stepEnabled("narration", "motion-graphics", undefined, true));
+  assert.ok(stepEnabled("narration", "motion-graphics", "footage", true));
+  assert.ok(toolsFor("narration", "footage", undefined, true).some((tool) => tool.id === "voices"));
+  for (const type of ["talking-head", "replica"] as const)
+    assert.ok(!stepEnabled("narration", type, undefined, true), type);
+  assert.ok(!stepEnabled("narration", "motion-graphics", "talking-head", true));
   const order = FILM_CHAIN.map((step) => step.id);
   assert.ok(order.indexOf("script") < order.indexOf("narration"));
   assert.ok(order.indexOf("narration") < order.indexOf("beat-sheet"));

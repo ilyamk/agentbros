@@ -18,10 +18,16 @@ import {
   readCues,
   readFastSharp,
   readMotionSpread,
+  readNearStill,
+  readPictureDips,
   readSections,
+  readSoundDips,
   readShots,
   readStills,
   readSync,
+  NEAR_STILL_CHANGED_SHARE,
+  PICTURE_DIP_SHARE,
+  SOUND_DIP_DB,
   SPREAD_FRAME_SHARE,
   type CueReading,
   type SyncReading,
@@ -33,6 +39,8 @@ import { beatOffsetFrames, climaxOf } from "./tension";
 import { cutSoundCoverageLeg, readRenderOnsets, type PlacedSounds } from "./cut-sound";
 import { sfxEvidenceLeg } from "./sfx-evidence";
 import type { SoundReview } from "../audio/review-evidence";
+import type { FilmType } from "../../types/pipeline";
+import { withTypeDefaults, type EffectiveTargets } from "./type-defaults";
 
 type Leg = FilmMeasure["legs"][number];
 
@@ -61,7 +69,22 @@ export type MeasureInput = {
   soundCues?: PlacedSounds;
   /** Saved Earshot audits of the placed SFX files (readSoundReviews), for the advisory sfx-evidence leg. */
   sfxReviews?: SoundReview[];
+  /** The brief's film type: its defaults (type-defaults.ts) fill the ranges the targets leave open. */
+  filmType?: FilmType;
 };
+
+/** Silences the audio map names, in film time: the only dips a film may have on purpose. */
+const namedSilences = ({ audioMap, cueSheet }: Pick<MeasureInput, "audioMap" | "cueSheet">) =>
+  (audioMap?.silences ?? []).map((span) => ({
+    startSec: span.startSec - (cueSheet?.musicOffsetSec ?? 0),
+    endSec: span.endSec - (cueSheet?.musicOffsetSec ?? 0),
+  }));
+
+/** Says so when the target came from the film type's defaults rather than the film's own targets. */
+const fromDefault = (leg: Leg, key: string, effective: EffectiveTargets, filmType: FilmType | undefined): Leg =>
+  effective.defaulted.has(key) && leg.status !== "skipped"
+    ? { ...leg, message: `${leg.message} Target: the ${filmType} default (no target of the film's own).` }
+    : leg;
 
 const skipped = (id: string, message: string, fix?: string): Leg => ({
   id,
@@ -111,7 +134,9 @@ function rangeLeg(
   };
 }
 
-function audioLegs({ evidence, targets, audioMap, cueSheet, decision }: MeasureInput): Leg[] {
+function audioLegs(input: MeasureInput, effective: EffectiveTargets): Leg[] {
+  const { evidence, audioMap, cueSheet, decision } = input;
+  const targets = effective.targets;
   const audio = evidence.audio;
   const silenceChosen =
     decision !== undefined &&
@@ -171,10 +196,15 @@ function audioLegs({ evidence, targets, audioMap, cueSheet, decision }: MeasureI
   });
 
   legs.push(
-    rangeLeg("loudness-integrated", audio.integratedLufs!, targets?.loudnessLufs, "Integrated loudness", " LUFS", {
-      low: "Raise the master's gain, checking true peak.",
-      high: "Lower the master's gain; keep the dynamics.",
-    }),
+    fromDefault(
+      rangeLeg("loudness-integrated", audio.integratedLufs!, targets?.loudnessLufs, "Integrated loudness", " LUFS", {
+        low: "Raise the master's gain, checking true peak.",
+        high: "Lower the master's gain; keep the dynamics.",
+      }),
+      "loudnessLufs",
+      effective,
+      input.filmType,
+    ),
   );
 
   // A reference that clips earns a warning for the same overs, not a pass and not a block.
@@ -220,8 +250,14 @@ function audioLegs({ evidence, targets, audioMap, cueSheet, decision }: MeasureI
   if (drop === null)
     legs.push(skipped("loudness-sections", "The film is too short to compare its end card with the rest."));
   else {
-    const failAt = Math.max(END_CARD_FAIL_DB, (targets?.measuredFrom.endCardDropDb ?? -Infinity) + 3);
-    const warnAt = Math.max(END_CARD_WARN_DB, (targets?.measuredFrom.endCardDropDb ?? -Infinity) + 1);
+    const failAt = Math.max(
+      effective.endCardFailDb ?? END_CARD_FAIL_DB,
+      (targets?.measuredFrom.endCardDropDb ?? -Infinity) + 3,
+    );
+    const warnAt = Math.max(
+      Math.min(END_CARD_WARN_DB, failAt - 3),
+      (targets?.measuredFrom.endCardDropDb ?? -Infinity) + 1,
+    );
     const status = drop >= failAt ? "fail" : drop >= warnAt ? "warn" : "pass";
     legs.push({
       id: "loudness-sections",
@@ -261,6 +297,24 @@ function audioLegs({ evidence, targets, audioMap, cueSheet, decision }: MeasureI
       (span) => `${span.startSec}-${span.endSec} s${deliberate(span) ? " (on the audio map)" : ""}`,
     ),
   });
+
+  const dips = readSoundDips(audio, evidence.video.durationSec, namedSilences(input));
+  const dipLeg = rangeLeg(
+    "sound-dips",
+    dips.longestSec,
+    targets?.soundDipSec,
+    `Longest stretch of sound ${SOUND_DIP_DB} dB or more under the film's median second (${dips.levelLufs ?? "n/a"} LUFS), before the end card`,
+    " s",
+    {
+      low: "",
+      high: `The sound falls away mid-film. Keep the music or a bed under these seconds, or write the drop into the audio map as a silence if it is the idea: ${dips.spans
+        .slice(0, 4)
+        .map((span) => `${span.startSec}-${span.endSec} s`)
+        .join(", ")}.`,
+    },
+    dips.spans.map((span) => `${span.startSec}-${span.endSec} s`),
+  );
+  legs.push(fromDefault(dipLeg, "soundDipSec", effective, input.filmType));
   return legs;
 }
 
@@ -433,31 +487,58 @@ function cueLeg(reading: CueReading | undefined): Leg {
       "No cue sheet, so cuts are the detector's reading and may include motion inside a shot.",
       "Pass --cue-sheet: it says which boundaries are cuts, and checks they landed.",
     );
-  if (!reading.rows.length) return skipped(id, "The cue sheet has no cut or transition cues.");
-  const matched = reading.rows.filter((row) => row.state === "matched");
-  const missing = reading.rows.filter((row) => row.state === "no-change");
+  if (!reading.rows.length) return skipped(id, "The cue sheet has no cut, transition or carry cues.");
+  const carries = reading.rows.filter((row) => row.kind === "carry");
+  const edits = reading.rows.filter((row) => row.kind !== "carry");
+  const matched = edits.filter((row) => row.state === "matched");
+  const missing = reading.rows.filter((row) => row.state === "no-change" || row.state === "stalled");
+  const soft = carries.filter((row) => row.state === "flat-carry" || row.state === "hard-cut");
   const drifts = matched.filter((row) => row.kind === "cut").map((row) => row.driftFrames!);
   const medianDrift = round(median(drifts), 1);
   const worst = round(Math.max(0, ...drifts), 1);
   const missingShare = missing.length / reading.rows.length;
   const failing = medianDrift > DRIFT_LIMIT_FRAMES || missingShare > MISSING_CUE_SHARE;
+  const count = (state: CueReading["rows"][number]["state"]) => carries.filter((row) => row.state === state).length;
+  const carryText = carries.length
+    ? ` Of ${carries.length} carries, ${count("carried")} move through their cue with a peak, ${count("flat-carry")} move with no peak, ${count("stalled")} stop, ${count("hard-cut")} jump like a cut.`
+    : "";
+  const fixes = [
+    ...(failing || missing.some((row) => row.kind !== "carry")
+      ? [
+          "Move each scene start to its cue frame, or rerun edit:snap if the plan changed. A cue with no change on screen means the scene is not where the sheet says.",
+        ]
+      : []),
+    ...(count("stalled")
+      ? ["A stalled carry freezes at its boundary: keep the move going through the cue frame."]
+      : []),
+    ...(count("hard-cut")
+      ? [
+          "A carry that jumps is a cut: remove the flash or jump at its cue and let the motion carry, or mark the cue kind cut if a cut is meant.",
+        ]
+      : []),
+    ...(count("flat-carry")
+      ? ["A carry with no peak glides past its beat: let the move accelerate into the cue frame and ease out after it."]
+      : []),
+  ];
   return {
     id,
-    status: failing ? "fail" : missing.length || worst > DRIFT_LIMIT_FRAMES ? "warn" : "pass",
+    status: failing ? "fail" : missing.length || soft.length || worst > DRIFT_LIMIT_FRAMES ? "warn" : "pass",
     value: medianDrift,
     target: { max: DRIFT_LIMIT_FRAMES },
-    message: `Median drift of hard cuts ${medianDrift} frames, worst ${worst}. ${matched.length} of ${reading.rows.length} cues match a detected cut, ${reading.rows.length - matched.length - missing.length} are flat changes the detector cannot see, ${missing.length} show no change at all. ${reading.unclaimedBoundaries.length} detected boundaries have no cue: read them as motion inside a shot.`,
-    ...(failing || missing.length
-      ? {
-          fix: "Move each scene start to its cue frame, or rerun edit:snap if the plan changed. A cue with no change on screen means the scene is not where the sheet says.",
-        }
-      : {}),
+    message: `Median drift of hard cuts ${medianDrift} frames, worst ${worst}. ${matched.length} of ${edits.length} cut and transition cues match a detected cut, ${edits.filter((row) => row.state === "flat-change").length} are flat changes the detector cannot see, ${edits.filter((row) => row.state === "no-change").length} show no change at all.${carryText} ${reading.unclaimedBoundaries.length} detected boundaries have no cue: read them as motion inside a shot.`,
+    ...(fixes.length ? { fix: fixes.join(" ") } : {}),
     evidence: [
       ...reading.rows
-        .filter((row) => row.state !== "matched" || (row.kind === "cut" && (row.driftFrames ?? 0) > DRIFT_LIMIT_FRAMES))
-        .map(
+        .filter(
           (row) =>
-            `${row.id}: cue frame ${row.cueFrame}, ${row.state === "matched" ? `cut at ${row.actualFrame}, ${row.driftFrames} off` : row.state}`,
+            (row.kind !== "carry" && row.state !== "matched") ||
+            (row.kind === "cut" && (row.driftFrames ?? 0) > DRIFT_LIMIT_FRAMES) ||
+            (row.kind === "carry" && row.state !== "carried"),
+        )
+        .map((row) =>
+          row.kind === "carry"
+            ? `${row.id}: carry at frame ${row.cueFrame}, ${row.state} (peak ${row.peak}, a second away ${row.baseline})`
+            : `${row.id}: cue frame ${row.cueFrame}, ${row.state === "matched" ? `cut at ${row.actualFrame}, ${row.driftFrames} off` : row.state}`,
         ),
       ...(reading.unclaimedBoundaries.length ? [`no cue: ${reading.unclaimedBoundaries.join(", ")} s`] : []),
     ],
@@ -492,7 +573,12 @@ function flashLeg({ flash }: FilmEvidence): Leg {
   };
 }
 
-function climaxLeg({ evidence, targets, audioMap, cueSheet }: MeasureInput): Leg {
+function climaxLeg({
+  evidence,
+  targets,
+  audioMap,
+  cueSheet,
+}: Omit<MeasureInput, "targets"> & { targets?: FilmTargets }): Leg {
   const id = "climax-shape";
   const wanted = targets?.climax;
   if (!wanted)
@@ -528,9 +614,12 @@ function climaxLeg({ evidence, targets, audioMap, cueSheet }: MeasureInput): Leg
       name: "place",
       value: round(climax.timeSec / evidence.video.durationSec, 3),
       range: wanted.timeShare,
-      fix: `Move the hit to about ${Math.round((reference.climaxTimeShare ?? 0) * 100)}% of the film.`,
+      fix:
+        reference.climaxTimeShare !== undefined
+          ? `Move the hit to about ${Math.round(reference.climaxTimeShare * 100)}% of the film.`
+          : "Move the hit after the film's first third, where it has something to pay off.",
       text: (value: number) =>
-        `at ${Math.round(value * 100)}% of the film (reference ${Math.round((reference.climaxTimeShare ?? 0) * 100)}%)`,
+        `at ${Math.round(value * 100)}% of the film${reference.climaxTimeShare !== undefined ? ` (reference ${Math.round(reference.climaxTimeShare * 100)}%)` : ""}`,
     },
     {
       name: "prominence",
@@ -671,7 +760,8 @@ function fastSharpLeg(evidence: FilmEvidence, cuts: number[], targets: FilmTarge
 }
 
 export function measureFilm(input: MeasureInput): FilmMeasure {
-  const { evidence, targets, targetsPath, cueSheet } = input;
+  const { evidence, targets, targetsPath, cueSheet, filmType } = input;
+  const effective = withTypeDefaults(targets, filmType);
   const { durationSec } = evidence.video;
   const cueReading = cueSheet ? readCues(evidence, cueSheet) : undefined;
   const useCues = cueReading !== undefined && cueReading.rows.length > 0;
@@ -709,7 +799,7 @@ export function measureFilm(input: MeasureInput): FilmMeasure {
           fix: "Run film:targets from the chosen reference, or film:targets --manual with --reason, then pass --targets.",
           evidence: [],
         },
-    ...audioLegs(input),
+    ...audioLegs(input, effective),
   ];
 
   legs.push(
@@ -773,7 +863,58 @@ export function measureFilm(input: MeasureInput): FilmMeasure {
       .map((span) => `${span.startSec}-${span.endSec} s`)
       .join(", ")}.`,
   };
-  legs.push(rangeLeg("still-share", stills.share, targets?.stillShare, "Frozen share of the film", "", stillFixes));
+  legs.push(
+    fromDefault(
+      rangeLeg("still-share", stills.share, effective.targets?.stillShare, "Frozen share of the film", "", stillFixes),
+      "stillShare",
+      effective,
+      filmType,
+    ),
+  );
+  const nearStill = readNearStill(evidence.motion);
+  legs.push(
+    fromDefault(
+      rangeLeg(
+        "near-still-share",
+        nearStill.share,
+        effective.targets?.nearStillShare,
+        `Share of the film where under ${NEAR_STILL_CHANGED_SHARE * 100}% of the picture changes`,
+        "",
+        {
+          low: "",
+          high: "The picture barely moves for long stretches: not frozen, but too slow to carry the music. Give each hold a moving layer or a change on the beat, or shorten it.",
+        },
+      ),
+      "nearStillShare",
+      effective,
+      filmType,
+    ),
+  );
+  const pictureDips = readPictureDips(evidence.motion, durationSec, namedSilences(input));
+  legs.push(
+    fromDefault(
+      rangeLeg(
+        "picture-dips",
+        pictureDips.longestSec,
+        effective.targets?.pictureDipSec,
+        `Longest stretch where the picture's motion, over a second, falls under ${PICTURE_DIP_SHARE * 100}% of the film's median`,
+        " s",
+        {
+          low: "",
+          high: `The picture's energy drops out here: ${pictureDips.spans
+            .slice(0, 4)
+            .map((span) => `${span.startSec}-${span.endSec} s`)
+            .join(
+              ", ",
+            )}. A breath still needs one thing moving; check each span with motion:strip and give it a move, a change on the beat, or cut it shorter.`,
+        },
+        pictureDips.spans.map((span) => `${span.startSec}-${span.endSec} s`),
+      ),
+      "pictureDipSec",
+      effective,
+      filmType,
+    ),
+  );
   legs.push(
     rangeLeg("longest-still", stills.longestSec, targets?.longestStillSec, "Longest frozen stretch", " s", stillFixes),
   );
@@ -791,7 +932,7 @@ export function measureFilm(input: MeasureInput): FilmMeasure {
   legs.push(cutsOnAudioLeg(cuts, input));
   legs.push(cutOffsetLeg(cuts, input));
   legs.push(cueLeg(cueReading));
-  legs.push(climaxLeg(input));
+  legs.push(fromDefault(climaxLeg({ ...input, targets: effective.targets }), "climax", effective, filmType));
   legs.push(flashLeg(evidence));
   const pixelCuts = [...new Set([...cuts, ...evidence.boundaries.map((row) => row.timeSec)])];
   legs.push(motionSpreadLeg(evidence, pixelCuts, targets));

@@ -10,6 +10,7 @@ import {
   OpenFeedbackSchema,
   type Aspect,
   type Feedback,
+  type FeedbackItem,
   type OpenFeedback,
 } from "../../types/feedback";
 
@@ -44,6 +45,40 @@ export function listFeedback(projectDir: string): Feedback[] {
       const result = FeedbackSchema.safeParse(readJson(path.join(dir, name)));
       return result.success ? [result.data] : [];
     });
+}
+
+export type UserDecision = Pick<
+  FeedbackItem,
+  "quote" | "aspect" | "severity" | "at" | "shotId" | "frame" | "region"
+> & {
+  feedbackId: string;
+  itemId: string;
+};
+
+/**
+ * The user's standing decisions about a film: every item of every film feedback record, oldest first, whether still
+ * open or already addressed (settling deletes the open file, never the record). Declined items are left out: the film
+ * never carried them, so there is nothing to protect. Only what an independent judge may see: no routing, no watched
+ * path, no status.
+ */
+export function userDecisions(projectDir: string): UserDecision[] {
+  return listFeedback(projectDir)
+    .filter((record) => record.route === "film")
+    .flatMap((record) =>
+      record.items
+        .filter((item) => item.status !== "declined")
+        .map((item) => ({
+          feedbackId: record.id,
+          itemId: item.id,
+          quote: item.quote,
+          aspect: item.aspect,
+          severity: item.severity,
+          ...(item.at ? { at: item.at } : {}),
+          ...(item.shotId ? { shotId: item.shotId } : {}),
+          ...(item.frame !== undefined ? { frame: item.frame } : {}),
+          ...(item.region ? { region: item.region } : {}),
+        })),
+    );
 }
 
 export function nextFeedbackId(projectDir: string): string {

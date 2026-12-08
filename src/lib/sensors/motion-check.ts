@@ -25,6 +25,7 @@ import {
 } from "./pixels";
 import { checkRender, probeRender } from "./render-file";
 import { ReadabilityCheck, readableText } from "./readability";
+import { occlusionOccurrences, strayBlockOccurrences, type DarkBlockRecord, type OcclusionRecord } from "./occlusion";
 import { slopFilmOccurrences, slopFrameOccurrences, type SampledText } from "./slop-signatures";
 import {
   checkText,
@@ -36,6 +37,7 @@ import {
   type SafeZone,
   type TextPositions,
 } from "./text-checks";
+import { FRAME_TIMEOUT_MS, overallLimitMs, Watchdog } from "./watchdog";
 
 const MAX_FINDINGS = 40;
 const MAX_FAILED_FRAMES = 3;
@@ -49,7 +51,16 @@ export type MotionCheckOptions = {
   loopFrames?: number;
   render?: string;
   codec?: string;
+  /** A frame (or a determinism reopen) that makes no progress for this long ends the run with TIMEOUT. */
+  frameTimeoutMs?: number;
+  /** The whole run's limit. Default: setup plus a budget per frame to open, from overallLimitMs. */
+  timeoutMs?: number;
+  /** For tests: a watchdog with a fake clock or log. */
+  watchdog?: Watchdog;
 };
+
+/** Every Nth frame gets a progress line, so a long walk prints about a hundred. */
+export const progressEvery = (total: number) => Math.max(1, Math.ceil(total / 100));
 
 /** The thrown message without the "Uncaught " prefix or the stack, whitespace collapsed. */
 const errorHead = (key: string) =>
@@ -124,7 +135,13 @@ export async function compareDeterminism(
 }
 
 export async function runMotionCheck(options: MotionCheckOptions) {
-  return withComposition(options.source, async (session) => {
+  const watchdog = options.watchdog ?? new Watchdog();
+  if (options.timeoutMs !== undefined) watchdog.limitTotal(options.timeoutMs);
+  return watchdog.run(checkComposition(options, watchdog, options.frameTimeoutMs ?? FRAME_TIMEOUT_MS));
+}
+
+function checkComposition(options: MotionCheckOptions, watchdog: Watchdog, frameTimeoutMs: number) {
+  return withComposition({ ...options.source, watchdog }, async (session) => {
     const { composition } = session;
     const { durationInFrames, width, height, id, fps } = composition;
     const last = durationInFrames - 1;
@@ -145,6 +162,17 @@ export async function runMotionCheck(options: MotionCheckOptions) {
       ]),
     ].sort((a, b) => a - b);
     const sample = determinismSample(frames);
+    // A determinism reopen opens up to four pages.
+    if (options.timeoutMs === undefined)
+      watchdog.limitTotal(overallLimitMs(frames.length + 4 * sample.length, frameTimeoutMs));
+    const every = progressEvery(frames.length);
+    /** One frame's deadline starts; the previous frame's ends. */
+    const step = (index: number) => {
+      const frame = frames[index]!;
+      watchdog.arm(`frame ${frame} (${index + 1}/${frames.length})`, frameTimeoutMs);
+      if (index % every === 0 || index === frames.length - 1)
+        emitProgress(`frame ${index + 1}/${frames.length} (frame ${frame} of ${durationInFrames})`);
+    };
     const keepRaw = new Set([...sample, ...(loopFrames ? [0, loopFrames] : [])]);
 
     const skipped: Partial<Record<CounterName, string>> = {};
@@ -171,6 +199,8 @@ export async function runMotionCheck(options: MotionCheckOptions) {
     const raws = new Map<number, Buffer>();
     const usedFonts = new Map<string, PlatformFont[]>();
     const sampledTexts: SampledText[] = [];
+    const occlusions: OcclusionRecord[] = [];
+    const darkBlocks: DarkBlockRecord[] = [];
     const selectedSet = new Set(selected);
     const readability = new ReadabilityCheck({ width, height, fps, durationInFrames });
     let readabilityBackdropFailures = 0;
@@ -202,6 +232,8 @@ export async function runMotionCheck(options: MotionCheckOptions) {
       if (selected.includes(frame)) sampledTexts.push({ frame, texts: measurement.texts });
       occurrences.push(...slopFrameOccurrences(frame, measurement));
       occurrences.push(...checkText(frame, measurement.texts, { width, height }, safeZone));
+      for (const occlusion of measurement.occlusions ?? []) occlusions.push({ frame, occlusion });
+      for (const block of measurement.darkBlocks ?? []) darkBlocks.push({ frame, block });
       if (!("fallbackFonts" in skipped))
         for (const item of measurement.texts) {
           const key = [item.text, item.family, item.weight, item.style].join("\0");
@@ -248,11 +280,13 @@ export async function runMotionCheck(options: MotionCheckOptions) {
       while (next < frames.length && failures < MAX_FAILED_FRAMES) {
         const opening = frames[next]!;
         currentFrame = opening;
+        step(next);
         emitProgress(`Opening frame ${opening}`);
         const failed = await withFramePage(session, opening, events, async (page) => {
           for (; next < frames.length; next++) {
             const frame = frames[next]!;
             currentFrame = frame;
+            if (frame !== opening) step(next);
             const thrown = page.exceptions;
             if (frame !== opening)
               try {
@@ -290,6 +324,8 @@ export async function runMotionCheck(options: MotionCheckOptions) {
         textOffStage: reason,
         textOutsideRegion: reason,
         textOverlap: reason,
+        textOccluded: reason,
+        strayBlocks: reason,
         fallbackFonts: reason,
         deadFrames: reason,
         simultaneousEntry: reason,
@@ -300,6 +336,8 @@ export async function runMotionCheck(options: MotionCheckOptions) {
       });
     }
     occurrences.push(...checkDeadFrames([...pixels.values()], last));
+    occurrences.push(...occlusionOccurrences(occlusions, { width, height }));
+    occurrences.push(...strayBlockOccurrences(darkBlocks));
     occurrences.push(
       ...slopFilmOccurrences(
         sampledTexts.sort((a, b) => a.frame - b.frame),
@@ -344,6 +382,7 @@ export async function runMotionCheck(options: MotionCheckOptions) {
         emitProgress(`Reopening frame ${frame} directly to compare`);
         const previous = frames[frames.indexOf(frame) - 1] ?? frame;
         const capture = async (opening: number): Promise<Buffer> => {
+          watchdog.arm(`determinism reopen of frame ${frame} from frame ${opening}`, frameTimeoutMs);
           let raw: Buffer | undefined;
           const failed = await withFramePage(session, opening, events, async (page) => {
             if (opening !== frame) await page.seek(frame);
@@ -382,6 +421,7 @@ export async function runMotionCheck(options: MotionCheckOptions) {
         }
       }
 
+    watchdog.arm("checks after the walk", frameTimeoutMs);
     if (render) occurrences.push(...flashOccurrences(measureFlashesInFile(render, fps)));
     else if (flashFromCaptures) {
       if (selected.every((frame) => flashCells.has(frame))) {

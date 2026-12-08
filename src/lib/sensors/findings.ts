@@ -10,6 +10,8 @@ export const COUNTER_OF_CODE = {
   TEXT_OUTSIDE_REGION: "textOutsideRegion",
   TEXT_OUTSIDE_SAFE_ZONE: "textOutsideSafeZone",
   TEXT_OVERLAP: "textOverlap",
+  TEXT_OCCLUDED: "textOccluded",
+  STRAY_BLOCK: "strayBlocks",
   FALLBACK_FONT: "fallbackFonts",
   NON_DETERMINISTIC: "nonDeterministic",
   LOOP_SEAM: "loopSeam",

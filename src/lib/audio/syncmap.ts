@@ -1,3 +1,4 @@
+import { isBoundaryCue } from "../../types/film";
 import type { AudioMap, CueSheet } from "../../types/film";
 import { textWidth } from "../vision/bitmap-font";
 import { BACKGROUND, RgbImage, type Colour } from "../vision/image";
@@ -125,6 +126,7 @@ function measuredAnchors(map: AudioMap, offsetSec: number): { sec: number; kind:
 
 export type DeclaredCut = { frame: number; kind: string; label?: string };
 /** Cut kinds a cue file can declare. */
+// A `carry` is left out on purpose: the picture moves through it with no one-frame spike, and film:measure judges it.
 export const DECLARED_CUT_KINDS = ["cut", "transition", "ground-swap"] as const;
 /** A cut is a one-frame spike: its peak at least this many times the larger neighbour. An eased move ramps up and down. */
 export const CUT_SPIKE_RATIO = 2;
@@ -232,7 +234,7 @@ export function buildSyncMap(options: {
   const snappedToDownbeat = (time: number) =>
     options.cueSheet?.cues.some(
       (cue) =>
-        (cue.kind === "cut" || cue.kind === "transition") &&
+        isBoundaryCue(cue.kind) &&
         (cue.snap === "downbeat" || cue.snap === "phrase") &&
         Math.abs(cue.frame / fps - time) <= 2 / fps,
     ) ?? false;

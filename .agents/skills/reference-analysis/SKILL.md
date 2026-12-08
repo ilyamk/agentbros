@@ -35,10 +35,10 @@ When `ref:analyze` returns a review manifest, inspect it with `pnpm vision:inspe
 
 | File | Written by | Holds |
 |---|---|---|
-| `source.json`, `shots.json`, `speech-text.json`, `audio.json`, `motion.json`, `sync.json` | `ref:add`, `ref:analyze` | What can be measured. Never edit these |
+| `source.json`, `shots.json`, `speech-text.json`, `audio.json`, `motion.json`, `sync.json`, `<id>/finish.json` | `ref:add`, `ref:analyze` | What can be measured. Never edit these |
 | `story.json` | Analyst | Idea, audience, hook, beats, payoff, call to action, why it works |
-| `visual.json` | Analyst | Palette, type by role, composition, materials, light |
-| `edit.json` | Analyst | Rhythm, purpose of each shot, signature moves, `corrections` to the detector |
+| `visual.json` | Analyst | Palette, type by role, composition, materials, light; finish recipes checked on strips |
+| `edit.json` | Analyst | Rhythm, purpose of each shot, signature moves, `corrections` to the detector, `lineToPicture` (each phrase against what the picture shows, [line to picture](../../../docs/line-picture.md)) |
 | `techniques.json` | Analyst | Each reusable move with a route and its primitives, plus typed `function`, `timing`, `ease`, `sound`, `typography`, `layers`, `fromShot`/`toShot` filled from strips, `motion.json` eases and `sync.json` |
 | `blueprint.json` | Analyst | The film with its content removed: slots covering its full length |
 | `breakdown.md` | Analyst | One page in Russian for the user |

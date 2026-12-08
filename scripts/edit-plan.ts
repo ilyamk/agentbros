@@ -2,7 +2,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CliErrorObject, parseArgs, runScript } from "../src/lib/cli";
 import { readAudioMap } from "../src/lib/audio-map/analyse";
-import { EDIT_STYLES, planEdit, type EditStyle } from "../src/lib/audio-map/edit-plan";
+import { carryFramesOf, EDIT_STYLES, planEdit, type EditStyle } from "../src/lib/audio-map/edit-plan";
+import { readJsonFile } from "../src/lib/film/inputs";
+import { MotionPlanSchema } from "../src/types/creative";
 
 const SPECS = [
   { name: "map", required: true, description: "Audio map JSON from audio:map (with its structure)" },
@@ -15,6 +17,11 @@ const SPECS = [
     default: "punchy",
     description:
       "calm (cuts on phrase lines, no flurries), punchy (sections and drops on phrase lines, beat cuts inside, beat flurries on fills) or flurry (shorter beat patterns, half-beat flurries)",
+  },
+  {
+    name: "motion-plan",
+    description:
+      "A motion plan whose shots set boundaryKind: a boundary it marks carry becomes a carry cue (continuous motion with a peak, not a cut)",
   },
 ] as const;
 
@@ -31,6 +38,9 @@ void runScript(async () => {
   if (frames !== undefined && !(Number.isInteger(frames) && frames > 0))
     throw new CliErrorObject({ code: "INVALID_INPUT", message: "--duration-frames must be a positive integer." });
   const map = readAudioMap(args.map!);
+  const carryFrames = args["motion-plan"]
+    ? carryFramesOf(readJsonFile(args["motion-plan"], MotionPlanSchema, "Motion plan"), args.fps!)
+    : undefined;
   const plan = planEdit({
     map,
     fps: args.fps!,
@@ -38,6 +48,7 @@ void runScript(async () => {
     durationFrames: frames,
     musicOffsetSec: args.offset!,
     audioMapPath: args.map!,
+    ...(carryFrames ? { carryFrames } : {}),
   });
   const output = args.output ?? path.join(path.dirname(args.map!), "edit-plan.json");
   mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
@@ -53,6 +64,7 @@ void runScript(async () => {
       slots: plan.slots.length,
       roles,
       cues: plan.cues.length,
+      carries: plan.cues.filter((cue) => cue.kind === "carry").length,
       durationFrames: plan.durationFrames,
       structureSource: plan.structureSource,
       next: `edit:snap --cues ${output} --map ${args.map} --fps ${args.fps} --offset ${args.offset} --output <cue-sheet.json>`,

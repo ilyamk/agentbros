@@ -9,6 +9,7 @@ import { suspectFitReasons } from "./motion";
 import { privateReferenceIds } from "./private";
 import { normaliseText } from "./speech-text";
 import { chanceRatio, hitRatio, lift, SYNC_TOLERANCE_SEC } from "./sync";
+import { lineStats } from "../film/line-picture";
 import {
   REFERENCE_LAYERS,
   ReferenceCorpusSchema,
@@ -62,6 +63,11 @@ export const CORPUS_DEFINITIONS: Record<string, string> = {
     "Median seconds one piece of screen text stays up: OCR samples of the same text merged across time.",
   centredTextShare: `Share of screen-text appearances whose box centre is within ±${CENTRE_TOLERANCE * 100}% of the frame width from the middle.`,
   screenTextPerMinute: "Screen-text appearances a minute, after merging. OCR noise and UI text count too.",
+  lineShownShare:
+    "Share of phrases the picture shows (edit.json lineToPicture): literally, as a figure or a changing interface, by the speaker, or as the words themselves set large. Mood and metaphor are not shown.",
+  lineLiteralShare: "Share of phrases whose picture, not type, shows them.",
+  lineTypeShare: "Share of phrases carried by type alone on a flat ground.",
+  longestUnshownRun: "Most phrases in a row shown only by mood or metaphor, per panel in a split-screen film.",
 };
 
 const unitShare = (value: number) => round(value, 3);
@@ -408,6 +414,22 @@ export function referenceMetrics(layers: Layers): {
           0,
         ) / inside.length,
         3,
+      );
+    }
+  }
+  const lines = layers.edit?.lineToPicture?.rows;
+  if (lines?.length) {
+    const stats = lineStats(lines.map((row) => row.link));
+    if (stats.lines) {
+      metrics.lineShownShare = stats.shownShare;
+      metrics.lineLiteralShare = stats.literalShare;
+      metrics.lineTypeShare = unitShare(stats.typeOnly / stats.lines);
+      const panels = [...new Set(lines.map((row) => row.panel ?? ""))];
+      metrics.longestUnshownRun = Math.max(
+        ...panels.map(
+          (panel) =>
+            lineStats(lines.filter((row) => (row.panel ?? "") === panel).map((row) => row.link)).longestUnshownRun,
+        ),
       );
     }
   }

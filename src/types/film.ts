@@ -167,7 +167,15 @@ export const AudioMapSchema = z.object({
 
 // --- Cue sheet: the edit's timing, snapped to the audio map ---
 
-export const CueKindSchema = z.enum(["cut", "transition", "reveal", "hit", "stop", "sfx"]);
+/**
+ * `carry` is a shot boundary planned as continuous motion across the cut (a push, a whip, a shape that becomes the next
+ * shot): film:measure expects motion with a peak at its frame, not a hard cut.
+ */
+export const CueKindSchema = z.enum(["cut", "transition", "carry", "reveal", "hit", "stop", "sfx"]);
+/** Cue kinds that are shot boundaries. */
+export const BOUNDARY_CUE_KINDS = ["cut", "transition", "carry"] as const;
+export const isBoundaryCue = (kind: string): kind is (typeof BOUNDARY_CUE_KINDS)[number] =>
+  (BOUNDARY_CUE_KINDS as readonly string[]).includes(kind);
 export const CueSnapSchema = z.enum(["downbeat", "beat", "event", "key-moment", "phrase", "none"]);
 /** Sound families a cue can name; the sound step picks the file. Mirrors `SfxKind` in src/motion/library/types.ts. */
 export const SfxKindSchema = z.enum([
@@ -350,6 +358,30 @@ export const MaterialSchema = z.object({
   items: z.array(MaterialItemSchema).min(1),
 });
 
+// --- Approved pilot ---
+
+const PilotFileSchema = z.object({ path: z.string().min(1), sha256: z.string().regex(/^[0-9a-f]{64}$/) });
+
+/**
+ * A pilot the user approved as the film's direction (film:pilot): their words, the render they watched and its code.
+ * Makers carry its method to the full film; the approved script, plan and gates still decide the film.
+ */
+export const FilmPilotSchema = z.object({
+  schemaVersion: z.literal(1),
+  userWords: z.string().min(1),
+  recordedAt: z.string(),
+  render: PilotFileSchema.extend({
+    durationSec: z.number().positive(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    fps: z.number().positive(),
+  }),
+  code: z.array(PilotFileSchema).min(1),
+  strips: z.array(z.string()).default([]),
+  report: PilotFileSchema.optional(),
+});
+export type FilmPilot = z.infer<typeof FilmPilotSchema>;
+
 // --- Targets and measurement ---
 
 const RangeSchema = z.object({ min: z.number().optional(), max: z.number().optional() });
@@ -378,6 +410,12 @@ export const FilmTargetsSchema = z.object({
   audioRequired: z.boolean(),
   loudnessLufs: RangeSchema,
   cutsOnAudioRatio: RangeSchema,
+  /** Share of the film where under 1% of the picture changes: slow enough to read as a dip, if not frozen. */
+  nearStillShare: RangeSchema.optional(),
+  /** Longest stretch, in seconds, where the picture's motion falls far under the film's own running level. */
+  pictureDipSec: RangeSchema.optional(),
+  /** Longest stretch, in seconds, where the sound falls far under the film's own level, outside named silences. */
+  soundDipSec: RangeSchema.optional(),
   /** The reference climax's shape, as advisory targets: film:measure warns, never fails, on these. */
   climax: z
     .object({

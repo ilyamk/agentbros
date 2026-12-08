@@ -8,13 +8,12 @@ if (!existsSync(path.join(lab, "data.js"))) {
   throw new Error("Generate the repository snapshot with examples/field-atlas/snapshot.ts before building.");
 }
 mkdirSync(output, { recursive: true });
-if (process.argv.includes("--trials")) require("./lab-build.cjs").buildTrials();
 const references = existsSync(path.join(output, "REFERENCES.md")) ? '<a href="REFERENCES.md">Reference notes</a>' : "";
 const index = readFileSync(path.join(__dirname, "index.html"), "utf8")
   .replace("{{gallery}}", existsSync(path.join(lab, "index.html")) ? "../index.html" : "#scene-title")
   .replace("<!-- reference notes -->", references);
 writeFileSync(path.join(output, "index.html"), index);
-for (const file of ["atlas.css", "README.md", "CRITIQUE.md", "TOOLKIT.md", "PIPELINES.md"]) {
+for (const file of ["atlas.css", "README.md", "PIPELINES.md"]) {
   let contents = readFileSync(path.join(__dirname, file), "utf8");
   if (file.endsWith(".md")) contents = contents.replaceAll("](../../docs/", "](../../../docs/");
   writeFileSync(path.join(output, file), contents);

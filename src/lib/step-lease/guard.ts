@@ -6,7 +6,8 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import { COMMAND_REGISTRY, commandByMcpTool, type CommandEntry, type CommandSpend } from "../cli/commands";
 import { autonomousPolicy } from "../film/autonomy";
-import { PROXY_KINDS } from "../film/state";
+import { deriveChain, openFilmProject, PROXY_KINDS } from "../film/state";
+import { spendApproved } from "./issue";
 import {
   activeUnlock,
   admit,
@@ -19,6 +20,8 @@ import {
   projectFromArgv,
   readLease,
   recordViolation,
+  refreshable,
+  writeLease,
   type Admission,
   type GuardMode,
   type GuardModeSource,
@@ -113,6 +116,8 @@ export type StepCheck =
       admission: Admission;
       leaseHash: string;
       lease?: StepLease;
+      /** The lease was stale only from another step's record and was refreshed in place (refreshStale). */
+      refreshed?: boolean;
       message?: string;
     };
 
@@ -159,11 +164,12 @@ export function checkStep(options: {
       message,
     };
   }
-  const { lease } = loaded;
+  const refreshed = refreshStale(options.rootDir, projectDir, loaded.lease, loaded.hash, now);
+  const { lease, hash: leaseHash } = refreshed ?? loaded;
   const unlock = activeUnlock(projectDir, now);
   const admission = admit({
     lease,
-    leaseHash: loaded.hash,
+    leaseHash,
     aliases,
     spend: spendOf(options.entries),
     dryRun: options.dryRun,
@@ -173,7 +179,7 @@ export function checkStep(options: {
     ...(env.AGENTBROS_STEP_ADMITTED ? { nested: env.AGENTBROS_STEP_ADMITTED } : {}),
     ...(unlock ? { unlock } : {}),
   });
-  const base = { mode, source, admission, leaseHash: loaded.hash, lease };
+  const base = { mode, source, admission, leaseHash, lease, ...(refreshed ? { refreshed: true } : {}) };
   const recording = options.record ?? "all";
   const record = (refused: boolean, unlocked: boolean, code: StepViolation["code"]) =>
     recordViolation(projectDir, {
@@ -196,6 +202,41 @@ export function checkStep(options: {
   const refused = mode === "enforce";
   if (recording === "all" || (refused && recording === "refusals")) record(refused, false, admission.code);
   return { verdict: refused ? "refuse" : "warn", ...base, message: guardMessage(lease, admission, mode, source) };
+}
+
+/**
+ * A film lease made stale only by another step's record (a re-seal of build while a fixer works at critic, a seal
+ * while the orchestrator renders at measure) is refreshed in place: same step, role, owner, tools, lanes and expiry,
+ * the new chain hash, and spend never widened (paid only if it was and still is approved). Refused, and left stale,
+ * when the lease expired, the step's own receipt, approval or skip changed, or the step is closed or out of route.
+ */
+function refreshStale(
+  rootDir: string,
+  projectDir: string,
+  lease: StepLease,
+  loadedHash: string,
+  now: Date,
+): { lease: StepLease; hash: string } | undefined {
+  if (lease.route !== "film" || now.getTime() >= Date.parse(lease.expiresAt)) return undefined;
+  const current = chainHash(projectDir, "film");
+  if (current === lease.chainHash || !refreshable(projectDir, lease)) return undefined;
+  try {
+    const project = openFilmProject(projectDir, { rootDir });
+    const state = deriveChain(project).steps.find((item) => item.id === lease.step);
+    if (!state || state.status === "done" || state.status === "skipped") return undefined;
+    const fresh: StepLease = {
+      ...lease,
+      chainHash: current,
+      paidAllowed: lease.paidAllowed && spendApproved(project, lease.step),
+    };
+    // Another command may have issued a newer lease meanwhile: never overwrite it.
+    if (readLease(projectDir)?.hash !== loadedHash) return undefined;
+    writeLease(projectDir, fresh);
+    const loaded = readLease(projectDir);
+    return loaded && "lease" in loaded ? loaded : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const unreadable = (project: string): StepLease => ({

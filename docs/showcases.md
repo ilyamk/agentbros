@@ -23,7 +23,7 @@ Claimed work and work in an open pull request leave the board on the next build:
 
 ## Interactive component showcase
 
-[Field Atlas](../examples/field-atlas/README.md) builds a local interactive showcase with eight original scenes, nine separately locked tool trials, recorded-event replay and links to meaningful timecodes. Its [pipeline guide](../examples/field-atlas/PIPELINES.md) points to the corresponding source and motion blocks.
+[Field Atlas](../examples/field-atlas/README.md) builds a local interactive showcase with eight original scenes, recorded-event replay and links to meaningful timecodes. Its [pipeline guide](../examples/field-atlas/PIPELINES.md) points to the corresponding source and motion blocks.
 
 ## Prepare an entry
 

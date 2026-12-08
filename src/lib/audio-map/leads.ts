@@ -2,7 +2,7 @@
 import type { CueKind as LibraryCueKind } from "../../motion/library/types";
 
 /** Cue kinds of a cue sheet (src/types/film.ts CueKindSchema). */
-export type SheetCueKind = "cut" | "transition" | "reveal" | "hit" | "stop" | "sfx";
+export type SheetCueKind = "cut" | "transition" | "carry" | "reveal" | "hit" | "stop" | "sfx";
 
 /**
  * Frames a visual event lands before its music anchor. Sound before picture is noticed at ~45 ms,
@@ -12,6 +12,7 @@ export type SheetCueKind = "cut" | "transition" | "reveal" | "hit" | "stop" | "s
 export const DEFAULT_LEAD_FRAMES: Readonly<Record<SheetCueKind, number>> = {
   cut: 1,
   transition: 1,
+  carry: 1,
   reveal: 0,
   hit: 1,
   stop: 0,
@@ -20,6 +21,7 @@ export const DEFAULT_LEAD_FRAMES: Readonly<Record<SheetCueKind, number>> = {
 export const MAX_LEAD_FRAMES: Readonly<Record<SheetCueKind, number>> = {
   cut: 2,
   transition: 2,
+  carry: 2,
   reveal: 3,
   hit: 3,
   stop: 2,

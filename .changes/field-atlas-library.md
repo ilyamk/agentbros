@@ -1,10 +1,9 @@
 ---
-category: library
+category: fix
 bump: minor
 breaking: false
-pr: 0
+pr: 88
 authors: [ilyamk]
-harness: codex
-deps: "The nine optional browser trials reproduce reviewed local examples through an isolated integrity-locked npm installation. The product dependency graph is unchanged."
+harness: claude-code
 ---
-Add Field Atlas browser showcases, prepared edge pulses, recorded workflow replay, a frame-driven cursor block and a captured Canvas plate.
+Add the frame-driven ui-parallel-work cursor block, recorded workflow replay into its props, prepared edge pulses, a captured Canvas plate and the offline Field Atlas showcase; the film chain's script-on-music check no longer fails a beat sum that matches the track up to floating-point noise.

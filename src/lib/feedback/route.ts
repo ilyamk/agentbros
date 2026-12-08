@@ -49,7 +49,7 @@ export const ASPECT_ROUTES: Record<Aspect, AspectRoute> = {
   },
 };
 
-export type RouteContext = { type: FilmType; secondary?: FilmType; silence?: boolean };
+export type RouteContext = { type: FilmType; secondary?: FilmType; silence?: boolean; voiced?: boolean };
 export type Routed = { step: string } | { step: "ask"; why: string };
 
 /** A step the film runs, that feedback may reopen. */
@@ -57,7 +57,7 @@ export function feedbackTarget(stepId: string, context: RouteContext): boolean {
   const step = stepById(stepId);
   if (!step || !FEEDBACK_STEPS.includes(stepId)) return false;
   if (step.skipWhenSilence && context.silence) return false;
-  return stepEnabled(stepId, context.type, context.secondary);
+  return stepEnabled(stepId, context.type, context.secondary, context.voiced === true);
 }
 
 /** The film step an aspect goes to for this film, or ask with the reason. */

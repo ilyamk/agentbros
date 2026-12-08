@@ -5,6 +5,7 @@ import {
   AudioMapSchema,
   CueSheetSchema,
   FilmMeasureSchema,
+  FilmPilotSchema,
   FilmTargetsSchema,
   MaterialSchema,
   MusicDecisionSchema,
@@ -60,6 +61,15 @@ export const ProductTruthSchema = z.object({
       text: z.string(),
       status: z.enum(["working", "in-development", "horizon", "unverified"]),
       source: z.string().optional(),
+      /** A claim that states agent time cites what was measured (journal:active): active seconds, apart from the span. */
+      measuredTime: z
+        .object({
+          activeSec: z.number().nonnegative(),
+          spanSec: z.number().nonnegative().optional(),
+          source: z.string().min(1),
+          method: z.string().optional(),
+        })
+        .optional(),
     }),
   ),
   publicRule: z.string().optional(),
@@ -104,6 +114,7 @@ export const ARTEFACT_SCHEMAS = {
   "pool-key": PoolKeySchema,
   "concept-boards": ConceptBoardsSchema,
   "film-targets": FilmTargetsSchema,
+  "film-pilot": FilmPilotSchema,
   concept: ConceptSchema,
   "music-shortlist": MusicShortlistSchema,
   "music-decision": MusicDecisionSchema,
@@ -191,6 +202,7 @@ export const COMMAND_SCRIPTS = {
   "voiceover:local": "scripts/local-task.ts",
   "speech:local": "scripts/speech-local.ts",
   "narration:check": "scripts/narration-check.ts",
+  "journal:active": "scripts/journal-active.ts",
 } as const;
 export type CommandAlias = keyof typeof COMMAND_SCRIPTS;
 
@@ -236,9 +248,12 @@ export type GateKind = "user" | "critic" | "measure" | "none";
 export type DoneCheckId =
   | "brief-filled"
   | "truth-sourced"
+  | "time-claims-measured"
   | "strategy-filled"
   | "teams-ready"
   | "variants-ready"
+  | "lines-pictured"
+  | "material-covers-lines"
   | "idea-pool-current"
   | "script-pool-current"
   | "concept-from-review"
@@ -321,6 +336,7 @@ export const BRIEF = P("brief.json");
 export const SOURCES = P("product-sources.json");
 export const TRUTH = P("product-truth.json");
 export const TARGETS = P("film-targets.json");
+export const PILOT = P("pilot.json");
 export const CONCEPT = P("concept.json");
 export const STRATEGY = P("strategy.json");
 export const CATEGORY_SCAN = P("category-scan.json");
@@ -390,12 +406,67 @@ const REPLICA_SPEC_RULES = ".agents/skills/reference-replica/references/replica-
 
 const BLUEPRINT = "{library}/{referenceId}/blueprint.json";
 export const REFERENCE_DIR = "{library}/{referenceId}";
+/**
+ * The reference the makers and critics study: the targets' own reference, else the brief's first reference in the
+ * library ({guideReference}, state.ts baseTokens). Untracked: a deeper analysis informs the next run, it never reopens
+ * an approved step, and the tracked BLUEPRINT above keeps its hash for targets measured from a reference.
+ */
+export const GUIDE_DIR = "{library}/{guideReference}";
+export const REFERENCE_GUIDE: ChainInput[] = [
+  {
+    path: `${GUIDE_DIR}/blueprint.json`,
+    what: "the reference's slots, roles and timing",
+    optional: true,
+    untracked: true,
+  },
+  {
+    path: `${GUIDE_DIR}/techniques.json`,
+    what: "the reference's moves: timing, ease, sound, type",
+    optional: true,
+    untracked: true,
+  },
+  {
+    path: `${GUIDE_DIR}/edit.json`,
+    what: "the reference's cuts, pace and what drives them",
+    optional: true,
+    untracked: true,
+  },
+  {
+    path: `${GUIDE_DIR}/story.json`,
+    what: "the reference's hook, beats and payoff",
+    optional: true,
+    untracked: true,
+  },
+  {
+    path: `${GUIDE_DIR}/visual.json`,
+    what: "the reference's palette, type and composition",
+    optional: true,
+    untracked: true,
+  },
+  {
+    path: `${GUIDE_DIR}/breakdown.md`,
+    what: "the reference in one page; open its frames in visuals/",
+    optional: true,
+    untracked: true,
+  },
+];
 
 export const LIBRARY_CATALOGUE = "docs/library/catalogue.json";
 /** What the picture can be built from without new material: ideas are feasible against it. */
 const LIBRARY_INPUT: ChainInput = {
   path: LIBRARY_CATALOGUE,
   what: 'the motion library catalogue, what a picture can be built from without new material; search it with `pnpm library:list --query "<what>"`',
+  untracked: true,
+};
+
+/**
+ * The pilot the user approved as the direction (film:pilot). Untracked: recording or replacing it informs the next run
+ * and never reopens an approved step.
+ */
+export const PILOT_INPUT: ChainInput = {
+  path: PILOT,
+  what: "the pilot the user approved as the direction: their words, its render, code and strips; open the render and strips, carry its method (voice density, cut placement, type, finish) to the whole film, never its frames as a template",
+  optional: true,
   untracked: true,
 };
 
@@ -414,6 +485,8 @@ const MUSIC_AND_REFERENCE: ChainInput[] = [
   },
   { path: TARGETS, what: "the reference's numbers the film has to match" },
   { path: BLUEPRINT, what: "the reference's blueprint, when the targets come from a reference", optional: true },
+  ...REFERENCE_GUIDE,
+  PILOT_INPUT,
 ];
 
 export const FORBIDDEN_FOR_ALL = [
@@ -686,11 +759,17 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         schema: "product-truth",
       },
     ],
-    commands: [],
+    commands: [
+      run(
+        "journal:active",
+        "Only when a claim states how long the agent worked: cite its metadata.measuredTime on that claim and state the active figure, never the wall-clock span.",
+        { project: "{id}" },
+      ),
+    ],
     gate: "none",
     done: {
-      rule: "product-truth.json validates; a film about a product lists at least one source and one working claim.",
-      checks: ["truth-sourced"],
+      rule: "product-truth.json validates; a film about a product lists at least one source and one working claim; a claim that states agent time cites its measured active time.",
+      checks: ["truth-sourced", "time-claims-measured"],
     },
     stop: { maxRounds: 2, noProgress: "No source can be read: stop and name what is needed from the user." },
     orchestratorChecks: {
@@ -754,6 +833,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: TRUTH, what: "what may be claimed, and what may not be said or shown" },
       { path: TARGETS, what: "the reference's numbers" },
       { path: BLUEPRINT, what: "the reference's blueprint, when the targets come from a reference", optional: true },
+      ...REFERENCE_GUIDE,
     ],
     outputs: [
       {
@@ -840,6 +920,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: TRUTH, what: "what may be claimed" },
       { path: TARGETS, what: "the reference's numbers" },
       { path: BLUEPRINT, what: "the reference's blueprint, when the targets come from a reference", optional: true },
+      ...REFERENCE_GUIDE,
       {
         path: "{previousReview}",
         what: "the creative director's notes on the last round; you cannot see which ideas were yours",
@@ -1158,8 +1239,8 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
     commands: [],
     gate: "none",
     done: {
-      rule: "Every variant (a, b, c) is written for the current round and validates against script-variant.",
-      checks: ["variants-ready"],
+      rule: "Every variant (a, b, c) is written for the current round and validates against script-variant; every beat with words carries a picture {shows, link, source}, at least half the lines are shown (literally, as a changing interface or figure, by the speaker, or as large type) and no more than five run in a row on mood or metaphor.",
+      checks: ["variants-ready", "lines-pictured"],
     },
     stop: {
       maxRounds: 3,
@@ -1269,8 +1350,8 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
     ],
     gate: "user",
     done: {
-      rule: "script.json is the review's winning variant and validates; every beat maps to an existing section of the audio map and each beat fits the music's length.",
-      checks: ["script-on-music", "script-from-review"],
+      rule: "script.json is the review's winning variant and validates; every beat maps to an existing section of the audio map and each beat fits the music's length; its lines keep the line-picture contract.",
+      checks: ["script-on-music", "script-from-review", "time-claims-measured", "lines-pictured"],
     },
     stop: {
       maxRounds: 3,
@@ -1302,6 +1383,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: BRIEF, what: "the approved brief: audience, tone, language, budgetUsd" },
       { path: SCRIPT, what: "the approved script: beats, narratorVoice, voiceRef, language; never edit it" },
       { path: SCRIPT_MAP, what: "beats on the music's sections", unlessSilence: true },
+      PILOT_INPUT,
       { path: DECISION, what: "the music the user chose; the voice sits over it" },
       {
         path: AUDIO_MAP,
@@ -1456,8 +1538,8 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
     ],
     gate: "user",
     done: {
-      rule: "material.json validates; every item names provenance and licence; acquired items exist on disk; a generated item not yet acquired carries the user's maxCostUsd, and a paid acquired item records costUsd. Every generated image or video carries referencePlan none with a reason, or has a shot in references.json whose required inputs are ready and an approved, current referencePack.",
-      checks: ["material-sourced", "references-ready"],
+      rule: "material.json validates; every item names provenance and licence; acquired items exist on disk; a generated item not yet acquired carries the user's maxCostUsd, and a paid acquired item records costUsd. Every generated image or video carries referencePlan none with a reason, or has a shot in references.json whose required inputs are ready and an approved, current referencePack. Every script beat whose picture comes from footage, stock, an interface or generation has an item listing it in shots, found for what the beat shows.",
+      checks: ["material-sourced", "references-ready", "material-covers-lines"],
     },
     stop: {
       maxRounds: 3,
@@ -1564,7 +1646,7 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       ),
       run(
         "edit:snap",
-        "Snap your intents: structural moments (cut, ground swap, hero hit) to downbeats and surges; per-kind leads apply.",
+        "Snap your intents: structural moments (cut, ground swap, hero hit) to downbeats and surges; per-kind leads apply. A boundary where the picture moves on through the cut (boundaryKind carry in the plan) is a carry cue, which edit:plan --motion-plan writes and film:measure judges by motion with a peak, not by a cut.",
         { cues: CUE_DRAFTS, map: AUDIO_MAP, fps: "<fps>", offset: "<offset>", output: CUE_SHEET },
       ),
       run(
@@ -1595,7 +1677,10 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         "Does every cut, ground swap and hero hit sit on a downbeat or surge in the cue sheet, and does the last frame stop on the music's ending?",
       ],
     },
-    forbidden: ["Passing plan:check by adding shots or carries that mean nothing."],
+    forbidden: [
+      "Passing plan:check by adding shots or carries that mean nothing.",
+      "Marking a carry as a cut, or adding a flash or jump to a carry so the cut detector sees it: set its cue kind to carry.",
+    ],
   },
   {
     id: "animatic",
@@ -1657,13 +1742,8 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: REPLICA_SPEC, what: "the approved replica spec: build each shot to its numbers", onlyFor: REPLICA },
     ],
     outputs: [
+      // sfx:cues' draft pipeline/sound-cues.json is not sealed here: the sound step owns and rewrites it.
       { path: BUILD, what: "the composition id and entry", schema: "build" },
-      {
-        path: SOUND_CUES,
-        what: "draft cue sounds the composition plays with <CueSounds>",
-        schema: null,
-        optional: true,
-      },
       { path: MOTION_CHECK, what: "motion:check's result", schema: "envelope" },
     ],
     commands: [
@@ -1710,9 +1790,14 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       ),
       run(
         "motion:check",
-        "Sensor over the composition; its result is kept. The safe zone is the brief's format.",
-        { entry: "?{entry}", composition: "<composition>", project: "{id}", "safe-zone": "?{format}" },
-        MOTION_CHECK,
+        "Sensor over the composition; --output keeps its result only when the check finishes, so a refused, timed-out or crashed run never replaces it. The safe zone is the brief's format.",
+        {
+          entry: "?{entry}",
+          composition: "<composition>",
+          project: "{id}",
+          "safe-zone": "?{format}",
+          output: MOTION_CHECK,
+        },
       ),
     ],
     gate: "measure",
@@ -1738,7 +1823,6 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
       { path: MOTION_PLAN, what: "the shot plan" },
       { path: CUE_SHEET, what: "the cues", unlessSilence: true },
       { path: CUE_PLACEMENTS, what: "library blocks at their start frames, for sfx:cues", optional: true },
-      { path: SOUND_CUES, what: "the build's draft cue sounds, replaced in key", optional: true },
       NARRATION_INPUT,
       ...MUSIC_AND_REFERENCE,
       {
@@ -1756,6 +1840,12 @@ export const FILM_CHAIN: readonly ChainStep[] = withFeedback([
         unlessSilence: true,
       },
       { path: MIX_PLAN, what: "the local mix plan with SFX on events", schema: null },
+      {
+        path: SOUND_CUES,
+        what: "sfx:cues' placed sounds",
+        schema: null,
+        optional: true,
+      },
       { path: MASTER, what: "the mixed master", schema: null },
       { path: MIX_REPORT, what: "audio:mix's result with its loudness", schema: "envelope" },
     ],

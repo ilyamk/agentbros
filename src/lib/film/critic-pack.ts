@@ -1,3 +1,4 @@
+import { isBoundaryCue } from "../../types/film";
 import { boundAudioReview, type SoundReview } from "../audio/review-evidence";
 import { sfxDensityComparison } from "../audio/sfx-map";
 import { SfxMapSchema } from "../../types/sfx-map";
@@ -553,7 +554,7 @@ export function buildCriticPack(options: {
       )
     : undefined;
   const syncCuts =
-    cueSheet && cueSheet.cues.some((cue) => cue.kind === "cut" || cue.kind === "transition")
+    cueSheet && cueSheet.cues.some((cue) => isBoundaryCue(cue.kind))
       ? readCues(evidence, cueSheet).confirmedTimes
       : cuts;
   let syncmap: ReturnType<typeof syncMapForRender> | undefined;

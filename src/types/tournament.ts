@@ -156,7 +156,10 @@ export const ShotTournamentSchema = z.object({
       name: z.string(),
       startSec: z.number(),
       endSec: z.number(),
+      /** The reference film the strips were built against: present only when they carry its row. */
       media: z.string().optional(),
+      /** Why the strips carry no reference row, with the command that restores its film. */
+      missingMedia: z.string().optional(),
     })
     .optional(),
   variants: z.array(TournamentVariantSchema).min(2).max(3),

@@ -7,7 +7,7 @@ Field Atlas contains six interactive Canvas scenes and two standalone studies. T
 - **Reference analysis.** FFprobe established duration, dimensions and frame rate. FFmpeg contact sheets and adjacent frames exposed motion cues such as the ledger's simultaneous cursor work. Reference cards in the local gallery map timecodes to original, repository-specific recreations.
 - **Motion and typography.** The prototypes combine one readable focal change with quieter secondary motion. The revised examples preserve packet motion, contrast and pacing after removing hatch strokes and broad iris blades from the focal silhouettes. Apply this as a comparison to inspect on similar shots.
 - **Runtime and resources.** The authored examples use TypeScript, Canvas 2D, HTML and CSS, bundled with esbuild through the installed Vite toolchain. A stage inspector and native controls keep evidence reachable. The snapshot builder reads film routes, agent and command definitions, playbooks and the motion catalogue. The supplied clips and frames are study material.
-- **Related library trials.** D3, GSAP, PixiJS, p5.js, AntV G2/G6/Infographic, ECharts, Nivo, Vizzu and React Bits were separate lab trials. The [tool notes](TOOLKIT.md) record the exact versions, exercised features and candidates. Canvas sufficed for the authored Field Atlas studies. A future runtime choice should use an observed bottleneck or a required capability, such as PixiJS batching for many independently moving marks or stable D3 layout for a relation graph.
+- **Runtime choice.** Canvas sufficed for the authored Field Atlas studies. A future runtime choice should use an observed bottleneck or a required capability, such as PixiJS batching for many independently moving marks or stable D3 layout for a relation graph.
 - **Review.** Playwright checks scene changes, deterministic seeking, interactive selection, equivalent replays, reduced-motion startup and offline loading. Browser draw-call timing gives local CPU-side evidence at the tested viewport. Review the image for readability and inspect a motion strip for cause and effect.
 
 For the next hand-off, use `reference-analysis` to collect beats and provenance, `motion-library` to select a block, and `motion-and-typography` to plan reveal, work and reading holds. Use `engine-selection` when the same motion could be HTML, Remotion or a spatial renderer. Carry the user's visual verdict into the local review through `creative-postmortem`. Technical checks establish playback, layout and source contracts.
@@ -34,15 +34,15 @@ For the next hand-off, use `reference-analysis` to collect beats and provenance,
 
 ## Run the integrations
 
-Build the eight authored studies and the nine library trials:
+Build the eight authored studies:
 
 ```bash
 node_modules/.bin/tsx examples/field-atlas/snapshot.ts
-node examples/field-atlas/build.cjs --trials
+node examples/field-atlas/build.cjs
 open out/data-viz-lab/index.html
 ```
 
-The explicit trials build installs the isolated [npm lockfile](lab/package-lock.json) under the ignored output, using integrity-pinned packages with install scripts disabled. All pages then open offline. The React routing trial uses an original Canvas thread field. [Tool notes](TOOLKIT.md) retain the earlier React Bits research.
+All pages open offline.
 
 Prepare a pulse diagram for an existing project by passing `examples/field-atlas/dispatch-pulse.json` to `viz:prepare --request`. Keep the edge IDs stable across formats and bind the prepared revision through the ordinary mount workflow.
 

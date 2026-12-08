@@ -98,6 +98,22 @@ export function activeHours(events: readonly GuardEvent[]): number {
   return total / 3_600_000;
 }
 
+/** Jobs that may still bill: anything reserved, or submitted and not yet settled or ended. */
+const ACTIVE_JOB = new Set(["reserved", "submitting", "queued", "running", "result-ready", "downloading", "unknown"]);
+
+/** A paid provider job is reserved or in flight in pipeline/operations.json; an unreadable store counts as one. */
+export function paidInFlight(projectDir: string): boolean {
+  const file = path.join(projectDir, "pipeline", "operations.json");
+  if (!existsSync(file)) return false;
+  try {
+    const parsed = OperationDatabaseSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
+    if (!parsed.success) return true;
+    return Object.values(parsed.data.jobs).some((job) => job.reservedMicros > 0 || ACTIVE_JOB.has(job.state));
+  } catch {
+    return true;
+  }
+}
+
 function providerSpend(projectDir: string): number {
   const file = path.join(projectDir, "pipeline", "operations.json");
   if (!existsSync(file)) return 0;

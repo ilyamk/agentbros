@@ -4,8 +4,6 @@ Six self-contained Canvas 2D studies show relationships in the Agent Bros. produ
 
 Open the generated `showcase.html` for all eight studies with saved timecodes. The [pipeline guide](PIPELINES.md) maps techniques to production tools and supplies prompts and review checks.
 
-The [lab critique](CRITIQUE.md) describes revisions to the nine earlier experiments. The [tool trials](TOOLKIT.md) record tested library features and follow-up candidates.
-
 | Scene ID           | Length   | Reusable technique                                                        | Repository binding                                                                  |
 | ------------------ | -------- | ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `context-map`      | 21.00 s  | Seeded cluster graph, fixed-step spring and focused depth layers          | Stages in the selected route                                                        |
@@ -25,11 +23,11 @@ From the repository root after installing its dependencies:
 
 ```sh
 node_modules/.bin/tsx examples/field-atlas/snapshot.ts
-node examples/field-atlas/build.cjs --trials
+node examples/field-atlas/build.cjs
 open out/data-viz-lab/index.html
 ```
 
-Omit `--trials` for the dependency-free Field Atlas build. The trials use a separate npm lockfile and open offline after building. The reverse-edge pulse, recorded-journal replay and seekable Canvas clip recipes are in the [pipeline guide](PIPELINES.md).
+The build needs no runtime dependencies and opens offline. The reverse-edge pulse, recorded-journal replay and seekable Canvas clip recipes are in the [pipeline guide](PIPELINES.md).
 
 The snapshot is generated from the route and command registries, agent definitions, the motion catalogue and playbooks. `snapshot.ts` pairs each input with preceding stages that declare the same path as an output. The inspector identifies configuration evidence. Replay timing, particle trajectories and implied workload are simulated.
 

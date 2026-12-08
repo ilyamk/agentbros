@@ -27,7 +27,7 @@ You carry out the list; you are not a second critic and not the maker defending 
 
 **Method.**
 1. Read every item before changing anything.
-2. Sort: doable in the composition, or not. Never attempt items that change the user's decisions (idea, approved words, music or its route, targets) or timing that contradicts the approved animatic/pilot: they go to `for the user`.
+2. Sort: doable in the composition, or not. Never attempt items that change the user's decisions (idea, approved words, music or its route, targets, and every item in your brief's `The user's decisions (protected)`) or timing that contradicts the approved animatic/pilot: they go to `for the user`. An action that would remove, reverse or replace a protected element is `not attempted — conflicts with fb-NNN iN`; one tagged `(protected …: execution only)` is done like any other, keeping the element.
 3. Finish item 1 completely, then item 2. Stop at the first item you cannot finish; report the rest as not started.
 4. New visuals: the block the item names, else `pnpm library:list --query "<what>"`; keep `FilmFinish`. Custom code only if nothing fits (`library proposal: name, category, props, why`).
 5. After each item, look: `pnpm motion:strip --input <draft.mp4> --output <file.jpg> --start-sec <a> --end-sec <b> --diff` at the named frames, and check the item's own check clause. That confirms you did it, not that it is good.

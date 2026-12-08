@@ -4,8 +4,10 @@ import path from "node:path";
 import { CliErrorObject, emitProgress, emitResult, parseArgs, requireProject, runScript } from "../src/lib/cli";
 import { writeJsonAtomic } from "../src/lib/film/evidence";
 import { projectPipeline, readJsonFile } from "../src/lib/film/inputs";
-import { checkPlan, type PlanContext } from "../src/lib/film/plan-check";
-import { isBespokeProject } from "../src/lib/film/state";
+import { checkPlan, type PlanContext, type ReferencePace } from "../src/lib/film/plan-check";
+import { referencePace } from "../src/lib/film/targets";
+import { ReferenceEditSchema, ReferenceShotsSchema } from "../src/types/reference";
+import { baseTokens, guideReference, isBespokeProject, openFilmProject } from "../src/lib/film/state";
 import { listUsage, recentOtherFilms, usageBlocks } from "../src/lib/library/usage";
 import { MotionPlanSchema, type MotionPlan } from "../src/types/creative";
 import { CuePlacementsSchema } from "../src/types/tournament";
@@ -31,6 +33,24 @@ const SPECS = [
   { name: "output", description: "Output JSON path" },
 ] as const;
 
+/** The pace of the reference this film studies, from its corrected shots; undefined when it has no usable layers. */
+function guidePace(project: string): ReferencePace | undefined {
+  const film = openFilmProject(path.join("public/projects", project));
+  const guide = guideReference(film, baseTokens(film));
+  if (!guide) return undefined;
+  const dir = path.join(film.libraryRoot, guide.id);
+  const shotsPath = path.join(dir, "shots.json");
+  if (!existsSync(shotsPath)) return undefined;
+  const shots = ReferenceShotsSchema.safeParse(JSON.parse(readFileSync(shotsPath, "utf8")));
+  if (!shots.success) return undefined;
+  const editPath = path.join(dir, "edit.json");
+  const edit = existsSync(editPath)
+    ? ReferenceEditSchema.safeParse(JSON.parse(readFileSync(editPath, "utf8")))
+    : undefined;
+  const pace = referencePace(shots.data, edit?.success ? edit.data : undefined);
+  return pace ? { id: guide.id, cutsPerMinute: pace.cutsPerMinute, medianShotSec: pace.medianShotSec } : undefined;
+}
+
 /** The film's blocks and the last other films' usage (memory/usage), and whether the brief is bespoke. */
 function projectContext(project: string, plan: MotionPlan): PlanContext {
   const placementsPath = projectPipeline(project, "cue-placements.json");
@@ -43,7 +63,9 @@ function projectContext(project: string, plan: MotionPlan): PlanContext {
   const brief = existsSync(projectPipeline(project, "brief.json"))
     ? (JSON.parse(readFileSync(projectPipeline(project, "brief.json"), "utf8")) as { filmType?: unknown })
     : {};
+  const pace = guidePace(project);
   return {
+    ...(pace ? { referencePace: pace } : {}),
     blocks: usageBlocks(plan, placements),
     recent: recentOtherFilms(records, project, undefined, (id) => existsSync(path.join("public/projects", id))),
     bespoke: isBespokeProject(path.join("public/projects", project)) && brief.filmType !== "replica",
