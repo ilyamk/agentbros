@@ -1,5 +1,5 @@
 ---
-category: fix
+category: security
 bump: patch
 breaking: false
 pr: 0
