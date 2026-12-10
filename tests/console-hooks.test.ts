@@ -364,8 +364,18 @@ test("observe: a session without a project writes nothing; the project comes fro
   );
   assert.ok(HookCursorSchema.safeParse(cursor).success);
   assert.equal(cursor.project, PROJECT);
+  // The admitted shell call is one narrative line (2026-12-10).
+  assert.equal(ws.events().length, 2);
+  assert.equal((ws.events()[1]!.data as { type: string }).type, "tool");
   await runHook("claude", "observe", ws.payload("claude", "Stop"), { env });
-  assert.equal(ws.events().length, 2, "the cursor's project");
+  assert.equal(ws.events().length, 3, "the cursor's project");
+  // A subagent shares the session's cursor; its shell call joins the story only when the command names the project.
+  const subagent = (command: string) =>
+    ws.payload("claude", "PreToolUse-Bash", { agent_id: "agent-dev1", tool_input: { command } });
+  await runHook("claude", "guard", subagent("pnpm exec tsx --test tests/unrelated.test.ts"), { env });
+  assert.equal(ws.events().length, 3, "an unrelated subagent call writes nothing");
+  await runHook("claude", "guard", subagent(`pnpm film:status --project ${PROJECT}`), { env });
+  assert.equal(ws.events().length, 4, "a subagent call naming the project is journaled");
 });
 
 /** A whole second near the real clock, so leases issued now are valid at the test's times. */
@@ -587,4 +597,111 @@ test("review 9: secrets typed into a command or echoed in an error never reach t
   for (const secret of ["SECRET1", "SECRET2", "SECRET3", "SECRET4", "SECRET5", "SECRET6"])
     assert.ok(!line.includes(secret), secret);
   assert.ok(ConsoleEventSchema.safeParse(JSON.parse(line)).success);
+});
+
+test("narrative (2026-12-10): an admitted shell call is one `tool` line with its description, redacted command and subagent id", async (t) => {
+  const ws = workspace();
+  t.after(ws.cleanup);
+  ws.lease();
+  const env = hookEnv();
+  const command = `OPENAI_API_KEY=SECRET1 pnpm generate:model --project ${PROJECT} --token SECRET2`;
+  await runHook(
+    "claude",
+    "guard",
+    ws.payload("claude", "PreToolUse-Bash", {
+      tool_input: { command, description: "Generate episode two" },
+      agent_id: "agent-sub1",
+      agent_type: "general-purpose",
+    }),
+    { env },
+  );
+  const [event] = ws.events();
+  assert.ok(ConsoleEventSchema.safeParse(event).success, JSON.stringify(event));
+  assert.equal(event!.kind, "agent.notification");
+  const data = event!.data as Record<string, unknown>;
+  assert.equal(data.type, "tool");
+  assert.equal(data.text, "Generate episode two");
+  assert.equal(data.description, "Generate episode two");
+  assert.equal(data.agentId, "agent-sub1");
+  assert.equal(data.toolUseId, "toolu_01ABC123");
+  assert.match(String(data.command), /pnpm generate:model --project demo-film --token <redacted>/);
+  const line = readFileSync(path.join(ws.dir, "pipeline/events.jsonl"), "utf8");
+  for (const secret of ["SECRET1", "SECRET2"]) assert.ok(!line.includes(secret), secret);
+  assert.equal((event!.agent as { sessionId?: string }).sessionId, ws.payload("claude", "Stop").session_id);
+  // A file tool is no shell call; a denied call writes its refusal, not a narrative line.
+  await runHook(
+    "claude",
+    "guard",
+    ws.payload("claude", "PreToolUse-Bash", { tool_name: "Read", tool_input: { file_path: "README.md" } }),
+    { env },
+  );
+  assert.equal(ws.events().length, 1);
+});
+
+test("narrative (2026-12-10): no project of its own, no line; the newest lease alone never claims a chat's shell calls", async (t) => {
+  const ws = workspace();
+  t.after(ws.cleanup);
+  ws.lease();
+  const env = hookEnv();
+  // `git status` names no project and the session has no cursor: the lease must not adopt it.
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash", { tool_input: { command: "git status" } }), {
+    env,
+  });
+  assert.equal(ws.events().length, 0);
+  await runHook("claude", "relay", ws.payload("claude", "UserPromptSubmit"), { env });
+  assert.equal(ws.events().length, 0, "a request of a chat that never named the project");
+  // Once a command names it, the session's cursor carries the project for later calls and requests.
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash"), { env });
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash", { tool_input: { command: "git status" } }), {
+    env,
+  });
+  assert.deepEqual(
+    ws.events().map((event) => (event.data as { text: string }).text),
+    ["Measure the film", "git status"],
+  );
+  // AGENTBROS_HOOKS=observe keeps only observe: no guard, so no narrative from it.
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash"), {
+    env: hookEnv({ AGENTBROS_HOOKS: "observe" }),
+  });
+  assert.equal(ws.events().length, 2);
+});
+
+test("narrative (2026-12-10): the user's request and the turn's reply keep their lines, redacted and bounded", async (t) => {
+  const ws = workspace();
+  t.after(ws.cleanup);
+  ws.lease();
+  const env = hookEnv();
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash"), { env });
+  const prompt = `Make episode two\n\n\n\nkey: FAL_KEY=SECRET7 and open http://127.0.0.1:4317/#pair=abcdef0123456789\n${"x".repeat(3000)}`;
+  await runHook("claude", "relay", ws.payload("claude", "UserPromptSubmit", { prompt }), { env });
+  const reply = `Episode two is **ready**.\n\n- 20 s\n- 9:16\n${"word ".repeat(1000)}`;
+  await runHook("claude", "observe", ws.payload("claude", "Stop", { last_assistant_message: reply }), { env });
+  const [, request, end] = ws.events();
+  for (const event of [request, end])
+    assert.ok(ConsoleEventSchema.safeParse(event).success, JSON.stringify(event).slice(0, 300));
+  const asked = request!.data as Record<string, string>;
+  assert.equal(asked.type, "user-prompt");
+  assert.equal(asked.text.length <= 512, true);
+  assert.ok(!asked.text.includes("\n"), "text is one line");
+  assert.ok(asked.body.startsWith("Make episode two\n\nkey: FAL_KEY=<redacted>"), asked.body.slice(0, 80));
+  assert.ok(asked.body.includes("#pair=<redacted>"));
+  assert.equal(asked.body.length, 2000);
+  const said = end!.data as Record<string, string>;
+  assert.equal(said.type, "turn-end");
+  assert.equal(said.text.length, 512, "the one-line text is no longer cut at 280");
+  assert.ok(said.body.startsWith("Episode two is **ready**.\n\n- 20 s\n- 9:16"));
+  assert.equal(said.body.length, 2000);
+  const line = readFileSync(path.join(ws.dir, "pipeline/events.jsonl"), "utf8");
+  for (const secret of ["SECRET7", "abcdef0123456789"]) assert.ok(!line.includes(secret), secret);
+});
+
+test("narrative (2026-12-10): a turn the harness starts itself (a subagent's hand-back) is not recorded as the user's request", async (t) => {
+  const ws = workspace();
+  t.after(ws.cleanup);
+  ws.lease();
+  const env = hookEnv();
+  await runHook("claude", "guard", ws.payload("claude", "PreToolUse-Bash"), { env });
+  for (const prompt of ['<agent-message from="a1"> [Subagent hand-back] report', "<task-notification> done"])
+    await runHook("claude", "relay", ws.payload("claude", "UserPromptSubmit", { prompt }), { env });
+  assert.equal(ws.events().length, 1, "only the shell call");
 });

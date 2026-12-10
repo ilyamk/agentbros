@@ -30,7 +30,7 @@ export const FILM_TYPE_COVERAGE: Record<FilmType, CoverageOwner[]> = {
     { playbook: "event-recap", when: "an event the user filmed" },
     { playbook: "photo-slideshow", when: "the user's photos" },
   ],
-  "ai-video": [{ playbook: "ai-film" }],
+  "ai-video": [{ playbook: "ai-film" }, { playbook: "micro-drama", when: "a serialised vertical drama" }],
   "talking-head": [
     { playbook: "footage-edit", when: "the user recorded it" },
     { playbook: "avatar-presenter", when: "a generated presenter" },

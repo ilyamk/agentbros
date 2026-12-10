@@ -398,7 +398,10 @@ export async function localScreenText(request: {
       status.runtime,
       request.onProgress,
     );
-    const durationSec = request.durationSec ?? inspectAsset(request.mediaFile).media.durationSec!;
+    const durationSec =
+      request.durationSec ??
+      videoStreamDurationSec(request.mediaFile) ??
+      inspectAsset(request.mediaFile).media.durationSec!;
     return {
       available: true,
       engine,
@@ -425,6 +428,20 @@ export async function localScreenText(request: {
  * is the command to run. Word times are whisper.cpp native estimates, without confidence (the
  * engine's JSON has none). Both layers share the file's clock.
  */
+/**
+ * The video stream's own duration. Screen text exists only while there are frames, and a container
+ * can outlast its video (AAC priming and padding add a few milliseconds with FFmpeg 9).
+ */
+function videoStreamDurationSec(mediaFile: string): number | undefined {
+  const probe = spawnSync(
+    "ffprobe",
+    ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", mediaFile],
+    { encoding: "utf8", timeout: 30000 },
+  );
+  const value = probe.status === 0 ? Number(probe.stdout.trim()) : NaN;
+  return Number.isFinite(value) && value > 0 ? value : undefined;
+}
+
 export async function analyseSpeechAndText(request: {
   mediaFile: string;
   engineDir?: string;
@@ -449,7 +466,7 @@ export async function analyseSpeechAndText(request: {
   const screenText = await localScreenText({
     mediaFile,
     engineDir: request.engineDir,
-    durationSec: inspected.media.durationSec,
+    durationSec: videoStreamDurationSec(mediaFile) ?? inspected.media.durationSec,
     hasVideo: inspected.kind === "video",
     onProgress: request.onProgress,
   });

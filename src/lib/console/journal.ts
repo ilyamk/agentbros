@@ -247,10 +247,17 @@ function attributionFor(env: NodeJS.ProcessEnv, argv?: readonly string[], rootDi
   return resolveAttribution({ env, argv: argv ?? process.argv, rootDir });
 }
 
-/** The harness the command runs under, when it says so in the environment (best effort). */
-function harnessOf(env: NodeJS.ProcessEnv): ConsoleEvent["agent"] | undefined {
-  if (env.CLAUDECODE === "1") return { harness: "claude-code" };
-  if (env.CODEX_THREAD_ID || env.CODEX_SANDBOX) return { harness: "codex" };
+const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
+const sessionOf = (value: string | undefined) => (value && SESSION_ID.test(value) ? { sessionId: value } : {});
+
+/**
+ * The harness the command runs under, when it says so in the environment (best effort), and its chat session: Claude
+ * Code exports `CLAUDE_CODE_SESSION_ID` (the hooks' `session_id`), Codex `CODEX_THREAD_ID`, so the console groups a
+ * command with the hooks' lines of the same chat (2026-12-10). Subagents share their parent's session.
+ */
+export function harnessOf(env: NodeJS.ProcessEnv): ConsoleEvent["agent"] | undefined {
+  if (env.CLAUDECODE === "1") return { harness: "claude-code", ...sessionOf(env.CLAUDE_CODE_SESSION_ID) };
+  if (env.CODEX_THREAD_ID || env.CODEX_SANDBOX) return { harness: "codex", ...sessionOf(env.CODEX_THREAD_ID) };
   return undefined;
 }
 

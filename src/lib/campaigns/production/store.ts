@@ -113,7 +113,7 @@ export function initCampaign(raw: CampaignProductionRequest, root = process.cwd(
     atomicJson(path.join(directory, "current.json"), { planHash: plan.planHash });
     immutableJson(path.join(directory, "owner.json"), { version: 1, campaignId: plan.request.id });
     bindCampaignChild(root, plan, plan.request.id);
-    writeProjectPlaybook(target, plan.request.scenario, "agent");
+    writeProjectPlaybook(target, plan.request.playbook ?? plan.request.scenario, "agent");
     published = true;
     for (const member of plan.members)
       if (member.adapter.kind === "existing") bindCampaignChild(root, plan, member.projectId);

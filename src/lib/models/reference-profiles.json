@@ -301,6 +301,139 @@
     },
     {
       "schemaVersion": 1,
+      "family": "seedance-2.5-higgsfield",
+      "endpoints": [
+        "bytedance/seedance-2.5/reference-to-video"
+      ],
+      "provider": "higgsfield",
+      "status": "live",
+      "slots": [
+        {
+          "id": "images",
+          "modality": "image",
+          "pointer": "/image_urls",
+          "roles": [
+            "identity",
+            "wardrobe",
+            "expression",
+            "prop",
+            "product",
+            "location",
+            "lighting",
+            "style",
+            "keyframe"
+          ],
+          "max": 30,
+          "alpha": "flatten",
+          "evidence": {
+            "tier": "official",
+            "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+            "note": "Tracked schema doc src/lib/providers/schemas/higgsfield/ce65a672…json (asOf 2026-12-07): image_urls maxItems 30. No byte or pixel limit is published; uploads.ts sends JPEG, PNG, WebP and GIF as they are and transcodes other images to PNG. Alpha: flatten, as for Seedance at fal (RFC 0003 §3.3).",
+            "checkedAt": "2026-12-10"
+          }
+        },
+        {
+          "id": "videos",
+          "modality": "video",
+          "pointer": "/video_urls",
+          "roles": [
+            "motion",
+            "performance",
+            "camera",
+            "source-video",
+            "location",
+            "style"
+          ],
+          "max": 10,
+          "durationSec": {
+            "min": 0,
+            "max": 30,
+            "combinedMax": 30
+          },
+          "evidence": {
+            "tier": "official",
+            "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+            "note": "Tracked schema doc src/lib/providers/schemas/higgsfield/ce65a672…json (asOf 2026-12-07): video_urls maxItems 10; usage notes: video is normalised to at most 30 s in total, so a longer set would be trimmed silently and is refused here. No minimum clip length is published (min 0). uploads.ts transcodes non-MP4 video to H.264 MP4.",
+            "checkedAt": "2026-12-10"
+          }
+        },
+        {
+          "id": "audio",
+          "modality": "audio",
+          "pointer": "/audio_urls",
+          "roles": [
+            "voice",
+            "sound",
+            "music"
+          ],
+          "max": 10,
+          "durationSec": {
+            "min": 0,
+            "max": 30,
+            "combinedMax": 30
+          },
+          "evidence": {
+            "tier": "official",
+            "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+            "note": "Tracked schema doc src/lib/providers/schemas/higgsfield/ce65a672…json (asOf 2026-12-07): audio_urls maxItems 10; usage notes: audio is normalised to at most 30 s in total (refused above it here), audio-only references are accepted. uploads.ts transcodes non-WAV audio to PCM WAV.",
+            "checkedAt": "2026-12-10"
+          }
+        }
+      ],
+      "totals": {
+        "max": 50
+      },
+      "dialect": {
+        "kind": "at-indexed",
+        "templates": {
+          "image": "@Image{n}",
+          "video": "@Video{n}",
+          "audio": "@Audio{n}"
+        },
+        "evidence": {
+          "tier": "unverified",
+          "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+          "note": "Higgsfield documents no prompt token syntax for this endpoint (docs/higgsfield-prompting.md). The same model at fal documents @Image1, @Video1, @Audio1 (profile seedance-2.5), and the house @Image convention works on Higgsfield Genjutsu; record the first live result.",
+          "checkedAt": "2026-12-10"
+        }
+      },
+      "speechInput": "reference",
+      "policies": {
+        "realFaces": "unknown",
+        "audioFromVideoRefs": "unknown",
+        "multiVideoReasoning": "unknown"
+      },
+      "guidance": [
+        {
+          "text": "duration is an integer from 4 to 30 seconds (default 5), not fal's string enum; there is no auto duration.",
+          "evidence": {
+            "tier": "official",
+            "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+            "note": "Tracked schema doc src/lib/providers/schemas/higgsfield/ce65a672…json (asOf 2026-12-07): duration integer, minimum 4, maximum 30.",
+            "checkedAt": "2026-12-10"
+          }
+        },
+        {
+          "text": "Media reach the provider as public HTTPS uploads: generate:model inlines the pack's asset:// references and uploads.ts uploads them, so never send asset:// or local paths to Higgsfield directly.",
+          "evidence": {
+            "tier": "observed",
+            "url": "https://docs.higgsfield.ai/docs/models/seedance-2-5/reference-to-video.md",
+            "note": "Usage notes: asset:// references are rejected; src/lib/providers/higgsfield/uploads.ts.",
+            "checkedAt": "2026-12-10"
+          }
+        },
+        {
+          "text": "The real-face policy is unknown here: Seedance at fal rejects real faces, while the RFC 0006 pilot ran one consented lead from the user's own photo on this endpoint. Record documented likeness consent and expect the provider may still refuse.",
+          "evidence": {
+            "tier": "observed",
+            "note": "docs/rfcs/0006-micro-drama-series.md §1 (one hand-run pilot, 2026-12).",
+            "checkedAt": "2026-12-10"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
       "family": "kling-o1",
       "endpoints": [
         "fal-ai/kling-video/o1/reference-to-video",

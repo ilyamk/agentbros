@@ -282,3 +282,29 @@ test("object, location and style cards round-trip with their creative constraint
   assert.equal(listEntities("test", rootDir).length, 3);
   assert.equal(getEntityVersion("test", "object", "product", { rootDir }).version.card.kind, "object");
 });
+
+test("a campaign container (a season) holds cards; a folder that is neither project nor campaign does not", (t) => {
+  const rootDir = mkdtempSync(path.join(tmpdir(), "entity-card-campaign-"));
+  t.after(() => rmSync(rootDir, { recursive: true, force: true }));
+  const season = path.join(rootDir, "public/projects/season-one");
+  mkdirSync(path.join(season, "pipeline/campaign-production"), { recursive: true });
+  writeFileSync(
+    path.join(season, "pipeline/campaign-production/owner.json"),
+    JSON.stringify({ version: 1, campaignId: "season-one" }),
+  );
+  const card: EntityCardInput = {
+    id: "lead",
+    kind: "character",
+    name: "Lead",
+    description: "Series lead",
+    invariants: ["same face"],
+    appearance: { physical: "Dark hair", wardrobe: "Black t-shirt" },
+    persona: { role: "Founder", traits: ["stubborn"] },
+    createdBy: "agent",
+    references: [],
+    likenessConsent: { status: "not-applicable" },
+  };
+  assert.equal(saveEntityVersion("season-one", card, { rootDir }).version.revision, 1);
+  mkdirSync(path.join(rootDir, "public/projects/stray"), { recursive: true });
+  assert.throws(() => saveEntityVersion("stray", card, { rootDir }), code("PROJECT_NOT_FOUND"));
+});

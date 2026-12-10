@@ -1,4 +1,7 @@
-/** Agents: the active run and today's runs grouped per step, as tool-call cards (RFC 0004 US8). */
+/**
+ * Agents: the active run and today's runs grouped per step, as tool-call cards (RFC 0004 US8), each with its newest
+ * narrative line (`lastNote`, 2026-12-10); the full story of the chat is the Activity panel (`activity.tsx`).
+ */
 import type { AgentRun } from "@contract";
 import { Bot, Clapperboard, Code, Palette, PenLine, Search, Sparkles, Volume2 } from "lucide-react";
 import { useI18n } from "@/i18n";
@@ -55,6 +58,12 @@ export function AgentsPanel({ view }: PanelProps) {
             label={`${active.name}${active.step ? ` · ${titleOf(active.step)}` : ""}${active.lastAlias ? ` · ${active.lastAlias}` : ""}`}
             elapsed={formatDuration(runDuration(active, now), d.units)}
           />
+          {/* What it is doing now, in its own words (a shell call's description, the last reply), as written. */}
+          {active.lastNote ? (
+            <p data-agent-note className="line-clamp-2 text-sm break-words text-muted-foreground">
+              {active.lastNote}
+            </p>
+          ) : null}
         </div>
       ) : (
         <p className="text-sm text-muted-foreground">{d.agents.idle}</p>
@@ -89,6 +98,7 @@ export function AgentsPanel({ view }: PanelProps) {
                       : formatDuration(runDuration(run, now), d.units)
                   }
                   summary={[
+                    run.lastNote,
                     run.role,
                     run.commands !== undefined ? p(d.agents.commands, run.commands) : undefined,
                     run.lastAlias ? f(d.agents.last, { alias: run.lastAlias }) : undefined,
@@ -101,6 +111,7 @@ export function AgentsPanel({ view }: PanelProps) {
                     ...(run.harness ? [{ label: d.agents.harness, value: run.harness }] : []),
                     ...(run.role ? [{ label: d.agents.role, value: run.role }] : []),
                     ...(run.lane ? [{ label: d.agents.lane, value: run.lane }] : []),
+                    ...(run.lastNote ? [{ label: d.agents.note, value: run.lastNote }] : []),
                     { label: d.agents.details, value: d.agents.source[run.source] },
                   ]}
                 />

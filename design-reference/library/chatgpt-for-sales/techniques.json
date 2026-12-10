@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "techniques": [
+    {
+      "id": "accelerate-out-cut-settle-in",
+      "name": "Accelerating exit, hard cut, settling entry",
+      "function": "transition",
+      "spans": [
+        {
+          "startSec": 1.767,
+          "endSec": 2.4
+        },
+        {
+          "startSec": 13.033,
+          "endSec": 13.667
+        },
+        {
+          "startSec": 18.533,
+          "endSec": 18.833
+        },
+        {
+          "startSec": 45.333,
+          "endSec": 45.667
+        }
+      ],
+      "description": "The outgoing card drifts up (or the camera pushes in) with an accelerating ease for 7-10 frames, the hard cut lands at peak speed, and the incoming picture enters already moving and settles with an ease-out over about 12 frames. Title: exit F53-F59 (about 2.5% of height, motion.json s001 power3.in), cut F60, window settles F60-F71 (s002 circ.out). Claim card: exit F391-F398, cut F399, prompt card settles F399-F410. Prompt: accelerating push F556-F564, cut F565 to a static label. End card: exit F1360-F1369 (s008 circ.in), cut to empty ground F1370.",
+      "route": "remotion",
+      "routeReason": "Two transforms keyed to frames either side of a cut; no effect layer. The library hero-word block already carries a drift across a cut (heroWordShrinkPreset driftFrom), and intentCurves gives the in and out curves. For the push-into-cut variant (F556-F565) the zoom-through block fits, with its blur and ghost streak turned off: the film shows none.",
+      "difficulty": "low",
+      "requiredPrimitives": [
+        "remotion:interpolate",
+        "remotion:Easing",
+        "intentCurves",
+        "layoutSeries",
+        "block:type-hero-word",
+        "block:zoom-through"
+      ],
+      "timing": {
+        "durationSec": 0.633,
+        "startOffsetFromCutSec": -0.233,
+        "onBeat": false,
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m02-title-to-browser.jpg F53-F71 (diff 0.22 rising to 4.53 at F59, cut 23.9 at F60, decaying to 0.27 by F71)",
+          "sync: cut 2.000 s is 0.09 s before the beat at 2.090 s; 13.300 s is +0.181 s; 18.833 s is +0.211 s"
+        ]
+      },
+      "ease": {
+        "source": "motion.json",
+        "phases": [
+          {
+            "part": "exit",
+            "name": "power3.in",
+            "cubicBezier": [
+              0.593,
+              0.195,
+              0.167,
+              1.501
+            ],
+            "durationSec": 0.233
+          },
+          {
+            "part": "entry",
+            "name": "circ.out",
+            "cubicBezier": [
+              0.096,
+              1.394,
+              0.957,
+              0.848
+            ],
+            "durationSec": 0.4
+          }
+        ],
+        "confidence": 0.75,
+        "evidence": [
+          "motion.json s001 camera 1.602-1.933 s",
+          "motion.json s002 camera 1.970-2.401 s",
+          "motion.json s008 camera circ.in 45.233-45.593 s"
+        ]
+      },
+      "sound": {
+        "kind": "music-bed",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. Of the four cuts only 45.667 s falls within 0.02 s of a beat; the others are 0.09-0.21 s off. No hit is evident at the cuts.",
+        "basis": "measured",
+        "confidence": 0.6,
+        "evidence": [
+          "audio.json beatsSec",
+          "sync.json metrics"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "layers": 2,
+      "fromShot": 0,
+      "toShot": 1,
+      "occurrences": [
+        {
+          "span": {
+            "startSec": 1.767,
+            "endSec": 2.4
+          },
+          "fromShot": 0,
+          "toShot": 1
+        },
+        {
+          "span": {
+            "startSec": 13.033,
+            "endSec": 13.667
+          },
+          "fromShot": 2,
+          "toShot": 3
+        },
+        {
+          "span": {
+            "startSec": 18.533,
+            "endSec": 18.833
+          },
+          "fromShot": 3,
+          "toShot": 4
+        },
+        {
+          "span": {
+            "startSec": 45.333,
+            "endSec": 45.667
+          },
+          "fromShot": 11,
+          "toShot": 12
+        }
+      ]
+    },
+    {
+      "id": "fixed-layout-word-build",
+      "name": "Centred two-line block built word by word in its final layout",
+      "function": "hook",
+      "spans": [
+        {
+          "startSec": 0.067,
+          "endSec": 2.0
+        },
+        {
+          "startSec": 11.3,
+          "endSec": 12.0
+        },
+        {
+          "startSec": 37.0,
+          "endSec": 37.633
+        },
+        {
+          "startSec": 45.733,
+          "endSec": 46.533
+        }
+      ],
+      "description": "The two-line block is laid out centred in its final position and never reflows: the first word appears at its final left edge, not centred. Words switch on whole on single frames, every 4-6 frames in the title (F2, F7, F13), every 2-3 in the claim (F339, F341, F343, F346), every 4 on the end card (F1110, F1114, F1118), every about 3 in the call to action. An app icon is a word: it pops in at cap height before the accent word. The second line, or its key word, is the accent orange.",
+      "route": "remotion",
+      "routeReason": "Pure type on a flat ground. The sentence-build block's fixed-layout preset lays the block out first and switches words on whole, with icon chips as words.",
+      "difficulty": "low",
+      "requiredPrimitives": [
+        "block:type-sentence-build",
+        "sentenceBuildFixedPreset",
+        "splitWords",
+        "stagger",
+        "block:icon-visual"
+      ],
+      "timing": {
+        "durationSec": 0.6,
+        "startOffsetFromCutSec": 0.067,
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m01-title-type.jpg F2-F23",
+          "visuals/a1/m07-fly-to-typecard.jpg F339-F347",
+          "visuals/a1/m16-browser-to-endtype.jpg F1110-F1118"
+        ]
+      },
+      "ease": {
+        "name": "steps(1)",
+        "source": "strip",
+        "confidence": 0.7,
+        "evidence": [
+          "visuals/a1/m16-browser-to-endtype.jpg F1114 and F1118 single-frame diffs, zero between"
+        ]
+      },
+      "sound": {
+        "kind": "unknown",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. Title words land in the quiet intro; no measured relation between word onsets and onsets beyond chance.",
+        "basis": "measured",
+        "confidence": 0.4,
+        "evidence": [
+          "sync.json textOnBeatRatio 0.325 against chance 0.315"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "typography": [
+        {
+          "role": "title",
+          "entry": "word by word, whole words on single frames, fixed final layout, inline icon",
+          "alignment": "centre",
+          "size": 0.107,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 0 box x 0.251-0.750, height 0.107"
+          ]
+        },
+        {
+          "role": "claim",
+          "entry": "word by word every 2-3 frames",
+          "alignment": "centre",
+          "size": 0.072,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 61 box x 0.166-0.843, height 0.072"
+          ]
+        },
+        {
+          "role": "end card first line",
+          "entry": "word by word every 4 frames",
+          "alignment": "centre",
+          "size": 0.084,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 399 box x 0.314-0.685"
+          ]
+        },
+        {
+          "role": "call to action",
+          "entry": "word by word about every 3 frames, inline icon",
+          "alignment": "centre",
+          "size": 0.092,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 406 box x 0.211-0.792",
+            "visuals/a1/m18-to-cta.jpg F1372-F1376"
+          ]
+        }
+      ],
+      "layers": 2,
+      "occurrences": [
+        {
+          "span": {
+            "startSec": 0.067,
+            "endSec": 2.0
+          },
+          "shots": [
+            "s001"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 11.3,
+            "endSec": 12.0
+          },
+          "shots": [
+            "s002.2"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 37.0,
+            "endSec": 37.633
+          },
+          "shots": [
+            "s008.1"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 45.733,
+            "endSec": 46.533
+          },
+          "shots": [
+            "s008.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window-push-pull",
+      "name": "Real interface in a window over a gradient, camera pushes in and pulls back",
+      "function": "proof",
+      "spans": [
+        {
+          "startSec": 3.4,
+          "endSec": 4.267
+        },
+        {
+          "startSec": 22.333,
+          "endSec": 23.133
+        },
+        {
+          "startSec": 28.1,
+          "endSec": 29.067
+        },
+        {
+          "startSec": 32.333,
+          "endSec": 33.267
+        }
+      ],
+      "description": "A browser window holding the real product sits centred on a static four-corner gradient (window at rest x 0.138-0.855, y 0.144-0.885). The camera pushes in 0.8-1.0 s with an in-out curve until the content reads full-frame (UI text goes from about 0.02 to about 0.05 of frame height), holds for the action, and pulls back the same way. Inside the held window, panels slide in (F784-F806, about 0.7 s) and the cursor presses one control (F930) whose status turns to done (F980). Everything stays one stage: no cut between detail and context.",
+      "route": "remotion",
+      "routeReason": "The material must be the new product's real interface (capture:app recording or screenshots at 2x for pushes beyond 1.5x), framed by WindowFrame and moved by RegionCamera; the gradient is a static layer. A stand-in UI is not allowed.",
+      "difficulty": "medium",
+      "requiredPrimitives": [
+        "WindowFrame",
+        "ScreenPlayback",
+        "RegionCamera",
+        "Cursor",
+        "block:ui-camera-read",
+        "block:mesh-gradient"
+      ],
+      "timing": {
+        "durationSec": 0.867,
+        "basis": "observed",
+        "confidence": 0.8,
+        "evidence": [
+          "visuals/a1/m03-push-directory.jpg F103-F128 (diff rises to 12.3 at F115, falls to 0.8 by F128)",
+          "visuals/a1/m13-push-panel.jpg F843-F866",
+          "visuals/a1/m15-pull-out.jpg F970-F998"
+        ]
+      },
+      "ease": {
+        "name": "power2.inOut",
+        "source": "strip",
+        "confidence": 0.6,
+        "evidence": [
+          "visuals/a1/m03-push-directory.jpg diff 0.05, 0.27, 0.7, 1.34 ... peak 12.29 at F115 ... 2.04, 1.34, 0.82: symmetric bell",
+          "motion.json s004 otherMoves power2.inOut 13.877 s and 20.133 s"
+        ]
+      },
+      "sound": {
+        "kind": "music-bed",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. Push starts 3.40, 28.10 s and pull-back starts 22.27, 32.33 s show no consistent beat phase. The music gap 33.16-34.55 s (no onsets) follows the pull-back landing at 33.27 s; a single case.",
+        "basis": "measured",
+        "confidence": 0.5,
+        "evidence": [
+          "audio.json onsetsSec",
+          "audio.json beatsSec"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "layers": 3,
+      "shots": [
+        "s002.1",
+        "s005"
+      ],
+      "occurrences": [
+        {
+          "span": {
+            "startSec": 3.4,
+            "endSec": 4.267
+          },
+          "shots": [
+            "s002.1"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 22.333,
+            "endSec": 23.133
+          },
+          "shots": [
+            "s005"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 28.1,
+            "endSec": 29.067
+          },
+          "shots": [
+            "s005"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 32.333,
+            "endSec": 33.267
+          },
+          "shots": [
+            "s005"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isolate-row-to-status-chip",
+      "name": "Chosen row isolates and grows into a status chip",
+      "function": "reveal",
+      "spans": [
+        {
+          "startSec": 4.833,
+          "endSec": 6.167
+        }
+      ],
+      "description": "After the click, everything but the chosen row fades out in 5 frames (F145-F149) and the row, now on the blank ground, grows and travels to the centre in about 8 frames with an ease-out (F150-F157), becoming a rounded chip about 0.35 of frame width: icon, name, and a right-hand status that shows a spinner and a working word, then a check and a done word on F183 (6.100 s).",
+      "route": "remotion",
+      "routeReason": "A layout morph of one element from its place in the captured page to a designed chip; the page and the row must come from the real capture, the chip is a designed card in the product's style. Nearest existing parts: ui-card-grid status chips pop ok/warning chips onto cards, and ui-ai-chat cards spin and resolve, but neither morphs a captured row into one pill that flips state.",
+      "difficulty": "medium",
+      "requiredPrimitives": [
+        "LayoutMorph",
+        "block:caused-morph",
+        "missing:status-chip, a rounded pill with icon, label and a right-hand status that switches from spinner plus working word to check plus done word on a given frame"
+      ],
+      "timing": {
+        "durationSec": 0.433,
+        "startOffsetFromCutSec": 2.833,
+        "basis": "observed",
+        "confidence": 0.8,
+        "evidence": [
+          "visuals/a1/m04-row-to-chip.jpg F145-F157",
+          "visuals/a1/m05-status-flip-icons.jpg F182-F183"
+        ]
+      },
+      "ease": {
+        "source": "strip",
+        "phases": [
+          {
+            "part": "exit",
+            "name": "power1.out",
+            "durationSec": 0.167
+          },
+          {
+            "part": "entry",
+            "name": "power3.out",
+            "durationSec": 0.267
+          }
+        ],
+        "confidence": 0.55,
+        "evidence": [
+          "visuals/a1/m04-row-to-chip.jpg diffs F152-F158: 0.7, 1.29, 1.07, 0.77, 0.5, 0.26, 0.19"
+        ]
+      },
+      "sound": {
+        "kind": "music-hit",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. The quiet intro (RMS about 0.5x median) steps up at about 6.06 s (audio.json section boundary), 0.04 s before the done state on F183; picked after seeing the data, one occurrence.",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          "audio.json sections 5.712-6.06 quiet, 6.06-48.414 medium",
+          "onset and beat at 6.107 s"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "layers": 2,
+      "shots": [
+        "s002.1"
+      ]
+    },
+    {
+      "id": "icon-field-burst-and-fly",
+      "name": "App icons burst from behind the chip, camera flies through the field",
+      "function": "emphasis",
+      "spans": [
+        {
+          "startSec": 6.167,
+          "endSec": 11.267
+        }
+      ],
+      "description": "From F185 rounded app-icon tiles (0.05-0.12 of frame height, white or brand-colour squares with small shadows) emerge from behind the centred chip and spread radially, nearer tiles larger, building a field of 30 or more tiles over 2 s (6.17-8.2 s, push-in fit power4.out 6.19-7.30 s). Then the camera accelerates through the field (diff rising steadily from about 1 at 7.83 s to about 12 by 9.2 s, motion.json power2.in push and roll from 7.667 s) into a constant-speed dolly with a slow roll (about 9.2-11.1 s, linear fit 10.04-11.14 s, roll about 2 degrees), new tiles keep arriving from the centre while the chip shrinks, and the field fades to the empty ground F328-F337.",
+      "route": "remotion",
+      "routeReason": "2.5D: flat tiles on depth layers with a perspective camera; seeded positions keep it deterministic. The tiles must be the new product's real integrations or tools, acquired with licence through resources:icons or resources:logos.",
+      "difficulty": "medium",
+      "requiredPrimitives": [
+        "Camera",
+        "DepthLayer",
+        "projectLayer",
+        "radialOrder",
+        "stagger",
+        "remotion:random",
+        "block:icon-visual",
+        "missing:icon-field, seeded radial field of icon tiles that emerge from behind a centre object along outward paths with depth, then a constant-speed dolly through with roll and a fade to the ground"
+      ],
+      "timing": {
+        "durationSec": 5.1,
+        "startOffsetFromCutSec": 4.167,
+        "basis": "observed",
+        "confidence": 0.8,
+        "evidence": [
+          "visuals/a1/m05-status-flip-icons.jpg F185-F197",
+          "visuals/a1/m06-constellation-fly.jpg F289-F311 (steady diff 12-17 per frame)",
+          "visuals/a1/m07-fly-to-typecard.jpg F318-F338"
+        ]
+      },
+      "ease": {
+        "source": "motion.json",
+        "phases": [
+          {
+            "part": "entry",
+            "name": "power4.out",
+            "cubicBezier": [
+              0.151,
+              0.3,
+              0.139,
+              1.087
+            ],
+            "durationSec": 1.109
+          },
+          {
+            "part": "main",
+            "name": "power2.in",
+            "durationSec": 0.897
+          },
+          {
+            "part": "main",
+            "name": "none",
+            "cubicBezier": [
+              0.312,
+              0.313,
+              0.714,
+              0.692
+            ],
+            "durationSec": 1.101
+          }
+        ],
+        "confidence": 0.65,
+        "evidence": [
+          "motion.json s003 camera 6.191-7.300 s power4.out",
+          "motion.json s003 otherMoves push_in roll_ccw 7.667 s, 0.897 s, power2.in",
+          "motion.json s004 camera 10.038-11.139 s none (linear), roll -2.13",
+          "visuals/a1/m28-fly-ramp.jpg F235-F257",
+          "visuals/a1/m29-fly-ramp-2.jpg F259-F281"
+        ]
+      },
+      "sound": {
+        "kind": "music-hit",
+        "layers": [
+          "music lift (inferred)"
+        ],
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. The burst begins with the step up in music energy at about 6.06-6.1 s and the fly-through runs on the steady 0.5 s pulse; no picture event in 6.2-11.1 s is tied to individual beats.",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          "audio.json sections",
+          "my RMS envelope: 0.5x median before 6.0 s, about 1.05x after"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "layers": 4,
+      "shots": [
+        "s002.1"
+      ]
+    },
+    {
+      "id": "prompt-card-type-then-wait",
+      "name": "Floating prompt card types, push into a cut, working label",
+      "function": "reveal",
+      "spans": [
+        {
+          "startSec": 13.3,
+          "endSec": 19.767
+        }
+      ],
+      "description": "A white prompt card about 0.83 of frame width with a soft shadow floats on the plain ground. The request types about one character a frame across three sentences; third-party tool names appear as inline coloured chips. The camera creeps in, then pushes harder for 9 frames (F556-F564) into a hard cut to a single light-grey working word, centred, held 28 frames.",
+      "route": "remotion",
+      "routeReason": "The prompt bar block types at the real interface's look with inline chips; the push is a RegionCamera move; the working label is plain text. The ai-chat block supplies a working hold and tool steps resolving one by one if the new product shows them. The card must copy the new product's actual input field.",
+      "difficulty": "low",
+      "requiredPrimitives": [
+        "block:ui-prompt-bar",
+        "block:ui-ai-chat",
+        "typingSchedule",
+        "typedCount",
+        "RegionCamera",
+        "block:zoom-through"
+      ],
+      "timing": {
+        "durationSec": 6.467,
+        "startOffsetFromCutSec": 0.0,
+        "basis": "observed",
+        "confidence": 0.8,
+        "evidence": [
+          "visuals/a1/m08-typecard-to-prompt.jpg F399-F413 (one or two characters per frame)",
+          "visuals/a1/m09-prompt-to-label.jpg F556-F575"
+        ]
+      },
+      "ease": {
+        "name": "power2.in",
+        "source": "strip",
+        "confidence": 0.55,
+        "evidence": [
+          "visuals/a1/m09-prompt-to-label.jpg diffs F556-F564: 0.94, 2.23, 3.39, 4.24, 5.13, 6.38, 8.28, 10.66, 13.04"
+        ]
+      },
+      "sound": {
+        "kind": "music-bed",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. Cuts at 13.300 s (+0.181 s from beat) and 18.833 s (+0.211 s) are off the pulse.",
+        "basis": "measured",
+        "confidence": 0.55,
+        "evidence": [
+          "audio.json beatsSec"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "typography": [
+        {
+          "role": "prompt",
+          "entry": "typed about one character per frame, inline tool chips",
+          "alignment": "left",
+          "size": 0.053,
+          "basis": "measured",
+          "confidence": 0.7,
+          "evidence": [
+            "speech-text.json screenText items 68-98 boxes x from 0.092"
+          ]
+        },
+        {
+          "role": "working label",
+          "entry": "hard cut, static",
+          "alignment": "centre",
+          "size": 0.099,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 105"
+          ]
+        }
+      ],
+      "layers": 2,
+      "shots": [
+        "s002.3",
+        "s002.4"
+      ]
+    },
+    {
+      "id": "designed-closeup-to-capture",
+      "name": "Designed close-up of the reply, pulled back into the real app",
+      "function": "proof",
+      "spans": [
+        {
+          "startSec": 19.767,
+          "endSec": 23.133
+        }
+      ],
+      "description": "The reply header appears large (box 0.11 of frame height) at top left on the plain ground with a light band sweeping across its grey text; three step lines get small app icons that pop in one by one (F596-F599, F603-F608). The camera eases back (20.13-20.93 s), then at F668 the picture hands over at matched layout to the real capture (one-frame tonal dip, low confidence) and keeps pulling back until the full window sits on the gradient (F670-F694).",
+      "route": "remotion",
+      "routeReason": "The close-up is designed type matched to the product's real reply layout; MatchCut joins it to the capture; RegionCamera continues the pull-back on the captured window. Nearest existing parts: the ai-chat block resolves steps one by one, and placeholder-resolve has shimmer bands over placeholders, but neither sweeps light across live text.",
+      "difficulty": "medium",
+      "requiredPrimitives": [
+        "MatchCut",
+        "RegionCamera",
+        "WindowFrame",
+        "ScreenPlayback",
+        "block:placeholder-resolve",
+        "block:ui-ai-chat",
+        "missing:text-shimmer, a soft light band that sweeps across grey text left to right on a loop while a step is in progress"
+      ],
+      "timing": {
+        "durationSec": 3.367,
+        "startOffsetFromCutSec": 0.0,
+        "basis": "observed",
+        "confidence": 0.7,
+        "evidence": [
+          "visuals/a1/m10-label-to-reply.jpg F593-F608",
+          "visuals/a1/m21-list-pullback.jpg F639-F653",
+          "visuals/a1/m22-list-jump.jpg F667-F671",
+          "visuals/a1/m11-list-to-browser.jpg F670-F695"
+        ]
+      },
+      "ease": {
+        "name": "power2.inOut",
+        "source": "motion.json",
+        "confidence": 0.5,
+        "evidence": [
+          "motion.json s004 otherMoves pull_out 20.133 s, 0.795 s, power2.inOut",
+          "motion.json s005 otherMoves pull_out 23.033 s circ.out"
+        ]
+      },
+      "sound": {
+        "kind": "unknown",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells.",
+        "basis": "measured",
+        "confidence": 0.3,
+        "evidence": [
+          "audio.json"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "typography": {
+        "role": "reply header",
+        "entry": "text swap, then a light sweep",
+        "alignment": "left",
+        "size": 0.11,
+        "basis": "measured",
+        "confidence": 0.75,
+        "evidence": [
+          "speech-text.json screenText item 106 box x 0.168, height 0.11"
+        ]
+      },
+      "layers": 3,
+      "fromShot": 5,
+      "toShot": 6
+    },
+    {
+      "id": "phrase-swap-end-card",
+      "name": "Fixed first line, accent second line swapped on a reading clock",
+      "function": "emphasis",
+      "spans": [
+        {
+          "startSec": 37.6,
+          "endSec": 45.667
+        }
+      ],
+      "description": "After the first line builds, the accent second line appears whole (F1128) and is replaced whole every 1.60-1.63 s (F1177, F1226, F1274, F1322; 49 frames apart), five phrases of 2-5 words. Each new phrase lands about 1% of frame height higher and creeps down with an accelerating drift until the swap; the block stays centred, each line re-centred on its own width.",
+      "route": "remotion",
+      "routeReason": "Text and a timer on a flat ground; Sequence per phrase with layoutSeries, the creep as an interpolate.",
+      "difficulty": "low",
+      "requiredPrimitives": [
+        "layoutSeries",
+        "remotion:Sequence",
+        "remotion:interpolate",
+        "block:type-sentence-build"
+      ],
+      "timing": {
+        "durationSec": 1.633,
+        "startOffsetFromCutSec": 0.6,
+        "onBeat": false,
+        "basis": "observed",
+        "confidence": 0.9,
+        "evidence": [
+          "visuals/a1/m24-first-phrase.jpg F1128",
+          "visuals/a1/m17-phrase-swap.jpg F1165-F1177 (creep diffs 0.01 rising to 0.93, swap 2.62)",
+          "visuals/a1/m25-swap-3.jpg F1215-F1226",
+          "visuals/a1/m26-swap-4.jpg F1274",
+          "visuals/a1/m27-swap-5.jpg F1322",
+          "arrival minus nearest beat: -0.04, +0.084, +0.209, -0.188, -0.097 s"
+        ]
+      },
+      "ease": {
+        "source": "strip",
+        "phases": [
+          {
+            "part": "entry",
+            "name": "steps(1)",
+            "durationSec": 0.033
+          },
+          {
+            "part": "hold",
+            "name": "power2.in",
+            "durationSec": 1.6
+          }
+        ],
+        "confidence": 0.55,
+        "evidence": [
+          "visuals/a1/m17-phrase-swap.jpg F1158-F1181"
+        ]
+      },
+      "sound": {
+        "kind": "music-bed",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. Arrivals F1128, F1177, F1226, F1274, F1322 sit 3.2 beats apart; 0 of 5 fall within 0.033 s of a beat (chance 13%) and 1 of 5 within 0.08 s (37.600 s, -0.04 s; chance 32%): paced for reading, not cut to the music.",
+        "basis": "measured",
+        "confidence": 0.7,
+        "evidence": [
+          "audio.json beatsSec"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "typography": [
+        {
+          "role": "fixed line",
+          "entry": "held",
+          "alignment": "centre",
+          "size": 0.084,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText item 399"
+          ]
+        },
+        {
+          "role": "swapped accent line",
+          "entry": "hard swap, slow creep down",
+          "alignment": "centre",
+          "size": 0.089,
+          "basis": "measured",
+          "confidence": 0.8,
+          "evidence": [
+            "speech-text.json screenText items 400-404 heights 0.086-0.10"
+          ]
+        }
+      ],
+      "layers": 2,
+      "shots": [
+        "s008.1",
+        "s008.2",
+        "s008.3",
+        "s008.4",
+        "s008.5"
+      ],
+      "occurrences": [
+        {
+          "span": {
+            "startSec": 37.6,
+            "endSec": 39.233
+          },
+          "shots": [
+            "s008.1"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 39.233,
+            "endSec": 40.867
+          },
+          "shots": [
+            "s008.2"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 40.867,
+            "endSec": 42.467
+          },
+          "shots": [
+            "s008.3"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 42.467,
+            "endSec": 44.067
+          },
+          "shots": [
+            "s008.4"
+          ]
+        },
+        {
+          "span": {
+            "startSec": 44.067,
+            "endSec": 45.667
+          },
+          "shots": [
+            "s008.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dot-colour-cycle-to-wordmark",
+      "name": "Colour-cycling dot resolves into the wordmark",
+      "function": "cta",
+      "spans": [
+        {
+          "startSec": 48.3,
+          "endSec": 50.767
+        }
+      ],
+      "description": "Hard cut to one centred dot about 0.025 of frame height. It holds 4 frames per colour through seven colours (black, orange, lilac, green, yellow, blue, pink; F1449-F1480), slides a little left, turns into the first glyph (F1481), and the remaining glyphs pop in out of reading order over 6 frames (F1483-F1487). The mark then holds still to the end; the audio falls at 48.41 s and is silent from 50.42 s.",
+      "route": "remotion",
+      "routeReason": "Flat shapes and glyphs on steps; the morph-mark block pops a dot and locks it into a mark, onSteps drives the colour cycle and seeded glyph order.",
+      "difficulty": "low",
+      "requiredPrimitives": [
+        "block:kinetic-morph-mark",
+        "onSteps",
+        "Glyphs",
+        "remotion:random"
+      ],
+      "timing": {
+        "durationSec": 1.3,
+        "startOffsetFromCutSec": 0.0,
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m19-dot-logo.jpg F1449-F1463",
+          "visuals/a1/m20-logo.jpg F1464-F1487"
+        ]
+      },
+      "ease": {
+        "name": "steps(7)",
+        "source": "strip",
+        "confidence": 0.8,
+        "evidence": [
+          "visuals/a1/m19-dot-logo.jpg colour changes on F1453, F1457, F1461; m20 F1465, F1469, F1473"
+        ]
+      },
+      "sound": {
+        "kind": "dip",
+        "note": "Not heard: from audio.json, sync.json and my loudness swells. The cut to the dot at 48.300 s comes 0.11 s before the audio.json section boundary at 48.414 s (quiet from there), and silence starts at 50.42 s while the mark holds.",
+        "basis": "inferred",
+        "confidence": 0.45,
+        "evidence": [
+          "audio.json sections 48.414-50.039 quiet, 50.039-50.828 quiet",
+          "audio.json silence 50.42-50.86 s"
+        ],
+        "timingBasis": "measured",
+        "sourceBasis": "inferred"
+      },
+      "typography": {
+        "role": "wordmark",
+        "entry": "dot becomes first glyph, other glyphs pop out of order",
+        "alignment": "centre",
+        "size": 0.123,
+        "basis": "measured",
+        "confidence": 0.8,
+        "evidence": [
+          "speech-text.json screenText item 410"
+        ]
+      },
+      "layers": 2,
+      "shots": [
+        "s008.7"
+      ]
+    }
+  ]
+}

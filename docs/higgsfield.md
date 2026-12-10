@@ -2,7 +2,7 @@
 For production recommendations use `pnpm models:pick --task TASK` or a use case/slot from [the slot guide](model-slots-guide.md). The endpoint names below document provider contracts, prompting syntax and historical verification.
 
 
-Last updated: 2026-11-15
+Last updated: 2026-12-10
 
 Higgsfield is indexed separately from fal. Every lookup uses `(provider, endpoint)` because shared IDs can have different request schemas. For example, Seedance 2.5 reference-to-video takes integer duration at Higgsfield and a string enum at fal.
 
@@ -54,7 +54,7 @@ The presets module exports `HiggsfieldRestylePresetsSchema`, `hfRestylePresetsPa
 
 Set `HIGGSFIELD_API_KEY=<id>:<secret>` from https://open.higgsfield.ai/api-keys. Preflight reports presence and format without exposing either part.
 
-Completed requests carry `provider` and `operationId` into the cost ledger; unknown prices remain unknown until reconciled.
+Completed requests carry `provider`, `operationId` and `providerRequestId` into the cost ledger at their estimate; unknown prices remain unknown until reconciled. Higgsfield status answers carry no billed amount and `/models/usage` is account-wide analytics, so a published job stays reserved, counted against the ceiling as spent by estimate (`budget` `summary.awaitingReceiptUsd`), until `pnpm budget --project ID --operation-id OP --receipt <receipt.json>` settles it from the provider's billing record; `pnpm budget` lists that command for every such job in `metadata.reconcile` (2026-12-10).
 
 For generation queue requests, the durable operation ID is the `Idempotency-Key`. Before the first submit, the runner persists the exact JSON body. A lost response or a restart retries the same bytes and key. A 422 idempotency mismatch retains liability and stops automatic retries: never generate a replacement key automatically. fal retains its existing ambiguous-submit reconciliation behaviour.
 
@@ -66,7 +66,7 @@ On a fresh, non-dry-run `generate:model --provider-estimate`, uploads complete b
 
 `hf:quote --provider-estimate --project ID` uses the same preparation and cache. Without `--project`, imported, local and inline media are refused with `INVALID_INPUT`; public HTTP(S) references pass through. Dry-run generation and offline quotes make no uploads or provider requests. These behaviours are verified with injected fetches, not live calls.
 
-`queued` and `in_progress` map to queued/running. A `completed` status contains the result itself: `images`, `video`, `audio` or `audios`. `failed`, `nsfw` and `canceled` are refunded terminal failures: the reservation is released and the cost ledger records $0. Moderation failures report “rejected by content moderation (nsfw)”.
+`queued` and `in_progress` map to queued/running. A `completed` status contains the result itself: `images`, `video`, `audio` or `audios`. `failed`, `nsfw` and `canceled` are refunded failures: the reservation is released and the cost ledger records $0. Moderation failures report “rejected by content moderation (nsfw)”. They are terminal (`nextAction: "new-operation"`: resuming replays the stored failure), except a `failed` request refused for the account's balance (recorded: “Your credit balance is too low to complete this request. Please top up your balance and try again.”; `jobs/refusals.ts`), stored with `retryableRefusal`. After a top-up, running the same command re-admits the reservation (refused with `BUDGET_EXCEEDED`, job unchanged, if it no longer fits), moves the refused request to `refusedAttempts` and submits the same frozen body under the next attempt's key, `<operationId>.r<n>`, because Higgsfield replays a reused key's original request; a lost response retries that same key. A refused attempt is not a paid attempt, and each request keeps its own ledger row (2026-12-10). A submit answered with an already refused request ID stops as failed with its reservation kept.
 
 Completed files expire after seven days. Publication downloads them immediately and retains the provider's `expires_at` in publication metadata. An interrupted or refused download retains the result, so resume publishes without another submit.
 
@@ -114,7 +114,7 @@ Restyle tiers are approximate. Its recorded docs specify source seconds rounded 
 
 Image tiers multiply `num_images`; request-level estimates, including Soul's four-image estimate, are used once and only for matching inputs. Two-duration samples report fixed and per-second components for comparison, without authorising extrapolation. Unmatched inputs, token-metered descriptions and missing measured quantities need an explicitly authorised positive planning bound.
 
-Catalogue amounts qualified “from” are comparison floors, never full request prices. Evidence preserves discounted and undiscounted request amounts. Quote calculations use the full amount when expiry is unknown, falls within one hour, or either observation is older than seven days. Durable admission always reserves the undiscounted liability for a dated discount. Before submitting a legacy discounted job, admission atomically raises its reservation within all policy limits or refuses; operation identity, frozen bytes and quote evidence stay intact. Released or reconciled operations cannot submit again. Prices are estimates, not invoices or provider-enforced spending caps.
+Catalogue amounts qualified “from” are comparison floors, never full request prices. Evidence preserves discounted and undiscounted request amounts. Quote calculations use the full amount when expiry is unknown, falls within one hour, or either observation is older than seven days. Durable admission always reserves the undiscounted liability for a dated discount. Before submitting a legacy discounted job, admission atomically raises its reservation within all policy limits or refuses; operation identity, frozen bytes and quote evidence stay intact. Released or reconciled operations cannot submit again, except a provider-confirmed balance refusal, which resubmits as a new attempt (above). Prices are estimates, not invoices or provider-enforced spending caps.
 
 `pnpm hf:usage --project ID --start YYYY-MM-DD --end YYYY-MM-DD` reads account-wide daily usage analytics and compares model/day totals with this project's Higgsfield ledger rows. It reports cost and quantity differences, unresolved costs and rows using estimates. **Analytics, not billing:** account activity outside the project can explain differences. No reconciliation result changes receipts, reservations or the ledger. The injected fetch reader validates the recorded paginated `{time_series:[{bucket,results:[{model,quantity,unit_price,cost}]}],total,page,limit}` response; unfamiliar response shapes fail validation for review.
 
@@ -208,6 +208,8 @@ The umbrella runs `fal:sync --catalog --tier verified --verify-known --report`, 
 Discovery API: `findFalEndpoints(query, {catalog?, now?, env?, hfPrices?}?)` returns provider-tagged `FalFindCandidate[]`; `defaultFindProvider(env?)` chooses the default; `loadModelCuration()` returns tuple-keyed entries. `modelChoicePrice(entry, parameters?, {now?, hfPrices?}?)` returns a labelled `ModelChoicePrice`. `compareModels(query?, {fal?, higgsfield?, hfPrices?, now?}?)` returns `ModelsComparison[]`; the explicit pair table is `MODEL_EQUIVALENTS`. `refreshModels(query, dependencies)` accepts injected `runStep`, snapshot, comparison and report writers; `modelRefreshSteps(query?, env?)` lists credential-aware steps. `hf:sync` additionally returns `cataloguePricing` family observations so anonymous catalogue sales remain reportable even without pricing credentials.
 
 Daily model refresh proposes slot successors and flags stale/retiring entries for owner review; see [Freshness](model-slots-guide.md#freshness).
+
+Models without published docs (2026-12-10): a catalogue `text-to-*` model with no docs or schema gets one free prompt-only `/estimate` probe in `hf:pricing --scenarios`, so a parsable pricing description prices explicit requests before the docs arrive; a rejected probe is a skipped gap, never a failure. Rates billed on input plus output video seconds (Happy Wan, Happy Wan Prime) price only requests without a video input; with one, or without an explicit duration and resolution, the price stays unknown. The price matrix still leaves such models unpriced (its scenarios need a schema), and the gaps report (`out/qa/model-prices/price-gaps.md`) lists catalogue endpoints with no known price.
 
 ## Public content links and checked remote originals
 

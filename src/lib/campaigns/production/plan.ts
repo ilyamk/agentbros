@@ -18,6 +18,8 @@ import {
 import { getEntityVersion, resolveEntityReferences } from "../../entities/service";
 import { ReferenceBlueprintSchema } from "../../../types/reference";
 import { assertPathWithin, isBespokeBrief } from "../../cli";
+import { loadPlaybook } from "../../playbooks/project";
+import { playbookRouteOf } from "../../pipeline/route";
 import {
   digest,
   pinFile,
@@ -184,6 +186,33 @@ function existingFilm(root: string, member: CampaignMember) {
     isBespokeBrief(path.join(directory, "pipeline/brief.json"))
   );
 }
+/**
+ * A bespoke-film child binds `adapter.playbook` (any playbook with a film route or film alternative, e.g. micro-drama
+ * on ai-video), checked here with the predicate `pnpm playbook --use` applies to a film project, so a wrong playbook is
+ * refused at planning rather than at the child's preparation (RFC 0006 G7, 2026-12-10).
+ */
+function assertFilmPlaybook(memberId: string, id: string): void {
+  let playbook;
+  try {
+    playbook = loadPlaybook(id);
+  } catch (error) {
+    refuse(`Campaign member ${memberId}: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (!playbookRouteOf(playbook, "film"))
+    refuse(
+      `Campaign member ${memberId}: playbook ${id} is a ${playbook.route.kind} route with no film alternative, so it cannot bind a bespoke film child`,
+    );
+}
+function assertCampaignPlaybook(id: string): void {
+  let playbook;
+  try {
+    playbook = loadPlaybook(id);
+  } catch (error) {
+    refuse(`Campaign playbook: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  if (!playbookRouteOf(playbook, "campaign"))
+    refuse(`Campaign playbook ${id} is a ${playbook.route.kind} route with no campaign alternative`);
+}
 export function buildCampaignPlan(raw: CampaignProductionRequest, root = process.cwd()): CampaignProductionPlan {
   const request = CampaignProductionRequestSchema.parse(raw),
     members = expandCampaignMembers(request, root).map((member) =>
@@ -191,6 +220,7 @@ export function buildCampaignPlan(raw: CampaignProductionRequest, root = process
         ? { ...member, variants: ["captioned" as const] }
         : member,
     );
+  if (request.playbook) assertCampaignPlaybook(request.playbook);
   if (!members.length) refuse("Campaign has no selected variants");
   const ids = new Set(members.map((member) => member.id)),
     projects = new Set(members.map((member) => member.projectId));
@@ -205,6 +235,7 @@ export function buildCampaignPlan(raw: CampaignProductionRequest, root = process
       if (!style.includes("@")) refuse(`Campaign member ${member.id} needs an exact film style revision`);
       selectFilmStyle(style);
     }
+    if (adapter.kind === "film") assertFilmPlaybook(member.id, adapter.playbook);
     if (
       (member.adapter.kind === "recipe" && member.adapter.request.projectId !== member.projectId) ||
       (member.adapter.kind === "workflow" && member.adapter.request.projectId !== member.projectId) ||

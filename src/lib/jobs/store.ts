@@ -44,6 +44,7 @@ import {
 } from "./types";
 import { FAL_HTTP_STREAM_ENDPOINTS } from "../providers/transport-capabilities";
 import { PolicyRefusal, policyPath, readPolicyFile } from "../autonomy/policy";
+import { attemptIdempotencyKey, reopenableRefusal } from "./refusals";
 import type { PolicyRevision } from "../../types/policy";
 
 export class BudgetError extends Error {
@@ -127,18 +128,33 @@ function admission(
   const rooms = [perJob, cap - committed, allocation - used];
   if (policyBudget) rooms.push(limit(policyBudget.maxJobUsd), limit(policyBudget.ceilingUsd) - committed);
   const maxMicros = Math.max(0, Math.min(...rooms));
+  // Finished jobs without a receipt still hold their estimate: name them, so the refusal is not read as a stuck budget.
+  const awaiting = Object.values(database.jobs).filter(
+    (job) => awaitsReceipt(job) && ["published", "failed", "cancelled"].includes(job.state),
+  );
+  const awaitingMicros = awaiting.reduce((sum, job) => sum + job.reservedMicros, 0);
+  const awaitingNote =
+    awaitingMicros > 0
+      ? ` ${usd(awaitingMicros)} of the committed amount is the estimate of ${awaiting.length} finished job${awaiting.length === 1 ? "" : "s"} awaiting a billing receipt: it is spent by estimate and stays committed; a receipt frees headroom only if the bill is lower (pnpm budget --project ${database.projectId} lists the reconcile commands). Otherwise ask the user to raise the ceiling.`
+      : "";
   const refuse = (message: string) => ({
     maxMicros,
-    refusal: new BudgetError("BUDGET_EXCEEDED", `${message} At most ${usd(maxMicros)} can be admitted now.`, {
-      requestedUsd: added / MICRO,
-      ceilingUsd: cap / MICRO,
-      committedUsd: committed / MICRO,
-      allocation: repair ? "repair" : "production",
-      allocationUsd: allocation / MICRO,
-      allocationUsedUsd: used / MICRO,
-      repairReserveFraction: fraction,
-      maxAdmissibleUsd: maxMicros / MICRO,
-    }),
+    refusal: new BudgetError(
+      "BUDGET_EXCEEDED",
+      `${message} At most ${usd(maxMicros)} can be admitted now.${awaitingNote}`,
+      {
+        requestedUsd: added / MICRO,
+        ceilingUsd: cap / MICRO,
+        committedUsd: committed / MICRO,
+        awaitingReceiptUsd: awaitingMicros / MICRO,
+        awaitingReceipt: awaiting.map((job) => job.operationId),
+        allocation: repair ? "repair" : "production",
+        allocationUsd: allocation / MICRO,
+        allocationUsedUsd: used / MICRO,
+        repairReserveFraction: fraction,
+        maxAdmissibleUsd: maxMicros / MICRO,
+      },
+    ),
   });
   const percent = `${Number((fraction * 100).toFixed(4))}%`;
   const already = (micros: number) => (micros > 0 ? `, ${usd(micros)} already committed` : "");
@@ -674,6 +690,74 @@ export class OperationStore {
     this.recordProviderCost(id);
     return job;
   }
+  /**
+   * Reopen a provider-refused, no-charge attempt (an insufficient balance, say) so resuming the same operation submits
+   * it again (2026-12-10). One transaction: re-admit the reservation under every current limit (refusing, and leaving
+   * the job failed, if it no longer fits), move the refused attempt's request ID, URLs, error and no-charge release to
+   * `refusedAttempts`, and return the job to `reserved` with its frozen body and uploads. The next submit sends the
+   * same bytes under the next attempt's idempotency key. The refused attempt charged nothing, so it is not a paid
+   * attempt. Called under the operation work lease.
+   */
+  reopenRefusedAttempt(id: string): GenerationJob {
+    assertProductionSpend(path.dirname(path.dirname(this.file)));
+    this.assertNotPaused();
+    return this.transaction((database) => {
+      const job = database && Object.hasOwn(database.jobs, id) ? database.jobs[id] : undefined;
+      if (!database || !job || !reopenableRefusal(job) || job.release?.reason !== "confirmed-no-charge")
+        throw new BudgetError(
+          "CONFLICT",
+          "Only a provider-refused attempt with a confirmed no-charge release can be submitted again.",
+        );
+      const policy = this.policy();
+      this.assertPolicyOperation(job, policy);
+      // The same guard as a new reservation: never a second possibly-charged attempt while another job for this asset
+      // is unresolved (review, 2026-12-10).
+      if (
+        Object.values(database.jobs).some(
+          (peer) =>
+            peer.operationId !== job.operationId &&
+            peer.assetId === job.assetId &&
+            (peer.state === "unknown" || peer.state === "submitting"),
+        )
+      )
+        throw new BudgetError(
+          "CONFLICT",
+          "Resolve ambiguous submission before creating another paid attempt for this asset.",
+        );
+      const amount = liability(reservationUsd(job.quote));
+      const { refusal } = admission(database, policy?.budget, amount, amount, job.repair);
+      if (refusal) throw refusal;
+      const now = new Date().toISOString();
+      job.refusedAttempts = [
+        ...(job.refusedAttempts ?? []),
+        {
+          idempotencyKey: attemptIdempotencyKey(job),
+          ...(job.providerRequestId ? { providerRequestId: job.providerRequestId } : {}),
+          ...(job.providerUrls ? { providerUrls: job.providerUrls } : {}),
+          error: job.error ?? "provider refusal",
+          release: { ...job.release, reason: "confirmed-no-charge" as const },
+          reopenedAt: now,
+        },
+      ];
+      job.providerRequestId = undefined;
+      job.providerUrls = undefined;
+      job.queueRoute = undefined;
+      job.release = undefined;
+      job.refundedFailure = undefined;
+      job.retryableRefusal = undefined;
+      job.error = undefined;
+      job.paidAttempts = Math.max(0, job.paidAttempts - 1);
+      job.reservedMicros = amount;
+      job.state = "reserved";
+      job.updatedAt = now;
+      job.history.push({
+        state: "reserved",
+        at: now,
+        note: `Provider refused attempt ${job.refusedAttempts.length} with no charge; resubmitting the same body as a new attempt.`,
+      });
+      return { database, result: job };
+    }, true);
+  }
   /** Called under the operation work lease; one ledger entry per completed/refunded request. */
   recordProviderCost(id: string): void {
     const job = this.snapshot().jobs[id];
@@ -683,7 +767,7 @@ export class OperationStore {
           .trim()
           .split("\n")
           .filter(Boolean)
-          .map((line) => JSON.parse(line) as { operationId?: string })
+          .map((line) => JSON.parse(line) as { operationId?: string; providerRequestId?: string })
       : [];
     const noCharge = job.release?.reason === "confirmed-no-charge";
     const assetId =
@@ -698,10 +782,15 @@ export class OperationStore {
         : assetId;
     const estimateNote =
       job.quote.confidence === "user-bound" ? "Admitted user planning bound" : "Admitted quote expected USD";
-    if (!rows.some((row) => row.operationId === id))
+    // One row per provider request. A job that was refused and resubmitted (refusedAttempts) has a row per attempt,
+    // told apart by request ID; an operation's first attempt keeps the historical one-row-per-operation rule.
+    const recorded = job.refusedAttempts?.length
+      ? rows.some((row) => row.operationId === id && row.providerRequestId === job.providerRequestId)
+      : rows.some((row) => row.operationId === id);
+    if (!recorded)
       appendFileSync(
         ledger,
-        `${JSON.stringify({ ts: job.updatedAt, projectId: this.projectId, operationId: id, provider: job.provider, service: job.provider, model: job.endpoint, stage: job.stage, assetId: ledgerAssetId, units: noCharge ? 0 : 1, unitName: "request", estimatedUsd: noCharge ? 0 : job.quote.expectedUsd, actualUsd: noCharge ? 0 : null, notes: job.release?.source ?? `${estimateNote}; source=${job.quote.source}; reconcile actual billing against this operation.` })}\n`,
+        `${JSON.stringify({ ts: job.updatedAt, projectId: this.projectId, operationId: id, ...(job.providerRequestId ? { providerRequestId: job.providerRequestId } : {}), provider: job.provider, service: job.provider, model: job.endpoint, stage: job.stage, assetId: ledgerAssetId, units: noCharge ? 0 : 1, unitName: "request", estimatedUsd: noCharge ? 0 : job.quote.expectedUsd, actualUsd: noCharge ? 0 : null, notes: job.release?.source ?? `${estimateNote}; source=${job.quote.source}; reconcile actual billing against this operation.` })}\n`,
       );
   }
   transitionJob(
@@ -714,6 +803,7 @@ export class OperationStore {
       result?: Record<string, unknown>;
       error?: string;
       refundedFailure?: true;
+      retryableRefusal?: true;
       note?: string;
       expectedState?: JobStatus;
     } = {},
@@ -789,6 +879,7 @@ export class OperationStore {
         if (patch.queueRoute) job.queueRoute = patch.queueRoute;
         if (patch.result) job.result = patch.result;
         if (patch.refundedFailure) job.refundedFailure = true;
+        if (patch.retryableRefusal) job.retryableRefusal = true;
         if (patch.error) job.error = patch.error;
         else if (next !== "failed" && next !== "unknown") job.error = undefined;
         job.state = next;
@@ -893,13 +984,26 @@ export class OperationStore {
       return { database, result: job };
     });
   }
+  /**
+   * `reservedUsd` keeps its meaning (every reservation). Its split (2026-12-10): `awaitingReceiptUsd` is held by
+   * finished jobs (published, failed or cancelled) that may have been charged and have no receipt yet: spent by
+   * estimate, not by invoice; `inFlightUsd` by jobs still reserved, submitting or running. Both count against the
+   * ceiling, as does `settledUsd` (receipts). Only a receipt turns an estimate into spend; it frees headroom only
+   * when the receipt is below the reservation.
+   */
   summary() {
     const database = this.snapshot();
     const totals = accounting(database);
+    const awaiting = Object.values(database.jobs).filter(
+      (job) => awaitsReceipt(job) && ["published", "failed", "cancelled"].includes(job.state),
+    );
+    const awaitingMicros = awaiting.reduce((sum, job) => sum + job.reservedMicros, 0);
     return {
       currency: "USD" as const,
       ceilingUsd: database.policy.ceilingUsd,
       reservedUsd: totals.reserved / MICRO,
+      awaitingReceiptUsd: awaitingMicros / MICRO,
+      inFlightUsd: (totals.reserved - awaitingMicros) / MICRO,
       settledUsd: totals.settled / MICRO,
       availableUsd: Math.max(0, limit(database.policy.ceilingUsd) - totals.reserved - totals.settled) / MICRO,
       overBudget: totals.reserved + totals.settled > limit(database.policy.ceilingUsd),

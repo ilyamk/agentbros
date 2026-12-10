@@ -6,6 +6,7 @@ import { CliErrorObject } from "../cli";
 import { createHash } from "node:crypto";
 import { claimOperationWork } from "./work-lease";
 import { OperationStore, BudgetError } from "./store";
+import { attemptIdempotencyKey, reopenableRefusal } from "./refusals";
 import {
   ProviderUrlsSchema,
   QueueRouteSchema,
@@ -22,11 +23,14 @@ export interface JobProvider {
     input: Record<string, unknown>,
     context: { uploads: ProviderUpload[]; persistUpload: (upload: ProviderUpload) => void },
   ): Promise<Record<string, unknown>>;
-  /** No automatic retry: a lost response may still have created a paid job. */
+  /**
+   * No automatic retry: a lost response may still have created a paid job. `idempotencyKey` is the current attempt's
+   * key: the operation ID, or `<operationId>.r<n>` after n provider-refused attempts (refusals.ts).
+   */
   submit(
     endpoint: string,
     input: Record<string, unknown>,
-    context?: { operationId: string; body?: string },
+    context?: { operationId: string; idempotencyKey?: string; body?: string },
   ): Promise<{ requestId: string; providerUrls?: ProviderUrls }>;
   /** `context` holds what the job stored at submit: the queue URLs the provider returned, and the OpenAPI route the caller supplied. */
   inspect(
@@ -36,7 +40,8 @@ export interface JobProvider {
   ): Promise<
     | { state: "queued" | "running" }
     | { state: "completed"; result: Record<string, unknown> }
-    | { state: "failed"; message: string; refunded?: boolean }
+    /** `retryable`: a no-charge refusal before any work (an insufficient balance); the same request may be sent again. */
+    | { state: "failed"; message: string; refunded?: boolean; retryable?: boolean }
   >;
 }
 export type Publisher = (result: Record<string, unknown>, job: GenerationJob) => Promise<Record<string, unknown>>;
@@ -78,8 +83,13 @@ export async function runGenerationStep(options: {
     if (
       job.state === "failed" &&
       (job.refundedFailure || (job.provider === "higgsfield" && job.release?.reason === "confirmed-no-charge"))
-    )
-      return store.confirmNoCharge(job.operationId, job.release?.source ?? `${job.provider} status: ${job.error}`);
+    ) {
+      // Repair an interrupted release first (idempotent), then decide: a refused, unbilled attempt of an idempotent
+      // request is submitted again (the account may have been topped up); any other refunded failure is terminal.
+      job = store.confirmNoCharge(job.operationId, job.release?.source ?? `${job.provider} status: ${job.error}`);
+      if (!provider.idempotentSubmit || !reopenableRefusal(job)) return job;
+      job = store.reopenRefusedAttempt(job.operationId);
+    }
     const recovering =
       provider.idempotentSubmit &&
       ["submitting", "unknown"].includes(job.state) &&
@@ -145,7 +155,11 @@ export async function runGenerationStep(options: {
         submitted = await provider.submit(
           job.endpoint,
           job.requestBody !== undefined ? (JSON.parse(job.requestBody) as Record<string, unknown>) : input,
-          { operationId: job.operationId, ...(job.requestBody !== undefined ? { body: job.requestBody } : {}) },
+          {
+            operationId: job.operationId,
+            idempotencyKey: attemptIdempotencyKey(job),
+            ...(job.requestBody !== undefined ? { body: job.requestBody } : {}),
+          },
         );
         if (!submitted.requestId) throw new Error("Provider returned no request ID");
       } catch (error) {
@@ -175,6 +189,13 @@ export async function runGenerationStep(options: {
           note: "Submit outcome is ambiguous; reservation retained",
         });
       }
+      // A provider that answers a new attempt's key with an already refused request would loop on the same failure:
+      // stop, keep the reservation, and leave it for reconciliation.
+      if (job.refusedAttempts?.some((attempt) => attempt.providerRequestId === submitted.requestId))
+        return store.transitionJob(job.operationId, "failed", {
+          error: `Provider returned the already refused request ${submitted.requestId} for a new attempt.`,
+          note: "Retain liability; reconcile the provider request before submitting again",
+        });
       // The request ID is what proves ownership of the paid job: queue URLs that
       // do not validate are dropped (old endpoint-root polling) rather than risk losing it.
       const providerUrls = ProviderUrlsSchema.safeParse(submitted.providerUrls);
@@ -207,6 +228,7 @@ export async function runGenerationStep(options: {
         job = store.transitionJob(job.operationId, "failed", {
           error: status.message,
           ...(status.refunded ? { refundedFailure: true as const } : {}),
+          ...(status.refunded && status.retryable ? { retryableRefusal: true as const } : {}),
         });
         return status.refunded
           ? store.confirmNoCharge(job.operationId, `${job.provider} status: ${status.message}`)

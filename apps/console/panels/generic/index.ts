@@ -5,6 +5,7 @@
 import { ALL_ROUTES, registerPanels, WEIGHT, type PanelDef } from "../registry";
 import { formatUsd } from "@/lib/format";
 import { plural } from "@/i18n";
+import { ActivityPanel } from "./activity";
 import { AdvisoriesPanel } from "./advisories";
 import { AgentsPanel } from "./agents";
 import { AssetsPanel } from "./assets";
@@ -13,6 +14,15 @@ import { activeGenerations, GenerationsPanel } from "./generations";
 import { HistoryPanel } from "./history";
 import { ceilingOf, MoneyPanel } from "./money";
 import { StepGuardPanel } from "./step-guard";
+
+/** The newest narrative line of the active run, else of today's runs (`AgentRun.lastNote`), one line. */
+export function latestNote(view: Parameters<PanelDef["when"]>[0]): string | undefined {
+  const active = view.agents.active?.lastNote;
+  if (active) return active;
+  return [...view.agents.today]
+    .filter((run) => run.lastNote && run.lastNoteAt)
+    .sort((a, b) => Date.parse(b.lastNoteAt!) - Date.parse(a.lastNoteAt!))[0]?.lastNote;
+}
 
 const openCards = (view: Parameters<PanelDef["when"]>[0]) =>
   view.cards.filter((card) => card.expectsAnswer && !card.answer).length;
@@ -47,6 +57,17 @@ export const GENERIC_PANELS: PanelDef[] = [
     component: AgentsPanel,
     title: (d) => d.agents.title,
     summary: (d, view, locale) => plural(d.agents.runs, view.agents.today.length, locale),
+  },
+  {
+    // What the agent was asked, did and answered, per chat session and turn (2026-12-10). Open while an agent works.
+    id: "generic.activity",
+    routes: ALL_ROUTES,
+    when: () => true,
+    weight: (view) => (view.agents.active ? WEIGHT.normal + 12 : WEIGHT.normal - 2),
+    collapsedWhen: (view) => !view.agents.active,
+    component: ActivityPanel,
+    title: (d) => d.activity.title,
+    summary: (_d, view) => latestNote(view),
   },
   {
     // Paid model generations (2026-11-20): the current content of a project that only has generations.

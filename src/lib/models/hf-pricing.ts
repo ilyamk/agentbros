@@ -138,6 +138,28 @@ export function parseHiggsfieldPricing(description: string): { tiers: Higgsfield
         extras: [{ field: "image_urls", includedCount: 5, usdPerExtra: 0.08 }],
       },
     ]);
+  // Happy Wan (2026-12-10): billed seconds = measured input video seconds + output seconds. Only the
+  // no-video-input case is a plain output-second rate; with a video input the price stays unknown.
+  const summed =
+    /^USD per second by resolution: (\d+p \$\d+(?:\.\d+)?(?:; \d+p \$\d+(?:\.\d+)?)*)\. Price = \(total measured input video seconds \+ output seconds\) × rate\. Output seconds equal the requested duration\.$/u.exec(
+      description,
+    );
+  if (summed) return finish(tiersFrom(summed[1]!.replaceAll(" $", ": $"), {}, "absent"));
+  // Happy Wan Prime (2026-12-10): separate input and output rates per resolution, same column order.
+  const split =
+    /^USD per second by resolution \((\d+p(?: \/ \d+p)*)\): input video (\$\d+(?:\.\d+)?(?: \/ \$\d+(?:\.\d+)?)*); output video (\$\d+(?:\.\d+)?(?: \/ \$\d+(?:\.\d+)?)*)\. Price = total measured input video seconds × input rate \+ output seconds × output rate\. Output seconds equal the requested duration\.$/u.exec(
+      description,
+    );
+  if (split) {
+    const resolutions = split[1]!.split(" / "),
+      inputs = split[2]!.split(" / "),
+      outputs = split[3]!.split(" / ");
+    if (inputs.length !== resolutions.length || outputs.length !== resolutions.length)
+      return unknown("Mismatched resolution rate columns");
+    return finish(
+      tiersFrom(resolutions.map((resolution, index) => `${resolution}: ${outputs[index]!}`).join("; "), {}, "absent"),
+    );
+  }
   const light = /^Price per second \(output\): ((?:\d+p — \$\d+(?:\.\d+)?)(?:; \d+p — \$\d+(?:\.\d+)?)*)\.$/u.exec(
     description,
   );
@@ -951,6 +973,8 @@ export async function syncHiggsfieldPrices(
 }
 
 export type HiggsfieldScenarioEntry = FalCatalogEntry & { inputSchema?: JsonSchema };
+export const SCHEMALESS_PROBE_SCENARIO = "schemaless-probe";
+const SCHEMALESS_PROBE_PROMPT = "a red fox in snow";
 
 function scenarioSchema(entry: HiggsfieldScenarioEntry): JsonSchema | undefined {
   if (entry.inputSchema) return entry.inputSchema;
@@ -1165,6 +1189,43 @@ export async function syncHiggsfieldScenarioEstimates(
       }),
     );
   };
+  // A catalogue model whose docs (and so schema) are not published yet still has an /estimate route.
+  // One free prompt-only probe records its pricing description, so parsable rates price explicit requests
+  // before the docs arrive. A rejected probe is a visible gap, never a sync failure.
+  for (const entry of new Map(entries.map((row) => [row.endpoint, row])).values()) {
+    if (!entry.category.startsWith("text-to-") || entry.status !== "active") continue;
+    let schema: JsonSchema | undefined;
+    try {
+      schema = scenarioSchema(entry);
+    } catch {
+      continue;
+    }
+    if (schema) continue;
+    const input = { prompt: SCHEMALESS_PROBE_PROMPT };
+    let result: HiggsfieldScenarioResult;
+    try {
+      const estimate = await estimateHiggsfield(entry.endpoint, input, countedFetch, {
+        ...options,
+        maxRetries: options.maxRetries ?? 2,
+      });
+      merge(entry, estimate);
+      result = {
+        endpoint: entry.endpoint,
+        scenario: SCHEMALESS_PROBE_SCENARIO,
+        status: "success",
+        inputKey: estimateKey(entry.endpoint, input),
+        estimate,
+      };
+    } catch (error) {
+      result = {
+        endpoint: entry.endpoint,
+        scenario: SCHEMALESS_PROBE_SCENARIO,
+        status: "skipped",
+        reason: `Schemaless pricing probe rejected: ${error instanceof Error ? error.message : "estimate failed"}`,
+      };
+    }
+    results.push(result);
+  }
   await Promise.all(
     Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
       while (cursor < queue.length) {

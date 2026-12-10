@@ -537,6 +537,13 @@ export type FalUnitPriceInput = {
   resolutionFixed?: boolean;
 };
 /** Shared scenario/request formula; no dimensions, durations or conditional tiers are guessed. */
+/**
+ * Page tiers and schema enums spell the same resolution differently ("4K" on a page, "4k" in the fal schema); compare
+ * case-insensitively, never by rewriting the provider input (2026-12-10).
+ */
+export function sameResolution(a: string | undefined, b: string | undefined): boolean {
+  return a !== undefined && b !== undefined && a.toLowerCase() === b.toLowerCase();
+}
 export function estimateFalUnitPrice(
   row: FalUnitSemantics,
   apiRate: number,
@@ -566,12 +573,12 @@ export function estimateFalUnitPrice(
     const matches = row.clips.filter(
       (clip) =>
         clip.durationSec === input.durationSec &&
-        (clip.resolution === undefined || clip.resolution === input.resolution),
+        (clip.resolution === undefined || sameResolution(clip.resolution, input.resolution)),
     );
     if (
       !matches.length &&
       row.clips.some((clip) => clip.resolution) &&
-      !row.clips.some((clip) => clip.resolution === input.resolution)
+      !row.clips.some((clip) => sameResolution(clip.resolution, input.resolution))
     )
       return { reason: `no page tariff for ${input.resolution ?? "unspecified resolution"}` };
     if (matches.length !== 1) return { reason: `No page clip tariff for exactly ${input.durationSec} seconds` };
@@ -601,14 +608,14 @@ export function estimateFalUnitPrice(
   if (row.tiers) {
     const matches = row.tiers.filter(
       (tier) =>
-        (tier.when.resolution === undefined || tier.when.resolution === resolution) &&
+        (tier.when.resolution === undefined || sameResolution(tier.when.resolution, resolution)) &&
         (tier.when.generateAudio === undefined || tier.when.generateAudio === input.generateAudio) &&
         (tier.when.voiceControl === undefined || tier.when.voiceControl === (input.voiceControl ?? false)),
     );
     if (
       !matches.length &&
       row.tiers.some((tier) => tier.when.resolution) &&
-      !row.tiers.some((tier) => tier.when.resolution === resolution)
+      !row.tiers.some((tier) => sameResolution(tier.when.resolution, resolution))
     )
       return { reason: `no page tariff for ${resolution ?? "unspecified resolution"}` };
     if (matches.length !== 1) return { reason: "Pricing needs an unambiguous resolution/audio tier" };

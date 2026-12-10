@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "id": "micro-drama",
+  "title": "Micro-drama series",
+  "status": "draft",
+  "reviewedAt": "2026-12-10",
+  "summary": "Serialised vertical fiction for TikTok, Reels and Shorts: 15-90 s generated episodes with recurring characters, each turning once and ending on a cliffhanger, across a season.",
+  "triggers": {
+    "en": [
+      "micro drama",
+      "micro-drama",
+      "microdrama",
+      "vertical drama",
+      "vertical series",
+      "mini series",
+      "mini-series",
+      "miniseries",
+      "mini drama",
+      "short drama",
+      "drama series",
+      "drama series for tiktok",
+      "web series",
+      "soap opera",
+      "cliffhanger",
+      "season of episodes",
+      "revenge drama",
+      "rivalry"
+    ],
+    "ru": [
+      "мини-драм",
+      "мини драм",
+      "микродрам",
+      "микро-драм",
+      "мини-сериал",
+      "мини сериал",
+      "минисериал",
+      "вертикальн сериал",
+      "сериал для тикток",
+      "сериал для рилс",
+      "сериал для шортс",
+      "короткий сериал",
+      "веб-сериал",
+      "сериал",
+      "клиффхэнгер",
+      "клифхэнгер",
+      "клиффхенгер",
+      "клифхенгер",
+      "серий для тикток",
+      "серий для рилс",
+      "серий для шортс"
+    ],
+    "zh": [
+      "微短剧",
+      "竖屏短剧",
+      "竖屏剧",
+      "短剧",
+      "ai短剧",
+      "短剧剧本",
+      "迷你剧",
+      "网剧",
+      "霸总",
+      "爽剧",
+      "甜宠",
+      "虐恋",
+      "豪门",
+      "战神",
+      "短剧系列",
+      "系列短剧",
+      "剧本",
+      "复仇"
+    ],
+    "generic": [
+      "сериал",
+      "短剧",
+      "soap opera",
+      "web series",
+      "剧本"
+    ]
+  },
+  "notFor": [
+    {
+      "when": "one standalone generated film (a short story, mood film or music film) with no season or recurring episodes",
+      "use": "ai-film"
+    },
+    {
+      "when": "recurring informational episodes (tips, news, lessons, a host's rubric) rather than serialised fiction",
+      "use": "content-series"
+    },
+    {
+      "when": "a creator or customer talking about a product to sell it, even in a dramatised skit",
+      "use": "ugc-ad"
+    },
+    {
+      "when": "a teaser or trailer that announces a show, season or release rather than an episode of it",
+      "use": "teaser-trailer"
+    }
+  ],
+  "route": {
+    "kind": "film",
+    "filmType": "ai-video",
+    "start": "pnpm film:init --project <id> --type ai-video --playbook micro-drama --title <short name>"
+  },
+  "alternatives": [
+    {
+      "when": "a greenlit season of episodes after the pilot: a content-series campaign whose film members carry this playbook",
+      "route": {
+        "kind": "campaign",
+        "scenario": "content-series",
+        "start": "pnpm campaign:production --project <season-id> --action plan --request <file>"
+      }
+    }
+  ],
+  "agents": [
+    "campaign-producer"
+  ],
+  "skills": [
+    "micro-drama-writing",
+    "world-and-entity-bible",
+    "reference-preparation",
+    "model-and-asset-production",
+    "directing-and-performance",
+    "cinematography",
+    "editorial-storytelling",
+    "captions-and-localization",
+    "sound-design-and-mix",
+    "reel-editing",
+    "qa-and-delivery"
+  ],
+  "library": {
+    "categories": [
+      "finish",
+      "typography"
+    ],
+    "blocks": [
+      "film-finish",
+      "type-masked-editorial"
+    ]
+  },
+  "commands": [
+    "film:next",
+    "film:approve",
+    "film:policy",
+    "entity:card",
+    "asset:board",
+    "asset:import",
+    "refs:profiles",
+    "refs:plan",
+    "refs:derive",
+    "refs:pack",
+    "voices",
+    "voices:manage",
+    "generate:dialogue",
+    "narration:check",
+    "speech:local",
+    "models:pick",
+    "fal:find",
+    "fal:quote",
+    "hf:quote",
+    "fal:batch",
+    "generate:image",
+    "generate:model",
+    "budget",
+    "cost:report",
+    "film:measure",
+    "campaign:production",
+    "campaign:next",
+    "delivery",
+    "series:bible",
+    "beats:check"
+  ],
+  "read": [],
+  "stepRead": {
+    "script-variants": [
+      ".agents/skills/micro-drama-writing/SKILL.md",
+      ".agents/skills/micro-drama-writing/references/episode-grammar.md",
+      ".agents/skills/micro-drama-writing/references/cliffhangers.md",
+      ".agents/skills/micro-drama-writing/references/dialogue.md"
+    ],
+    "script": [
+      ".agents/skills/micro-drama-writing/references/season-arc.md"
+    ],
+    "material": [
+      ".agents/skills/micro-drama-writing/references/continuity.md",
+      "docs/entity-workflow.md",
+      ".agents/skills/reference-preparation/SKILL.md"
+    ],
+    "critic": [
+      ".agents/skills/micro-drama-writing/references/episode-qa.md"
+    ]
+  },
+  "qa": [
+    "Lines: the local transcript (speech:local) matches every approved line; a missing or wrong line fails. Name pronunciation is the user's verdict",
+    "Beats: a frame sheet (one still per 1-1.5 s, beats:check) laid against the beat sheet marks each beat present, partial or missing; a missing payoff, turn or cliffhanger fails",
+    "Identity: the episode's frames beside the pinned cards on asset:board hold face, wardrobe invariants and props; a swapped item or changed face is a regeneration, never a new seed",
+    "Story-carrying readable text (messages, reports, contracts) is a deterministic overlay; readable text generated by the video model fails",
+    "A silent cold-viewer pass can say what the lead wanted, what stopped them, what changed and why the episode ended there",
+    "Every defect has one disposition (keep, trim, fix in post, edit, reroll, rewrite); retries stay within the budget set before the first paid request",
+    "Last frame: holds on the intended image, no fade and no blur on the subject; next-episode continuity frames come from before the first drift point",
+    "Safe zones: captions and the Part N title sit outside each platform's overlay areas",
+    "Technical: duration, fps and loudness through the delivery check; film:measure for cut rhythm (a cut every 1-3 s, average shot about 2.5 s)",
+    "Every platform version is a real creative or format adaptation and carries that platform's AI label; nothing is altered to evade duplicate, fingerprint or AI detection, and no metadata, Content Credentials or AI label is stripped"
+  ],
+  "benchmarks": [],
+  "intake": [
+    {
+      "ask": "What is the premise, and do you have a script or story already, or shall I write the season?",
+      "why": "The series bible (logline, season question, trope, arc) is written from it",
+      "default": "the season is written at the bible step from your premise"
+    },
+    {
+      "ask": "How long is each episode (15, 20, 30, 60 or 90 s), and how many episodes?",
+      "why": "Length sets the episode grammar, beat budget and generation mode; count sets the season arc and the campaign allocations",
+      "default": "30 s episodes; a pilot first, then the season count"
+    },
+    {
+      "ask": "Does a real person appear (you or someone else) with their face or voice, and do we have their recorded consent?",
+      "why": "A real likeness needs likenessConsent on its card and a cloned voice consent on its VoiceRef; never assumed",
+      "default": "invented characters and library voices only"
+    },
+    {
+      "ask": "What may generation spend per episode and in total, and may I run the episode loop on autopilot within it?",
+      "why": "Every episode is paid generation; autopilot needs your own words in film:policy and stops at consent, budget raises, publishing and the final review"
+    },
+    {
+      "ask": "Which platforms, and in which languages?",
+      "why": "Sets formats, caption placement, the AI label list and any subtitle or dubbing versions",
+      "default": "TikTok, Reels and Shorts, vertical, in the brief's language"
+    },
+    {
+      "ask": "Does a real product or brand appear?",
+      "why": "A real product is shown only from its owner's photos, never invented",
+      "default": "no real product or brand"
+    }
+  ],
+  "profiles": [
+    {
+      "platform": "tiktok",
+      "formats": [
+        "vertical"
+      ],
+      "durationSec": {
+        "min": 15,
+        "max": 90
+      },
+      "captions": "clean-sentence",
+      "note": "Realistic AI scenes or people carry TikTok's AI-generated label or may be removed; 9:16; Part N in the caption, episode 1 pinned"
+    },
+    {
+      "platform": "instagram-reels",
+      "formats": [
+        "vertical"
+      ],
+      "durationSec": {
+        "min": 15,
+        "max": 90
+      },
+      "captions": "clean-sentence",
+      "note": "Meta labels photorealistic AI video and realistic audio; disclose at upload. Captions and Part N stay inside the Reels safe zone"
+    },
+    {
+      "platform": "youtube-shorts",
+      "formats": [
+        "vertical"
+      ],
+      "durationSec": {
+        "min": 15,
+        "max": 90
+      },
+      "captions": "clean-sentence",
+      "note": "Shorts run up to 3 min; realistic altered or synthetic content is disclosed at upload. Band is a house rule for episodes"
+    }
+  ],
+  "starter": {
+    "blocks": [
+      "film-finish",
+      "type-masked-editorial"
+    ],
+    "note": "One shared film-finish grain over generated shots ties episodes together; Part N and bridge titles are type over picture, never generated. The look comes from the approved cards and key frames"
+  },
+  "variants": []
+}
