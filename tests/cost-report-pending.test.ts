@@ -87,3 +87,58 @@ test("cost:report names a published fal job without a receipt as reserved and un
   assert.equal(empty.reservedUnreconciledUsd, 0);
   assert.deepEqual(empty.pendingReconciliation, []);
 });
+
+test("cost:report counts a Higgsfield estimate row once: inside totalUsd, not again as reserved outside it", (t) => {
+  const cwd = mkdtempSync(path.join(tmpdir(), "cost-report-hf-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const directory = path.join(cwd, "public/projects/hf/pipeline");
+  mkdirSync(directory, { recursive: true });
+  const store = new OperationStore("hf", { directory });
+  store.configure({ ceilingUsd: 1, maxJobUsd: 1, repairReserveFraction: 0, maxPaidAttemptsPerAsset: 2 }, USER_GRANT);
+  const id = "higgsfield:episode";
+  store.reserveOperation({
+    operationId: id,
+    provider: "higgsfield",
+    endpoint: "bytedance/seedance-2.5/reference-to-video",
+    inputHash: "hash-episode",
+    assetId: "episode",
+    repair: false,
+    quote: {
+      currency: "USD",
+      lowUsd: 0,
+      expectedUsd: 0.5,
+      highUsd: 0.5,
+      bounded: true,
+      source: "offline bound",
+      asOf: "2026-12-10",
+      confidence: "user-bound",
+    },
+  });
+  store.transitionJob(id, "submitting");
+  store.transitionJob(id, "queued", { providerRequestId: "request-1" });
+  store.transitionJob(id, "result-ready", { result: { video: { url: "https://cdn.higgsfield.ai/out.mp4" } } });
+  store.recordProviderCost(id);
+  store.transitionJob(id, "downloading");
+  store.transitionJob(id, "validated");
+  store.transitionJob(id, "published");
+
+  const { metadata } = report(cwd, "hf");
+  assert.equal(metadata.totalUsd, 0.5);
+  assert.equal(metadata.reservedUnreconciledUsd, 0);
+  assert.deepEqual(metadata.pendingReconciliation, [
+    {
+      operationId: id,
+      endpoint: "bytedance/seedance-2.5/reference-to-video",
+      reservedUsd: 0.5,
+      estimateInTotalUsd: 0.5,
+    },
+  ]);
+  const markdown = readFileSync(path.join(directory, "cost-report.md"), "utf8");
+  assert.match(
+    markdown,
+    /\$0 reserved and unreconciled; not counted in the total above\. Jobs marked _estimate in total_/,
+  );
+  assert.ok(markdown.includes(`pnpm budget --project hf --operation-id ${id} --receipt <receipt.json>`), markdown);
+  // The store still holds the estimate against the ceiling, as spent by estimate awaiting a receipt.
+  assert.equal(store.summary().awaitingReceiptUsd, 0.5);
+});

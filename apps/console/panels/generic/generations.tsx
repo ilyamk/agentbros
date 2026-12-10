@@ -1,6 +1,7 @@
 /**
  * Generations (2026-11-20): every paid model job of the project as a card, newest first: endpoint, state, the
- * provider's error as written, reserved and settled money (a reservation never reads as free), elapsed time, the prompt
+ * provider's error as written, its cost (`lib/job-cost.ts`, 2026-12-10: settled, held, not billed; a reservation never
+ * reads as free or as spent) and the cost per video of every job above the cards, elapsed time, the prompt
  * and references, and once published the result in the media slot's player (frame strip, stepping). Above them the
  * latest model preparation: its prompt, references, board samples, approval and rights. Read-only: it shows
  * `view.generations` and never acts.
@@ -9,7 +10,7 @@ import type { Generation, ModelPreparationView } from "@contract";
 import { Clock, Sparkles, TriangleAlert } from "lucide-react";
 import { plural, useI18n } from "@/i18n";
 import { useNow } from "@/lib/clock";
-import { formatDuration, formatTime, formatUsd } from "@/lib/format";
+import { formatDuration, formatTime } from "@/lib/format";
 import { MediaSlot } from "@/media";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Disclosure } from "@/components/ui/disclosure";
 import type { PanelProps } from "../registry";
 import { JOB_TONE } from "./money";
+import { CostBadge, CostList } from "./cost-list";
 import { PromptBlock } from "./prompt-block";
 import { CompareButton } from "@/views/media/compare-button";
 import { projectHref } from "@/lib/router";
@@ -40,36 +42,6 @@ function elapsedMs(job: Generation, now: number): number | undefined {
   if (!start) return undefined;
   const end = job.finishedAt ? Date.parse(job.finishedAt) : ACTIVE_STATES.has(job.state) ? now : undefined;
   return end === undefined ? undefined : Math.max(0, end - Date.parse(start));
-}
-
-function MoneyLine({ job }: { job: Generation }) {
-  const { d, f, locale } = useI18n();
-  const usd = (value: number) => formatUsd(value, locale);
-  const parts: string[] = [];
-  if (job.costUsd !== undefined) parts.push(f(d.generations.settled, { amount: usd(job.costUsd) }));
-  if (job.reservedUsd > 0)
-    parts.push(
-      f(
-        job.state === "published" || job.state === "validated"
-          ? d.generations.reservedUnsettled
-          : d.generations.reserved,
-        {
-          amount: usd(job.reservedUsd),
-        },
-      ),
-    );
-  if (job.noCharge) parts.push(d.generations.noCharge);
-  if (!job.priceKnown && job.costUsd === undefined) parts.push(d.generations.priceUnknown);
-  // The quote matters while the job can still be billed; a failed or cancelled job's quote would read as a charge.
-  else if (
-    job.quotedUsd !== undefined &&
-    job.costUsd === undefined &&
-    !job.noCharge &&
-    job.state !== "failed" &&
-    job.state !== "cancelled"
-  )
-    parts.push(f(d.generations.quoted, { amount: usd(job.quotedUsd) }));
-  return <span className="tabular-nums">{parts.join(" · ")}</span>;
 }
 
 export function GenerationCard({ job, project }: { job: Generation; project: string }) {
@@ -102,7 +74,10 @@ export function GenerationCard({ job, project }: { job: Generation; project: str
         </CardHeader>
         <CardContent className="flex min-w-0 flex-col gap-3">
           <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            <MoneyLine job={job} />
+            <span className="inline-flex min-w-0 items-start gap-1 font-medium text-foreground">
+              <span className="sr-only">{d.cost.label}: </span>
+              <CostBadge job={job} />
+            </span>
             {job.submittedAt ? <span>{formatTime(job.submittedAt, locale, true)}</span> : null}
             {job.preparation ? <span>{f(d.generations.preparationOf, { id: job.preparation })}</span> : null}
             <code className="font-mono break-all">{job.id}</code>
@@ -245,6 +220,8 @@ export function GenerationsPanel({ view }: PanelProps) {
   return (
     <div className="flex flex-col gap-4">
       {generations.templateOnly ? <p className="text-sm text-muted-foreground">{d.generations.templateOnly}</p> : null}
+      {/* Every job's cost, not only the shown cards': the older videos' money stays visible on the canvas. */}
+      <CostList jobs={generations.jobs} />
       {shown.length ? (
         <ul aria-label={d.generations.jobs} className="flex flex-col gap-3">
           {shown.map((job) => (

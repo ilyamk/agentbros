@@ -88,7 +88,23 @@ function fmtUsd(v: number | null): string {
   return `$${v.toFixed(4).replace(/\.?0+$/, "")}`;
 }
 
-type Pending = ReturnType<OperationStore["pendingReconciliation"]>;
+type Pending = (ReturnType<OperationStore["pendingReconciliation"]>[number] & { estimateInTotalUsd?: number })[];
+
+/**
+ * Pending jobs whose estimate the ledger already holds (Higgsfield writes an estimate row at its result, actual null):
+ * that amount is inside `totalUsd` as an estimate, so it is not added again as reserved-outside-the-total (2026-12-10).
+ */
+function markLedgerEstimates(
+  pending: ReturnType<OperationStore["pendingReconciliation"]>,
+  raw: ReturnType<typeof readLedger>,
+): Pending {
+  return pending.map((job) => {
+    const estimate = raw
+      .filter((row) => row.operationId === job.operationId && row.actualUsd == null && (row.estimatedUsd ?? 0) > 0)
+      .reduce((sum, row) => sum + (row.estimatedUsd ?? 0), 0);
+    return estimate > 0 ? { ...job, estimateInTotalUsd: estimate } : job;
+  });
+}
 
 function buildMarkdown(
   projectId: string,
@@ -104,13 +120,14 @@ function buildMarkdown(
 
   // Durable paid jobs (fal and others) write no ledger rows: a submitted job without a receipt is reserved, not spent.
   if (pending.length) {
+    const outside = pending.filter((job) => job.estimateInTotalUsd === undefined);
     lines.push("## Reserved, awaiting a billing receipt\n");
     lines.push(
-      `${fmtUsd(pending.reduce((sum, job) => sum + job.reservedUsd, 0))} reserved and unreconciled; not counted in the total above. Reconcile each with the provider's receipt:\n`,
+      `${fmtUsd(outside.reduce((sum, job) => sum + job.reservedUsd, 0))} reserved and unreconciled; not counted in the total above.${outside.length < pending.length ? " Jobs marked _estimate in total_ are counted above at their estimate, not their invoice." : ""} Reconcile each with the provider's receipt:\n`,
     );
     for (const job of pending)
       lines.push(
-        `- \`${job.operationId}\` (\`${job.endpoint}\`): ${fmtUsd(job.reservedUsd)} reserved. \`pnpm budget --project ${projectId} --operation-id ${job.operationId} --receipt <receipt.json>\``,
+        `- \`${job.operationId}\` (\`${job.endpoint}\`): ${fmtUsd(job.reservedUsd)} reserved${job.estimateInTotalUsd !== undefined ? ` (_estimate in total_: ${fmtUsd(job.estimateInTotalUsd)})` : ""}. \`pnpm budget --project ${projectId} --operation-id ${job.operationId} --receipt <receipt.json>\``,
       );
     lines.push("");
   }
@@ -187,8 +204,10 @@ runScript(async () => {
   emitProgress(`Reading ledger for ${projectId}…`);
   const entries = readLedger(projectId);
   const agg = aggregate(entries);
-  const pending = new OperationStore(projectId).pendingReconciliation();
-  const reservedMicros = pending.reduce((sum, job) => sum + Math.round(job.reservedUsd * 1_000_000), 0);
+  const pending = markLedgerEstimates(new OperationStore(projectId).pendingReconciliation(), entries);
+  const reservedMicros = pending
+    .filter((job) => job.estimateInTotalUsd === undefined)
+    .reduce((sum, job) => sum + Math.round(job.reservedUsd * 1_000_000), 0);
 
   let outPath: string | undefined;
   if (!jsonOnly) {
@@ -208,7 +227,8 @@ runScript(async () => {
       byStage: agg.byStage,
       byService: agg.byService,
       byModel: agg.byModel,
-      // Reserved, not spent: durable jobs with a paid attempt and no receipt or release (outside totalUsd).
+      // Durable jobs with a paid attempt and no receipt or release. `reservedUnreconciledUsd` sums those outside
+      // totalUsd; one with `estimateInTotalUsd` is already inside totalUsd at its estimate.
       pendingReconciliation: pending,
       reservedUnreconciledUsd: reservedMicros / 1_000_000,
     },

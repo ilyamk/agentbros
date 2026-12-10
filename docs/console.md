@@ -1,6 +1,6 @@
 # Studio console
 
-Last updated: 2026-11-20
+Last updated: 2026-12-10
 
 The studio console is a local web page that shows every project live and takes the user's decisions where they are easiest to make well. It runs on `127.0.0.1`, beside the chat: in the Claude Code desktop preview pane, the Codex in-app browser or any browser. Design and decisions: [RFC 0004](rfcs/0004-studio-console.md). Project header, step rail and how agents should drive steps: [project page](console-steps.md). Code: `src/lib/console/` (server, projector, actions), `src/lib/local-server/` (loopback security shared with `review:ui`), `apps/console/` (the React UI, [rules](../apps/console/AGENTS.md)), `scripts/hooks/` (harness hooks, [harnesses](harnesses.md#hooks)), contract `src/types/console.ts`.
 
@@ -66,6 +66,8 @@ Paid model generations are content on every route (2026-11-20; `view.generations
 
 A timeline project whose route has no material of its own (the `project:new` template with no `src/projects/<id>/`, no render, no music and no voiceover) but has generations is shown as what it is: `generations.templateOnly`, no current step, the template's render, QA and delivery steps not started, the Generations panel first and no "Open in Remotion Studio" button. Adding any route material brings the render step back.
 
+Cost per video (2026-12-10; `apps/console/lib/job-cost.ts`, `panels/generic/cost-list.tsx`): one vocabulary on the cards, the **Cost per video** table (on the canvas above the cards, so older videos keep their money in sight, and in the Media tab's Generations album), the Paid jobs table and the Assets table. Settled comes only from a receipt (less refunds); a published job without a receipt is "held, not settled yet" with its quote; a running job "held while it runs"; a failure the provider confirmed is "Not billed"; a failure still holding money says so; an unknown price is never free. Every job keeps its own row (a failed attempt is not merged into the retry that worked), the total row sums settled and held separately, and Spend by provider lists held beside spent. A generated registry asset shows the cost of the job that produced it (`AssetSummary.generation`). Spend stays $0.00 until the job store writes a receipt: settlement is the job store's work, not the console's.
+
 The top bar and the home card show reserved money beside spent ("$0.00 spent · $3.68 reserved of $9.00"; `ProjectSummary.reservedUsd`), so a reservation never reads as free. History folds consecutive runs of the same command with the same arguments that all finished well (an agent resuming a queued job by re-running `generate:model`) into one row with a count and the time span; a failed run, the run in progress or any other event in between stays its own row. The journal itself is unchanged.
 
 Media are range-served renders with frame strips, frame stepping, a stale badge when the composition changed since the render, and "Open in Remotion Studio" for the live picture ([below](#remotion-studio)). The console never runs composition code itself.
@@ -112,6 +114,10 @@ The project's top bar changes autonomy and the budget ceiling as a `policy` deci
 ## Pause, resume and stop
 
 The project's top bar pauses, resumes or stops it: `console:control --project P --state paused|running|stopped --answer "<words>" [--reason …]` writes `pipeline/session/control.json` and journals `control.changed`. While a project is paused or stopped, every non-control command fails with `PAUSED` (halt and tell the user; never retry), and the guard hook refuses it before it starts. Pause is soft: a paid job already submitted completes and keeps its result. Stop lists every in-flight paid job with its reservation; the user cancels one at a time, each on its own confirmation, through `job:cancel --project P --operation-id <id> --answer "<words>"`. A job that cannot be cancelled shows why (`cancelReason`); a cancellation is never faked. Only the user resumes.
+
+## Agent activity
+
+The **Agent activity** panel (2026-12-10; `panels/generic/activity.tsx`, `lib/activity-feed.ts`) tells what the agent was asked, what it did and what it answered, from the journal: one block per chat session (`agent.sessionId`, newest first), each a list of turns (newest open, older folded to their request): the user's request (`user-prompt`), the steps (shell calls with their description and command, the `pnpm` run each started with its result and time, paid job states folded per job, subagents sent and finished, failures and permission prompts) and the closing reply (`turn-end`, Markdown, up to 2000 characters). Requests and shell calls come from the hooks (`relay` and `guard`, [harnesses](harnesses.md#hooks)); with hooks off or out of date the panel says so and shows the commands only. A turn the harness starts itself (a subagent's hand-back) is not a request. The Agents panel shows each run's newest line (`AgentRun.lastNote`) and the active run's under "Working now"; a chat whose `agent.start` never reached the project (the project was made mid-session) is still listed. History's All filter leaves shell-call lines to this panel (they show under Agents or a search).
 
 ## Agent cards
 

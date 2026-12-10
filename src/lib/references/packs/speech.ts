@@ -47,6 +47,17 @@ export function verifyPackSpeech(projectId: string, spec: ReferencePackSpec, roo
   }
 }
 
+/**
+ * The script shot ids a line may belong to: the pack's shot, and in an episode pack (RFC 0006 G4) the shot window
+ * that holds the line, so a script written shot by shot still matches one whole-episode request.
+ */
+function packShotIds(spec: ReferencePackSpec, line: { startSec: number; endSec: number }): string[] {
+  const window = spec.episode?.shots.find(
+    (shot) => line.startSec >= shot.startSec - 1e-9 && line.endSec <= shot.endSec + 1e-9,
+  );
+  return [spec.shotId, ...(window ? [window.shotId] : [])];
+}
+
 function verifySpeechInputs(projectId: string, spec: ReferencePackSpec, root: string) {
   const shotLines = [
     ...(spec.nativeSpeech ?? []),
@@ -74,7 +85,7 @@ function verifySpeechInputs(projectId: string, spec: ReferencePackSpec, root: st
           !source ||
           source.speakerId !== line.speakerId ||
           source.language !== line.language ||
-          (source.shotId && source.shotId !== spec.shotId) ||
+          (source.shotId && !packShotIds(spec, line).includes(source.shotId)) ||
           source.text !== line.text
         );
       })

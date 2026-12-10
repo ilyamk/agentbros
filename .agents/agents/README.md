@@ -18,7 +18,7 @@ Step `intake`: one message of questions that only someone who read the material 
 
 #### script-writer (opus)
 
-Step `script-variants`: one script variant (`--variant a|b|c`), every line tied to a section of the chosen track; a creative director picks the winner blind.
+Step `script-variants`: one script variant (`--variant a|b|c`), every line tied to a section of the chosen track; a creative director picks the winner blind. Under the micro-drama playbook it also writes the series bible, episode beat sheets and story-state handoffs with the [micro-drama-writing](../skills/micro-drama-writing/SKILL.md) skill.
 
 #### design-director (opus)
 

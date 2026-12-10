@@ -6,6 +6,7 @@ import type { HiggsfieldClient } from "../providers/higgsfield/client";
 import { validHiggsfieldRequestUrl } from "../providers/higgsfield/client";
 import { prepareHiggsfieldInput, type UploadMedia } from "../providers/higgsfield/uploads";
 import { HiggsfieldRequestStatusSchema } from "../../types/higgsfield";
+import { isPreBillingRefusal } from "./refusals";
 
 export function createHiggsfieldJobProvider(
   client: Pick<HiggsfieldClient, "submit" | "status" | "createUpload" | "putUpload">,
@@ -45,7 +46,10 @@ export function createHiggsfieldJobProvider(
           message: "Higgsfield submit requires the durable operation ID.",
         });
       assertBody(context.body ?? generationRequestBody(input));
-      const data = await client.submit(endpoint, input, { idempotencyKey: context.operationId, body: context.body });
+      const data = await client.submit(endpoint, input, {
+        idempotencyKey: context.idempotencyKey ?? context.operationId,
+        body: context.body,
+      });
       const requestId = typeof data.request_id === "string" ? data.request_id : "";
       const status = validHiggsfieldRequestUrl(data.status_url, requestId, "status"),
         cancel = validHiggsfieldRequestUrl(data.cancel_url, requestId, "cancel");
@@ -67,11 +71,14 @@ export function createHiggsfieldJobProvider(
       if (result.status === "queued") return { state: "queued" };
       if (result.status === "in_progress") return { state: "running" };
       if (result.status === "completed") return { state: "completed", result };
+      const message =
+        result.status === "nsfw" ? "rejected by content moderation (nsfw)" : result.error?.trim() || result.status;
+      // failed, nsfw and canceled are refunded. Only a refusal for the account's balance may be sent again unchanged.
       return {
         state: "failed",
         refunded: true,
-        message:
-          result.status === "nsfw" ? "rejected by content moderation (nsfw)" : result.error?.trim() || result.status,
+        ...(result.status === "failed" && isPreBillingRefusal(message) ? { retryable: true } : {}),
+        message,
       };
     },
   };

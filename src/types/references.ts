@@ -317,6 +317,82 @@ export const PackAttachmentSchema = z
   .strict();
 export type PackAttachment = z.infer<typeof PackAttachmentSchema>;
 
+/**
+ * A whole-episode pack (RFC 0006 G4, 2026-12-10): one request that generates several timed shots, such as a
+ * Seedance 2.5 reference-to-video episode. The attachments stay one requirement set with one marker each; `entities`
+ * declare which attachments show which pinned card revision, and each shot window names the declared entities (and
+ * other attachments, such as a continuity frame) it uses. The compiler writes the timecoded shot sections and their
+ * markers; agents never write markers.
+ */
+export const EpisodeEntitySchema = z
+  .object({
+    /** The name the shot sections use, e.g. "mara" or "cafe". */
+    key: slug,
+    /** The pinned card revision; refs:pack prepare checks each requirement key's asset comes from it. */
+    entity: EntityRefSchema,
+    requirementKeys: z.array(slug).min(1),
+  })
+  .strict();
+export const EpisodeShotSchema = z
+  .object({
+    shotId: slug,
+    startSec: z.number().finite().nonnegative(),
+    endSec: z.number().finite().positive(),
+    action: z.string().trim().min(1).max(2000),
+    camera: z.string().trim().min(1).max(1000).optional(),
+    /** Declared entity keys on screen in this window. */
+    entities: z.array(slug).default([]),
+    /** Requirement keys of other attachments this window uses: a continuity frame, a prop plate. */
+    references: z.array(slug).default([]),
+  })
+  .strict()
+  .refine((shot) => shot.endSec > shot.startSec, "A shot window must have positive duration");
+export const EpisodePackSchema = z
+  .object({
+    entities: z.array(EpisodeEntitySchema).min(1).max(50),
+    shots: z.array(EpisodeShotSchema).min(2).max(40),
+  })
+  .strict()
+  .superRefine((value, ctx) => {
+    const keys = new Set<string>(),
+      pins = new Set<string>(),
+      shots = new Set<string>();
+    value.entities.forEach((entity, index) => {
+      const pin = `${entity.entity.kind}/${entity.entity.entityId}`;
+      if (keys.has(entity.key))
+        ctx.addIssue({ code: "custom", path: ["entities", index, "key"], message: `Entity ${entity.key} twice.` });
+      if (pins.has(pin))
+        ctx.addIssue({
+          code: "custom",
+          path: ["entities", index, "entity"],
+          message: `${pin} is declared twice; pin one revision per entity.`,
+        });
+      keys.add(entity.key);
+      pins.add(pin);
+    });
+    value.shots.forEach((shot, index) => {
+      if (shots.has(shot.shotId))
+        ctx.addIssue({ code: "custom", path: ["shots", index, "shotId"], message: `Shot ${shot.shotId} twice.` });
+      shots.add(shot.shotId);
+      const previous = value.shots[index - 1];
+      if (previous && shot.startSec < previous.endSec - 1e-9)
+        ctx.addIssue({
+          code: "custom",
+          path: ["shots", index, "startSec"],
+          message: `Shot ${shot.shotId} starts before ${previous.shotId} ends; list windows in time order without overlap.`,
+        });
+      shot.entities.forEach((key, at) => {
+        if (!keys.has(key))
+          ctx.addIssue({
+            code: "custom",
+            path: ["shots", index, "entities", at],
+            message: `Shot ${shot.shotId} names undeclared entity ${key}; declare it in episode.entities with its pinned card revision.`,
+          });
+      });
+    });
+  });
+export type EpisodePack = z.infer<typeof EpisodePackSchema>;
+
 /** pipeline/reference-packs/<id>/spec.json: immutable. */
 export const ReferencePackSpecSchema = z
   .object({
@@ -349,6 +425,8 @@ export const ReferencePackSpecSchema = z
     audioPolicy: z.enum(["native", "mute", "replace-in-edit", "reference-driven"]),
     nativeSpeech: z.array(ShotSpokenLineSchema).min(1).max(40).optional(),
     scriptSha256: hash.optional(),
+    /** Absent: one shot (the default). Present: one request covering several timed shots (RFC 0006 G4). */
+    episode: EpisodePackSchema.optional(),
   })
   .strict()
   .superRefine((value, ctx) => {

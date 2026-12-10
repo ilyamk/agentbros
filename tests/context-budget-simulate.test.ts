@@ -197,10 +197,12 @@ test("worst rounds multiply critic, fixer and fan-out loops by stop.maxRounds", 
  * 2026-11-30: explainer raised (118,730): the ui-parallel-work, replay and Field Atlas pointers in the infographic playbook and motion-library skill; boot unchanged.
  * 2026-12-08: product-promo raised for the boot row (109,136) and explainer (118,933), about +200 over main: the reel-editing skill and reel-editor agent
  * descriptions, shortened first; context-growth-approved.
+ * 2026-12-10: product-promo (109,154) and explainer (118,951) raised for the boot row only (+18 each): the micro-drama-writing skill's name and
+ * description (RFC 0006), shortened first; needs the context-growth-approved label (RFC 0001 §4.2).
  */
 const RUN_CEILINGS: Record<string, number> = {
-  "product-promo": 109_136,
-  explainer: 118_933,
+  "product-promo": 109_154,
+  explainer: 118_951,
   "shorts-from-long": 81_500,
 };
 

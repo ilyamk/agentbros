@@ -1,9 +1,10 @@
 /** Assets (RFC 0004 US12): provenance, licence, cost and where each is used; table or grid (skeleton for WP10). */
 import { useState } from "react";
-import type { AssetSummary, MediaRef } from "@contract";
+import type { AssetSummary, JobSummary, MediaRef } from "@contract";
 import { Grid3x3, Package, Rows3 } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { formatUsd } from "@/lib/format";
+import { costText, jobCost } from "@/lib/job-cost";
 import { MediaSlot } from "@/media";
 import { EmptyState } from "@/components/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -26,8 +27,25 @@ function thumbnailOf(asset: AssetSummary): MediaRef {
   );
 }
 
+/**
+ * An asset's cost (2026-12-10): the registry's reported bill when it has one, else the paid job that produced it
+ * (`generation`) in the jobs' cost vocabulary, so a generated video never shows an empty cost.
+ */
+function AssetCost({ asset, jobs }: { asset: AssetSummary; jobs: readonly JobSummary[] }) {
+  const i18n = useI18n();
+  if (asset.costUsd !== undefined) return <>{formatUsd(asset.costUsd, i18n.locale)}</>;
+  const job = asset.generation ? jobs.find((candidate) => candidate.id === asset.generation) : undefined;
+  if (!job) return null;
+  const cost = jobCost(job);
+  return (
+    <span data-cost-state={cost.state} title={job.id}>
+      {costText(i18n, cost)}
+    </span>
+  );
+}
+
 export function AssetsPanel({ view }: PanelProps) {
-  const { d, locale } = useI18n();
+  const { d } = useI18n();
   const [mode, setMode] = useState("table");
   if (!view.assets.length)
     return <EmptyState compact icon={<Package />} title={d.assets.empty} description={d.assets.emptyHint} />;
@@ -65,8 +83,8 @@ export function AssetsPanel({ view }: PanelProps) {
                 <TableCell>{asset.kind}</TableCell>
                 <TableCell>{[asset.origin, asset.provider].filter(Boolean).join(" · ")}</TableCell>
                 <TableCell>{asset.licence?.id ?? asset.licence?.name ?? ""}</TableCell>
-                <TableCell className="tabular-nums">
-                  {asset.costUsd !== undefined ? formatUsd(asset.costUsd, locale) : ""}
+                <TableCell className="text-xs tabular-nums">
+                  <AssetCost asset={asset} jobs={view.money.jobs} />
                 </TableCell>
                 <TableCell>{asset.usedIn.join(", ")}</TableCell>
                 <TableCell>{asset.approved === undefined ? "" : asset.approved ? d.assets.yes : d.assets.no}</TableCell>

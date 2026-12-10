@@ -100,6 +100,24 @@ export const PROFILE_FIXTURES: ProfileFixture[] = [
     audioPolicy: "reference-driven",
   },
   {
+    family: "seedance-2.5-higgsfield",
+    endpoint: "bytedance/seedance-2.5/reference-to-video",
+    attachments: [
+      a("market-plate", "2", "images", 2, "the market at dusk, take only the place and light", image()),
+      a("hero-identity", "1", "images", 1, "the face and hair of Mara", image()),
+      a("dance-motion", "3", "videos", 1, "the dance movement only", video({ fps: 24 })),
+      a("hero-voice", "4", "audio", 1, "the voice of Mara", audio()),
+    ],
+    prompt: {
+      action: "Mara dances across the market as the lamps come on.",
+      invariants: ["Mara wears a red scarf."],
+      audio: "Mara hums softly.",
+    },
+    // Higgsfield takes an integer duration, where fal takes a string.
+    params: { duration: 8, resolution: "720p", aspect_ratio: "9:16" },
+    audioPolicy: "reference-driven",
+  },
+  {
     family: "kling-o1",
     endpoint: "fal-ai/kling-video/o1/reference-to-video",
     attachments: [

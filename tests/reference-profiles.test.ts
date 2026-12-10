@@ -80,8 +80,12 @@ test("profileForEndpoint resolves by provider and exact endpoint", () => {
   assert.equal(profileForEndpoint("fal-ai/kling-video/v3/pro/motion-control")?.family, "kling-v3-motion-control");
   assert.equal(profileForEndpoint("google/nano-banana-2.1/edit")?.family, "nano-banana-2.1");
   assert.equal(profileForEndpoint("higgsfield/genjutsu/restyle/v1.0", "higgsfield")?.family, "genjutsu-restyle");
-  // The same id at another provider is a different schema: no profile.
-  assert.equal(profileForEndpoint("bytedance/seedance-2.5/reference-to-video", "higgsfield"), undefined);
+  // The same id at another provider is a different schema and its own profile.
+  assert.equal(
+    profileForEndpoint("bytedance/seedance-2.5/reference-to-video", "higgsfield")?.family,
+    "seedance-2.5-higgsfield",
+  );
+  assert.equal(profileForEndpoint("bytedance/seedance-2.5/image-to-video", "higgsfield"), undefined);
   assert.equal(profileForEndpoint("higgsfield/genjutsu/restyle/v1.0"), undefined);
   assert.equal(profileForEndpoint("bytedance/seedance-2.5/image-to-video"), undefined);
 });

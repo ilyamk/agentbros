@@ -1,13 +1,13 @@
 # Library — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [CLIs](../../scripts/AGENTS.md).
 
 ## Boundaries that matter
 
 - **API keys:** `setup/credential-store.ts` limits local overrides to the provider registry. CLIs load current values (2026-11-18).
-- **Paid operations:** [root rules](../../AGENTS.md#paid-operations-and-budget), [Higgsfield cache and estimates](../../docs/higgsfield.md). `jobs/identity.ts` resolves V2 and legacy IDs before estimates or uploads. On resume keep hashes and quotes, and refuse unverifiable attempts. Reserve with the frozen `quotedRequestBody`, validate preparation and submit those bytes.
+- **Paid operations:** [root rules](../../AGENTS.md#paid-operations-and-budget), [Higgsfield](../../docs/higgsfield.md). `jobs/identity.ts` resolves V2 and legacy IDs before estimates or uploads. Resumes keep hashes and quotes and refuse unverifiable attempts. Reserve with the frozen `quotedRequestBody`, validate preparation, submit those bytes.
 - **Originals are immutable:** ingest, audio repair and asset imports publish new outputs atomically and retain provenance.
 - **Project footprint:** `pipeline/paths.ts` defines project ownership. `workspace/cleanup.ts` checks open jobs and pending billing before removal.
 - **Project display title:** `project-display.ts` reads and writes the project's display metadata. The console projects the title before legacy name fields. Confirmed removal runs `project:remove` as the user.
@@ -48,7 +48,7 @@ Last updated: 2026-12-08
 | `hyperframes/` | Hyperframes HTML render (`render.ts`) | [HTML capture](../../docs/html-capture.md) |
 | `apis/` | SFX (`freesound.ts`), Lottie (`lottiefiles.ts`) and the trimmed legacy fal client (`fal.ts`); import each file directly | [legacy routes](../../docs/legacy-generation.md) |
 | `providers/`, `models/` | fal/Higgsfield operations, guards `fal-guards/`, stream/realtime; `fal-plan-execution.ts`: role overrides; endpoints, pricing evidence; catalogues `models/{fal,hf}-catalog/`, prices `{fal,hf}-pricing.ts` | [routing](../../docs/production-model-routing.md), [fal](../../docs/fal-catalogue.md), [Higgsfield](../../docs/higgsfield.md) |
-| `jobs/`, `budget/` | Durable jobs (`runner.ts`), batches (`batch.ts`), trainers (Soul ID), submission authority rechecks (2026-11-18). `OperationStore.configure` refuses a raised or first non-zero ceiling without a grant (the user's words, or a recorded brief/campaign/bench/operation-bounds authority) and appends `policyEvents`; `initial-policy.ts` installs a paid command's first ceiling only from a numeric `brief.budgetUsd` (2026-11-16) | [paid execution](../../docs/paid-execution.md) |
+| `jobs/`, `budget/` | Durable jobs (`runner.ts`), batches (`batch.ts`), trainers (Soul ID), submission authority rechecks (2026-11-18). `OperationStore.configure` refuses a raised or first non-zero ceiling without a grant (the user's words or a recorded authority) and appends `policyEvents`; `initial-policy.ts` installs a first ceiling only from numeric `brief.budgetUsd` (2026-11-16); `jobs/refusals.ts` reopens credit refusals (2026-12-10) | [paid execution](../../docs/paid-execution.md) |
 | `realtime/` | Bounded realtime sessions and editor | [realtime](../../docs/realtime-sessions.md), [editor](../../docs/realtime-editor.md) |
 | `assets/`, `resources/`, `font-resources/` | Imports (`asset:import` converts HEIC to JPEG: `heic.ts`), stock and rights (`resources/stock/`), local fonts | [harness assets](../../docs/harness-assets.md), [fonts](../../docs/local-fonts-icons.md) |
 | `shared-assets/` | Manifests and `assets:sync` for git-ignored shared media (`index.ts`) | [assets](../../docs/assets.md) |
@@ -80,6 +80,7 @@ Last updated: 2026-12-08
 | `review-ui/`, `local-server/`, `console/` | Review services; loopback security; console server (2026-11-17) | [review UI](../../docs/local-review-ui.md), [console](../../docs/console.md) |
 | `backends/` | Blender, Resolve, HTML/Hyperframes and native capture | [backends](../../docs/optional-backends.md), [HTML](../../docs/html-capture.md) |
 | `campaigns/` | Campaign worlds and localisation | [campaigns](../../docs/campaigns-localization.md) |
+| `series/` | Micro-drama bible, beats check | [RFC 0006](../../docs/rfcs/0006-micro-drama-series.md) |
 | `verification/` | Lint (`lint.ts`): render rules (determinism, media, `STATIC_PATH`, `CSS_BG_IMAGE`) with `formatFinding` fixes; `--project` lints git-ignored `src/projects/<id>` (findings fail, slop warns) | [verification](../../docs/local-verification.md) |
 
 Task discovery (2026-11-15): `models/fal-task-map.ts` defines ru/en concepts; `findFalEndpointResult` adds honest match metadata, lexical fallback and suggested memory gaps. Specialists suppress generic video/music generation; medium-specific utilities require matching media, and input-driven durations warn instead of filtering. The array API keeps no-task browsing. [Guide](../../docs/fal-catalogue.md).
@@ -125,7 +126,7 @@ Icon resources (2026-11-15): `icon-resources/` owns source adapters, profiles an
 
 Vork (2026-11-16): `vork/` owns pinned local preparation, shot tasks, rounded manufactured profiles, seeded instance finishes, bounded finite haze, render/export, VFX and import provenance. [Guide](../../docs/vork.md). No cloud or arbitrary MCP execution.
 
-Openverse discovery: `resources/openverse.ts` shares bounded OAuth/cache metadata between resources and music. Aggregator audio is preview-only until its native original resolver and source rights succeed. Filters and provenance: [audio integrations](../../docs/audio-integrations.md).
+Openverse discovery: `resources/openverse.ts` shares bounded OAuth/cache metadata between resources and music. Aggregator audio is preview-only until its native original resolver and source rights succeed.
 
 `elevenlabs/` owns speech profiles, timed takes, voice selection, dubbing and reversible phrase edits. Jobs use `.cache/paid-responses` outside `public/` and reject unsafe cache paths before submit. Reference packs pin performed lines. Human listening approval is a separate receipt. [Audio integrations](../../docs/audio-integrations.md)
 
@@ -133,12 +134,11 @@ Task slots (2026-11-16): `models/model-slots.ts` resolves classes, constraints, 
 
 Use-case routing (2026-11-15): `models/model-use-cases.json` maps production tasks and every provider category; `AGENTBROS_MODEL_USE_CASES` isolates the loader. Resolve use cases before task concepts.
 
-Slot pricing (2026-11-15): per-slot references supply planning quantities; video-token, character, audio and image-area conversions stay in discovery. Unknowns return quote commands; generation admission is unchanged.
+Slot pricing (2026-11-15): per-slot references supply planning quantities; video-token, character, audio and image-area conversions stay in discovery. Unknowns return quote commands; admission is unchanged.
 
 Price comparison (2026-11-15): `models/price-scenarios.json` names per-slot standard quantities; `price-matrix.ts` builds deterministic comparisons and safe linear fallbacks. `fal-historical-pricing.ts` syncs free one-endpoint historical averages, checkpointed at concurrency two; `AGENTBROS_FAL_HISTORICAL_PRICES` isolates reads/writes. Historical typicals only price one-call scenarios, never scaled seconds/characters. Single-model slots may share a class via `alsoClasses`.
 
 Genjutsu preparation (2026-11-15): `model-preparation/` owns three-mode recipes, immutable derivatives, version-pinned refs, marker prompts, review/rights receipts, admission and lineage. New jobs validate approval before upload or reservation; legacy jobs resume unchanged. Delivery follows transitive provenance and exact input coverage; entity JSON/HTML is snapshot-bound evidence. Dated motion candidates never imply rights. [Recipe](../../docs/higgsfield-prompting.md#prepared-genjutsu-workflow).
-
 
 Vision review packs reuse extraction/measurement owners; `vision/review-pack.ts` binds source/frame/crop/page hashes, `vision/review-view.ts` lays out paginated HTML/PNG, and `vision/review-adapters.ts` supplies existing-tool integration. `vision:evaluate` runs local isolated image-reading acceptance; no provider billing is inferred.
 
@@ -160,7 +160,7 @@ Legacy cleanup (2026-11-16): ElevenLabs voiceover and forced alignment live in `
 
 Environment prefix (2026-11-16): every repository environment variable uses `AGENTBROS_` (the old `AVC_` prefix is gone, e.g. `AGENTBROS_MEMORY_ROOT`, `AGENTBROS_NO_SPEND`, `AGENTBROS_FAL_PRICES`); new variables must use it too.
 Rules as code (2026-11-16): `lintProjectCode` runs the render rules over `src/projects/<id>`; `workspace/hygiene.ts` owns `MEDIA_BINARY`/`TRACKED_MEDIA_FOLDERS` for `repo:hygiene --check`.
-Autonomy policy (2026-11-17): `autonomy/policy.ts` reads and appends `pipeline/policy.json`; `jobs/store.ts` binds to its budget (ceiling, per-job, providers, user-bound quotes) ([autonomy](../../docs/production-chain/autonomy.md)). Pre-answers (2026-11-17): `autonomy/pre-answers.ts` checks each key against the project and its options; `autonomy/project.ts` opens a film or a recording's source project; `footage/policy.ts` (read) and `footage/policy-apply.ts` (write, ledger) answer the caption style and shorts approval.
+Autonomy policy (2026-11-17): `autonomy/policy.ts` reads and appends `pipeline/policy.json`; `jobs/store.ts` binds to its budget (ceiling, per-job, providers, user-bound quotes) ([autonomy](../../docs/production-chain/autonomy.md)). Pre-answers (2026-11-17): `autonomy/pre-answers.ts` checks each key against the project and options; `autonomy/project.ts` opens a film or a recording's source project; `footage/policy.ts` (read) and `footage/policy-apply.ts` (write, ledger) answer the caption style and shorts approval.
 Step guard (2026-11-17): `runScript` loads `step-lease/guard.ts` only when `--project` names a project with `pipeline/session/lease.json`; `AGENTBROS_STEP_GUARD=warn|enforce|off`, unset: `effectiveGuardMode` (enforce for an autonomous policy or benchmark, else warn); `AGENTBROS_STEP_ADMITTED` admits an admitted command's children ([step lease](../../docs/step-lease.md)). Stale only from another step's seal: refreshed in place (`stepRecords`, 2026-11-28).
 Paid path (2026-11-17): `BUDGET_EXCEEDED` carries amounts; `cost:report` lists unreconciled jobs; fal inlines local `_url`; `models/capabilities.ts` is the vocabulary ([guide](../../docs/fal-catalogue.md#capabilities)).
 Console (2026-11-17, RFC 0004): `console/` journal (`cli.*` into an existing `pipeline/`; id `console` reserved), server, bundle, Studio, `view/`, `notify*.ts`, journal replay (`replay.ts`); a live older server may yield a pairing link.

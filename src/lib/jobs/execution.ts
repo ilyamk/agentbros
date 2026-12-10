@@ -10,6 +10,8 @@ import { OperationStore, reservationUsd } from "./store";
 import type { PriceQuote, GenerationJob } from "./types";
 import type { PagePriceDrift } from "../../types/models";
 import { validateVideoForecastEvidence } from "./seedance-forecast";
+import { reopenableRefusal } from "./refusals";
+import { jobNextAction, reconcileInstruction } from "./next-action";
 import {
   createPublicListPricingEvidence,
   createPlatformPricingEvidence,
@@ -17,7 +19,7 @@ import {
 } from "../models/pricing-evidence";
 import { quote, type QuoteInput } from "../pricing";
 import { findModel } from "../models/registry";
-import { resolveFalQuantities } from "../providers/fal-quote-input";
+import { resolveFalQuantities, seedancePlanningEstimate } from "../providers/fal-quote-input";
 import { falPriceFor } from "../models/fal-pricing";
 import { CliErrorObject, emitProgress, requireProject, requireEnv, assertPathWithin } from "../cli";
 import { createFalJobProvider, createFalRestQueue, validQueueRoute } from "./fal-provider";
@@ -527,6 +529,11 @@ export async function executeFalOperation(
     const preparation = genjutsuMode(options.endpoint, options.providerId ?? "fal")
       ? preparationAdmission(options.projectId, modelPreparation, options.endpoint, options.input)
       : undefined;
+    // Planning only (2026-12-10): a page-tier estimate when the tariff cannot bound this request; never admits by itself.
+    const planning =
+      quoted || options.providerId === "higgsfield"
+        ? undefined
+        : seedancePlanningEstimate(options.endpoint, options.input);
     const previewRemote = remoteMedia ?? preparation?.remoteMedia;
     if (previewRemote?.length) {
       if (!options.projectId)
@@ -548,7 +555,17 @@ export async function executeFalOperation(
         ...(previewRemote?.length
           ? { remoteMedia: { bindings: previewRemote, recheckBeforeSubmit: true, providerFetchVerified: false } }
           : {}),
-        ...(quoted ? {} : { nextAction: "Unknown price requires an explicit --max-cost-usd planning bound." }),
+        ...(planning ? { planningEstimate: planning } : {}),
+        ...(quoted
+          ? {}
+          : {
+              nextAction:
+                planning?.kind === "page-generated-second-tier"
+                  ? `Unknown price requires an explicit --max-cost-usd planning bound; the page tier suggests --max-cost-usd ${planning.suggestedMaxCostUsd}.`
+                  : planning?.kind === "unknown"
+                    ? `Unknown price requires an explicit --max-cost-usd planning bound. ${planning.reason}`
+                    : "Unknown price requires an explicit --max-cost-usd planning bound.",
+            }),
         ...previewAdmissible(options.projectId),
         ...(existing ? {} : previewDrift(options)),
         executable: quoted !== null && (!preparation || preparation.ready),
@@ -665,11 +682,13 @@ export async function executeFalOperation(
     const canRecover =
       existing.requestBody !== undefined &&
       (options.provider ? options.provider.idempotentSubmit : existing.provider === "higgsfield");
+    // A provider-refused, unbilled attempt is submitted again on resume (refusals.ts), so it may submit too.
     const maySubmit =
-      !existing.providerRequestId &&
-      !existing.release &&
-      !existing.receipt &&
-      (existing.state === "reserved" || (canRecover && ["submitting", "unknown"].includes(existing.state)));
+      (canRecover && reopenableRefusal(existing)) ||
+      (!existing.providerRequestId &&
+        !existing.release &&
+        !existing.receipt &&
+        (existing.state === "reserved" || (canRecover && ["submitting", "unknown"].includes(existing.state))));
     const commitmentUsd = Math.max(
       existing.quote.highUsd,
       existing.reservedMicros / 1_000_000,
@@ -694,13 +713,15 @@ export async function executeFalOperation(
       code: "FILE_EXISTS",
       message: "Output exists; use --force or resume its original operation.",
     });
+  const idempotentResume = options.provider?.idempotentSubmit ?? existing?.provider === "higgsfield";
   const remoteMaySubmit =
     !existing ||
+    (idempotentResume && reopenableRefusal(existing)) ||
     (!existing.providerRequestId &&
       !existing.release &&
       !existing.receipt &&
       (existing.state === "reserved" ||
-        ((options.provider?.idempotentSubmit ?? existing.provider === "higgsfield") &&
+        (idempotentResume &&
           existing.requestBody !== undefined &&
           ["submitting", "unknown"].includes(existing.state))));
   if (remoteMedia?.length && remoteMaySubmit)
@@ -870,13 +891,32 @@ export async function executeFalOperation(
       budget: store.summary(),
       assetIds: published?.assetIds ?? [],
       ...(packWarnings.length ? { warnings: packWarnings } : {}),
-      nextAction:
-        job.state === "published"
-          ? "reconcile-billing"
-          : job.error?.includes("Idempotency-Key body mismatch") ||
-              (job.state === "unknown" && providerId !== "higgsfield")
-            ? "reconcile-provider-request"
-            : "resume-same-operation",
+      ...nextStep(projectId, job, provider.idempotentSubmit === true),
     },
+  };
+}
+/** The truthful next action (next-action.ts), with the exact reconcile command or the refusal's retry note. */
+function nextStep(projectId: string, job: GenerationJob, idempotentSubmit: boolean) {
+  const nextAction = jobNextAction(job, { idempotentSubmit });
+  return {
+    nextAction,
+    ...(nextAction === "reconcile-billing" ? { reconcile: reconcileInstruction(projectId, job) } : {}),
+    ...(job.state === "failed" && nextAction === "resume-same-operation" && !job.result
+      ? {
+          retry: {
+            reason: "provider-refusal-no-charge",
+            note: "The provider refused this request before any work and charged nothing (for example an insufficient balance). Fix the account, then run the same command: it submits the same body again as a new attempt and re-reserves its budget.",
+            refusedAttempts: (job.refusedAttempts?.length ?? 0) + 1,
+          },
+        }
+      : {}),
+    ...(nextAction === "new-operation"
+      ? {
+          retry: {
+            reason: "provider-refused-input",
+            note: "Resuming replays this stored, unbilled failure. Change the input or use a new --operation-id.",
+          },
+        }
+      : {}),
   };
 }

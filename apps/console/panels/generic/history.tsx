@@ -187,6 +187,8 @@ export function filterEvents(
   const needle = query.trim().toLowerCase();
   return events.filter(
     (event) =>
+      // A shell call's narrative line (2026-12-10) is the Activity panel's; "all" keeps History to what happened.
+      !(group === "all" && !needle && event.kind === "agent.notification" && event.data?.type === "tool") &&
       (!kinds.length || kinds.includes(event.kind)) &&
       (!failuresOnly || failed(event)) &&
       (!needle || JSON.stringify(event).toLowerCase().includes(needle)),

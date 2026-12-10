@@ -14,7 +14,7 @@ import {
   unlinkSync,
 } from "node:fs";
 import path from "node:path";
-import { CliErrorObject, isBespokeBrief } from "../cli";
+import { CliErrorObject, isBespokeBrief, isCampaignContainer } from "../cli";
 import { assertProjectId } from "../render-plan";
 import { hashFile, readAssetRegistry } from "../assets/registry";
 import {
@@ -51,7 +51,12 @@ function paths(projectId: string, rootDir: string, kind?: EntityKind, id?: strin
   if (kind) EntityKindSchema.parse(kind);
   const projects = path.resolve(rootDir, "public/projects"),
     project = path.join(projects, projectId);
-  if (!existsSync(path.join(project, "project.json")) && !isBespokeBrief(path.join(project, "pipeline/brief.json")))
+  // A campaign container (a season) owns shared identities its member episodes pin, like its shared assets.
+  if (
+    !existsSync(path.join(project, "project.json")) &&
+    !isBespokeBrief(path.join(project, "pipeline/brief.json")) &&
+    !isCampaignContainer(project)
+  )
     throw new CliErrorObject({ code: "PROJECT_NOT_FOUND", message: `Project not found: ${projectId}` });
   if (!within(realpathSync(rootDir), realpathSync(projects)) || !within(realpathSync(projects), realpathSync(project)))
     throw new CliErrorObject({ code: "INVALID_INPUT", message: "Project symlink escapes workspace." });

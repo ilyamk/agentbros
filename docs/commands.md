@@ -63,6 +63,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `journal:active` - Measure a project's active agent time from its CLI journal, apart from the wall-clock span
 - `shot:tournament` - Hero shot variants: sensors, corpus, blind pairs
 - `critic:pack` - Sheets, strips at cuts, curves, loudness and phone sheet for a fresh critic; MCP
+- `series:bible` - Micro-drama series bible: pinned cards, story state and continuity frames per episode, Markdown, a pre-episode continuity gate ([guide](../docs/rfcs/0006-micro-drama-series.md))
 
 ### Footage editing (the user's own recording)
 
@@ -224,6 +225,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `vision:pack` - Paginated review frames, crops, evidence and source-bound manifest ([guide](../docs/agent-vision.md)); MCP
 - `vision:inspect` - Verify and read bounded review evidence without writes ([guide](../docs/agent-vision.md)); MCP
 - `review:sheet` - One storyboard image with timecodes, captions, waveform and cut marks; MCP
+- `beats:check` - Episode beat check: a frame sheet against the beat sheet; a missing turn or cliffhanger fails ([guide](../docs/rfcs/0006-micro-drama-series.md))
 - `qa:screenshots` - Extract render screenshots for human QA; MCP
 - `qa:evidence` - Measured render evidence: frame events and browser layout; MCP
 - `qa:editorial` - Editorial QA report of a timeline or render; `avc_editorial_qa`

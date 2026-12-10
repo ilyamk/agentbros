@@ -38,6 +38,30 @@ const SNAPSHOTS: Record<string, { prompt: string; input: unknown; markers: unkno
       ["hero-voice", "@Audio1", "/audio_urls/0"],
     ],
   },
+  "seedance-2.5-higgsfield": {
+    prompt:
+      "Mara dances across the market as the lamps come on.\n@Image1 is the face and hair of Mara. @Image2 is the market at dusk, take only the place and light. @Video1 is the dance movement only. @Audio1 is the voice of Mara.\nMara wears a red scarf.\nMara hums softly.",
+    input: {
+      image_urls: ["asset:1", "asset:2"],
+      video_urls: ["asset:3"],
+      audio_urls: ["asset:4"],
+      duration: 8,
+      resolution: "720p",
+      aspect_ratio: "9:16",
+    },
+    markers: {
+      "@Image1": "asset:1",
+      "@Image2": "asset:2",
+      "@Video1": "asset:3",
+      "@Audio1": "asset:4",
+    },
+    pointers: [
+      ["hero-identity", "@Image1", "/image_urls/0"],
+      ["market-plate", "@Image2", "/image_urls/1"],
+      ["dance-motion", "@Video1", "/video_urls/0"],
+      ["hero-voice", "@Audio1", "/audio_urls/0"],
+    ],
+  },
   "seedance-2.5": {
     prompt:
       "Mara dances across the market as the lamps come on.\n@Image1 is the face and hair of Mara. @Image2 is the market at dusk, take only the place and light. @Video1 is the dance movement only. @Audio1 is the voice of Mara.\nMara wears a red scarf.\nMara hums softly.\nAvoid: text overlays.",

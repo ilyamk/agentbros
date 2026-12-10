@@ -1,6 +1,6 @@
 # Agent-orchestrated video campaigns
 
-Last updated: 2026-11-17.
+Last updated: 2026-12-10.
 
 A campaign coordinates existing video projects. It owns an exact variant plan, shared assets, fixed allocations, source-bound task receipts and review packages. The existing film, workflow, localisation, renderer and delivery implementations remain authoritative. Agents make creative decisions using bounded briefs; this feature does not start another LLM service.
 
@@ -73,6 +73,8 @@ A recipe is an animatic, not an accepted advertisement. Its missing material and
 ## Five playbooks and explicit variants
 
 `ad-experiments` includes creative refresh; `catalogue-videos` includes affiliate batches; `reference-family` requires a pinned reference blueprint; `localise-campaign` replaces language-dependent material; `content-series` stores episode identities and dates. Choose a child playbook and adapter for the material each actually needs.
+
+A bespoke-film member (`adapter: {kind: "film", filmType, playbook}`) scaffolds its child on that film type and binds the child's `pipeline/playbook.json` to `playbook` (by `agent`), so a child need not use `ai-film`: a micro-drama season binds each episode with `{"kind": "film", "filmType": "ai-video", "playbook": "micro-drama"}` ([RFC 0006](rfcs/0006-micro-drama-series.md) G7, verified 2026-12-10). Planning refuses an unknown playbook or one with no film route or film alternative, the same predicate `pnpm playbook --use` applies to a film project. As with `film:init`, an explicit `filmType` that differs from the playbook's film type is kept. The season project binds to its scenario's playbook (`content-series`) unless the request names its own `playbook`, which needs a campaign route or campaign alternative (a micro-drama season sets `"playbook": "micro-drama"` and keeps the `content-series` scenario mechanics). A season is a campaign container, so it holds the shared entity cards its episodes pin. Test: `tests/campaign-film-playbook.test.ts`.
 
 A matrix contains named `axes`, explicitly selected `combinations`, optional partial `exclude` rules and a `memberTemplate`. It never invents a Cartesian product. Templates substitute `{{binding}}` in string values only. Each combination supplies all declared axes; duplicate combinations fail. `{{id}}` and `{{campaign}}` are available for project naming. Invalid generated member IDs fail before creation.
 

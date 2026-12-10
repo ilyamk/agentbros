@@ -1,6 +1,6 @@
 # RFC 0006: Micro-drama series: a playbook for serialised vertical drama
 
-Status: draft proposal (2026-12-10); nothing below is implemented yet.
+Status: implemented as a draft playbook (2026-12-10): the playbook, skill and gap fixes G1–G7 landed (§10); `ready` waits for the rollout in §12.
 Date: 2026-12-10
 Owner: the maintainer (`@ilyamk`)
 Builds on: [content-series](../../playbooks/content-series/AGENTS.md), [ai-film](../../playbooks/ai-film/AGENTS.md), [campaign production](../campaign-production.md), [entity cards](../entity-workflow.md), [reference packs](0003-reference-packs.md), [ElevenLabs speech](../elevenlabs-speech.md), [caption styles](../captions-styles.md), [delivery](../delivery.md)
@@ -260,15 +260,17 @@ The harness does not build this, and an agent declines it. Each platform version
 
 ## 10. Gaps to close
 
-| #   | Gap                                                                                                                                                  | Proposed fix                                                                                                                                                      |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| G1  | Resuming an operation that failed with a provider credit or balance error replays the stored failure; the user must start a new operation            | Classify "insufficient balance" as a retryable pre-billing failure: the same operation resubmits on resume, with no charge recorded. Test with a fixture response |
-| G2  | `fal:quote` and the `generate:model` dry-run cannot price fal Seedance 2.5 reference-to-video, although `fal-unit-semantics.json` has the tier table | Derive the generated-seconds quantity from `duration` (a string enum on fal) and `resolution`                                                                     |
-| G3  | Published Higgsfield jobs stay reserved, not settled, so the ceiling fills and blocks the next episode                                               | A settle-or-reconcile step after publication (provider usage or a `--receipt`), surfaced by `campaign:next` before the next episode's admission                   |
-| G4  | Whole-episode prompts have no reference-pack shape: a pack is per shot                                                                               | Allow a pack for a multi-shot, single-request episode: one requirement set, all cards and frames, markers compiled once                                           |
-| G5  | No beat check: dropped beats were found only by eye                                                                                                  | A `beats:check` helper: a frame sheet plus the beat list rendered side by side for the critic and the user, with optional vision inspection (`vision:inspect`)    |
-| G6  | No series bible artefact or story-state update                                                                                                       | Schema, render to Markdown, update at episode delivery (§5)                                                                                                       |
-| G7  | Unverified: a campaign member may not carry a child playbook other than `ai-film`                                                                    | If confirmed, add `playbook` to the bespoke-film adapter                                                                                                          |
+All seven were closed on 2026-12-10, each with a test.
+
+| #   | Gap | Fix (2026-12-10) |
+| --- | --- | --- |
+| G1  | Resuming an operation that failed with a provider credit or balance error replayed the stored failure | `jobs/refusals.ts`: a balance refusal reopens the same operation on resume under a new attempt key after budget re-admission; the refused attempt is kept and not counted as paid. `tests/jobs-provider-refusal.test.ts` |
+| G2  | `fal:quote` and the `generate:model` dry-run could not price fal Seedance 2.5 reference-to-video | `video-tokens` quantity and a per-second page-tier `planningEstimate` for an explicit `duration`; `"auto"` stays unknown with a 30 s bound; tier matching is case-insensitive. `tests/seedance-fal-quantity.test.ts` |
+| G3  | Published Higgsfield jobs stayed reserved, filling the ceiling silently | Higgsfield reports no billed amount, so jobs stay reserved until a receipt: `pnpm budget` splits `inFlightUsd` and `awaitingReceiptUsd` and lists one `--receipt` command per job; `cost:report` no longer counts a ledger estimate twice; the console shows "held, not settled yet". `tests/cost-report-pending.test.ts` |
+| G4  | Whole-episode prompts had no reference-pack shape | An episode pack (`ReferencePackSpec.episode`): one requirement set, shot windows, markers compiled once, a Higgsfield Seedance 2.5 profile with integer `duration`. `tests/reference-episode-pack.test.ts`, `tests/reference-higgsfield-pack.test.ts` |
+| G5  | No beat check | `pnpm beats:check`: frame sheet beside the beat list, with verdicts. `tests/beats-check.test.ts` |
+| G6  | No series bible or story state | `pnpm series:bible` (`init`, `validate`, `render`, `check`, `update-state`). `tests/series-bible.test.ts` |
+| G7  | A campaign member might not carry a child playbook other than `ai-film` | Confirmed and fixed: a bespoke-film member binds its child to its `playbook`; the season itself may name its own `playbook` (micro-drama) and holds the shared entity cards. `tests/campaign-film-playbook.test.ts`, `tests/entity-cards.test.ts` |
 
 ## 11. What lands in the repository
 

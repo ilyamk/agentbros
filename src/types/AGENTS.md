@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
@@ -8,7 +8,7 @@ Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
 `console-document.ts` validates document locations, revision hashes and the scope of strategy saves.
 
-Pins: `src/lib/blender-arsenal/generators.ts`; `blender-extensions.ts` also accepts capability tags. City recipe dependency META is in `src/lib/blender-arsenal/recipe-schema.ts`.
+Pins: `src/lib/blender-arsenal/generators.ts`; `blender-extensions.ts` also accepts capability tags.
 
 ## Start here
 
@@ -41,7 +41,8 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `workflow-*.ts`, `recipes.ts`, `templates.ts`, `longform.ts` | workflow requests (`recut:plan` drafts a recording edit), recipes, templates, `pipeline/chapters.json` | `video:workflow`, `recut:plan`, `video:recipe`, `video:longform` |
 | `delivery.ts`, `platform-audio*.ts`, `audio-master.ts`, `rhythm-evidence.ts` | delivery snapshots and receipts, audio master, rhythm evidence | `delivery`, `audio:mix` |
 | `assets.ts`, `harness-assets.ts`, `resources.ts`, `font-resources.ts`, `entities.ts`, `campaigns.ts` | `pipeline/asset-registry.json` (kinds `image`, `video`, `audio`, plus `model3d`, `text`, `json` from provider results: no dimensions or duration), imports, licences, entity cards, campaigns; provenance origin `derivative` requires the `derivative` link to its refs:derive receipt (2026-11-17) | `asset:import`, `resources`, `resources:font`, `entity:card`, `campaign` |
-| `references.ts`, `reference-profiles.ts`, `reference-view.ts`, `reference-pack-binding.ts` | [RFC 0003](../../docs/rfcs/0003-reference-packs.md): reference plans, derivative receipts and packs. Profile `marker: "none"` is positional. `markerGroup` shares an index. Derivative pins allow audio without dimensions and `DerivativeSpec.role` runs sensors. | `refs:*` |
+| `references.ts`, `reference-profiles.ts`, `reference-view.ts`, `reference-pack-binding.ts` | [RFC 0003](../../docs/rfcs/0003-reference-packs.md): reference plans, derivative receipts and packs. Profile `marker: "none"` is positional. `markerGroup` shares an index. Derivative pins allow audio without dimensions and `DerivativeSpec.role` runs sensors. `episode`: multi-shot windows (2026-12-10). | `refs:*` |
+| `series-bible.ts`, `beats-check.ts` | season bible; beat check (2026-12-10) | `series:bible`, `beats:check` |
 | `higgsfield.ts` | Higgsfield schema docs, list floors, conditional tiers and request estimates | `hf:pricing` |
 | `../lib/blender-arsenal/{libraries/schemas,recipe-schema,generators,eval-schema}.ts` | Library manifests, recipe META/proofs, benchmark tasks/plans/reports (v1 history, v2 executable; strict) | Arsenal CLIs |
 | `blender-extensions.ts` | Arsenal pins (platforms, usage, optional capabilities), inspection and receipts | `blender:ext` |
@@ -81,13 +82,13 @@ Commit schema, readers/writers (`rg "types/<file>"`), examples, fixtures and tab
 
 [Film engine](../lib/film/AGENTS.md), [src/lib](../lib/AGENTS.md), [tests](../../tests/AGENTS.md), [production chain](../../docs/production-chain.md).
 
-- `media-fetch.ts`: strict acquisition options, jobs, individual results and issues; `media:fetch` writes project `pipeline/media-fetch/` state.
+- `media-fetch.ts`: strict acquisition options, jobs, results and issues; `media:fetch` writes `pipeline/media-fetch/` state.
 
 Icon contracts: `icon-resources.ts` defines candidates, acquisitions, derivatives, styles and placement bindings; [guide](../../docs/icon-resources.md).
 
 `viz.ts` defines prepared visualisation requests, including 2D edge pulses, and pinned plans.
 
-Timeline replacement accepts optional `vizBinding`/format variants; ordinary replacement clears old bindings. Missing fields keep legacy serialisation.
+Timeline replacement accepts optional `vizBinding`/format variants; ordinary replacement clears old bindings. Missing fields serialise as before.
 `local-capabilities.ts` defines local policies, task states, text-unit requests, qualifications and receipts; `apple-results.ts` validates native domain observations. New artefacts stay separate from transcript/timeline/campaign contracts.
 
 `vork.ts`: tasks/VFX, native v1/Cycles v2 receipts, hash-bound `vorkResult`.

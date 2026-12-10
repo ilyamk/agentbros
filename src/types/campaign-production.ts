@@ -193,6 +193,12 @@ export const CampaignProductionRequestSchema = z
     id: CampaignId,
     revision: z.number().int().positive(),
     scenario: CampaignScenarioSchema,
+    /** The season's own playbook (e.g. micro-drama) when it is not the scenario's; it needs a campaign route or alternative. */
+    playbook: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+      .max(100)
+      .optional(),
     brief: words,
     spend: z.enum(["forbid", "authorised"]).default("forbid"),
     capUsd: usd.default(0),

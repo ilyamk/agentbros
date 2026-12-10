@@ -64,7 +64,23 @@ const safeId = (value: string) => {
 
 const str = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : undefined);
 
-type Draft = Omit<AgentRun, "id" | "name"> & { id: string; name: string; sessionId?: string; agentType?: string };
+type Draft = Omit<AgentRun, "id" | "name"> & {
+  id: string;
+  name: string;
+  sessionId?: string;
+  agentType?: string;
+  /** Known only from narrative lines (its `agent.start` went to no project or was never written). */
+  inferred?: boolean;
+};
+
+/** Narrative `agent.notification` types (hooks, 2026-12-10): what the agent was asked, is doing and answered. */
+export const NARRATIVE_TYPES = new Set(["user-prompt", "tool", "turn-end"]);
+
+/** A narrative line's one-line text, bounded for `AgentRun.lastNote`. */
+const noteOf = (value: unknown): string | undefined => {
+  const text = typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+  return text ? (text.length <= 512 ? text : `${text.slice(0, 511)}…`) : undefined;
+};
 
 /** How long after a dispatch a hook subagent of the same type counts as that dispatch (the same run). */
 const DISPATCH_JOIN_MS = 15 * 60 * 1000;
@@ -130,6 +146,46 @@ export function agentRuns(
         status: "running",
         source: "dispatch",
       });
+    }
+  }
+  // The newest narrative line of each run: a subagent's by its id, the chat's by its session (2026-12-10). A chat whose
+  // `agent.start` never reached this project (the project was made mid-session) is still a run, known from its lines.
+  for (const event of events) {
+    const data = event.data ?? {};
+    if (event.kind !== "agent.notification" && event.kind !== "agent.end") continue;
+    const note =
+      event.kind === "agent.end"
+        ? noteOf(data.lastMessage)
+        : NARRATIVE_TYPES.has(String(data.type))
+          ? noteOf(data.text)
+          : undefined;
+    if (!note) continue;
+    const sessionId = event.agent?.sessionId;
+    const key = str(data.agentId) ?? sessionId;
+    if (!key) continue;
+    let run = runs.get(key);
+    if (!run && !str(data.agentId) && sessionId && event.kind === "agent.notification") {
+      run = {
+        id: safeId(sessionId),
+        name: (event.agent?.name ?? "main").slice(0, 128),
+        role: (event.agent?.role ?? "orchestrator").slice(0, 64),
+        ...(event.agent?.harness ? { harness: event.agent.harness } : {}),
+        startedAt: event.at,
+        status: "done",
+        source: "hook",
+        sessionId,
+        inferred: true,
+      };
+      runs.set(sessionId, run);
+    }
+    if (!run) continue;
+    if (run.inferred) {
+      run.endedAt = event.at;
+      run.durationMs = Math.max(0, ms(event.at) - ms(run.startedAt));
+    }
+    if (!run.lastNoteAt || ms(event.at) >= ms(run.lastNoteAt)) {
+      run.lastNote = note;
+      run.lastNoteAt = event.at;
     }
   }
   for (const [child, parent] of links) {
@@ -217,7 +273,7 @@ export function agentRuns(
     if (event.alias) target.lastAlias = event.alias.slice(0, 64);
   }
   return [...all, ...cliRuns.values()]
-    .map(({ sessionId: _session, agentType: _type, ...run }) => {
+    .map(({ sessionId: _session, agentType: _type, inferred: _inferred, ...run }) => {
       const open = run.status === "running" ? { durationMs: Math.max(0, options.now - ms(run.startedAt)) } : {};
       return AgentRunSchema.safeParse({ ...run, ...open });
     })

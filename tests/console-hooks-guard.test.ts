@@ -460,9 +460,13 @@ test("refusals: a PAUSED denial appends runScript's cli.start and cli.end, and t
   const notice = eventNotice(end, { pausedAt: "2026-11-17T09:00:00Z" });
   assert.equal(notice?.key, `paused:${PROJECT}:2026-11-17T09:00:00Z`);
   assert.equal(notice?.kind, "failure");
-  // An admitted command writes nothing.
+  // An admitted command writes no refusal, only its narrative line (2026-12-10).
   assert.equal(await denies(ws, cmd("next"), hookEnv()), undefined);
-  assert.equal(journal(ws).length, 2);
+  assert.deepEqual(
+    journal(ws).map((event) => event.kind),
+    ["cli.start", "cli.end", "agent.notification"],
+  );
+  assert.equal((journal(ws)[2]!.data as { type: string }).type, "tool");
 });
 
 test("refusals: a step-lease denial appends cli.end VALIDATION with the step, as runScript does", async (t) => {
@@ -611,4 +615,24 @@ test("console secrets: the session token and the grant are denied to agents for 
   assert.deepEqual(await tool("Read", { file_path: path.join(ws.root, "out/console/metrics.json") }), {});
   assert.deepEqual(await tool("Read", { file_path: path.join(ws.root, "pipeline/session/lease.json") }), {});
   assert.deepEqual(await shell("cat out/console/metrics.json"), {});
+});
+
+test("narrative redaction: provider keys in headers, fields, JSON and free text never reach the journal (review, 2026-12-10)", async () => {
+  const hook = await import("../scripts/hooks/lib/journal.mjs" as string);
+  const falKey = "1a2b3c4d-1111-2222-3333-444455556666:0123456789abcdef0123";
+  const cases: [string, string][] = [
+    [`curl -H "Authorization: Key ${falKey}" https://fal.run/x`, falKey],
+    [`curl -H "x-api-key: sk-live-abcdef0123456789abcd" url`, "sk-live-abcdef0123456789abcd"],
+    [`FAL_KEY: "abcdef0123456789"`, "abcdef0123456789"],
+    [`{"api_key": "abc0123456789012345678"}`, "abc0123456789012345678"],
+    [`here is my key sk-proj-abcdefghijklmnop0123`, "sk-proj-abcdefghijklmnop0123"],
+    [`Authorization: Bearer abcdefghijklmnopqrstu`, "abcdefghijklmnopqrstu"],
+  ];
+  for (const [text, secret] of cases) {
+    assert.ok(!hook.redactText(text).includes(secret), text);
+    assert.ok(!(hook.boundBody(text) ?? "").includes(secret), text);
+  }
+  // Prose about keys, tokens and keyframes stays readable.
+  const prose = "primary key: id, monkey: banana, keyframes: 3, tokens: 109154";
+  assert.equal(hook.redactText(prose), prose);
 });

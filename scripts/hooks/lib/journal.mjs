@@ -18,16 +18,35 @@ const SECRET_ASSIGNMENT =
 const SECRET_FLAG =
   /(--[A-Za-z0-9_-]*(?:key|token|secret|password|passwd|auth)[A-Za-z0-9_-]*)(=|\s+)(?!-)("[^"]*"|'[^']*'|[^\s"'`;&|]+)/gi;
 const BEARER = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{8,}/g;
+/** An `Authorization` header of any scheme (fal: `Authorization: Key id:secret`), quoted or not (2026-12-10). */
+const AUTH_HEADER = /\b(Authorization)(["']?\s*:\s*)("?)([A-Za-z]+\s+)?[^\s"'`;&|]+/gi;
+/** `name: value` / `"name": "value"` (headers, YAML, JSON) where the name looks like a key, token, secret or password. */
+const SECRET_FIELD =
+  /(["']?)([A-Za-z0-9_-]*(?:api[_-]?key|access[_-]?key|[_-]key|secret|token|password|passwd)[A-Za-z0-9_-]*)\1(\s*:\s*)("[^"]{8,}"|'[^']{8,}'|[^\s"'`;&|,}]{8,})/gi;
+/** Well-known credential shapes pasted as free text: `sk-…`/`pk_live_…` style keys and fal's `uuid:hex` key. */
+const KEY_SHAPE =
+  /\b(?:(?:sk|pk|rk)[-_](?:live[-_]|test[-_]|proj[-_])?[A-Za-z0-9_-]{16,}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{16,})\b/gi;
+/** A console pairing code in a link (`#pair=…`, `?pair=…`): one use, but never kept in the journal (2026-12-10). */
+const PAIR_CODE = /([#?&]pair=)[A-Za-z0-9_-]+/g;
 
 /**
  * Scrubs secrets typed into a command or echoed in an error (§6.1): `NAME=value` and `--flag value` where the name
- * looks like key, token, secret, password or auth, and bearer credentials, become `<redacted>`.
+ * looks like key, token, secret, password or auth, `name: value` fields (headers, YAML, JSON), any `Authorization`
+ * header, bearer credentials, well-known key shapes (`sk-…`, fal `uuid:hex`) and console pairing codes become `<redacted>`.
  */
 export function redactText(text) {
   return String(text ?? "")
     .replace(SECRET_ASSIGNMENT, (_, name) => `${name}=<redacted>`)
     .replace(SECRET_FLAG, (_, flag, sep) => `${flag}${sep}<redacted>`)
-    .replace(BEARER, (_, scheme) => `${scheme} <redacted>`);
+    .replace(AUTH_HEADER, (_, name, sep, quote, scheme) => `${name}${sep}${quote}${scheme ?? ""}<redacted>`)
+    .replace(SECRET_FIELD, (match, quote, name, sep, value) =>
+      value === "<redacted>"
+        ? match
+        : `${quote}${name}${quote}${sep}${value.startsWith('"') ? '"<redacted>"' : "<redacted>"}`,
+    )
+    .replace(BEARER, (_, scheme) => `${scheme} <redacted>`)
+    .replace(KEY_SHAPE, "<redacted>")
+    .replace(PAIR_CODE, (_, lead) => `${lead}<redacted>`);
 }
 
 /** §6.1: a string longer than 512 characters keeps its head, its length and a hash. */
@@ -37,12 +56,38 @@ export function redactString(value) {
   return `${text.slice(0, 512)}… [${text.length} chars, sha256 ${createHash("sha256").update(text).digest("hex").slice(0, 16)}]`;
 }
 
-/** `data` bounded to 8 KB: secret-like keys redacted, long strings cut, then whole values dropped from the end. */
+/** Longest `body` (agent.notification, 2026-12-10): a turn's closing message or the user's request, with its lines. */
+export const BODY_MAX = 2000;
+
+/**
+ * A narrative `body`: secrets scrubbed first (§6.1), line breaks kept (runs of blank lines folded), then cut to
+ * {@link BODY_MAX} characters with an ellipsis; undefined when empty. The contract bounds it (`body` ≤ 2000), so a
+ * longer string would make the whole line invalid and the console would skip it.
+ */
+export function boundBody(text) {
+  const value = redactText(text)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return value ? clamp(value, BODY_MAX) : undefined;
+}
+
+/**
+ * `data` bounded to 8 KB: secret-like keys redacted, long strings cut, then whole values dropped from the end. `body`
+ * is the one narrative field allowed past 512 characters (already bounded by {@link boundBody}).
+ */
 export function boundData(data) {
   const out = {};
   for (const [key, value] of Object.entries(isObject(data) ? data : {})) {
     if (value === undefined) continue;
-    out[key] = SECRET_KEY.test(key) ? "<redacted>" : typeof value === "string" ? redactString(value) : value;
+    out[key] = SECRET_KEY.test(key)
+      ? "<redacted>"
+      : key === "body" && typeof value === "string"
+        ? (boundBody(value) ?? "")
+        : typeof value === "string"
+          ? redactString(value)
+          : value;
   }
   if (bytes(out) <= DATA_MAX_BYTES) return out;
   for (const key of Object.keys(out)) if (typeof out[key] === "string") out[key] = clamp(out[key], 256);

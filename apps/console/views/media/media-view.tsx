@@ -17,6 +17,7 @@ import { ToneBadge } from "@/components/status";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GenerationCard, PreparationCard } from "@/panels/generic/generations";
+import { CostList } from "@/panels/generic/cost-list";
 import { CompareButton } from "./compare-button";
 
 const comparable = (a: MediaItem["media"], b: MediaItem["media"]) =>
@@ -90,6 +91,7 @@ function Album({ album, view }: { album: MediaAlbum; view: ProjectView }) {
     <section aria-label={d.mediaTab.album[album]} data-media-album={album} className="flex flex-col gap-3">
       <p className="text-sm text-muted-foreground">{d.mediaTab.albumHint[album]}</p>
       {!items.length && !jobs.length && !preparation ? <EmptyState compact title={d.mediaTab.empty} /> : null}
+      {jobs.length ? <CostList jobs={jobs} /> : null}
       {jobs.length ? (
         <ul aria-label={d.generations.jobs} className="grid gap-3 xl:grid-cols-2">
           {jobs.map((job) => (
