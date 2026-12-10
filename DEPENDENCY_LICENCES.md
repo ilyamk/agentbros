@@ -119,7 +119,7 @@ Includes production, development, optional/platform packages and the package man
 | @napi-rs/wasm-runtime | 1.2.6 | MIT | allowed | 0 | conditional |
 | @oxc-project/types | 0.156.0 | MIT | allowed | 1 | Automatic policy |
 | @phosphor-icons/core | 2.1.1 | MIT | allowed | 1 | Automatic policy |
-| @playwright/test | 1.65.1 | Apache-2.0 | allowed | 2 | Automatic policy |
+| @playwright/test | 1.65.2 | Apache-2.0 | allowed | 2 | Automatic policy |
 | @pnpm/exe.android-arm64 | 12.21.0 | MIT | allowed | 1 | supported |
 | @pnpm/exe.android-x64 | 12.21.0 | MIT | allowed | 1 | supported |
 | @pnpm/exe.darwin-arm64 | 12.21.0 | MIT | allowed | 1 | supported |
@@ -198,7 +198,7 @@ Includes production, development, optional/platform packages and the package man
 | @react-three/drei | 10.7.9 | MIT | allowed | 1 | Automatic policy |
 | @react-three/fiber | 9.8.2 | MIT | allowed | 0 | conditional |
 | @react-three/postprocessing | 3.2.2 | MIT | allowed | 1 | Automatic policy |
-| @reduxjs/toolkit | 2.14.0 | MIT | allowed | 1 | Automatic policy |
+| @reduxjs/toolkit | 2.16.0 | MIT | allowed | 1 | Automatic policy |
 | @remotion/bundler | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
 | @remotion/captions | 4.0.547 | MIT | allowed | 0 | conditional |
 | @remotion/cli | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
@@ -289,7 +289,7 @@ Includes production, development, optional/platform packages and the package man
 | @svgr/core | 8.1.0 | MIT | allowed | 1 | Automatic policy |
 | @svgr/hast-util-to-babel-ast | 8.0.0 | MIT | allowed | 1 | Automatic policy |
 | @svgr/plugin-jsx | 8.1.0 | MIT | allowed | 1 | Automatic policy |
-| @tabler/icons | 3.52.0 | MIT | allowed | 1 | Automatic policy |
+| @tabler/icons | 3.55.0 | MIT | allowed | 1 | Automatic policy |
 | @tailwindcss/node | 4.2.0 | MIT | allowed | 1 | Automatic policy |
 | @tailwindcss/node | 4.3.5 | MIT | allowed | 1 | Automatic policy |
 | @tailwindcss/oxide-android-arm64 | 4.2.0 | MIT | allowed | 1 | supported |
@@ -329,7 +329,7 @@ Includes production, development, optional/platform packages and the package man
 | @tanstack/virtual-core | 3.17.7 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/dom | 10.4.2 | MIT | allowed | 1 | Automatic policy |
 | @testing-library/react | 16.3.3 | MIT | allowed | 1 | Automatic policy |
-| @testing-library/user-event | 14.6.13 | MIT | allowed | 1 | Automatic policy |
+| @testing-library/user-event | 14.6.14 | MIT | allowed | 1 | Automatic policy |
 | @tweenjs/tween.js | 23.1.3 | MIT | allowed | 1 | Automatic policy |
 | @tybys/wasm-util | 0.10.5 | MIT | allowed | 1 | supported |
 | @types/aria-query | 5.0.4 | MIT | allowed | 1 | Automatic policy |
@@ -389,7 +389,7 @@ Includes production, development, optional/platform packages and the package man
 | @typescript/typescript-win32-x64 | 7.0.2 | Apache-2.0 | allowed | 2 | conditional |
 | @use-gesture/core | 10.3.1 | MIT | allowed | 1 | Automatic policy |
 | @use-gesture/react | 10.3.1 | MIT | allowed | 1 | Automatic policy |
-| @vitejs/plugin-react | 6.3.0 | MIT | allowed | 1 | Automatic policy |
+| @vitejs/plugin-react | 6.3.1 | MIT | allowed | 1 | Automatic policy |
 | @vitest/mocker | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | @vitest/spy | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | @webassemblyjs/ast | 1.14.1 | MIT | allowed | 1 | Automatic policy |
@@ -527,7 +527,7 @@ Includes production, development, optional/platform packages and the package man
 | icss-utils | 5.1.0 | ISC | allowed | 1 | Automatic policy |
 | ieee754 | 1.2.1 | BSD-3-Clause | allowed | 1 | Automatic policy |
 | immediate | 3.0.6 | MIT | allowed | 1 | Automatic policy |
-| immer | 11.2.10 | MIT | allowed | 1 | Automatic policy |
+| immer | 11.2.14 | MIT | allowed | 1 | Automatic policy |
 | import-fresh | 3.3.1 | MIT | allowed | 1 | Automatic policy |
 | internmap | 1.0.1 | ISC | allowed | 1 | Automatic policy |
 | internmap | 2.0.3 | ISC | allowed | 1 | Automatic policy |
@@ -586,8 +586,8 @@ Includes production, development, optional/platform packages and the package man
 | lru-cache | 11.5.3 | BlueOak-1.0.0 | allowed | 1 | Automatic policy |
 | lru-cache | 5.1.1 | ISC | allowed | 1 | Automatic policy |
 | lru-cache | 6.0.0 | ISC | allowed | 1 | Automatic policy |
-| lucide-react | 1.84.0 | ISC | allowed | 1 | Automatic policy |
-| lucide-static | 1.84.0 | ISC | allowed | 1 | Automatic policy |
+| lucide-react | 1.87.0 | ISC | allowed | 1 | Automatic policy |
+| lucide-static | 1.87.0 | ISC | allowed | 1 | Automatic policy |
 | lz-string | 1.5.0 | MIT | allowed | 1 | Automatic policy |
 | maath | 0.10.8 | MIT | allowed | 0 | conditional |
 | magic-string | 0.30.21 | MIT | allowed | 1 | Automatic policy |
@@ -620,8 +620,8 @@ Includes production, development, optional/platform packages and the package man
 | picocolors | 1.1.1 | ISC | allowed | 1 | Automatic policy |
 | picomatch | 4.0.7 | MIT | allowed | 1 | Automatic policy |
 | pkce-challenge | 5.0.1 | MIT | allowed | 1 | Automatic policy |
-| playwright-core | 1.65.1 | Apache-2.0 | allowed | 2 | Automatic policy |
-| playwright | 1.65.1 | Apache-2.0 | allowed | 2 | Automatic policy |
+| playwright-core | 1.65.2 | Apache-2.0 | allowed | 2 | Automatic policy |
+| playwright | 1.65.2 | Apache-2.0 | allowed | 2 | Automatic policy |
 | pnpm | 12.21.0 | MIT | allowed | 0 | conditional |
 | postcss-modules-extract-imports | 3.1.0 | ISC | allowed | 1 | Automatic policy |
 | postcss-modules-local-by-default | 4.2.0 | MIT | allowed | 1 | Automatic policy |
@@ -632,7 +632,7 @@ Includes production, development, optional/platform packages and the package man
 | postcss | 8.5.33 | MIT | allowed | 1 | Automatic policy |
 | postprocessing | 6.39.6 | Zlib | refused | 1 | supported |
 | potpack | 1.0.2 | ISC | allowed | 1 | Automatic policy |
-| prettier | 3.10.1 | MIT | allowed | 1 | Automatic policy |
+| prettier | 3.10.2 | MIT | allowed | 1 | Automatic policy |
 | pretty-format | 27.5.1 | MIT | allowed | 1 | Automatic policy |
 | prismjs | 1.30.0 | MIT | allowed | 1 | Automatic policy |
 | promise-worker-transferable | 1.0.4 | Apache-2.0 | allowed | 1 | Automatic policy |
@@ -649,7 +649,7 @@ Includes production, development, optional/platform packages and the package man
 | react-use-measure | 2.1.7 | MIT | allowed | 1 | Automatic policy |
 | react | 19.3.1 | MIT | allowed | 1 | Automatic policy |
 | recast | 0.23.21 | MIT | allowed | 1 | Automatic policy |
-| recharts | 3.10.1 | MIT | allowed | 1 | Automatic policy |
+| recharts | 3.11.3 | MIT | allowed | 1 | Automatic policy |
 | redux-thunk | 3.1.0 | MIT | allowed | 1 | Automatic policy |
 | redux | 5.0.1 | MIT | allowed | 1 | Automatic policy |
 | remotion | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
@@ -668,7 +668,7 @@ Includes production, development, optional/platform packages and the package man
 | shebang-command | 2.0.0 | MIT | allowed | 1 | Automatic policy |
 | shebang-regex | 3.0.0 | MIT | allowed | 1 | Automatic policy |
 | signal-exit | 3.0.7 | ISC | allowed | 1 | Automatic policy |
-| simple-icons | 16.38.0 | CC0-1.0 | allowed | 1 | Automatic policy |
+| simple-icons | 16.39.0 | CC0-1.0 | allowed | 1 | Automatic policy |
 | simplex-noise | 4.0.1 | MIT | allowed | 1 | Automatic policy |
 | sisteransi | 1.0.5 | MIT | allowed | 1 | Automatic policy |
 | snake-case | 3.0.4 | MIT | allowed | 1 | Automatic policy |
@@ -685,7 +685,7 @@ Includes production, development, optional/platform packages and the package man
 | supports-color | 8.1.1 | MIT | allowed | 1 | Automatic policy |
 | suspend-react | 0.1.3 | MIT | allowed | 1 | Automatic policy |
 | svg-parser | 2.1.0 | MIT | allowed | 0 | conditional |
-| tailwind-merge | 3.7.0 | MIT | allowed | 1 | Automatic policy |
+| tailwind-merge | 3.7.3 | MIT | allowed | 1 | Automatic policy |
 | tailwindcss | 4.2.0 | MIT | allowed | 1 | Automatic policy |
 | tailwindcss | 4.3.5 | MIT | allowed | 1 | Automatic policy |
 | tapable | 2.3.4 | MIT | allowed | 1 | Automatic policy |
@@ -712,14 +712,14 @@ Includes production, development, optional/platform packages and the package man
 | tw-animate-css | 1.4.0 | MIT | allowed | 1 | Automatic policy |
 | typescript | 7.0.2 | Apache-2.0 | allowed | 2 | Automatic policy |
 | undici-types | 8.9.0 | MIT | allowed | 1 | Automatic policy |
-| undici | 8.12.4 | MIT | allowed | 1 | Automatic policy |
+| undici | 8.14.0 | MIT | allowed | 1 | Automatic policy |
 | update-browserslist-db | 1.4.0 | MIT | allowed | 1 | Automatic policy |
 | use-callback-ref | 1.3.3 | MIT | allowed | 1 | Automatic policy |
 | use-sidecar | 1.1.3 | MIT | allowed | 1 | Automatic policy |
 | use-sync-external-store | 1.7.0 | MIT | allowed | 1 | Automatic policy |
 | util-deprecate | 1.0.2 | MIT | allowed | 1 | Automatic policy |
 | utility-types | 3.11.0 | MIT | allowed | 1 | Automatic policy |
-| victory-vendor | 37.4.1 | MIT AND ISC AND BSD-3-Clause | allowed | 1 | Automatic policy |
+| victory-vendor | 38.1.1 | MIT AND ISC AND BSD-3-Clause | allowed | 1 | Automatic policy |
 | vite | 8.3.8 | MIT | allowed | 1 | Automatic policy |
 | vitest | 5.1.2 | MIT | allowed | 1 | Automatic policy |
 | w3c-xmlserializer | 6.0.0 | MIT | allowed | 1 | Automatic policy |
@@ -735,6 +735,7 @@ Includes production, development, optional/platform packages and the package man
 | which | 2.0.2 | ISC | allowed | 1 | Automatic policy |
 | why-is-node-running | 3.2.1 | MIT | allowed | 1 | Automatic policy |
 | ws | 8.23.0 | MIT | allowed | 1 | Automatic policy |
+| ws | 8.23.1 | MIT | allowed | 1 | Automatic policy |
 | xml-name-validator | 5.0.0 | Apache-2.0 | allowed | 1 | Automatic policy |
 | xmlchars | 2.2.0 | MIT | allowed | 1 | Automatic policy |
 | yallist | 3.1.1 | ISC | allowed | 1 | Automatic policy |
@@ -797,6 +798,7 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | unrecorded (`ugc-app.mp4`, sha256 `c13a749d…`) | study-only | UGC clips as material in a motion film, highlight lock (`speed-ramp-flurry`); blocks `type-sentence-build` (cooling tint), `type-marker-highlight` (snap pill), `marquee-rows` (focus by distance); helper `TextBloom`; UI motion `placeholder-resolve` (white tiles), `ui-prompt-bar` (`jumpAt`); blocks `liquid-light`; scenes `caption-over-flash-montage` (aligned burst, `focus`); camera `populate-pull-out` (`variant: "wall"`, video wall) | [Record](credits/films-ugc-app-9d8f21e6.json) |
 | [Higgsfield Genjutsu](https://open.higgsfield.ai/models/higgsfield/genjutsu/object-swap/v1.0/api-reference) | See source record; terms not normalised | Official API limits and mode distinctions inform the local preparation recipe; Motion Library availability was checked against https://docs.higgsfield.ai/llms.txt on 2026-11-15. Marker prompting is a house prompt convention, not a published provider guarantee. Checked remote URL contracts use the official model API references; no media copied. | [Record](credits/higgsfield-genjutsu-preparation.json) |
 | elkjs 0.12.1 | EPL-2.0 OR GPL-3.0-or-later; owner selected EPL-2.0 for this exact unmodified package (exact runtime authorisation in contrib/licence-reviews.json) | Separately packaged, unmodified automatic graph-layout library; retain original licence/notices and source availability obligations | [Record](credits/libraries-elkjs-0-12-1.json) |
+| 0xsline/short-drama | MIT | Ideas only, paraphrased (no text or code copied; its paywall design not adopted): five hook and cliffhanger families with rotation rules, scarce reversal cliffhangers, banned openings, the payoff ladder with onlooker reactions, season phases and a short low point, antagonist tiers | [Record](credits/repositories-0xsline-short-drama.json) |
 | Aceternity UI | Free-tier licence unverified | Look only, re-timed: placeholders-and-vanish-input | [Record](credits/repositories-aceternity-ui-9f4c7cfe.json) |
 | affectUI (Florian Höller) | MIT | Code, rewritten: decision inbox, tool-call card and group, thinking loader, notification stack and rating; their injected CSS replaced by Tailwind on the console tokens, motion by 150-250 ms CSS transitions, strings moved to the console dictionaries | [Record](credits/repositories-affectui-5c1e7a20.json) |
 | Apache Individual Contributor License Agreement v2.2 | unrecorded (ASF form) | Structure and clause order (definitions, copyright and patent grants, representations, no warranty, third-party work, notification), rewritten with a grant that allows commercial relicensing | [Record](credits/repositories-apache-individual-contributor-license-agreement-v2-2-628005da.json) |
@@ -818,10 +820,12 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | Earshot | MIT code; bank source recordings and model weights retain separate licences | Optional pinned runtime API for shipped bank synthesis, source-segment search and advisory SFX checks, used by sfx:audition (hero sounds from measured candidates), sfx:map (a reference's sound events by family) and saved-audit evidence for film:measure and critic packs; no upstream MCP server or arbitrary forge recipes | [Record](credits/repositories-earshot.json) |
 | ElevenLabs Scribe API reference and JS SDK | Public documentation; SDK MIT | Facts only: parameters, response shapes, repeated form fields for lists | [Record](credits/repositories-elevenlabs-scribe-api-reference-and-js-sdk-a0fb8916.json) |
 | ElevenLabs skills | MIT (verified root LICENSE) | Seven vendored API references (music, sound-effects, speech-to-text, text-to-speech, dubbing, voice-changer, voice-isolator), with local entry points naming the repository commands; skills until 2026-11-16, now documentation | [Record](credits/repositories-elevenlabs-skills-98e7436a.json) |
+| eternityspring/shuohao-skills | Apache-2.0 | Ideas only, paraphrased (no text or code copied, so no NOTICE carried): write common actions models can show, generation-risk flags at outline time (rain, contact, crowds, hand close-ups), the hook in motion, the one-breath line cap, the voice-over limit, Chinese speech rates, outline batches of ten, turnaround prompt rules for generated characters | [Record](credits/repositories-eternityspring-shuohao-skills.json) |
 | Freesound MCP | unrecorded | Ideas: search with metadata and preview | [Record](credits/repositories-freesound-mcp-1b4faaa1.json) |
 | gbro-collage-broll | Apache-2.0 | Look and motion rebuilt as layers (halftone cut-outs, cardstock, cream keylines, paper shadows, assemble from empty on twos); knowledge: metaphor compression, colour field by meaning, layered cut-out route, first/last-frame prompt, QA. Its Gemini scripts and gate protocol not taken | [Record](credits/repositories-gbro-collage-broll-b05e2fc1.json) |
 | GNU General Public License version 3, by the Free Software Foundation | Copyright (c) 2007 Free Software Foundation, Inc.; verbatim copying permitted, changes not allowed | Licence text verbatim (sha256 `3972dc97…`) | [Record](credits/repositories-gnu-gpl-3-0-licence-text.json) |
 | GSAP plugin demos | Webflow Standard "no charge" GSAP License | Ideas: SplitText (mask lines), ScrambleTextPlugin (replaced by a seeded plugin), MorphSVGPlugin | [Record](credits/repositories-gsap-plugin-demos-775f6e53.json) |
+| HKUDS/ViMax | MIT | Ideas only, paraphrased (no code copied): camera-tagged shots so reverse shots reuse references, one portrait view per character chosen by facing direction | [Record](credits/repositories-hkuds-vimax.json) |
 | Hyperframes 0.9.7 `@hyperframes/shader-transitions` | Apache-2.0 (bundle embeds html2canvas 1.4.1, MIT; vendored GSAP under Webflow Standard) | Tool use: `domain-warp` transition rendered into a showcase clip | [Record](credits/repositories-hyperframes-0-9-7-hyperframes-shader-transitions-ab0de108.json) |
 | Hyperframes (research and ideas) | Apache-2.0 | Ideas and numbers: measured motion from launch films, transition list, spec template, banned defaults, review pass, registry shape; block ideas for `hero-stat-odometer`, `line-chart-glow-draw`, `ranked-bars-spring`, `network-light-up`, `slice-panels` | [Record](credits/repositories-hyperframes-research-and-ideas-07865024.json) |
 | Hyperframes (seek adapter) | Apache-2.0 | Code: `packages/core/src/adapters/gsap.ts` and `types.ts`, with LICENSE, hash-pinned | [Record](credits/repositories-hyperframes-seek-adapter-7450f7c6.json) |
@@ -831,6 +835,7 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | Kokonut UI Page Flip, surfaced by DesignBookmark Motion | MIT upstream. No upstream code or assets used. | The sheet exposes the next surface and its darker reverse makes the fold readable | [Record](credits/repositories-kokonut-page-flip.json) |
 | lemo-opuscar | MIT (code and docs); demo films CC BY 4.0, not taken | Code ported: film-ageing post and CRT/tape post; knowledge: style-prompt structure and 66-style index with native moves, world-to-screen and stepped-look rules, not-the-reference check, small-speaker mix rules (earlier pass: directing method, sound, legibility) | [Record](credits/repositories-lemo-opuscar-e74e9087.json) |
 | Light-ASD (Liao et al., CVPR 2023) | MIT (as stated in the repository; not re-read: the fetch was not permitted this session) | Design only: input format for a future visual active-speaker worker; consumer schema `AsdResultSchema` | [Record](credits/repositories-light-asd-liao-et-al-cvpr-2023-7e154618.json) |
+| lixiaoxiao9888-create/manju-laoli-skill | MIT | Ideas only, paraphrased (no text or code copied): a per-scene continuity ledger (entry state, changes, exit state) behind facts with validity windows, Chinese speech-rate bounds, labelling model-capability claims as experience to verify | [Record](credits/repositories-lixiaoxiao9888-create-manju-laoli-skill.json) |
 | LottieFiles motion-design-skill | MIT | Ideas: material and overshoot tables, distance-to-duration scaling (not its UI timings) | [Record](credits/repositories-lottiefiles-motion-design-skill-ab3bc772.json) |
 | Magic UI | MIT | Ideas and proportions: iphone, animated-list, terminal, NumberTicker, AnimatedCircularProgressBar, highlighter, backgrounds | [Record](credits/repositories-magic-ui-9acdb777.json) |
 | MCP for Blender (ahujasid, formerly blender-mcp) | MIT | Studied only, no code copied: socket protocol, tools, asset fetchers, telemetry, the 2026 CVEs | [Record](credits/repositories-mcp-for-blender-ahujasid-formerly-blender-mcp-9a8de6fd.json) |
@@ -865,6 +870,8 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | Silero VAD | MIT | Tool use: bundled VAD model through uvx | [Record](credits/repositories-silero-vad-ca215678.json) |
 | Tissue 0.3.76 / Molecular Nodes 520.2.0 | GPL-3.0-or-later | Documented tessellation/import APIs; no add-on source vendored | [Record](credits/repositories-tissue-0-3-76-molecular-nodes-520-2-0.json) |
 | VideoAgent | unrecorded | Ideas: planner, B-roll search, rhythm | [Record](credits/repositories-videoagent-1b0ca346.json) |
+| xixihhhh/ai-short-drama-skill (Dramake) | MIT | Ideas only, paraphrased (no text or code copied): observable beats per 20–30 s block, reversal tracking, the silent cold-viewer test, one reference authority per controlled dimension, no continuity frames from drifted media, text-bearing props composited in post, defect dispositions, a retry budget before spending, selective upgrades, cost per accepted second, facts with validity windows and a pre-episode memory check | [Record](credits/repositories-xixihhhh-ai-short-drama-skill.json) |
+| zenstory-ai/drama-skills | MIT | Ideas only, paraphrased (no text or code copied; their Remotion assets not imported): payoff before the cliffhanger, reveal versus reversal, the so / but beat test, opening-hook kinds, a concrete per-episode handoff, the reprise policy per platform, rhythm targets (about 2.5 s average shot, close shots at least 45 %), prompt-compression order, defect dispositions with attribution first, a location master plate with two derived views, voice references bound at generation | [Record](credits/repositories-zenstory-ai-drama-skills.json) |
 | Apple Vision (`VNGenerateForegroundInstanceMaskRequest`, macOS 14+; `VNGeneratePersonSegmentationRequest`, macOS 12+), part of macOS | See source record; terms not normalised | The `vision` engine of `pnpm matte`, compiled locally by `pnpm media:prepare --engines matte` | [Record](credits/tools-apple-vision-vngenerateforegroundinstancemaskrequest-macos-14-vng-7015dbdb.json) |
 | Blender 5.2 (Cycles) | See source record; terms not normalised | Photoreal and simulated shots via `scripts/blender/` | [Record](credits/tools-blender-5-2-cycles-a21eb78b.json) |
 | Demucs 4.0.1 (`facebookresearch/demucs`: code MIT, "Copyright (c) Meta Platforms, Inc. and affiliates", per the repository LICENSE; the README says the repository is no longer maintained) with the `htdemucs` weights (downloaded on first use; the README says they were trained on MUSDB HQ plus 800 extra songs and states no licence for them; its only licence statement, "released under the MIT license", names Demucs: weights licence unverified; read 2026-11-12) via torch 2.8.0 | See source record; terms not normalised | Optional local stem split for `audio:stems` and `audio:map --stems`; the drums stem feeds the drum grid. Stems cached in `.cache/audio-stems/`, never committed | [Record](credits/tools-demucs-4-0-1-facebookresearch-demucs-code-mit-copyright-c-meta-pl-0990e8a5.json) |
