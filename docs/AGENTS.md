@@ -8,7 +8,7 @@ Last updated: 2026-12-08
 |------|-------|----------|
 | Guides | `docs/*.md` without a `-plan` suffix, `workflows/` (listed below) | Current behaviour |
 | Plans | `*-plan.md`, `workflows/recording-edit.md` | Active product scope or a maintained workflow contract. Each plan opens with a `Status:` line; completed plans are removed once current guidance covers them |
-| RFCs | `rfcs/NNNN-<slug>.md` | Public proposals; each opens with a `Status:` line. [0001](rfcs/0001-contribution-system.md): open contribution system; [0002](rfcs/0002-value-first-contribution.md): value-first contribution and quality loop (draft); [0003](rfcs/0003-reference-packs.md): reference packs for model inputs (implemented; guide below); [0004](rfcs/0004-studio-console.md): studio console, a local workspace for decisions and progress (implemented; guide below) |
+| RFCs | `rfcs/NNNN-<slug>.md` | Public proposals; each opens with a `Status:` line. [0001](rfcs/0001-contribution-system.md): open contribution system; [0002](rfcs/0002-value-first-contribution.md): value-first contribution and quality loop (draft); [0003](rfcs/0003-reference-packs.md): reference packs for model inputs (implemented; guide below); [0004](rfcs/0004-studio-console.md): studio console, a local workspace for decisions and progress (implemented; guide below); [0006](rfcs/0006-micro-drama-series.md): micro-drama series playbook, season as campaign and episode as `ai-video` film (draft proposal) |
 | Run evidence | Ignored `out/qa/`; legacy `verification/` is also ignored | Local diagnostics, never tracked product inputs |
 | Examples | `examples/` | Schema-tested requests; keep them valid |
 | Vendored references | [reference/](reference/elevenlabs/README.md) | Upstream API facts and licences, not skills |
