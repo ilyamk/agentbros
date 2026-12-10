@@ -177,9 +177,11 @@ test("provider keys preserve collisions and equivalents show both prices and sch
 
 test("curation is tuple-keyed, dated, catalogue-grounded and covers requested roles", () => {
   const curation = loadModelCuration();
+  // Rows newer than the 2026-11-15 fixture (e.g. probed Happy Wan modes) are grounded in the tracked catalogue.
+  const tracked = loadProviderCatalog("higgsfield");
   for (const row of [...curation.values()].filter((row) => providerOf(row) === "higgsfield")) {
-    assert.equal(hf.get(row.endpoint)?.category, row.category);
-    assert.equal(row.reviewedAt, "2026-11-15");
+    assert.equal((hf.get(row.endpoint) ?? tracked.get(row.endpoint))?.category, row.category, row.endpoint);
+    assert.match(row.reviewedAt, /^2026-(?:11|12)-\d{2}$/);
     assert.ok(row.source);
     assert.ok(row.notes);
   }
