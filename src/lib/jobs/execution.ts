@@ -51,6 +51,7 @@ import { jobSubmitted, noPackWarning } from "../references/packs/enforcement";
 import type { ReferencePackBinding } from "../../types/reference-pack-binding";
 import type { ModelPreparationBinding } from "../../types/model-preparation-binding";
 import type { OutputKind, ProviderId } from "../../types/fal-catalog";
+import { assertFalReferenceTransport } from "./fal-uploads";
 export const PAID_CLI_SPECS = [
   {
     name: "dry-run",
@@ -573,6 +574,12 @@ export async function executeFalOperation(
       },
     };
   };
+  // Deterministic fal upload checks before any reservation: a failure must not strand a reserved job.
+  if (
+    (existing?.provider ?? requestedProvider) === "fal.ai" &&
+    (!existing || (existing.state === "reserved" && existing.requestBody === undefined))
+  )
+    assertFalReferenceTransport(options.input);
   if (options.dryRun && !existing) return preview();
   if (!options.projectId)
     throw new CliErrorObject({

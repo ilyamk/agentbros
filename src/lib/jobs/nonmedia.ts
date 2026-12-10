@@ -21,6 +21,7 @@ import { findCatalogEntry, findProviderEntry } from "../models/fal-catalog";
 import { falPriceFor } from "../models/fal-pricing";
 import type { PriceQuote } from "./types";
 import type { ExecutionOptions } from "./execution";
+import { assertFalReferenceTransport } from "./fal-uploads";
 import { digest, publishNonMediaResult, verifyFalPublication } from "./model-artifacts";
 export type NonMediaOptions = Omit<ExecutionOptions, "mediaKind"> & { kind: "training" | "voice" };
 function priceFor(options: NonMediaOptions): PriceQuote | null {
@@ -214,6 +215,12 @@ export async function executeFalNonMedia(
           "Explicit bound is below the original operation commitment; existing liability cannot be lowered by resume.",
       });
   }
+  // Deterministic fal upload checks before any reservation: a failure must not strand a reserved job.
+  if (
+    storedProvider === "fal.ai" &&
+    (!existing || (existing.state === "reserved" && existing.requestBody === undefined))
+  )
+    assertFalReferenceTransport(options.input);
   if (options.dryRun) {
     const quoted = existing?.quote ?? priceFor(options);
     return {

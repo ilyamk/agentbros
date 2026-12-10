@@ -9,11 +9,15 @@ import os from "node:os";
 import path from "node:path";
 import { useTempFalCatalog } from "./helpers/fal-temp-catalog";
 import { OperationStore } from "../src/lib/jobs/store";
+import { executeFalOperation } from "../src/lib/jobs/execution";
+import { executeFalNonMedia } from "../src/lib/jobs/nonmedia";
 import { generationInputHash, runGenerationStep } from "../src/lib/jobs/runner";
 import { createFalJobProvider, createFalRestQueue, type FalQueueTransport } from "../src/lib/jobs/fal-provider";
 import {
   FAL_INLINE_MAX_BYTES,
+  FAL_SINGLE_UPLOAD_MAX_BYTES,
   FAL_STORAGE_INITIATE_URL,
+  assertFalReferenceTransport,
   createFalInputPreparer,
   describeFalReferenceTransport,
   falInlineMaxBytes,
@@ -27,7 +31,7 @@ const dataUri = (size: number, fill: number, type = "image/png") =>
   `data:${type};base64,${Buffer.alloc(size, fill).toString("base64")}`;
 const sha = (size: number, fill: number) => createHash("sha256").update(Buffer.alloc(size, fill)).digest("hex");
 
-test("threshold: a single file over the limit uploads; small totals stay inline", () => {
+test("threshold: one file over the limit uploads every decodable reference; small totals stay inline", () => {
   assert.equal(FAL_INLINE_MAX_BYTES, 10 * 1024 * 1024);
   const big = dataUri(300, 1),
     small = dataUri(30, 2);
@@ -36,27 +40,66 @@ test("threshold: a single file over the limit uploads; small totals stay inline"
     plan.entries.map((entry) => [entry.pointers, entry.action, entry.bytes]),
     [
       [["/image_url"], "upload", 300],
-      [["/mask_url"], "inline", 30],
+      [["/mask_url"], "upload", 30],
     ],
   );
-  assert.equal(plan.inlineBytes, small.length);
+  assert.equal(plan.inlineBytes, 0, "the frozen body keeps no inline media");
   const none = planFalReferenceTransport({ image_url: small }, 200);
   assert.equal(none.entries[0].action, "inline");
+  assert.equal(none.inlineBytes, small.length);
 });
 
-test("threshold: a total over the limit uploads the largest first until the remainder fits", () => {
+test("threshold: a total over the limit uploads all decodable references", () => {
   // Nine references, none over the limit alone, together over it (the 9-image failure in miniature).
   const urls = Array.from({ length: 9 }, (_, index) => dataUri(60 + index, index + 1));
   const total = urls.reduce((sum, url) => sum + url.length, 0);
-  const limit = Math.floor(total / 2);
-  const plan = planFalReferenceTransport({ reference_image_urls: urls }, limit);
-  const uploaded = plan.entries.filter((entry) => entry.action === "upload").map((entry) => entry.bytes);
-  assert.ok(uploaded.length > 0 && uploaded.length < 9);
-  assert.ok(plan.inlineBytes <= limit);
-  const kept = plan.entries.filter((entry) => entry.action === "inline").map((entry) => entry.bytes);
-  assert.ok(Math.min(...uploaded) > Math.max(...kept), "largest are uploaded first");
-  // Deterministic: the same input always splits the same way.
-  assert.deepEqual(planFalReferenceTransport({ reference_image_urls: urls }, limit).entries, plan.entries);
+  const plan = planFalReferenceTransport({ reference_image_urls: urls }, total - 1);
+  assert.equal(plan.inlineBytesBefore, total);
+  assert.ok(plan.entries.every((entry) => entry.action === "upload"));
+  assert.equal(plan.inlineBytes, 0);
+  const under = planFalReferenceTransport({ reference_image_urls: urls }, total);
+  assert.ok(under.entries.every((entry) => entry.action === "inline"));
+});
+
+test("data URIs this harness does not decode stay inline, count toward the total and never throw", () => {
+  const odd = [
+    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'/>",
+    "data:image/png;charset=binary;base64,AAAA",
+    "data:image/png;base64,AAAA\nAAAA",
+    "data:image/png;base64,_-_-",
+    'data:video/mp4;codecs="avc1";base64,AAAA',
+    "data:image/png;base64,",
+    "data:,hello",
+  ];
+  const input = { image_urls: odd, prompt: "data:not-a-url-field" };
+  const plan = planFalReferenceTransport(input, 1024);
+  assert.equal(plan.entries.length, odd.length);
+  assert.ok(plan.entries.every((entry) => entry.action === "inline" && entry.unparsed === true));
+  assert.equal(
+    plan.inlineBytesBefore,
+    odd.reduce((sum, value) => sum + value.length, 0),
+  );
+  // Over the limit with an upload: the decodable one uploads, the unparsed ones go as given.
+  const mixed = planFalReferenceTransport({ image_urls: [...odd, dataUri(64, 4)] }, 100);
+  assert.deepEqual(
+    mixed.entries.map((entry) => entry.action),
+    [...odd.map(() => "inline"), "upload"],
+  );
+});
+
+test("pre-reservation check: refuses a bad override and an oversized upload without any job", () => {
+  const previous = process.env.AGENTBROS_FAL_INLINE_MAX_BYTES;
+  try {
+    process.env.AGENTBROS_FAL_INLINE_MAX_BYTES = "ten";
+    assert.throws(() => assertFalReferenceTransport({ image_url: dataUri(4, 1) }), /positive integer/);
+    delete process.env.AGENTBROS_FAL_INLINE_MAX_BYTES;
+    assert.equal(assertFalReferenceTransport({ image_url: dataUri(4, 1) }).entries[0].action, "inline");
+    const oversized = `data:image/png;base64,${Buffer.alloc(FAL_SINGLE_UPLOAD_MAX_BYTES + 3).toString("base64")}`;
+    assert.throws(() => assertFalReferenceTransport({ image_url: oversized }), /single-part upload limit/);
+  } finally {
+    if (previous === undefined) delete process.env.AGENTBROS_FAL_INLINE_MAX_BYTES;
+    else process.env.AGENTBROS_FAL_INLINE_MAX_BYTES = previous;
+  }
 });
 
 test("inline limit override is a validated positive integer", () => {
@@ -207,10 +250,11 @@ test("preparer substitutes uploaded URLs in nested fields and leaves other strin
   const big = dataUri(300, 1),
     other = dataUri(310, 2),
     small = dataUri(20, 3);
+  const svg = "data:image/svg+xml;utf8,<svg/>";
   const input = {
     prompt: "keep",
     image_url: big,
-    image_urls: [big, small],
+    image_urls: [big, small, svg],
     reference_image_urls: [other],
     elements: [{ frontal_image_url: other, note: big }],
   };
@@ -226,16 +270,17 @@ test("preparer substitutes uploaded URLs in nested fields and leaves other strin
   const persisted: unknown[] = [];
   const prepared = await prepare(input, { uploads: [], persistUpload: (upload) => persisted.push(upload) });
   const bigUrl = `https://v3.fal.media/files/${sha(300, 1).slice(0, 8)}.png`,
-    otherUrl = `https://v3.fal.media/files/${sha(310, 2).slice(0, 8)}.png`;
+    otherUrl = `https://v3.fal.media/files/${sha(310, 2).slice(0, 8)}.png`,
+    smallUrl = `https://v3.fal.media/files/${sha(20, 3).slice(0, 8)}.png`;
   assert.deepEqual(prepared, {
     prompt: "keep",
     image_url: bigUrl,
-    image_urls: [bigUrl, small],
+    image_urls: [bigUrl, smallUrl, svg],
     reference_image_urls: [otherUrl],
     elements: [{ frontal_image_url: otherUrl, note: big }],
   });
-  assert.equal(uploads.length, 2, "each distinct reference uploads once");
-  assert.equal(persisted.length, 2);
+  assert.equal(uploads.length, 3, "each distinct decodable reference uploads once");
+  assert.equal(persisted.length, 3);
   // Nothing to upload: the very same object comes back (no frozen body, no behaviour change).
   const smallInput = { image_url: small };
   assert.equal(await prepare(smallInput, { uploads: [], persistUpload: () => assert.fail() }), smallInput);
@@ -307,7 +352,8 @@ test("resume reuses persisted uploads, keeps the input hash and submits once", a
       provider: provider(),
     });
     assert.equal(job.state, "queued");
-    assert.equal(uploadCalls, 3);
+    assert.equal(uploadCalls, 4, "the persisted upload is reused; the other two upload");
+    assert.equal(job.uploads?.length, 3);
     assert.equal(job.inputHash, hash);
     assert.equal(job.inputHash, generationInputHash(input));
     assert.equal(submitted.length, 1);
@@ -316,7 +362,12 @@ test("resume reuses persisted uploads, keeps the input hash and submits once", a
       "https://v3.fal.media/files/1.png",
       "https://v3.fal.media/files/3.png",
     ]);
-    assert.equal(sent.image_url, input.image_url, "small reference stays inline");
+    assert.equal(
+      sent.image_url,
+      "https://v3.fal.media/files/4.png",
+      "once any uploads, all do: no inline media in the body",
+    );
+    assert.doesNotMatch(job.requestBody!, /data:/);
     assert.deepEqual(JSON.parse(job.requestBody!), sent);
     // A later resume neither uploads nor submits again.
     await runGenerationStep({
@@ -325,7 +376,7 @@ test("resume reuses persisted uploads, keeps the input hash and submits once", a
       input,
       provider: provider(),
     });
-    assert.equal(uploadCalls, 3);
+    assert.equal(uploadCalls, 4);
     assert.equal(submitted.length, 1);
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -427,5 +478,73 @@ test("generate:model --dry-run reports uploaded vs inline references offline", (
     assert.doesNotMatch(JSON.stringify(transport), /data:/);
   } finally {
     rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("storage upload: an unreadable initiation reply is VALIDATION with a fixed message", async () => {
+  await assert.rejects(
+    uploadToFalStorage({
+      credentials: "test-key",
+      bytes: Buffer.alloc(4),
+      contentType: "image/png",
+      sha256: sha(4, 0),
+      fetch: (async () => new Response("<html>upload_url=https://x/SECRET</html>")) as unknown as typeof fetch,
+    }),
+    (error: Error & { code?: string }) =>
+      error.code === "VALIDATION" && /no JSON object/.test(error.message) && !/SECRET|html/.test(error.message),
+  );
+});
+
+test("deterministic upload failures happen before reservation in both execution paths", async () => {
+  const cwd = process.cwd(),
+    dir = mkdtempSync(path.join(os.tmpdir(), "fal-uploads-preflight-"));
+  const previous = process.env.AGENTBROS_FAL_INLINE_MAX_BYTES;
+  const neverCalled = {
+    submit: async () => assert.fail("must not submit"),
+    inspect: async () => assert.fail("must not inspect"),
+  };
+  try {
+    mkdirSync(path.join(dir, "public/projects/test/pipeline"), { recursive: true });
+    writeFileSync(path.join(dir, "public/projects/test/project.json"), "{}");
+    process.chdir(dir);
+    const store = new OperationStore("test");
+    store.configure({ ceilingUsd: 5, maxJobUsd: 2 }, USER_GRANT);
+    process.env.AGENTBROS_FAL_INLINE_MAX_BYTES = "ten";
+    await assert.rejects(
+      executeFalOperation({
+        projectId: "test",
+        endpoint: "fal-ai/flux/schnell",
+        model: "fal-ai/flux/schnell",
+        input: { prompt: "p", image_url: dataUri(64, 1) },
+        output: "public/projects/test/assets/image.png",
+        mediaKind: "image",
+        operationId: "preflight-media",
+        maxCostUsd: 1,
+        provider: neverCalled,
+      }),
+      /positive integer/,
+    );
+    await assert.rejects(
+      executeFalNonMedia({
+        projectId: "test",
+        endpoint: "fal-ai/flux-lora-fast-training",
+        model: "fal-ai/flux-lora-fast-training",
+        input: { images_data_url: dataUri(64, 2) },
+        output: "public/projects/test/assets/lora.json",
+        kind: "training",
+        operationId: "preflight-training",
+        maxCostUsd: 1,
+        provider: neverCalled,
+      }),
+      /positive integer/,
+    );
+    const reopened = new OperationStore("test");
+    assert.deepEqual(Object.keys(reopened.snapshot().jobs), [], "no stranded reserved job");
+    assert.equal(reopened.summary().reservedUsd, 0);
+  } finally {
+    if (previous === undefined) delete process.env.AGENTBROS_FAL_INLINE_MAX_BYTES;
+    else process.env.AGENTBROS_FAL_INLINE_MAX_BYTES = previous;
+    process.chdir(cwd);
+    rmSync(dir, { recursive: true, force: true });
   }
 });

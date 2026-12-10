@@ -49,14 +49,19 @@ export interface FalReferenceEntry {
   /** JSON pointer of each occurrence in the provider input. */
   pointers: string[];
   contentType: string;
+  /** Decoded bytes; for an unparsed data URI, its characters. */
   bytes: number;
   sha256: string;
   action: "upload" | "inline";
+  /** A data URI this harness does not decode (charset/codecs parameters, utf8, base64url...): sent inline as given. */
+  unparsed?: true;
 }
 export interface FalReferencePlan {
   thresholdBytes: number;
   entries: FalReferenceEntry[];
-  /** Encoded data URI characters left inline in the body. */
+  /** Data URI characters the body carries inline before any upload. */
+  inlineBytesBefore: number;
+  /** Data URI characters left inline in the body. */
   inlineBytes: number;
   uploadBytes: number;
 }
@@ -64,30 +69,59 @@ export interface FalReferencePlan {
 const URL_FIELD = /(?:^|_)urls?$/;
 const DATA_URI = /^data:([^;,]+);base64,([A-Za-z0-9+/]*={0,2})$/;
 const pointerPart = (part: string) => part.replaceAll("~", "~0").replaceAll("/", "~1");
+type InlineReference = {
+  contentType: string;
+  bytes?: Buffer;
+  sha256: string;
+  pointers: string[];
+  uri: string;
+  encoded: number;
+};
+/** The canonical base64 payload of a data URI, or undefined when it is anything else (left untouched). */
+function decodeDataUri(value: string): { contentType: string; bytes: Buffer } | undefined {
+  const match = DATA_URI.exec(value);
+  if (!match || !match[2]) return undefined;
+  const bytes = Buffer.from(match[2], "base64");
+  return bytes.toString("base64") === match[2] ? { contentType: match[1].toLowerCase(), bytes } : undefined;
+}
 
-/** Inline base64 references in provider URL fields (`image_url`, `image_urls[i]`, nested objects), grouped by content. */
-function inlineReferences(input: Record<string, unknown>) {
-  const found = new Map<
-    string,
-    { contentType: string; bytes: Buffer; sha256: string; pointers: string[]; uri: string; encoded: number }
-  >();
+/** Inline data URIs in provider URL fields (`image_url`, `image_urls[i]`, nested objects), grouped by content. */
+function inlineReferences(input: Record<string, unknown>): InlineReference[] {
+  const found = new Map<string, InlineReference>();
+  const byUri = new Map<string, InlineReference>();
   const visit = (value: unknown, key: string, pointer: string): void => {
     if (typeof value === "string" && URL_FIELD.test(key) && value.startsWith("data:")) {
-      const match = DATA_URI.exec(value);
-      if (!match || !match[2])
-        throw new CliErrorObject({ code: "VALIDATION", message: `Invalid inline fal media reference at ${pointer}.` });
-      const contentType = match[1].toLowerCase();
-      const existing = [...found.values()].find((row) => row.uri === value);
-      if (existing) {
-        existing.pointers.push(pointer);
+      const seen = byUri.get(value);
+      if (seen) {
+        seen.pointers.push(pointer);
         return;
       }
-      const bytes = Buffer.from(match[2], "base64");
-      const sha256 = createHash("sha256").update(bytes).digest("hex");
-      const id = `${sha256}:${contentType}`;
-      const row = found.get(id);
-      if (row) row.pointers.push(pointer);
-      else found.set(id, { contentType, bytes, sha256, pointers: [pointer], uri: value, encoded: value.length });
+      const decoded = decodeDataUri(value);
+      const row: InlineReference = decoded
+        ? {
+            contentType: decoded.contentType,
+            bytes: decoded.bytes,
+            sha256: createHash("sha256").update(decoded.bytes).digest("hex"),
+            pointers: [pointer],
+            uri: value,
+            encoded: value.length,
+          }
+        : {
+            contentType: (/^data:([^;,]*)/.exec(value)?.[1] ?? "").toLowerCase() || "text/plain",
+            sha256: createHash("sha256").update(value).digest("hex"),
+            pointers: [pointer],
+            uri: value,
+            encoded: value.length,
+          };
+      const id = decoded ? `${row.sha256}:${row.contentType}` : `unparsed:${row.sha256}`;
+      const same = found.get(id);
+      if (same) {
+        same.pointers.push(pointer);
+        byUri.set(value, same);
+      } else {
+        found.set(id, row);
+        byUri.set(value, row);
+      }
       return;
     }
     if (Array.isArray(value)) value.forEach((item, index) => visit(item, key, `${pointer}/${index}`));
@@ -100,33 +134,33 @@ function inlineReferences(input: Record<string, unknown>) {
 }
 
 /**
- * Which inline references a fal request uploads: every file over the threshold, then the largest remaining
- * (ties by sha256) until the inline remainder of the body is at or under it. Pure; dry-run reports the same split.
+ * Which inline references a fal request uploads. When any decodable reference is over the threshold, or the body's
+ * inline data URIs together are, every decodable reference is uploaded, so the frozen submit body stays small.
+ * Unparsed data URIs are always sent as given. Pure; dry-run reports the same split.
  */
 export function planFalReferenceTransport(
   input: Record<string, unknown>,
   thresholdBytes = falInlineMaxBytes(),
-): FalReferencePlan & { references: ReturnType<typeof inlineReferences> } {
+): FalReferencePlan & { references: InlineReference[] } {
   const references = inlineReferences(input);
-  const upload = new Set(references.filter((row) => row.bytes.length > thresholdBytes));
-  const inlineTotal = () =>
-    references.filter((row) => !upload.has(row)).reduce((sum, row) => sum + row.encoded * row.pointers.length, 0);
-  const ordered = [...references].sort((a, b) => b.bytes.length - a.bytes.length || a.sha256.localeCompare(b.sha256));
-  for (const row of ordered) {
-    if (inlineTotal() <= thresholdBytes) break;
-    upload.add(row);
-  }
+  const before = references.reduce((sum, row) => sum + row.encoded * row.pointers.length, 0);
+  const upload = references.some((row) => row.bytes && row.bytes.length > thresholdBytes) || before > thresholdBytes;
   const entries = references.map((row) => ({
     pointers: row.pointers,
     contentType: row.contentType,
-    bytes: row.bytes.length,
+    bytes: row.bytes ? row.bytes.length : row.encoded,
     sha256: row.sha256,
-    action: upload.has(row) ? ("upload" as const) : ("inline" as const),
+    action: upload && row.bytes ? ("upload" as const) : ("inline" as const),
+    ...(row.bytes ? {} : { unparsed: true as const }),
   }));
   return {
     thresholdBytes,
     entries,
-    inlineBytes: inlineTotal(),
+    inlineBytesBefore: before,
+    inlineBytes: references.reduce(
+      (sum, row, index) => sum + (entries[index].action === "inline" ? row.encoded * row.pointers.length : 0),
+      0,
+    ),
     uploadBytes: entries.filter((row) => row.action === "upload").reduce((sum, row) => sum + row.bytes, 0),
     references,
   };
@@ -137,6 +171,19 @@ export function describeFalReferenceTransport(
   thresholdBytes = falInlineMaxBytes(),
 ): FalReferencePlan {
   const { references: _references, ...plan } = planFalReferenceTransport(input, thresholdBytes);
+  return plan;
+}
+/**
+ * Deterministic checks run before any reservation: the inline limit override parses, and nothing marked for upload
+ * is over the single-part limit. A failure here must never leave a reserved job behind.
+ */
+export function assertFalReferenceTransport(input: Record<string, unknown>): FalReferencePlan {
+  const plan = describeFalReferenceTransport(input, falInlineMaxBytes());
+  if (plan.entries.some((entry) => entry.action === "upload" && entry.bytes > FAL_SINGLE_UPLOAD_MAX_BYTES))
+    throw new CliErrorObject({
+      code: "VALIDATION",
+      message: `A reference is over fal's ${FAL_SINGLE_UPLOAD_MAX_BYTES / 1024 / 1024} MiB single-part upload limit; use a smaller prepared original.`,
+    });
   return plan;
 }
 
@@ -217,7 +264,19 @@ export async function uploadToFalStorage(options: {
       code: initiated.status === 429 ? "RATE_LIMIT" : "NETWORK",
       message: `fal storage upload initiation returned HTTP ${initiated.status}; nothing was submitted, retry the same operation.`,
     });
-  const data = (await initiated.json()) as { upload_url?: unknown; file_url?: unknown } | null;
+  let data: { upload_url?: unknown; file_url?: unknown } | null;
+  try {
+    data = (await initiated.json()) as typeof data;
+  } catch (error) {
+    // Fixed messages only: the response body is never echoed.
+    const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+    throw new CliErrorObject({
+      code: timedOut ? "TIMEOUT" : "VALIDATION",
+      message: timedOut
+        ? "fal storage upload initiation timed out reading its reply; nothing was submitted, retry the same operation."
+        : "fal storage upload initiation returned no JSON object; nothing was submitted.",
+    });
+  }
   const uploadUrl = httpsUrl(data?.upload_url);
   const fileUrl = validFalFileUrl(data?.file_url);
   if (!uploadUrl || !fileUrl)
@@ -260,6 +319,12 @@ export function createFalInputPreparer(options: {
     const replacements = new Map<string, string>();
     const uploads = [...context.uploads];
     for (const row of marked) {
+      const bytes = row.bytes;
+      if (!bytes)
+        throw new CliErrorObject({
+          code: "VALIDATION",
+          message: "A reference marked for upload could not be decoded.",
+        });
       const previous = uploads.find(
         (upload) => upload.sourceSha256 === row.sha256 && upload.contentType === row.contentType,
       );
@@ -269,7 +334,7 @@ export function createFalInputPreparer(options: {
       if (!url) {
         url = await (options.upload ?? uploadToFalStorage)({
           credentials: options.credentials,
-          bytes: row.bytes,
+          bytes,
           contentType: row.contentType,
           sha256: row.sha256,
           ...(options.fetch ? { fetch: options.fetch } : {}),
@@ -285,12 +350,10 @@ export function createFalInputPreparer(options: {
     const replace = (value: unknown, key: string): unknown => {
       if (typeof value === "string" && URL_FIELD.test(key) && value.startsWith("data:")) {
         if (replacements.has(value)) return replacements.get(value);
-        const match = DATA_URI.exec(value);
-        if (match) {
-          const sha = createHash("sha256").update(Buffer.from(match[2], "base64")).digest("hex");
-          return bySha.get(`${sha}:${match[1].toLowerCase()}`) ?? value;
-        }
-        return value;
+        const decoded = decodeDataUri(value);
+        if (!decoded) return value;
+        const sha = createHash("sha256").update(decoded.bytes).digest("hex");
+        return bySha.get(`${sha}:${decoded.contentType}`) ?? value;
       }
       if (Array.isArray(value)) return value.map((item) => replace(item, key));
       if (value && typeof value === "object")
