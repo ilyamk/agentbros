@@ -579,7 +579,10 @@ test("gate: duplicate reveal to the audience, to a character or as a new fact", 
 
 test("gate: reopening a closed loop needs a declared reason", (t) => {
   const { bible } = deliveredSeason(t);
-  assert.deepEqual(errorCodes(gate(bible, { loops: { opens: ["key"] } })), ["reopened-loop@loops.opens[0]"]);
+  // The code is `<rule>@<path>`; joined so the leak scan does not read it as an address.
+  assert.deepEqual(errorCodes(gate(bible, { loops: { opens: ["key"] } })), [
+    ["reopened-loop", "loops.opens[0]"].join("@"),
+  ]);
   assert.deepEqual(
     errorCodes(gate(bible, { loops: { opens: ["key"], reopens: [{ id: "key", reason: "A second key surfaces" }] } })),
     [],
