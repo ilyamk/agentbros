@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-11-30
+Last updated: 2026-12-10
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
@@ -78,6 +78,7 @@ Shot-level 3D techniques are discoverable through the motion library catalogue. 
 | `src/lib/`                           | Domain libraries, one folder per concern                                                                                                                                                                                                                                                    | [lib](../src/lib/AGENTS.md)                                  |
 | `src/lib/film/`                      | Bespoke film chain: steps, routes per film type, briefs, gates                                                                                                                                                                                                                              | [film](../src/lib/film/AGENTS.md)                            |
 | `src/lib/audio/`                     | Analysis, mixing, sync maps, music structure, SFX                                                                                                                                                                                                                                           | [audio](../src/lib/audio/AGENTS.md)                          |
+| `src/lib/series/`                    | Micro-drama seasons: series bible (pinned cards, story state, drift-checked continuity frames), pure pre-episode continuity gate, episode beat check (`series:bible`, `beats:check`) | [RFC 0006](rfcs/0006-micro-drama-series.md) |
 | `src/lib/memory/`                    | Code of the user's local memory                                                                                                                                                                                                                                                             | [memory code](../src/lib/memory/AGENTS.md)                   |
 | `src/types/`                         | Zod schema of every artefact                                                                                                                                                                                                                                                                | [types](../src/types/AGENTS.md)                              |
 | `src/mcp/`                           | Local MCP server exposing whitelisted CLIs (toolsets, `avc_call`, `avc_guide`)                                                                                                                                                                                                              | [mcp](../src/mcp/AGENTS.md)                                  |

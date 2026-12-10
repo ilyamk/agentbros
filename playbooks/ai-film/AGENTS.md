@@ -1,8 +1,8 @@
 # AI film playbook
 
-Last updated: 2026-11-17
+Last updated: 2026-12-10
 
-Generated stories/music films within budget. Products: [product-promo](../product-promo/AGENTS.md), `ai-video` secondary shots; animation: [motion-design](../motion-design/AGENTS.md); supplied b-roll: [stock-montage](../stock-montage/AGENTS.md).
+Generated stories/music films within budget. Products: [product-promo](../product-promo/AGENTS.md), `ai-video` secondary shots; animation: [motion-design](../motion-design/AGENTS.md); supplied b-roll: [stock-montage](../stock-montage/AGENTS.md); serialised vertical drama: [micro-drama](../micro-drama/AGENTS.md).
 
 ## Start
 

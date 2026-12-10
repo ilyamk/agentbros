@@ -11,7 +11,18 @@ import { decide, denyOutput } from "./guard.mjs";
 import { appendEvent, appendRefusal, buildEvent, EVENTS_FILE, redactText } from "./journal.mjs";
 import { childAgentId } from "./payload.mjs";
 import { consolePresentationEnabled, present } from "./present.mjs";
-import { oneLine, ownAgents, projectDirOf, resolveProject, sha256, ulid, ulidTime } from "./runtime.mjs";
+import {
+  existingProject,
+  oneLine,
+  ownAgents,
+  projectDirOf,
+  projectInCommand,
+  resolveProject,
+  sha256,
+  str,
+  ulid,
+  ulidTime,
+} from "./runtime.mjs";
 import { consoleItemsSince, readLease } from "./state.mjs";
 
 const contextOutput = (event, text) => ({
@@ -199,13 +210,77 @@ export function observe(payload, ctx) {
       break;
     case "Stop":
       kind = "agent.notification";
-      data = { type: "turn-end", text: payload.lastMessage ? safeLine(payload.lastMessage, 280) : undefined };
+      // The closing message of the turn: one line for lists, and the message itself (2000 characters) for the
+      // console's activity feed, so what the agent told the user in the chat is not lost (2026-12-10).
+      data = {
+        type: "turn-end",
+        text: payload.lastMessage ? safeLine(payload.lastMessage, 512) : undefined,
+        body: payload.lastMessage,
+      };
       agent = { name: payload.agentType ?? "main", role: "orchestrator" };
       break;
     default:
       return;
   }
   appendEvent(root, buildEvent({ project, kind, data, step: stepOf(root, project), payload, agent, now }), ctx.env);
+}
+
+/**
+ * The project a narrative line belongs to (2026-12-10): one the command names, the session's own cursor, or
+ * AGENTBROS_PROJECT; never the newest lease alone, so a chat that never touched a project writes nothing into one.
+ * A subagent's call needs the command to name the project.
+ */
+function narrativeProject(payload, ctx) {
+  const named = existingProject(ctx.root, projectInCommand(payload.tool?.command));
+  // A subagent's call joins a project's story only when it names the project: subagents share the main session's
+  // cursor, so parallel unrelated work (a developer's test runs, a code review) would otherwise flood its journal.
+  if (payload.agentId) return named;
+  return (
+    named ??
+    existingProject(ctx.root, readCursor(ctx.root, payload.sessionId)?.project) ??
+    existingProject(ctx.root, str(ctx.env.AGENTBROS_PROJECT))
+  );
+}
+
+/** The one-line `agent.notification` of a shell call (type `tool`): its description, else the command's head. */
+export function toolData(payload) {
+  const tool = payload.tool;
+  if (tool?.kind !== "shell" || !tool.command) return undefined;
+  const command = safeLine(tool.command, 300);
+  return {
+    type: "tool",
+    text: tool.description ? safeLine(tool.description, 300) : command,
+    ...(tool.description ? { description: safeLine(tool.description, 300) } : {}),
+    command,
+    tool: tool.name,
+    ...(payload.agentId ? { agentId: payload.agentId } : {}),
+    ...(tool.useId ? { toolUseId: tool.useId } : {}),
+  };
+}
+
+/**
+ * One `agent.notification` of type `tool` for a shell call the guard let through (2026-12-10): what the agent is
+ * doing now, in its own words (the call's description) and the redacted command. Runs inside the guard's PreToolUse
+ * entry, so it needs no new hook and shows the work as it starts, not after a long command ends.
+ */
+function noteShellCall(payload, ctx) {
+  const data = toolData(payload);
+  if (!data) return;
+  const project = narrativeProject(payload, ctx);
+  if (!project) return;
+  appendEvent(
+    ctx.root,
+    buildEvent({
+      project,
+      kind: "agent.notification",
+      data,
+      step: liveStep(ctx.root, project, ctx.now),
+      payload,
+      agent: agentOf(payload),
+      now: ctx.now,
+    }),
+    ctx.env,
+  );
 }
 
 /** PreToolUse on the shell tool: deny with the lease's or the pause's reason; remember the session's project. */
@@ -223,7 +298,10 @@ export function guard(payload, ctx) {
         ctx.now,
       );
   }
-  if (!verdict.deny) return undefined;
+  if (!verdict.deny) {
+    noteShellCall(payload, ctx);
+    return undefined;
+  }
   // The same journal lines runScript writes for this refusal, so the console and its notifications see it (WP14).
   if (verdict.code && verdict.call)
     appendRefusal(
@@ -286,10 +364,39 @@ export function orient(payload, ctx) {
   return same && !resume ? undefined : contextOutput("SessionStart", text);
 }
 
+/** A turn the harness itself starts (a subagent's hand-back, a background task's notice), not the user's words. */
+export const HARNESS_PROMPT = /^<(agent-message|task-notification|system-reminder|teammate-message)\b/;
+
+/**
+ * The user's request as an `agent.notification` of type `user-prompt` (2026-12-10): one line and the redacted text
+ * (2000 characters), so the console shows what the agent was asked beside what it did and answered. Only into the
+ * project the session already works on (its cursor or AGENTBROS_PROJECT).
+ */
+function notePrompt(payload, ctx) {
+  const prompt = typeof payload.prompt === "string" ? payload.prompt.trim() : "";
+  if (!prompt || HARNESS_PROMPT.test(prompt)) return;
+  const project = narrativeProject(payload, ctx);
+  if (!project) return;
+  appendEvent(
+    ctx.root,
+    buildEvent({
+      project,
+      kind: "agent.notification",
+      data: { type: "user-prompt", text: safeLine(prompt, 512), body: prompt },
+      step: stepOf(ctx.root, project),
+      payload,
+      agent: agentOf(payload),
+      now: ctx.now,
+    }),
+    ctx.env,
+  );
+}
+
 /** UserPromptSubmit: console decisions, card answers and control changes after the session's watermark. */
 export function relay(payload, ctx) {
   if (payload.event !== "UserPromptSubmit") return;
   const { root, now } = ctx;
+  notePrompt(payload, ctx);
   const { project, cursor } = scope(payload, ctx);
   if (!project) return;
   const session = { session: payload.sessionId, harness: payload.harness };

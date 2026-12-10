@@ -253,6 +253,8 @@ export async function runBatch(input: FalBatchSpec, options: BatchOptions) {
     inputHash?: string;
     evidenceKind?: string;
     existingState?: string;
+    /** The dry run's page-tier planning estimate for an unknown price (never admission). */
+    planningEstimate?: Record<string, unknown>;
   }[] = [];
   let low = 0,
     expected = 0,
@@ -402,6 +404,7 @@ export async function runBatch(input: FalBatchSpec, options: BatchOptions) {
         inputHash,
         evidenceKind: quoted?.pricingEvidence?.kind,
         existingState: existing?.state,
+        ...(object(metadata.planningEstimate) ? { planningEstimate: metadata.planningEstimate } : {}),
       });
     } catch (error) {
       errors.push({

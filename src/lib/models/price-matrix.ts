@@ -515,6 +515,35 @@ export function renderPriceGaps(
     lines.push(
       `| ${tableValue(key)} | ${item.count} | ${[...item.scenarios].sort().join(", ")} | ${[...item.slots].sort().join(", ")} |`,
     );
+  // A new model whose every cell is unknown is invisible in the aggregate counts; name it.
+  const unpriced = catalog
+    .flatMap((file) =>
+      file.rows
+        .filter((row) => {
+          const cells = Object.values(row.scenarioPrices);
+          return cells.length > 0 && cells.every((cell) => cell.kind === "unknown");
+        })
+        .map((row) => ({
+          key: `${file.provider}:${row.endpoint}`,
+          category: file.category,
+          reason: normalisePriceGapReason(
+            Object.values(row.scenarioPrices).find((cell) => cell.reason)?.reason ?? "Missing reason",
+          ),
+        })),
+    )
+    .sort((a, b) => a.key.localeCompare(b.key));
+  lines.push(
+    "",
+    "## Catalogue endpoints with no known price",
+    "",
+    unpriced.length
+      ? "Every scenario cell is unknown: a new model without docs or a schema, or an unparsed pricing description."
+      : "None.",
+  );
+  if (unpriced.length) {
+    lines.push("", "| Provider:endpoint | Category | First reason |", "|---|---|---|");
+    for (const row of unpriced) lines.push(`| ${tableValue(row.key)} | ${row.category} | ${tableValue(row.reason)} |`);
+  }
   lines.push(
     "",
     "Unknowns are never free. Approximate cells retain their formula and source; historical typicals do not establish scaled scenario totals. Floors are unbounded catalogue minima.",

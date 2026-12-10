@@ -25,6 +25,7 @@ import { compilePack, type MediaFacts } from "../compile";
 import { profileByFamily, profileForEndpoint } from "../profiles";
 import { packBoard } from "./board";
 import { checkPackConsent } from "./consent";
+import { checkEpisodeEntities } from "./episode";
 import { resolveAttachmentMedia, type ResolvedAttachmentMedia } from "./media";
 import { pinPackSpeechScript, verifyPackSpeech } from "./speech";
 import {
@@ -146,6 +147,7 @@ export function preparePack(
 
   // 2. Consent (D11, §11) before anything is written.
   const consent = checkPackConsent(projectId, spec, profile, modalities, registry, rootDir);
+  checkEpisodeEntities(projectId, spec, registry, rootDir);
 
   // 3. Compile; the guard hook validates the input as generate:model will (schema, guards, schema again).
   let plan: FalOperationPlan | undefined;

@@ -18,7 +18,7 @@ import {
 } from "../../../types/console";
 import type { GenerationJob } from "../../jobs/types";
 import { locate, mediaKind, readJsonFile, statOf, text, type ProjectPaths } from "./files";
-import { jobCostUsd, openStore } from "./money";
+import { jobCostUsd, jobNoCharge, openStore } from "./money";
 
 const MAX_JOBS = 200;
 const MAX_PROMPT = 8000;
@@ -120,7 +120,7 @@ function generationOf(
     ...(errorOf(job) ? { error: errorOf(job) } : {}),
     reservedUsd: job.reservedMicros / 1_000_000,
     ...(job.receipt ? { costUsd: jobCostUsd(job) } : {}),
-    ...(job.release?.reason === "confirmed-no-charge" || job.refundedFailure ? { noCharge: true } : {}),
+    ...(jobNoCharge(job) ? { noCharge: true } : {}),
     priceKnown: job.quote.confidence !== "user-bound",
     ...(job.quote.confidence !== "user-bound" && !job.receipt ? { quotedUsd: job.quote.expectedUsd } : {}),
     ...(iso(job.createdAt) ? { createdAt: iso(job.createdAt) } : {}),

@@ -1,4 +1,5 @@
 import { remoteMediaAssetIds, verifyRemoteMedia } from "../assets/remote-media";
+import { jobNextAction, reconcileInstruction } from "./next-action";
 import { ensureProjectPolicy } from "./initial-policy";
 import { createHiggsfieldClient } from "../providers/higgsfield/client";
 import { createHiggsfieldTrainingProvider } from "./higgsfield-training";
@@ -306,12 +307,10 @@ export async function executeFalNonMedia(
       ...(job.state === "published" && published?.customReferenceId
         ? { customReferenceId: published.customReferenceId }
         : {}),
-      nextAction:
-        job.state === "published"
-          ? "reconcile-billing"
-          : job.state === "unknown"
-            ? "reconcile-provider-request"
-            : "resume-same-operation",
+      nextAction: jobNextAction(job, { idempotentSubmit: provider.idempotentSubmit === true }),
+      ...(jobNextAction(job, { idempotentSubmit: provider.idempotentSubmit === true }) === "reconcile-billing"
+        ? { reconcile: reconcileInstruction(projectId, job) }
+        : {}),
     },
   };
 }

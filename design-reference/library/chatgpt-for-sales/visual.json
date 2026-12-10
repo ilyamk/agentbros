@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "palette": {
+    "value": [
+      "#F7FAF7 ground (off-white with a faint green cast)",
+      "#000000 type",
+      "#F8780A accent orange (sampled bucket; brightest pixel #FF7C00)",
+      "#B2B5B2 working-label grey",
+      "#FBFDFA window and card white",
+      "#8ABFE7 gradient top-left sky blue",
+      "#C0BCE4 gradient top-right lilac",
+      "#F1A766 gradient lower-left peach",
+      "#FF9C29 gradient bottom orange",
+      "#FF6A26 gradient bottom-right red-orange"
+    ],
+    "basis": "measured",
+    "confidence": 0.85,
+    "evidence": [
+      "sampled from media frames at 1.5 s (ground, title), 19.2 s (working label), 25.0, 27.5 and 36.5 s (gradient corners, identical: the gradient is static), 40.0 s (accent bucket)"
+    ]
+  },
+  "typography": {
+    "value": [
+      {
+        "role": "title and claim cards",
+        "description": "Neo-grotesque sans, semibold, sentence case, centred two-line block; line boxes 0.107 and 0.078 of frame height (title), 0.072 and 0.086 (claim); block width 0.50-0.68 of frame width; first line black, a key word or the whole second line in the accent orange; an app icon sits inline at cap height before the accent word. Face inferred, not identified."
+      },
+      {
+        "role": "working label",
+        "description": "Same family, regular weight, light grey #B2B5B2, single word with ellipsis, centred, box 0.099 of frame height."
+      },
+      {
+        "role": "reply close-up",
+        "description": "Regular weight, left-aligned at x 0.17-0.19, first line box 0.11 of frame height shrinking to about 0.05 as the camera pulls back; header in grey with a lighter sweep, step lines darker with small coloured app icons."
+      },
+      {
+        "role": "prompt card",
+        "description": "Regular weight, left-aligned inside the card at x 0.09, box about 0.04-0.06 of frame height; inline app chips with names in each tool's own colour."
+      },
+      {
+        "role": "end card",
+        "description": "Same as the title: fixed black first line (box 0.084) over a swapped accent second line (box 0.086-0.10), centred, block width 0.37-0.56; call-to-action line in the same style with inline icon (box 0.092)."
+      },
+      {
+        "role": "wordmark",
+        "description": "Brand wordmark, black, centred, box 0.123 of frame height, alone on the ground."
+      },
+      {
+        "role": "interface text",
+        "description": "Real product UI at native scale, roughly 0.02 of frame height when the window is at rest; only made legible by the camera pushes."
+      }
+    ],
+    "basis": "measured",
+    "confidence": 0.8,
+    "evidence": [
+      "speech-text.json screenText boxes items 0-3, 61-63, 64-104, 105, 106-120, 399-410",
+      "visuals/a1/m01-title-type.jpg",
+      "visuals/a1/m10-label-to-reply.jpg F593-F608",
+      "visuals/a1/m17-phrase-swap.jpg"
+    ]
+  },
+  "composition": {
+    "value": "Three stage types. (1) Type cards: everything centred on the empty off-white ground, the two-line block at 0.39-0.61 of height, nothing else in frame. (2) Interface: a browser window at rest at x 0.138-0.855 (72% of width), y 0.144-0.885, centred on a static four-corner warm gradient, about 14% gradient margin left and right; pushed in, the window fills and overflows the frame (at 2.3 s it bleeds off the right and bottom edges, x 0.127-1.0). (3) Designed objects on the plain ground: a status chip centred at about 0.35 of frame width; a prompt card about 0.83 of frame width (text x 0.09-0.93) with a soft shadow; app-icon tiles 0.05-0.12 of frame height scattered radially around the centre. The final frame is the centred wordmark on the plain ground.",
+    "basis": "measured",
+    "confidence": 0.8,
+    "evidence": [
+      "media frame 25.0 s and 35.0 s window box",
+      "visuals/a1/m02-title-to-browser.jpg F60",
+      "visuals/a1/m04-row-to-chip.jpg F153-F164",
+      "visuals/a1/m08-typecard-to-prompt.jpg F399-F413",
+      "visuals/a1/m06-constellation-fly.jpg"
+    ]
+  },
+  "materials": {
+    "value": "Flat digital: matte off-white ground, white cards and window with soft, wide, low-contrast drop shadows; rounded app-icon tiles with small shadows; the gradient is smooth with no grain or noise. No 3D, no texture, no photography.",
+    "basis": "observed",
+    "confidence": 0.8,
+    "evidence": [
+      "visuals/a1/m05-status-flip-icons.jpg F190-F197",
+      "visuals/a1/m08-typecard-to-prompt.jpg F405",
+      "visuals/a1/m11-list-to-browser.jpg F689-F695"
+    ]
+  },
+  "lighting": {
+    "value": "No scene lighting; even, shadowless ground. The warm gradient behind the window works as the only light-like element, cool blue and lilac at the top, warm orange at the bottom, static throughout.",
+    "basis": "observed",
+    "confidence": 0.75,
+    "evidence": [
+      "media frames 23.5, 27.5, 36.5 s gradient corners identical"
+    ]
+  },
+  "styleSummary": "Calm product-launch look: off-white ground, black semibold sentence-case type with one orange accent, real interface in a browser window over a static blue-to-orange gradient, and two colourful bursts (icon field, sign-off dot) as the only loud moments."
+}

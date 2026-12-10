@@ -313,7 +313,16 @@ export const EVENT_DATA_SCHEMAS = {
     durationMs: z.number().nonnegative().optional(),
     outcome: z.enum(["done", "failed", "interrupted"]).optional(),
   }),
-  "agent.notification": z.looseObject({ type: Text(64), text: z.string().max(512).optional() }),
+  /**
+   * Hooks: what the agent said or did. `text` is one line (512); `body` keeps a turn's closing message or the user's
+   * request with its line breaks, redacted, up to 2000 characters (2026-12-10). Types: turn-end, user-prompt, tool
+   * (a shell call: `description`, redacted `command`, `agentId` inside a subagent), agent-link, the failures.
+   */
+  "agent.notification": z.looseObject({
+    type: Text(64),
+    text: z.string().max(512).optional(),
+    body: z.string().max(2000).optional(),
+  }),
   "decision.applied": z.looseObject({ decisionId: ConsoleIdSchema, decisionKind: z.string(), answer: z.string() }),
   "decision.refused": z.looseObject({ decisionId: ConsoleIdSchema, decisionKind: z.string(), answer: z.string() }),
   "control.changed": z.looseObject({ state: ControlStateSchema, previous: ControlStateSchema.optional() }),
@@ -1499,6 +1508,12 @@ export const AgentRunSchema = z.strictObject({
   source: z.enum(["hook", "dispatch", "cli"]),
   commands: Count.optional(),
   lastAlias: Text(64).optional(),
+  /**
+   * The run's newest narrative line from the journal (2026-12-10): a shell call's description, the user's request or
+   * the closing message of a turn, one line, as written.
+   */
+  lastNote: Text(512).optional(),
+  lastNoteAt: IsoTimeSchema.optional(),
 });
 export type AgentRun = z.infer<typeof AgentRunSchema>;
 
@@ -1512,6 +1527,10 @@ export const JobSummarySchema = z.strictObject({
   costUsd: UsdSchema.optional(),
   /** False: the price is unknown (never free). */
   priceKnown: z.boolean(),
+  /** The provider confirmed it charged nothing (a refunded or released failure); 2026-12-10. */
+  noCharge: z.boolean().optional(),
+  /** The quote's expected price while the job has no receipt (planning, never spend); 2026-12-10. */
+  quotedUsd: UsdSchema.optional(),
   submittedAt: IsoTimeSchema.optional(),
   finishedAt: IsoTimeSchema.optional(),
   /** The provider supports cancellation of this job (D12); undefined when unknown. */
@@ -1549,6 +1568,8 @@ export const AssetSummarySchema = z.strictObject({
     })
     .optional(),
   costUsd: UsdSchema.optional(),
+  /** The paid job that produced it (`provenance.generationJobId`); its money is that job's (`money.jobs`), 2026-12-10. */
+  generation: Text(128).optional(),
   /** Scenes, shots or files that use it. */
   usedIn: z.array(Text(256)).max(256),
   approved: z.boolean().optional(),

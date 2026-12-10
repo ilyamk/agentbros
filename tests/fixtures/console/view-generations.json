@@ -78,7 +78,8 @@
         "cancellable": true,
         "outputs": [
           "assets/part2-720p.mp4"
-        ]
+        ],
+        "quotedUsd": 1.47
       },
       {
         "id": "higgsfield:published",
@@ -93,7 +94,8 @@
         "cancellable": false,
         "outputs": [
           "assets/face-720p.mp4"
-        ]
+        ],
+        "quotedUsd": 2.21
       },
       {
         "id": "higgsfield:failed",
@@ -108,12 +110,24 @@
         "cancellable": false,
         "outputs": [
           "assets/face-object-swap.mp4"
-        ]
+        ],
+        "noCharge": true
       }
     ]
   },
   "media": {},
-  "assets": [],
+  "assets": [
+    {
+      "id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "video",
+      "path": "assets/imported/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.mp4",
+      "origin": "provider",
+      "provider": "higgsfield",
+      "generation": "higgsfield:published",
+      "usedIn": [],
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
   "qa": {
     "findings": []
   },

@@ -2942,6 +2942,20 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     "review_sheet",
     "One storyboard image with timecodes, captions, waveform and cut marks",
   ),
+  g(
+    "docs/rfcs/0006-micro-drama-series.md",
+    k(
+      ["dropped beats", "beat sheet", "micro drama", "episode", "cliffhanger", "turn", "frame sheet"],
+      c(
+        "beats:check",
+        "beats-check.ts",
+        "qa",
+        "none",
+        NOT_YET,
+        "Episode beat check: a frame sheet against the beat sheet; a missing turn or cliffhanger fails",
+      ),
+    ),
+  ),
   c("qa:screenshots", "qa-screenshots.ts", "qa", "none", "qa_screenshots", "Extract render screenshots for human QA"),
   c(
     "qa:evidence",
@@ -3102,6 +3116,20 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
       "none",
       "entity_card",
       "Versioned character, object, location, style and scene cards; advisory view coverage",
+    ),
+  ),
+  g(
+    "docs/rfcs/0006-micro-drama-series.md",
+    k(
+      ["micro drama", "season", "continuity", "series", "episode", "knowledge leak", "memory gate", "drift"],
+      c(
+        "series:bible",
+        "series-bible.ts",
+        "film",
+        "none",
+        { excluded: "update-state records the user's approval of an episode's story state; CLI only" },
+        "Micro-drama series bible: pinned cards, story state and continuity frames per episode, Markdown, a pre-episode continuity gate",
+      ),
     ),
   ),
   c(

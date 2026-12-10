@@ -63,7 +63,13 @@ runScript(async () => {
     metadata: {
       ...result,
       ...(request
-        ? { evidenceKind: result.operations[0]?.evidenceKind, inputHash: result.operations[0]?.inputHash }
+        ? {
+            evidenceKind: result.operations[0]?.evidenceKind,
+            inputHash: result.operations[0]?.inputHash,
+            ...(result.operations[0]?.planningEstimate
+              ? { planningEstimate: result.operations[0].planningEstimate }
+              : {}),
+          }
         : {}),
       quoteInput: request
         ? result.operations[0]?.quoteInput

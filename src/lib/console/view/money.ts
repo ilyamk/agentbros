@@ -37,6 +37,10 @@ export const jobCostUsd = (job: GenerationJob): number =>
 
 const priceKnown = (job: GenerationJob) => job.quote.confidence !== "user-bound";
 
+/** The provider confirmed the job charged nothing: a released no-charge failure or a refunded one (no receipt). */
+export const jobNoCharge = (job: GenerationJob): boolean =>
+  !job.receipt && (job.release?.reason === "confirmed-no-charge" || job.refundedFailure === true);
+
 export function readLedgerRows(paths: ProjectPaths): CostEntry[] {
   const file = path.join(paths.projectDir, "pipeline", "cost-ledger.jsonl");
   let raw: string;
@@ -91,6 +95,8 @@ function summarise(job: GenerationJob, paths: ProjectPaths): JobSummary {
     reservedUsd: job.reservedMicros / 1_000_000,
     ...(job.receipt ? { costUsd: jobCostUsd(job) } : {}),
     priceKnown: priceKnown(job),
+    ...(jobNoCharge(job) ? { noCharge: true } : {}),
+    ...(priceKnown(job) && !job.receipt ? { quotedUsd: job.quote.expectedUsd } : {}),
     ...(at(["submitting", "queued", "running"]) ? { submittedAt: at(["submitting", "queued", "running"]) } : {}),
     ...(finished ? { finishedAt: finished } : {}),
     ...(output?.root === "project" && isSafeRelativePath(output.path) ? { outputs: [output.path] } : {}),

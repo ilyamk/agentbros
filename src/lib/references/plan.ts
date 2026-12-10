@@ -132,7 +132,11 @@ export type Target = { family?: string; endpoint?: string };
 /** The profile of a target: by exact endpoint (fal, then higgsfield) or by family; an error when unknown or mismatched. */
 export function resolveTarget(target: Target): { profile?: ReferenceProfile; error?: string } {
   if (target.endpoint) {
-    const profile = profileForEndpoint(target.endpoint, "fal") ?? profileForEndpoint(target.endpoint, "higgsfield");
+    // One endpoint id can exist at both providers (Seedance 2.5): a named family that lists it wins, else fal first.
+    const named = target.family ? profileByFamily(target.family) : undefined;
+    const profile = named?.endpoints.includes(target.endpoint)
+      ? named
+      : (profileForEndpoint(target.endpoint, "fal") ?? profileForEndpoint(target.endpoint, "higgsfield"));
     if (!profile)
       return { error: `Endpoint ${target.endpoint} has no reference profile (pnpm refs:profiles --action list).` };
     if (target.family && target.family !== profile.family)

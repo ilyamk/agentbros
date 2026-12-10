@@ -85,7 +85,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 <!-- metrics:start -->
 <table>
   <tr>
-    <td align="center" width="20%"><h2>25</h2><sub>genres<br>(17 ready)</sub></td>
+    <td align="center" width="20%"><h2>26</h2><sub>genres<br>(17 ready)</sub></td>
     <td align="center" width="20%"><h2>226</h2><sub>motion-design<br>blocks (120 verified)</sub></td>
     <td align="center" width="20%"><h2>24</h2><sub>crew agents<br>on set</sub></td>
     <td align="center" width="20%"><h2>3</h2><sub>formats<br>9:16 · 1:1 · 16:9</sub></td>
@@ -154,9 +154,9 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 
 <!-- Keep the three newest user-facing items, dated, each linking to what changed. -->
 
+- **2026-12-10** · Micro-drama series: a vertical drama with a season arc, a cliffhanger in every episode and the same cast from approved character cards, from pilot to season; the console now shows what each video cost and what the agent is doing. [Micro-drama →](playbooks/micro-drama/AGENTS.md)
 - **2026-12-05** · Reel effects on your own talk: camera punches, a word behind your head, checklists that tick on the spoken word, stamps and whip-pans, each tied to a word of the transcript, at an intensity from 1 to 5. [Reel FX →](docs/reel-fx.md)
 - **2026-11-16** · Campaigns: one brief becomes many accountable videos, with A/B hooks, one video per catalogue row, monthly series and language versions. [Campaign production →](docs/campaign-production.md)
-- **2026-11-16** · Vork joins Blender as a local GPU renderer for programmable 3D shots and effects (experimental). [Vork →](docs/vork.md)
 
 <a id="who-its-for"></a>
 
@@ -166,7 +166,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 |---|---|---|
 | **A product team or founder** | a launch film, a feature update, an App Store preview, a tutorial on your real screens | `product-promo` · `feature-update` · `app-store-preview` · `product-tutorial` · `teaser-trailer` |
 | **A performance marketer or e-commerce shop** | hook variants to test, one video per product, creator-style ads | `ad-experiments` · `catalogue-videos` · `ugc-ad` · `reference-family` |
-| **A creator or podcaster** | Shorts from a long recording, a tighter talk, captions, two cameras synced, a monthly series with a recurring host | `shorts-from-long` · `footage-edit` · `content-series` · `captions:place` |
+| **A creator or podcaster** | Shorts from a long recording, a tighter talk, captions, two cameras synced, a monthly series with a recurring host, a vertical drama series with cliffhangers | `shorts-from-long` · `footage-edit` · `content-series` · `micro-drama` · `captions:place` |
 | **A teacher or course author** | a lesson where the diagram moves with the voice, chapters for a long lecture | `explainer` · `product-tutorial` · `video:longform` |
 | **An agency or studio** | campaigns across brands and languages, in a house style, with the source to hand over | `localise-campaign` · `reference-family` · [for teams](#for-teams) |
 | **A filmmaker or motion designer** | mood films from approved key frames, kinetic type, 3D shots, a film in the style of one you admire | `ai-film` · `motion-design` · `video-remix` · `blender:run` · [references](#references) |
@@ -575,6 +575,16 @@ You approve at every gate that matters: the idea, the look, the music, the final
       <h4>Stock montage</h4>
       Licensed b-roll and type over picture: manifestos and mood films.<br>
       <sub><code>stock-montage</code></sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <!-- ASSET card micro-drama: three 9:16 episode frames, the same two
+           characters, the last one frozen on a cliffhanger, "NEXT EPISODE". -->
+      <img alt="micro drama" src="docs/readme/card-micro-drama.jpg" width="100%">
+      <h4>Micro-drama series</h4>
+      A vertical drama in 20–60 second episodes: a season arc, a cliffhanger in every episode, the same cast from approved character cards, voices and captions for TikTok, Reels and Shorts (paid generation).<br>
+      <sub><code>micro-drama</code> · episodic, 9:16</sub> <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">
     </td>
   </tr>
 </table>

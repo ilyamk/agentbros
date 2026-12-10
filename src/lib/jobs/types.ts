@@ -239,6 +239,34 @@ export const GenerationJobSchema = OperationInputSchema.safeExtend({
   queueRoute: QueueRouteSchema.optional(),
   result: z.record(z.string(), z.unknown()).optional(),
   refundedFailure: z.literal(true).optional(),
+  /**
+   * The provider refused the request before any work or charge (for example an insufficient credit balance):
+   * resuming the same operation submits it again as a new attempt (2026-12-10).
+   */
+  retryableRefusal: z.literal(true).optional(),
+  /**
+   * Earlier attempts of this operation the provider refused with no charge, oldest first. Each kept its own
+   * idempotency key and request ID; the current attempt's key is derived from their count (2026-12-10).
+   */
+  refusedAttempts: z
+    .array(
+      z
+        .object({
+          idempotencyKey: z.string().min(1),
+          providerRequestId: z.string().optional(),
+          providerUrls: ProviderUrlsSchema.optional(),
+          error: z.string(),
+          release: z.object({
+            confirmationId: z.string().min(1),
+            reason: z.literal("confirmed-no-charge"),
+            source: z.string().min(1),
+          }),
+          reopenedAt: z.iso.datetime(),
+        })
+        .strict(),
+    )
+    .max(20)
+    .optional(),
   error: z.string().optional(),
   receipt: BillingReceiptSchema.optional(),
   refunds: z

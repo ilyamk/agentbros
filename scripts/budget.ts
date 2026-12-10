@@ -6,6 +6,7 @@ import { OperationStore, ceilingAuthorityMessage, ceilingNeedsGrant } from "../s
 import { runBatch } from "../src/lib/jobs/batch";
 import { FalBatchSpecSchema } from "../src/types/fal-catalog";
 import { noteSpend } from "../src/lib/memory/capture";
+import { awaitsBillingReceipt, jobNextAction, reconcileInstruction } from "../src/lib/jobs/next-action";
 runScript(async () => {
   const args = parseArgs([
     { name: "project", required: true, description: "Project ID" },
@@ -85,6 +86,11 @@ runScript(async () => {
   const job = args["operation-id"] ? snapshot.jobs[args["operation-id"]] : undefined;
   if (args["operation-id"] && !job)
     throw new CliErrorObject({ code: "FILE_NOT_FOUND", message: "Unknown operation ID." });
+  // Every finished job that may have been charged and has no receipt or no-charge release, with the exact settle
+  // command (2026-12-10); a running or ambiguous job is resolved by resume first, never settled. Its estimate stays committed against the ceiling until then.
+  const reconcile = Object.values(snapshot.jobs)
+    .filter((pending) => awaitsBillingReceipt(pending) && jobNextAction(pending) === "reconcile-billing")
+    .map((pending) => reconcileInstruction(args.project!, pending));
   return {
     outputs: [],
     metadata: {
@@ -92,6 +98,7 @@ runScript(async () => {
       policy: snapshot.policy,
       policyEvents: snapshot.policyEvents ?? [],
       summary: store.summary(),
+      reconcile,
       ...(job ? { job } : { operations: Object.values(snapshot.jobs) }),
       ...(memoryWarning ? { memoryWarning } : {}),
     },

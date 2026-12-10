@@ -7,6 +7,7 @@ import type { ModelPreparationSpec } from "../../types/model-preparation";
 import {
   ReferencePackSpecSchema,
   type DerivationStep,
+  type EpisodePack,
   type Modality,
   type PackAttachment,
   type ReferencePackSpec,
@@ -80,6 +81,11 @@ const globMatch = (glob: string, value: string) =>
 const templated = (slot: Slot) => slot.pointer.includes("{n}");
 /** A pointer whose last segment is plural ("image_urls", "reference_image_urls") holds an array. */
 const isArrayPointer = (pointer: string) => /s$/.test(pointer.split("/").pop() ?? "");
+/**
+ * Seedance 2.x at any provider ("seedance-2.5", "seedance-2.5-higgsfield"): audio references are speech references and
+ * `generate_audio` belongs to the final speech owner.
+ */
+const seedanceFamily = (profile: ReferenceProfile) => /^seedance-2\.[05](?:-|$)/.test(profile.family);
 const wordingFor = (profile: ReferenceProfile): NaturalWording =>
   profile.promptTemplate === "genjutsu-legacy" ? "attached" : "reference";
 
@@ -261,6 +267,71 @@ function checkElements(profile: ReferenceProfile, ordered: Ordered[]): void {
     throw invalid(`${profile.family} accepts one video element per request; the pack has ${videoElements}.`);
 }
 
+// --- Episode (RFC 0006 G4): one request, several timed shot windows ---
+
+type SpokenLine = NonNullable<ReferencePackSpec["nativeSpeech"]>[number];
+const EPS = 1e-9;
+const windowOf = (episode: EpisodePack, line: Pick<SpokenLine, "startSec" | "endSec">) =>
+  episode.shots.find((shot) => line.startSec >= shot.startSec - EPS && line.endSec <= shot.endSec + EPS);
+
+/** Cross-references of an episode pack: windows inside the duration, keys bound, lines inside one window, speakers. */
+function checkEpisode(profile: ReferenceProfile, spec: ReferencePackSpec, ordered: Ordered[], warnings: string[]) {
+  const episode = spec.episode!;
+  if (profile.omitPrompt || profile.promptTemplate === "genjutsu-legacy" || !profile.promptOrder.includes("action"))
+    throw invalid(`${profile.family} takes no composed prompt, so it cannot carry an episode's timed shot sections.`);
+  const duration = Number(spec.params.duration);
+  if (!Number.isFinite(duration) || duration <= 0)
+    throw invalid("An episode pack needs params.duration: its shot windows are timed against it.");
+  const last = episode.shots.at(-1)!;
+  if (last.endSec > duration + EPS)
+    throw invalid(`Shot ${last.shotId} ends at ${last.endSec} s, after the episode's ${duration} s.`);
+  const covered = episode.shots.reduce((sum, shot) => sum + shot.endSec - shot.startSec, 0);
+  if (covered < duration - 0.5)
+    warnings.push(
+      `The shot windows cover ${covered} s of the ${duration} s episode; the model fills the rest unprompted.`,
+    );
+  const keys = new Set(ordered.map((a) => a.requirementKey));
+  for (const entity of episode.entities)
+    for (const key of entity.requirementKeys)
+      if (!keys.has(key))
+        throw invalid(`Episode entity ${entity.key} names requirement ${key}, which is not attached.`, {
+          entity: entity.key,
+          requirementKey: key,
+        });
+  for (const shot of episode.shots)
+    for (const key of shot.references)
+      if (!keys.has(key)) throw invalid(`Shot ${shot.shotId} names requirement ${key}, which is not attached.`);
+  const onScreen = new Set(episode.shots.flatMap((shot) => shot.entities));
+  for (const entity of episode.entities)
+    if (!onScreen.has(entity.key))
+      warnings.push(`Episode entity ${entity.key} is declared but no shot window shows it.`);
+  const lines: SpokenLine[] = [
+    ...(spec.nativeSpeech ?? []),
+    ...ordered.flatMap((a) => (a.speech?.kind === "performed-lines" ? a.speech.lines : [])),
+  ];
+  const speakers = new Map<string, string>();
+  for (const entity of episode.entities) {
+    speakers.set(entity.key, entity.key);
+    speakers.set(entity.entity.entityId, entity.key);
+  }
+  for (const line of lines) {
+    const shot = windowOf(episode, line);
+    if (!shot)
+      throw invalid(
+        `Speech line ${line.lineId} (${line.startSec}–${line.endSec} s) does not sit inside one shot window; split the line or move the cut.`,
+        { lineId: line.lineId },
+      );
+    const speaker = speakers.get(line.speakerId);
+    if (!speaker)
+      throw invalid(
+        `Speech line ${line.lineId} is spoken by ${line.speakerId}, who is not a declared episode entity; declare the speaker's card so the voice has a face.`,
+        { lineId: line.lineId, speakerId: line.speakerId },
+      );
+    if (!shot.entities.includes(speaker))
+      warnings.push(`Speech line ${line.lineId} is spoken off screen: ${speaker} is not in shot ${shot.shotId}.`);
+  }
+}
+
 // --- Step 3: bind ---
 
 function pointerSegments(pointer: string): string[] {
@@ -318,6 +389,46 @@ type Group = {
   members: Ordered[];
 };
 
+const sentence = (text: string) => (/[.!?…"»)]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`);
+
+/**
+ * One line per shot window: "Shot 2, 4s to 9s: <action> Camera: <camera>. On screen: mara (@Image1, @Image2); cafe
+ * (@Image4). Also use @Image5. From 5s to 7s, mara speaks …". Markers come from the bound groups, so each is compiled
+ * once and every window reuses it.
+ */
+function episodeShots(
+  episode: EpisodePack,
+  groups: Group[],
+  spoken: { line: SpokenLine; source?: string }[],
+  speak: (line: SpokenLine, source?: string) => string,
+): string[] {
+  const nameOf = new Map<string, string>();
+  for (const g of groups)
+    for (const member of g.members) {
+      const name = g.marker ?? g.positional;
+      if (name) nameOf.set(member.requirementKey, name);
+    }
+  const names = (keys: string[]) => [...new Set(keys.map((key) => nameOf.get(key)).filter((n): n is string => !!n))];
+  const entities = new Map(episode.entities.map((entity) => [entity.key, entity]));
+  return episode.shots.map((shot, index) => {
+    const cast = shot.entities.map((key) => {
+      const refs = names(entities.get(key)!.requirementKeys);
+      return refs.length ? `${key} (${refs.join(", ")})` : key;
+    });
+    const also = names(shot.references);
+    const lines = spoken.filter(({ line }) => windowOf(episode, line) === shot);
+    return [
+      `Shot ${index + 1}, ${shot.startSec}s to ${shot.endSec}s: ${sentence(shot.action)}`,
+      shot.camera ? `Camera: ${sentence(shot.camera)}` : "",
+      cast.length ? `On screen: ${cast.join("; ")}.` : "",
+      also.length ? `Also use ${also.join(", ")}.` : "",
+      ...lines.map(({ line, source }) => speak(line, source)),
+    ]
+      .filter(Boolean)
+      .join(" ");
+  });
+}
+
 function composePrompt(
   profile: ReferenceProfile,
   spec: ReferencePackSpec,
@@ -328,20 +439,23 @@ function composePrompt(
   const legacy = profile.promptTemplate === "genjutsu-legacy";
   const named = groups.filter((g) => g.marker !== null);
   const legacyImages = named.filter((g) => g.modality === "image");
-  const speak = (line: NonNullable<ReferencePackSpec["nativeSpeech"]>[number], source?: string) =>
+  const speak = (line: SpokenLine, source?: string) =>
     `From ${line.startSec}s to ${line.endSec}s, ${line.speakerId} speaks in ${line.language}: ${JSON.stringify(line.text)}${source ? `, timed to ${source}` : ""}.`;
-  const speech = [
-    ...(spec.nativeSpeech ?? []).map((line) => speak(line)),
+  const spoken: { line: SpokenLine; source?: string }[] = [
+    ...(spec.nativeSpeech ?? []).map((line) => ({ line })),
     ...groups.flatMap((g) =>
       g.members.flatMap((member) =>
         member.speech?.kind === "performed-lines"
-          ? member.speech.lines.map((line) => speak(line, g.marker ?? "the supplied speech audio"))
+          ? member.speech.lines.map((line) => ({ line, source: g.marker ?? "the supplied speech audio" }))
           : [],
       ),
     ),
   ];
+  const episode = spec.episode;
+  // In an episode each line is read inside its shot window; otherwise all lines go to the audio section.
+  const speech = episode ? [] : spoken.map(({ line, source }) => speak(line, source));
   const sections: Record<PromptSection, string> = {
-    action: p.action,
+    action: episode ? [p.action, ...episodeShots(episode, groups, spoken, speak)].join("\n") : p.action,
     bindings: legacy
       ? legacyImages.length
         ? `Reference bindings: ${legacyImages.map((g) => `${g.marker} (${g.roleSentence})`).join("; ")}.`
@@ -460,8 +574,7 @@ export function compilePack(args: CompilePackArgs): CompiledPack {
     if (profile.speechInput === "drive" && slotDef.modality === "audio" && a.speech?.kind !== "performed-lines")
       throw invalid("An audio-driven shot requires a performed line with its take receipt");
     if (a.speech?.kind === "performed-lines") {
-      const speechInput =
-        profile.speechInput ?? (["seedance-2.0", "seedance-2.5"].includes(profile.family) ? "reference" : undefined);
+      const speechInput = profile.speechInput ?? (seedanceFamily(profile) ? "reference" : undefined);
       if (
         speechInput !== a.speech.use ||
         !["reference-driven", "replace-in-edit"].includes(spec.audioPolicy) ||
@@ -497,6 +610,7 @@ export function compilePack(args: CompilePackArgs): CompiledPack {
   for (const a of ordered) checkMedia(a, warnings);
   checkCounts(profile, ordered);
   checkElements(profile, ordered);
+  if (spec.episode) checkEpisode(profile, spec, ordered, warnings);
 
   // 2. Order: profile slot order, then `order` within the slot.
   ordered.sort((x, y) => x.slotIndex - y.slotIndex || x.order - y.order);
@@ -597,7 +711,7 @@ export function compilePack(args: CompilePackArgs): CompiledPack {
       });
     input[key] = value;
   }
-  if (lineIds.size && ["seedance-2.0", "seedance-2.5"].includes(profile.family)) {
+  if (lineIds.size && seedanceFamily(profile)) {
     const nativeAudio = spec.audioPolicy !== "replace-in-edit";
     if (input.generate_audio !== undefined && input.generate_audio !== nativeAudio)
       throw invalid("The generation audio switch conflicts with the shot's final speech owner");

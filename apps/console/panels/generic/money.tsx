@@ -15,7 +15,7 @@ import {
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, ArrowUpDown, CircleDollarSign, CircleHelp, Landmark, Lock } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-import { useI18n, type Dictionary, type I18n } from "@/i18n";
+import { plural, useI18n, type Dictionary, type I18n } from "@/i18n";
 import { formatTime, formatUsd } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { MetricCard } from "@/components/metric-card";
@@ -24,7 +24,8 @@ import { EmptyState } from "@/components/empty-state";
 import { ToneBadge } from "@/components/status";
 import { ChartContainer, ChartLegend, type ChartConfig } from "@/components/ui/chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import type { Tone } from "@/lib/status";
+import { TONE_ICON, TONE_TEXT, type Tone } from "@/lib/status";
+import { costText, COST_TONE, jobCost } from "@/lib/job-cost";
 import type { PanelProps } from "../registry";
 
 const features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel(), sortFns });
@@ -68,13 +69,21 @@ export function ceilingOf(view: ProjectView): number | undefined {
   return view.money.ceilingUsd ?? view.autonomy.ceilingUsd;
 }
 
-function useColumns(d: Dictionary, locale: string) {
+function useColumns(d: Dictionary, f: I18n["f"], locale: string) {
   return useMemo(
     () =>
       helper.columns([
         helper.accessor("id", {
           header: d.money.columns.job,
-          cell: (info) => <code className="font-mono text-xs">{info.getValue()}</code>,
+          cell: (info) => {
+            const file = info.row.original.outputs?.[0]?.split("/").at(-1);
+            return (
+              <span className="flex flex-col">
+                {file ? <span className="font-medium break-all">{file}</span> : null}
+                <code className="font-mono text-xs break-all">{info.getValue()}</code>
+              </span>
+            );
+          },
         }),
         helper.accessor((job) => `${job.provider}${job.endpoint ? ` · ${job.endpoint}` : ""}`, {
           id: "provider",
@@ -89,24 +98,17 @@ function useColumns(d: Dictionary, locale: string) {
         helper.accessor((job) => job.costUsd ?? job.reservedUsd ?? -1, {
           id: "cost",
           header: d.money.columns.cost,
+          // One vocabulary with the generation cards (lib/job-cost.ts): settled only from a receipt, a reservation as
+          // held, a confirmed no-charge failure as not billed, an unknown price never as free.
           cell: (info) => {
-            const job = info.row.original;
-            if (!job.priceKnown && job.costUsd === undefined)
-              return (
-                <span className="inline-flex items-center gap-1 text-status-waiting">
-                  <CircleHelp className="size-3.5" aria-hidden="true" />
-                  <span className="text-foreground">{d.money.priceUnknown}</span>
-                </span>
-              );
-            if (job.costUsd !== undefined)
-              return <span className="tabular-nums">{formatUsd(job.costUsd, locale)}</span>;
-            if (job.reservedUsd !== undefined)
-              return (
-                <span className="text-muted-foreground tabular-nums">
-                  {d.money.reservedShort.replace("{amount}", formatUsd(job.reservedUsd, locale))}
-                </span>
-              );
-            return null;
+            const cost = jobCost(info.row.original);
+            const Icon = TONE_ICON[COST_TONE[cost.state]];
+            return (
+              <span data-cost-state={cost.state} className="inline-flex items-start gap-1 text-xs tabular-nums">
+                <Icon className={cn("mt-0.5 size-3.5 shrink-0", TONE_TEXT[COST_TONE[cost.state]])} aria-hidden="true" />
+                <span>{costText({ d, f, locale }, cost)}</span>
+              </span>
+            );
           },
         }),
         helper.accessor((job) => job.submittedAt ?? "", {
@@ -115,13 +117,13 @@ function useColumns(d: Dictionary, locale: string) {
           cell: (info) => (info.getValue() ? formatTime(info.getValue(), locale) : ""),
         }),
       ]),
-    [d, locale],
+    [d, f, locale],
   );
 }
 
 function JobsTable({ jobs }: { jobs: JobSummary[] }) {
   const { d, f, locale } = useI18n();
-  const columns = useColumns(d, locale);
+  const columns = useColumns(d, f, locale);
   const [sorting, setSorting] = useState<SortingState>([]);
   const table = useTable({ features, columns, data: jobs, state: { sorting }, onSortingChange: setSorting });
   return (
@@ -174,7 +176,7 @@ function JobsTable({ jobs }: { jobs: JobSummary[] }) {
 }
 
 function SpendChart({ view }: { view: ProjectView }) {
-  const { d, locale } = useI18n();
+  const { d, f, locale } = useI18n();
   const config: ChartConfig = {
     spent: { label: d.money.spent, color: "var(--chart-1)" },
     reserved: { label: d.money.reserved, color: "var(--chart-3)" },
@@ -214,6 +216,19 @@ function SpendChart({ view }: { view: ProjectView }) {
         </BarChart>
       </ChartContainer>
       <ChartLegend config={config} />
+      {/* The bars as words: held money beside spent, so a reservation never reads as $0.00 (2026-12-10). */}
+      <ul className="flex flex-col gap-0.5 text-xs text-muted-foreground tabular-nums">
+        {view.money.byProvider.map((row) => (
+          <li key={row.provider} data-provider-spend={row.provider}>
+            {f(d.cost.byProvider, {
+              provider: row.provider,
+              spent: formatUsd(row.spentUsd, locale),
+              held: formatUsd(row.reservedUsd, locale),
+              jobs: plural(d.cost.jobs, row.jobs, locale),
+            })}
+          </li>
+        ))}
+      </ul>
     </figure>
   );
 }
