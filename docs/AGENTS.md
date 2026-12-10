@@ -1,6 +1,6 @@
 # Docs — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-10
 
 [README.md](../README.md) links the guides.
 
