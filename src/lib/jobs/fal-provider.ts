@@ -1,6 +1,7 @@
 import type { JobProvider } from "./runner";
 import { QueueRouteSchema, type ProviderUrls } from "./types";
 import { CliErrorObject } from "../cli";
+import { createFalInputPreparer, falSubmitTimeoutMs } from "./fal-uploads";
 /** Injectable queue contract; tests use this without keys/network. */
 export interface FalQueueTransport {
   submit(
@@ -80,12 +81,15 @@ export function createFalRestQueue(options: {
 }): FalQueueTransport {
   const request = options.fetch ?? fetch;
   async function send(url: string, input?: Record<string, unknown>): Promise<Record<string, unknown>> {
+    const body = input ? JSON.stringify(input) : undefined;
+    const base = options.timeoutMs ?? 30000;
     const response = await request(url, {
       method: input ? "POST" : "GET",
       headers: { Authorization: `Key ${options.credentials}`, "Content-Type": "application/json" },
-      ...(input ? { body: JSON.stringify(input) } : {}),
+      ...(body !== undefined ? { body } : {}),
       redirect: "manual",
-      signal: AbortSignal.timeout(options.timeoutMs ?? 30000),
+      // A submit body (inline references) must not be aborted mid-send: its timeout grows with its size.
+      signal: AbortSignal.timeout(body !== undefined ? falSubmitTimeoutMs(Buffer.byteLength(body), base) : base),
     });
     if (!response.ok)
       throw new CliErrorObject({
@@ -151,8 +155,16 @@ export function createFalRestQueue(options: {
     },
   };
 }
-export function createFalJobProvider(queue: FalQueueTransport): JobProvider {
+/**
+ * With `uploads`, large inline references are moved to fal storage before the body is frozen
+ * (fal-uploads.ts); identity and quote stay on the inline input.
+ */
+export function createFalJobProvider(
+  queue: FalQueueTransport,
+  uploads?: { credentials: string; fetch?: typeof fetch; thresholdBytes?: number },
+): JobProvider {
   return {
+    ...(uploads ? { prepareInput: createFalInputPreparer(uploads) } : {}),
     async submit(endpoint, input) {
       const result = await queue.submit(endpoint, { input });
       const providerUrls = result.request_id ? queueUrlsFromSubmit(result) : undefined;
@@ -181,4 +193,11 @@ export function createFalJobProvider(queue: FalQueueTransport): JobProvider {
       return { state: "completed", result: completed.data };
     },
   };
+}
+/** The production fal provider: REST queue plus storage uploads for large inline references. */
+export function falJobProvider(credentials: string, fetchImpl?: typeof fetch): JobProvider {
+  return createFalJobProvider(createFalRestQueue({ credentials, ...(fetchImpl ? { fetch: fetchImpl } : {}) }), {
+    credentials,
+    ...(fetchImpl ? { fetch: fetchImpl } : {}),
+  });
 }

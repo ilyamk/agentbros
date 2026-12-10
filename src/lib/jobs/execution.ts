@@ -22,7 +22,7 @@ import { findModel } from "../models/registry";
 import { resolveFalQuantities, seedancePlanningEstimate } from "../providers/fal-quote-input";
 import { falPriceFor } from "../models/fal-pricing";
 import { CliErrorObject, emitProgress, requireProject, requireEnv, assertPathWithin } from "../cli";
-import { createFalJobProvider, createFalRestQueue, validQueueRoute } from "./fal-provider";
+import { falJobProvider, validQueueRoute } from "./fal-provider";
 import { importAsset, hashFile } from "../assets/registry";
 import { inspectAsset } from "../assets/inspect";
 import {
@@ -746,7 +746,7 @@ export async function executeFalOperation(
             expectedBody: existing?.requestBody ?? existing?.quotedRequestBody ?? options.higgsfieldEstimateBody,
           },
         )
-      : createFalJobProvider(createFalRestQueue({ credentials: requireEnv("FAL_KEY"), fetch: options.fetch })));
+      : falJobProvider(requireEnv("FAL_KEY"), options.fetch));
   const preparedInputHash =
     existing?.preparedInputHash ??
     (options.higgsfieldEstimateBody === undefined

@@ -8,7 +8,7 @@ import path from "node:path";
 import { OperationStore, reservationUsd } from "./store";
 import { runGenerationStep, generationInputHash } from "./runner";
 import { resolveOperationIdentity } from "./identity";
-import { createFalJobProvider, createFalRestQueue } from "./fal-provider";
+import { falJobProvider } from "./fal-provider";
 import { requireProject, requireEnv, CliErrorObject } from "../cli";
 import {
   createPublicListPricingEvidence,
@@ -254,7 +254,7 @@ export async function executeFalNonMedia(
       ? createHiggsfieldTrainingProvider(
           createHiggsfieldClient({ credentials: requireEnv("HIGGSFIELD_API_KEY"), fetch: options.fetch }),
         )
-      : createFalJobProvider(createFalRestQueue({ credentials: requireEnv("FAL_KEY"), fetch: options.fetch })));
+      : falJobProvider(requireEnv("FAL_KEY"), options.fetch));
   const job = await runGenerationStep({
     store,
     input: options.input,
