@@ -17,6 +17,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import test, { type TestContext } from "node:test";
 import { appendEvent, projectTarget, recordEvent, type EventInput } from "../src/lib/console/journal";
 import { readEventsAfter } from "../src/lib/console/events-reader";
@@ -26,6 +27,9 @@ import { ConsoleEventSchema, type ConsoleEvent } from "../src/types/console";
 
 const REPO = path.resolve(import.meta.dirname, "..");
 const TSX = path.join(REPO, "node_modules/tsx/dist/cli.mjs");
+// Waiters load tsx in-process: the tsx CLI relays SIGTERM to a child and, under load, may exit 143 itself
+// before the child's own handler answers.
+const TSX_LOADER = pathToFileURL(path.join(REPO, "node_modules/tsx/dist/loader.mjs")).href;
 const PROJECT = "demo-film";
 const ON = { AGENTBROS_EVENTS: "on" };
 
@@ -71,7 +75,7 @@ const env = (extra: NodeJS.ProcessEnv = {}): NodeJS.ProcessEnv => ({
 function waiter(root: string, args: string[]): { child: ChildProcess; done: Promise<Record<string, any>> } {
   const child = spawn(
     process.execPath,
-    [TSX, path.join(REPO, "scripts/console-wait.ts"), "--project", PROJECT, ...args],
+    ["--import", TSX_LOADER, path.join(REPO, "scripts/console-wait.ts"), "--project", PROJECT, ...args],
     {
       cwd: root,
       env: env(),
