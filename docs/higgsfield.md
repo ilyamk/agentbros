@@ -2,7 +2,7 @@
 For production recommendations use `pnpm models:pick --task TASK` or a use case/slot from [the slot guide](model-slots-guide.md). The endpoint names below document provider contracts, prompting syntax and historical verification.
 
 
-Last updated: 2026-11-15
+Last updated: 2026-12-10
 
 Higgsfield is indexed separately from fal. Every lookup uses `(provider, endpoint)` because shared IDs can have different request schemas. For example, Seedance 2.5 reference-to-video takes integer duration at Higgsfield and a string enum at fal.
 
@@ -208,6 +208,8 @@ The umbrella runs `fal:sync --catalog --tier verified --verify-known --report`, 
 Discovery API: `findFalEndpoints(query, {catalog?, now?, env?, hfPrices?}?)` returns provider-tagged `FalFindCandidate[]`; `defaultFindProvider(env?)` chooses the default; `loadModelCuration()` returns tuple-keyed entries. `modelChoicePrice(entry, parameters?, {now?, hfPrices?}?)` returns a labelled `ModelChoicePrice`. `compareModels(query?, {fal?, higgsfield?, hfPrices?, now?}?)` returns `ModelsComparison[]`; the explicit pair table is `MODEL_EQUIVALENTS`. `refreshModels(query, dependencies)` accepts injected `runStep`, snapshot, comparison and report writers; `modelRefreshSteps(query?, env?)` lists credential-aware steps. `hf:sync` additionally returns `cataloguePricing` family observations so anonymous catalogue sales remain reportable even without pricing credentials.
 
 Daily model refresh proposes slot successors and flags stale/retiring entries for owner review; see [Freshness](model-slots-guide.md#freshness).
+
+Models without published docs (2026-12-10): a catalogue `text-to-*` model with no docs or schema gets one free prompt-only `/estimate` probe in `hf:pricing --scenarios`, so a parsable pricing description prices explicit requests before the docs arrive; a rejected probe is a skipped gap, never a failure. Rates billed on input plus output video seconds (Happy Wan, Happy Wan Prime) price only requests without a video input; with one, or without an explicit duration and resolution, the price stays unknown. The price matrix still leaves such models unpriced (its scenarios need a schema), and the gaps report (`out/qa/model-prices/price-gaps.md`) lists catalogue endpoints with no known price.
 
 ## Public content links and checked remote originals
 

@@ -1,6 +1,6 @@
 # README visuals: prompts
 
-Last updated: 2026-11-17
+Last updated: 2026-12-10
 
 Every image on the README landing page, with the prompt that made it. Generated with the Codex built-in `image_gen` tool (Codex CLI, model `gpt-6.1-sol`), one call per asset. Originals land in `docs/readme/src/` (git-ignored); the files the README uses are resized and compressed copies in `docs/readme/` (tracked: [assets](../assets.md), row (c)). To remake one, rerun its prompt with the style bible and the avoid list, then repeat the post-processing step.
 
@@ -108,6 +108,10 @@ Shared card rules: each card looks like a still from a finished, high-end video 
 48. `card-content-series.jpg` — chip "27 · SERIES". A month calendar wall where every day tile is a small video frame with the same friendly illustrated host character (an invented cartoon chef with a mint apron) in a different scene, episode numbers "EP 01" … "EP 12" in the corners, a gold ring around today's tile.
 49. `card-localise-campaign.jpg` — chip "28 · CAMPAIGN × LANGUAGES". A grid of the same three ad frames repeated in four rows, each row with a different caption language: "Try it free", "Pruébalo gratis", "Essayez gratuitement", "無料で試す", with small round colour dots (no flags) at the start of each row.
 50. `card-reference-family.jpg` — chip "29 · REFERENCE FAMILY". One golden blueprint card in the centre showing a film's structure as slots ("hook", "reveal", "proof", "logo") with timing marks; three different invented products (a watch, a jar of honey, a backpack) each flowing out of the blueprint into its own frame with the same composition.
+
+### D4. Card added 2026-12-10 (same card rules)
+
+53. `card-micro-drama.jpg` — chip "30 · MICRO-DRAMA". Three tall 9:16 phone screens standing side by side like a triptych, each a dramatic vertical episode frame with the same two invented, stylised, non-identifiable characters (a young founder in a dark jacket and a rival in a grey suit) in a neon-lit print workshop; small gold corner labels "EP 01", "EP 02", "EP 03"; the third screen freezes on a shocked close-up with a thin red progress bar stopped near the end and a cyan swipe-up arrow with the words "NEXT EPISODE".
 
 ### D3. Section illustrations added 2026-11-16 (opaque, 1536×1024, ship 1200×800 JPEG, no chip)
 
