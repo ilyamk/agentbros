@@ -1,0 +1,764 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "rhythm": {
+    "value": "Detector: 8 shots, 7 cuts, median 5.3 s, 8.3 cuts per minute. Corrected: 14 shots, 13 cuts (6 hard cuts, 1 fade through the empty ground, 1 match seam of low confidence at 22.267 s, and 5 text swaps on a held ground), median shot 2.13 s, 15.4 cuts per minute. The cut count understates the pace, because most change happens inside two long one-stage shots: 2.000-11.267 s (9.27 s) and 22.267-37.000 s (14.73 s), where the camera pushes and pulls on one window and the interface changes state. Inside them a new visual event lands every 0.8-2.0 s: push in 3.40-4.27, row isolates 4.83-5.23, state flips 6.10, icons burst 6.17-8.2, fly-through 8.2-11.1, pull-back 22.27-23.17, panel slides in 26.13-26.83, push in 28.10-29.07, cursor press 31.00, task completes 32.67, pull-back 32.30-33.30. UI state changes inside the window (a page load at 3.17 s, a panel scroll at 29.43 s) are not counted as cuts. Frame share: type cards on the off-white ground 17.8 s (35%: 0-2.0, 11.27-13.3, 37.0-50.77); designed prompt, working label and response on the ground 9.0 s (18%: 13.3-22.27); real interface in a browser window 17.7 s (35%: 2.0-5.0, 22.27-37.0); status chip and icon field 6.3 s (12%: 5.0-11.27). Shape: slow open (title 2.0 s), a long first demonstration (9.3 s), a short claim card (2.0 s), a quick three-step escalation (5.5 s prompt, 0.9 s working label, 2.5 s response), the longest hold on the result in context (14.7 s), then a type-only close where text swaps every 1.60-1.63 s (49 frames) and a 2.5 s sign-off. Sound was not heard. audio.json reads 119.88 BPM (confidence 0.446, beat regularity 0.973, downbeat confidence 0.069); loudness swells I computed (50 ms RMS, local max over +-0.3 s, above 1.35x median) recur every 0.50 s from 6.1 s to 48.25 s, so the pulse is real even though the tempo confidence is low, but downbeats are not trustworthy. Cuts do not follow it: with the 13 corrected cuts, 1 of 13 lands within +-0.08 s of a beat (7.7%) against 31.8% by chance; the 8 picture cuts (swaps left out) give 1 of 8 (12.5%) against 31.5%; signed median cut minus nearest beat +0.138 s, spread -0.19 to +0.21 s across a 0.50 s beat. sync.json on the detector cuts agrees: cutsOnBeatRatio 0.143 against chance 0.315 (lift 0.45), cutsOnDownbeatFrameRatio 0 against 0.034, signedMedianCutToBeatSec +0.008. Onsets run 3.98 per second (denser than 1 per 0.3 s), so cutsOnOnsetRatio 0.857 against 0.587 and my 8 of 13 against 58.8% mean nothing. The five end-card swaps sit 1.60-1.63 s apart (3.2 beats): a reading clock, not the grid. Two structural coincidences, picked after seeing the data: the music steps up from a quiet intro (RMS about 0.5x median before 6.0 s, about 1.05x after; audio.json section boundary 6.06 s) as the status chip flips to done at 6.100 s and the icons burst from 6.167 s; and the music falls (section boundary 48.41 s) just after the hard cut to the sign-off dot at 48.300 s, with silence from 50.42 s.",
+    "basis": "measured",
+    "confidence": 0.8,
+    "evidence": [
+      "shots.json",
+      "sync.json metrics",
+      "audio.json tempo, sections, silence",
+      "edit.json corrections (corrected cut list)",
+      "visuals/a1/m02-title-to-browser.jpg F60",
+      "visuals/a1/m08-typecard-to-prompt.jpg F399",
+      "visuals/a1/m09-prompt-to-label.jpg F565",
+      "visuals/a1/m16-browser-to-endtype.jpg F1110",
+      "visuals/a1/m17-phrase-swap.jpg F1177",
+      "visuals/a1/m19-dot-logo.jpg F1449"
+    ]
+  },
+  "shots": [
+    {
+      "shotId": "s001",
+      "purpose": {
+        "value": "Hook and promise: what the product is and who it is for, built word by word in a fixed centred two-line layout; the add-on's icon sits inline before the accent-coloured audience word.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m01-title-type.jpg F2-F23",
+          "visuals/a1/m02-title-to-browser.jpg F48-F59",
+          "motion.json s001 camera"
+        ]
+      },
+      "technique": {
+        "value": "Words switch on whole on single frames (F2, F7, F13, then the icon and accent word by about F23); the block then drifts up with an accelerating ease (motion.json s001 power3.in, 1.60-1.93 s) into the hard cut.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m01-title-type.jpg F2-F23",
+          "visuals/a1/m02-title-to-browser.jpg F48-F59",
+          "motion.json s001 camera"
+        ]
+      }
+    },
+    {
+      "shotId": "s002.1",
+      "purpose": {
+        "value": "First demonstration on one stage: the real interface in a browser window over a warm gradient, cursor to the add-on directory, camera push into the list, the chosen row isolates and becomes a status chip, the chip flips to done and app icons burst out and fly past.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m02-title-to-browser.jpg F60-F71",
+          "visuals/a1/m03-push-directory.jpg F103-F128",
+          "visuals/a1/m04-row-to-chip.jpg F145-F157",
+          "visuals/a1/m05-status-flip-icons.jpg F183-F197",
+          "visuals/a1/m28-fly-ramp.jpg F235-F257",
+          "visuals/a1/m29-fly-ramp-2.jpg F259-F281",
+          "visuals/a1/m06-constellation-fly.jpg F289-F311",
+          "visuals/a1/m07-fly-to-typecard.jpg F318-F337"
+        ]
+      },
+      "technique": {
+        "value": "One continuous camera: window enters already moving after the cut (circ.out, 1.97-2.40 s), push in F103-F128 (ease in-out, peak speed F115), other rows fade F145-F149, the row grows to centre F150-F157, status flips F183, icons emerge from behind the chip from F185, accelerating push from about 7.8 s (motion.json s003 otherMoves power2.in 7.667 s, 0.897 s) into a constant-speed fly-through with roll from about 9.2 s to 11.1 s (motion.json s004 linear fit 10.04-11.14 s), fade to ground F328-F337.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m02-title-to-browser.jpg F60-F71",
+          "visuals/a1/m03-push-directory.jpg F103-F128",
+          "visuals/a1/m04-row-to-chip.jpg F145-F157",
+          "visuals/a1/m05-status-flip-icons.jpg F183-F197",
+          "visuals/a1/m28-fly-ramp.jpg F235-F257",
+          "visuals/a1/m29-fly-ramp-2.jpg F259-F281",
+          "visuals/a1/m06-constellation-fly.jpg F289-F311",
+          "visuals/a1/m07-fly-to-typecard.jpg F318-F337"
+        ]
+      }
+    },
+    {
+      "shotId": "s002.2",
+      "purpose": {
+        "value": "Claim card: one two-line benefit sentence, the breath between the setup and the task demonstration.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m07-fly-to-typecard.jpg F339-F347",
+          "visuals/a1/m08-typecard-to-prompt.jpg F390-F398"
+        ]
+      },
+      "technique": {
+        "value": "Words switch on whole every 2-3 frames (F339, F341, F343, F346), sentence centred; exits with the same accelerating upward drift (F391-F398) into a hard cut.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m07-fly-to-typecard.jpg F339-F347",
+          "visuals/a1/m08-typecard-to-prompt.jpg F390-F398"
+        ]
+      }
+    },
+    {
+      "shotId": "s002.3",
+      "purpose": {
+        "value": "The ask: a floating prompt card types a three-sentence request with inline coloured app chips, so the viewer reads the task before the answer.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m08-typecard-to-prompt.jpg F399-F413",
+          "visuals/a1/m09-prompt-to-label.jpg F552-F564"
+        ]
+      },
+      "technique": {
+        "value": "Card settles after the cut F399-F410 (ease-out), characters type about one per frame with app chips appearing inline; slow creep, then an accelerating push F556-F564 into the hard cut.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m08-typecard-to-prompt.jpg F399-F413",
+          "visuals/a1/m09-prompt-to-label.jpg F552-F564"
+        ]
+      }
+    },
+    {
+      "shotId": "s002.4",
+      "purpose": {
+        "value": "Wait beat: a single light-grey working label alone on the ground for 0.93 s.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m09-prompt-to-label.jpg F565-F575",
+          "visuals/a1/m10-label-to-reply.jpg F585-F592"
+        ]
+      },
+      "technique": {
+        "value": "Static grey label (#B2B5B2) with a barely moving drift; held 28 frames.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m09-prompt-to-label.jpg F565-F575",
+          "visuals/a1/m10-label-to-reply.jpg F585-F592"
+        ]
+      }
+    },
+    {
+      "shotId": "s002.5",
+      "purpose": {
+        "value": "The answer starts: a large designed close-up of the reply header with a light sweep across it and three step lines whose icons pop in one by one.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m10-label-to-reply.jpg F593-F608",
+          "visuals/a1/m21-list-pullback.jpg F630-F653",
+          "visuals/a1/m22-list-jump.jpg F663-F667",
+          "motion.json s004 otherMoves 20.133 s"
+        ]
+      },
+      "technique": {
+        "value": "Text swap on F593; step icons pop F596-F599 and F603-F608; a light band sweeps across the header; slow pull-back 20.13-20.93 s (motion.json otherMoves power2.inOut).",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m10-label-to-reply.jpg F593-F608",
+          "visuals/a1/m21-list-pullback.jpg F630-F653",
+          "visuals/a1/m22-list-jump.jpg F663-F667",
+          "motion.json s004 otherMoves 20.133 s"
+        ]
+      }
+    },
+    {
+      "shotId": "s005",
+      "purpose": {
+        "value": "Proof in context: pull back to the real app in the browser over the gradient, the result appears, a third-party side panel slides in, the camera pushes into it, the cursor starts a task that completes, and the camera pulls back to the finished draft.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m22-list-jump.jpg F668-F671",
+          "visuals/a1/m11-list-to-browser.jpg F670-F695",
+          "visuals/a1/m12-panel-in.jpg F784-F806",
+          "visuals/a1/m13-push-panel.jpg F843-F866",
+          "visuals/a1/m23-panel-scroll.jpg F882-F890",
+          "visuals/a1/m14-cursor-press.jpg F929-F931",
+          "visuals/a1/m15-pull-out.jpg F970-F998",
+          "visuals/a1/m16-browser-to-endtype.jpg F1098-F1109"
+        ]
+      },
+      "technique": {
+        "value": "Match seam F668 (low confidence), pull-back F670-F694 into the window at x 0.138-0.855; side panel slides in F784-F806; push in F843-F872 (ease in-out); panel scrolls F883; cursor press F930 and status change to done F980; pull-back F970-F998; static hold F998-F1109.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m22-list-jump.jpg F668-F671",
+          "visuals/a1/m11-list-to-browser.jpg F670-F695",
+          "visuals/a1/m12-panel-in.jpg F784-F806",
+          "visuals/a1/m13-push-panel.jpg F843-F866",
+          "visuals/a1/m23-panel-scroll.jpg F882-F890",
+          "visuals/a1/m14-cursor-press.jpg F929-F931",
+          "visuals/a1/m15-pull-out.jpg F970-F998",
+          "visuals/a1/m16-browser-to-endtype.jpg F1098-F1109"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.1",
+      "purpose": {
+        "value": "Close begins: a fixed first line builds word by word, then the first accent-coloured capability phrase appears beneath.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m16-browser-to-endtype.jpg F1110-F1121",
+          "visuals/a1/m24-first-phrase.jpg F1116-F1139",
+          "visuals/a1/m17-phrase-swap.jpg F1158-F1176"
+        ]
+      },
+      "technique": {
+        "value": "Hard cut F1110; words on F1110, F1114, F1118 (every 4 frames); second line whole on F1128 (37.600 s) while the first line steps up to re-centre the block vertically; slight creep.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m16-browser-to-endtype.jpg F1110-F1121",
+          "visuals/a1/m24-first-phrase.jpg F1116-F1139",
+          "visuals/a1/m17-phrase-swap.jpg F1158-F1176"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.2",
+      "purpose": {
+        "value": "Second capability phrase, swapped whole under the held first line.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m17-phrase-swap.jpg F1177-F1181"
+        ]
+      },
+      "technique": {
+        "value": "Swap on F1177 (39.233 s), the new phrase lands about 1% of height higher and creeps down.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m17-phrase-swap.jpg F1177-F1181"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.3",
+      "purpose": {
+        "value": "Third capability phrase.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m25-swap-3.jpg F1226-F1238"
+        ]
+      },
+      "technique": {
+        "value": "Swap on F1226 (40.867 s), same treatment: the old phrase creeps (diffs rising 0.04 to 0.82), swaps on one frame (2.53), the new one settles.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m25-swap-3.jpg F1226-F1238"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.4",
+      "purpose": {
+        "value": "Fourth capability phrase.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m26-swap-4.jpg F1274-F1286"
+        ]
+      },
+      "technique": {
+        "value": "Swap on F1274 (42.467 s), same treatment (swap diff 2.4).",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m26-swap-4.jpg F1274-F1286"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.5",
+      "purpose": {
+        "value": "Fifth capability phrase, then the two-line card leaves upward.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m27-swap-5.jpg F1322-F1334",
+          "visuals/a1/m18-to-cta.jpg F1353-F1369",
+          "motion.json s008 camera"
+        ]
+      },
+      "technique": {
+        "value": "Swap on F1322 (44.067 s, diff 3.3); accelerating upward drift F1360-F1369 (motion.json s008 circ.in, 45.23-45.59 s).",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m27-swap-5.jpg F1322-F1334",
+          "visuals/a1/m18-to-cta.jpg F1353-F1369",
+          "motion.json s008 camera"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.6",
+      "purpose": {
+        "value": "Call to action: one instruction line with the add-on icon inline and its name in the accent colour, built word by word on the empty ground.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m18-to-cta.jpg F1370-F1376",
+          "visuals/a1/m19-dot-logo.jpg F1440-F1448"
+        ]
+      },
+      "technique": {
+        "value": "Empty ground F1370-F1371, words from F1372 every about 3 frames; held still to F1448.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m18-to-cta.jpg F1370-F1376",
+          "visuals/a1/m19-dot-logo.jpg F1440-F1448"
+        ]
+      }
+    },
+    {
+      "shotId": "s008.7",
+      "purpose": {
+        "value": "Sign-off: a centred dot cycles through the brand colours, then the wordmark assembles glyph by glyph in place and holds into silence.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m19-dot-logo.jpg F1449-F1463",
+          "visuals/a1/m20-logo.jpg F1464-F1487",
+          "audio.json silence 50.42 s"
+        ]
+      },
+      "technique": {
+        "value": "Dot on F1449, colour changes every 4 frames (F1453, F1457, F1461, F1465, F1469, F1473), drifts left F1478-F1480, becomes the first glyph F1481, remaining glyphs pop out of reading order F1483-F1487; held to the end; silence from 50.42 s.",
+        "basis": "observed",
+        "confidence": 0.85,
+        "evidence": [
+          "visuals/a1/m19-dot-logo.jpg F1449-F1463",
+          "visuals/a1/m20-logo.jpg F1464-F1487",
+          "audio.json silence 50.42 s"
+        ]
+      }
+    }
+  ],
+  "signatureMoves": [
+    {
+      "value": {
+        "name": "accelerate-out-cut-settle-in",
+        "startSec": 1.767,
+        "endSec": 2.4,
+        "description": "The outgoing card drifts upward with an accelerating ease for 7-10 frames, a hard cut lands mid-motion, and the incoming picture is already moving and settles with an ease-out over about 12 frames, so the motion reads as one gesture across the cut. Title to window F53-F71 (exit power3.in, entry circ.out per motion.json); claim card to prompt F391-F410; prompt push F556-F564 into the cut F565 (incoming static); end card F1360-F1369 into empty ground F1370.",
+        "why": "It turns every type-to-interface change into a single push, hides the seam between designed cards and screen captures, and keeps the eye moving upward toward the next headline position without a transition effect.",
+        "spans": [
+          {
+            "startSec": 1.767,
+            "endSec": 2.4
+          },
+          {
+            "startSec": 13.033,
+            "endSec": 13.667
+          },
+          {
+            "startSec": 18.533,
+            "endSec": 18.833
+          },
+          {
+            "startSec": 45.333,
+            "endSec": 45.667
+          }
+        ]
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m02-title-to-browser.jpg F53-F71",
+        "visuals/a1/m08-typecard-to-prompt.jpg F391-F410",
+        "visuals/a1/m09-prompt-to-label.jpg F556-F565",
+        "visuals/a1/m18-to-cta.jpg F1360-F1370",
+        "motion.json s001, s002, s008 camera eases"
+      ]
+    },
+    {
+      "value": {
+        "name": "window-push-pull",
+        "startSec": 3.4,
+        "endSec": 4.267,
+        "description": "The interface stays inside one browser window centred on a static warm gradient (window x 0.138-0.855, y 0.144-0.885 at rest). The camera pushes in until the window chrome and gradient leave the frame and the content reads full-frame, holds while something happens, then pulls back to show the window in context. Pushes F103-F128 and F843-F872, pull-backs F670-F694 and F970-F998, each 0.8-1.0 s with an in-out ease.",
+        "why": "Full-frame pushes make tiny interface text legible at video size; the pull-backs re-establish that this is a real product in a real browser, and the gradient frame keeps the brand warmth around neutral UI.",
+        "spans": [
+          {
+            "startSec": 3.4,
+            "endSec": 4.267
+          },
+          {
+            "startSec": 22.333,
+            "endSec": 23.133
+          },
+          {
+            "startSec": 28.1,
+            "endSec": 29.067
+          },
+          {
+            "startSec": 32.333,
+            "endSec": 33.267
+          }
+        ]
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m03-push-directory.jpg F103-F128",
+        "visuals/a1/m11-list-to-browser.jpg F670-F694",
+        "visuals/a1/m13-push-panel.jpg F843-F866",
+        "visuals/a1/m15-pull-out.jpg F970-F998"
+      ]
+    },
+    {
+      "value": {
+        "name": "state-flip-icon-burst",
+        "startSec": 4.833,
+        "endSec": 11.267,
+        "description": "The chosen row isolates (other rows fade F145-F149), grows to centre as a status chip on the blank ground (F150-F157), shows a working state, flips to done on F183 (6.100 s), and from F185 rounded app-icon tiles emerge from behind the chip and spread radially with depth; the camera then accelerates (from about 7.8 s) into a constant-speed dolly through the field with a slight roll (about 9.2-11.1 s) and the field fades to the empty ground F328-F337.",
+        "why": "One state change becomes the film's biggest visual event: the burst shows breadth of connected tools without a list, and the music lifts on the same moment.",
+        "spans": [
+          {
+            "startSec": 4.833,
+            "endSec": 11.267
+          }
+        ]
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m04-row-to-chip.jpg F145-F157",
+        "visuals/a1/m05-status-flip-icons.jpg F183-F197",
+        "visuals/a1/m28-fly-ramp.jpg F235-F257",
+        "visuals/a1/m06-constellation-fly.jpg F289-F311",
+        "visuals/a1/m07-fly-to-typecard.jpg F318-F338",
+        "motion.json s003 otherMoves, s004 camera"
+      ]
+    },
+    {
+      "value": {
+        "name": "phrase-swap-end-card",
+        "startSec": 37.0,
+        "endSec": 45.667,
+        "description": "A fixed black first line, centred, and an accent-coloured second line that is replaced whole every 1.60-1.63 s (F1128, F1177, F1226, F1274, F1322); each new phrase lands about 1% of frame height higher and creeps down until the next swap. Five capabilities in 8.7 s.",
+        "why": "Lists breadth as verbs at reading speed without new pictures; the fixed first line makes each swap read as one more answer to the same question.",
+        "spans": [
+          {
+            "startSec": 37.0,
+            "endSec": 45.667
+          }
+        ]
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m16-browser-to-endtype.jpg F1110-F1121",
+        "visuals/a1/m17-phrase-swap.jpg F1165-F1181",
+        "speech-text.json screenText items 399-404"
+      ]
+    },
+    {
+      "value": {
+        "name": "dot-colour-cycle-to-wordmark",
+        "startSec": 48.3,
+        "endSec": 50.767,
+        "description": "Hard cut to a single centred dot that changes colour every 4 frames through seven colours (F1449-F1473), slides slightly left, becomes the first glyph of the wordmark on F1481, and the other glyphs pop in out of reading order over 6 frames; the mark then holds, still, into silence.",
+        "why": "A quiet, flat sign-off that echoes the colourful icon field in one point, then resolves to the brand; the still last frame doubles as thumbnail.",
+        "spans": [
+          {
+            "startSec": 48.3,
+            "endSec": 50.767
+          }
+        ]
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m19-dot-logo.jpg F1449-F1463",
+        "visuals/a1/m20-logo.jpg F1464-F1487"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "value": {
+        "kind": "move",
+        "shotId": "s002",
+        "toSec": 2.0,
+        "note": "Hard cut is on F60 (2.000 s), one frame after the detector's 1.967 s; F59 is still the title card drifting up."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m02-title-to-browser.jpg F59-F60"
+      ]
+    },
+    {
+      "value": {
+        "kind": "reject",
+        "shotIds": [
+          "s003"
+        ],
+        "note": "Not a wipe: a camera push-in on the same browser window (scale and drift, diff peaks F115 then decays to F128), no new plate."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m03-push-directory.jpg F103-F128"
+      ]
+    },
+    {
+      "value": {
+        "kind": "reject",
+        "shotIds": [
+          "s004"
+        ],
+        "note": "Not a cut: the add-on row isolates and grows into a status chip, icons emerge from behind it and the camera flies through them at constant speed; one continuous stage from 2.0 s to the fade."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m04-row-to-chip.jpg F145-F157",
+        "visuals/a1/m05-status-flip-icons.jpg F183-F197",
+        "visuals/a1/m06-constellation-fly.jpg F289-F311"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s004"
+        ],
+        "timeSec": 11.267,
+        "transition": "fade",
+        "note": "Fade out of the flying icons to the empty off-white ground, F328-F337; ground empty on F338 (11.267 s), first word of the next card on F339."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m07-fly-to-typecard.jpg F328-F339"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s004"
+        ],
+        "timeSec": 13.3,
+        "transition": "cut",
+        "note": "Hard cut from the type card (accelerating upward drift F391-F398) to the prompt card on F399 (13.300 s)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m08-typecard-to-prompt.jpg F391-F399"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s004"
+        ],
+        "timeSec": 18.833,
+        "transition": "cut",
+        "note": "Hard cut on F565 (18.833 s) from the prompt card, mid push-in (F556-F564 accelerating), to a grey working label on the flat ground."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m09-prompt-to-label.jpg F556-F565"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s004"
+        ],
+        "timeSec": 19.767,
+        "transition": "cut",
+        "note": "Text swap on a held ground: the working label is replaced on F593 (19.767 s) by a large response close-up at a different position."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m10-label-to-reply.jpg F592-F593"
+      ]
+    },
+    {
+      "value": {
+        "kind": "move",
+        "shotId": "s005",
+        "toSec": 22.267,
+        "note": "The detector's fade at 22.8 s is the start of a pull-back; the real seam is F668 (22.267 s), a one-frame tonal dip after which the same list layout continues with a sidebar edge visible at left. Read as a hand-off from a designed close-up to the screen capture at matched layout. Unsure: it may be a single-frame encode artefact."
+      },
+      "basis": "observed",
+      "confidence": 0.5,
+      "evidence": [
+        "visuals/a1/m22-list-jump.jpg F667-F671",
+        "visuals/a1/m11-list-to-browser.jpg F670-F694"
+      ]
+    },
+    {
+      "value": {
+        "kind": "retype",
+        "shotIds": [
+          "s005"
+        ],
+        "transition": "match",
+        "note": "The 22.267 s seam keeps the layout and changes only the ground tone: a match cut, not a fade."
+      },
+      "basis": "observed",
+      "confidence": 0.5,
+      "evidence": [
+        "visuals/a1/m22-list-jump.jpg F667-F669"
+      ]
+    },
+    {
+      "value": {
+        "kind": "reject",
+        "shotIds": [
+          "s006"
+        ],
+        "note": "Not a cut: camera push into the left panel of the same window, F843-F872."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m13-push-panel.jpg F843-F866"
+      ]
+    },
+    {
+      "value": {
+        "kind": "reject",
+        "shotIds": [
+          "s007"
+        ],
+        "note": "Not a fade: camera pull-back from the task list to the whole window over the gradient, F970-F998."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m15-pull-out.jpg F970-F998"
+      ]
+    },
+    {
+      "value": {
+        "kind": "move",
+        "shotId": "s008",
+        "toSec": 37.0,
+        "note": "Hard cut is on F1110 (37.000 s); F1109 is still the browser."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m16-browser-to-endtype.jpg F1109-F1110"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 39.233,
+        "transition": "cut",
+        "note": "Text swap on the held end card: second-line phrase replaced whole on F1177 (39.233 s)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m17-phrase-swap.jpg F1176-F1177"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 40.867,
+        "transition": "cut",
+        "note": "Text swap on the held end card: second-line phrase replaced whole on F1226 (40.867 s)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m25-swap-3.jpg F1225-F1226"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 42.467,
+        "transition": "cut",
+        "note": "Text swap on the held end card: phrase replaced whole on F1274 (42.467 s)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m26-swap-4.jpg F1273-F1274"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 44.067,
+        "transition": "cut",
+        "note": "Text swap on the held end card: phrase replaced whole on F1322 (44.067 s)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m27-swap-5.jpg F1321-F1322"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 45.667,
+        "transition": "cut",
+        "note": "The two-line card accelerates upward F1360-F1369, then a hard cut to the empty ground on F1370 (45.667 s); the action line builds word by word from F1372."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m18-to-cta.jpg F1360-F1376"
+      ]
+    },
+    {
+      "value": {
+        "kind": "split",
+        "shotIds": [
+          "s008"
+        ],
+        "timeSec": 48.3,
+        "transition": "cut",
+        "note": "Hard cut on F1449 (48.300 s) from the action line to a single centred dot; the dot later becomes the wordmark in place (no further cut)."
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m19-dot-logo.jpg F1448-F1449",
+        "visuals/a1/m20-logo.jpg F1480-F1487"
+      ]
+    }
+  ]
+}

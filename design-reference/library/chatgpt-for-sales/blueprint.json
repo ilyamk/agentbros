@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30
+  },
+  "durationSec": 50.767,
+  "slots": [
+    {
+      "id": "title",
+      "role": "Opening line: what launched and for whom",
+      "startSec": 0.0,
+      "durationSec": 2.0,
+      "visualRecipe": "Flat off-white ground, black type. Centred two-line block, line boxes about 10% and 8% of frame height, block about 50% of frame width; an icon at cap height precedes the accent-coloured audience word on line two.",
+      "motionRecipe": "Blank 2 frames. Words switch on whole in their final positions every 5-6 frames (30 fps). Hold. Last 7 frames: the block drifts up about 2.5% of height on a strong ease-in into a hard cut.",
+      "soundRecipe": "Quiet, sparse music intro; no hit on the words.",
+      "techniqueIds": [
+        "fixed-layout-word-build",
+        "accelerate-out-cut-settle-in"
+      ],
+      "copySlot": {
+        "purpose": "Verb of launch, product name, then the audience as one accent word with an icon",
+        "maxWords": 5
+      }
+    },
+    {
+      "id": "window-open",
+      "role": "Where it lives: the real product in a browser",
+      "startSec": 2.0,
+      "durationSec": 3.0,
+      "visualRecipe": "Real product capture in a browser window over a static four-corner gradient (cool blue top left, lilac top right, warm orange bottom). First framing slightly pushed in, window bleeding off the right and bottom edges; UI at native scale.",
+      "motionRecipe": "Window enters already moving and settles with an ease-out over 12 frames. Cursor travels to the menu item and clicks; the page loads. Camera push-in over 26 frames with an in-out curve until the index reads full-frame.",
+      "soundRecipe": "Music bed continues quiet.",
+      "techniqueIds": [
+        "accelerate-out-cut-settle-in",
+        "window-push-pull"
+      ]
+    },
+    {
+      "id": "switch-on",
+      "role": "One element is chosen and switched on",
+      "startSec": 5.0,
+      "durationSec": 1.167,
+      "visualRecipe": "The chosen row alone on the off-white ground, becoming a rounded chip about 35% of frame width: icon, name, right-hand status.",
+      "motionRecipe": "Other rows fade in 5 frames; the row grows to centre in 8 frames with an ease-out; status shows a spinner and a working word, then flips to a check on a single frame.",
+      "soundRecipe": "Music lifts from the quiet intro to the full bed at the status flip (place the lift on the flip frame).",
+      "techniqueIds": [
+        "isolate-row-to-status-chip"
+      ],
+      "copySlot": {
+        "purpose": "Name of the switched-on element and a two-state status",
+        "maxWords": 3
+      }
+    },
+    {
+      "id": "burst",
+      "role": "Breadth: what it links with",
+      "startSec": 6.167,
+      "durationSec": 2.033,
+      "visualRecipe": "Rounded app-icon tiles 5-12% of frame height, real integrations of the new product, emerging from behind the centred chip and spreading radially; nearer tiles larger.",
+      "motionRecipe": "Tiles emerge on a seeded stagger along outward paths, field builds over 2 s with a strong ease-out push-in.",
+      "soundRecipe": "Full music bed; no per-tile hits.",
+      "techniqueIds": [
+        "icon-field-burst-and-fly"
+      ]
+    },
+    {
+      "id": "fly",
+      "role": "Momentum into the claim",
+      "startSec": 8.2,
+      "durationSec": 3.067,
+      "visualRecipe": "The same field, more tiles arriving from the centre, chip shrinking with distance.",
+      "motionRecipe": "Push accelerates on an ease-in for about 1.4 s into a constant-speed dolly through the field with a slow roll of about 2 degrees, then fade to the empty ground over 10 frames.",
+      "soundRecipe": "Music bed on its steady pulse.",
+      "techniqueIds": [
+        "icon-field-burst-and-fly"
+      ]
+    },
+    {
+      "id": "claim",
+      "role": "Benefit in one sentence",
+      "startSec": 11.267,
+      "durationSec": 2.033,
+      "visualRecipe": "Empty off-white ground, centred two-line sentence, black, line boxes about 7-9% of frame height, block about 68% of frame width.",
+      "motionRecipe": "Blank 1 frame, then words switch on whole every 2-3 frames in the final layout; hold about 1.2 s; accelerating upward drift for 8 frames into a hard cut.",
+      "soundRecipe": "Music bed.",
+      "techniqueIds": [
+        "fixed-layout-word-build",
+        "accelerate-out-cut-settle-in"
+      ],
+      "copySlot": {
+        "purpose": "The main benefit as one plain sentence",
+        "maxWords": 10
+      }
+    },
+    {
+      "id": "ask",
+      "role": "A real request typed",
+      "startSec": 13.3,
+      "durationSec": 5.533,
+      "visualRecipe": "White input card about 83% of frame width with a soft wide shadow on the off-white ground; text left-aligned, about 5% of frame height; inline coloured chips for named apps.",
+      "motionRecipe": "Card settles with an ease-out over 12 frames; text types about one character per frame across three sentences; slow creep in; final 9 frames an accelerating push into a hard cut.",
+      "soundRecipe": "Music bed; nothing hits the cut.",
+      "techniqueIds": [
+        "prompt-card-type-then-wait",
+        "accelerate-out-cut-settle-in"
+      ],
+      "copySlot": {
+        "purpose": "A concrete multi-step job the product performs, naming the apps involved",
+        "maxWords": 32
+      }
+    },
+    {
+      "id": "wait",
+      "role": "The product works",
+      "startSec": 18.833,
+      "durationSec": 0.934,
+      "visualRecipe": "One light-grey word with ellipsis, centred, box about 10% of frame height, on the empty ground.",
+      "motionRecipe": "Static, 28 frames.",
+      "soundRecipe": "Music bed.",
+      "techniqueIds": [
+        "prompt-card-type-then-wait"
+      ],
+      "copySlot": {
+        "purpose": "A one-word working state",
+        "maxWords": 1
+      }
+    },
+    {
+      "id": "progress",
+      "role": "Visible progress",
+      "startSec": 19.767,
+      "durationSec": 2.5,
+      "visualRecipe": "Large designed close-up of the reply: header line at top left, box about 11% of frame height, grey with a light sweep; three step lines with small coloured icons.",
+      "motionRecipe": "Text swap in; step icons spring in one by one about 4 frames apart; slow pull-back with an in-out curve over 0.8 s.",
+      "soundRecipe": "Music bed.",
+      "techniqueIds": [
+        "designed-closeup-to-capture"
+      ],
+      "copySlot": {
+        "purpose": "One-line status of the reply and three short step names",
+        "maxWords": 20
+      }
+    },
+    {
+      "id": "result",
+      "role": "The result inside the real product",
+      "startSec": 22.267,
+      "durationSec": 5.833,
+      "visualRecipe": "Match to the real capture at the same layout, then the full window on the gradient (window 72% of frame width, centred, about 14% gradient margin each side). A result table appears, then a side panel slides in on the left.",
+      "motionRecipe": "Pull-back 24 frames with an in-out curve to the rest framing; side panel slides and fades in over about 20 frames.",
+      "soundRecipe": "Music bed.",
+      "techniqueIds": [
+        "designed-closeup-to-capture",
+        "window-push-pull"
+      ]
+    },
+    {
+      "id": "action",
+      "role": "Close-up: one action completes",
+      "startSec": 28.1,
+      "durationSec": 5.2,
+      "visualRecipe": "Pushed-in side panel full-frame: a column of items, one highlighted, cursor about 5% of frame height.",
+      "motionRecipe": "Push-in about 1.0 s with an in-out curve; panel scrolls once; cursor presses one control, a spinner turns to a check about 1.7 s later; pull-back about 1.0 s to the window.",
+      "soundRecipe": "Music bed; a brief gap in the music just after the pull-back lands is optional.",
+      "techniqueIds": [
+        "window-push-pull"
+      ]
+    },
+    {
+      "id": "output",
+      "role": "The final output holds",
+      "startSec": 33.3,
+      "durationSec": 3.7,
+      "visualRecipe": "Window at rest on the gradient showing the final output; nothing else moves.",
+      "motionRecipe": "Still hold of 3.7 s, ending on a hard cut.",
+      "soundRecipe": "Music bed.",
+      "techniqueIds": [
+        "window-push-pull"
+      ]
+    },
+    {
+      "id": "range",
+      "role": "Range of uses at reading speed",
+      "startSec": 37.0,
+      "durationSec": 8.667,
+      "visualRecipe": "Off-white ground; fixed black first line centred, box about 8% of frame height; accent-coloured second line beneath, box about 9%.",
+      "motionRecipe": "First line builds word by word every 4 frames; the second line appears whole 0.6 s after the cut and is replaced whole every 49 frames, five times; each new phrase lands 1% higher and creeps down. Last 10 frames: the block drifts up on a strong ease-in into a hard cut.",
+      "soundRecipe": "Music bed; swaps paced for reading, not on beats.",
+      "techniqueIds": [
+        "fixed-layout-word-build",
+        "phrase-swap-end-card",
+        "accelerate-out-cut-settle-in"
+      ],
+      "copySlot": {
+        "purpose": "A fixed lead-in plus five short capability phrases, one at a time",
+        "maxWords": 25
+      }
+    },
+    {
+      "id": "ask-to-act",
+      "role": "Single call to action",
+      "startSec": 45.667,
+      "durationSec": 2.633,
+      "visualRecipe": "Empty off-white ground; one centred two-line instruction, black with the product name in the accent colour and its icon inline.",
+      "motionRecipe": "Blank 2 frames; words switch on whole about every 3 frames; hold still 2.1 s; hard cut.",
+      "soundRecipe": "Music bed still running.",
+      "techniqueIds": [
+        "fixed-layout-word-build"
+      ],
+      "copySlot": {
+        "purpose": "One instruction with the product name",
+        "maxWords": 8
+      }
+    },
+    {
+      "id": "sign-off",
+      "role": "Brand sign-off",
+      "startSec": 48.3,
+      "durationSec": 2.467,
+      "visualRecipe": "Off-white ground; one centred dot about 2.5% of frame height, then the wordmark centred, box about 12% of frame height.",
+      "motionRecipe": "Dot holds 4 frames per colour through seven brand colours, slides a little, becomes the first glyph; other glyphs appear out of sequence over 6 frames; still hold to the last frame, no fade.",
+      "soundRecipe": "Music drops away just after the cut to the dot; silence for the last 0.35 s.",
+      "techniqueIds": [
+        "dot-colour-cycle-to-wordmark"
+      ],
+      "copySlot": {
+        "purpose": "Brand wordmark only",
+        "maxWords": 2
+      }
+    }
+  ],
+  "rhythm": {
+    "bpm": 120,
+    "cutGrid": "No cut grid. Cuts and swaps are placed by reading time and by the end of camera moves, not by the beat (1 of 13 cuts on a beat against 32% by chance). Keep the steady 120 BPM bed under everything, put the one music lift on the switch-on frame and the drop on the sign-off cut. Picture changes inside long shots every 0.8-2.0 s; text swaps every 49 frames; type builds every 2-6 frames per word. To stretch to 60 s, lengthen the result and action slots and insert one more phrase to the range slot, keeping the 2 s title and the 2.5 s sign-off."
+  },
+  "style": "Calm launch film: off-white ground, black semibold sentence-case type with one warm accent, the real product in a browser window over a static cool-to-warm gradient, camera pushes and pull-backs instead of cuts inside the product, two loud moments only (icon field and sign-off dot).",
+  "transferRules": {
+    "keep": [
+      "Title, then the real product within 2 s",
+      "One job traced end to end: switch on, ask, wait, progress, result in the real product, final output",
+      "Accelerating exit into a hard cut with a settling entry between type and product",
+      "Window over a static gradient with in-out pushes and pull-backs on one plate",
+      "State flip as the biggest visual moment, with the music lift on that frame",
+      "Fixed-layout word builds on the plain ground; accent colour on one line or one word",
+      "Reading-clock swaps on the closing card (about 1.6 s each)",
+      "Still final frame on the wordmark, music out before the end",
+      "Frame shares: about 35% type, 35% real product, 18% designed close-ups, 12% icon spectacle"
+    ],
+    "mustChange": [
+      "All branding, marks, wordmark and product names",
+      "Accent colour, gradient colours and fonts",
+      "Music and all sound",
+      "All graphics, icons and integration marks (use the new product's real integrations, licensed)",
+      "All copy and every claim, true for the new product",
+      "Interface: the new product's real capture, never a stand-in",
+      "The specific job, apps and results shown"
+    ]
+  }
+}

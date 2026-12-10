@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "status": {
+    "available": true,
+    "engine": "pyscenedetect-adaptive+spike+novelty"
+  },
+  "detector": {
+    "name": "pyscenedetect-adaptive+spike+novelty",
+    "version": "0.7.3",
+    "params": {
+      "adaptiveThreshold": 3,
+      "spikeMinChanged": 0.12,
+      "spikeRatio": 3,
+      "flashMaxReturn": 0.35,
+      "shortWindowSec": 0.33,
+      "longWindowSec": 1,
+      "noveltyMin": 4.5,
+      "noveltyMadScale": 6,
+      "prominenceRatio": 0.5,
+      "softGuardSec": 0.4,
+      "minHardShotSec": 0.1,
+      "cutWholeFrame": 0.5,
+      "matchSimilarity": 0.65,
+      "samePictureSimilarity": 0.9,
+      "layoutWeight": 0.6,
+      "cutScoreMin": 0.12,
+      "sameShotNovelty": 12,
+      "softMinFrames": 3,
+      "wipePurity": 0.88,
+      "softMergeGapSec": 0.3,
+      "candidateNoveltyMin": 1.5,
+      "softMarginSec": 0.25,
+      "prominenceReachSec": 2.5,
+      "maxTransitionSec": 3
+    }
+  },
+  "shots": [
+    {
+      "startSec": 0,
+      "endSec": 1.967,
+      "id": "s001",
+      "transitionIn": "unknown",
+      "transitionConfidence": 0,
+      "thumbnailPath": "visuals/thumbs/s001.jpg",
+      "stripPath": "visuals/strips/s001.jpg",
+      "colour": {
+        "L": 96.8,
+        "a": 0.1,
+        "b": 0.2,
+        "percentiles": {
+          "L": [
+            98.4,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        "samples": 6
+      }
+    },
+    {
+      "startSec": 1.967,
+      "endSec": 3.833,
+      "id": "s002",
+      "transitionIn": "cut",
+      "transitionConfidence": 0.95,
+      "transitionMeasures": {
+        "changedFraction": 0.376,
+        "edgeSimilarity": -0.063,
+        "novelty": 8.29,
+        "engines": 2
+      },
+      "thumbnailPath": "visuals/thumbs/s002.jpg",
+      "stripPath": "visuals/strips/s002.jpg",
+      "colour": {
+        "L": 92.6,
+        "a": 0,
+        "b": 0.3,
+        "percentiles": {
+          "L": [
+            76.6,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "samples": 6
+      }
+    },
+    {
+      "startSec": 3.833,
+      "endSec": 9.133,
+      "id": "s003",
+      "transitionIn": "wipe",
+      "transitionConfidence": 0.88,
+      "transitionStartSec": 3.6,
+      "transitionEndSec": 4.1,
+      "transitionMeasures": {
+        "frames": 16,
+        "blendResidual": 0.63,
+        "alphaMonotonic": 1,
+        "binaryPurity": 0.88,
+        "centroidSweep": 0.243
+      },
+      "thumbnailPath": "visuals/thumbs/s003.jpg",
+      "stripPath": "visuals/strips/s003.jpg",
+      "colour": {
+        "L": 96,
+        "a": 0.8,
+        "b": 0.8,
+        "percentiles": {
+          "L": [
+            95.3,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        "samples": 19
+      }
+    },
+    {
+      "startSec": 9.133,
+      "endSec": 22.8,
+      "id": "s004",
+      "transitionIn": "continuous",
+      "transitionConfidence": 0.4,
+      "transitionStartSec": 8.233,
+      "transitionEndSec": 10.033,
+      "transitionMeasures": {
+        "frames": 55,
+        "blendResidual": 0.803,
+        "alphaMonotonic": 0.685,
+        "binaryPurity": 0.866,
+        "centroidSweep": 0.106,
+        "flowWidthPerSec": 0.551,
+        "flowCoherence": 0.084,
+        "blurAnisotropy": 1.034
+      },
+      "thumbnailPath": "visuals/thumbs/s004.jpg",
+      "stripPath": "visuals/strips/s004.jpg",
+      "colour": {
+        "L": 96.3,
+        "a": 0.2,
+        "b": -0.1,
+        "percentiles": {
+          "L": [
+            92.2,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        "samples": 51
+      }
+    },
+    {
+      "startSec": 22.8,
+      "endSec": 28.567,
+      "id": "s005",
+      "transitionIn": "fade",
+      "transitionConfidence": 0.85,
+      "transitionStartSec": 22.567,
+      "transitionEndSec": 23.033,
+      "transitionMeasures": {
+        "frames": 15
+      },
+      "thumbnailPath": "visuals/thumbs/s005.jpg",
+      "stripPath": "visuals/strips/s005.jpg",
+      "colour": {
+        "L": 86.5,
+        "a": 6.8,
+        "b": 11.3,
+        "percentiles": {
+          "L": [
+            70.3,
+            92.2,
+            98.4
+          ],
+          "a": [
+            -8,
+            0,
+            32
+          ],
+          "b": [
+            -8,
+            0,
+            64
+          ]
+        },
+        "samples": 21
+      }
+    },
+    {
+      "startSec": 28.567,
+      "endSec": 32.867,
+      "id": "s006",
+      "transitionIn": "continuous",
+      "transitionConfidence": 0.4,
+      "transitionStartSec": 28.1,
+      "transitionEndSec": 29.067,
+      "transitionMeasures": {
+        "frames": 30,
+        "blendResidual": 0.565,
+        "alphaMonotonic": 1,
+        "binaryPurity": 0.815,
+        "centroidSweep": 0.15,
+        "flowWidthPerSec": 0.401,
+        "flowCoherence": 0.652,
+        "blurAnisotropy": 2.434
+      },
+      "thumbnailPath": "visuals/thumbs/s006.jpg",
+      "stripPath": "visuals/strips/s006.jpg",
+      "colour": {
+        "L": 95.8,
+        "a": 0.2,
+        "b": 1.6,
+        "percentiles": {
+          "L": [
+            92.2,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            8
+          ]
+        },
+        "samples": 15
+      }
+    },
+    {
+      "startSec": 32.867,
+      "endSec": 36.967,
+      "id": "s007",
+      "transitionIn": "fade",
+      "transitionConfidence": 0.85,
+      "transitionStartSec": 32.433,
+      "transitionEndSec": 33.3,
+      "transitionMeasures": {
+        "frames": 27
+      },
+      "thumbnailPath": "visuals/thumbs/s007.jpg",
+      "stripPath": "visuals/strips/s007.jpg",
+      "colour": {
+        "L": 87,
+        "a": 6.6,
+        "b": 11.3,
+        "percentiles": {
+          "L": [
+            70.3,
+            92.2,
+            98.4
+          ],
+          "a": [
+            -8,
+            0,
+            32
+          ],
+          "b": [
+            -8,
+            0,
+            64
+          ]
+        },
+        "samples": 15
+      }
+    },
+    {
+      "startSec": 36.967,
+      "endSec": 50.767,
+      "id": "s008",
+      "transitionIn": "cut",
+      "transitionConfidence": 0.98,
+      "transitionMeasures": {
+        "changedFraction": 0.515,
+        "edgeSimilarity": -0.019,
+        "novelty": 19.19,
+        "engines": 2
+      },
+      "thumbnailPath": "visuals/thumbs/s008.jpg",
+      "stripPath": "visuals/strips/s008.jpg",
+      "colour": {
+        "L": 97.2,
+        "a": 0.3,
+        "b": 0.6,
+        "percentiles": {
+          "L": [
+            98.4,
+            98.4,
+            98.4
+          ],
+          "a": [
+            0,
+            0,
+            0
+          ],
+          "b": [
+            0,
+            0,
+            0
+          ]
+        },
+        "samples": 51
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "timeSec": 6.533,
+      "novelty": 2
+    },
+    {
+      "timeSec": 10.2,
+      "novelty": 2.8
+    },
+    {
+      "timeSec": 13.267,
+      "novelty": 2.15
+    },
+    {
+      "timeSec": 18.8,
+      "novelty": 2.09
+    },
+    {
+      "timeSec": 19.733,
+      "novelty": 2.3
+    },
+    {
+      "timeSec": 29.567,
+      "novelty": 1.6
+    },
+    {
+      "timeSec": 48.267,
+      "novelty": 1.78
+    }
+  ],
+  "summary": {
+    "count": 8,
+    "medianDurationSec": 5.3,
+    "cutsPerMinute": 8.273
+  }
+}

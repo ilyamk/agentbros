@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "referenceId": "chatgpt-for-sales",
+  "idea": {
+    "value": "Switch on one add-on and a general assistant becomes a specialist that does a whole multi-tool job for you: shown as one install, one typed request and one finished result inside the real product.",
+    "basis": "inferred",
+    "confidence": 0.8,
+    "evidence": [
+      "speech-text.json screenText items 0-3 (title), 52-60 (status), 64-104 (request), 399-409 (close)",
+      "visuals/a1/m05-status-flip-icons.jpg F183",
+      "visuals/a1/m15-pull-out.jpg F980"
+    ]
+  },
+  "audience": {
+    "value": "Sales teams and their managers who already use the assistant at work: the title names the role, the request is a prospecting task across third-party sales tools, and the closing verbs are steps of a sales cycle.",
+    "basis": "inferred",
+    "confidence": 0.75,
+    "evidence": [
+      "speech-text.json screenText items 2-3 at 0.77-2.0 s (audience word in accent colour)",
+      "items 64-104 at 13.3-19.0 s (request naming two third-party tools)",
+      "items 400-404 at 37.6-45.5 s (five workflow verbs)"
+    ]
+  },
+  "hook": {
+    "value": {
+      "startSec": 0.0,
+      "endSec": 4.267,
+      "device": "Named promise, then immediate proof: a four-word title with an inline icon, followed at 2.0 s by the real interface with the cursor already heading for the add-on directory.",
+      "description": "No problem statement and no teaser: the first 2.0 s say what launched and for whom; the next 2.3 s show where to find it in the actual product, and the push-in at 3.4-4.27 s makes the add-on list readable full-frame."
+    },
+    "basis": "observed",
+    "confidence": 0.85,
+    "evidence": [
+      "visuals/a1/m01-title-type.jpg F2-F23",
+      "visuals/a1/m02-title-to-browser.jpg F60-F71",
+      "visuals/a1/m03-push-directory.jpg F103-F128"
+    ]
+  },
+  "beats": [
+    {
+      "value": {
+        "startSec": 0.0,
+        "endSec": 2.0,
+        "purpose": "Announce what it is and who it is for",
+        "content": "Title of four words plus inline add-on icon, audience word in the accent colour"
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m01-title-type.jpg F2-F23"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 2.0,
+        "endSec": 5.0,
+        "purpose": "Show where it lives",
+        "content": "Real app in a browser over the gradient; cursor opens the add-on directory; push in to the list",
+        "retentionDevice": "Camera push makes small UI legible"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m02-title-to-browser.jpg F60-F71",
+        "visuals/a1/m03-push-directory.jpg F103-F128"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 5.0,
+        "endSec": 11.267,
+        "purpose": "Make switching it on feel big",
+        "content": "Chosen row isolates into a status chip, flips to done, app icons burst out and the camera flies through them",
+        "retentionDevice": "Spectacle on a tiny event; music lifts on the flip"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m04-row-to-chip.jpg F145-F157",
+        "visuals/a1/m05-status-flip-icons.jpg F183-F197",
+        "visuals/a1/m06-constellation-fly.jpg F289-F311"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 11.267,
+        "endSec": 13.3,
+        "purpose": "State the benefit in one sentence",
+        "content": "Two-line claim card on the off-white ground",
+        "retentionDevice": "Breath after the fly-through"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m07-fly-to-typecard.jpg F339-F347"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 13.3,
+        "endSec": 18.833,
+        "purpose": "Show a real request",
+        "content": "Prompt card types a three-sentence task naming two third-party tools as inline chips",
+        "retentionDevice": "Typing creates anticipation; the viewer reads ahead"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m08-typecard-to-prompt.jpg F399-F413",
+        "visuals/a1/m09-prompt-to-label.jpg F552-F564"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 18.833,
+        "endSec": 22.267,
+        "purpose": "Let it work",
+        "content": "Grey working label, then the reply header with three step lines whose icons pop in",
+        "retentionDevice": "Short wait then visible progress"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m09-prompt-to-label.jpg F565",
+        "visuals/a1/m10-label-to-reply.jpg F593-F608"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 22.267,
+        "endSec": 37.0,
+        "purpose": "Prove the result in context",
+        "content": "Pull back to the app: a table of results, a third-party side panel with tasks, cursor starts a task, it completes, the finished draft holds",
+        "retentionDevice": "Camera push and pull reveal detail then context"
+      },
+      "basis": "observed",
+      "confidence": 0.85,
+      "evidence": [
+        "visuals/a1/m11-list-to-browser.jpg F670-F694",
+        "visuals/a1/m13-push-panel.jpg F843-F866",
+        "visuals/a1/m14-cursor-press.jpg F930",
+        "visuals/a1/m15-pull-out.jpg F980-F998"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 37.0,
+        "endSec": 45.667,
+        "purpose": "Widen to the whole job",
+        "content": "Fixed first line with five capability phrases swapped every 1.6 s",
+        "retentionDevice": "Rotation at reading speed"
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m16-browser-to-endtype.jpg F1110-F1121",
+        "visuals/a1/m17-phrase-swap.jpg F1177"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 45.667,
+        "endSec": 48.3,
+        "purpose": "Ask for one action",
+        "content": "One instruction line with the add-on icon and name"
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m18-to-cta.jpg F1372-F1376",
+        "visuals/a1/m19-dot-logo.jpg F1440"
+      ]
+    },
+    {
+      "value": {
+        "startSec": 48.3,
+        "endSec": 50.767,
+        "purpose": "Sign off",
+        "content": "Colour-cycling dot resolves into the wordmark, held into silence"
+      },
+      "basis": "observed",
+      "confidence": 0.9,
+      "evidence": [
+        "visuals/a1/m19-dot-logo.jpg F1449-F1463",
+        "visuals/a1/m20-logo.jpg F1481-F1487"
+      ]
+    }
+  ],
+  "payoff": {
+    "value": "At 32.67 s a task the assistant set up in a third-party tool turns to done under the cursor, and the pull-back lands on the finished, personalised draft in the real app (33.3-37.0 s): the request typed at 13.3 s has become finished work.",
+    "basis": "observed",
+    "confidence": 0.8,
+    "evidence": [
+      "visuals/a1/m15-pull-out.jpg F980-F998",
+      "visuals/a1/m16-browser-to-endtype.jpg F1098-F1109"
+    ]
+  },
+  "callToAction": {
+    "value": "One sentence asking the viewer to switch on the add-on, its name in the accent colour with the icon inline (screen text items 405-409, 45.73-48.3 s); no URL, button or price.",
+    "basis": "observed",
+    "confidence": 0.9,
+    "evidence": [
+      "visuals/a1/m18-to-cta.jpg F1372-F1376",
+      "visuals/a1/m19-dot-logo.jpg F1440-F1448"
+    ]
+  },
+  "whyItWorks": [
+    "Proof arrives within 2.0 s: the title is followed straight away by the real product, not a mock-up, so every claim after it is backed by an interface the viewer recognises.",
+    "One task followed end to end (switch on, ask, wait, result, finished draft) is easier to believe than a feature list; the list comes only at the end, as five swapped verbs.",
+    "The camera, not the edit, carries most of the pace: 9.3 s and 14.7 s one-stage shots stay lively through pushes, pulls and state changes every 0.8-2.0 s.",
+    "Scale discipline: designed close-ups (prompt card, working label, reply header) are shown large on the plain ground, while proof stays in the real window; the two worlds are joined by accelerating cuts and a pull-back.",
+    "Restraint in colour and type: one off-white ground, black type, one orange accent; the colourful icon field and the gradient are the only loud moments, and both mark payoffs.",
+    "Music (not heard, inferred from loudness) lifts on the single biggest picture event, the add-on switching on, and drops for the sign-off, so the sound structure matches the story structure without cutting on the beat."
+  ]
+}
