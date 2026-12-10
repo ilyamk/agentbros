@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "endpoint": "alibaba/happy-wan-prime/video-edit",
+  "title": "Happy Wan Prime — Video edit",
+  "usageNotes": [
+    "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+    "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+    "Duration is fixed by the source video (the validator only accepts -1; omit it). There is no aspect_ratio field. Optional image_urls and audio_urls must be non-empty when present (at most 50 and 10 items).",
+    "Edits the source clip and keeps its camera motion; it does not invent a new camera path."
+  ],
+  "schema": {
+    "type": "object",
+    "title": "Happy Wan Prime Video edit",
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string"
+      },
+      "resolution": {
+        "type": "string",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ]
+      },
+      "generate_audio": {
+        "type": "boolean"
+      },
+      "duration": {
+        "type": "integer",
+        "const": -1
+      },
+      "video_url": {
+        "type": "string"
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 50
+      },
+      "audio_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "mode": {
+        "type": "string",
+        "const": "video_edit"
+      }
+    }
+  },
+  "asOf": "2026-12-10",
+  "probe": {
+    "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/video-edit",
+    "observedAt": "2026-12-10",
+    "method": "estimate-validator"
+  }
+}

@@ -152200,6 +152200,91 @@
       }
     },
     {
+      "id": "src/types/higgsfield.ts#HiggsfieldProbedFileSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "entries": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "endpoint": {
+                  "maxLength": 200,
+                  "pattern": "^[a-zA-Z0-9_-]+(?:\\/[a-zA-Z0-9_.-]+)+$",
+                  "type": "string"
+                },
+                "family": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probe": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "method": {
+                      "const": "estimate-validator",
+                      "type": "string"
+                    },
+                    "observedAt": {
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                      "type": "string"
+                    },
+                    "source": {
+                      "format": "uri",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "observedAt",
+                    "method"
+                  ],
+                  "type": "object"
+                },
+                "schema": {
+                  "additionalProperties": {},
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "title": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "usageNotes": {
+                  "default": [],
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "endpoint",
+                "title",
+                "family",
+                "schema",
+                "probe"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "version": {
+            "const": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "version",
+          "entries"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "src/types/higgsfield.ts#HiggsfieldRequestStatusSchema",
       "schema": {
         "$defs": {
@@ -152322,6 +152407,30 @@
             "pattern": "^[a-zA-Z0-9_-]+(?:\\/[a-zA-Z0-9_.-]+)+$",
             "type": "string"
           },
+          "probe": {
+            "additionalProperties": false,
+            "properties": {
+              "method": {
+                "const": "estimate-validator",
+                "type": "string"
+              },
+              "observedAt": {
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                "type": "string"
+              },
+              "source": {
+                "format": "uri",
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "observedAt",
+              "method"
+            ],
+            "type": "object"
+          },
           "schema": {
             "additionalProperties": {},
             "propertyNames": {
@@ -152351,6 +152460,34 @@
           "title",
           "schema",
           "asOf"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/higgsfield.ts#HiggsfieldSchemaProbeSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "const": "estimate-validator",
+            "type": "string"
+          },
+          "observedAt": {
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "type": "string"
+          },
+          "source": {
+            "format": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "observedAt",
+          "method"
         ],
         "type": "object"
       }
