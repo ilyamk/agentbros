@@ -293,7 +293,7 @@ function refuse(
 // Markdown
 // ---------------------------------------------------------------------------
 
-const cell = (value: string) => value.replace(/\r?\n/g, " ").replace(/\|/g, "\\|");
+const cell = (value: string) => value.replace(/\r?\n/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 const line = (value: string) => value.replace(/\r?\n/g, " ");
 const byEpisode = <T extends { episode: number }>(rows: readonly T[]) =>
   rows
