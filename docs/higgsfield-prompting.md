@@ -214,6 +214,23 @@ All five workflows have parsed tariffs. Text-to-video and image-to-video cost $0
 
 The price file records $0.1257 per output second at 720p and $0.1879 at 1080p. These rates do not establish accepted inputs. Kling 4.0 Flash is a separate endpoint (`kling-video/v4.0-flash/text-to-video`) with a recorded $0.94 estimate for the sampled prompt and a $0.094/second list amount; do not substitute that quote for Kling 4.0. Use provider estimate validation or explicitly allow absent-schema execution, plus an appropriate bound whenever the quote is unknown.
 
+## Happy Wan and Happy Wan Prime
+
+Alibaba's Happy Wan families (released 2026-12-07) make cinematic clips of 2–45 seconds with dialogue in many languages. The public catalogue lists only `text-to-video`, and Higgsfield publishes no documentation. The provider still serves four modes per family. Their schemas were recorded on 2026-12-10 from the validation errors of the free `/estimate` API and are tracked in [hf-probed.json](../src/lib/models/hf-probed.json) ([how they enter the catalogue](higgsfield.md#undocumented-modes-recorded-from-the-estimate-validator)). Each endpoint below exists as `alibaba/happy-wan/<mode>` and `alibaba/happy-wan-prime/<mode>`.
+
+| Mode | Required | Optional | Use it for |
+|---|---|---|---|
+| `text-to-video` | `prompt` | `duration` 2–45, `resolution`, `aspect_ratio`, `generate_audio` | Text only. It has no media fields |
+| `reference-to-video` | `prompt`, `video_urls` (1–10), `image_urls` (1–50), `audio_urls` (1–10) | `duration` 2–45, `resolution`, `aspect_ratio`, `generate_audio` | A new shot inside a space, with people or a sound taken from references |
+| `video-edit` | `prompt`, `video_url` | `image_urls` (1–50), `audio_urls` (1–10), `resolution`, `generate_audio` | Changing an existing clip. It keeps the clip's camera motion and length, and has no `aspect_ratio` |
+| `image-to-video` | `prompt`, `end_image_url` | `image_url`, `duration` 2–45, `resolution`, `aspect_ratio`, `generate_audio` | Frame-anchored shots. Which frame each field controls is undocumented |
+
+`resolution` is `480p`, `720p` or `1080p`. `aspect_ratio` is `auto`, `21:9`, `16:9`, `4:3`, `1:1`, `3:4` or `9:16`. Each mode also accepts its own constant `mode`; omit it. None has `seed`.
+
+**The trap: text-to-video silently drops media.** The provider accepts unknown fields without an error. On 2026-12-10 a paid `text-to-video` run with `video_urls` billed output seconds only and invented its room. The local catalogue now refuses that request (`input.video_urls: unsupported field`). To put a scene in a real space from a video, use `reference-to-video`. Pass the video, at least one frame of it as `image_urls`, and an audio track as `audio_urls`; the source's own sound works. Describe the camera path in the prompt.
+
+The recorded schemas cannot show formats, defaults, string lengths or media duration limits. A real field nobody probed is refused locally until the schema is re-recorded. Billing descriptions count measured input video seconds as well as output seconds. Only `text-to-video` without media has parsed tariffs; the other modes need an authorised positive `--max-cost-usd` until their prices are recorded.
+
 
 ## Prepared Genjutsu workflow
 

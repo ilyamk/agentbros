@@ -130,6 +130,7 @@ export function buildHiggsfieldEntry(
         usageNotes: workflow.usageNotes,
         schema: workflow.schema,
         asOf: options.today,
+        ...(workflow.probe ? { probe: workflow.probe } : {}),
       })
     : undefined;
   const inputs = doc ? summariseInputs(snapshotFromHiggsfieldDoc(doc)) : [];
@@ -138,7 +139,12 @@ export function buildHiggsfieldEntry(
     family?.output_types.filter((kind): kind is "image" | "video" => kind === "image" || kind === "video") ?? [];
   if (!kinds.length) kinds.push(category.includes("video") ? "video" : "image");
   const schema = doc
-    ? { sha256: higgsfieldSchemaSha256(doc.schema), asOf: options.today, source: doc.docsUrl!, cached: true }
+    ? {
+        sha256: higgsfieldSchemaSha256(doc.schema),
+        asOf: doc.probe?.observedAt ?? options.today,
+        source: doc.docsUrl ?? doc.probe!.source,
+        cached: true,
+      }
     : null;
   const pin = options.verifiedPins?.[endpoint];
   const company = typeof family?.company === "string" ? family.company : family?.company?.name;

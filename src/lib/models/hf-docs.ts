@@ -1,9 +1,10 @@
 import type { FalCategory } from "../../types/fal-catalog";
 import type { HiggsfieldSchemaDoc } from "../../types/higgsfield";
 
-export type HiggsfieldWorkflow = Pick<HiggsfieldSchemaDoc, "endpoint" | "title" | "schema" | "usageNotes"> & {
+/** A documented workflow has docsUrl; a probed one (hf-probed.json) has probe instead. */
+export type HiggsfieldWorkflow = Pick<HiggsfieldSchemaDoc, "endpoint" | "title" | "schema" | "usageNotes" | "probe"> & {
   family: string;
-  docsUrl: string;
+  docsUrl?: string;
   category?: FalCategory;
 };
 
