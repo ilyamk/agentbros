@@ -172,6 +172,37 @@ test("storage upload refuses a non-fal file URL and never echoes secrets on fail
   );
 });
 
+test("storage upload maps thrown transport errors to TIMEOUT/NETWORK without the signed URL", async () => {
+  const upload = (thrown: Error) =>
+    uploadToFalStorage({
+      credentials: "test-key",
+      bytes: Buffer.alloc(4),
+      contentType: "image/png",
+      sha256: sha(4, 0),
+      fetch: (async (_url: string, init: RequestInit) => {
+        if (init.method === "POST")
+          return new Response(
+            JSON.stringify({
+              upload_url: "https://upload.example.com/signed?sig=SECRET",
+              file_url: "https://v3.fal.media/x.png",
+            }),
+          );
+        throw thrown;
+      }) as unknown as typeof fetch,
+    });
+  const timeout = new Error("signal timed out https://upload.example.com/signed?sig=SECRET");
+  timeout.name = "TimeoutError";
+  await assert.rejects(
+    upload(timeout),
+    (error: Error & { code?: string; cause?: unknown }) =>
+      error.code === "TIMEOUT" && !/SECRET|test-key/.test(error.message) && error.cause === undefined,
+  );
+  await assert.rejects(
+    upload(new TypeError("fetch failed https://upload.example.com/signed?sig=SECRET")),
+    (error: Error & { code?: string }) => error.code === "NETWORK" && !/SECRET/.test(error.message),
+  );
+});
+
 test("preparer substitutes uploaded URLs in nested fields and leaves other strings alone", async () => {
   const big = dataUri(300, 1),
     other = dataUri(310, 2),

@@ -35,7 +35,7 @@ export function falUploadTimeoutMs(bytes: number): number {
 }
 
 export function falInlineMaxBytes(env: NodeJS.ProcessEnv = process.env): number {
-  const raw = env[FAL_INLINE_MAX_BYTES_ENV];
+  const raw = env === process.env ? process.env.AGENTBROS_FAL_INLINE_MAX_BYTES : env[FAL_INLINE_MAX_BYTES_ENV];
   if (raw === undefined || raw === "") return FAL_INLINE_MAX_BYTES;
   if (!/^[1-9]\d*$/.test(raw) || !Number.isSafeInteger(Number(raw)))
     throw new CliErrorObject({
@@ -182,14 +182,26 @@ export async function uploadToFalStorage(options: {
   sha256: string;
   fetch?: typeof fetch;
 }): Promise<string> {
-  const request = options.fetch ?? fetch;
+  const fetchImpl = options.fetch ?? fetch;
+  // Transport failures become fixed messages: the signed upload URL must not leak through an error or its cause.
+  const request = async (step: string, url: string, init: RequestInit): Promise<Response> => {
+    try {
+      return await fetchImpl(url, init);
+    } catch (error) {
+      const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+      throw new CliErrorObject({
+        code: timedOut ? "TIMEOUT" : "NETWORK",
+        message: `fal storage ${step} ${timedOut ? "timed out" : "failed to connect"}; nothing was submitted, retry the same operation.`,
+      });
+    }
+  };
   if (options.bytes.length > FAL_SINGLE_UPLOAD_MAX_BYTES)
     throw new CliErrorObject({
       code: "VALIDATION",
       message: `Reference is over fal's ${FAL_SINGLE_UPLOAD_MAX_BYTES / 1024 / 1024} MiB single-part upload limit; use a smaller prepared original.`,
     });
   const extension = EXTENSIONS[options.contentType] ?? "bin";
-  const initiated = await request(FAL_STORAGE_INITIATE_URL, {
+  const initiated = await request("upload initiation", FAL_STORAGE_INITIATE_URL, {
     method: "POST",
     headers: { Authorization: `Key ${options.credentials}`, "Content-Type": "application/json" },
     // A content name only: a local path could carry project or user names.
@@ -213,7 +225,7 @@ export async function uploadToFalStorage(options: {
       code: "VALIDATION",
       message: "fal storage returned no HTTPS upload URL or no fal media file URL.",
     });
-  const put = await request(uploadUrl.href, {
+  const put = await request("upload", uploadUrl.href, {
     method: "PUT",
     headers: { "Content-Type": options.contentType },
     body: new Uint8Array(options.bytes),
