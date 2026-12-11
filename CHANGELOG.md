@@ -8,7 +8,11 @@
 
 ### CLI commands
 
-- generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads
+- generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
+
+### Bug fixes
+
+- Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted
 
 ### Security fixes
 
@@ -18,6 +22,7 @@
 
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.4.0

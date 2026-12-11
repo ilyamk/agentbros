@@ -108,6 +108,28 @@ test("provider-declared partial pricing results fail umbrella while later steps 
     assert.equal(result.steps[1]?.ok, false);
   }
 });
+test("a reached time box with no failed endpoint is the designed rotation, not a partial failure", async () => {
+  const run = (metadata: Record<string, unknown>) =>
+    refreshModels(
+      {},
+      {
+        env,
+        now: choiceNow,
+        runStep: async (step) => ({ ok: true, metadata: step.id === "fal:historical" ? metadata : {} }),
+        snapshot: empty,
+        compare: () => [],
+        writeReport: () => {},
+      },
+    );
+  const rotated = await run({ timedOut: true, partial: true, failed: [] });
+  const historical = rotated.steps.find((step) => step.id === "fal:historical")!;
+  assert.equal(historical.status, "succeeded");
+  assert.match(historical.reason ?? "", /time box/);
+  assert.equal(rotated.ok, true);
+  const failing = await run({ timedOut: true, partial: true, failed: [{ endpoint: "t/a", reason: "x" }] });
+  assert.equal(failing.steps.find((step) => step.id === "fal:historical")!.status, "failed");
+  assert.equal(failing.ok, false);
+});
 test("report covers release dates, retiring/gone, >1% price changes and active catalogue/estimate sales", async () => {
   const price = {
     ...floorPrice(base.endpoint),
