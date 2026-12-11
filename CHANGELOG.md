@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+### Security fixes
+
+- Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007)
+
+### Contributors
+
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.4.0
 
 ### Task playbooks
