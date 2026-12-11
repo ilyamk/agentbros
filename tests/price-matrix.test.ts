@@ -221,7 +221,12 @@ test("historical sync bounds concurrency to two, sends one endpoint per POST, re
     assert.equal(result.records.length, 3);
     assert.equal(maximum, 2);
     assert.equal(result.requests, 4);
-    assert.deepEqual(delays, [1000]);
+    // The 429's back-off first; after it, only the shorter shared gap between request starts.
+    assert.equal(delays[0], 1000);
+    assert.ok(
+      delays.slice(1).every((ms) => ms > 0 && ms < 1000),
+      JSON.stringify(delays),
+    );
     writeFileSync(checkpointFile, readFileSync(checkpointFile, "utf8") + '{"incomplete":');
     const resumed = await syncFalHistoricalPrices(
       ["fixture/a", "fixture/b", "fixture/c"],

@@ -346,16 +346,18 @@ export async function refreshModels(query: ModelsRefreshQuery, dependencies: Ref
     }
     try {
       const result = await dependencies.runStep(step);
-      const partial =
-        result.metadata?.partial === true ||
-        (result.metadata?.partial === undefined &&
-          typeof result.metadata?.failed === "number" &&
-          result.metadata.failed > 0);
+      const failed = result.metadata?.failed,
+        failures = Array.isArray(failed) ? failed.length : typeof failed === "number" ? failed : 0;
+      // A reached time box with no failed endpoint is the designed daily rotation: the stalest
+      // endpoints went first and the rest go first next run. Only real failures mark a step partial.
+      const rotated = result.metadata?.timedOut === true && failures === 0;
+      const partial = (result.metadata?.partial === true && !rotated) || failures > 0;
       steps.push({
         ...step,
         ...result,
         ok: result.ok && !partial,
         status: result.ok && !partial ? "succeeded" : "failed",
+        ...(result.ok && rotated ? { reason: "time box reached; the remaining endpoints go first next run" } : {}),
       });
     } catch {
       steps.push({
