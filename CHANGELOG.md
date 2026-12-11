@@ -2,12 +2,17 @@
 
 ## 0.5.0
 
+### Providers and pricing
+
+- Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
+
 ### Security fixes
 
-- Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007)
+- Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
 
 ### Contributors
 
+- Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.4.0
