@@ -1,6 +1,6 @@
 ---
-category: fix
-bump: patch
+category: provider
+bump: minor
 breaking: false
 pr: 111
 authors: [ilyamk]

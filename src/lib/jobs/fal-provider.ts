@@ -195,9 +195,9 @@ export function createFalJobProvider(
   };
 }
 /** The production fal provider: REST queue plus storage uploads for large inline references. */
-export function falJobProvider(credentials: string, fetchImpl?: typeof fetch): JobProvider {
-  return createFalJobProvider(createFalRestQueue({ credentials, ...(fetchImpl ? { fetch: fetchImpl } : {}) }), {
-    credentials,
+export function falJobProvider(falKey: string, fetchImpl?: typeof fetch): JobProvider {
+  return createFalJobProvider(createFalRestQueue({ credentials: falKey, ...(fetchImpl ? { fetch: fetchImpl } : {}) }), {
+    credentials: falKey,
     ...(fetchImpl ? { fetch: fetchImpl } : {}),
   });
 }
