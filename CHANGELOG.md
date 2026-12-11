@@ -14,6 +14,8 @@
 
 - Remotion 4.0.547: browser checks no longer fail with an installed Chromium, and exact-version licence reviews cover the new packages ([#99](https://github.com/ilyamk/agentbros/pull/99))
 
+- Remotion 4.0.548: every remotion and @remotion/* package moves together, with exact-version licence reviews for the new packages
+
 ### Contributors
 
 - Task playbooks: [@ilyamk](https://github.com/ilyamk)
