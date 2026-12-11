@@ -6,6 +6,10 @@
 
 - Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
 
+### CLI commands
+
+- generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads
+
 ### Security fixes
 
 - Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
@@ -13,6 +17,7 @@
 ### Contributors
 
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
+- CLI commands: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.4.0
