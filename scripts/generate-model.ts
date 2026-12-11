@@ -8,7 +8,6 @@ import { generationRequestBody } from "../src/lib/jobs/request-body";
 import { prepareSeedanceForecast } from "../src/lib/jobs/seedance-forecast";
 import { resolveImportedReferences } from "../src/lib/assets/provider-references";
 import { resolveOperationIdentity } from "../src/lib/jobs/identity";
-import { describeFalReferenceTransport } from "../src/lib/jobs/fal-uploads";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { executeFalNonMedia } from "../src/lib/jobs/nonmedia";
@@ -215,16 +214,10 @@ runScript(async () => {
     throw error;
   }
   const inputHash = generationInputHash(plan.input);
-  // Offline: which inline references the fal submit would move to fal storage (over the inline limit) or keep inline.
-  const referenceTransport =
-    args["dry-run"] && plan.provider === "fal" && plan.transport !== "stream" && plan.transport !== "realtime"
-      ? referenceTransportReport(plan.input, originalRequest.input)
-      : undefined;
   const withPack = <T extends { metadata: Record<string, unknown> }>(result: T): T => ({
     ...result,
     metadata: {
       ...result.metadata,
-      ...(referenceTransport?.entries.length ? { referenceTransport } : {}),
       ...(packGate.referencePack ? { referencePack: packGate.referencePack } : {}),
       ...(packGate.speech ? { speech: packGate.speech } : {}),
       ...(packGate.warnings.length
@@ -437,33 +430,3 @@ runScript(async () => {
     },
   });
 });
-
-/** The dry-run upload/inline split, with each reference's original local source where the request named one. */
-function referenceTransportReport(input: Record<string, unknown>, original: Record<string, unknown>) {
-  const plan = describeFalReferenceTransport(input);
-  const at = (pointer: string): unknown =>
-    pointer
-      .split("/")
-      .slice(1)
-      .map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~"))
-      .reduce<unknown>(
-        (value, part) =>
-          value && typeof value === "object" && Object.hasOwn(value, part)
-            ? (value as Record<string, unknown>)[part]
-            : undefined,
-        original,
-      );
-  return {
-    ...plan,
-    entries: plan.entries.map((entry) => {
-      const sources = [
-        ...new Set(
-          entry.pointers
-            .map(at)
-            .filter((value): value is string => typeof value === "string" && !value.startsWith("data:")),
-        ),
-      ];
-      return { ...entry, ...(sources.length ? { sources } : {}) };
-    }),
-  };
-}
