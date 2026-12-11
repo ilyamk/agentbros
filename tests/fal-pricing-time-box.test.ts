@@ -78,3 +78,106 @@ test("historical sync: stalest first; a reached time box stops new requests and 
   assert.ok(!asked.includes("t/fresh"), "the freshest endpoint is the one left for the next run");
   assert.equal(result.records.find((r) => r.endpoint === "t/fresh")?.usdPerCall, 0.5);
 });
+
+/** A fake clock that sleeping advances, so pacing and time boxes are deterministic. */
+function fakeTime(start = 0) {
+  let time = start;
+  const slept: number[] = [];
+  return {
+    clock: () => time,
+    sleep: async (ms: number) => {
+      slept.push(ms);
+      time += ms;
+    },
+    slept,
+  };
+}
+const ok = (headers: Record<string, string> = {}) =>
+  ({
+    ok: true,
+    status: 200,
+    headers: { get: (name: string) => headers[name.toLowerCase()] ?? null },
+    json: async () => ({ total_cost: 0.3, currency: "USD", estimate_type: "historical_api_price" }),
+  }) as never;
+const limited = (retryAfter: string | null) =>
+  ({ ok: false, status: 429, headers: { get: () => retryAfter }, json: async () => ({}) }) as never;
+
+test("historical sync: a 429 pauses every worker until Retry-After, is counted and is not a failure", async () => {
+  const t = fakeTime();
+  const starts: [string, number][] = [];
+  let first = true;
+  const fetchImpl: HistoricalFetch = async (_url, init) => {
+    const endpoint = Object.keys(JSON.parse(String(init.body)).endpoints)[0]!;
+    starts.push([endpoint, t.clock()]);
+    if (first) {
+      first = false;
+      return limited("7");
+    }
+    return ok();
+  };
+  const result = await syncFalHistoricalPrices(["t/a", "t/b", "t/c"], fetchImpl, {
+    apiKey: "k",
+    now,
+    clock: t.clock,
+    sleep: t.sleep,
+    deadlineMs: 600_000,
+  });
+  assert.equal(result.rateLimited, 1);
+  assert.deepEqual(result.failed, []);
+  assert.equal(result.partial, false);
+  assert.equal(result.records.length, 3);
+  // After the 429 at t=0, no request of either worker starts before the 7 s pause ends.
+  const after = starts.slice(2);
+  assert.ok(after.length >= 2 && after.every(([, at]) => at >= 7000), JSON.stringify(starts));
+});
+
+test("historical sync: an HTTP-date Retry-After counts from the current clock, not the run start", async () => {
+  const t = fakeTime(Date.parse("2026-11-16T15:00:00Z"));
+  let calls = 0;
+  const fetchImpl: HistoricalFetch = async () =>
+    ++calls === 1 ? limited(new Date(t.clock() + 5000).toUTCString()) : ok();
+  // `now` is three hours earlier than the clock: measuring from it would wait the 60 s cap.
+  const result = await syncFalHistoricalPrices(["t/a"], fetchImpl, {
+    apiKey: "k",
+    now,
+    clock: t.clock,
+    sleep: t.sleep,
+  });
+  assert.equal(result.records[0]?.usdPerCall, 0.3);
+  assert.ok(t.slept.length === 1 && t.slept[0]! <= 5000 && t.slept[0]! >= 4000, JSON.stringify(t.slept));
+});
+
+test("historical sync: a pause that runs past the time box ends the run as timed out, not failed", async () => {
+  const t = fakeTime();
+  const fetchImpl: HistoricalFetch = async () => limited("60");
+  const result = await syncFalHistoricalPrices(["t/a", "t/b"], fetchImpl, {
+    apiKey: "k",
+    now,
+    clock: t.clock,
+    sleep: t.sleep,
+    deadlineMs: 30_000,
+  });
+  assert.equal(result.timedOut, true);
+  assert.deepEqual(result.failed, []);
+  assert.equal(result.rateLimited, 2);
+});
+
+test("historical sync: an endpoint still rate limited after six tries fails, keeping previous evidence", async () => {
+  const t = fakeTime();
+  const previous = new Map<string, HistoricalPrice>([
+    ["t/a", { endpoint: "t/a", usdPerCall: 0.5, currency: "USD", observedAsOf: "2026-11-01" }],
+  ]);
+  const result = await syncFalHistoricalPrices(["t/a"], async () => limited(null), {
+    apiKey: "k",
+    now,
+    previous,
+    clock: t.clock,
+    sleep: t.sleep,
+  });
+  assert.equal(result.rateLimited, 6);
+  assert.deepEqual(
+    result.failed.map((f) => f.endpoint),
+    ["t/a"],
+  );
+  assert.equal(result.records[0]?.usdPerCall, 0.5);
+});
