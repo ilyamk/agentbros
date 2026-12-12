@@ -135,3 +135,53 @@ test("the offline player honours the role and audio of each local take", (t) => 
   assert.equal(clip.variants[0].audio, false);
   assert.equal(clip.master, undefined);
 });
+
+test(
+  "the offline gallery releases each local comparison on replacement or close",
+  {
+    skip: process.env.RUN_GALLERY_E2E !== "1",
+    timeout: 90000,
+  },
+  async (t) => {
+    const { chromium } = await import("@playwright/test");
+    const { pathToFileURL } = await import("node:url");
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(pathToFileURL("out/library/index.html").href);
+    await page.locator("#hero button").first().click();
+    const comparison = page.locator("video#b");
+    const load = async () => {
+      await page.locator("#local").setInputFiles("out/library/motion/one-red-dot-L.mp4");
+      await page.waitForFunction(() => {
+        const video = document.querySelector<HTMLVideoElement>("video#b");
+        return video?.src.startsWith("blob:") && video.readyState >= 2;
+      });
+      assert.ok(await page.locator("#sync").isVisible());
+      return comparison.evaluate((video) => (video as HTMLVideoElement).src);
+    };
+    const released = (url: string) =>
+      page.evaluate(async (src) => {
+        try {
+          await fetch(src);
+          return false;
+        } catch {
+          return true;
+        }
+      }, url);
+    const first = await load();
+    await page.locator("#compare").selectOption({ index: 1 });
+    await page.waitForFunction(() => {
+      const video = document.querySelector<HTMLVideoElement>("video#b");
+      return video?.src.startsWith("file:") && video.readyState >= 2;
+    });
+    assert.ok(await released(first));
+    const next = await load();
+    await page.locator("#close").click();
+    await page.waitForFunction(() => !document.querySelector("video#a")?.hasAttribute("src"));
+    assert.ok(await released(next));
+    assert.deepEqual(errors, []);
+  },
+);

@@ -364,7 +364,7 @@
     const features = ["one-red-dot", "one-sentence", "surface-to-object"];
     const viewer = $("viewer"),
       a = $("a"),
-      b = $("b"),
+      b = document.querySelector("video#b"),
       scrub = $("scrub"),
       compare = $("compare");
     let current,
@@ -471,16 +471,29 @@
     function second(c) {
       b.pause();
       $("notice").textContent = "";
-      b.controls = !!c?.local;
+      b.onloadedmetadata = null;
+      if (localURL) {
+        URL.revokeObjectURL(localURL);
+        localURL = undefined;
+      }
+      const local = c instanceof File;
+      b.controls = local;
       b.muted = true;
       $("listenB").hidden = !c || c.audio === false;
       $("listenB").textContent = "Звук B";
       other = c;
       b.hidden = !c;
       offset = c ? ((c.hero ?? clip.hero) - clip.hero) / 30 : 0;
-      $("sync").hidden = !c || !c.local;
+      $("sync").hidden = !local;
       if (c) {
-        b.src = c.src;
+        if (local) {
+          localURL = URL.createObjectURL(c);
+          b.src = localURL;
+        } else {
+          if (!/^(motion|editions)\/[a-z0-9-]+-[LVS](-[a-z]+)?\.mp4$/.test(c.src))
+            throw new Error("Invalid comparison clip");
+          b.src = c.src;
+        }
         b.onloadedmetadata = () => {
           update(true);
           info();
@@ -513,7 +526,7 @@
         ),
       ];
       options.forEach((m, i) => compare.add(new Option(m.label, String(i))));
-      compare.onchange = () => second(compare.value === "" ? null : options[Number(compare.value)]);
+      compare.onchange = () => second(options[compare.selectedIndex - 1] ?? null);
       a.onloadedmetadata = () => {
         seek(c.hero);
         if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -538,13 +551,11 @@
       choose(c);
     }
     $("local").onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (localURL) URL.revokeObjectURL(localURL);
-      localURL = URL.createObjectURL(file);
+      const file = e.currentTarget.files[0];
+      if (!(file instanceof File)) return;
       compare.value = "";
-      second({ src: localURL, local: true });
-      e.target.value = "";
+      second(file);
+      e.currentTarget.value = "";
     };
     $("sync").onclick = () => {
       stop();
@@ -602,7 +613,6 @@
       a.removeAttribute("src");
       a.load();
       second(null);
-      if (localURL) URL.revokeObjectURL(localURL);
     };
     viewer.onkeydown = (e) => {
       if (
