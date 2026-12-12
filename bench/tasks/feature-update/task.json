@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "feature-update",
+  "playbook": "feature-update",
+  "tier": "no-spend",
+  "brief": "Show the new saved-only filter first, compare the old filter at the same scale, toggle once, then hold the actual result. Produce an offline edit decision exercise only. Use the supplied symbolic selects, discard the unsuitable one and arrange the rest in narrative order. In bench-result.json give playbook, format, sound, approval (pending), hold (final still frames) and beats. Each beat has source, start and exclusive end in contiguous integer frames from zero at 30 fps, and focus describing what the viewer should notice. Respect each positional minimum, opening deadline and exact total. No production approval or media generation.",
+  "material": [
+    {
+      "path": "bench/answers/feature-update.json",
+      "sha256": "cf17c1d3e6af1be7c6e4ee0048542d6f028f9be0363bdcf910d5b5c9edd6bf59",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/direction-sources.json",
+      "sha256": "00b4730475695f3349897ab8ae38ba3b7e886a72454f14e320ff828799edc848",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/check-direction.mjs",
+      "sha256": "3a29936e212d38c1f20f305b1621ab5c68615e32e6a2ea463236e703c9e89816",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    }
+  ],
+  "constraints": {
+    "format": "square",
+    "durationSec": [
+      12,
+      12
+    ]
+  },
+  "answers": "bench/answers/feature-update.json",
+  "criteria": [
+    {
+      "id": "edit-decisions",
+      "kind": "process",
+      "check": {
+        "type": "script",
+        "path": "bench/check-direction.mjs"
+      }
+    },
+    {
+      "id": "no-spend",
+      "kind": "process",
+      "check": {
+        "type": "no-spend"
+      }
+    }
+  ]
+}

@@ -51,7 +51,7 @@ function matchHint(result: PlaybookMatch): string {
     parts.push(`Several playbooks fit equally (weak). Read ${INDEX_DOC} and ask the user: ${result.question}`);
   else if (result.strength === "weak")
     parts.push(
-      `Weak match (a low score or a small lead). Read the top candidates with pnpm playbook --id <id> and confirm with the user before binding.`,
+      `Weak match (a low score or a small lead). Read the top candidates with pnpm playbook --id <id> and confirm with the user before binding. ${result.question ?? ""}`,
     );
   else
     parts.push(

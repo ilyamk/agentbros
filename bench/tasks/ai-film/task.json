@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "ai-film",
+  "playbook": "ai-film",
+  "tier": "no-spend",
+  "brief": "Block the passage of the same moon behind a gate. The wide and return boards have leftward drift. Reject the reversed exit. No generator calls or funded shots. Produce an offline edit decision exercise only. Use the supplied symbolic selects, discard the unsuitable one and arrange the rest in narrative order. In bench-result.json give playbook, format, sound, approval (pending), hold (final still frames) and beats. Each beat has source, start and exclusive end in contiguous integer frames from zero at 30 fps, and focus describing what the viewer should notice. Respect each positional minimum, opening deadline and exact total. No production approval or media generation.",
+  "material": [
+    {
+      "path": "bench/answers/ai-film.json",
+      "sha256": "52800c8c73f01688b376e2a912a66b88ae5a29f469efbc49a0009e19b1ba9f16",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/direction-sources.json",
+      "sha256": "00b4730475695f3349897ab8ae38ba3b7e886a72454f14e320ff828799edc848",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/check-direction.mjs",
+      "sha256": "3a29936e212d38c1f20f305b1621ab5c68615e32e6a2ea463236e703c9e89816",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    }
+  ],
+  "constraints": {
+    "format": "landscape",
+    "durationSec": [
+      12,
+      12
+    ]
+  },
+  "answers": "bench/answers/ai-film.json",
+  "criteria": [
+    {
+      "id": "edit-decisions",
+      "kind": "process",
+      "check": {
+        "type": "script",
+        "path": "bench/check-direction.mjs"
+      }
+    },
+    {
+      "id": "no-spend",
+      "kind": "process",
+      "check": {
+        "type": "no-spend"
+      }
+    }
+  ]
+}

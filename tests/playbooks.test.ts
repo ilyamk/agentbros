@@ -135,12 +135,12 @@ test("ready benchmark gaps warn by default and fail only strict validation", () 
   );
 });
 
-test("playbook check CLI reports benchmark warnings and strict errors in one JSON line", () => {
+test("playbook check CLI passes the complete suite and reports invalid flags in one JSON line", () => {
   const cwd = mkdtempSync(path.join(tmpdir(), "playbook-check-"));
   try {
     for (const [args, status] of [
       [["--check"], 0],
-      [["--check", "--strict-benchmarks"], 1],
+      [["--check", "--strict-benchmarks"], 0],
       [["--strict-benchmarks"], 1],
     ] as const) {
       const run = spawnSync(
@@ -166,11 +166,8 @@ test("playbook check CLI reports benchmark warnings and strict errors in one JSO
       const result = JSON.parse(run.stdout);
       assert.equal(result.ok, status === 0);
       if (status === 0)
-        assert.ok(result.metadata.warnings.some((warning: string) => warning.includes("benchmark task")));
-      else if (args.some((arg) => arg === "--check")) {
-        assert.equal(result.error, "VALIDATION");
-        assert.ok(result.details.problems.every((problem: string) => problem.includes("benchmark task")));
-      } else assert.equal(result.error, "INVALID_INPUT");
+        assert.ok(!result.metadata.warnings.some((warning: string) => warning.includes("benchmark task")));
+      else assert.equal(result.error, "INVALID_INPUT");
     }
   } finally {
     rmSync(cwd, { recursive: true, force: true });
@@ -1137,4 +1134,32 @@ test("pnpm playbook: one JSON line for list, id, match and use", () => {
   assert.match(cli(REPO, "--uses", "no-such-name-xyz").metadata.warning, /not a known/);
   assert.equal(cli(REPO, "--uses", " ").error, "INVALID_INPUT");
   assert.ok(Array.isArray(cli(REPO, "--check").metadata?.warnings ?? []));
+});
+
+test("direction briefs select their intended playbooks without turning exclusions into requests", () => {
+  const books = loadPlaybooks();
+  const report = evaluateMatching(loadMatchCorpus("tests/fixtures/playbooks/direction-corpus.json"), books);
+  assert.equal(report.top1, 1);
+  for (const text of [
+    "Сделай рекламу продукта без анимации логотипа и без заставки.",
+    "Product promo without a logo reveal",
+    "Не делай заставку, нужна реклама продукта",
+  ]) {
+    const result = matchAgainst(text, books);
+    assert.equal(result.candidates[0]?.id, "product-promo", text);
+    assert.ok(!result.candidates.some((c) => c.variant?.id === "logo-ident"));
+  }
+  for (const text of [
+    "Не нужна точная копия, нужна другая история в стиле этого референса.",
+    "Don't replicate, use the style of the reference",
+    "不要完全复刻，只要这种风格",
+  ]) {
+    assert.deepEqual(matchAgainst(text, books).modifiers, ["reference-style"], text);
+  }
+  assert.deepEqual(matchAgainst("An exact copy", books).modifiers, ["replica"]);
+  assert.equal(matchAgainst("Cut this interview into three short clips", books).candidates[0]?.id, "shorts-from-long");
+  assert.equal(
+    matchAgainst("Не делай шортсы из подкаста, просто удали паузы в записи.", books).candidates[0]?.id,
+    "footage-edit",
+  );
 });
