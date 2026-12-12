@@ -296,6 +296,7 @@
         el("screen").hidden = true;
         el("message").textContent = "";
         el("review").reset();
+        el("truth").onchange();
         videos.forEach((v) => {
           v.pause();
           v.removeAttribute("src");
@@ -321,14 +322,14 @@
           );
           if (!matches.length || keys[0] === keys[1])
             throw Error("Choose two distinct files from a pending comparison in this plan.");
-          const selected =
+          const selectedId =
             matches.length === 1
-              ? matches[0]
-              : matches.find(
-                  (p) => p.beat === prompt("Enter the beat id from " + matches.map((p) => p.beat).join(", ")),
-                );
+              ? matches[0].beat
+              : prompt("Enter the beat id from " + matches.map((p) => p.beat).join(", "));
+          const selected = matches.find((p) => p.beat === selectedId);
           if (!selected) throw Error("Select a beat from the plan.");
           const beat = plan.brief.beats.find((b) => b.id === selected.beat);
+          if (!beat) throw Error("This beat is no longer in the current plan.");
           pair = selected;
           urls = pair.digests.map((d) => URL.createObjectURL(cuts[keys.indexOf(d.sha256)]));
           await Promise.all(

@@ -74,16 +74,17 @@ function project(t: test.TestContext, id = "product-promo") {
   return { dir, run, book };
 }
 
-test("legacy bindings receive a single relevant cue and each primary route can resume a plan", (t) => {
+test("legacy film and footage bindings stay compact and each primary route can resume a plan", (t) => {
   for (const [id, platform] of [
     ["product-promo", "linkedin"],
     ["shorts-from-long", "linkedin"],
     ["content-series", "website"],
   ] as const) {
     const { dir, run, book } = project(t, id);
-    assert.deepEqual(withPlaybook(dir, [], "music").direction, { cue: book.direction!.sound });
+    if (book.route.kind !== "campaign") assert.equal(withPlaybook(dir, [], "music").direction, undefined);
     assert.ok(!existsSync(directionFile(dir)));
     run("plan", { ...brief, platform, variant: undefined });
+    assert.equal(withPlaybook(dir, [], "music").direction?.cue, book.direction!.sound);
     const state = withPlaybook(dir, [], "review").direction;
     assert.equal(state?.cue, book.direction!.viewerTest);
     assert.equal(state?.objective, brief.objective);

@@ -223,7 +223,9 @@ export function directionForStep(
           : d.opening;
   try {
     const plan = read(dir);
-    if (!plan) return { cue };
+    // Legacy film and footage chains already read the guide. Repeating it on every
+    // dispatch consumes the whole-run context budget before a project opts in.
+    if (!plan) return book.route.kind === "campaign" ? { cue } : undefined;
     if (plan.playbook !== book.id || plan.route !== route() || plan.revision !== revision(book))
       return { cue, warning: "Direction plan changed scope. Refresh before using it." };
     const states = current(plan, book, plan.route, fingerprints(dir, true));
