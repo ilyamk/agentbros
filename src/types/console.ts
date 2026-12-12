@@ -1281,6 +1281,20 @@ export const CampaignMaterialSchema = z.strictObject({
 export type CampaignMaterial = z.infer<typeof CampaignMaterialSchema>;
 
 /** `GET /api/library`: the motion library catalogue, read-only and trimmed (WP15, US21). */
+export const LibraryMotionPreviewSchema = z.strictObject({
+  format: FormatSchema,
+  width: z.number().int().positive().max(4096),
+  height: z.number().int().positive().max(4096),
+  fps: z.number().finite().positive().max(240),
+  frames: z.number().int().positive().max(60_000),
+  audio: z.boolean(),
+  poster: z.boolean(),
+  stale: z.boolean().optional(),
+  hero: Count.optional(),
+  samples: z.array(Count).max(32).optional(),
+});
+export type LibraryMotionPreview = z.infer<typeof LibraryMotionPreviewSchema>;
+
 export const LibraryItemSchema = z.strictObject({
   id: Text(128),
   category: Text(64),
@@ -1295,6 +1309,8 @@ export const LibraryItemSchema = z.strictObject({
   usage: z.string().max(4000).optional(),
   /** A preview still exists: `GET /library/preview/<id>`. */
   preview: z.boolean(),
+  /** Locally rendered motion previews. Each uses the matching catalogue format. */
+  motion: z.array(LibraryMotionPreviewSchema).max(3).optional(),
 });
 export type LibraryItem = z.infer<typeof LibraryItemSchema>;
 export const LibraryResponseSchema = z.strictObject({

@@ -5,7 +5,7 @@
  */
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, symlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { LibraryResponseSchema } from "../src/types/console";
 import { consoleCookieName, mediaReadValue } from "../src/lib/console/http/auth";
@@ -17,6 +17,7 @@ const REPO = path.resolve(import.meta.dirname, "..");
 let root: string;
 let server: ConsoleServer;
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
+const MP4 = Buffer.from([0, 0, 0, 20, 102, 116, 121, 112, 105, 115, 111, 109]);
 
 function catalogue() {
   return {
@@ -102,6 +103,79 @@ test("GET /api/library needs the session and returns the trimmed catalogue", asy
   assert.equal(body.items[0]!.id, "type-hero");
   assert.doesNotMatch(res.text, /propsSchema|defaultProps|sk-library-secret/);
   assert.equal((await raw(server.port, { path: "/api/library?x=1", headers: auth() })).status, 400);
+});
+
+test("motion variants appear after an atomic publish and use the media session and byte ranges", async () => {
+  const directory = path.join(root, "out/library/motion");
+  const manifest = {
+    version: 1,
+    id: "type-hero",
+    format: "vertical",
+    composition: "Lib-type-hero-V",
+    width: 360,
+    height: 640,
+    frames: 30,
+    fps: 30,
+    audio: true,
+    hero: 12,
+    samples: [0, 12, 29],
+    asset: "../../.env",
+  };
+  const storage = (name: string) => path.join(directory, name);
+  const read = () => raw(server.port, { path: "/api/library", headers: auth() });
+  assert.equal((await read()).json().items[0].motion, undefined);
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(storage("type-hero-V.mp4"), MP4);
+  writeFileSync(storage("type-hero-V.jpg"), JPEG);
+  writeFileSync(storage("type-hero-V.failed.json"), "{}");
+  writeFileSync(storage("pending.json"), JSON.stringify(manifest));
+  renameSync(storage("pending.json"), storage("type-hero-V.json"));
+  writeFileSync(storage("type-hero-S.mp4"), MP4);
+  writeFileSync(
+    storage("type-hero-S.json"),
+    JSON.stringify({ ...manifest, format: "square", composition: "Lib-type-hero-S" }),
+  );
+  writeFileSync(storage("type-hero-L.mp4"), MP4);
+  writeFileSync(
+    storage("type-hero-L.json"),
+    JSON.stringify({ ...manifest, format: "landscape", id: "other", composition: "Lib-type-hero-L" }),
+  );
+  const body = LibraryResponseSchema.parse((await read()).json());
+  assert.deepEqual(body.items[0]!.motion, [
+    {
+      format: "vertical",
+      width: 360,
+      height: 640,
+      fps: 30,
+      frames: 30,
+      audio: true,
+      poster: true,
+      stale: true,
+      hero: 12,
+      samples: [0, 12, 29],
+    },
+  ]);
+  const cookie = `${consoleCookieName(server.token)}=${mediaReadValue(server.token)}`;
+  const clip = "/library/motion/type-hero/vertical/clip";
+  const poster = "/library/motion/type-hero/vertical/poster";
+  assert.equal((await raw(server.port, { path: clip })).status, 403);
+  assert.equal(
+    (await raw(server.port, { path: clip, headers: { Cookie: cookie, "Sec-Fetch-Site": "same-site" } })).status,
+    403,
+  );
+  const actual = await raw(server.port, { path: clip, headers: { Cookie: cookie, Range: "bytes=4-7" } });
+  assert.equal(actual.status, 206);
+  assert.equal(actual.headers["content-type"], "video/mp4");
+  assert.deepEqual(actual.body, MP4.subarray(4, 8));
+  assert.deepEqual((await raw(server.port, { path: poster, headers: auth() })).body, JPEG);
+  for (const target of [
+    "/library/motion/type-hero/square/clip",
+    "/library/motion/type-hero/landscape/clip",
+    "/library/motion/not-in-catalogue/vertical/clip",
+    "/library/motion/type-hero/vertical/..%2F.env",
+  ]) {
+    assert.ok([400, 404].includes((await raw(server.port, { path: target, headers: auth() })).status), target);
+  }
 });
 
 test("previews: by block id only, with the cookie, confined, no symlink", async () => {

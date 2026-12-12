@@ -1,12 +1,12 @@
 /** WP15 library page (RFC 0004 US21): catalogue from the client, search, category filter, previews and credits. */
-import { describe, expect, it } from "vitest";
-import { screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { LibraryResponse } from "@contract";
 import { FixtureApiClient } from "@/api/fixture";
 import { dictionaries } from "@/i18n";
 import { fixtureLibrary } from "@/lib/fixtures";
-import { fixtureStore, renderWith } from "@/test/utils";
+import { chooseOption, fixtureStore, renderWith } from "@/test/utils";
 import { filterLibrary, LibraryPage, previewUrl } from "./index";
 
 const d = dictionaries.en.library;
@@ -58,5 +58,62 @@ describe("library", () => {
     renderWith(<LibraryPage />, { store: fixtureStore(failing) });
     await userEvent.setup().click(await screen.findByRole("button", { name: d.retry }));
     await screen.findByText(fixtureLibrary.items[0]!.title);
+  });
+
+  it("opens a muted preview only on request and can step, switch format or show the strip", async () => {
+    const hero = fixtureLibrary.items[0]!;
+    const client = new FixtureApiClient();
+    Object.defineProperty(client, "library", {
+      value: async (): Promise<LibraryResponse> => ({
+        ...fixtureLibrary,
+        items: [
+          {
+            ...hero,
+            formats: ["vertical", "landscape"],
+            motion: [
+              {
+                format: "vertical",
+                width: 360,
+                height: 640,
+                fps: 30,
+                frames: 45,
+                audio: true,
+                poster: true,
+                stale: true,
+                hero: 12,
+                samples: [0, 12, 44],
+              },
+            ],
+          },
+        ],
+      }),
+    });
+    const user = userEvent.setup();
+    renderWith(<LibraryPage />, { store: fixtureStore(client) });
+    const inspect = await screen.findByRole("button", { name: d.openPreview });
+    expect(document.querySelector("video")).toBeNull();
+    expect(document.querySelector("[data-block] img")?.getAttribute("src")).toBe(
+      `/library/motion/${hero.id}/vertical/poster`,
+    );
+    await user.click(inspect);
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByText(d.motionStale)).toBeTruthy();
+    const video = document.querySelector("video")!;
+    expect(video.getAttribute("src")).toBe(`/library/motion/${hero.id}/vertical/clip`);
+    expect(video.muted).toBe(true);
+    const pause = vi.fn();
+    Object.defineProperty(video, "pause", { value: pause });
+    fireEvent.loadedMetadata(video);
+    await user.click(dialog.getByRole("button", { name: d.heroFrame }));
+    expect(video.currentTime).toBeCloseTo(12 / 30, 2);
+    await user.click(dialog.getByRole("button", { name: d.frameNext }));
+    expect(video.currentTime).toBeCloseTo(13 / 30, 2);
+    expect(pause).toHaveBeenCalledTimes(2);
+    await user.click(dialog.getByRole("button", { name: d.unmute }));
+    expect(video.muted).toBe(false);
+    chooseOption(dialog.getByRole("combobox", { name: d.previewFormat }), "landscape");
+    expect(dialog.getByText(d.motionUnavailable)).toBeTruthy();
+    expect(dialog.getByRole("img", { name: d.frameStrip }).getAttribute("src")).toBe(previewUrl(hero.id));
+    expect(document.querySelector("video")).toBeNull();
   });
 });
