@@ -82,6 +82,13 @@ for (const harness of ["codex", "claude"] as const) {
     });
     assert.ok(JSON.stringify(replay).includes(link()));
     assert.ok(JSON.stringify(await shell(otherProject, "d")).includes(link(otherProject, "d")));
+    const direct = (project: string, alias: string) =>
+      post(JSON.stringify(result(project, link(project))), "mcp__agentbros__avc_campaign_" + alias, {
+        project,
+        ...(alias === "production" ? { action: "init" } : {}),
+      });
+    assert.ok(JSON.stringify(await direct(PROJECT, "production")).includes(link()));
+    assert.ok(JSON.stringify(await direct(otherProject, "next")).includes(link(otherProject)));
   });
 }
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 
-Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Flag partial reads. Campaign init and next return dashboard links.
+Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Flag partial reads. Campaign init and next hand off via shell and MCP.
 
 Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.
 

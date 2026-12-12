@@ -12,7 +12,8 @@ const ALIASES = new Set([
   "campaign:production",
   "campaign:next",
 ]);
-const MCP_TOOLS = /^(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|call)$/;
+const MCP_TOOLS =
+  /^(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|campaign_production|campaign_next|call)$/;
 const MCP_COMMANDS = new Set([
   "next",
   "film_init",
