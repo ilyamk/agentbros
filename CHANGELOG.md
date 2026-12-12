@@ -2,9 +2,15 @@
 
 ## 0.5.0
 
+### Breaking changes
+
+- Keep studio costs, media and review requests visible across projects, separate reservations from spend and refresh the console layout.
+
+  Migration: Rebuild the console with `pnpm console:build`, restart the server and reload open tabs together. Update standalone strict clients to accept the new optional fields, `step.planned` and job identifiers up to 200 characters. Existing projects and financial records need no migration.
+
 ### Motion library
 
-- Add 18 motion library blocks, editable timeline transitions and seven recipe pairs, with a local gallery and verified previews for all 534 formats.
+- Add 18 motion library blocks, editable timeline transitions and seven recipe pairs, with a local gallery and verified previews for all 534 formats. ([#118](https://github.com/ilyamk/agentbros/pull/118))
 
 ### Providers and pricing
 

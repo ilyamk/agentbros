@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
@@ -125,6 +125,8 @@ Shot-level 3D techniques are discoverable through the motion library catalogue. 
 **Studio console.** Beside this loop, every CLI run appends to the project's journal (`pipeline/events.jsonl`) and the next-step answers start the console (`src/lib/console/`), which projects the project's files into a read model and applies the user's decisions by spawning the same CLIs with the user's words (`AGENTBROS_CHANNEL=console`, signed grant). A paused project refuses every non-control CLI with `PAUSED` ([console](console.md)).
 
 Paid generation inside any step goes `providers/` → `jobs/` (durable, resumable by operation ID) → `budget/` admission, with prices from `pricing.ts` and the model registry ([paid execution](paid-execution.md)).
+
+The console reads bounded project views and smaller home summaries from the same projector. `src/lib/console/view/catalogue.ts` reads full lists on demand for search and pagination. The journal can add descriptive work to a route. Only the existing decision and job paths may change its approvals or money.
 
 ## Single sources of truth
 

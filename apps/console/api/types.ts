@@ -15,6 +15,7 @@ import type {
   LibraryResponse,
   ProjectView,
   ProjectsResponse,
+  StudioPage,
   StudioOpenRequest,
   StudioOpenResponse,
   StudioStatusResponse,
@@ -59,6 +60,13 @@ export interface ApiClient {
    * retrying transient failures.
    */
   start(options?: StartOptions): Promise<void>;
+  catalogue?(
+    scope: "attention" | "materials" | "operations",
+    project?: string,
+    q?: string,
+    cursor?: string,
+    signal?: AbortSignal,
+  ): Promise<StudioPage>;
   projects(signal?: AbortSignal): Promise<ProjectsResponse>;
   renameProject?(project: string, title: string): Promise<{ ok: true }>;
   removeProject?(project: string, confirm: string): Promise<{ ok: true }>;

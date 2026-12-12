@@ -180,6 +180,7 @@ function providerIn(provenance: string): string | undefined {
 
 export type QuoteContext = {
   ceilingUsd?: number;
+  availableUsd?: number;
   reservedUsd: number;
   spentUsd: number;
   maxAdmissibleUsd: number | null;
@@ -192,7 +193,12 @@ function finishQuote(
 ): Quote {
   const budgetAfterUsd =
     money.ceilingUsd !== undefined && base.amountUsd !== null
-      ? Math.max(0, Math.round((money.ceilingUsd - money.reservedUsd - money.spentUsd - base.amountUsd) * 1e6) / 1e6)
+      ? Math.max(
+          0,
+          Math.round(
+            ((money.availableUsd ?? money.ceilingUsd - money.reservedUsd - money.spentUsd) - base.amountUsd) * 1e6,
+          ) / 1e6,
+        )
       : null;
   const quote = {
     amountUsd: base.amountUsd,

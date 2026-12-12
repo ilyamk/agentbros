@@ -3,9 +3,26 @@ import { readCursor, writeCursor } from "./cursor.mjs";
 import { CONSOLE_ID, existingProject, isObject, projectInCommand, sha256 } from "./runtime.mjs";
 import { commandOf, splitShell } from "./shell.mjs";
 
-const ALIASES = new Set(["next", "film:init", "film:next", "footage:next", "project:new"]);
-const MCP_TOOLS = /^(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|call)$/;
-const MCP_COMMANDS = new Set(["next", "film_init", "film_next", "footage_next", "project_create"]);
+const ALIASES = new Set([
+  "next",
+  "film:init",
+  "film:next",
+  "footage:next",
+  "project:new",
+  "campaign:production",
+  "campaign:next",
+]);
+const MCP_TOOLS =
+  /^(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|campaign_production|campaign_next|call)$/;
+const MCP_COMMANDS = new Set([
+  "next",
+  "film_init",
+  "film_next",
+  "footage_next",
+  "project_create",
+  "campaign_production",
+  "campaign_next",
+]);
 
 export function consolePresentationEnabled(env) {
   return (

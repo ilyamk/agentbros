@@ -77,7 +77,7 @@ test.describe("real server", () => {
 
   async function openCanvas(page: Page, project: string) {
     await page.goto(`${origin}/?lang=en#token=${token}&project=${project}`);
-    await expect(page.locator('nav a[aria-current="page"]', { hasText: /^Canvas$/ })).toBeVisible({
+    await expect(page.locator('nav a[aria-current="page"]', { hasText: /^Overview$/ })).toBeVisible({
       timeout: 15_000,
     });
   }
@@ -128,7 +128,7 @@ test.describe("real server", () => {
     // The console's own tab keeps its session and its next API call succeeds.
     expect(await page.evaluate((key) => sessionStorage.getItem(key), TOKEN_KEY)).toBe(token);
     await page.reload();
-    await expect(page.locator('nav a[aria-current="page"]', { hasText: /^Canvas$/ })).toBeVisible({
+    await expect(page.locator('nav a[aria-current="page"]', { hasText: /^Overview$/ })).toBeVisible({
       timeout: 15_000,
     });
     await expect(page.getByText("did not accept this link")).toHaveCount(0);
@@ -227,6 +227,10 @@ test.describe("fixture mode", () => {
         await page.evaluate(() => (location.hash = "#/projects/promo-acme/timeline"));
         const banner = page.getByRole("region", { name: "The agent is paused while you edit" });
         await expect(banner).toBeVisible();
+        // Pause and Resume invert foreground and background. Cross-fading them briefly erases the label.
+        const resume = page.locator('[data-control="running"]');
+        await expect(resume).toBeVisible();
+        expect(await resume.evaluate((button) => getComputedStyle(button).transitionProperty)).not.toMatch(/all|color/);
         expect(await page.evaluate(() => document.documentElement.scrollWidth), "no horizontal page scroll").toBe(
           width,
         );

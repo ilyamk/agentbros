@@ -8,7 +8,12 @@ import { FolderX, Terminal } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { useConsole, useConsoleStore } from "@/store/context";
 import { commandLine, formatDuration } from "@/lib/format";
-import { projectHref, type ProjectPageName } from "@/lib/router";
+import { AgentsPanel } from "@/panels/generic/agents";
+import { ActivityPanel } from "@/panels/generic/activity";
+import { MoneyPanel } from "@/panels/generic/money";
+import { MediaSlot } from "@/media";
+import { Catalogue } from "./catalogue";
+import { useRoute, projectHref, type ProjectPageName } from "@/lib/router";
 import { cn } from "@/lib/utils";
 import { DecisionCard } from "@/components/decision-card";
 import { EmptyState } from "@/components/empty-state";
@@ -45,6 +50,8 @@ export function ProjectPage({
   const store = useConsoleStore();
   const resource = useConsole((s) => s.views[project]);
   const loaded = !!resource?.data;
+  const disconnected = useConsole((s) => s.stream === "offline" || s.stream === "closed");
+  const stale = disconnected || resource?.status === "error";
   const [revision, setRevision] = useState<number | null>();
 
   useEffect(() => {
@@ -53,9 +60,8 @@ export function ProjectPage({
 
   useEffect(() => {
     if (!loaded || !decision || page !== "canvas") return;
-    // The id changes when a bound file changes: then the first waiting card stands in for it.
     const cards = [...document.querySelectorAll<HTMLElement>('[data-card="decision"]')];
-    const card = cards.find((element) => element.dataset.decision === decision) ?? cards[0];
+    const card = cards.find((element) => element.dataset.decision === decision);
     card?.scrollIntoView?.({ block: "center" });
     card?.focus({ preventScroll: true });
   }, [loaded, decision, page]);
@@ -97,8 +103,40 @@ export function ProjectPage({
       <ProjectHeader view={view} page={page} />
       {snapshot ? <SnapshotBanner project={view.project.title ?? view.project.id} takenAt={snapshot.takenAt} /> : null}
       <main id="main" tabIndex={-1} className="outline-none flex min-w-0 flex-col gap-5 p-4 lg:p-6">
+        {stale ? (
+          <div
+            role="alert"
+            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-status-waiting p-3 text-sm"
+          >
+            {d.studio.stale}
+            <Button variant="outline" onClick={() => void store.loadView(project)}>
+              {d.app.retry}
+            </Button>
+          </div>
+        ) : null}
+        {page === "canvas" && decision && !view.waiting.some((d) => d.id === decision) ? (
+          (view.waitingTotal ?? 0) > view.waiting.length ? (
+            <Catalogue scope="attention" target={decision} project={project} revision={view.revision} />
+          ) : (
+            <p role="status" className="text-status-waiting">
+              {d.studio.expired}
+            </p>
+          )
+        ) : null}
         {snapshot ? (
           <Canvas view={view} />
+        ) : page === "team" ? (
+          <>
+            <AgentsPanel view={view} />
+            <ActivityPanel view={view} />
+          </>
+        ) : page === "budget" ? (
+          <>
+            <MoneyPanel view={view} />
+            {(view.money.totalJobs ?? 0) > view.money.jobs.length ? (
+              <Catalogue scope="operations" project={project} revision={view.revision} />
+            ) : null}
+          </>
         ) : page === "history" ? (
           <section aria-label={d.history.title} className="flex flex-col gap-3">
             <h2 className="text-lg font-semibold">{d.history.title}</h2>
@@ -127,29 +165,77 @@ export function Canvas({ view }: { view: ProjectView }) {
   const { d, f, p, locale } = useI18n();
   const registryVersion = usePanelRegistry();
   const current = view.current?.step;
-  const [selected, setSelected] = useState<string | undefined>(current);
+  const route = useRoute();
+  const target = route.name === "project" ? route.step : undefined;
+  const [manual, setSelected] = useState<string>();
+  const selected = manual ?? target;
+  useEffect(() => {
+    setSelected(undefined);
+    if (target) document.getElementById("studio-step")?.scrollIntoView?.({ block: "center" });
+  }, [target]);
   const selectedStep = view.steps.find((step) => step.id === (selected ?? current));
+  const stale = useConsole((s) => s.views[view.project.id]?.status === "error");
   const panels = useMemo(() => panelsFor(view), [view, registryVersion]);
+  const preview = view.media.latestRender ?? view.media.animatic;
+  const context =
+    preview && view.waiting.length === 1 && !view.waiting[0]?.media?.length && view.waiting[0]?.kind === "quote"
+      ? preview
+      : undefined;
   const done = view.steps.filter((step) => step.status === "done" || step.status === "skipped");
 
   return (
     <>
+      {view.manualReview ? (
+        <div id="waiting-heading" tabIndex={-1} className="rounded-xl border border-status-waiting/50 bg-card p-4">
+          <strong className="text-status-waiting">{d.studio.manual}</strong>
+          <p className="mt-2 text-sm">{view.current?.next.why}</p>
+          <code className="mt-2 block break-all text-sm">{view.current?.next.argv.join(" ")}</code>
+        </div>
+      ) : null}
       {view.waiting.length ? (
-        <section aria-labelledby="waiting-heading" className="flex flex-col gap-3">
+        <section aria-labelledby="decisions-heading" className="flex flex-col gap-3">
           <h2
-            id="waiting-heading"
+            id="decisions-heading"
             className="flex items-center gap-2 text-sm font-semibold tracking-wide text-status-waiting uppercase"
           >
             <span className="text-foreground">
-              {d.canvas.waiting} ({view.waiting.length})
+              {d.canvas.waiting} ({view.waitingTotal ?? view.waiting.length})
             </span>
           </h2>
+          {!snapshotMode() && (view.waitingTotal ?? 0) > view.waiting.length ? (
+            <a className="text-link" href="#/attention">
+              {d.studio.all}
+            </a>
+          ) : null}
           {/* A static snapshot shows the cards without their actions (WP15, D18). */}
-          <fieldset disabled={!!snapshotMode()} className="m-0 grid min-w-0 gap-3 border-0 p-0 xl:grid-cols-2">
-            {view.waiting.map((decision) => (
-              <DecisionCard key={decision.id} decision={decision} />
-            ))}
-          </fieldset>
+          <div
+            className={
+              context ? "grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(24rem,1fr)]" : "min-w-0"
+            }
+          >
+            {context ? (
+              <div className="min-w-0 overflow-hidden rounded-xl border bg-card p-4">
+                <h3 className="mb-3 font-semibold">{d.studio.preview}</h3>
+                <MediaSlot
+                  project={view.project.id}
+                  media={context}
+                  variant="thumb"
+                  className="[&>button]:max-h-[55vh]"
+                />
+                <a
+                  href={projectHref(view.project.id, "media")}
+                  className="mt-3 inline-block text-sm font-medium text-link"
+                >
+                  {d.studio.materials} →
+                </a>
+              </div>
+            ) : null}
+            <fieldset disabled={!!snapshotMode() || stale} className="m-0 grid min-w-0 gap-3 border-0 p-0">
+              {view.waiting.map((decision) => (
+                <DecisionCard key={decision.id} decision={decision} className="studio-review" />
+              ))}
+            </fieldset>
+          </div>
         </section>
       ) : null}
 
@@ -159,6 +245,11 @@ export function Canvas({ view }: { view: ProjectView }) {
             {d.canvas.steps}
           </h2>
           <StepRail view={view} selected={selected ?? current} onSelect={setSelected} label={d.canvas.steps} />
+          {selected && selected !== current && current ? (
+            <a className="text-sm text-link" href={projectHref(view.project.id)} onClick={() => setSelected(undefined)}>
+              {d.studio.follow}
+            </a>
+          ) : null}
           {selectedStep ? <StepDetails step={selectedStep} view={view} /> : null}
         </section>
       ) : null}
@@ -206,6 +297,7 @@ function StepDetails({ step, view }: { step: StepRow; view: ProjectView }) {
   const isCurrent = step.id === view.current?.step;
   return (
     <div
+      id="studio-step"
       aria-label={d.canvas.stepDetails}
       role="region"
       className="flex flex-col gap-2 rounded-xl border bg-card p-4 text-sm"

@@ -52,10 +52,19 @@ export const JOB_TONE: Record<JobSummary["state"], Tone> = {
  */
 export function spendText(
   { d, f, locale }: Pick<I18n, "d" | "f" | "locale">,
-  money: { spentUsd: number; reservedUsd?: number; ceilingUsd?: number },
+  money: { spentUsd: number; settledUsd?: number; reservedUsd?: number; ceilingUsd?: number },
 ): string {
   const spent = formatUsd(money.spentUsd, locale);
   const ceiling = money.ceilingUsd !== undefined ? formatUsd(money.ceilingUsd, locale) : undefined;
+  if (ceiling !== undefined && money.settledUsd !== undefined && money.settledUsd !== money.spentUsd) {
+    const committed = formatUsd(money.settledUsd + (money.reservedUsd ?? 0), locale);
+    return f(d.topbar.confirmedCommitted, {
+      spent,
+      committed,
+      ceiling,
+      reserved: formatUsd(money.reservedUsd ?? 0, locale),
+    });
+  }
   if (money.reservedUsd && money.reservedUsd > 0) {
     const reserved = formatUsd(money.reservedUsd, locale);
     return ceiling !== undefined
@@ -121,7 +130,7 @@ function useColumns(d: Dictionary, f: I18n["f"], locale: string) {
   );
 }
 
-function JobsTable({ jobs }: { jobs: JobSummary[] }) {
+export function JobsTable({ jobs }: { jobs: JobSummary[] }) {
   const { d, f, locale } = useI18n();
   const columns = useColumns(d, f, locale);
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -238,7 +247,8 @@ export function MoneyPanel({ view }: PanelProps) {
   const money = view.money;
   const ceiling = ceilingOf(view);
   const usd = (value: number) => formatUsd(value, locale);
-  const over = ceiling !== undefined && money.spentUsd + money.reservedUsd > ceiling;
+  const committed = (money.settledUsd ?? money.spentUsd) + money.reservedUsd;
+  const over = ceiling !== undefined && committed > ceiling;
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-3">
@@ -261,7 +271,7 @@ export function MoneyPanel({ view }: PanelProps) {
           tone={over ? "blocked" : undefined}
           context={
             ceiling !== undefined
-              ? f(d.money.ceilingContext, { amount: usd(Math.max(0, ceiling - money.spentUsd - money.reservedUsd)) })
+              ? f(d.money.ceilingContext, { amount: usd(Math.max(0, ceiling - committed)) })
               : d.money.noCeilingContext
           }
         />
@@ -273,6 +283,35 @@ export function MoneyPanel({ view }: PanelProps) {
           context={d.money.unknownPricedContext}
         />
       </div>
+      {money.incomplete ? (
+        <p role="status" className="text-status-waiting">
+          {d.studio.partial}
+        </p>
+      ) : null}
+      <dl className="grid grid-cols-2 gap-3 rounded-xl border bg-card p-4 text-sm lg:grid-cols-4">
+        {(
+          [
+            [d.studio.estimates, money.estimatedUsd],
+            [d.studio.receipts, money.awaitingReceiptUsd],
+            [d.studio.inFlight, money.inFlightUsd],
+            [d.studio.limit, money.maxAdmissibleUsd],
+          ] as const
+        ).map(([label, value]) =>
+          value != null ? (
+            <div key={label}>
+              <dt className="text-muted-foreground">{label}</dt>
+              <dd className="text-lg font-semibold tabular-nums">{usd(value)}</dd>
+            </div>
+          ) : null,
+        )}
+      </dl>
+      <details className="rounded-lg border p-3 text-sm">
+        <summary className="cursor-pointer text-link">{d.studio.reconcile}</summary>
+        <pre className="mt-2 whitespace-pre-wrap break-all">
+          pnpm budget --project {view.project.id}
+          {"\n"}pnpm cost:report --project {view.project.id} --json-only
+        </pre>
+      </details>
       <UsageMeter
         label={d.money.budget}
         limit={ceiling}
@@ -281,7 +320,15 @@ export function MoneyPanel({ view }: PanelProps) {
         overLabel={d.money.over}
         nearLabel={d.money.near}
         segments={[
-          { id: "spent", label: d.money.spent, value: money.spentUsd, color: "var(--chart-1)" },
+          {
+            id: "spent",
+            label:
+              money.settledUsd !== undefined && money.settledUsd !== money.spentUsd
+                ? d.money.settledJobs
+                : d.money.spent,
+            value: money.settledUsd ?? money.spentUsd,
+            color: "var(--chart-1)",
+          },
           { id: "reserved", label: d.money.reserved, value: money.reservedUsd, color: "var(--chart-3)" },
         ]}
       />

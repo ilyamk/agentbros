@@ -317,6 +317,9 @@ describe("film views", () => {
       "the hook run took the dispatch's place",
     );
     assert.equal(v.agents.active?.id, "session-1");
+    const quiet = view(f, t0 + 16 * 60000).agents;
+    assert.equal(quiet.active, undefined);
+    assert.equal(quiet.today.find((run) => run.id === "session-1")?.quiet, true);
   });
 
   test("a dispatch without hooks is a running run until its step closes", () => {
