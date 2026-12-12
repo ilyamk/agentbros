@@ -15,6 +15,20 @@ The [production plan](motion-library-plan.md) starts at `89462e4`. The live regi
 | P2 · picture and evidence | Procedural instrument, Cycles plate, focus and grade comparisons, stable data identities and seven editable short and long recipe pairs | [Optics](../src/motion/library/three/SurfaceToObject.tsx), [ranked evidence](../src/motion/library/data/RankedEvidence.tsx), [recipes](../src/lib/templates/editorial.ts) |
 | P3 · experiments | Eight continuity studies alongside six previous experimental 3D tools. Keep the studies out of automatic transition selection | [Study definitions](../src/motion/library/transitions/continuity-studies-plan.ts) |
 
+## Editing in Studio
+
+Studio's Transition form edits the outgoing picture cut. Choose cut, cross-fade
+or a presentation. The presentation duration is expressed on a 30 fps
+reference clock and converted to the exact timeline clock. Its visual peak
+lands on the cut frame. The effect uses held boundary pictures without adding
+time or moving audio and captions. Prepare checks the adjacent clips and the
+effect's values. Apply commits the validated edit against the current revision.
+Undo restores the prior transition. Reel FX preserves Studio-authored
+presentations and places sound only for its own transitions. Its plan controls
+automatic, named and silent accents.
+
+One Red Dot compares carry, straight and matched cuts with the same artwork. `optical-camera` times its path, lens and focus independently. `SharedCarry.track` accepts a normalised `carryMotion` track with subject identity and source-frame anchors. The continuity study cards are research examples with source requirements.
+
 ## Review the same moment
 
 Select a study in `out/library/index.html`. Step with the arrow keys or jump to the selected pose. Compare the first version muted, then listen to each side separately. Record a frame and a reason before changing the preferred cut. The clean picture contains no review graphics.

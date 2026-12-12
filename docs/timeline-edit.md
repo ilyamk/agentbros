@@ -22,15 +22,8 @@ Caption intervals use **source frames** and compile to output frames after
 trimming and playback-rate conversion. A source word crossing a split is clipped
 into the two owned output intervals.
 
-Studio's Transition form edits the outgoing picture cut. Choose cut, cross-fade
-or a presentation. The presentation duration is expressed on a 30 fps
-reference clock and converted to the exact timeline clock. Its visual peak
-lands on the cut frame. The effect uses held boundary pictures without adding
-time or moving audio and captions. Prepare checks the adjacent clips and the
-effect's values. Apply commits the validated edit against the current revision.
-Undo restores the prior transition. Reel FX preserves Studio-authored
-presentations and places sound only for its own transitions. Its plan controls
-automatic, named and silent accents.
+Studio aligns the visual peak with the cut, leaving audio and captions in place.
+See [transition timing and ownership](motion-library-release.md#editing-in-studio).
 
 `compileTimelineIR()` returns a deeply frozen snapshot with exact rational
 intervals and `durationInFrames` rounded up only for the final render boundary.
