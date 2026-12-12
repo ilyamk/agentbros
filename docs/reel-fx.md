@@ -1,10 +1,12 @@
 # Reel FX
 
-Last updated: 2026-12-05
+Last updated: 2026-12-13
 
 Reel FX is the editing layer that puts Reels, Shorts and TikTok effects on an edited video: camera punches, words behind the speaker, cards beside the face, checklists ticking on spoken items, stamps, transitions at cuts, and their sound. Every effect is anchored to a transcript word, not a second, so a recut never silently moves it. The `reel-editor` agent writes the plan ([reel-editing skill](../.agents/skills/reel-editing/SKILL.md)); the user approves its hash and listens.
 
-Status: the chain runs end to end by commands (`subject:track`, `fx:plan`, `fx:check`, `fx:stills`, `fx:apply`, `fx:excerpt`, `fx:showcase`) with 68 blocks in eight families, five cut transitions and their sound. Marked _planned_ below: the `footage:next` goal `fx`, captions moving below a card, the two Instagram replicas and the playbooks.
+Status: the chain runs end to end by commands (`subject:track`, `fx:plan`, `fx:check`, `fx:stills`, `fx:apply`, `fx:excerpt`, `fx:showcase`) with 72 blocks in eight families, nine cut transitions and their sound. Marked _planned_ below: the `footage:next` goal `fx`, captions moving below a card, the two Instagram replicas and the playbooks.
+
+[Interview storyboard and edit settings](reels-interview.md) · [See all 82 edits](../README.md#shorts-editing)
 
 ## Families
 
@@ -19,7 +21,7 @@ Every block names its family, the beats it serves and its intensity range (`libr
 | reframe       | `re-split-headline`, `re-card-drop`, `re-broll-split`, `re-reel-frame`, `re-place-in-grid`, `re-cover-star`, `re-halftone-paper` (each but the card drop with its drawing half)                                       |
 | ui            | `ui-ios-toggles`, `ui-imessage`, `ui-ios-widgets` (dated iOS replicas), `ui-check-pills`, `ui-tier-list`; `ui-ig-comment` and `ui-follow-tap` _planned_ (they need signed-in Instagram screenshots)                   |
 | data          | `ui-check-list`, `data-glass-graph`, `data-select-resize`, `data-countdown-flip`, `data-wave-trim`, `data-stat-odometer`                                                                                              |
-| accents       | `hook-text`, `stamp`, `type-lower-third`, `end-card-loop`, `acc-tape-label`, `acc-scribble`, `acc-pause-point` (+ arrow), `acc-uninstall` (+ slices), `acc-logo-link`, `acc-sticker-pop`                              |
+| accents       | `acc-focus-lock`, `acc-tear-ticket`, `acc-marker-pass`, `hook-text`, `stamp`, `type-lower-third`, `end-card-loop`, `acc-tape-label`, `acc-scribble`, `acc-pause-point` (+ arrow), `acc-uninstall` (+ slices), `acc-logo-link`, `acc-sticker-pop`                              |
 
 ## Flow
 

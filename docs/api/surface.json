@@ -1,6 +1,116 @@
 {
   "blocks": [
     {
+      "id": "acc-focus-lock",
+      "props": [
+        "accent",
+        "anchorX",
+        "anchorY",
+        "exitFrames",
+        "ground",
+        "holdFrames",
+        "inFrames",
+        "ink",
+        "kicker",
+        "offsetX",
+        "offsetY",
+        "paper",
+        "text"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "default": "#D8FF54",
+            "type": "string"
+          },
+          "anchorX": {
+            "default": 540,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "anchorY": {
+            "default": 1020,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "exitFrames": {
+            "default": 9,
+            "maximum": 30,
+            "minimum": 4,
+            "type": "integer"
+          },
+          "ground": {
+            "default": "#101937",
+            "type": "string"
+          },
+          "holdFrames": {
+            "default": 43,
+            "maximum": 450,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "inFrames": {
+            "default": 18,
+            "maximum": 45,
+            "minimum": 8,
+            "type": "integer"
+          },
+          "ink": {
+            "default": "#10151F",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "FIELD NOTES   /   01",
+            "maxLength": 26,
+            "minLength": 1,
+            "type": "string"
+          },
+          "offsetX": {
+            "default": 0,
+            "maximum": 1080,
+            "minimum": -1080,
+            "type": "number"
+          },
+          "offsetY": {
+            "default": 276,
+            "maximum": 1920,
+            "minimum": -1920,
+            "type": "number"
+          },
+          "paper": {
+            "default": "#FAF5EA",
+            "type": "string"
+          },
+          "text": {
+            "default": "REPLAY",
+            "maxLength": 24,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "kicker",
+          "accent",
+          "paper",
+          "ink",
+          "anchorX",
+          "anchorY",
+          "offsetX",
+          "offsetY",
+          "inFrames",
+          "holdFrames",
+          "exitFrames",
+          "ground"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "acc-logo-link",
       "props": [
         "anchorX",
@@ -128,6 +238,116 @@
           "ink",
           "widthShare",
           "side",
+          "anchorX",
+          "anchorY",
+          "offsetX",
+          "offsetY",
+          "inFrames",
+          "holdFrames",
+          "exitFrames",
+          "ground"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "acc-marker-pass",
+      "props": [
+        "accent",
+        "anchorX",
+        "anchorY",
+        "exitFrames",
+        "ground",
+        "holdFrames",
+        "inFrames",
+        "ink",
+        "kicker",
+        "offsetX",
+        "offsetY",
+        "paper",
+        "text"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "default": "#D8FF54",
+            "type": "string"
+          },
+          "anchorX": {
+            "default": 540,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "anchorY": {
+            "default": 1020,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "exitFrames": {
+            "default": 9,
+            "maximum": 30,
+            "minimum": 4,
+            "type": "integer"
+          },
+          "ground": {
+            "default": "#101937",
+            "type": "string"
+          },
+          "holdFrames": {
+            "default": 43,
+            "maximum": 450,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "inFrames": {
+            "default": 18,
+            "maximum": 45,
+            "minimum": 8,
+            "type": "integer"
+          },
+          "ink": {
+            "default": "#10151F",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "FIELD NOTES   /   01",
+            "maxLength": 26,
+            "minLength": 1,
+            "type": "string"
+          },
+          "offsetX": {
+            "default": 0,
+            "maximum": 1080,
+            "minimum": -1080,
+            "type": "number"
+          },
+          "offsetY": {
+            "default": 276,
+            "maximum": 1920,
+            "minimum": -1920,
+            "type": "number"
+          },
+          "paper": {
+            "default": "#FAF5EA",
+            "type": "string"
+          },
+          "text": {
+            "default": "REPLAY",
+            "maxLength": 24,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "kicker",
+          "accent",
+          "paper",
+          "ink",
           "anchorX",
           "anchorY",
           "offsetX",
@@ -693,6 +913,116 @@
           "offsetX",
           "offsetY",
           "seed",
+          "inFrames",
+          "holdFrames",
+          "exitFrames",
+          "ground"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "acc-tear-ticket",
+      "props": [
+        "accent",
+        "anchorX",
+        "anchorY",
+        "exitFrames",
+        "ground",
+        "holdFrames",
+        "inFrames",
+        "ink",
+        "kicker",
+        "offsetX",
+        "offsetY",
+        "paper",
+        "text"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accent": {
+            "default": "#D8FF54",
+            "type": "string"
+          },
+          "anchorX": {
+            "default": 540,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "anchorY": {
+            "default": 1020,
+            "maximum": 1920,
+            "minimum": 0,
+            "type": "number"
+          },
+          "exitFrames": {
+            "default": 9,
+            "maximum": 30,
+            "minimum": 4,
+            "type": "integer"
+          },
+          "ground": {
+            "default": "#101937",
+            "type": "string"
+          },
+          "holdFrames": {
+            "default": 43,
+            "maximum": 450,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "inFrames": {
+            "default": 18,
+            "maximum": 45,
+            "minimum": 8,
+            "type": "integer"
+          },
+          "ink": {
+            "default": "#10151F",
+            "type": "string"
+          },
+          "kicker": {
+            "default": "FIELD NOTES   /   01",
+            "maxLength": 26,
+            "minLength": 1,
+            "type": "string"
+          },
+          "offsetX": {
+            "default": 0,
+            "maximum": 1080,
+            "minimum": -1080,
+            "type": "number"
+          },
+          "offsetY": {
+            "default": 276,
+            "maximum": 1920,
+            "minimum": -1920,
+            "type": "number"
+          },
+          "paper": {
+            "default": "#FAF5EA",
+            "type": "string"
+          },
+          "text": {
+            "default": "REPLAY",
+            "maxLength": 24,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "kicker",
+          "accent",
+          "paper",
+          "ink",
+          "anchorX",
+          "anchorY",
+          "offsetX",
+          "offsetY",
           "inFrames",
           "holdFrames",
           "exitFrames",
@@ -15115,6 +15445,7 @@
       "id": "data-wave-trim",
       "props": [
         "accent",
+        "amplitudes",
         "anchorX",
         "anchorY",
         "bars",
@@ -15140,6 +15471,16 @@
           "accent": {
             "default": "#F2C14E",
             "type": "string"
+          },
+          "amplitudes": {
+            "items": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "maxItems": 96,
+            "minItems": 16,
+            "type": "array"
           },
           "anchorX": {
             "default": 540,
@@ -27547,6 +27888,7 @@
         "inFrames",
         "radius",
         "staggerFrames",
+        "stills",
         "tileFrames",
         "tints"
       ],
@@ -27618,6 +27960,13 @@
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
+          },
+          "stills": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "type": "array"
           },
           "tileFrames": {
             "default": 9,

@@ -19,6 +19,8 @@ export const waveTrimSchema = z.object({
   /** Kept span as shares of the waveform. */
   keepStart: z.number().min(0).max(0.9).default(0.36),
   keepEnd: z.number().min(0.1).max(1).default(0.66),
+  /** Normalised amplitude per time bin. Provide measured peaks for a source edit. */
+  amplitudes: z.array(z.number().min(0).max(1)).min(16).max(96).optional(),
   bars: z.number().int().min(16).max(96).default(54),
   seed: z.string().default("wave-trim"),
   /** Frames the handles travel, after the card's entrance. */
@@ -40,6 +42,7 @@ export const waveTrimFrames = (p: WaveTrimProps) => waveTrimLand(p) + p.holdFram
 
 /** Seeded bar heights 0.18..1, louder in the kept span so the cut looks earned. */
 export const waveBars = (p: WaveTrimProps): number[] =>
+  p.amplitudes ??
   Array.from({ length: p.bars }, (_, i) => {
     const x = (i + 0.5) / p.bars;
     const inside = x >= p.keepStart && x <= p.keepEnd;

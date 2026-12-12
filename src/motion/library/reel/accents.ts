@@ -1,3 +1,7 @@
+import { MarkerPass } from "./accents/MarkerPass";
+import { TearTicket } from "./accents/TearTicket";
+import { FocusLock } from "./accents/FocusLock";
+import { editorialBox, editorialDefaults, editorialFrames, editorialSchema } from "./accents/Editorial";
 import { defineItem, type LibraryItem } from "../types";
 import {
   LogoLink,
@@ -79,7 +83,65 @@ const ANCHOR = { x: "anchorX", y: "anchorY" };
 const FRONT_USAGE = (what: string) =>
   `Timeline overlay on layer above-captions with ground "transparent"; ${what}. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone`;
 
+const editorial = [
+  {
+    id: "acc-focus-lock",
+    title: "Type focus pull",
+    component: FocusLock,
+    file: "FocusLock",
+    description:
+      "A short word resolves into focus one letter at a time between two viewfinder marks. Set the land cue on the stressed syllable.",
+  },
+  {
+    id: "acc-tear-ticket",
+    title: "Perforated ticket",
+    component: TearTicket,
+    file: "TearTicket",
+    description:
+      "A paper stub pitches into place and its folded tab tears off on exit. Use the kicker for the series and the main line for a chapter.",
+  },
+  {
+    id: "acc-marker-pass",
+    title: "Dry marker pass",
+    component: MarkerPass,
+    file: "MarkerPass",
+    description:
+      "A rough chisel stroke travels under a short line, changing the letter colour at the wet edge. Pick one term and leave time to read it.",
+  },
+];
 export const items: LibraryItem[] = [
+  ...editorial.map(({ file, ...entry }) =>
+    defineItem({
+      ...entry,
+      category: "typography",
+      tags: ["reel", "footage", "editorial", "accent", ...entry.id.split("-").slice(1)],
+      schema: editorialSchema,
+      defaultProps: editorialDefaults,
+      durationInFrames: editorialFrames(editorialDefaults),
+      durationForProps: editorialFrames,
+      formats: ["vertical"],
+      inspiredBy: ["Editorial typography, analogue print finishing and optical focus pulls"],
+      importPath: `${BASE}/${file}`,
+      usage: FRONT_USAGE("set text and kicker, anchor chin, leave the lower third free"),
+      cues: (p) => [{ frame: p.inFrames, kind: "land", weight: "hero", sfx: "click", label: "type locks" }],
+      overlay: {
+        family: "accents",
+        beats: ["claim", "list-item"],
+        intensity: [2, 4],
+        showcase: {
+          props: { text: "REPLAY" },
+          atSec: 1.5,
+          durationSec: editorialFrames(editorialDefaults) / 30,
+          anchor: "chin",
+        },
+        layers: [...FRONT],
+        class: "accent",
+        anchorProps: ANCHOR,
+        box: editorialBox(editorialDefaults),
+      },
+      overlayBox: editorialBox,
+    }),
+  ),
   defineItem({
     id: "acc-tape-label",
     category: "typography",

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "56029a08b60eb858b3170c1c726c4e98e643583efb02041876c2cee2c972c56a",
+ "sourceHash": "c9c9bfe90a5037efcb5d19a0b65dd8f27c1ac82661661da8d090e9b1b791e7f3",
  "items": [
   {
    "id": "type-semantic-word",
@@ -8516,6 +8516,552 @@
      "y": 0.2782738095238095,
      "w": 0.7407407407407407,
      "h": 0.19345238095238096
+    }
+   }
+  },
+  {
+   "id": "acc-focus-lock",
+   "category": "typography",
+   "title": "Type focus pull",
+   "description": "A short word resolves into focus one letter at a time between two viewfinder marks. Set the land cue on the stressed syllable.",
+   "tags": [
+    "reel",
+    "footage",
+    "editorial",
+    "accent",
+    "focus",
+    "lock"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 70,
+   "importPath": "src/motion/library/reel/accents/FocusLock",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; set text and kicker, anchor chin, leave the lower third free. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "FocusLock"
+   ],
+   "inspiredBy": [
+    "Editorial typography, analogue print finishing and optical focus pulls"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "REPLAY",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "kicker": {
+      "default": "FIELD NOTES   /   01",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26
+     },
+     "accent": {
+      "default": "#D8FF54",
+      "type": "string"
+     },
+     "paper": {
+      "default": "#FAF5EA",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#10151F",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 0,
+      "type": "number",
+      "minimum": -1080,
+      "maximum": 1080
+     },
+     "offsetY": {
+      "default": 276,
+      "type": "number",
+      "minimum": -1920,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 45
+     },
+     "holdFrames": {
+      "default": 43,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "ground": {
+      "default": "#101937",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "kicker",
+     "accent",
+     "paper",
+     "ink",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "REPLAY",
+    "kicker": "FIELD NOTES   /   01",
+    "accent": "#D8FF54",
+    "paper": "#FAF5EA",
+    "ink": "#10151F",
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 0,
+    "offsetY": 276,
+    "inFrames": 18,
+    "holdFrames": 43,
+    "exitFrames": 9,
+    "ground": "#101937"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-focus-lock.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-focus-lock-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 18,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "claim",
+     "list-item"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "text": "REPLAY"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.3333333333333335,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.1527777777777778,
+     "y": 0.6010416666666667,
+     "w": 0.6944444444444444,
+     "h": 0.14791666666666667
+    }
+   }
+  },
+  {
+   "id": "acc-tear-ticket",
+   "category": "typography",
+   "title": "Perforated ticket",
+   "description": "A paper stub pitches into place and its folded tab tears off on exit. Use the kicker for the series and the main line for a chapter.",
+   "tags": [
+    "reel",
+    "footage",
+    "editorial",
+    "accent",
+    "tear",
+    "ticket"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 70,
+   "importPath": "src/motion/library/reel/accents/TearTicket",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; set text and kicker, anchor chin, leave the lower third free. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "TearTicket"
+   ],
+   "inspiredBy": [
+    "Editorial typography, analogue print finishing and optical focus pulls"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "REPLAY",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "kicker": {
+      "default": "FIELD NOTES   /   01",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26
+     },
+     "accent": {
+      "default": "#D8FF54",
+      "type": "string"
+     },
+     "paper": {
+      "default": "#FAF5EA",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#10151F",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 0,
+      "type": "number",
+      "minimum": -1080,
+      "maximum": 1080
+     },
+     "offsetY": {
+      "default": 276,
+      "type": "number",
+      "minimum": -1920,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 45
+     },
+     "holdFrames": {
+      "default": 43,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "ground": {
+      "default": "#101937",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "kicker",
+     "accent",
+     "paper",
+     "ink",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "REPLAY",
+    "kicker": "FIELD NOTES   /   01",
+    "accent": "#D8FF54",
+    "paper": "#FAF5EA",
+    "ink": "#10151F",
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 0,
+    "offsetY": 276,
+    "inFrames": 18,
+    "holdFrames": 43,
+    "exitFrames": 9,
+    "ground": "#101937"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-tear-ticket.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-tear-ticket-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 18,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "claim",
+     "list-item"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "text": "REPLAY"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.3333333333333335,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.1527777777777778,
+     "y": 0.6010416666666667,
+     "w": 0.6944444444444444,
+     "h": 0.14791666666666667
+    }
+   }
+  },
+  {
+   "id": "acc-marker-pass",
+   "category": "typography",
+   "title": "Dry marker pass",
+   "description": "A rough chisel stroke travels under a short line, changing the letter colour at the wet edge. Pick one term and leave time to read it.",
+   "tags": [
+    "reel",
+    "footage",
+    "editorial",
+    "accent",
+    "marker",
+    "pass"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 70,
+   "importPath": "src/motion/library/reel/accents/MarkerPass",
+   "usage": "Timeline overlay on layer above-captions with ground \"transparent\"; set text and kicker, anchor chin, leave the lower third free. anchorX/anchorY take the anchor, offsetX/offsetY move the accent from it; it clamps itself into the safe zone",
+   "exports": [
+    "MarkerPass"
+   ],
+   "inspiredBy": [
+    "Editorial typography, analogue print finishing and optical focus pulls"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "default": "REPLAY",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "kicker": {
+      "default": "FIELD NOTES   /   01",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26
+     },
+     "accent": {
+      "default": "#D8FF54",
+      "type": "string"
+     },
+     "paper": {
+      "default": "#FAF5EA",
+      "type": "string"
+     },
+     "ink": {
+      "default": "#10151F",
+      "type": "string"
+     },
+     "anchorX": {
+      "default": 540,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "anchorY": {
+      "default": 1020,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1920
+     },
+     "offsetX": {
+      "default": 0,
+      "type": "number",
+      "minimum": -1080,
+      "maximum": 1080
+     },
+     "offsetY": {
+      "default": 276,
+      "type": "number",
+      "minimum": -1920,
+      "maximum": 1920
+     },
+     "inFrames": {
+      "default": 18,
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 45
+     },
+     "holdFrames": {
+      "default": 43,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 450
+     },
+     "exitFrames": {
+      "default": 9,
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 30
+     },
+     "ground": {
+      "default": "#101937",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text",
+     "kicker",
+     "accent",
+     "paper",
+     "ink",
+     "anchorX",
+     "anchorY",
+     "offsetX",
+     "offsetY",
+     "inFrames",
+     "holdFrames",
+     "exitFrames",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "REPLAY",
+    "kicker": "FIELD NOTES   /   01",
+    "accent": "#D8FF54",
+    "paper": "#FAF5EA",
+    "ink": "#10151F",
+    "anchorX": 540,
+    "anchorY": 1020,
+    "offsetX": 0,
+    "offsetY": 276,
+    "inFrames": 18,
+    "holdFrames": 43,
+    "exitFrames": 9,
+    "ground": "#101937"
+   },
+   "preview": {
+    "image": "docs/library/previews/acc-marker-pass.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-acc-marker-pass-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 18,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    }
+   ],
+   "overlay": {
+    "family": "accents",
+    "beats": [
+     "claim",
+     "list-item"
+    ],
+    "intensity": [
+     2,
+     4
+    ],
+    "showcase": {
+     "props": {
+      "text": "REPLAY"
+     },
+     "atSec": 1.5,
+     "durationSec": 2.3333333333333335,
+     "anchor": "chin"
+    },
+    "layers": [
+     "above-captions",
+     "below-captions"
+    ],
+    "class": "accent",
+    "anchorProps": {
+     "x": "anchorX",
+     "y": "anchorY"
+    },
+    "box": {
+     "x": 0.1527777777777778,
+     "y": 0.6010416666666667,
+     "w": 0.6944444444444444,
+     "h": 0.14791666666666667
     }
    }
   },
@@ -35563,6 +36109,16 @@
       "minimum": 0.1,
       "maximum": 1
      },
+     "amplitudes": {
+      "minItems": 16,
+      "maxItems": 96,
+      "type": "array",
+      "items": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     },
      "bars": {
       "default": 54,
       "type": "integer",
@@ -43052,6 +43608,13 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 30
+     },
+     "stills": {
+      "maxItems": 9,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
      },
      "tints": {
       "default": [

@@ -24,6 +24,7 @@ import {
   scribbleState,
   scribbleStrokes,
 } from "../src/motion/library/reel/accents/Scribble";
+import { editorialSchema, editorialFrames, editorialState } from "../src/motion/library/reel/accents/Editorial";
 import { placeInSafe } from "../src/motion/library/reel/accents/shared";
 import { stickerPopCues, stickerPopDefaults, stickerPopState } from "../src/motion/library/reel/accents/StickerPop";
 import { tapeLabelCues, tapeLabelDefaults, tapeLabelState } from "../src/motion/library/reel/accents/TapeLabel";
@@ -37,6 +38,9 @@ import {
 import { BeatKindSchema } from "../src/types/fx-plan";
 
 const IDS = [
+  "acc-focus-lock",
+  "acc-tear-ticket",
+  "acc-marker-pass",
   "acc-tape-label",
   "acc-scribble",
   "acc-pause-point",
@@ -275,4 +279,12 @@ test("scribble strokes are seeded and stable", () => {
     assert.deepEqual(scribbleStrokes(p), scribbleStrokes(p));
     assert.notDeepEqual(scribbleStrokes(p), scribbleStrokes({ ...p, seed: "other" }));
   }
+});
+test("editorial accents resolve on the cue, hold, then clear completely", () => {
+  const p = editorialSchema.parse({ text: "СМЫСЛ", holdFrames: 32 });
+  assert.equal(editorialState(-1, p).opacity, 0);
+  assert.deepEqual(editorialState(p.inFrames, p), { enter: 1, leave: 0, opacity: 1 });
+  assert.equal(editorialState(p.inFrames + p.holdFrames, p).leave, 0);
+  assert.equal(editorialState(editorialFrames(p), p).opacity, 0);
+  assert.equal(editorialSchema.safeParse({ text: "  " }).success, false);
 });

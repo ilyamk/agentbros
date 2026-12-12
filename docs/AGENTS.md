@@ -12,7 +12,7 @@ Last updated: 2026-12-13
 | Run evidence | Ignored `out/qa/`; legacy `verification/` is also ignored | Local diagnostics, never tracked product inputs |
 | Examples | `examples/` | Schema-tested requests; keep them valid |
 | Vendored references | [reference/](reference/elevenlabs/README.md) | Upstream API facts and licences, not skills |
-| README visuals | `readme/` | Illustrations and prompts (`readme/PROMPTS.md`); not renders |
+| README visuals | `readme/` | Illustrations (`readme/PROMPTS.md`) and [interview renders](reels-interview.md) |
 | Generated | `dependency-licence-review.md`, `library/` (catalogue and previews), `film-types.md` and `film-types/`, `commands.md` | Rebuilt by `pnpm library:catalogue`, `pnpm library:preview`, `pnpm film:route --write-doc` and `pnpm commands --write-doc`; never edit by hand |
 
 ## Rules

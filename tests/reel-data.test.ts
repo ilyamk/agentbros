@@ -263,3 +263,9 @@ test("data-wave-trim: handles close to the kept span on the hero cue", () => {
   assert.ok(waveBars(p).every((b) => b >= 0.18 && b <= 1));
   assert.ok(waveTrimState(waveTrimFrames(p) - 1, p).opacity < 0.3);
 });
+test("measured waveform bins supersede the preview generator and preserve silence", () => {
+  const amplitudes = Array.from({ length: 48 }, (_, i) => i / 47);
+  const p = waveTrimSchema.parse({ amplitudes });
+  assert.deepEqual(waveBars(p), amplitudes);
+  assert.equal(waveTrimSchema.safeParse({ amplitudes: [...amplitudes, 1.5] }).success, false);
+});

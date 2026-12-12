@@ -1,8 +1,8 @@
 # README visuals: prompts
 
-Last updated: 2026-12-10
+Last updated: 2026-12-13
 
-Every image on the README landing page, with the prompt that made it. Generated with the Codex built-in `image_gen` tool (Codex CLI, model `gpt-6.1-sol`), one call per asset. Originals land in `docs/readme/src/` (git-ignored); the files the README uses are resized and compressed copies in `docs/readme/` (tracked: [assets](../assets.md), row (c)). To remake one, rerun its prompt with the style bible and the avoid list, then repeat the post-processing step.
+The `shorts-editing-*.jpg` sheets use [real interview renders](../reels-interview.md). The prompts below are for the illustrated sections. Generated with the Codex built-in `image_gen` tool (Codex CLI, model `gpt-6.1-sol`), one call per asset. Originals land in `docs/readme/src/` (git-ignored); the files the README uses are resized and compressed copies in `docs/readme/` (tracked: [assets](../assets.md), row (c)). To remake one, rerun its prompt with the style bible and the avoid list, then repeat the post-processing step.
 
 These are illustrations of each genre, not frames of films made with the repository. Glow-ups and premieres stay empty until real renders exist.
 
