@@ -11,6 +11,7 @@ import { compileTimeline } from "../timeline";
 import { findExperiment } from "../experiments/registry";
 import { TEMPLATE_REGISTRY } from "./registry";
 import { CliErrorObject } from "../cli";
+import { editorialPlan, type RecipeBinding } from "./editorial";
 export const RECIPES = [
   {
     id: "social-hook",
@@ -135,6 +136,15 @@ export function buildRecipe(input: RecipeRequest): {
   proofs?: { beat: string; source: string; template: string }[];
   proofGuidance?: string;
   filmStyle?: FilmStyleCard;
+  editorial?: {
+    edition: "short" | "long";
+    language: string;
+    quiet: boolean;
+    soundtrack?: { source: string; volume: number };
+    beats: { id: string; startFrame: number; endFrame: number; readingHoldFrames?: number }[];
+    bindings: RecipeBinding[];
+    beatGrid?: { frame: number; beat: number; downbeat: boolean }[];
+  };
 } {
   const parsed = RecipeRequestSchema.safeParse(input);
   if (!parsed.success) {
@@ -172,14 +182,27 @@ export function buildRecipe(input: RecipeRequest): {
   const preset = filmStyle ? getStyle(filmStyle.preset) : undefined;
   const fps = 30,
     count = recipe.beats.length;
+  if (
+    !request.editorial &&
+    request.beats.some((beat) => beat.mediaSlot || beat.evidence || beat.readingHoldSec || beat.transition)
+  )
+    throw new CliErrorObject({
+      code: "VALIDATION",
+      message: "Use an editorial edition to configure slots, evidence, reading holds or shot transitions.",
+    });
+  const direction = request.editorial ? editorialPlan(request, recipe.beats, fps) : undefined;
   const targetFrames = Math.round((request.durationSec ?? recipe.durationSec) * fps);
   const sequenceFrames = targetFrames + (count - 1) * 12;
   const baseFrames = Math.floor(sequenceFrames / count),
     remainder = sequenceFrames % count;
   const scenes: Scene[] = recipe.beats.map((id, index) => {
-    const override = request.beats.find((b) => b.id === id),
-      media =
-        !override?.selfContained && request.media.length ? request.media[index % request.media.length] : undefined;
+    const override = request.beats.find((b) => b.id === id);
+    const media = direction
+      ? direction.mediaFor(override)
+      : !override?.selfContained && request.media.length
+        ? request.media[index % request.media.length]
+        : undefined;
+    const timing = direction?.timing.get(id);
     if (override?.selfContained && (!override.template || !SELF_CONTAINED_TEMPLATES.has(override.template.id)))
       throw new CliErrorObject({
         code: "VALIDATION",
@@ -194,14 +217,21 @@ export function buildRecipe(input: RecipeRequest): {
           message: `Beat ${id}: accentWordIndex must identify a word in the supplied text.`,
         });
     }
-    const headline = override?.headline ?? `${request.topic} — ${id}`;
+    const headline = override?.headline ?? (direction ? request.topic : `${request.topic} — ${id}`);
     const durationInFrames =
-      override?.durationSec === undefined
+      timing?.duration ??
+      (override?.durationSec === undefined
         ? baseFrames + (index < remainder ? 1 : 0)
-        : Math.round(override.durationSec * fps);
+        : Math.round(override.durationSec * fps));
+    const transitionToNext = timing?.transition ?? "fade";
+    if (direction && media?.kind === "video" && template && "imageUrl" in template.props)
+      throw new CliErrorObject({
+        code: "VALIDATION",
+        message: `Beat ${id} uses an image-only template. Supply a still for this slot.`,
+      });
     if (
       override?.template?.id === "scene.physical-data" &&
-      unitTrayEndFrame(override.template.props) >= durationInFrames - 12
+      unitTrayEndFrame(override.template.props) >= durationInFrames - (transitionToNext === "fade" ? 12 : 0)
     )
       throw new CliErrorObject({
         code: "VALIDATION",
@@ -227,8 +257,8 @@ export function buildRecipe(input: RecipeRequest): {
                   : { text: headline, staggerSec: 0.12 },
             })),
       durationInFrames,
-      transitionToNext: "fade",
-      transitionDurationFrames: 12,
+      transitionToNext,
+      ...(transitionToNext === "fade" ? { transitionDurationFrames: 12 } : {}),
     };
   });
   const project = ProjectConfigSchema.parse({
@@ -237,20 +267,43 @@ export function buildRecipe(input: RecipeRequest): {
     tagline: recipe.title,
     formats: [...new Set(request.formats)],
     colors: preset?.palette ?? profile.colors,
-    musicVolume: 0,
+    musicVolume: direction?.settings.soundtrack?.volume ?? 0,
     musicPrompt: "Plan music after the edit direction is approved",
     scenes,
   });
+  const compiled = compileTimeline(project.scenes, { fps });
   const findings = [
+    ...(direction?.findings ?? []),
     "Draft: no generated/recorded voiceover",
-    "Draft: no approved music/mix",
+    direction?.settings.soundtrack ? "Draft: review the supplied soundtrack and mix" : "Draft: no approved music/mix",
     ...(request.media.length < 2 ? ["Supply at least two approved visual assets for production"] : []),
     "Confirm claims, script, timing and QA before production",
   ];
   return {
     request,
     project,
-    durationInFrames: compileTimeline(project.scenes, { fps }).durationInFrames,
+    durationInFrames: compiled.durationInFrames,
+    ...(direction
+      ? {
+          editorial: {
+            edition: direction.settings.edition,
+            language: direction.settings.language,
+            quiet: direction.settings.quiet,
+            ...(direction.settings.soundtrack ? { soundtrack: direction.settings.soundtrack } : {}),
+            bindings: direction.bindings,
+            beats: compiled.entries.map((entry) => {
+              const readingHoldFrames = direction.timing.get(entry.scene.id)?.readingHold;
+              return {
+                id: entry.scene.id,
+                startFrame: entry.startFrame,
+                endFrame: entry.startFrame + entry.durationInFrames - entry.transitionFrames,
+                ...(readingHoldFrames === undefined ? {} : { readingHoldFrames }),
+              };
+            }),
+            ...(direction.beatGrid ? { beatGrid: direction.beatGrid } : {}),
+          },
+        }
+      : {}),
     productionReady: false,
     findings,
     ...(request.experiment

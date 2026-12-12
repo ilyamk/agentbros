@@ -1,7 +1,18 @@
 import { writeExperiments } from "../experiments/project";
 import { writeFilmStyle } from "../film-styles/binding";
 import { filmStyleKey } from "../film-styles/catalogue";
-import { existsSync, mkdirSync, writeFileSync, renameSync, rmSync, openSync, closeSync, unlinkSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  renameSync,
+  rmSync,
+  openSync,
+  closeSync,
+  unlinkSync,
+} from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { assertPathWithin, CliErrorObject, validateProjectId } from "../cli";
@@ -9,6 +20,10 @@ import { validatePublicAsset } from "../render-plan";
 import { typography, spacing } from "../design-tokens";
 import type { RecipeRequest } from "../../types/recipes";
 import { buildRecipe } from "./recipes";
+import { RecipeReplacementSchema, rebindRecipeSlot } from "./editorial";
+import { externalRecipeSource, verifyRecipeEvidence } from "./recipe-evidence";
+import { ProjectConfigSchema } from "../../types/video";
+import { hashFile } from "../assets/registry";
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -35,6 +50,23 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
     )
       validatePublicAsset(template.props.imageUrl, rootDir);
   }
+  const soundtrack = plan.editorial?.soundtrack?.source;
+  if (soundtrack) validatePublicAsset(soundtrack, rootDir);
+  const editorial = plan.editorial
+    ? {
+        ...plan.editorial,
+        bindings: plan.editorial.bindings.map((binding) => {
+          if (!binding.evidence || !binding.source) return binding;
+          if (externalRecipeSource(binding.source))
+            throw new CliErrorObject({
+              code: "VALIDATION",
+              message: `Import a local copy before locking proof for ${binding.beat}.`,
+            });
+          validatePublicAsset(binding.source, rootDir);
+          return { ...binding, sourceSha256: hashFile(path.resolve(rootDir, "public", binding.source)) };
+        }),
+      }
+    : undefined;
   mkdirSync(base, { recursive: true });
   const staging = path.join(base, `.${plan.request.projectId}-${randomUUID()}.tmp`);
   const placeholders: string[] = [];
@@ -53,6 +85,10 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
   try {
     mkdirSync(path.join(staging, "pipeline"), { recursive: true });
     mkdirSync(path.join(staging, "assets/animatic"), { recursive: true });
+    if (soundtrack) {
+      mkdirSync(path.join(staging, "music"));
+      copyFileSync(path.resolve(rootDir, "public", soundtrack), path.join(staging, "music/bg.mp3"));
+    }
     const selfContained = new Set(plan.request.beats.filter(({ selfContained }) => selfContained).map(({ id }) => id));
     for (const [index, scene] of plan.project.scenes.entries()) {
       if (selfContained.has(scene.id) || scene.template?.id === "scene.physical-data") continue;
@@ -69,10 +105,13 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
       writeFileSync(path.join(staging, "assets/animatic", filename), svg, {
         flag: "wx",
       });
-      placeholders.push(`projects/${plan.request.projectId}/assets/animatic/${filename}`);
+      const placeholder = `projects/${plan.request.projectId}/assets/animatic/${filename}`;
+      placeholders.push(placeholder);
+      const binding = editorial?.bindings.find(({ beat, source }) => beat === scene.id && source === undefined);
+      if (binding) binding.placeholder = placeholder;
       // Keep the typographic template editable, backed by a visual draft placeholder.
       scene.visualType = "photo";
-      scene.imageUrl = placeholders.at(-1);
+      scene.imageUrl = placeholder;
       scene.headline = headline;
     }
     writeFileSync(path.join(staging, "project.json"), `${JSON.stringify(plan.project, null, 2)}\n`, { flag: "wx" });
@@ -82,6 +121,7 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
       schemaVersion: 1,
       request: plan.filmStyle ? { ...plan.request, styleCard: filmStyleKey(plan.filmStyle) } : plan.request,
       ...(plan.proofs ? { proofs: plan.proofs, proofGuidance: plan.proofGuidance } : {}),
+      ...(editorial ? { editorial } : {}),
       durationInFrames: plan.durationInFrames,
       productionReady: false,
       findings: plan.findings,
@@ -119,11 +159,12 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
         });
       throw error;
     }
-    for (const child of ["assets", "pipeline", "animatic.html", "project.json"])
+    for (const child of ["assets", "pipeline", ...(soundtrack ? ["music"] : []), "animatic.html", "project.json"])
       renameSync(path.join(staging, child), path.join(final, child));
     rmSync(staging, { recursive: true });
     return {
       ...plan,
+      ...(editorial ? { editorial } : {}),
       placeholders,
       outputs: [
         path.relative(rootDir, path.join(final, "project.json")),
@@ -138,4 +179,44 @@ export function materializeRecipe(input: RecipeRequest, rootDir = process.cwd())
     closeSync(lockFd);
     unlinkSync(lock);
   }
+}
+
+/** Local read-only review of a proposed slot replacement. The result preserves existing project choices. */
+export function previewRecipeReplacement(value: unknown, rootDir = process.cwd()) {
+  const parsed = RecipeReplacementSchema.safeParse(value);
+  if (!parsed.success)
+    throw new CliErrorObject({ code: "VALIDATION", message: `Invalid recipe replacement: ${parsed.error.message}` });
+  const { projectId, slot, media } = parsed.data;
+  validateProjectId(projectId);
+  const base = path.resolve(rootDir, "public/projects");
+  const projectDir = path.join(base, projectId);
+  const project = path.join(projectDir, "project.json");
+  assertPathWithin(rootDir, project);
+  assertPathWithin(base, project);
+  if (!existsSync(project))
+    throw new CliErrorObject({
+      code: "FILE_NOT_FOUND",
+      message: `An editorial recipe project and receipt are required for ${projectId}.`,
+    });
+  if (externalRecipeSource(media.source))
+    throw new CliErrorObject({ code: "VALIDATION", message: "Use a local public asset for the replacement." });
+  validatePublicAsset(media.source, rootDir);
+  let existing;
+  try {
+    existing = ProjectConfigSchema.parse(JSON.parse(readFileSync(project, "utf8")));
+  } catch {
+    throw new CliErrorObject({ code: "VALIDATION", message: `Invalid editorial project for ${projectId}.` });
+  }
+  const bindings = verifyRecipeEvidence(existing, projectDir, rootDir, validatePublicAsset);
+  if (!bindings)
+    throw new CliErrorObject({
+      code: "FILE_NOT_FOUND",
+      message: `An editorial recipe project and receipt are required for ${projectId}.`,
+    });
+  return {
+    projectId,
+    slot,
+    dryRun: true,
+    project: rebindRecipeSlot(existing, bindings, slot, media),
+  };
 }
