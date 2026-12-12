@@ -1,6 +1,6 @@
 # Studio console UI — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 The browser half of the studio console ([guide](../../docs/console.md), [RFC 0004](../../docs/rfcs/0004-studio-console.md)): Vite, React 19, Tailwind v4, shadcn/ui on `radix-ui`. Not Remotion code: the determinism law does not apply, but every animation is a 150–250 ms CSS transition (`starting:` for enter), off under `prefers-reduced-motion`. Never imported from `src/`.
 
@@ -42,7 +42,7 @@ The browser half of the studio console ([guide](../../docs/console.md), [RFC 000
 
 - 2026-11-18: `shell/hooks-banner.tsx` shows a banner at the top of every page while either harness's hooks are `missing` or `stale` (live clients only, not in snapshot mode). Its dialog shows why hooks matter, the status, Check again, Install or Update (the click is the user's yes, after the plan and command) and Close. Its close button hides it for good in this browser (`agentbros.console.hooksBannerDismissed` in localStorage). The banner, its dialog and Settings read one status through `shell/hooks-state.ts`; call `refreshHooks` after an install.
 
-- 2026-11-20: the project header is concept C, the live strip (`shell/header/`, [guide](../../docs/console-steps.md#project-header)); `shell/top-bar.tsx` and the header preview are gone.
+- 2026-12-12: the studio shell uses its own graphite themes. See `shell/catalogue.tsx` for paged attention, media and jobs.
 - 2026-11-20: the step rail is `components/step-rail/` ([guide](../../docs/console-steps.md)); fixture `view-step-rail` shows every status. Its `rail-*` keyframes in `styles.css` are the one exception to the transition-only motion rule, always behind `motion-safe:`.
 - 2026-11-20: `panels/generic/generations.tsx` ([guide](../../docs/console.md#generations)) plays `output`, never `outputPath`; prompts open `prompt-block.tsx`; `templateOnly` hides `StudioHeaderButton`; spend uses `spendText`, History `collapseRepeatedRuns`. Media tab: `views/media/` ([guide](../../docs/console.md#media)), `view.gallery` albums; verdicts need a contract change.
 - 2026-11-20: the large view sends `frame-note` ([guide](../../docs/console.md#frame-notes)); `media/marks.ts` draws marks; editor keys only in `variant="full"`.
@@ -59,4 +59,4 @@ The browser half of the studio console ([guide](../../docs/console.md), [RFC 000
 - Session (D15): no route serves the token back: the tab keeps it in sessionStorage (`api/session.ts`), a `#pair=` code is redeemed once (`POST /api/session/pair`), the stream is read with `fetch` and the header (`api/stream.ts`); the cookie loads media only; e2e `e2e/session.e2e.ts`.
 - 2026-11-18: live console routes keep a stream for same-tab reconnects. A transient outage retries with the tab's session. A rejected session stops retries until a fresh link opens in the tab.
 - Header and history: `shell/autonomy.tsx` (`policy` decisions; a wider grant shows the dry-run argv first), `shell/paid-jobs.tsx` (stop's per-job cancel), `shell/hooks.tsx` (`/api/hooks`, install after a confirm; status shared with the banner via `shell/hooks-state.ts`), `panels/generic/compare-versions.tsx` (`lib/line-diff.ts`); real-server e2e `e2e/gaps-server.e2e.ts`.
-- 2026-11-17: complete through RFC 0004 WP16; `review:ui` opens only this console, so review UI work happens here.
+- `review:ui` opens only this console, so review UI work happens here.

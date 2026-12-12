@@ -18,6 +18,7 @@ import {
   Images,
   LayoutDashboard,
   Wallet,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,7 @@ import { ControlDialog } from "../control";
 import { AutonomyDialog } from "../autonomy";
 import { PaidJobs, inFlightJobs } from "../paid-jobs";
 
-export type Page = "canvas" | "media" | "history" | "timeline";
+export type Page = import("@/lib/router").ProjectPageName;
 
 /** The live state in one word: what the project is doing right now. */
 export type Live = "working" | "idle" | "paused" | "stopped";
@@ -69,23 +70,30 @@ export function useHeaderFacts(view: ProjectView) {
           ? "working"
           : "idle";
   const ceiling = ceilingOf(view);
+  const paid = view.money.settledUsd ?? view.money.spentUsd;
   return {
     title: view.project.title ?? view.project.id,
     meta: [view.project.route, view.project.filmType, view.project.playbook].filter(Boolean) as string[],
     live,
     step: progress.currentStep,
     progress,
-    waiting: view.waiting.length,
-    spent: formatUsd(view.money.spentUsd, locale),
+    waiting: (view.waitingTotal ?? view.waiting.length) + Number(!!view.manualReview),
+    spent: formatUsd(paid, locale),
     ceiling: ceiling !== undefined ? formatUsd(ceiling, locale) : undefined,
-    ratio: ceiling ? Math.min(1, view.money.spentUsd / ceiling) : undefined,
+    ratio:
+      ceiling === undefined
+        ? undefined
+        : ceiling > 0
+          ? Math.min(1, (paid + view.money.reservedUsd) / ceiling)
+          : Number(paid + view.money.reservedUsd > 0),
+    paidRatio: ceiling ? Math.min(1, paid / ceiling) : 0,
     // Money held for unfinished jobs is shown beside spend, never a bare $0 (2026-11-20).
     reservedLine:
       view.money.reservedUsd && view.money.reservedUsd > 0
         ? spendText(
             { d, f, locale },
             {
-              spentUsd: view.money.spentUsd,
+              spentUsd: paid,
               reservedUsd: view.money.reservedUsd,
               ...(ceiling !== undefined ? { ceilingUsd: ceiling } : {}),
             },
@@ -137,7 +145,7 @@ export function WaitingButton({ view, count, page }: { view: ProjectView; count:
       window.location.hash = projectHref(view.project.id).slice(1);
       return;
     }
-    const section = document.getElementById("waiting-heading");
+    const section = document.getElementById("waiting-heading") ?? document.getElementById("decisions-heading");
     section?.scrollIntoView?.({ block: "start", behavior: "smooth" });
     (document.querySelector<HTMLElement>('[data-card="decision"]') ?? section)?.focus?.({ preventScroll: true });
   };
@@ -177,14 +185,9 @@ export function SpendMeter({ facts, className }: { facts: HeaderFacts; className
         )}
       </span>
       {ratio !== undefined ? (
-        <span aria-hidden="true" className="h-1 w-full min-w-16 overflow-hidden rounded-full bg-muted">
-          <span
-            className={cn(
-              "block h-full rounded-full transition-[width] duration-250 ease-(--ease-standard)",
-              ratio >= 0.8 ? "bg-status-waiting" : "bg-status-done",
-            )}
-            style={{ width: `${Math.max(2, ratio * 100)}%` }}
-          />
+        <span aria-hidden="true" className="flex h-1.5 w-full min-w-16 overflow-hidden rounded-full bg-muted">
+          <span className="h-full bg-primary" style={{ width: facts.paidRatio * 100 + "%" }} />
+          <span className="h-full bg-status-waiting" style={{ width: (ratio - facts.paidRatio) * 100 + "%" }} />
         </span>
       ) : null}
     </span>
@@ -302,6 +305,8 @@ export function ProjectActions({ view }: { view: ProjectView }) {
 const PAGE_ICON: Record<Page, LucideIcon> = {
   canvas: LayoutDashboard,
   media: Images,
+  team: Users,
+  budget: Wallet,
   history: History,
   timeline: ChartGantt,
 };
@@ -309,12 +314,12 @@ const PAGE_ICON: Record<Page, LucideIcon> = {
 /** Canvas, History, Timeline as a segmented control, each with its icon (only Canvas in a snapshot). */
 export function ProjectTabs({ view, page, className }: { view: ProjectView; page: Page; className?: string }) {
   const { d } = useI18n();
-  const pages: Page[] = snapshotMode() ? ["canvas"] : ["canvas", "media", "history", "timeline"];
+  const pages: Page[] = snapshotMode() ? ["canvas"] : ["canvas", "media", "team", "budget", "timeline", "history"];
   const name = (item: Page) => d.canvas[item];
   return (
     <nav
       aria-label={view.project.title ?? view.project.id}
-      className={cn("flex w-fit min-w-0 gap-0.5 rounded-lg bg-muted p-[3px]", className)}
+      className={cn("flex max-w-full min-w-0 flex-wrap gap-x-3 border-b", className)}
     >
       {pages.map((item) => {
         const Icon = PAGE_ICON[item];
@@ -325,9 +330,9 @@ export function ProjectTabs({ view, page, className }: { view: ProjectView; page
             aria-current={page === item ? "page" : undefined}
             data-page={item}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-md px-3 py-1 text-sm whitespace-nowrap transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+              "inline-flex items-center gap-1.5 border-b-2 border-transparent py-2 text-sm whitespace-nowrap transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
               page === item
-                ? "bg-background font-medium shadow-sm dark:bg-input/30"
+                ? "border-primary text-primary font-semibold"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -341,13 +346,12 @@ export function ProjectTabs({ view, page, className }: { view: ProjectView; page
 }
 
 /**
- * Tools that open something outside the console: Remotion Studio and the editing table. Desktop work, so they show
- * from the md breakpoint up and phones keep to status and decisions.
+ * Tools that open something outside the console: Remotion Studio and the editing table. They wrap onto a new line on phones.
  */
 export function ProjectTools({ view, className }: { view: ProjectView; className?: string }) {
   if (snapshotMode()) return null;
   return (
-    <div className={cn("hidden flex-wrap items-center gap-2 md:flex", className)}>
+    <div className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
       {/* A project that only holds generations has no composition to open (2026-11-20). */}
       {view.generations?.templateOnly ? null : <StudioHeaderButton project={view.project.id} />}
       <EditingTableActions view={view} />

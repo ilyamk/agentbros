@@ -1,6 +1,6 @@
 # Tests — Agent Rules
 
-Last updated: 2026-11-20
+Last updated: 2026-12-12
 
 `node:test`/`tsx`; synthetic fixtures, no paid APIs. Check both A/B arms.
 
@@ -108,4 +108,4 @@ Campaigns: `campaign-reliability*` tests bounded recovery. Opt-ins: `RUN_CAMPAIG
 Legacy fixtures (2026-11-16): `tests/fixtures/legacy/` uses fictional products only (`plant-care`, `daily-practice` replace the old real-style ads); `legacy-projects.json` mirrors them.
 
 CLI contract (2026-11-16): `cli-json-contract.test.ts` runs every registry script with `--help` from a temporary cwd without credentials, in parallel batches (about 30 s), expecting one JSON line and exit 0; exemptions carry a reason in the test. `mcp-scope-root.test.ts` keeps `scopeRoot` flags, script declarations and `SCOPE_ROOT_EXEMPT` exact.
-- Console (2026-11-17, RFC 0004): `console-*.test.ts`; fixtures `fixtures/console/`, `fixtures/hooks/` (synthetic). `memory-root.ts` sets `AGENTBROS_CONSOLE`, `_EVENTS`, `_HOOKS` to `off`; a minimal child env must pass `AGENTBROS_EVENTS: "off"` or "wrote nothing" snapshots see `pipeline/events.jsonl`. UI units: `pnpm console:test`.
+- Console (2026-12-12, RFC 0004) uses `console-*.test.ts`, including `console-studio.test.ts` for media, steps and spend. Synthetic fixtures in `fixtures/{console,hooks}`. Pass `AGENTBROS_EVENTS: "off"` in minimal child environments to avoid journal writes. UI tests use `pnpm console:test`.

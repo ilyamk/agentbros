@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-12
 
+Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Keep the legacy ledger totals for compatibility.
+
 Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.
 
 Production CLIs: [JSON contract](../AGENTS.md). Search: `pnpm commands --query <word>`; flags: `pnpm <alias> --help`.

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, symlinkSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
 import { buildProjectView, ProjectorDataSource } from "../src/lib/console/view";
 import { projectPaths } from "../src/lib/console/view/files";
+import { StudioQuerySchema } from "../src/types/console";
 import { readMoney } from "../src/lib/console/view/money";
 
 function studio(t: TestContext) {
@@ -74,4 +75,63 @@ test("C06: source files, music and voiceover are discoverable without registrati
       .sort(),
     paths.sort(),
   );
+});
+
+test("C04: the journal may extend the route without replacing its gates", (t) => {
+  const { file, view, paths } = studio(t);
+  const base = { v: 1, at: "2026-11-17T10:12:00Z", project: paths.id, step: "pickup" };
+  const plan = {
+    ...base,
+    id: "01KA7Z00000000000000000022",
+    kind: "step.planned",
+    data: { step: "pickup", title: "Insert", after: "render", reason: "Review insert" },
+  };
+  const end = {
+    ...base,
+    id: "01KA7Z00000000000000000023",
+    kind: "cli.end",
+    alias: "test",
+    runId: "job",
+    ok: true,
+    elapsedMs: 10,
+  };
+  const fake = { ...plan, id: "01KA7Z00000000000000000024", data: { ...plan.data, step: "delivery" } };
+  file("pipeline/events.jsonl", [plan, end, fake].map((r) => JSON.stringify(r)).join("\n") + "\n");
+  const v = view();
+  assert.equal(v.stepsSource?.kind, "mixed");
+  assert.equal(v.current?.step, "render");
+  assert.deepEqual(
+    v.steps.map((s) => s.id),
+    ["render", "pickup", "qa", "delivery", "done"],
+  );
+  assert.equal(v.steps[1]?.status, "done");
+  assert.equal(v.steps.at(-1)?.origin, "template");
+});
+
+test("C13: stable pages, filtered totals, no symlinks, both scopes and obsolete cursors", async (t) => {
+  const { paths, source, file } = studio(t);
+  for (const name of ["one", "two", "three"]) file("source/" + name + ".mp4", name);
+  symlinkSync(path.join(paths.projectDir, "source"), path.join(paths.projectDir, "incoming"));
+  const home = await source.listProjects();
+  const { studioPage } = await import("../src/lib/console/view/catalogue");
+  const first = studioPage(paths.rootDir, "materials", { limit: 2 }, home);
+  assert.equal(first.total, 3);
+  assert.equal(first.items.length, 2);
+  const second = studioPage(paths.rootDir, "materials", { limit: 2, cursor: first.next! }, paths.id);
+  assert.equal(second.items.length, 1);
+  assert.equal(second.next, null);
+  assert.equal(new Set([...first.items, ...second.items].map((i) => i.kind === "material" && i.item.id)).size, 3);
+  assert.equal(studioPage(paths.rootDir, "materials", { limit: 2, q: "ONE" }, home).total, 1);
+  assert.equal(StudioQuerySchema.safeParse({ limit: 201 }).success, false);
+  assert.equal(StudioQuerySchema.safeParse({ q: "x", extra: true }).success, false);
+  assert.equal(studioPage(paths.rootDir, "materials", { limit: 2, cursor: "0".repeat(64) }, home).reset, true);
+});
+
+test("C13: full catalogue includes old renders beyond the preview limit", async (t) => {
+  const { studioPage } = await import("../src/lib/console/view/catalogue");
+  const { paths, file, view } = studio(t);
+  file("vertical.mp4", "final", paths.outDir);
+  for (let i = 0; i < 205; i++) file("scenes/" + i + ".mp4", "scene" + i, paths.outDir);
+  assert.equal(view().media.latestRender?.path, "vertical.mp4");
+  assert.equal(studioPage(paths.rootDir, "materials", { limit: 50 }, paths.id).total, 206);
 });

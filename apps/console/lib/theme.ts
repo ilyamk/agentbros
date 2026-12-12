@@ -1,13 +1,6 @@
-/**
- * Where the console's colours come from (RFC 0004 §10.1): the brand palettes in src/lib/design-tokens.ts. styles.css
- * holds the shadcn CSS variables; theme.test.ts checks that the brand values below appear there.
- */
-import { palettes } from "@tokens";
-
-/** Dark "studio" theme (default) and light theme. */
+/** Console colours are independent of film palettes. */
 export const brand = {
-  dark: palettes.darkTech,
-  light: palettes.minimalLight,
+  dark: { background: "#101216", text: "#f1f5f9", accent: "#70c6ff" },
+  light: { background: "#f3f5f8", text: "#17212d", accent: "#00649c" },
 } as const;
-
 export type ThemeName = keyof typeof brand;

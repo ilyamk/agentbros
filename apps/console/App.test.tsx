@@ -49,7 +49,7 @@ describe("console shell", () => {
 
   it("renders the home page: projects, waiting, deliveries and month spend", async () => {
     await renderApp("#/");
-    expect(await screen.findByRole("heading", { level: 1, name: "Home" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Studio overview" })).toBeTruthy();
     const projects = await screen.findByRole("region", { name: "Projects" });
     for (const project of fixtureProjects.projects)
       expect(within(projects).getByRole("link", { name: new RegExp(`^${project.title ?? project.id}`) })).toBeTruthy();
@@ -119,9 +119,26 @@ describe("console shell", () => {
     expect((screen.getAllByRole("textbox")[0] as HTMLTextAreaElement).value).toBe("Одобряю: Narration quote.");
   });
 
+  it("selects the linked step, then follows the current step again", async () => {
+    await renderApp("#/projects/promo-acme/step/intake");
+    await waitFor(() => expect(document.getElementById("studio-step")?.textContent).toContain("Intake"));
+    await userEvent.setup().click(screen.getByRole("link", { name: "Follow current step" }));
+    await waitFor(() => expect(document.getElementById("studio-step")?.textContent).toContain("Build"));
+  });
+  it("shows the last view on failure and clears the warning after a successful retry", async () => {
+    const { store, client } = await renderApp("#/projects/promo-acme");
+    await screen.findByRole("heading", { level: 1, name: "Acme launch promo" });
+    vi.spyOn(client, "view").mockRejectedValueOnce(new Error("offline"));
+    await act(async () => store.loadView("promo-acme"));
+    expect(screen.getByRole("heading", { level: 1, name: "Acme launch promo" })).toBeTruthy();
+    expect(document.querySelector("fieldset:disabled [data-decision]")).toBeTruthy();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(document.querySelector("fieldset:disabled [data-decision]")).toBeNull());
+  });
+
   it("opens the search palette with /", async () => {
     await renderApp("#/");
-    await screen.findByRole("heading", { level: 1, name: "Home" });
+    await screen.findByRole("heading", { level: 1, name: "Studio overview" });
     const user = userEvent.setup();
     await user.keyboard("/");
     expect(await screen.findByRole("dialog")).toBeTruthy();

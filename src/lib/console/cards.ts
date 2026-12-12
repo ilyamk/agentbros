@@ -315,14 +315,14 @@ export function scanCards(projectDir: string, project: string, now: number = Dat
 }
 
 /** View order: cards waiting for an answer first, then the rest, newest first within each; at most {@link MAX_VIEW_CARDS}. */
-export function orderViewCards(cards: readonly Card[]): Card[] {
+export function orderViewCards(cards: readonly Card[], limit = MAX_VIEW_CARDS): Card[] {
   const waits = (card: Card) => card.expectsAnswer && !card.answer;
   return [...cards]
     .sort(
       (a, b) =>
         Number(waits(b)) - Number(waits(a)) || b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id),
     )
-    .slice(0, MAX_VIEW_CARDS);
+    .slice(0, limit);
 }
 
 /** The project's cards as the view shows them ({@link scanCards}, then {@link orderViewCards}). */

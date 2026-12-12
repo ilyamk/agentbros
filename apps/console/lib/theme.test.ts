@@ -8,7 +8,7 @@ const block = (selector: string) =>
   css.slice(css.indexOf(`${selector} {`), css.indexOf("}", css.indexOf(`${selector} {`)));
 
 describe("theme tokens", () => {
-  it("map the brand palettes from src/lib/design-tokens.ts", () => {
+  it("match the console palettes", () => {
     for (const [selector, palette] of [
       [":root", brand.light],
       [".dark", brand.dark],

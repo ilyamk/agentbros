@@ -23,7 +23,7 @@ import { CompareVersions } from "./compare-versions";
 export const EVENT_GROUPS = {
   all: [] as EventKind[],
   commands: ["cli.start", "cli.end", "cli.progress"],
-  agents: ["agent.dispatch", "agent.start", "agent.end", "agent.notification"],
+  agents: ["step.planned", "agent.dispatch", "agent.start", "agent.end", "agent.notification"],
   decisions: ["decision.applied", "decision.refused"],
   control: ["control.changed"],
   cards: ["card.posted", "card.answered"],
@@ -119,6 +119,9 @@ export function toTimelineEvent(
         break;
       case "cli.progress":
         title = f(kinds["cli.progress"], { alias, text: data(event, "text") ?? "" });
+        break;
+      case "step.planned":
+        title = f(kinds["step.planned"], { step: data(event, "title") ?? "" });
         break;
       case "agent.dispatch":
         title = f(kinds["agent.dispatch"], { step: event.step ?? "" });

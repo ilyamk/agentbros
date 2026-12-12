@@ -30,6 +30,8 @@ import {
   type StudioOpenRequest,
   type StudioOpenResponse,
   type StudioStatusResponse,
+  type StudioItem,
+  type StudioPage,
 } from "@contract";
 import { fixtureMetrics } from "@/lib/metrics-fixture";
 import { GITHUB_REPOSITORY, GITHUB_URL } from "../../../src/lib/console/github-schema";
@@ -113,6 +115,47 @@ export class FixtureApiClient implements ApiClient {
     return clone(fixtureLibrary);
   }
 
+  async catalogue(
+    scope: "attention" | "materials" | "operations",
+    project?: string,
+    q?: string,
+    cursor?: string,
+  ): Promise<StudioPage> {
+    const rows: StudioItem[] = [];
+    if (scope === "attention") {
+      for (const decision of this.home.waiting) rows.push({ kind: "decision", project: decision.project, decision });
+    }
+    for (const [id, view] of this.views) {
+      if (project && id !== project) continue;
+      if (scope === "operations") for (const job of view.money.jobs) rows.push({ kind: "operation", project: id, job });
+      if (scope === "materials") {
+        for (const item of view.gallery?.items ?? []) rows.push({ kind: "material", project: id, item });
+        for (const job of view.generations?.jobs ?? [])
+          if (job.output)
+            rows.push({
+              kind: "material",
+              project: id,
+              item: {
+                id: job.id,
+                album: "generations",
+                media: job.output,
+                generation: job.id,
+                tool: job.provider,
+                registered: true,
+              },
+            });
+      }
+    }
+    const matches = rows.filter((row) => !q || JSON.stringify(row).toLowerCase().includes(q.toLowerCase()));
+    const start = Number(cursor ?? 0);
+    return {
+      v: 1,
+      items: clone(matches.slice(start, start + 50)),
+      total: matches.length,
+      next: matches.length > start + 50 ? String(start + 50).padStart(64, "0") : null,
+      incomplete: [],
+    };
+  }
   async projects() {
     return ProjectsResponseSchema.parse(clone(this.home));
   }

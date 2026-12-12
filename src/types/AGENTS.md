@@ -107,4 +107,4 @@ Slots: [contracts](../../docs/model-slots-guide.md#contracts).
 
 `step-lease.ts` (2026-11-17): the step lease, unlock and violation records under `pipeline/session/` ([step lease](../../docs/step-lease.md)).
 
-`console.ts` (2026-11-17, RFC 0004; amend only via its §17): journal, view, decisions, cards, control, server files, ratings, HTTP/SSE bodies; zod-only (UI bundles it); fixtures `tests/fixtures/console/`. Amended: optional view `film`, `footage`, `replica`, `recipe`, `campaign`; `MediaRef.composition`; statuses `partial`, `unknown`. Hook cursors can hold a dashboard target hash (2026-11-18).
+`console.ts` (2026-12-12, amend via RFC 0004 §17) covers journal, views, cards, decisions, control, HTTP/SSE and paged studio lists. Zod only. Keep optional route sections, partial/unknown statuses and dashboard target hashes. Fixtures in `tests/fixtures/console/`.

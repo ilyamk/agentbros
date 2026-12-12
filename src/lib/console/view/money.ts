@@ -41,24 +41,33 @@ const priceKnown = (job: GenerationJob) => job.quote.confidence !== "user-bound"
 export const jobNoCharge = (job: GenerationJob): boolean =>
   !job.receipt && (job.release?.reason === "confirmed-no-charge" || job.refundedFailure === true);
 
-export function readLedgerRows(paths: ProjectPaths): CostEntry[] {
+export function readLedgerRows(paths: ProjectPaths, advisories?: string[]): CostEntry[] {
   const file = path.join(paths.projectDir, "pipeline", "cost-ledger.jsonl");
   let raw: string;
   try {
     raw = readFileSync(file, "utf8");
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") advisories?.push("money: cost ledger cannot be read.");
     return [];
   }
   const rows: CostEntry[] = [];
+  let invalid = 0;
   for (const line of raw.split("\n")) {
     if (!line.trim()) continue;
     try {
       const row = JSON.parse(line) as CostEntry;
-      if (row && typeof row === "object") rows.push(row);
+      if (
+        typeof row?.ts === "string" &&
+        Number.isFinite(Date.parse(row.ts)) &&
+        [row.actualUsd, row.estimatedUsd].every((value) => value == null || (Number.isFinite(value) && value >= 0))
+      )
+        rows.push(row);
+      else invalid++;
     } catch {
-      // a torn line is skipped
+      invalid++;
     }
   }
+  if (invalid) advisories?.push("money: invalid cost ledger rows skipped: " + invalid + ".");
   return rows;
 }
 
@@ -75,8 +84,10 @@ const coveredByStore = (row: CostEntry, storeIds: Set<string>): boolean => {
   return id !== undefined && storeIds.has(id);
 };
 
-const ledgerUsd = (row: CostEntry): number | null =>
-  typeof row.actualUsd === "number" ? row.actualUsd : typeof row.estimatedUsd === "number" ? row.estimatedUsd : null;
+export const unknownPrice = (job: GenerationJob) =>
+  !priceKnown(job) && !job.receipt && !job.release && !job.refundedFailure;
+
+export type MoneyEntry = { at: number; spentUsd: number; estimatedUsd: number; unknownPriced: number };
 
 function summarise(job: GenerationJob, paths: ProjectPaths): JobSummary {
   const at = (states: string[]) => job.history.find((entry) => states.includes(entry.state))?.at;
@@ -87,7 +98,7 @@ function summarise(job: GenerationJob, paths: ProjectPaths): JobSummary {
   // Whether the user could cancel it now, and why not (D12, A9): the same rule job:cancel applies.
   const support = cancelSupport(job);
   return {
-    id: job.operationId.slice(0, 128),
+    id: job.operationId,
     provider: text(job.provider, 64) ?? "unknown",
     ...(text(job.endpoint, 256) ? { endpoint: text(job.endpoint, 256) } : {}),
     ...(text(job.stage, 64) ? { step: text(job.stage, 64) } : {}),
@@ -108,7 +119,16 @@ function summarise(job: GenerationJob, paths: ProjectPaths): JobSummary {
 /**
  * The project's money. `since` (ms) limits spend to receipts and ledger rows at or after it (the home page's month).
  */
-export function readMoney(paths: ProjectPaths, options: { since?: number; ceilingUsd?: number } = {}): MoneyRead {
+export function readMoney(
+  paths: ProjectPaths,
+  options: {
+    since?: number;
+    ceilingUsd?: number;
+    onEntry?: (entry: MoneyEntry) => void;
+    summary?: boolean;
+    allJobs?: boolean;
+  } = {},
+): MoneyRead {
   const advisories: string[] = [];
   let opened: ReturnType<typeof openStore>;
   try {
@@ -127,6 +147,7 @@ export function readMoney(paths: ProjectPaths, options: { since?: number; ceilin
   };
   const inWindow = (iso: string | undefined) =>
     options.since === undefined || (iso !== undefined && Date.parse(iso) >= options.since);
+  let estimated = 0;
   let spent = 0;
   let reserved = 0;
   let unknown = 0;
@@ -139,18 +160,36 @@ export function readMoney(paths: ProjectPaths, options: { since?: number; ceilin
     spent += cost;
     reserved += job.reservedMicros / 1_000_000;
     // Unknown until billed: a receipt settles the price, and the month counts only its own jobs.
-    if (!priceKnown(job) && !job.receipt && inWindow(job.history[0]?.at)) {
+    const unpriced = unknownPrice(job) && inWindow(job.history[0]?.at ?? job.createdAt);
+    if (cost || unpriced)
+      options.onEntry?.({
+        at: Date.parse(job.receipt?.confirmedAt ?? job.history[0]?.at ?? job.createdAt),
+        spentUsd: cost,
+        estimatedUsd: 0,
+        unknownPriced: Number(unpriced),
+      });
+    if (unpriced) {
       unknown += 1;
       entry.unknownPriced += 1;
     }
   }
-  for (const row of readLedgerRows(paths)) {
+  for (const row of readLedgerRows(paths, advisories)) {
     if (coveredByStore(row, storeIds)) continue;
     if (!inWindow(row.ts)) continue;
     const entry = provider(row.provider ?? row.service ?? "unknown");
-    const usd = ledgerUsd(row);
+    const usd = row.actualUsd ?? null;
+    const estimate = usd === null ? row.estimatedUsd : null;
+    options.onEntry?.({
+      at: Date.parse(row.ts),
+      spentUsd: usd ?? 0,
+      estimatedUsd: estimate ?? 0,
+      unknownPriced: Number(usd === null && estimate == null),
+    });
     entry.jobs += 1;
-    if (usd === null) {
+    if (estimate != null) {
+      entry.estimatedUsd = (entry.estimatedUsd ?? 0) + estimate;
+      estimated += estimate;
+    } else if (usd === null) {
       unknown += 1;
       entry.unknownPriced += 1;
     } else {
@@ -160,11 +199,15 @@ export function readMoney(paths: ProjectPaths, options: { since?: number; ceilin
   }
   let maxAdmissibleUsd: number | null = null;
   let ceilingUsd: number | undefined = options.ceilingUsd;
+  let balance: Partial<Money> = {};
   if (opened) {
     try {
       ceilingUsd = opened.database.policy.ceilingUsd;
+      const { settledUsd, availableUsd, awaitingReceiptUsd, inFlightUsd } = opened.store.summary();
       maxAdmissibleUsd = opened.store.maxAdmissibleUsd();
+      balance = { settledUsd, availableUsd, awaitingReceiptUsd, inFlightUsd, maxAdmissibleUsd };
     } catch {
+      advisories.push("money: budget availability cannot be read.");
       maxAdmissibleUsd = null;
     }
   }
@@ -172,6 +215,10 @@ export function readMoney(paths: ProjectPaths, options: { since?: number; ceilin
   return {
     money: {
       ...(ceilingUsd !== undefined ? { ceilingUsd } : {}),
+      ...balance,
+      ...(estimated ? { estimatedUsd: round(estimated) } : {}),
+      ...(advisories.length ? { incomplete: true } : {}),
+      totalJobs: jobs.length,
       reservedUsd: round(reserved),
       spentUsd: round(spent),
       unknownPriced: unknown,
@@ -181,10 +228,12 @@ export function readMoney(paths: ProjectPaths, options: { since?: number; ceilin
           (a, b) => b.spentUsd + b.reservedUsd - (a.spentUsd + a.reservedUsd) || a.provider.localeCompare(b.provider),
         )
         .slice(0, 64),
-      jobs: jobs
-        .map((job) => summarise(job, paths))
-        .sort((a, b) => (b.submittedAt ?? "").localeCompare(a.submittedAt ?? "") || a.id.localeCompare(b.id))
-        .slice(0, 1000),
+      jobs: options.summary
+        ? []
+        : jobs
+            .map((job) => summarise(job, paths))
+            .sort((a, b) => (b.submittedAt ?? "").localeCompare(a.submittedAt ?? "") || a.id.localeCompare(b.id))
+            .slice(0, options.allJobs ? jobs.length : 1000),
     },
     maxAdmissibleUsd,
     advisories,

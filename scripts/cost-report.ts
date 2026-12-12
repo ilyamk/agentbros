@@ -27,6 +27,8 @@ import {
   validateProjectId,
   assertPathWithin,
 } from "../src/lib/cli/index.js";
+import { readMoney, type Money } from "../src/lib/console/view/money.js";
+import { projectPaths } from "../src/lib/console/view/files.js";
 import { readLedger, totalUsd } from "../src/lib/cli/cost-log.js";
 import { pipelineDir } from "../src/lib/pipeline/paths.js";
 import { OperationStore } from "../src/lib/jobs/store.js";
@@ -111,9 +113,23 @@ function buildMarkdown(
   agg: Aggregate,
   raw: ReturnType<typeof readLedger>,
   pending: Pending,
+  money: Money,
 ): string {
   const lines: string[] = [];
   lines.push(`# Cost report — ${projectId}\n`);
+  lines.push(
+    "**Confirmed** " +
+      fmtUsd(money.spentUsd) +
+      " · **Reserved** " +
+      fmtUsd(money.reservedUsd) +
+      " · **Standalone estimates** " +
+      fmtUsd(money.estimatedUsd ?? 0) +
+      " · **Unknown prices** " +
+      money.unknownPriced +
+      "\n",
+  );
+  if (money.incomplete) lines.push("Some records could not be read. Totals may be incomplete.\n");
+  lines.push("## Ledger only\n");
   lines.push(`**Combined recorded actual/estimated total:** ${fmtUsd(agg.totalUsd)}  `);
   lines.push(`**Known subtotal:** ${fmtUsd(agg.knownSubtotalUsd)}; **Unpriced entries:** ${agg.unknownEntries}  `);
   lines.push(`**Ledger entries:** ${agg.totalEntries}\n`);
@@ -204,6 +220,7 @@ runScript(async () => {
   emitProgress(`Reading ledger for ${projectId}…`);
   const entries = readLedger(projectId);
   const agg = aggregate(entries);
+  const { money } = readMoney(projectPaths(process.cwd(), projectId), { summary: true });
   const pending = markLedgerEstimates(new OperationStore(projectId).pendingReconciliation(), entries);
   const reservedMicros = pending
     .filter((job) => job.estimateInTotalUsd === undefined)
@@ -212,7 +229,7 @@ runScript(async () => {
   let outPath: string | undefined;
   if (!jsonOnly) {
     outPath = path.join(dir, "cost-report.md");
-    writeFileSync(outPath, buildMarkdown(projectId, agg, entries, pending), { encoding: "utf-8" });
+    writeFileSync(outPath, buildMarkdown(projectId, agg, entries, pending, money), { encoding: "utf-8" });
     emitProgress(`Wrote ${outPath}`);
   }
 
@@ -220,6 +237,11 @@ runScript(async () => {
     outputs: outPath ? [outPath] : [],
     metadata: {
       projectId,
+      confirmedUsd: money.spentUsd,
+      standaloneEstimatedUsd: money.estimatedUsd ?? 0,
+      reservedUsd: money.reservedUsd,
+      unknownPriced: money.unknownPriced,
+      incomplete: money.incomplete ?? false,
       totalUsd: agg.totalUsd,
       totalEntries: agg.totalEntries,
       unknownEntries: agg.unknownEntries,
