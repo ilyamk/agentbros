@@ -61,7 +61,8 @@ function prepareWindows(grade: Grade, gradeFile: string, input: string, work: st
         message: `Window "${window.name}": a shape window needs box or track`,
       });
     }
-    const maskFile = path.join(work, `window-${index}.mkv`);
+    // Preserve the source frame grid. Millisecond mask timestamps can add a frame at the blend.
+    const maskFile = path.join(work, `window-${index}.nut`);
     runColourWorker(
       "mask",
       {

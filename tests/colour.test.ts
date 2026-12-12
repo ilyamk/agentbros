@@ -592,7 +592,8 @@ test("temporal scan flags a single-frame exposure jump, ignoring a sustained cut
 });
 
 test("a timeline window uses source time and stops at its exclusive end", worker, () => {
-  const clip = encode(path.join(work, "grey.mp4"), "color=c=0x505050:s=160x90:r=30");
+  const clip = path.join(work, "grey.mp4");
+  ffmpeg("-f", "lavfi", "-i", "color=c=0x505050:s=160x90:r=30", "-frames:v", "30", "-c:v", "libx264", ...TAGS, clip);
   const file = path.join(work, "patch.json"),
     timeline = path.join(work, "window-timeline.json");
   writeFileSync(
