@@ -7,6 +7,15 @@
  */
 import type { ProposalRoute, Rational, ReviewClip, ReviewState, ReviewTrack } from "../api";
 import type { editEn } from "./edit.strings";
+import {
+  CUT_PRESENTATIONS,
+  cutReferenceFrames,
+  cutTimelineDuration,
+  isCutFieldValue,
+  isCutPresentation,
+  type CutField,
+  type CutPresentationBlock,
+} from "../../../../../src/lib/fx/cut-transitions";
 
 export const OPERATIONS = [
   "move",
@@ -108,6 +117,8 @@ export function unsupportedReason(operation: Operation, track: ReviewTrack, clip
       return track.kind === "visual" ? undefined : "visualSplit";
     case "transfer":
       return track.kind === "visual" ? undefined : "transfer";
+    case "transition":
+      return track.kind === "visual" ? undefined : "visualTransition";
     case "audio-position":
     case "audio-trim":
       return isAudio(track) ? undefined : "audioPosition";
@@ -162,8 +173,9 @@ export function defaultFields(
     case "rate":
       return { "rate-num": String(clip.rate.num), "rate-den": String(clip.rate.den) };
     case "transition": {
-      const transition = clip.transition as { kind?: string; duration?: Rational } | undefined;
+      const transition = clip.transition;
       return {
+        "transition-kind": transition?.kind === "presentation" ? transition.block : (transition?.kind ?? "cut"),
         "fade-frames": String(transition?.kind === "fade" && transition.duration ? number(transition.duration) : 0),
       };
     }
@@ -218,6 +230,69 @@ const text = (values: FieldValues, id: string) => {
   const value = values[id];
   return typeof value === "string" ? value : "";
 };
+
+const DEFAULT_TIMEBASE = frame(30);
+export const transitionFieldId = (block: string, key: string) => `transition-${block}-${key}`;
+
+const priorPresentation = (clip: ReviewClip, block: string) =>
+  clip.transition?.kind === "presentation" && clip.transition.block === block ? clip.transition : undefined;
+
+export function presentationDurationField(state: ReviewState, clip: ReviewClip, block: CutPresentationBlock): string {
+  const prior = priorPresentation(clip, block);
+  return String(
+    prior
+      ? cutReferenceFrames(prior.duration, state.timebase ?? DEFAULT_TIMEBASE)
+      : CUT_PRESENTATIONS[block].defaultFrames,
+  );
+}
+
+export function presentationFieldValue(clip: ReviewClip, block: CutPresentationBlock, field: CutField): string {
+  const props = priorPresentation(clip, block)?.props;
+  // Match Cut inherits the outgoing anchor when an incoming coordinate is omitted.
+  const inherited = field.key === "toX" ? props?.originX : field.key === "toY" ? props?.originY : undefined;
+  return String(props?.[field.key] ?? inherited ?? field.default);
+}
+
+function transitionCommand(state: ReviewState, clip: ReviewClip, values: FieldValues): ReviewClip["transition"] {
+  const block = text(values, "transition-kind");
+  if (block === "cut") return { kind: "cut" };
+  if (block === "fade" || block === "") {
+    const frames = integerField(values, "fade-frames");
+    return frames === 0 ? { kind: "cut" } : { kind: "fade", duration: frame(frames) };
+  }
+
+  const prior = priorPresentation(clip, block);
+  // An existing experimental presentation can be left in place or explicitly replaced.
+  if (!isCutPresentation(block)) {
+    if (prior) return prior;
+    throw new EditInputError("transitionFields");
+  }
+  const specification = CUT_PRESENTATIONS[block];
+  const baseline = presentationDurationField(state, clip, block);
+  const durationId = transitionFieldId(block, "duration");
+  const durationText = values[durationId] === undefined ? baseline : text(values, durationId).trim();
+  const unchangedDuration = prior && durationText === baseline;
+  const edited: Record<string, string | number> = {};
+  for (const field of specification.fields) {
+    const id = transitionFieldId(block, field.key);
+    if (values[id] === undefined) continue;
+    const raw = text(values, id).trim();
+    if (raw === presentationFieldValue(clip, block, field)) continue;
+    const value = field.type === "number" && raw ? Number(raw) : raw;
+    if (!isCutFieldValue(field, value)) throw new EditInputError("transitionFields");
+    edited[field.key] = value;
+  }
+  if (unchangedDuration && !Object.keys(edited).length) return prior;
+  const frames = Number(durationText);
+  if (
+    !unchangedDuration &&
+    (!Number.isInteger(frames) || frames < specification.minFrames || frames > specification.maxFrames)
+  )
+    throw new EditInputError("transitionDuration");
+  const duration = unchangedDuration ? prior.duration : cutTimelineDuration(frames, state.timebase ?? DEFAULT_TIMEBASE);
+  const props = { ...prior?.props, ...edited };
+  return { kind: "presentation", block, duration, ...(Object.keys(props).length ? { props } : {}), source: "editor" };
+}
 
 /** review:ui `integer()`: `Number(value)` must be a safe integer (so a blank field reads as 0, as before). */
 export function integerField(values: FieldValues, id: string): number {
@@ -279,8 +354,8 @@ export function structuredCommand(
     case "rate":
       return { ...base, rate: { num: integerField(values, "rate-num"), den: integerField(values, "rate-den") } };
     case "transition": {
-      const frames = integerField(values, "fade-frames");
-      return { ...base, transition: frames === 0 ? { kind: "cut" } : { kind: "fade", duration: frame(frames) } };
+      if (track.kind !== "visual") throw new EditInputError("visualTransition", "unsupported");
+      return { ...base, transition: transitionCommand(state, clip, values) };
     }
     case "captions": {
       if (!clip.captions?.length) throw new EditInputError("noCaptions");

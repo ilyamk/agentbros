@@ -11,13 +11,17 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input, Label, Textarea } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { CUT_PRESENTATIONS, isCutPresentation } from "../../../../../src/lib/fx/cut-transitions";
 import {
   COPY_LIMITS,
   currentClip,
   isOperation,
   number,
   OPERATIONS,
+  presentationDurationField,
+  presentationFieldValue,
   REFRAME_FORMATS,
+  transitionFieldId,
   unsupportedReason,
   type Operation,
 } from "./edit-commands";
@@ -84,8 +88,92 @@ export function OperationForm({ state, session, snap, t }: EditPartProps) {
         return [field("edit-start", fl.sourceStart), field("edit-end", fl.sourceEnd)];
       case "rate":
         return [field("rate-num", fl.rateNum), field("rate-den", fl.rateDen)];
-      case "transition":
-        return field("fade-frames", fl.fadeFrames);
+      case "transition": {
+        const block = str("transition-kind") || "cut";
+        const preset = isCutPresentation(block) ? block : undefined;
+        const labels = t.transition;
+        const keys = Object.keys(CUT_PRESENTATIONS) as (keyof typeof CUT_PRESENTATIONS)[];
+        const unknownBlock = block !== "cut" && block !== "fade" && !preset;
+        return (
+          <>
+            <div className="flex min-w-0 flex-col gap-1 sm:col-span-2">
+              <Label htmlFor="transition-kind">{labels.kind}</Label>
+              <SelectField
+                id="transition-kind"
+                value={block}
+                onValueChange={(value) => {
+                  if (value === "fade" && str("fade-frames") === "0") session.setField("fade-frames", "8");
+                  session.setField("transition-kind", value);
+                }}
+                options={[
+                  { value: "cut", label: labels.cut },
+                  { value: "fade", label: labels.fade },
+                  ...keys.map((key) => ({ value: key, label: labels.blocks[key] })),
+                  ...(unknownBlock ? [{ value: block, label: block }] : []),
+                ]}
+              />
+            </div>
+            {block === "fade" ? field("fade-frames", fl.fadeFrames) : null}
+            {preset ? (
+              <>
+                <Field
+                  id={transitionFieldId(preset, "duration")}
+                  label={labels.duration}
+                  type="number"
+                  min={String(CUT_PRESENTATIONS[preset].minFrames)}
+                  max={String(CUT_PRESENTATIONS[preset].maxFrames)}
+                  step="any"
+                  value={
+                    values[transitionFieldId(preset, "duration")] === undefined
+                      ? presentationDurationField(state, clip, preset)
+                      : str(transitionFieldId(preset, "duration"))
+                  }
+                  onChange={set(transitionFieldId(preset, "duration"))}
+                />
+                {CUT_PRESENTATIONS[preset].fields.map((parameter) => {
+                  const id = transitionFieldId(preset, parameter.key);
+                  const value = values[id] === undefined ? presentationFieldValue(clip, preset, parameter) : str(id);
+                  const label = labels.props[parameter.key as keyof typeof labels.props];
+                  if (parameter.type === "choice")
+                    return (
+                      <div key={id} className="flex min-w-0 flex-col gap-1">
+                        <Label htmlFor={id}>{label}</Label>
+                        <SelectField
+                          id={id}
+                          value={value}
+                          onValueChange={set(id)}
+                          options={parameter.choices.map((item) => ({
+                            value: item,
+                            label: labels.directions[item as keyof typeof labels.directions],
+                          }))}
+                        />
+                      </div>
+                    );
+                  return (
+                    <Field
+                      key={id}
+                      id={id}
+                      label={label}
+                      type={parameter.type === "number" ? "number" : "text"}
+                      value={value}
+                      onChange={set(id)}
+                      {...(parameter.type === "number"
+                        ? {
+                            min: String(parameter.min),
+                            max: String(parameter.max),
+                            step: String(parameter.step),
+                          }
+                        : {})}
+                    />
+                  );
+                })}
+                <Notice>{labels.hint}</Notice>
+              </>
+            ) : null}
+            {unknownBlock ? <Notice>{labels.unknown}</Notice> : null}
+          </>
+        );
+      }
       case "captions":
         return (clip.captions ?? []).map((caption, i) =>
           field(

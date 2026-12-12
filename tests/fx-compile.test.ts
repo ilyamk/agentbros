@@ -203,7 +203,7 @@ test("a transition the timeline cannot draw is excluded, and durations keep to t
     plan(
       [],
       [
-        { afterClip: "K1", block: "slice-panels", durationMs: 267 },
+        { afterClip: "K1", block: "frame-to-object", durationMs: 267 },
         { afterClip: "K1", block: "whip-pan", durationMs: 900 },
       ],
     ),
@@ -212,6 +212,26 @@ test("a transition the timeline cannot draw is excluded, and durations keep to t
   );
   assert.match(result.excluded[0]!.reason, /not a cut transition the timeline draws/);
   assert.equal(result.transitions[0]!.durationFrames, 16);
+});
+
+test("the FX compiler accepts bounded two-clip presentations and refuses a second effect on the same seam", () => {
+  const placements = [
+    { afterClip: "K1", block: "slice-panels", durationMs: 533, props: { count: 3, direction: "down" } },
+    { afterClip: "K1", block: "noise-matte-wipe" },
+  ];
+  const result = compileFxPlan(plan([], placements), timeline(), context);
+  assert.deepEqual(
+    result.transitions.map((row) => row.block),
+    ["slice-panels"],
+  );
+  assert.match(result.excluded[0]!.reason, /more than one/);
+  const invalid = compileFxPlan(
+    plan([], [{ afterClip: "K1", block: "pixel-resolve", props: { cell: 0.01 } }]),
+    timeline(),
+    context,
+  );
+  assert.equal(invalid.commands.length, 0);
+  assert.match(invalid.excluded[0]!.reason, /properties: cell/);
 });
 
 test("transitions go on the cut after a picture clip, and only where both clips can hold them", () => {

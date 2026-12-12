@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { EditCommandSchema, TimelineIRSchema, TimelineOverlaySchema, type TimelineIR } from "../src/types/timeline";
 import { applyEdit } from "../src/lib/timeline-ir/commands";
 import { compileTimelineIR } from "../src/lib/timeline-ir/compiler";
+import { clearFxCommands } from "../src/lib/fx/apply";
 import { assertOverlayBlocks, rebaseOverlays } from "../src/lib/timeline-ir/overlays";
 
 const f = (num: number, den = 1) => ({ num, den });
@@ -26,6 +27,62 @@ const base = (): TimelineIR => ({
   ],
 });
 const sha = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
+
+test("Studio can place adjacent presentations without changing speech, captions or the exact output interval", () => {
+  const original = base();
+  original.tracks[0]!.clips.push(clip("c", 300, 500));
+  original.tracks[0]!.clips[0]!.captions = [{ id: "w", text: "Keep this line", start: f(5), end: f(16) }];
+  const first = { type: "transition", trackId: "visual", clipId: "a" };
+  const second = { ...first, clipId: "b" };
+  const transitioning = applyEdit(original, {
+    type: "batch",
+    commands: [
+      { ...first, transition: { kind: "presentation", block: "noise-matte-wipe", duration: f(11), source: "editor" } },
+      {
+        ...second,
+        transition: {
+          kind: "presentation",
+          block: "pixel-resolve",
+          duration: f(20),
+          source: "editor",
+          props: { cell: 0.065 },
+        },
+      },
+    ],
+  });
+  const before = compileTimelineIR(original);
+  const after = compileTimelineIR(transitioning);
+  assert.equal(after.durationInFrames, before.durationInFrames);
+  assert.deepEqual(after.tracks[1], before.tracks[1]);
+  assert.deepEqual(
+    after.tracks[0]!.clips.map(({ transition: _transition, ...c }) => c),
+    before.tracks[0]!.clips.map(({ transition: _transition, ...c }) => c),
+  );
+  assert.deepEqual(clearFxCommands(transitioning), []);
+  const short = base();
+  short.tracks[0]!.clips[1]!.source.end = f(301);
+  assert.throws(
+    () =>
+      applyEdit(short, {
+        ...first,
+        transition: { kind: "presentation", block: "noise-matte-wipe", duration: f(10), source: "editor" },
+      }),
+    /Invalid transition/,
+  );
+  for (const [block, duration, props, pattern] of [
+    ["glyph-to-shape", f(12), {}, /Unsupported timeline transition/],
+    ["cut-flash", f(9), {}, /Invalid transition duration/],
+    ["zoom-through", f(12), { depth: 7 }, /Invalid transition properties/],
+  ] as const)
+    assert.throws(
+      () =>
+        applyEdit(original, {
+          ...first,
+          transition: { kind: "presentation", block, duration, props, source: "editor" },
+        }),
+      pattern,
+    );
+});
 const whip = { kind: "presentation" as const, block: "whip-pan", duration: f(8) };
 
 test("old timelines parse unchanged: the new optional fields add nothing", () => {
