@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.5.0
+
+### Breaking changes
+
+- Keep studio costs, media and review requests visible across projects, separate reservations from spend and refresh the console layout.
+
+  Migration: Rebuild the console with `pnpm console:build`, restart the server and reload open tabs together. Update standalone strict clients to accept the new optional fields, `step.planned` and job identifiers up to 200 characters. Existing projects and financial records need no migration. ([#120](https://github.com/ilyamk/agentbros/pull/120))
+
+### Motion library
+
+- Add 18 motion library blocks, editable timeline transitions and seven recipe pairs, with a local gallery and verified previews for all 534 formats. ([#118](https://github.com/ilyamk/agentbros/pull/118))
+
+### Providers and pricing
+
+- Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
+
+### CLI commands
+
+- generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
+
+### Bug fixes
+
+- Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
+
+- Respect exclusions and multi-clip requests, resolve playable starters by aspect and close the eight missing benchmark links. All 26 playbooks now include editorial direction, with optional source-bound cut comparisons and offline review.
+
+### Security fixes
+
+- Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
+
+### Contributors
+
+- Motion library: [@ilyamk](https://github.com/ilyamk)
+- Providers and pricing: [@ilyamk](https://github.com/ilyamk)
+- CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.4.0
 
 ### Task playbooks
