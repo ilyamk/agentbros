@@ -201,3 +201,48 @@ test("repair evidence freezes artifact hashes, caps attempts and rejects stale o
   writeFileSync(artifact, "tampered");
   assert.throws(() => recordRepairEvidence(path.join(root, "different-journal"), request), /artifact hash/);
 });
+
+test("presentation evidence brackets the real window and samples the swap, including asymmetric peaks", async () => {
+  const { CUT_PRESENTATIONS } = await import("../src/lib/fx/cut-transitions");
+  for (const [block, metadata] of Object.entries(CUT_PRESENTATIONS)) {
+    for (const fps of [24, 30, 60]) {
+      const f = (num: number) => ({ num, den: 1 });
+      const p = props();
+      p.timeline = {
+        version: 1,
+        projectId: "fixture",
+        timebase: f(30),
+        tracks: [
+          {
+            id: "visual",
+            kind: "visual",
+            clips: ["a", "b"].map((id, i) => ({
+              id,
+              assetId: "scene:" + id,
+              start: f(i * 90),
+              rate: f(1),
+              source: { start: f(0), end: f(90), timebase: f(30) },
+              transition: i
+                ? { kind: "cut" as const }
+                : {
+                    kind: "presentation" as const,
+                    block: block as keyof typeof CUT_PRESENTATIONS,
+                    duration: f(metadata.defaultFrames),
+                  },
+              captions: [],
+            })),
+          },
+        ],
+      };
+      const { events } = planEvidenceEvents(p, fps);
+      const n = Math.ceil((metadata.defaultFrames * fps) / 30),
+        peak = 3 * fps,
+        first = peak - Math.round(n * metadata.peak);
+      assert.deepEqual(
+        events.filter((e) => e.reasons.includes("a:transition")).map((e) => e.frame),
+        [first, peak, first + n - 1],
+        block + " " + fps,
+      );
+    }
+  }
+});

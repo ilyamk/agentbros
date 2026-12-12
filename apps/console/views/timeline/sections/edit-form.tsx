@@ -116,6 +116,24 @@ export function OperationForm({ state, session, snap, t }: EditPartProps) {
             {block === "fade" ? field("fade-frames", fl.fadeFrames) : null}
             {preset ? (
               <>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <Label htmlFor="transition-handles">{labels.edges}</Label>
+                  <SelectField
+                    id="transition-handles"
+                    value={
+                      str("transition-handles") ||
+                      (clip.transition?.kind === "presentation" && clip.transition.block === preset
+                        ? clip.transition.handles
+                        : undefined) ||
+                      "hold"
+                    }
+                    onValueChange={(value) => session.setField("transition-handles", value)}
+                    options={[
+                      { value: "hold", label: labels.held },
+                      { value: "source", label: labels.moving },
+                    ]}
+                  />
+                </div>
                 <Field
                   id={transitionFieldId(preset, "duration")}
                   label={labels.duration}

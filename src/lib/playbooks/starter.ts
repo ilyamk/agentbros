@@ -1,3 +1,4 @@
+import type { CatalogueItem } from "../library/catalogue";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { playbooksRoot } from "./project";
@@ -5,7 +6,7 @@ import type { Playbook, PlaybookFormat } from "../../types/playbook";
 
 export function readCatalogue(root = playbooksRoot()) {
   return JSON.parse(readFileSync(path.join(root, "docs/library/catalogue.json"), "utf8")) as {
-    items: { id: string; category: string; formats: string[] }[];
+    items: CatalogueItem[];
     styles?: { id: string }[];
   };
 }

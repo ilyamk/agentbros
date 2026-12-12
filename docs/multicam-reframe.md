@@ -1,6 +1,6 @@
 # Several cameras and vertical reframing
 
-Last updated: 2026-11-13
+Last updated: 2026-12-13
 
 Three local commands, no API keys, no paid calls: `multicam:sync` puts several recordings of one event on one clock, `multicam:angles` proposes which camera to show when, and `reframe:track` turns a landscape shot into a vertical (or square) crop path that the timeline renders frame by frame. Schemas: `src/types/multicam.ts`. Code: `src/lib/multicam/`, worker `scripts/workers/multicam.py`.
 
@@ -12,7 +12,7 @@ pnpm multicam:sync --inputs wide.mp4 close-a.mp4 close-b.mp4 lav-a.wav lav-b.wav
 
 - Every input needs sound. The first input is the reference (`--reference N` picks another); `--ids wide,camA,...` names the sources, otherwise file names do.
 - Each input's first audio stream is decoded to 48 kHz mono PCM. The coarse offset comes from BBC [audio-offset-finder](https://github.com/bbc/audio-offset-finder) 0.5.5 (`--json`, run through `uvx`, about 16 ms resolution at its default 8 kHz). GCC-PHAT on 48 kHz audio then refines it within ±20 ms, with a sub-sample parabolic peak. Whitening is limited to 60–5000 Hz, because clock drift inside a window dephases higher bins.
-- The offset is the median of the three loudest 2 s windows near the start of the overlap. The drift check repeats this near the end of the overlap (only when the overlap is at least 30 s; it searches up to 1000 ppm). `drift.ppm` is how much the offset grows per reference second, in millionths. `accumulatedMs` is the drift over the overlap. `needsResample` turns true when that drift exceeds `--drift-tolerance-ms` (default 16 ms, about half a frame at 30 fps). Resampling is reported, not done.
+- The offset is the median of the three loudest 2 s windows near the start of the overlap. At ≥30 s overlap the end check searches up to 1000 ppm. A weak or missing end measurement lowers confidence. `drift.ppm` is how much the offset grows per reference second, in millionths. `accumulatedMs` is the drift over the overlap. `needsResample` turns true when that drift exceeds `--drift-tolerance-ms` (default 16 ms, about half a frame at 30 fps). Resampling is reported, not done.
 - **Sign convention:** `offsetSec` is the reference time at which the source's audio t=0 lands: `referenceSec = sourceSec + offsetSec`. A negative offset means the source started before the reference. `videoOffsetSec` adds the container's audio/video start difference (ffprobe `start_time`): it is where the source's first video frame lands, so use it for picture.
 - **Confidence.** A source passes when audio-offset-finder's standard score is at least 10 (`--min-score`) and the GCC-PHAT peak is at least 3 times the next peak (`--min-peak-ratio`). Otherwise the command fails with `VALIDATION`, lists the reasons per source and writes nothing. The full report is in `details.report`. Typical causes are inputs that do not share audible sound, or a muted camera.
 

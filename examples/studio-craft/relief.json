@@ -1,0 +1,125 @@
+{
+  "projectId": "study-relief",
+  "recipeId": "documentary-story",
+  "topic": "Fault Lines",
+  "durationSec": 12,
+  "formats": [
+    "landscape",
+    "square",
+    "vertical"
+  ],
+  "editorial": {
+    "edition": "short",
+    "art": {
+      "palette": {
+        "background": "#eae5d7",
+        "text": "#193934",
+        "accent": "#be381c"
+      },
+      "typography": "Single centred sans serif title",
+      "material": "Uncoated ivory paper",
+      "light": "Diffuse daylight",
+      "lens": "Locked rostrum",
+      "motion": "restrained",
+      "sound": "silent",
+      "avoid": []
+    }
+  },
+  "beats": [
+    {
+      "id": "question",
+      "headline": "Fault Lines",
+      "durationSec": 3,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "relief",
+          "ground": "#eae5d7",
+          "ink": "#193934",
+          "glint": "#be381c",
+          "scale": 1.12,
+          "turns": 1,
+          "aperture": 0.76
+        }
+      }
+    },
+    {
+      "id": "context",
+      "headline": "Fault Lines",
+      "durationSec": 2.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "relief",
+          "ground": "#eae5d7",
+          "ink": "#193934",
+          "glint": "#be381c",
+          "scale": 1.8,
+          "turns": 1,
+          "aperture": 0.45
+        }
+      }
+    },
+    {
+      "id": "evidence",
+      "headline": "Fault Lines",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "silk",
+          "ground": "#eae5d7",
+          "ink": "#193934",
+          "glint": "#be381c",
+          "scale": 1.2,
+          "turns": -1,
+          "aperture": 0.6
+        }
+      }
+    },
+    {
+      "id": "interpretation",
+      "headline": "Fault Lines",
+      "durationSec": 3,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "relief",
+          "ground": "#eae5d7",
+          "ink": "#193934",
+          "glint": "#be381c",
+          "scale": 0.89,
+          "turns": 1,
+          "aperture": 0.24
+        }
+      }
+    },
+    {
+      "id": "resolution",
+      "headline": "Fault Lines",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "readingHoldSec": 1.2,
+      "template": {
+        "id": "text.word-reveal",
+        "version": 1,
+        "props": {
+          "text": "FAULT LINES"
+        }
+      }
+    }
+  ]
+}

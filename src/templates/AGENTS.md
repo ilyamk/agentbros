@@ -1,6 +1,6 @@
 # Templates — Agent Rules
 
-Last updated: 2026-11-16
+Last updated: 2026-12-13
 
 Reusable frame-driven components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here. `src/lib/design-tokens.ts` holds the default values. `RegisteredTemplate` and `TalkingHeadScene` still fade out over their last 9 frames; that is current behaviour, not a rule.
 
@@ -163,3 +163,5 @@ A new template, recipe or style goes into the playbooks of the tasks it serves i
 - [src/components/AGENTS.md](../components/AGENTS.md) for the compositions that mount these components.
 
 `scene.visualisation` displays pinned prepared plans directly, retaining the final reading hold; it does not inherit the older template exit fade.
+
+[Optical Lab](../../docs/optical-lab.md) covers `scene.optical` and measured light cues. `scene.light-form` takes its clock from the containing scene. Use [the editable studies](../../examples/studio-craft) to test close-ups and title holds.

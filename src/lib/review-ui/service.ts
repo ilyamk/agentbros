@@ -1,3 +1,4 @@
+import { assertProjectHandles } from "../timeline-ir/handles";
 import { vizProjectAdvice } from "../viz/integrity";
 import { authoredCopyCommand } from "./authored-copy";
 import { inspectReviewPack, reviewHash } from "../vision/review-pack";
@@ -102,6 +103,7 @@ export class ReviewService {
     this.store = new TimelineEditStore(path.join(this.project, "pipeline/timeline-edit.json"), (timeline, command) => {
       assertProjectAudioEdits(timeline, command, this.projectId, this.rootDir);
       assertProjectCopyEdits(timeline, command, this.projectId, this.rootDir);
+      assertProjectHandles(timeline, this.projectId, this.rootDir);
     });
   }
   /** Validate existing ancestors as well as final file; project cannot alias another project. */
@@ -515,6 +517,7 @@ export class ReviewService {
     const candidate = applyEdit(document.timeline, command);
     assertProjectAudioEdits(candidate, command, this.projectId, this.rootDir);
     assertProjectCopyEdits(candidate, command, this.projectId, this.rootDir);
+    assertProjectHandles(candidate, this.projectId, this.rootDir);
     const result = {
       revision: document.revision,
       timelineHash: hash(candidate),

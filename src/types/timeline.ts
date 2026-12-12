@@ -79,6 +79,8 @@ export const TimelineClipSchema = z
         z
           .object({
             kind: z.literal("presentation"),
+            /** Read unused picture frames on both sides without moving the audio edit. */
+            handles: z.enum(["hold", "source"]).optional(),
             block: z
               .string()
               .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)

@@ -61,7 +61,8 @@ function prepareWindows(grade: Grade, gradeFile: string, input: string, work: st
         message: `Window "${window.name}": a shape window needs box or track`,
       });
     }
-    const maskFile = path.join(work, `window-${index}.mkv`);
+    // Preserve the source frame grid. Millisecond mask timestamps can add a frame at the blend.
+    const maskFile = path.join(work, `window-${index}.nut`);
     runColourWorker(
       "mask",
       {
@@ -133,7 +134,9 @@ void runScript(async () => {
   try {
     const outputs: string[] = [];
     const metadata: Record<string, unknown> = { apiCalls: 0 };
+    const grades = new Map<string, string>();
     const bake = (gradeFile: string, target: string) => {
+      grades.set(target, gradeFile);
       const baked = bakeCube(loadGrade(gradeFile), gradeFile, target, size);
       return { path: baked.path, identity: baked.identity, maxDelta: baked.maxDelta };
     };
@@ -160,12 +163,7 @@ void runScript(async () => {
       requireFile(timelineFile);
       const timeline = loadTimeline(timelineFile);
       const dir = path.dirname(timelineFile);
-      for (const file of [timeline.base, ...timeline.segments.map((s) => s.grade)].filter((f): f is string => !!f))
-        if (loadGrade(path.resolve(dir, file)).windows?.length)
-          throw new CliErrorObject({
-            code: "INVALID_INPUT",
-            message: `${file} has windows; a timeline renders base grades only. Render that shot with --grade instead`,
-          });
+
       const base = timeline.base ? bake(path.resolve(dir, timeline.base), path.join(work, "base.cube")).path : null;
       const baked = timeline.segments.map((segment, index) => ({
         start: segment.start,
@@ -174,6 +172,15 @@ void runScript(async () => {
       }));
       const duration = args.input ? probeVideo(path.resolve(args.input)).duration : 0;
       segments = fillSegments(baked, duration, base);
+      for (const [cube, file] of grades) {
+        const grade = loadGrade(file);
+        const active = segments.filter((s) => s.cube === cube).map(({ start, end }) => ({ start, end }));
+        if (!active.length || !grade.windows?.length) continue;
+        const folder = mkdtempSync(path.join(work, "shot-"));
+        windows.push(
+          ...prepareWindows(grade, file, path.resolve(args.input!), folder, size).map((w) => ({ ...w, active })),
+        );
+      }
       metadata.segments = segments.map((s, i) => ({ index: i, start: s.start, end: s.end, graded: s.cube !== null }));
     }
     if (args.input && args.output) {
@@ -183,6 +190,9 @@ void runScript(async () => {
         input: path.resolve(args.input),
         output: path.resolve(args.output),
         segments,
+        inputConverted: segments.every(
+          (s) => s.cube && loadGrade(grades.get(s.cube)!).luts?.some((l) => l.position === "input"),
+        ),
         codec: (args.codec ?? "h264") as "h264" | "prores",
         crf: args.crf ?? 14,
         matrix: args.matrix,

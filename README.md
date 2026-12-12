@@ -86,7 +86,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 <table>
   <tr>
     <td align="center" width="20%"><h2>26</h2><sub>genres<br>(17 ready)</sub></td>
-    <td align="center" width="20%"><h2>244</h2><sub>motion-design<br>blocks (138 verified)</sub></td>
+    <td align="center" width="20%"><h2>301</h2><sub>motion-design<br>blocks (162 verified)</sub></td>
     <td align="center" width="20%"><h2>24</h2><sub>crew agents<br>on set</sub></td>
     <td align="center" width="20%"><h2>3</h2><sub>formats<br>9:16 · 1:1 · 16:9</sub></td>
     <td align="center" width="20%"><h2>0</h2><sub>API keys needed<br>to render</sub></td>
@@ -679,12 +679,48 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
 
 ## ✂️ Shorts editing
 
-<p align="center"><img alt="Shorts editing: 42 of the edit moves, each rendered on the same vertical take" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
-<p align="center"><sub>Real frames from <code>pnpm fx:showcase</code>: one stock talk, one move per tile. Stock footage, Pexels.</sub></p>
+<p align="center"><img alt="82 edits on one interview" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
+<p align="center"><strong>82 edits on one interview</strong><br><sub>World Economic Forum interview, Davos 2026. Each example uses the same 4.4 seconds. Twelve camera and artwork pairs play together. <a href="docs/reels-interview.md">Shots, sources and reproduction</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
+
+<p align="center">38 more editing techniques and two timed layouts · <a href="docs/reel-studies.md">View the shot map and contact sheets</a></p>
+<p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="38 portrait studies on one interview" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
+
+<details>
+<summary>Open the storyboard · 01–82</summary>
+
+**01–13 · Accents**
+
+![Accents](docs/readme/shorts-editing-accents.jpg)
+
+**14–24 · Captions**
+
+![Captions](docs/readme/shorts-editing-captions.jpg)
+
+**25–32 · Camera**
+
+![Camera](docs/readme/shorts-editing-camera.jpg)
+
+**33–41 · Cuts**
+
+![Cuts](docs/readme/shorts-editing-cuts.jpg)
+
+**42–57 · Behind the speaker**
+
+![Behind the speaker](docs/readme/shorts-editing-depth.jpg)
+
+**58–69 · Framing and light**
+
+![Framing and light](docs/readme/shorts-editing-picture.jpg)
+
+**70–82 · Interface and data**
+
+![Interface and data](docs/readme/shorts-editing-cards.jpg)
+
+</details>
 
 Shorts editing turns a long recording, or a talk you already cut, into vertical clips that stand alone. The crew transcribes the take and tightens it to short-form pace. It ranks candidate clips by their hook, places captions and a vertical crop that follows the speaker, then writes a word-anchored effects plan at an intensity from 1 to 5. Every step is a reviewable file: you approve the clips and the plan's hash, and you listen before anything ships. Method: [`shorts-from-long`](playbooks/shorts-from-long/AGENTS.md) · [footage editing](docs/footage-editing.md) · [Reel FX](docs/reel-fx.md).
 
-**Every move we have:** **Clips:** hook inside 3 s, ranked by `shorts:rank` · stands alone · ends on the payoff · clean loop end · short-form pace (pauses, fillers, retakes) · chapters and series · multicam angles · vertical crop that follows the speaker · platform safe zones. **Captions:** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter. **Camera:** punch-in · slow push · camera kick · locked-on brackets · shoulder zoom · headline box · rabbit hole · Dutch tilt. **Cuts:** whip pan · zoom-through · light burn · cut flash · match cut. **Words behind the speaker:** pop word · huge strike · crayon write · LED sign · pastel word · red collage · headline wall · shortcut rain · the bill · noise wall. **Arrays behind the speaker:** orbit · carousel · fan build · profile wall · phone fan · line-up. **Light and grade:** mood grade · vignette · grade swipe · spotlight · dot reveal · film strip. **Reframe:** split headline · card drop · B-roll split · reel frame · place in grid · cover star · halftone paper. **UI:** checklist · check pills · tier list · settings toggles · message bubbles · widget rings. **Data:** glass graph and bento · select and resize · countdown flip · wave trim · stat odometer. **Accents:** hook text · lower third · stamp · end-card loop · tape label · brand pill · sticker pop · scribble · pause and point · uninstall glitch.
+**Every move we have:** **Clips:** hook inside 3 s, ranked by `shorts:rank` · stands alone · ends on the payoff · clean loop end · short-form pace (pauses, fillers, retakes) · chapters and series · multicam angles · vertical crop that follows the speaker · platform safe zones. **Captions:** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter. **Camera:** punch-in · slow push · camera kick · locked-on brackets · shoulder zoom · headline box · rabbit hole · Dutch tilt. **Cuts:** whip pan · zoom-through · light burn · cut flash · match cut · crystal gate · slice panels · noise matte wipe · pixel resolve. **Words behind the speaker:** pop word · huge strike · crayon write · LED sign · pastel word · red collage · headline wall · shortcut rain · the bill · noise wall. **Arrays behind the speaker:** orbit · carousel · fan build · profile wall · phone fan · line-up. **Light and grade:** mood grade · vignette · grade swipe · spotlight · dot reveal · film strip. **Reframe:** split headline · card drop · B-roll split · reel frame · place in grid · cover star · halftone paper. **UI:** checklist · check pills · tier list · settings toggles · message bubbles · widget rings. **Data:** glass graph and bento · select and resize · countdown flip · wave trim · stat odometer. **Accents:** type focus pull · perforated ticket · dry marker pass · hook text · lower third · stamp · end-card loop · tape label · brand pill · sticker pop · scribble · pause and point · uninstall glitch.
 
 <p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
 

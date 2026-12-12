@@ -34,6 +34,14 @@ const origin = [amount("originX", 0.5, 0, 1), amount("originY", 0.5, 0, 1)];
 
 /** Browser-safe metadata. Durations are expressed as frames on the 30 fps reference clock. */
 export const CUT_PRESENTATIONS = {
+  "crystal-gate": {
+    sfx: "whoosh",
+    peak: 0.5,
+    minFrames: 10,
+    maxFrames: 36,
+    defaultFrames: 26,
+    fields: [choice("direction", "right", ["right", "left"]), amount("facets", 7, 3, 12, 1), colour("edge", "#ffcf90")],
+  },
   "whip-pan": {
     sfx: "whoosh",
     peak: 0.5,

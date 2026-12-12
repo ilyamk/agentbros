@@ -1,3 +1,5 @@
+import { opticalStock } from "../../motion/library/effects/optical/plan";
+import { lightFormStock } from "../../motion/library/effects/light-form-plan";
 import { vizSceneDefaults } from "../viz/example-plan";
 import { TemplateInstanceSchema, type TemplateId, type TemplateInstance } from "../../types/templates";
 export type TemplateEntry = {
@@ -38,14 +40,21 @@ function entry(
     purpose,
     tags,
     formats: ["vertical", "square", "landscape"],
-    motion: id.includes("scale")
-      ? "frame-driven scale spring; default damping200; scale0.85→1; soft opt-in"
-      : id.includes("clip")
-        ? "frame-driven clip mask; no translated text"
-        : id.includes("caption")
-          ? "timestamp-derived opacity and emphasis; no independent clock"
-          : "frame-driven fade/spring; no CSS animation",
-    recommendedFrames: { entrance, hold: 60, exit: id === "scene.visualisation" ? 0 : 9 },
+    motion:
+      id === "scene.optical"
+        ? "Frame-locked WebGL 2 or physically lit glass with an integer cycle count"
+        : id.includes("scale")
+          ? "frame-driven scale spring; default damping200; scale0.85→1; soft opt-in"
+          : id.includes("clip")
+            ? "frame-driven clip mask; no translated text"
+            : id.includes("caption")
+              ? "timestamp-derived opacity and emphasis; no independent clock"
+              : "frame-driven fade/spring; no CSS animation",
+    recommendedFrames: {
+      entrance,
+      hold: 60,
+      exit: id === "scene.visualisation" || id === "scene.light-form" || id === "scene.optical" ? 0 : 9,
+    },
     syncPoints: ["scene-start", "accent-word", "scene-exit"],
     audioCueSlots: ["optional accent cue"],
     safeZone: "design-tokens",
@@ -68,6 +77,22 @@ const words = [
   { text: "clear", start: 0.7, end: 1.1 },
 ];
 export const TEMPLATE_REGISTRY: readonly TemplateEntry[] = [
+  entry(
+    "scene.optical",
+    "src/motion/library/effects/optical/Optical.tsx",
+    "An editable optical plate, light study or hero title with a locked frame clock",
+    ["optical", "material", "title", "particle", "glass", "terrain"],
+    opticalStock("liquid"),
+    0,
+  ),
+  entry(
+    "scene.light-form",
+    "src/motion/library/effects/LightForm.tsx",
+    "A frame-locked optical insert, with optional space for typography",
+    ["material", "geometry", "particles", "motion"],
+    lightFormStock("iris"),
+    0,
+  ),
   entry(
     "scene.visualisation",
     "src/motion/viz/VizScene.tsx",

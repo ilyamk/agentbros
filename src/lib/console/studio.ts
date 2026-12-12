@@ -35,6 +35,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
+import { monitorMaster } from "../audio/monitor";
 import { request } from "node:http";
 import { createServer } from "node:net";
 import path from "node:path";
@@ -263,12 +264,14 @@ export function rendersTimeline(rootDir: string, project: string): boolean {
 
 /**
  * The props `pnpm render --project <id> --format <format>` passes (with `--timeline` when the route renders the
- * journal; captions on, no audio master): the exact `--props` argument of the planned render command.
+ * journal and its selected monitor mix, captions on): the exact `--props` argument of the planned render command.
  */
 export async function studioProps(rootDir: string, project: string, format: VideoFormat): Promise<unknown> {
   const { planProjectRender } = await import("../render-plan");
+  const timeline = rendersTimeline(rootDir, project);
   const job = planProjectRender(project, format, rootDir, {
-    timeline: rendersTimeline(rootDir, project),
+    timeline,
+    audioMaster: timeline ? monitorMaster(rootDir, project) : undefined,
     captions: "on",
   }).jobs[0]!;
   return JSON.parse(job.args[job.args.indexOf("--props") + 1]!);

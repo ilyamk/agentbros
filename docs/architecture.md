@@ -1,12 +1,16 @@
 # Architecture
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
 The whole repository on one page, for an agent or a person about to change the harness: what each part is for, how the parts connect, where each fact is defined, and how to extend the system without breaking its shape. It links to the area `AGENTS.md` files for detail and never restates their tables. When this page and an area `AGENTS.md` disagree, the area file and the code win; fix this page.
 
 Making a video is not covered here: that starts at the root [AGENTS.md](../AGENTS.md) ("Start here"). A shorter tour for people: [how it works](how-it-works.md).
+
+[Studio craft](studio-craft.md) follows a shot from a playbook brief through editable recipe templates, timeline source handles, monitor mixes and delivery. The plan records intent and comparison evidence. The edit journal owns the cut. Render receipts bind the picture and mix. Human review remains mandatory for manual delivery.
+
+[Optical Lab](optical-lab.md) links shot planning, the `scene.optical` template, the WebGL and Three.js renderers, a timeline transition and a Blender plate.
 
 ## What the system is
 

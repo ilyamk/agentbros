@@ -31,6 +31,16 @@ void runScript(async () => {
         "Caption profile: outline-pop, italic-shadow, keyword-colour, word-box, line-box, chunky-stack, editorial-mix, clean-sentence, single-punch, typewriter or karaoke (the older word-highlight, bold-upper, boxed-word and keyword-emphasis still work)",
     },
     { name: "language", description: "Spoken language code, e.g. en, ru" },
+    {
+      name: "video-stream",
+      type: "number",
+      description: "Zero-based video ordinal, excluding cover art. Supply with --source and --audio-stream.",
+    },
+    {
+      name: "audio-stream",
+      type: "number",
+      description: "Zero-based production audio ordinal. Supply with --source and --video-stream.",
+    },
     { name: "source", description: "The recording to edit (repository-relative or absolute)" },
     { name: "cameras", description: "Comma list of other cameras of the same event (multicam)" },
     {
@@ -129,10 +139,19 @@ void runScript(async () => {
       code: "INVALID_INPUT",
       message: partial.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; "),
     });
+  const video = args["video-stream"],
+    audio = args["audio-stream"];
+  const selecting = video !== undefined || audio !== undefined;
+  if (selecting && (!args.source || ![video, audio].every((n) => Number.isSafeInteger(n) && n! >= 0)))
+    throw new CliErrorObject({
+      code: "INVALID_INPUT",
+      message: "Supply --source and both non-negative stream ordinals.",
+    });
   let result;
   try {
     result = footageNext(args.project!, {
       overrides,
+      ...(selecting ? { streams: { video: video!, audio: audio! } } : {}),
       save: args.save,
       ...(args.playbook ? { playbook: args.playbook } : {}),
     });

@@ -49,6 +49,7 @@ const overlap = 12;
 /** Exact allocation on the output clock. Explicit shot lengths and reading holds reserve their space first. */
 export function editorialPlan(request: Request, beatIds: readonly string[], fps: number) {
   const settings = request.editorial!;
+  if (settings.art?.sound === "silent" && settings.soundtrack) invalid("A silent treatment cannot mount music.");
   const edition = RECIPE_EDITIONS[request.recipeId];
   const byId = new Map(request.beats.map((beat) => [beat.id, beat]));
   const timing = new Map<string, { duration: number; transition: "cut" | "fade"; readingHold?: number }>();

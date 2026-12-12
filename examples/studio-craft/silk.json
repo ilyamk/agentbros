@@ -1,0 +1,128 @@
+{
+  "projectId": "study-silk",
+  "recipeId": "music-motion",
+  "topic": "Afterimage",
+  "durationSec": 12,
+  "formats": [
+    "landscape",
+    "square",
+    "vertical"
+  ],
+  "editorial": {
+    "edition": "short",
+    "art": {
+      "palette": {
+        "background": "#100e25",
+        "text": "#fbf9ff",
+        "accent": "#7972ff"
+      },
+      "typography": "Single centred sans serif title",
+      "material": "Brushed silk",
+      "light": "Lavender edge with a soft key",
+      "lens": "85 mm prime",
+      "motion": "kinetic",
+      "sound": "silent",
+      "avoid": []
+    },
+    "tempo": {
+      "bpm": 160
+    }
+  },
+  "beats": [
+    {
+      "id": "motif",
+      "headline": "Afterimage",
+      "durationSec": 3,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "silk",
+          "ground": "#100e25",
+          "ink": "#7972ff",
+          "glint": "#fbf9ff",
+          "scale": 1,
+          "turns": 1,
+          "aperture": 0.76
+        }
+      }
+    },
+    {
+      "id": "build",
+      "headline": "Afterimage",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "tide",
+          "ground": "#100e25",
+          "ink": "#7972ff",
+          "glint": "#fbf9ff",
+          "scale": 1.86,
+          "turns": 1,
+          "aperture": 0.45
+        }
+      }
+    },
+    {
+      "id": "accent",
+      "headline": "Afterimage",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "silk",
+          "ground": "#100e25",
+          "ink": "#7972ff",
+          "glint": "#fbf9ff",
+          "scale": 1.5,
+          "turns": -1,
+          "aperture": 0.6
+        }
+      }
+    },
+    {
+      "id": "variation",
+      "headline": "Afterimage",
+      "durationSec": 4,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "silk",
+          "ground": "#100e25",
+          "ink": "#7972ff",
+          "glint": "#fbf9ff",
+          "scale": 0.78,
+          "turns": 1,
+          "aperture": 0.24
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "headline": "Afterimage",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "readingHoldSec": 1.2,
+      "template": {
+        "id": "text.word-reveal",
+        "version": 1,
+        "props": {
+          "text": "AFTERIMAGE"
+        }
+      }
+    }
+  ]
+}

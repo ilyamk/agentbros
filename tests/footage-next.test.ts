@@ -1220,3 +1220,52 @@ test("every emitted pnpm command uses flags its script declares", () => {
     }
   }
 });
+
+test("multi-stream intake requires an explicit production track before making a copy", media, (t) => {
+  const root = scratch(t),
+    file = path.join(root, "takes.mp4");
+  ffmpeg([
+    "-f",
+    "lavfi",
+    "-i",
+    "testsrc2=size=160x90:duration=1",
+    "-f",
+    "lavfi",
+    "-i",
+    "sine=frequency=300:d=1",
+    "-itsoffset",
+    "0.4",
+    "-f",
+    "lavfi",
+    "-i",
+    "sine=frequency=850:d=1",
+    "-map",
+    "0:v",
+    "-map",
+    "1:a",
+    "-map",
+    "2:a",
+    "-c:v",
+    "libx264",
+    "-c:a",
+    "aac",
+    file,
+  ]);
+  assert.equal(probeSource(file, root).problems[0]?.fix, undefined);
+  assert.equal(probeSource(file, root, { video: 0, audio: 2 }).problems[0]?.fix, undefined);
+  const mapped = probeSource(file, root, { video: 0, audio: 1 }).problems[0]!;
+  assert.ok(mapped.fix!.includes("0:2"));
+  assert.ok(mapped.fix!.includes("-n"));
+  const run = spawnSync(mapped.fix![0]!, mapped.fix!.slice(1), { cwd: root });
+  assert.equal(run.status, 0, run.stderr.toString().slice(-260));
+  const samples = spawnSync(
+    "ffmpeg",
+    ["-loglevel", "error", "-i", mapped.fixedFile!, "-ar", "8000", "-ac", "1", "-f", "s16le", "-"],
+    { cwd: root },
+  ).stdout;
+  const peak = (from: number, to: number) =>
+    Math.max(...Array.from({ length: to - from }, (_, i) => Math.abs(samples.readInt16LE((from + i) * 2))));
+  assert.ok(peak(0, 2200) < 100);
+  assert.ok(peak(4000, 6000) > 500);
+  assert.match(mapped.fixedFile!, /takes-v0-a1-[0-9a-f]{16}.mp4/);
+});

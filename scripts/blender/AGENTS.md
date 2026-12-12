@@ -1,6 +1,8 @@
 # Blender shots — Agent Rules
 
-Last updated: 2026-11-20
+Last updated: 2026-12-13
+
+[Corona](../../docs/optical-lab.md) uses Geometry Nodes and the studio HDRI for a 120-frame iris reveal.
 
 Studio kit and shot templates for photoreal device shots, played in a film by the library block `blender-plate`, and a toy kit whose shots are the high-quality twins of six browser blocks. When a shot needs Blender at all: the `engine-selection` and `blender-3d` skills and [photoreal 3D](../../docs/photoreal-3d.md).
 

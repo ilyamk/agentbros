@@ -1,6 +1,6 @@
 # Colour grading
 
-Last updated: 2026-11-20
+Last updated: 2026-12-13
 
 Ten local commands, no API keys, no paid calls. They let an agent read a frame the way a colourist does, measure it, grade a video toward a target or a reference, and prove the result with numbers:
 
@@ -244,7 +244,7 @@ A grade can carry up to eight `windows[]`. Each is a correction on top of the ba
 | `shape` with `track` | A track file from `colour:track`                                                                    | The window follows the subject and switches off where the track is inactive                                                          |
 | `matte`              | A `pnpm matte --kind person` (or `subject`) output folder: `alpha/frame-NNNNN.png` and `matte.json` | Per-pixel subject mask (Apple Vision or BiRefNet); `feather` blurs its edge in pixels; `startFrame` and `fps` come from `matte.json` |
 
-`invert: true` grades everything outside the mask; `strength` mixes the window. Windows render only into video or still outputs: a `.cube` is a single global transform, so `--export-cube` carries the base grade and the windows stay in `grade.json`. A `timeline.json` refuses grades with windows; render such a shot with `--grade`.
+`invert: true` grades everything outside the mask; `strength` mixes the window. Windows render only into video or still outputs: a `.cube` is a single global transform, so `--export-cube` carries the base grade and the windows stay in `grade.json`. A `timeline.json` applies each grade’s windows only over its own segment. Supply masks on the source clock and check both sides of every boundary.
 
 ### Tracking: `colour:track`
 
@@ -377,6 +377,10 @@ pnpm colour:looks --input assets/clip.mp4 --lut public/projects/stark-promo/colo
 | RawTherapee Film Simulation Collection | HaldCLUT | not stated: do not import until confirmed                 |
 | G'MIC colour presets                   | .cube    | preset files' licence unclear                             |
 
+## Temporal checks and input transforms
+
+Add `--temporal` to `colour:check` to decode the whole render at 32 × 18 and flag isolated luma or chroma spikes. Inspect each flag with its neighbours. This pass cannot certify local detail or sustained flicker. For tagged PQ, HLG, log100 and log316, every used grade requires an input LUT. Verify the source and Rec.709 transform manually, including for untagged media.
+
 ## Determinism and tests
 
 - Every image and number is a pure function of the decoded frames.
@@ -393,7 +397,5 @@ pnpm colour:looks --input assets/clip.mp4 --lut public/projects/stark-promo/colo
 - Per-shot face regions (or a face detector) for target skin, instead of one region for every shot.
 - A mood plan read from the script's beats and the music's energy, instead of typed values.
 - A face detector or person matte as the default skin key for per-shot matching, instead of the chroma rule.
-- Temporal checks in the gate: frame-to-frame luma and hue flicker across a render.
-- Windows in a `timeline.json` render (today a timeline refuses a grade with windows).
 - A face detector with pinned weights for skin regions.
 - An ACES or log input transform library.

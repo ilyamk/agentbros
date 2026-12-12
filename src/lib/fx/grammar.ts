@@ -40,7 +40,8 @@ export const GRAMMAR: readonly GrammarRow[] = [
     low: "skip at 1; `cam-punch` at 2",
     mid: "`cam-punch` on the stressed word",
     high: "`behind-pop-word` or `cam-headline-box`",
-    alternatives: "`acc-tape-label`, `behind-crayon-write` (4–5)",
+    alternatives:
+      "`acc-focus-lock` for a stressed word or `acc-marker-pass` for a term (2–4), `acc-tape-label`, `behind-crayon-write` (4–5)",
     class: "camera / accent",
     soundLow: "none",
     soundHigh: "none at 3; a soft sub or tick at 4–5",
@@ -81,7 +82,8 @@ export const GRAMMAR: readonly GrammarRow[] = [
     low: "a tick in the list card",
     mid: "a tick in the list card",
     high: "a tick in the list card",
-    alternatives: "`ui-check-pills`, `acc-sticker-pop` when there is no list card (4–5)",
+    alternatives:
+      "`acc-tear-ticket` for a chapter (2–4), `ui-check-pills`, `acc-sticker-pop` when there is no list card (4–5)",
     class: "accent",
     soundLow: "quiet tick at 2",
     soundHigh: "a tick per item",

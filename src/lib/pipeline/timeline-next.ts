@@ -4,8 +4,10 @@
  * every command it names already exists (`pnpm render`, `pnpm qa:editorial`, `pnpm delivery`).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { hashFile } from "../assets/registry";
 import path from "node:path";
+import { planProjectRender } from "../render-plan";
+import { monitorMaster } from "../audio/monitor";
 import { filmStyleFile } from "../film-styles/binding";
 import { readProjectPlaybook } from "../playbooks/project";
 import type { CaptureMoment } from "./memory";
@@ -60,13 +62,13 @@ const readJson = (file: string): Record<string, unknown> | undefined => {
   }
 };
 const mtime = (file: string): number => (existsSync(file) ? statSync(file).mtimeMs : 0);
-const sha256File = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 /** A full render counts with its non-partial receipt; it is stale when project.json or the timeline journal changed after it. */
 function renderState(
   projectDir: string,
   outDir: string,
   format: string,
+  monitored: boolean,
 ): { state: "fresh" | "stale" | "missing"; receiptMtime: number } {
   const file = path.join(outDir, `${format}.mp4`);
   const receiptFile = `${file}.receipt.json`;
@@ -75,10 +77,14 @@ function renderState(
   if (!existsSync(file) || !receipt || receipt.partial) return { state: "missing", receiptMtime: 0 };
   const receiptMtime = mtime(receiptFile);
   const pinnedStyle = filmStyleFile(projectDir);
+  const sidecar = path.join(projectDir, "music", "monitor.wav.json");
+  const wav = path.join(projectDir, "music", "monitor.wav");
   for (const input of [
     path.join(projectDir, "project.json"),
     path.join(projectDir, "pipeline", "timeline-edit.json"),
     pinnedStyle,
+    sidecar,
+    ...(monitored ? [wav] : []),
   ]) {
     const suffix = path
       .relative(path.dirname(path.dirname(projectDir)), input)
@@ -87,14 +93,19 @@ function renderState(
     const entry = (receipt.sources ?? []).find((source) =>
       String(source.path).split(path.sep).join("/").endsWith(suffix),
     );
+    if (input === sidecar && !monitored) {
+      if (entry) return { state: "stale", receiptMtime };
+      continue;
+    }
+    const requireHash = input === pinnedStyle || input === sidecar || input === wav;
     if (!existsSync(input)) {
-      if (input === pinnedStyle && entry) return { state: "stale", receiptMtime };
+      if (requireHash && entry) return { state: "stale", receiptMtime };
       continue;
     }
     const fresh =
       entry && typeof entry.sha256 === "string"
-        ? entry.sha256 === sha256File(input)
-        : input !== pinnedStyle && receiptMtime >= mtime(input);
+        ? entry.sha256 === hashFile(input)
+        : !requireHash && receiptMtime >= mtime(input);
     if (!fresh) return { state: "stale", receiptMtime };
   }
   return { state: "fresh", receiptMtime };
@@ -132,9 +143,30 @@ export function timelineNext(projectId: string, rootDir = process.cwd()): Timeli
   const timeline = ["timeline-edit.json", "workflow-render.json"].some((file) =>
     existsSync(path.join(projectDir, "pipeline", file)),
   );
+  const mixCommand =
+    "pnpm audio:mix --project " + projectId + " --output public/projects/" + projectId + "/music/monitor.wav";
+  let monitor: string | undefined;
+  let problem: string | undefined;
+  if (timeline)
+    try {
+      monitor = monitorMaster(rootDir, projectId);
+      if (monitor) planProjectRender(projectId, undefined, rootDir, { timeline: true, audioMaster: monitor });
+    } catch (error) {
+      problem = error instanceof Error ? error.message : String(error);
+    }
+
   const renderArgs = (format: string) =>
-    ["pnpm render --project", projectId, "--format", format, ...(timeline ? ["--timeline"] : [])].join(" ");
-  const renders = Object.fromEntries(formats.map((format) => [format, renderState(projectDir, outDir, format)]));
+    [
+      "pnpm render --project",
+      projectId,
+      "--format",
+      format,
+      ...(timeline ? ["--timeline"] : []),
+      ...(monitor ? ["--audio-master", monitor] : []),
+    ].join(" ");
+  const renders = Object.fromEntries(
+    formats.map((format) => [format, renderState(projectDir, outDir, format, !!monitor)]),
+  );
   const qaFile = path.join(projectDir, "pipeline", "editorial-qa.json");
   const requestFile = `public/projects/${projectId}/pipeline/delivery/request.json`;
   const report = latestDeliveryReport(projectDir);
@@ -165,6 +197,15 @@ export function timelineNext(projectId: string, rootDir = process.cwd()): Timeli
     };
   };
 
+  if (problem)
+    return answer("render", {
+      action: "fix",
+      why:
+        "Cannot use the Studio monitor. " +
+        problem +
+        " Check the inputs and rebuild the mix, or move monitor.wav.json out of music to disable it.",
+      commands: [mixCommand + (monitor && existsSync(path.join(projectDir, "music", "monitor.wav")) ? " --force" : "")],
+    });
   const pending = formats.find((format) => renders[format]!.state !== "fresh");
   if (pending) {
     const stale = renders[pending]!.state === "stale";
@@ -175,6 +216,11 @@ export function timelineNext(projectId: string, rootDir = process.cwd()): Timeli
         : `No full ${pending} render of ${projectId} yet. The render writes out/${projectId}/${pending}.mp4 and its receipt, which delivery checks.`,
       commands: [renderArgs(pending)],
       optional: [
+        ...(timeline
+          ? [
+              `Mix dialogue and duck music for Studio and render with pnpm audio:mix --project ${projectId} --output public/projects/${projectId}/music/monitor.wav. Run next again after mixing.`,
+            ]
+          : []),
         `Preview a stretch first: ${renderArgs(pending)} --frames 0-299 (an excerpt; delivery never accepts it).`,
       ],
     });
@@ -231,6 +277,13 @@ export function timelineNext(projectId: string, rootDir = process.cwd()): Timeli
           "manualApproval and visualReview (reviewer, time, evidence): the user's, never written by an agent",
         ],
         optional: [
+          ...(monitor
+            ? [
+                'Use timeline=true and audioMaster="' +
+                  monitor +
+                  '" in the request. Timeline delivery defaults to this Studio mix.',
+              ]
+            : []),
           `Each variant in the request needs its own render: "captioned" is out/${projectId}/<format>.mp4 (rendered above); "clean" also needs ${renderArgs(primary)} --captions off. Request only "captioned" unless the user wants a clean copy.`,
           `"mode": "draft" in the request checks everything without a production-ready package.`,
         ],
