@@ -233,14 +233,9 @@
     </article>
   </main>
   <footer>
-    One 4.4 s excerpt from
-    <a
-      href="https://commons.wikimedia.org/wiki/File:Conversation_with_Elon_Musk_-_World_Economic_Forum_Annual_Meeting_2026.webm"
-      >World Economic Forum</a
-    >. Toronto cutaways by <a href="https://commons.wikimedia.org/wiki/File:A380_Taking_off_from_YYZ.webm">LeoTor</a>.
-    Both <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Excerpted, reframed, levelled and
-    overlaid. Independent study. Interface examples and edit notes are illustrative. No endorsement.
-    <a href="Sources.txt">Credits</a> · <a href="shots.json">Edit settings</a>
+    One 4.4 s World Economic Forum interview excerpt and Toronto cutaways by LeoTor. CC BY 4.0. Excerpted, reframed,
+    levelled and overlaid. Independent study. Interface examples and edit notes are illustrative. No endorsement.
+    <a href="Sources.txt">Sources and licence</a> · <a href="shots.json">Edit settings</a>
   </footer>
   <script>
     const shots = __SHOTS__,
@@ -333,10 +328,10 @@
     };
     compare.onclick = () => play(compare.getAttribute("aria-pressed") !== "true", true);
     $("input").oninput = draw;
-    document.onkeydown = (e) => {
-      if (e.target.matches("input,video")) return;
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
+    document.onkeydown = ({ target, key }) => {
+      if (target.matches("input,video")) return;
+      if (key === "ArrowLeft") step(-1);
+      if (key === "ArrowRight") step(1);
     };
     draw();
     select(active);

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { statSync, readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import path from "node:path";
+import { readCredits } from "../../src/lib/release/credits";
 import { frames, fps } from "./direction";
 import type { Shot } from "./programme";
 
@@ -13,8 +14,14 @@ for (const { id } of shots) {
     if (!statSync(file, { throwIfNoEntry: false })?.size) throw Error("Missing frame: " + file);
   }
 }
-const credit =
-  "World Economic Forum, Conversation with Elon Musk, Davos 2026 https://commons.wikimedia.org/wiki/File:Conversation_with_Elon_Musk_-_World_Economic_Forum_Annual_Meeting_2026.webm • Toronto cutaways by LeoTor https://commons.wikimedia.org/wiki/File:A380_Taking_off_from_YYZ.webm • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • Excerpted, reframed, levelled and overlaid. Independent editorial study. The graphics, UI examples and edit notes are not quotations or endorsements.";
+const record = readCredits(process.cwd()).find(({ id }) => id === "assets-davos-interview");
+if (record?.section !== "assets") throw Error("Missing interview credits");
+const credit = [
+  record.source,
+  record.licence,
+  record.status,
+  "Independent editorial study. Interface examples and edit notes are illustrative.",
+].join(" • ");
 for (const dir of ["clips", "stills"]) mkdirSync(path.join(output, dir), { recursive: true });
 writeFileSync(path.join(output, "Sources.txt"), credit + "\n");
 writeFileSync(path.join(output, "shots.json"), JSON.stringify(shots, null, 2));
