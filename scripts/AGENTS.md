@@ -2,6 +2,7 @@
 
 Last updated: 2026-12-12
 
+`playbook --direction` plans, compares and records editorial notes for a bound project ([guide](../docs/playbooks.md#direction-and-review)).
 Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Flag partial reads. Campaign init and next hand off via shell and MCP.
 
 Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.

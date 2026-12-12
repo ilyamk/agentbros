@@ -51014,6 +51014,11 @@
           "type": "string"
         },
         {
+          "name": "direction",
+          "required": false,
+          "type": "string"
+        },
+        {
           "name": "eval",
           "required": false,
           "type": "boolean"
@@ -51022,6 +51027,11 @@
           "name": "force",
           "required": false,
           "type": "boolean"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
         },
         {
           "name": "full",
@@ -51036,6 +51046,11 @@
         },
         {
           "name": "id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "input",
           "required": false,
           "type": "string"
         },
@@ -62093,6 +62108,18 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
+          "direction": {
+            "const": "show",
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "vertical",
+              "square",
+              "landscape"
+            ],
+            "type": "string"
+          },
           "id": {
             "maxLength": 32768,
             "minLength": 1,
@@ -178625,6 +178652,738 @@
       }
     },
     {
+      "id": "src/types/playbook-plan.ts#DirectionBriefSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "enum": [
+              "tiktok",
+              "instagram-reels",
+              "youtube-shorts",
+              "youtube",
+              "instagram-feed",
+              "linkedin",
+              "x",
+              "app-store",
+              "google-play",
+              "website",
+              "presentation"
+            ],
+            "type": "string"
+          },
+          "__schema1": {
+            "enum": [
+              "vertical",
+              "square",
+              "landscape"
+            ],
+            "type": "string"
+          },
+          "__schema10": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/__schema11"
+              },
+              {
+                "$ref": "#/$defs/__schema12"
+              }
+            ],
+            "type": "array"
+          },
+          "__schema11": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema12": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "__schema13": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "__schema2": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "__schema3": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "__schema4": {
+            "maxLength": 300,
+            "minLength": 3,
+            "type": "string"
+          },
+          "__schema5": {
+            "items": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "__schema6": {
+            "items": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "__schema7": {
+            "additionalProperties": false,
+            "properties": {
+              "block": {
+                "$ref": "#/$defs/__schema13"
+              },
+              "claim": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "end": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "fallback": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "focus": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "hold": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "sound": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "source": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "sourceSeconds": {
+                "$ref": "#/$defs/__schema10"
+              },
+              "start": {
+                "$ref": "#/$defs/__schema8"
+              }
+            },
+            "required": [
+              "id",
+              "start",
+              "end",
+              "hold",
+              "focus",
+              "claim",
+              "source",
+              "sound",
+              "fallback"
+            ],
+            "type": "object"
+          },
+          "__schema8": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema9": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "beats": {
+            "$ref": "#/$defs/__schema6"
+          },
+          "exclusions": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "format": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "motif": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "objective": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "platform": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "variant": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "required": [
+          "platform",
+          "format",
+          "objective",
+          "exclusions",
+          "motif",
+          "beats"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/playbook-plan.ts#DirectionPlanSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "__schema1": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "__schema10": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema11": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/__schema12"
+              },
+              {
+                "$ref": "#/$defs/__schema13"
+              }
+            ],
+            "type": "array"
+          },
+          "__schema12": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema13": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "__schema14": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "__schema15": {
+            "additionalProperties": false,
+            "properties": {
+              "sha256": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "stamp": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "required": [
+              "sha256",
+              "stamp"
+            ],
+            "type": "object"
+          },
+          "__schema16": {
+            "enum": [
+              "A",
+              "B",
+              "revise"
+            ],
+            "type": "string"
+          },
+          "__schema17": {
+            "type": "boolean"
+          },
+          "__schema2": {
+            "enum": [
+              "tiktok",
+              "instagram-reels",
+              "youtube-shorts",
+              "youtube",
+              "instagram-feed",
+              "linkedin",
+              "x",
+              "app-store",
+              "google-play",
+              "website",
+              "presentation"
+            ],
+            "type": "string"
+          },
+          "__schema3": {
+            "enum": [
+              "vertical",
+              "square",
+              "landscape"
+            ],
+            "type": "string"
+          },
+          "__schema4": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "__schema5": {
+            "maxLength": 300,
+            "minLength": 3,
+            "type": "string"
+          },
+          "__schema6": {
+            "items": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "maxItems": 12,
+            "type": "array"
+          },
+          "__schema7": {
+            "items": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "__schema8": {
+            "additionalProperties": false,
+            "properties": {
+              "block": {
+                "$ref": "#/$defs/__schema14"
+              },
+              "claim": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "end": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "fallback": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "focus": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "hold": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "id": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "sound": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "source": {
+                "$ref": "#/$defs/__schema10"
+              },
+              "sourceSeconds": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "start": {
+                "$ref": "#/$defs/__schema9"
+              }
+            },
+            "required": [
+              "id",
+              "start",
+              "end",
+              "hold",
+              "focus",
+              "claim",
+              "source",
+              "sound",
+              "fallback"
+            ],
+            "type": "object"
+          },
+          "__schema9": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "additionalProperties": false,
+            "properties": {
+              "beats": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "exclusions": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "format": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "motif": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "objective": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "platform": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "variant": {
+                "$ref": "#/$defs/__schema4"
+              }
+            },
+            "required": [
+              "platform",
+              "format",
+              "objective",
+              "exclusions",
+              "motif",
+              "beats"
+            ],
+            "type": "object"
+          },
+          "comparisons": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "basis": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "beat": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "createdAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string"
+                },
+                "cuts": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "$ref": "#/$defs/__schema10"
+                    },
+                    {
+                      "$ref": "#/$defs/__schema10"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "digests": {
+                  "items": false,
+                  "maxItems": 2,
+                  "minItems": 2,
+                  "prefixItems": [
+                    {
+                      "$ref": "#/$defs/__schema15"
+                    },
+                    {
+                      "$ref": "#/$defs/__schema15"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "key": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "review": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "character": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "choice": {
+                      "$ref": "#/$defs/__schema16"
+                    },
+                    "faithful": {
+                      "$ref": "#/$defs/__schema17"
+                    },
+                    "focus": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "frame": {
+                      "$ref": "#/$defs/__schema9"
+                    },
+                    "key": {
+                      "$ref": "#/$defs/__schema1"
+                    },
+                    "reason": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "recall": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "reviewer": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "rhythm": {
+                      "$ref": "#/$defs/__schema5"
+                    },
+                    "sound": {
+                      "$ref": "#/$defs/__schema5"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "reviewer",
+                    "frame",
+                    "choice",
+                    "faithful",
+                    "recall",
+                    "focus",
+                    "rhythm",
+                    "sound",
+                    "character",
+                    "reason"
+                  ],
+                  "type": "object"
+                },
+                "reviewedAt": {
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "type": "string"
+                },
+                "variable": {
+                  "$ref": "#/$defs/__schema5"
+                }
+              },
+              "required": [
+                "beat",
+                "cuts",
+                "variable",
+                "key",
+                "basis",
+                "digests",
+                "createdAt"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "playbook": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "revision": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "route": {
+            "enum": [
+              "film",
+              "footage",
+              "campaign",
+              "timeline",
+              "template",
+              "workflow"
+            ],
+            "type": "string"
+          },
+          "sources": {
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "propertyNames": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "object"
+          },
+          "version": {
+            "const": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "version",
+          "playbook",
+          "route",
+          "revision",
+          "brief",
+          "sources",
+          "comparisons"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/playbook-plan.ts#PairSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "beat": {
+            "maxLength": 48,
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "cuts": {
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "$ref": "#/$defs/__schema0"
+              }
+            ],
+            "type": "array"
+          },
+          "variable": {
+            "maxLength": 300,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "beat",
+          "cuts",
+          "variable"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/playbook-plan.ts#ReviewSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "__schema1": {
+            "maxLength": 300,
+            "minLength": 3,
+            "type": "string"
+          },
+          "__schema2": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema3": {
+            "enum": [
+              "A",
+              "B",
+              "revise"
+            ],
+            "type": "string"
+          },
+          "__schema4": {
+            "type": "boolean"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "character": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "choice": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "faithful": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "focus": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "frame": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "key": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "reason": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "recall": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "reviewer": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "rhythm": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "sound": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "required": [
+          "key",
+          "reviewer",
+          "frame",
+          "choice",
+          "faithful",
+          "recall",
+          "focus",
+          "rhythm",
+          "sound",
+          "character",
+          "reason"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/playbook.ts#PlaybookDirectionSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "maxLength": 300,
+            "minLength": 8,
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "comparison": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "development": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "landing": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "opening": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "reject": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "repair": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "sound": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "viewerTest": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        "required": [
+          "opening",
+          "development",
+          "landing",
+          "sound",
+          "comparison",
+          "reject",
+          "repair",
+          "viewerTest"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "src/types/playbook.ts#PlaybookEvidenceSchema",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -178644,6 +179403,18 @@
           "acceptedAt"
         ],
         "type": "object"
+      }
+    },
+    {
+      "id": "src/types/playbook.ts#PlaybookFormatSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "enum": [
+          "vertical",
+          "square",
+          "landscape"
+        ],
+        "type": "string"
       }
     },
     {
@@ -179446,6 +180217,73 @@
             "type": "object"
           },
           "__schema35": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema1"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "propertyNames": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "type": "object"
+            },
+            "propertyNames": {
+              "$ref": "#/$defs/__schema29"
+            },
+            "type": "object"
+          },
+          "__schema36": {
+            "additionalProperties": false,
+            "properties": {
+              "comparison": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "development": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "landing": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "opening": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "reject": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "repair": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "sound": {
+                "$ref": "#/$defs/__schema37"
+              },
+              "viewerTest": {
+                "$ref": "#/$defs/__schema37"
+              }
+            },
+            "required": [
+              "opening",
+              "development",
+              "landing",
+              "sound",
+              "comparison",
+              "reject",
+              "repair",
+              "viewerTest"
+            ],
+            "type": "object"
+          },
+          "__schema37": {
+            "maxLength": 300,
+            "minLength": 8,
+            "type": "string"
+          },
+          "__schema38": {
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -179503,7 +180341,7 @@
             },
             "type": "array"
           },
-          "__schema36": {
+          "__schema39": {
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -179600,6 +180438,9 @@
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false,
         "properties": {
+          "adaptations": {
+            "$ref": "#/$defs/__schema35"
+          },
           "agents": {
             "$ref": "#/$defs/__schema14"
           },
@@ -179612,8 +180453,11 @@
           "commands": {
             "$ref": "#/$defs/__schema18"
           },
-          "evidence": {
+          "direction": {
             "$ref": "#/$defs/__schema36"
+          },
+          "evidence": {
+            "$ref": "#/$defs/__schema39"
           },
           "id": {
             "$ref": "#/$defs/__schema1"
@@ -179667,7 +180511,7 @@
             "$ref": "#/$defs/__schema6"
           },
           "variants": {
-            "$ref": "#/$defs/__schema35"
+            "$ref": "#/$defs/__schema38"
           },
           "version": {
             "$ref": "#/$defs/__schema0"

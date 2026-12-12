@@ -215,7 +215,9 @@
     "The in-app cut reads completely with sound off: every claim is on-screen text or a burned caption",
     "One change per film; a roundup gives each change its own result shot and no change gets a claim without its screen"
   ],
-  "benchmarks": [],
+  "benchmarks": [
+    "feature-update"
+  ],
   "intake": [
     {
       "ask": "What exactly changed, in one sentence, and how did the user do this before the release?",
@@ -349,5 +351,21 @@
       },
       "changes": "5-15 s (house rule), result and one before-after only, no voice, every claim as on-screen text, render with --captions on, square; the player starts it muted. Email gets a motion:still poster of the result linked to the hosted film."
     }
-  ]
+  ],
+  "adaptations": {
+    "square": {
+      "ui-camera-read": "ui-punch-reframe",
+      "before-after-split": "match-cut"
+    }
+  },
+  "direction": {
+    "opening": "Show the new state within three seconds, before the comparison.",
+    "development": "Align the old and new controls at the same scale and follow one gesture.",
+    "landing": "Stop on the changed state long enough to locate it again.",
+    "sound": "Use a single response cue on confirmation, never on the promise.",
+    "comparison": "Matched direct cut against a shared-element carry.",
+    "reject": "A zoom implies a larger improvement than the actual update.",
+    "repair": "Register common landmarks and compare both states at the same scale.",
+    "viewerTest": "Can a user name the change and point to the control?"
+  }
 }

@@ -64,7 +64,7 @@
     "Bursts (light-burn, flare-pulse, ground swaps) keep to at most three flashes in any one second: film:measure's flash-risk leg passes",
     "The button after the title, if any, is under 3 s and never pushes the date card off the final frame"
   ],
-  "benchmarks": [],
+  "benchmarks": ["teaser-trailer"],
   "intake": [
     { "ask": "What is revealed, when (date, time zone) and where to go (URL, store, venue, handle, register link)?", "why": "The date and where are the film's whole call to action; an invented or approximate date is a false claim." },
     { "ask": "How much may be shown before the reveal: everything, parts only (details, crops, silhouette), or nothing but the name?", "why": "Withholding is the craft; it sets which shots exist and whether the product appears at all.", "default": "Parts only: details and crops of the real thing, the whole only on or after the title card" },
@@ -91,5 +91,22 @@
     { "id": "event-trailer", "title": "Event or conference trailer", "triggers": { "en": ["event trailer", "conference trailer", "summit trailer"], "ru": ["трейлер конференции", "трейлер мероприятия", "трейлер ивента"], "zh": ["活动预告", "大会预告", "峰会预告", "发布会预告", "展会预告", "音乐节预告"] }, "changes": "Three acts with footage when it exists (--type footage): place, people, then the headline speakers or acts as name cards; the end card carries dates, city, venue and the registration link." },
     { "id": "course-channel-trailer", "title": "Course or channel trailer", "triggers": { "en": ["course trailer", "channel trailer"], "ru": ["трейлер курса", "трейлер канала"], "zh": ["课程预告", "频道预告", "网课预告", "专栏预告", "栏目预告"] }, "changes": "Shows what the viewer gets, in real lessons or videos, with the host's voice when there is one (clean-sentence captions); ends on subscribe or enrol and where; up to 60 s landscape for the channel page." },
     { "id": "countdown", "title": "Countdown", "triggers": { "en": ["countdown", "days to go"], "ru": ["обратный отсчет", "отсчет до", "дней до"], "zh": ["倒计时", "倒数", "距离开幕"] }, "changes": "A series on one system: the same grid, type and sound, the number on type-odometer-stat or type-hero-word, each part revealing one more detail; every part ends on the same date card." }
-  ]
+  ],
+  "adaptations": {
+    "square": {
+      "kinetic-decode": "hierarchy-reveal",
+      "type-hero-word": "hook-text",
+      "type-odometer-stat": "hero-stat-odometer"
+    }
+  },
+  "direction": {
+    "opening": "Plant one unanswered question in a concrete image.",
+    "development": "Build towards a clue and interrupt the expected answer with a reaction.",
+    "landing": "Hold the verified date, time zone and destination still.",
+    "sound": "Withdraw the score before the reveal and let one detail remain audible.",
+    "comparison": "Compare a sound cut with a reaction hold without revealing the answer.",
+    "reject": "The final impact gives away the resolution or buries the date.",
+    "repair": "Remove the revealing shot and lengthen the clean end card.",
+    "viewerTest": "Can the viewer recall both the open question and when to return?"
+  }
 }

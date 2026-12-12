@@ -6,7 +6,7 @@
 
 - Keep studio costs, media and review requests visible across projects, separate reservations from spend and refresh the console layout.
 
-  Migration: Rebuild the console with `pnpm console:build`, restart the server and reload open tabs together. Update standalone strict clients to accept the new optional fields, `step.planned` and job identifiers up to 200 characters. Existing projects and financial records need no migration.
+  Migration: Rebuild the console with `pnpm console:build`, restart the server and reload open tabs together. Update standalone strict clients to accept the new optional fields, `step.planned` and job identifiers up to 200 characters. Existing projects and financial records need no migration. ([#120](https://github.com/ilyamk/agentbros/pull/120))
 
 ### Motion library
 
@@ -23,6 +23,8 @@
 ### Bug fixes
 
 - Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
+
+- Respect exclusions and multi-clip requests, resolve playable starters by aspect and close the eight missing benchmark links. All 26 playbooks now include editorial direction, with optional source-bound cut comparisons and offline review.
 
 ### Security fixes
 

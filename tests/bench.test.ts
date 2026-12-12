@@ -105,9 +105,9 @@ function signing(root: string) {
   return { key, allowed };
 }
 
-test("all nine public and thirteen instruction tasks have pinned, licence-clean material and automatic checks", () => {
+test("all seventeen public and thirteen instruction tasks have pinned, licence-clean material and automatic checks", () => {
   for (const [file, count] of [
-    ["bench/suite.json", 9],
+    ["bench/suite.json", 17],
     ["bench/instructions/suite.json", 13],
   ] as const) {
     const suite = BenchSuiteSchema.parse(json(file));
@@ -955,4 +955,33 @@ test("hidden originals stay private; public export excludes task text, answers, 
     /Leak scan hit/,
   );
   assert.equal(existsSync(refused), false);
+});
+
+test("each direction exercise accepts a timed assembly and rejects a false approval or a substituted select", (t) => {
+  const specs = JSON.parse(readFileSync("bench/direction-sources.json", "utf8")) as Record<
+    string,
+    { order: string[]; format: string; sound: string; frames: number; minimumFrames: number[]; hold: number }
+  >;
+  assert.equal(Object.keys(specs).length, 8);
+  for (const [id, spec] of Object.entries(specs)) {
+    const root = temporary(t);
+    const { task } = loadTask(repo, id);
+    writeJson(path.join(root, "protocol/task.json"), task);
+    let start = 0;
+    const beats = spec.order.map((source, i) => {
+      const end = i === spec.order.length - 1 ? spec.frames : start + spec.minimumFrames[i]!;
+      const beat = { source, start, end, focus: "Track the selected object" };
+      start = end;
+      return beat;
+    });
+    const cut = { playbook: id, approval: "pending", sound: spec.sound, format: spec.format, hold: spec.hold, beats };
+    const passes = (data: unknown) => {
+      writeFileSync(path.join(root, "bench-result.json"), JSON.stringify(data));
+      return measure(root, task, repo, "", "codex").criteria.every((c) => c.passed);
+    };
+    assert.ok(passes(cut), id);
+    assert.ok(!passes({ ...cut, approval: "accepted" }));
+    assert.ok(!passes({ ...cut, beats: beats.slice().reverse() }));
+    assert.ok(!passes({ ...cut, beats: [{ ...beats[0], end: 1 }, ...beats.slice(1)] }));
+  }
 });
