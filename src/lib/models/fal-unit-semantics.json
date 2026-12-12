@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-12",
   "records": [
     {
       "endpoint": "alibaba/abot-world-0",
@@ -2098,14 +2098,10 @@
           "usdPerUnit": 1.84
         }
       ],
-      "apiSnapshot": {
-        "unit": "1000 tokens",
-        "unitPrice": 0.0214
-      },
       "evidence": {
         "url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
         "quote": "For 480p, your request will cost roughly **$0.2205** per second of generated video, for 720p, you will be charged roughly **$0.4730** per second of generated video, for 1080p, roughly **$1.164** per second of generated video, and for 4K, roughly **$1.840** per second of generated video.\nYour request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K.\nThe number of tokens is roughly given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-21"
+        "observedAsOf": "2026-12-12"
       }
     },
     {
@@ -6262,14 +6258,14 @@
       "unitPrice": 0.375,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
         "quote": "Your request will cost **$0.375** per generation.\nFor **$1.00**, you can run this model 2 times.\n Enabling PBR materials adds **$0.15**.\nUsing multi-view images adds **$0.15**.\nCustom face count adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -6277,14 +6273,14 @@
       "unitPrice": 0.375,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d/llms.txt",
         "quote": "Your request will cost **$0.375** per generation.\nFor **$1.00**, you can run this model 2 times.\n Enabling PBR materials adds **$0.15**.\nUsing multi-view images adds **$0.15**.\nCustom face count adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -6307,14 +6303,14 @@
       "unitPrice": 0.225,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/text-to-3d/llms.txt",
         "quote": "Your request will cost **$0.225** per generation.\nFor **$1.00**, you can run this model 4 times.\nBase generation (text or image to 3D) costs **$0.225**.\nEnabling PBR materials adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -17051,14 +17047,14 @@
       "endpoint": "fal-ai/wizper",
       "meaning": "ambiguous",
       "reason": "Page repeats the API unit",
-      "apiSnapshot": {
-        "unit": "compute seconds",
-        "unitPrice": 0.00111
-      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/wizper/llms.txt",
         "quote": "- **Price**: $0 per compute seconds\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-16"
+        "observedAsOf": "2026-12-12"
+      },
+      "apiSnapshot": {
+        "unit": "compute seconds",
+        "unitPrice": 0.001111111
       }
     },
     {
@@ -19587,6 +19583,36 @@
         "url": "https://fal.ai/models/meshy/v7.1/text-to-3d/llms.txt",
         "quote": "A base model without textures costs **$0.80**.\nAdding textures brings the total to **$1.20**.\nOptional auto-rigging adds **$0.20**, and animation adds **$0.12** per call.\nA textured model with auto-rigging and animation costs **$1.52**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-11-16"
+      }
+    },
+    {
+      "endpoint": "meshy/v7.5/image-to-3d",
+      "unitPrice": 0.8,
+      "meaning": "ambiguous",
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/meshy/v7.5/image-to-3d/llms.txt",
+        "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-12"
+      },
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
+      }
+    },
+    {
+      "endpoint": "meshy/v7.5/text-to-3d",
+      "unitPrice": 0.8,
+      "meaning": "ambiguous",
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/meshy/v7.5/text-to-3d/llms.txt",
+        "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-12"
+      },
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
       }
     },
     {
