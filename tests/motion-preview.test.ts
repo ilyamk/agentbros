@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import { writeGallery } from "../src/lib/library/gallery";
+import type { LibraryItem } from "../src/motion/library/types";
+import { checkBrowserLog, editions } from "../src/lib/library/editions";
 import { sha256File } from "../src/lib/shared-assets";
 import { pictureEvidence } from "../src/lib/library/verify-motion";
 import { centredReelAnchor, FORMAT_SIZE, previewDuration } from "../src/motion/library/types";
@@ -92,4 +95,43 @@ test("the same centred reel anchor lands inside the frame in every preview forma
   assert.equal(previewDuration({ ...op, previewLead: 6, previewTail: 6 }), 52);
   assert.equal(previewDuration({ ...op, durationInFrames: 52, previewLead: 6, previewTail: 6 }), 52);
   assert.equal(previewDuration(op), 40);
+});
+
+test("the film review set has three independent masters and distinct comparison paths", () => {
+  const masters = editions.filter(([, id]) => id === "master");
+  assert.deepEqual(
+    masters.map(([name, , , scale]) => [name, scale]),
+    [
+      ["one-red-dot-L", 1],
+      ["one-sentence-V", 1],
+      ["surface-to-object-L", 1],
+    ],
+  );
+  assert.equal(new Set(editions.map(([name, id]) => name + "-" + id)).size, 17);
+});
+test("a browser shader compilation failure invalidates an otherwise playable film", () => {
+  assert.equal(checkBrowserLog("Program Info Log: Fragment shader is not compiled."), true);
+  assert.equal(checkBrowserLog("THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false"), true);
+  assert.equal(checkBrowserLog("THREE.WebGLRenderer initialised"), false);
+});
+
+test("the offline player honours the role and audio of each local take", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "edition-review-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const child of ["motion", "editions"]) mkdirSync(join(dir, child));
+  writeFileSync(
+    join(dir, "motion", "test-L.json"),
+    JSON.stringify({ role: "experiment", audio: true, hero: 2, frames: 10 }),
+  );
+  writeFileSync(join(dir, "editions", "test-L-en.mp4"), "");
+  writeFileSync(join(dir, "editions", "test-L-en.json"), JSON.stringify({ audio: false }));
+  const page = writeGallery([{ id: "test", formats: ["landscape"], title: "</script>" } as LibraryItem], dir);
+  const line = readFileSync(page, "utf8").split("const items = ")[1]!.split(";\n")[0]!;
+  assert.ok(!line.includes("</script>"));
+  const [clip] = JSON.parse(line)[0].clips;
+  assert.equal(clip.role, "experiment");
+  assert.equal(clip.audio, true);
+  assert.equal(clip.variants.length, 1);
+  assert.equal(clip.variants[0].audio, false);
+  assert.equal(clip.master, undefined);
 });

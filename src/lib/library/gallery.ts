@@ -32,16 +32,20 @@ export function writeGallery(items: LibraryItem[], root = "out/library") {
     clips: formats.map((format) => {
       const name = compositionId(id, format).slice(4);
       const stem = "motion/" + name;
-      const { width, height, hero, frames, audio } = JSON.parse(readFileSync(path.join(root, stem + ".json"), "utf8"));
+      const { width, height, hero, frames, audio, role } = JSON.parse(
+        readFileSync(path.join(root, stem + ".json"), "utf8"),
+      );
       const variants = Object.entries(alternatives).flatMap(([suffix, label]) => {
         const src = "editions/" + name + "-" + suffix + ".mp4";
-        return existsSync(path.join(root, src))
-          ? [{ label, src, hero, frames, audio: audio && suffix !== "quiet" && suffix !== "captions" }]
-          : [];
+        if (!existsSync(path.join(root, src))) return [];
+        const receipt = path.join(root, src.replace(/\.mp4$/, ".json"));
+        const sound = existsSync(receipt) ? JSON.parse(readFileSync(receipt, "utf8")).audio : undefined;
+        return [{ label, src, hero, frames, audio: sound ?? (audio && suffix !== "quiet" && suffix !== "captions") }];
       });
       const master = "editions/" + name + "-master.mp4";
       return {
         format,
+        role,
         width,
         height,
         hero,

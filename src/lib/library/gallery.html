@@ -380,6 +380,7 @@
       if (value) node.textContent = value;
       return node;
     }
+    const roles = { experiment: "Эксперимент", companion: "Парный слой" };
     function card(item, c, featured = false) {
       const button = el("button");
       button.className = "card";
@@ -391,7 +392,7 @@
       const meta = el("div");
       meta.className = "meta";
       meta.append(
-        el("span", item.id.startsWith("continuity-study-") ? "ЭКСПЕРИМЕНТ" : cats[item.category]),
+        el("span", roles[c.role] || cats[item.category]),
         el("span", ratios[c.format] + " · " + (c.frames / 30).toFixed(1) + " с"),
       );
       button.append(image, el("strong", item.title), meta);
@@ -407,7 +408,10 @@
           (i) =>
             (!category || i.category === category) &&
             (!ratio || i.clips.some((c) => c.format === ratio)) &&
-            [i.title, i.id, i.tags, i.note, cats[i.category], i.category].join(" ").toLowerCase().includes(q),
+            [i.title, i.id, i.tags, i.note, cats[i.category], i.category, roles[i.clips[0].role]]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
         )
         .map((i) => card(i, i.clips.find((c) => c.format === ratio) || i.clips[0]));
       $("grid").replaceChildren(...cards);
@@ -522,7 +526,7 @@
     function show(item, c) {
       current = item;
       $("heading").textContent = item.title;
-      $("blurb").textContent = item.note || item.description;
+      $("blurb").textContent = (roles[c.role] ? roles[c.role] + ". " : "") + (item.note || item.description);
       $("details").open = false;
       $("contract").textContent = (item.subject ? "Для монтажа нужна маска переднего плана. " : "") + item.description;
       $("usage").textContent = item.usage || "";

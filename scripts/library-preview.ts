@@ -45,6 +45,11 @@ const MOMENTS = [{ label: "IN" }, { label: "ACTION" }, { label: "OUT" }] as cons
 
 const SPECS = [
   {
+    name: "editions",
+    type: "boolean",
+    description: "After --motion, rebuild the three full-resolution studies and comparison takes",
+  },
+  {
     name: "verify-motion",
     type: "boolean",
     description:
@@ -204,6 +209,17 @@ void runScript(async () => {
         : "No library items to render.",
     });
 
+  if (args.editions) {
+    if (args.motion || args["verify-motion"] || args.id || args.category || args["overview-only"])
+      throw new CliErrorObject({
+        code: "INVALID_INPUT",
+        message: "Use --editions on its own after a complete --motion pass.",
+      });
+    const { renderEditions } = await import("../src/lib/library/editions");
+    const outputs = await renderEditions(items, args["public-dir"]!, args.gl!);
+    outputs.push(writeGallery(items));
+    return { outputs, metadata: { editions: outputs.filter((f) => f.endsWith(".mp4")).length } };
+  }
   if (args["verify-motion"]) {
     if (args.motion || args["overview-only"])
       throw new CliErrorObject({ code: "INVALID_INPUT", message: "Use --verify-motion separately from rendering." });

@@ -99,6 +99,7 @@ pnpm motion:render --entry src/motion/lab/production-proof-reel.tsx --compositio
 ```bash
 pnpm -s library:preview --motion --id film-finish # all checked formats with local playback
 pnpm -s library:preview --motion             # all loops, posters, strips and complete overviews
+pnpm -s library:preview --editions           # rebuild three masters and sixteen comparison cuts
 pnpm -s library:preview --verify-motion      # decode and check the existing set without rendering
 pnpm -s library:preview --id film-finish     # one item
 pnpm -s library:preview --category data      # a category plus its overview sheet
@@ -106,6 +107,12 @@ pnpm -s library:preview                      # everything (slow: one bundle per 
 ```
 
 Open `out/library/index.html` after a complete motion pass. The catalogue starts with stills. Select a card to play the clip, step frames, switch aspect or compare another take. Local reference videos stay on the device. The two clocks align at the poster cue and hold the first or last available frame outside their overlap. The gallery keeps an optional larger `editions/<id>-<suffix>-master.mp4` and alternate cuts alongside the previews. Use the [direction plan](motion-library-plan.md) to review the three studies.
+
+The optional edition pass needs the local synth pack (run `pnpm assets:sync --family synth` before the motion pass), the complete motion pass and an original Blender plate. For the 186-frame Cycles plate used here run the following command on a Blender machine. The render takes several minutes. Keep the video out of Git.
+
+```bash
+pnpm -s blender:run --script scripts/blender/shots/surface_to_object.py --output out/qa/aperture-plate --frames 1-186 --resolution 960x540 --samples 20 --engine cycles --encode h264 --encode-to public/shared/3d/plates/aperture.mp4
+```
 
 The motion pass writes local H.264 clips, native-aspect JPEG posters and JSON receipts under `out/library/motion`. Use `--refresh` with `--motion` for a forced take. Studio reads the local files on demand. Clips run at 30 fps and one third of the composition size. Where the block declares sound, the audition uses the local synth pack. Project dialogue and music are not included. A failed take keeps its previous clip and a failure receipt. Partial categories retain their previous overview. Use the full-size still path for fine print and technical review. Do not distribute a local pack without checking model and capture credits.
 
