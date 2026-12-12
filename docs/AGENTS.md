@@ -74,7 +74,7 @@ Templates, recipes and workflows:
 
 Choosing the kind of video:
 
-- [playbooks](playbooks.md): playbook fields, maturity, matching, coverage and adding one
+- [playbooks](playbooks.md): matching, maturity, coverage, [cut review](playbook-review.html)
 
 A user's own footage:
 
@@ -131,7 +131,7 @@ Contribution and maintenance:
 - [releases](releases.md): change entries, release plans and generated credits
 - [GitHub automation](github.md): workflow trust boundaries, CLA, claims, CI, repository security settings, Scorecard and release provenance
 - [showcases](showcases.md): who fills each page, gallery manifests, media, contributor profiles and the Pages site (landing, genres, library, crew, needs board)
-- [benchmark](benchmark.md): harness runs, signed results and calibrated picture comparisons
+- [benchmark](benchmark.md): signed runs and picture comparisons
 
 QA and delivery:
 

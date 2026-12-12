@@ -1,6 +1,6 @@
 # Playbooks — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 A playbook is one kind of content task, named the way a user asks for it ("cut my recording and add subtitles", "a product tutorial"). It is the orchestrator's first decision: the method, quality bar and tools for that task, pointing into the registries below it, never restating them.
 
@@ -25,6 +25,8 @@ A playbook is one kind of content task, named the way a user asks for it ("cut m
 When starting a film or recording with `film:init` or `project:new`, pass `--title` with a short name that describes the video in the user's language. Use the project ID for subsequent commands and file paths.
 
 Playbooks are harness: every command reads them from the checkout that holds the code, whatever the working directory.
+
+For a new cut use `--id <id> --format <format>`. Read `direction`, plan the proof, then compare one edit decision on matched exports. Follow [direction and review](../docs/playbooks.md#direction-and-review). A review never grants approval.
 
 ## Index
 

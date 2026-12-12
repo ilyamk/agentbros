@@ -32,7 +32,11 @@
       "перенести движение",
       "стилизовать видео",
       "замени в этом видео",
-      "замени в видео"
+      "замени в видео",
+      "замени куртку",
+      "замени одежду",
+      "замени фон",
+      "сохрани жесты"
     ],
     "zh": [
       "换人",
@@ -245,5 +249,36 @@
       },
       "changes": "Use a current preset UUID; optional character references; retain composition and motion, and inspect any changed cadence and audio."
     }
-  ]
+  ],
+  "profiles": [
+    {
+      "platform": "website",
+      "formats": [
+        "landscape",
+        "vertical",
+        "square"
+      ],
+      "durationSec": {
+        "min": 1,
+        "max": 60
+      },
+      "note": "Use a short proof in the source aspect first. Reframe only on request and recheck the protected perimeter."
+    }
+  ],
+  "starter": {
+    "blocks": [
+      "film-finish"
+    ],
+    "note": "Keep the unaltered plate as the control. Omit finishing if it changes protected regions."
+  },
+  "direction": {
+    "opening": "Mark the requested region and protected identity, lettering and camera path.",
+    "development": "Test a short passage with camera motion and an occluding object.",
+    "landing": "Compare the original and revised exit frames in sync.",
+    "sound": "Lock the original soundtrack unless a change was explicitly requested.",
+    "comparison": "Compare a constrained replacement with the original on the same time range.",
+    "reject": "Protected details flicker, drift or change after the occlusion.",
+    "repair": "Tighten the affected region or revert to the original segment and review a new sample.",
+    "viewerTest": "Is the requested change isolated in motion as well as on stills?"
+  }
 }

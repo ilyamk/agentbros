@@ -1,6 +1,6 @@
 # MCP bridge — Agent Rules
 
-Last updated: 2026-11-18
+Last updated: 2026-12-12
 
 Server identity: `agentbros`, version `0.1.0`; existing tool names keep the `avc_` prefix.
 
@@ -44,7 +44,7 @@ The registry records a reason for each command that is not a tool; `avc_capabili
 
 - the user's approvals: `film:approve` and `film:rights` (approval is the user's, CLI only); `shorts_request` takes no selections or approver, so it writes chapters only;
 - trusted arbitrary code or local engines: `blender:run`, `hyperframes:render`, `speech:local`, `media:prepare` and the other local-engine commands. `blender_live` is a tool although it drives a local Blender, because it takes no code (typed ops including local arsenal append/recipe/extension enable, read-only inventory, kit scripts from `scripts/blender/` only, names instead of output paths, token on 127.0.0.1; [live session](../../.agents/skills/blender-3d/references/live-session.md)). Never add a code, expression or shell action to it, or a flag that names an executable;
-- recording a user's choice or replacing one: `playbook --by user` and `--force` (MCP binds a playbook as the agent's choice, never over another binding); `playbook --id --full` (triggers and per-step tools; MCP returns the compact answer, 2026-11-16);
+- recording a user's choice or replacing one: `playbook --by user` and `--force` (MCP binds a playbook as the agent's choice, never over another binding); `playbook --id --full` (triggers and per-step tools; MCP supports `format` and `direction: show`. Write plans and reviews via CLI);
 - authorising spend: `budget` has no `answer` field, so a raised or first non-zero ceiling is refused through MCP; only the user's words on the CLI (`pnpm budget --ceiling-usd N --answer "..."`) raise it, and lowering stays a tool action (2026-11-16);
 - deleting files (`project:remove`, `workspace:clean`), servers (`studio`, `review:ui`) and test, lint and build tools.
 

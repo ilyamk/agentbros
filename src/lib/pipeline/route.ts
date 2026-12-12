@@ -1,3 +1,4 @@
+import { directionForStep } from "../playbooks/direction";
 import { filmStyleForStep } from "../film-styles/binding";
 /** Which next-step command a project follows, and what an agent reads at each step of it. */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -173,6 +174,7 @@ export type PlaybookSuggest = { by: string; playbooks: { id: string; title: stri
 
 /** `playbookWarning`: pipeline/playbook.json exists but cannot be used (invalid, or names an unknown playbook); no bind hint then. */
 export type PlaybookAnswer = {
+  direction?: ReturnType<typeof directionForStep>;
   playbook: { id: string; title: string } | null;
   playbookHint?: string;
   playbookSuggest?: PlaybookSuggest;
@@ -270,7 +272,15 @@ export function withPlaybook(projectDir: string, read: string[] = [], step?: str
       read,
     };
   }
-  return { playbook: bound.playbook, ...experiments, ...filmStyle, read: [...new Set([...bound.read, ...read])] };
+  const book = loadPlaybook(bound.playbook.id);
+  const direction = directionForStep(projectDir, book, () => detectRoute(projectDir).route ?? book.route.kind, step);
+  return {
+    playbook: bound.playbook,
+    ...(direction ? { direction } : {}),
+    ...experiments,
+    ...filmStyle,
+    read: [...new Set([...bound.read, ...read])],
+  };
 }
 
 // --- The user's memory ---

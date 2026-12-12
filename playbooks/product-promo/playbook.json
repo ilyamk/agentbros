@@ -46,7 +46,8 @@
       "промовидео",
       "видео о запуске",
       "ролик о запуске",
-      "ролик о приложении"
+      "ролик о приложении",
+      "рекламу продукта"
     ],
     "zh": [
       "创业公司",
@@ -196,7 +197,8 @@
       "bars-form-number"
     ]
   },
-  "commands": ["blender:assets",
+  "commands": [
+    "blender:assets",
     "blender:recipe",
     "film:init",
     "film:next",
@@ -230,7 +232,9 @@
     "Every claim on screen is shown happening in the real product within the same shot or the next one",
     "The end card lands on a downbeat, holds at least 2 s without a fade and keeps the CTA out of the platform's bottom safe zone"
   ],
-  "benchmarks": [],
+  "benchmarks": [
+    "product-promo"
+  ],
   "intake": [
     {
       "ask": "Where can I see and capture the real product: URL, build, test account, device or files?",
@@ -413,5 +417,22 @@
       },
       "changes": "LinkedIn profile first: square, 15-30 s for every feed placement or up to 90 s in-stream, built for sound off with burned captions and an SRT. Proofs are sourced numbers, named integrations and customer logos used with permission, each a working claim. The CTA is a demo or trial. A customer telling their own story is the case-study playbook."
     }
-  ]
+  ],
+  "adaptations": {
+    "square": {
+      "ui-camera-read": "ui-punch-reframe",
+      "before-after-split": "match-cut",
+      "type-number-race": "hero-stat-odometer"
+    }
+  },
+  "direction": {
+    "opening": "Show the real outcome and its benefit within three seconds, muted.",
+    "development": "Replay one action in the captured product and carry the selected object into the result.",
+    "landing": "Clear the pointer and hold a still next step for two seconds.",
+    "sound": "Use the real response sound or silence. Give the proof a gap in the score.",
+    "comparison": "Compare a direct cut with a shared-element carry at equal duration.",
+    "reject": "A racing number competes with or invents evidence of benefit.",
+    "repair": "Remove unsupported metrics and hold the recorded confirmation.",
+    "viewerTest": "Can a new viewer say what changed and what to do next with sound off?"
+  }
 }

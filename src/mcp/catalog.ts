@@ -747,11 +747,13 @@ export const COMMANDS: ToolCommand[] = [
   ),
   define(
     "playbook",
-    "Task playbooks: list them, show one resolved (route, QA, read lists, lessons; per-step tools via film_route), rank candidates for the user's request (match: strength, modifiers, an existing project, a variant), find which playbooks name a command, block, category, skill, agent, caption profile, style or template (uses), or bind a project with use and project (recorded as chosen by the agent; refused when the project is bound to another playbook or on a route the playbook lacks). Rebinding (force), recording a user's choice and regenerating the index stay on the CLI.",
+    "Task playbooks: list, resolve id with optional format, read a bound project plan (direction: show), inspect route, QA and lessons, rank candidates for the user's request (match: strength, modifiers, an existing project, a variant), find which playbooks name a command, block, category, skill, agent, caption profile, style or template (uses), or bind a project with use and project (recorded as chosen by the agent; refused when the project is bound to another playbook or on a route the playbook lacks). Rebinding (force), recording a user's choice and regenerating the index stay on the CLI.",
     {
       list: boolean().optional(),
       id: text().optional(),
       match: text().optional(),
+      format: format.optional(),
+      direction: z.literal("show").optional(),
       uses: text().optional(),
       use: text().optional(),
       project: project.optional(),

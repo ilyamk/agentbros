@@ -1507,7 +1507,7 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
         "project",
         "none",
         "playbook",
-        "Choose (--match), show, bind (--use) a task playbook; --uses: which playbooks name a tool",
+        "Choose (--match), adapt (--id, --format), bind (--use) and review cuts (--direction). Find tools with --uses",
       ),
     ),
   ),

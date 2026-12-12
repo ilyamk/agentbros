@@ -6,8 +6,8 @@
   "reviewedAt": "2026-11-13",
   "summary": "Cut standalone vertical shorts, reels and clips out of the user's own long recording: hook in 3 s, whole sentences, payoff at the end, the user approves each clip.",
   "triggers": {
-    "en": ["vertical clips", "clips from", "make shorts", "cut into shorts", "highlights", "best moments", "tiktoks from", "podcast clips", "clip my video", "short clips", "into reels", "into shorts", "into clips", "into tiktoks", "tiktok clips", "clips for tiktok", "reels from", "reels", "shorts from", "recording into shorts", "podcast into shorts", "video into shorts"],
-    "ru": ["вертикальные клипы", "из моего стрима", "со стрима", "из стрима", "из вебинара", "коротких клипов", "шортс", "нарезк", "нарежь на", "клипы из", "лучшие моменты", "короткие ролики", "короткие видео", "хайлайт", "на шортс", "на рилс", "нарежь подкаст", "нарежь интервью", "нарежь видео", "нарежь запись", "нарежь стрим", "нарежь на тикток", "рилсы из", "шортсы из", "нарежь шортс", "рилс из", "нарежь из", "подкаст на шортс", "нарежь мой", "нарежь мою"], "zh": ["切成", "拆成几条", "讲座切", "切片", "直播切片", "长视频切片", "做成切片", "抖音切片", "长视频", "剪成短视频", "切成短视频", "拆成短视频", "拆条", "几条短视频", "多条短视频", "高光", "高光时刻", "精彩片段", "金句", "金句切片", "剪成几条", "切成几段", "抖音", "快手", "视频号"], "generic": ["короткие ролики", "короткие видео", "抖音", "快手", "视频号"]
+    "en": ["vertical clips", "clips from", "make shorts", "cut into shorts", "highlights", "best moments", "tiktoks from", "podcast clips", "clip my video", "short clips", "into reels", "into shorts", "into clips", "into tiktoks", "tiktok clips", "clips for tiktok", "reels from", "reels", "shorts from", "recording into shorts", "podcast into shorts", "video into shorts", "episode into clips", "standalone clips", "extract clips"],
+    "ru": ["вертикальные клипы", "вертикал клип", "из моего стрима", "со стрима", "из стрима", "из вебинара", "коротких клипов", "шортс", "нарезк", "нарежь на", "клипы из", "лучшие моменты", "короткие ролики", "короткие видео", "хайлайт", "на шортс", "на рилс", "нарежь подкаст", "нарежь интервью", "нарежь видео", "нарежь запись", "нарежь стрим", "нарежь на тикток", "рилсы из", "шортсы из", "нарежь шортс", "рилс из", "нарежь из", "подкаст на шортс", "нарежь мой", "нарежь мою", "самостоятельных клипов"], "zh": ["切成", "拆成几条", "讲座切", "切片", "直播切片", "长视频切片", "做成切片", "抖音切片", "长视频", "剪成短视频", "切成短视频", "拆成短视频", "拆条", "几条短视频", "多条短视频", "高光", "高光时刻", "精彩片段", "金句", "金句切片", "剪成几条", "切成几段", "抖音", "快手", "视频号"], "generic": ["короткие ролики", "короткие видео", "抖音", "快手", "视频号"]
   },
   "notFor": [
     {"when": "the user wants the whole recording cut, captioned or reframed as one video", "use": "footage-edit"},
@@ -58,5 +58,15 @@
   "variants": [
     {"id": "webinar", "title": "Webinar or stream repurposing", "triggers": {"en": ["my webinar", "webinar recording", "stream recording", "my livestream", "after the stream", "webinar"], "ru": ["запись вебинара", "мой вебинар", "запись стрима", "после стрима", "запись эфира", "вебинар"], "zh": ["直播回放", "直播录像", "录播", "的直播", "场直播", "线上分享", "讲座录像", "网络研讨会"]}, "changes": "Recut the dead air first (setup, 'can you see my screen', Q&A waits) and rank against the recut; chapters for the full replay from the recut's SRT; clips keep the screen when the point is on it (square or a static crop instead of a face track); one summary clip as a hand-written recording-edit request with chronological keepSpans"},
     {"id": "podcast-clips", "title": "Podcast or interview clips", "triggers": {"en": ["podcast clips", "clips from my podcast", "interview clips"], "ru": ["нарежь подкаст", "нарежь интервью", "клипы из подкаста"], "zh": ["播客切片", "访谈切片", "采访切片", "播客剪成", "播客精彩片段", "播客金句"]}, "changes": "Speaker labels (--speakers N); a clip carries the question and the whole answer, and its hook may be the strongest line of the answer only when the clip still makes sense without the question; the vertical crop follows the speaker map or angles; captions break at speaker changes"}
-  ]
+  ],
+  "direction": {
+    "opening": "Open on a complete hook within three seconds and keep the question if needed.",
+    "development": "Return the limiting clause from the original recording and caption by phrase.",
+    "landing": "Let the thought and the reaction finish before any end treatment.",
+    "sound": "Protect the original breath and room tone, especially before a qualification.",
+    "comparison": "Compare two pause lengths without changing the words or their order.",
+    "reject": "The clip reverses meaning by dropping an exception.",
+    "repair": "Listen to the adjacent source ranges, reinstate the clause and check for duplicate clips.",
+    "viewerTest": "Can a viewer unfamiliar with the episode repeat the claim with its condition?"
+  }
 }

@@ -16,6 +16,7 @@ import { validateCampaignMember } from "../src/lib/campaigns/production/assuranc
 import { repairCampaignMember } from "../src/lib/campaigns/production/repair";
 import { OperationStore } from "../src/lib/jobs/store";
 import { needsForProject } from "../src/lib/shared-assets/cli";
+import { loadPlaybook } from "../src/lib/playbooks/project";
 import { pilotTaskIds } from "../src/lib/campaigns/production/pilot";
 
 function fixture(t: TestContext, pilot = false, generation = false, authorised = false) {
@@ -249,7 +250,9 @@ test("pilot dependencies execute first and only the exact reviewed pilot release
     },
     { allowedTaskIds: allowed },
   );
-  assert.equal(campaignNext(f.root, "batch").reasonCode, "PILOT_REVIEW_REQUIRED");
+  const next = campaignNext(f.root, "batch");
+  assert.equal(next.reasonCode, "PILOT_REVIEW_REQUIRED");
+  assert.equal(next.direction?.cue, loadPlaybook("ad-experiments").direction!.viewerTest);
   const { pack } = reviewPackage(f.root, f.plan, "pilot-outputs");
   await approveCampaignPackage(f.root, f.plan, pack, pack.packageHash, "Synthetic pilot package decision", "fixture");
   assert.equal(pilotTaskIds(f.root, f.plan), undefined);
