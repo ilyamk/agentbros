@@ -78,6 +78,15 @@ export function loopRevision(publicDir: string, gl: string) {
   const hashes = new Map<string, string>();
   const source = librarySourceHash();
   const fonts = sha256File("pnpm-lock.yaml");
+  const pipeline = librarySourceHash([
+    "src/lib/library/motion-preview.ts",
+    "src/lib/library/preview-frames.ts",
+    "src/lib/audio/cue-sounds.ts",
+    "src/lib/audio/sfx-synth.ts",
+    "src/motion/fonts-flex.ts",
+    "src/lib/fonts.ts",
+  ]);
+  const instrument = sha256File("src/motion/library/three/surface-to-object.json");
   return (item: LibraryItem) => {
     const needs = needsForLibraryItems([item.id]);
     const files = assets
@@ -88,10 +97,16 @@ export function loopRevision(publicDir: string, gl: string) {
         return [e.id, hashes.get(file)];
       });
     const samples = previewFrames(item);
-    const renderer = { version: VERSION, gl, fonts };
+    const renderer = {
+      version: VERSION,
+      gl,
+      fonts,
+      pipeline,
+      ...(item.id === "surface-to-object" ? { instrument } : {}),
+    };
     const inputs = createHash("sha256").update(JSON.stringify(item.defaultProps)).digest("hex");
     const revision = createHash("sha256")
-      .update(JSON.stringify([renderer, source, files, inputs]))
+      .update(JSON.stringify([renderer, source, files, inputs, samples]))
       .digest("hex");
     return {
       revision,
@@ -125,6 +140,14 @@ export function isCurrentLoop(stem: string, key: string, revision: string) {
     );
   } catch {
     return false;
+  }
+}
+
+export function recordLoopFailure(item: LibraryItem, error: string) {
+  mkdirSync(LOOP_DIR, { recursive: true });
+  for (const format of item.formats) {
+    const id = compositionId(item.id, format);
+    writeFileSync(path.join(LOOP_DIR, id.slice(4) + ".failed.json"), JSON.stringify({ id, error, stale: true }));
   }
 }
 
@@ -233,10 +256,28 @@ export async function renderLoops(items: LibraryItem[], publicDir: string, gl: s
                 sha256: createHash("sha256").update(readFileSync(movie)).digest("hex"),
               }),
             );
+            const poster = path.join(temp, "poster.jpg");
+            const hero = previewFrames(item, count)[1]!;
+            execFileSync("ffmpeg", [
+              "-v",
+              "error",
+              "-nostdin",
+              "-i",
+              path.join(temp, hero + ".jpg"),
+              "-frames:v",
+              "1",
+              "-q:v",
+              "2",
+              "-update",
+              "1",
+              poster,
+            ]);
+            writeFileSync(base + ".failed.json", JSON.stringify({ id, error: "Publication interrupted", stale: true }));
             renameSync(movie, base + ".mp4");
+            renameSync(poster, base + ".jpg");
             renameSync(path.join(temp, "manifest.json"), base + ".json");
             rmSync(base + ".failed.json", { force: true });
-            outputs.push(base + ".mp4", base + ".json");
+            outputs.push(base + ".mp4", base + ".jpg", base + ".json");
             emitProgress(++completed + " " + id + " " + Math.round(performance.now() - started) + " ms");
           } catch (e) {
             const error = String(e).slice(-450);

@@ -12,7 +12,7 @@ import { directCue, planCueSounds } from "../src/lib/audio/cue-sounds";
 test("posters are anchored at a composed event and maintain an in and an out", () => {
   const base = { id: "match-cut", durationInFrames: 90, defaultProps: {} };
   assert.deepEqual(previewFrames(base), [47, 48, 59]);
-  assert.deepEqual(previewFrames({ ...base, id: "frame-to-object", durationInFrames: 120 }), [22, 41, 92]);
+  assert.deepEqual(previewFrames({ ...base, id: "frame-to-object", durationInFrames: 120 }), [22, 36, 108]);
   assert.equal(
     previewFrames({ ...base, id: "test", previewLead: 5, cues: () => [{ kind: "hit", frame: 30, weight: "hero" }] })[1],
     38,

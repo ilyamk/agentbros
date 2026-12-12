@@ -1,7 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { libraryItems } from "./registry";
-import { FORMAT_SIZE, type LibraryItem } from "./types";
+import { FORMAT_SIZE, previewDuration, type LibraryItem } from "./types";
 
 const FPS = 30;
 const SUFFIX = { vertical: "V", square: "S", landscape: "L" } as const;
@@ -18,16 +18,9 @@ export const makeLibraryRoot = (items: LibraryItem[]): React.FC => {
             component={item.previewComponent ?? item.component}
             schema={item.schema as never}
             defaultProps={item.defaultProps as never}
-            durationInFrames={item.durationInFrames}
+            durationInFrames={previewDuration(item)}
             calculateMetadata={
-              item.durationForProps
-                ? ({ props }) => ({
-                    durationInFrames:
-                      item.previewLead === undefined
-                        ? item.durationForProps!(props)
-                        : Math.max(item.durationInFrames, item.durationForProps!(props) + item.previewLead),
-                  })
-                : undefined
+              item.durationForProps ? ({ props }) => ({ durationInFrames: previewDuration(item, props) }) : undefined
             }
             fps={FPS}
             {...FORMAT_SIZE[format]}

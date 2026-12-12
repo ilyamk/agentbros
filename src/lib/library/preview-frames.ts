@@ -1,10 +1,10 @@
-import type { LibraryItem } from "../../motion/library/types";
+import { previewDuration, type LibraryItem } from "../../motion/library/types";
 
 // The middle exposure is also the poster. Keep transient flashes off the cover.
 const authored: Record<string, [number, number, number]> = {
   "match-cut": [47, 48, 59],
-  "frame-to-object": [22, 41, 92],
-  "light-burn": [29, 38, 55],
+  "frame-to-object": [22, 36, 108],
+  "light-burn": [29, 42, 55],
   "behind-pop-word": [2, 12, 34],
   "paper-collage-assemble": [24, 58, 92],
   "one-red-dot": [30, 102, 158],
@@ -16,8 +16,11 @@ const authored: Record<string, [number, number, number]> = {
   "grade-comparison": [0, 48, 95],
 };
 export function previewFrames(
-  item: Pick<LibraryItem, "id" | "defaultProps" | "cues" | "durationInFrames" | "previewLead">,
-  count = item.durationInFrames,
+  item: Pick<
+    LibraryItem,
+    "id" | "defaultProps" | "cues" | "durationInFrames" | "previewLead" | "previewTail" | "durationForProps"
+  >,
+  count = previewDuration(item),
 ) {
   const last = count - 1;
   const planned = authored[item.id];

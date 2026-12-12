@@ -1,6 +1,7 @@
 import { attachStillReview } from "../src/lib/vision/review-adapters";
-import { FORMAT_SIZE } from "../src/motion/library/types";
+import { FORMAT_SIZE, previewDuration } from "../src/motion/library/types";
 import { spawnSync } from "node:child_process";
+import { writeGallery } from "../src/lib/library/gallery";
 import { previewFrames } from "../src/lib/library/preview-frames";
 import {
   LOOP_DIR,
@@ -9,6 +10,7 @@ import {
   loopRevision,
   loopKey,
   renderLoops,
+  recordLoopFailure,
 } from "../src/lib/library/motion-preview";
 import { renameSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -146,7 +148,7 @@ function itemSheet({ item, composition, frames, stills }: Rendered, sheetWidth: 
     image: loadTile(still, width, height),
     label: `${MOMENTS[index]!.label} F${frames[index]}`,
   }));
-  const title = `${item.id} - ${item.title} - ${composition} - ${item.durationInFrames}F`;
+  const title = `${item.id} - ${item.title} - ${composition} - ${previewDuration(item)}F`;
   return writeJpeg(composeGrid(cells, { title, columns: MOMENTS.length }), previewImage(item.id));
 }
 
@@ -205,6 +207,7 @@ void runScript(async () => {
       ready.push(item);
     } catch (error) {
       if (!(error instanceof AssetMissingError)) throw error;
+      if (args.motion) recordLoopFailure(item, error.message);
       if (args.id)
         throw new CliErrorObject({
           code: "ASSET_MISSING",
@@ -228,11 +231,19 @@ void runScript(async () => {
     if (args.motion && ready.length) {
       const pub = args["public-dir"]!;
       if (pub === "public")
-        await ensureAssets(
-          loadAssets(process.cwd(), ["synth"]).map((asset) => asset.id),
-          { onProgress: emitProgress },
-        );
-      const loops = await renderLoops(ready, pub, args.gl!, !!args.refresh);
+        try {
+          await ensureAssets(
+            loadAssets(process.cwd(), ["synth"]).map((asset) => asset.id),
+            { onProgress: emitProgress },
+          );
+        } catch (error) {
+          for (const item of ready) recordLoopFailure(item, String(error));
+          throw error;
+        }
+      const loops = await renderLoops(ready, pub, args.gl!, !!args.refresh).catch((error) => {
+        for (const item of ready) recordLoopFailure(item, String(error));
+        throw error;
+      });
       failed.push(...loops.failed);
       const revision = loopRevision(pub, args.gl!);
       for (const item of ready) {
@@ -283,6 +294,7 @@ void runScript(async () => {
             reviewOutputs.push(stem + ".jpg", stem + ".mp4", stem + ".json");
             if (format === item.formats[0]) all.push(...stills);
           } catch (error) {
+            recordLoopFailure({ ...item, formats: [format] }, String(error));
             failed.push({ id: name, error: String(error) });
           }
         }
@@ -328,7 +340,10 @@ void runScript(async () => {
               }
               rendered.push({ item, composition: id, frames, stills });
               if (!args["overview-only"]) {
-                const cues = item.cues?.(item.defaultProps) ?? [];
+                const cues = (item.cues?.(item.defaultProps) ?? []).map((c) => ({
+                  ...c,
+                  frame: c.frame + (item.previewLead ?? 0),
+                }));
                 const detailedFrames = [
                   ...new Set(
                     [0, last, ...frames, ...cues.flatMap((cue) => [cue.frame - 1, cue.frame, cue.frame + 1])].filter(
@@ -393,6 +408,7 @@ void runScript(async () => {
             sheetWidth,
           ),
         );
+    if (args.motion && !args.id && !args.category && !failed.length) outputs.push(writeGallery(selected));
     outputs.push(...reviewOutputs);
     const report = {
       reviews,

@@ -164,6 +164,7 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
   previewComponent?: React.FC<P>;
   /** Frames of context before the operator starts in its demonstration. */
   previewLead?: number;
+  previewTail?: number;
   /** Zod schema of the props. Defaults must make a good-looking preview with no input. */
   schema: z.ZodType<P>;
   defaultProps: P;
@@ -204,6 +205,16 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
    */
   overlayBox?: (props: P) => { x: number; y: number; w: number; h: number };
 };
+
+/** Context belongs only to the catalogue. Overlays keep their own active span. */
+export function previewDuration(
+  item: Pick<LibraryItem, "durationInFrames" | "durationForProps" | "previewLead" | "previewTail" | "defaultProps">,
+  props = item.defaultProps,
+) {
+  const active = item.durationForProps?.(props) ?? item.durationInFrames;
+  const context = (item.previewLead ?? 0) + (item.previewTail ?? 0);
+  return context > 0 ? Math.max(item.durationInFrames, active + context) : active;
+}
 
 /** A complete look: palette, type pairing and motion personality. Scenes read it through props. */
 export type LibraryStyle = {

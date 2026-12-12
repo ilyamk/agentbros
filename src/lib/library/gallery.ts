@@ -1,0 +1,46 @@
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import type { LibraryItem } from "../../motion/library/types";
+import { compositionId } from "./paths";
+
+const alternatives: Record<string, string> = {
+  straight: "Прямая склейка",
+  match: "Склейка по форме",
+  captions: "Только субтитры",
+  energetic: "Энергичная версия",
+  en: "English",
+  blender: "Blender · Cycles",
+  neutral: "Без обработки",
+  focus: "Без перевода фокуса",
+  dry: "Один акцент",
+  quiet: "Тишина",
+};
+
+/** Inline metadata keeps the review copy usable offline even when local fetch is unavailable. */
+export function writeGallery(items: LibraryItem[], root = "out/library") {
+  const gallery = items.map(({ id, title, category, description, tags, formats }) => ({
+    id,
+    title,
+    category,
+    description,
+    tags,
+    clips: formats.map((format) => {
+      const name = compositionId(id, format).slice(4);
+      const stem = "motion/" + name;
+      const { width, height, hero, frames, audio } = JSON.parse(readFileSync(path.join(root, stem + ".json"), "utf8"));
+      const variants = Object.entries(alternatives).flatMap(([suffix, label]) => {
+        const src = "editions/" + name + "-" + suffix + ".mp4";
+        return existsSync(path.join(root, src)) ? [{ label, src, hero, frames }] : [];
+      });
+      return { format, width, height, hero, frames, audio, src: stem + ".mp4", poster: stem + ".jpg", variants };
+    }),
+  }));
+  const page = readFileSync("src/lib/library/gallery.html", "utf8");
+  const file = path.join(root, "index.html");
+  writeFileSync(
+    file + ".tmp",
+    page.replace("__ITEMS__", () => JSON.stringify(gallery).replaceAll("<", "\\u003c")),
+  );
+  renameSync(file + ".tmp", file);
+  return file;
+}
