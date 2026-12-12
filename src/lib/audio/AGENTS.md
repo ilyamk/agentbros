@@ -1,6 +1,6 @@
 # Audio and sync — Agent Rules
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 `audio/`, `audio-map/`, `audio-curves/`, `scripts/workers/`. [Parent](../AGENTS.md) · [sound and sync](../../../design-reference/sound-and-sync.md).
 

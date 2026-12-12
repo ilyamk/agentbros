@@ -1,6 +1,6 @@
 # Shorts from a long recording playbook
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 Choose it when the user wants shorts, reels or clips cut out of their own long recording (talk, podcast, interview, lesson, stream). Editing the whole recording as one film is [footage-edit](../footage-edit/AGENTS.md).
 

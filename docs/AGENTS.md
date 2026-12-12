@@ -1,6 +1,6 @@
 # Docs — Agent Rules
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 [README](../README.md) · [Optical Lab](optical-lab.md) · [Reel studies](reel-studies.md)
 

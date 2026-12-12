@@ -1,6 +1,6 @@
 # Tests — Agent Rules
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 `node:test`/`tsx`; synthetic fixtures, no paid APIs. Check both A/B arms.
 
