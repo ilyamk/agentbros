@@ -1144,6 +1144,7 @@ test("direction briefs select their intended playbooks without turning exclusion
     "Сделай рекламу продукта без анимации логотипа и без заставки.",
     "Product promo without a logo reveal",
     "Не делай заставку, нужна реклама продукта",
+    "Нужна реклама продукта, анимация логотипа не нужна.",
   ]) {
     const result = matchAgainst(text, books);
     assert.equal(result.candidates[0]?.id, "product-promo", text);

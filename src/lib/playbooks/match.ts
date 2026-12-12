@@ -110,6 +110,10 @@ function triggerRuns(request: string[], trigger: string): number[][] {
 function requestedClauses(text: string): string {
   return text
     .replace(
+      /(^|[,;.!?\n])[^,;.!?\n]{1,90}?\s+(?:не\s+нуж(?:ен|ны|на|но)|(?:is|are)\s+not\s+(?:needed|required))(?=\s*[,;.!?\n]|\s*$)/giu,
+      "$1 ",
+    )
+    .replace(
       /(?<!\p{L})(?:без|without|no)(?!\p{L})\s+[^,;.!?\n]+?\s+(?=(?:please|cut|make|create|edit|for|сделай|создай|смонтируй|для|нарежь)(?!\p{L}))/giu,
       " ",
     )
