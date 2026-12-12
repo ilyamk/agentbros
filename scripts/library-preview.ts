@@ -1,7 +1,16 @@
 import { attachStillReview } from "../src/lib/vision/review-adapters";
 import { FORMAT_SIZE } from "../src/motion/library/types";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { previewFrames } from "../src/lib/library/preview-frames";
+import {
+  LOOP_DIR,
+  loopName,
+  isCurrentLoop,
+  loopRevision,
+  loopKey,
+  renderLoops,
+} from "../src/lib/library/motion-preview";
+import { renameSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { renderStill, selectComposition } from "@remotion/renderer";
@@ -11,7 +20,7 @@ import { GL_CHOICES, withComposition } from "../src/lib/vision/composition";
 import { BACKGROUND, RgbImage } from "../src/lib/vision/image";
 import { composeGrid, type Cell } from "../src/lib/vision/sheets";
 import type { LibraryCategory, LibraryItem } from "../src/motion/library/types";
-import { AssetMissingError, ensureAssets } from "../src/lib/shared-assets";
+import { AssetMissingError, ensureAssets, loadAssets } from "../src/lib/shared-assets";
 import { needsForLibraryItems } from "../src/lib/shared-assets/needs";
 
 const CATEGORIES = [
@@ -29,14 +38,16 @@ const CATEGORIES = [
   "captions",
 ] as const;
 const GAP = 4;
-const JPEG_QUALITY = "5";
-const MOMENTS = [
-  { label: "EARLY", at: 0.12 },
-  { label: "MID", at: 0.5 },
-  { label: "LATE", at: 0.88 },
-] as const;
+const JPEG_QUALITY = "3";
+const MOMENTS = [{ label: "IN" }, { label: "ACTION" }, { label: "OUT" }] as const;
 
 const SPECS = [
+  {
+    name: "motion",
+    type: "boolean",
+    description: "Render local H.264 loops, posters and sheets for all selected formats",
+  },
+  { name: "refresh", type: "boolean", description: "With --motion, replace even matching cached loops" },
   { name: "id", description: "Render one item's sheet" },
   {
     name: "category",
@@ -47,7 +58,7 @@ const SPECS = [
     name: "overview-only",
     type: "boolean",
     description:
-      "Render only the late frame of each item and rewrite the _<category>.jpg overviews; item sheets stay as they are",
+      "Render only the poster frame of each item and rewrite the _<category>.jpg overviews; item sheets stay as they are",
   },
   { name: "width", type: "number", default: 1200, description: "Sheet width in pixels" },
   { name: "public-dir", default: "public", description: "Public directory served to the compositions" },
@@ -115,10 +126,11 @@ function writeJpeg(image: RgbImage, output: string): string {
       "-q:v",
       JPEG_QUALITY,
       "-y",
-      output,
+      output + ".tmp.jpg",
     ],
     image.data,
   );
+  renameSync(output + ".tmp.jpg", output);
   return output;
 }
 
@@ -143,12 +155,12 @@ function overviewSheet(category: LibraryCategory, rendered: Rendered[], sheetWid
   const width = tileWidthFor(sheetWidth, columns);
   const height = Math.round((width * 9) / 16);
   const cells: Cell[] = rendered.map(({ item, stills }) => ({
-    image: loadTile(stills.at(-1)!, width, height),
+    image: loadTile(stills[1] ?? stills[0]!, width, height),
     label: item.id,
     caption: item.title,
   }));
   return writeJpeg(
-    composeGrid(cells, { title: `library: ${category} (${rendered.length} items, late frame)`, columns }),
+    composeGrid(cells, { title: `library: ${category} (${rendered.length} items, poster frame)`, columns }),
     categorySheet(category),
   );
 }
@@ -162,7 +174,8 @@ void runScript(async () => {
       code: "INVALID_INPUT",
       message: "--overview-only works on categories; it cannot be combined with --id.",
     });
-  const moments = args["overview-only"] ? MOMENTS.slice(-1) : MOMENTS;
+  if (args.refresh && !args.motion)
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: "--refresh requires --motion." });
   const sheetWidth = args.width!;
   if (!Number.isInteger(sheetWidth) || sheetWidth < 480 || sheetWidth > 3840)
     throw new CliErrorObject({
@@ -203,14 +216,80 @@ void runScript(async () => {
   }
 
   const byEntry = new Map<string, LibraryItem[]>();
-  for (const item of ready)
-    byEntry.set(previewEntry(item.category), [...(byEntry.get(previewEntry(item.category)) ?? []), item]);
+  if (!args.motion)
+    for (const item of ready)
+      byEntry.set(previewEntry(item.category), [...(byEntry.get(previewEntry(item.category)) ?? []), item]);
 
   const stillsDir = mkdtempSync(path.join(tmpdir(), "library-preview-"));
   const rendered: Rendered[] = [];
   const reviews: Array<{ id: string; manifest: string }> = [];
   const reviewOutputs: string[] = [];
   try {
+    if (args.motion && ready.length) {
+      const pub = args["public-dir"]!;
+      if (pub === "public")
+        await ensureAssets(
+          loadAssets(process.cwd(), ["synth"]).map((asset) => asset.id),
+          { onProgress: emitProgress },
+        );
+      const loops = await renderLoops(ready, pub, args.gl!, !!args.refresh);
+      failed.push(...loops.failed);
+      const revision = loopRevision(pub, args.gl!);
+      for (const item of ready) {
+        const frames = previewFrames(item);
+        const all: string[] = [];
+        for (const format of item.formats) {
+          const name = loopName(item.id, format);
+          const stem = path.join(LOOP_DIR, name);
+          if (!isCurrentLoop(stem, loopKey(item, format), revision(item).revision)) {
+            if (!loops.failed.some((row) => row.id === compositionId(item.id, format)))
+              failed.push({ id: name, error: "Missing or stale loop" });
+            continue;
+          }
+          try {
+            const chosen = format === item.formats[0] && !args["overview-only"] ? frames : [frames[1]!];
+            const stills = chosen.map((_, i) => path.join(stillsDir, name + "-" + i + ".png"));
+            run("ffmpeg", [
+              "-v",
+              "error",
+              "-nostdin",
+              "-i",
+              stem + ".mp4",
+              "-vf",
+              "select='" + chosen.map((f) => "eq(n," + f + ")").join("+") + "'",
+              "-fps_mode",
+              "vfr",
+              "-start_number",
+              "0",
+              path.join(stillsDir, name + "-%d.png"),
+            ]);
+            const poster = stills[1] ?? stills[0]!;
+            run("ffmpeg", [
+              "-v",
+              "error",
+              "-nostdin",
+              "-i",
+              poster,
+              "-q:v",
+              "2",
+              "-frames:v",
+              "1",
+              "-update",
+              "1",
+              "-y",
+              stem + ".tmp.jpg",
+            ]);
+            renameSync(stem + ".tmp.jpg", stem + ".jpg");
+            reviewOutputs.push(stem + ".jpg", stem + ".mp4", stem + ".json");
+            if (format === item.formats[0]) all.push(...stills);
+          } catch (error) {
+            failed.push({ id: name, error: String(error) });
+          }
+        }
+        if (all.length)
+          rendered.push({ item, composition: compositionId(item.id, item.formats[0]!), frames, stills: all });
+      }
+    }
     for (const [entry, group] of byEntry) {
       const first = compositionId(group[0]!.id, group[0]!.formats[0]!);
       await withComposition(
@@ -229,7 +308,8 @@ void runScript(async () => {
                 logLevel: "error",
               });
               const last = composition.durationInFrames - 1;
-              const frames = moments.map(({ at }) => Math.min(last, Math.round(last * at)));
+              const sample = previewFrames(item, composition.durationInFrames);
+              const frames = args["overview-only"] ? [sample[1]!] : sample;
               const stills: string[] = [];
               for (const frame of frames) {
                 const output = path.join(stillsDir, `${item.id}-${frame}.png`);
@@ -302,13 +382,17 @@ void runScript(async () => {
     const outputs = args["overview-only"] ? [] : rendered.map((entry) => itemSheet(entry, sheetWidth));
     const categories = args.id ? [] : [...new Set(rendered.map(({ item }) => item.category))];
     for (const category of categories)
-      outputs.push(
-        overviewSheet(
-          category,
-          rendered.filter(({ item }) => item.category === category),
-          sheetWidth,
-        ),
-      );
+      if (
+        rendered.filter((r) => r.item.category === category).length ===
+        selected.filter((r) => r.category === category).length
+      )
+        outputs.push(
+          overviewSheet(
+            category,
+            rendered.filter(({ item }) => item.category === category),
+            sheetWidth,
+          ),
+        );
     outputs.push(...reviewOutputs);
     const report = {
       reviews,

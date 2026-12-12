@@ -15,12 +15,19 @@ export const makeLibraryRoot = (items: LibraryItem[]): React.FC => {
           <Composition
             key={`${item.id}-${format}`}
             id={`Lib-${item.id}-${SUFFIX[format]}`}
-            component={item.component}
+            component={item.previewComponent ?? item.component}
             schema={item.schema as never}
             defaultProps={item.defaultProps as never}
             durationInFrames={item.durationInFrames}
             calculateMetadata={
-              item.durationForProps ? ({ props }) => ({ durationInFrames: item.durationForProps!(props) }) : undefined
+              item.durationForProps
+                ? ({ props }) => ({
+                    durationInFrames:
+                      item.previewLead === undefined
+                        ? item.durationForProps!(props)
+                        : Math.max(item.durationInFrames, item.durationForProps!(props) + item.previewLead),
+                  })
+                : undefined
             }
             fps={FPS}
             {...FORMAT_SIZE[format]}

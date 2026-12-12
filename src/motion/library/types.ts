@@ -30,7 +30,16 @@ export type CueKind = "land" | "hit" | "cut" | "reveal" | "click" | "type" | "ex
 /** Suggested sound family for a cue; the sound step picks the actual file. */
 export type SfxKind =
   "click" | "pop" | "whoosh" | "impact" | "chime" | "riser" | "sub-drop" | "tick" | "glass" | "none";
+export type FoleyDirection = {
+  material: "glass" | "paper" | "switch" | "brushed-metal";
+  speed?: "slow" | "quick";
+  position?: "left" | "centre" | "right";
+  treatment?: "silence" | "contact" | "layered";
+};
 export type Cue = {
+  foley?: FoleyDirection;
+  /** Block-local half-open interval reserved for dialogue or a deliberate rest. */
+  quiet?: { from: number; until: number; reason: string };
   /** Frame relative to the block's own start. */
   frame: number;
   kind: CueKind;
@@ -151,6 +160,10 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
   /** Free words for search: mood, motion verb, use case. */
   tags: string[];
   component: React.FC<P>;
+  /** Optional mounted demonstration, never used to composite over a project. */
+  previewComponent?: React.FC<P>;
+  /** Frames of context before the operator starts in its demonstration. */
+  previewLead?: number;
   /** Zod schema of the props. Defaults must make a good-looking preview with no input. */
   schema: z.ZodType<P>;
   defaultProps: P;
