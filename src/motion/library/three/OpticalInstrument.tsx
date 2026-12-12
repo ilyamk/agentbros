@@ -253,8 +253,8 @@ export const OpticalInstrument: React.FC<{
           vec2 rim=max(abs(point)-vec2(.61,.32),vec2(0.));
           float contact=.83*exp(-11.*length(rim));
           vec2 reach=(point-vec2(.18,.14))*vec2(1.02,1.33);
-          float cast=.52*exp(-1.36*dot(reach,reach));
-          gl_FragColor=vec4(.008,.01,.011,contact+cast*(1.-contact));
+          float penumbra=.52*exp(-1.36*dot(reach,reach));
+          gl_FragColor=vec4(.008,.01,.011,contact+penumbra*(1.-contact));
         }`}
         />
       </mesh>
