@@ -8,7 +8,9 @@ import {
   logoLinkSchema,
 } from "./accents/LogoLink";
 import {
+  PAUSE_PREVIEW_LEAD,
   PausePointArrow,
+  PausePointArrowOnPlate,
   PausePointPreview,
   pausePointArrowBox,
   pausePointArrowCues,
@@ -47,8 +49,10 @@ import {
   tapeLabelSchema,
 } from "./accents/TapeLabel";
 import {
+  UNINSTALL_PREVIEW_LEAD,
   UninstallPreview,
   UninstallSlices,
+  UninstallSlicesOnPlate,
   uninstallAt,
   uninstallCues,
   uninstallDefaults,
@@ -59,6 +63,7 @@ import {
   uninstallSlicesFrames,
   uninstallSlicesSchema,
 } from "./accents/Uninstall";
+import { LogoLinkOnPlate, ScribbleOnPlate, StickerPopOnPlate, TapeLabelOnPlate } from "./accents/preview";
 
 /**
  * Reel FX family H: Accents and cut marks: tape label, scribble, pause point, uninstall glitch, logo link, sticker pop.
@@ -95,6 +100,7 @@ export const items: LibraryItem[] = [
       "footage",
     ],
     component: TapeLabel,
+    previewComponent: TapeLabelOnPlate,
     schema: tapeLabelSchema,
     defaultProps: tapeLabelDefaults,
     durationInFrames: tapeLabelFrames(tapeLabelDefaults),
@@ -145,6 +151,7 @@ export const items: LibraryItem[] = [
       "footage",
     ],
     component: Scribble,
+    previewComponent: ScribbleOnPlate,
     schema: scribbleSchema,
     defaultProps: scribbleDefaults,
     durationInFrames: scribbleFrames(scribbleDefaults),
@@ -194,6 +201,8 @@ export const items: LibraryItem[] = [
       "camera",
     ],
     component: PausePointPreview,
+    previewLead: PAUSE_PREVIEW_LEAD,
+    previewTail: 10,
     schema: pausePointSchema,
     defaultProps: pausePointDefaults,
     durationInFrames: pausePointFrames(pausePointDefaults),
@@ -226,6 +235,9 @@ export const items: LibraryItem[] = [
       "An arrow draws from a short condensed label to a spot on the speaker's picture and a yellow ring lands on it, in five frames, held while acc-pause-point holds the frame. The spot sits beside or below the face, never on the eyes or mouth.",
     tags: ["arrow", "label", "callout", "point", "ring", "annotation", "freeze frame", "example", "reel", "footage"],
     component: PausePointArrow,
+    previewComponent: PausePointArrowOnPlate,
+    previewLead: PAUSE_PREVIEW_LEAD,
+    previewTail: 10,
     schema: pausePointArrowSchema,
     defaultProps: pausePointArrowDefaults,
     durationInFrames: pausePointArrowFrames(pausePointArrowDefaults),
@@ -273,6 +285,8 @@ export const items: LibraryItem[] = [
       "camera",
     ],
     component: UninstallPreview,
+    previewLead: UNINSTALL_PREVIEW_LEAD,
+    previewTail: 18,
     schema: uninstallSchema,
     defaultProps: uninstallDefaults,
     durationInFrames: uninstallFrames(uninstallDefaults),
@@ -318,6 +332,9 @@ export const items: LibraryItem[] = [
       "footage",
     ],
     component: UninstallSlices,
+    previewComponent: UninstallSlicesOnPlate,
+    previewLead: UNINSTALL_PREVIEW_LEAD,
+    previewTail: 18,
     schema: uninstallSlicesSchema,
     defaultProps: uninstallSlicesDefaults,
     durationInFrames: uninstallSlicesFrames(uninstallSlicesDefaults),
@@ -349,6 +366,7 @@ export const items: LibraryItem[] = [
       "A pill slides in beside the speaker with a generic mark (a coloured rounded square with the brand's initial), the brand name and an optional small line such as 'link in bio'. Only where the brand is spoken (fx:check FX_TRADEMARK); never a real logo file.",
     tags: ["brand", "logo", "pill", "link", "mention", "product", "example", "cta", "link in bio", "reel", "footage"],
     component: LogoLink,
+    previewComponent: LogoLinkOnPlate,
     schema: logoLinkSchema,
     defaultProps: logoLinkDefaults,
     durationInFrames: logoLinkFrames(logoLinkDefaults),
@@ -384,6 +402,7 @@ export const items: LibraryItem[] = [
       "A die-cut sticker (a coloured badge with a line icon and a word, a thick off-white cut margin and a soft shadow) pops on beside the speaker from nothing with one overshoot and a small turn, in five frames. For a hook or a punchline; no emoji.",
     tags: ["sticker", "die cut", "badge", "pop", "icon", "hook", "punchline", "label", "reel", "footage"],
     component: StickerPop,
+    previewComponent: StickerPopOnPlate,
     schema: stickerPopSchema,
     defaultProps: stickerPopDefaults,
     durationInFrames: stickerPopFrames(stickerPopDefaults),

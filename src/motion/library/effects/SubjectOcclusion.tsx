@@ -1,3 +1,4 @@
+import { PrintPortrait } from "../scenes/PrintPortrait";
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Video } from "@remotion/media";
@@ -200,6 +201,12 @@ export const SubjectOcclusion: React.FC<SubjectOcclusionProps> = (props) => {
       </AbsoluteFill>
     );
   if (!plate) {
+    if (palette.every((value, index) => value === subjectOcclusionDefaults.palette[index]))
+      return (
+        <PrintPortrait top={y + 0.048} push={0.86}>
+          {title}
+        </PrintPortrait>
+      );
     return (
       <AbsoluteFill style={{ backgroundColor: palette[0], overflow: "hidden" }}>
         <DrawnBust palette={palette} />

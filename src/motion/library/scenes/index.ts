@@ -1,3 +1,5 @@
+import { OneSentence } from "./OneSentence";
+import { sentenceCues, sentenceSchema, sentenceDefaults } from "./sentence-plan";
 import { cutCues } from "./transition-cut-plan";
 import type { CaptureProofProps } from "./CaptureProof";
 import { captureTiming } from "./scene-plan";
@@ -54,6 +56,23 @@ const STYLE_NOTE =
   "Pass `styleId` (styles category) for palette and fonts; `finish={false}` inside a film that is finished once.";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "one-sentence",
+    category: "scenes",
+    title: "One Sentence",
+    description:
+      "Twelve monthly photographs gather into one year. A printed portrait gives way to a countable contact sheet before returning to the speaker. Compare captions alone, a restrained composite and an energetic cut.",
+    tags: ["portrait", "short film", "cutaway", "editorial", "occlusion", "count", "bilingual"],
+    component: OneSentence,
+    schema: sentenceSchema,
+    defaultProps: sentenceDefaults,
+    durationInFrames: 360,
+    formats: ["vertical"],
+    importPath: `${BASE}/OneSentence`,
+    usage:
+      '<OneSentence language="en" edit="restrained" />. Supply performance with frame-aligned picture, transparent subject and optional voice paths under public.',
+    cues: sentenceCues,
+  }),
   defineItem({
     id: "scene-hook-title",
     category: "scenes",

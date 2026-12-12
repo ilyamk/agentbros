@@ -6,6 +6,7 @@ import { useFittedLinesFontSize } from "../../../text";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { ReelPreviewPlate } from "../preview-plate";
 import { landEase } from "./camera-cover";
 
 /**
@@ -212,7 +213,7 @@ export const HeadlineBoxTitle: React.FC<HeadlineBoxTitleProps> = (p) => {
 export const CamHeadlineBoxPreview: React.FC<CamHeadlineBoxProps> = (p) => (
   <CameraPreview
     state={(f) => camHeadlineBoxAt(f - 6, p)}
-    face={{ x: p.originX, y: p.originY, w: 0.3 }}
+    plate={<ReelPreviewPlate face={{ x: p.originX, y: p.originY, w: 0.36 }} />}
     front={
       <Sequence from={6} layout="none">
         <HeadlineBoxTitle {...headlineBoxTitleDefaults} ground="transparent" />
@@ -222,3 +223,18 @@ export const CamHeadlineBoxPreview: React.FC<CamHeadlineBoxProps> = (p) => (
 );
 
 export const HeadlineBoxTitlePreview: React.FC<HeadlineBoxTitleProps> = (p) => <HeadlineBoxTitle {...p} />;
+
+export const HeadlineBoxTitleOnPlate: React.FC<HeadlineBoxTitleProps> = (p) => (
+  <CameraPreview
+    state={(f) =>
+      camHeadlineBoxAt(f, {
+        ...camHeadlineBoxDefaults,
+        inFrames: p.inFrames,
+        holdFrames: p.holdFrames,
+        exitFrames: p.exitFrames,
+      })
+    }
+    plate={<ReelPreviewPlate />}
+    front={<HeadlineBoxTitle {...p} ground="transparent" />}
+  />
+);

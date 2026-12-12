@@ -2,6 +2,7 @@ import { TransitionSeries } from "@remotion/transitions";
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { z } from "zod";
+import { finishForStyle } from "../finish/presets";
 import { FilmFinish } from "../finish/FilmFinish";
 import { lightBurn } from "../transitions/LightBurn";
 import { slicePanels } from "../transitions/SlicePanels";
@@ -57,6 +58,7 @@ export const beatFrames = (bpm: number, total = REEL_FRAMES): number[] => {
 
 export const libraryReelSchema = z.object({
   styleId: z.enum(styleIds),
+  inheritFinish: z.boolean().optional(),
   /** Beat frames of the music this reel will be cut to; the stat lands on the first beat after its count can finish. */
   beats: z.array(z.number().int().nonnegative()),
   capture: captureProofSchema.optional(),
@@ -76,6 +78,7 @@ export type LibraryReelProps = z.infer<typeof libraryReelSchema>;
  */
 export const LibraryReel: React.FC<LibraryReelProps> = ({
   styleId,
+  inheritFinish = false,
   capture,
   beats,
   brand,
@@ -105,7 +108,12 @@ export const LibraryReel: React.FC<LibraryReelProps> = ({
     );
   return (
     <AbsoluteFill style={{ backgroundColor: style.palette.background }}>
-      <FilmFinish grain={capture ? 0.022 : 0.07} vignette={capture ? 0.04 : 0.5} aberration={0} seed="library-reel">
+      <FilmFinish
+        {...(inheritFinish
+          ? finishForStyle(style)
+          : { grain: capture ? 0.022 : 0.07, vignette: capture ? 0.04 : 0.5, aberration: 0 })}
+        seed="library-reel"
+      >
         <TransitionSeries>
           <TransitionSeries.Sequence durationInFrames={shots.hook}>
             <SceneHookTitle

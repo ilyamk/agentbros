@@ -1,3 +1,4 @@
+import { PrintPortrait } from "../scenes/PrintPortrait";
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
@@ -102,6 +103,16 @@ export const BehindPopWord: React.FC<BehindPopWordProps> = (p) => {
         </div>
       )}
     </AbsoluteFill>
+  );
+};
+
+export const BehindPopWordPreview: React.FC<BehindPopWordProps> = (p) => {
+  const { width, height } = useVideoConfig();
+  if (p.ground === "transparent") return <BehindPopWord {...p} />;
+  return (
+    <PrintPortrait top={0.325}>
+      <BehindPopWord {...p} ground="transparent" anchorX={width / 2} anchorY={height * 0.225} />
+    </PrintPortrait>
   );
 };
 

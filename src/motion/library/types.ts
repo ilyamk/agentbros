@@ -162,6 +162,7 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
   component: React.FC<P>;
   /** Optional mounted demonstration, never used to composite over a project. */
   previewComponent?: React.FC<P>;
+  previewProps?: (format: LibraryFormat) => Partial<P>;
   /** Frames of context before the operator starts in its demonstration. */
   previewLead?: number;
   previewTail?: number;
@@ -214,6 +215,12 @@ export function previewDuration(
   const active = item.durationForProps?.(props) ?? item.durationInFrames;
   const context = (item.previewLead ?? 0) + (item.previewTail ?? 0);
   return context > 0 ? Math.max(item.durationInFrames, active + context) : active;
+}
+
+/** Reel anchors use a 1080-unit width even when the picture is wider than it is tall. */
+export function centredReelAnchor(format: LibraryFormat) {
+  const { width, height } = FORMAT_SIZE[format];
+  return { anchorY: (540 * height) / width };
 }
 
 /** A complete look: palette, type pairing and motion personality. Scenes read it through props. */

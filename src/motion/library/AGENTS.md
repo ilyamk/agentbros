@@ -1,6 +1,8 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-12
+
+One Red Dot compares carry, straight and matched cuts with the same artwork. `optical-camera` times its path, lens and focus independently. `SharedCarry.track` accepts a normalised `carryMotion` track with subject identity and source-frame anchors. The continuity study cards are research examples with source requirements.
 
 Capture-based product demos use real before/after plates, camera stops and an optional carried control in landscape and portrait. The showcase can perform the captured ground-swap and caused-morph pair. The same frame plan schedules its local sound accents. [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 

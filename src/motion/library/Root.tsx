@@ -17,7 +17,7 @@ export const makeLibraryRoot = (items: LibraryItem[]): React.FC => {
             id={`Lib-${item.id}-${SUFFIX[format]}`}
             component={item.previewComponent ?? item.component}
             schema={item.schema as never}
-            defaultProps={item.defaultProps as never}
+            defaultProps={{ ...item.defaultProps, ...item.previewProps?.(format) } as never}
             durationInFrames={previewDuration(item)}
             calculateMetadata={
               item.durationForProps ? ({ props }) => ({ durationInFrames: previewDuration(item, props) }) : undefined

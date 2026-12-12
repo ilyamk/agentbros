@@ -1,3 +1,4 @@
+import { withWordPortrait } from "./behind-words/WordPortrait";
 import { defineItem, type LibraryItem } from "../types";
 import {
   HugeStrike,
@@ -483,4 +484,4 @@ export const items: LibraryItem[] = [
     },
     overlayBox: noiseWallBox,
   }),
-];
+].map(withWordPortrait);

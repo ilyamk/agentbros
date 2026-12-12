@@ -54,8 +54,100 @@ import { ZOOM_THROUGH_FRAMES, ZOOM_THROUGH_PEAK, ZoomThroughPreview, zoomThrough
 
 import { PageTurnPreview, pageTurnCues, pageTurnDefaults, pageTurnSchema } from "./PageTurn";
 import { reelItemsIn } from "../reel";
+import {
+  ContinuityStudy,
+  continuityStudyCues,
+  continuityStudyDefaults,
+  continuityStudySchema,
+} from "./ContinuityStudy";
+import { STUDIES, STUDY_DURATION, type ContinuityStudyKind } from "./continuity-studies-plan";
+import { OneRedDot, RED_DOT_FRAMES, redDotCues, redDotDefaults, redDotSchema } from "./OneRedDot";
+
+const studyNotes: Record<ContinuityStudyKind, { title: string; description: string; when: string }> = {
+  "object-wipe": {
+    title: "Foreground object wipes the cut",
+    description:
+      "A foreground object crosses the lens and occludes a travelling seam. The composition accepts a foreground plate and falls back to a cut when its matte confidence is low.",
+    when: "Use a foreground gesture that already belongs to the shot.",
+  },
+  "portal-dive": {
+    title: "Enter an aperture between shots",
+    description:
+      "An expanding optical aperture carries the camera into a destination plate. The centre and vignette follow one axis with an unbroken destination hold.",
+    when: "Use when an opening names the next place or scale.",
+  },
+  "infinite-canvas": {
+    title: "One camera crosses three views",
+    description: "Travel across a world with three artboards using one transform and a persistent registration point.",
+    when: "Use when all views share a meaningful editorial spatial order.",
+  },
+  "liquid-morph": {
+    title: "Control the area of a liquid morph",
+    description:
+      "A rounded figure moves into a disc by interpolating two signed-distance fields and preserving the planned silhouette area.",
+    when: "Use when the two silhouettes retain the same meaning.",
+  },
+  "material-transform": {
+    title: "Change the surface and keep the object",
+    description:
+      "A stylised engraved tile exchanges a tight brushed highlight for a wide satin reflection while its edges remain registered.",
+    when: "Use for a close look at texture. Validate a photoreal version with actual lighting and geometry.",
+  },
+  "depth-collapse": {
+    title: "Resolve depth into an aligned grid",
+    description:
+      "Six distinct cards move with preserved drawing order as their depth, angle and offset settle precisely into a common face.",
+    when: "Use when a set of separate ideas forms one matrix.",
+  },
+  "reflection-cut": {
+    title: "Cut from a reflection to the view",
+    description:
+      "The reflected scene expands around a known plane and hands off to the matching direct scene at a fixed optical cue.",
+    when: "Verify the reflected and direct plates against each other before publication.",
+  },
+  "motion-match": {
+    title: "Carry camera velocity through a cut",
+    description:
+      "The outgoing and incoming clips use the same position, scale and direction envelope across their hard seam.",
+    when: "Use when the destination can continue the same visual direction.",
+  },
+};
 
 const own: LibraryItem[] = [
+  ...STUDIES.map((study) =>
+    defineItem({
+      id: `continuity-study-${study}`,
+      category: "transitions",
+      title: studyNotes[study].title,
+      description: studyNotes[study].description,
+      tags: ["research", "continuity", study],
+      component: ContinuityStudy,
+      schema: continuityStudySchema,
+      defaultProps: { ...continuityStudyDefaults, study },
+      durationInFrames: STUDY_DURATION,
+      formats: ["landscape"],
+      importPath: "src/motion/library/transitions/ContinuityStudy",
+      usage: `<ContinuityStudy study="${study}" heading={-158} matteTrust={1} />`,
+      sparing: studyNotes[study].when,
+      cues: continuityStudyCues,
+    }),
+  ),
+  defineItem({
+    id: "one-red-dot",
+    category: "transitions",
+    title: "One Red Dot",
+    description:
+      "An original six-second continuity study. A point leaves the title, marks a film strip and becomes a sun over layered water and rock. Compare three edits of the same artwork.",
+    tags: ["continuity", "short film", "typography", "match cut", "carry", "motion"],
+    component: OneRedDot,
+    schema: redDotSchema,
+    defaultProps: redDotDefaults,
+    durationInFrames: RED_DOT_FRAMES,
+    formats: ["landscape", "vertical"],
+    importPath: "src/motion/library/transitions/OneRedDot",
+    usage: '<OneRedDot edit="carry" language="ru" />. Choose straight, carry or match over the same plates.',
+    cues: redDotCues,
+  }),
   defineItem({
     id: "page-turn",
     category: "transitions",

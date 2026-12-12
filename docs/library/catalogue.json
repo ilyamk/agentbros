@@ -1,7 +1,154 @@
 {
  "version": 1,
- "sourceHash": "354c9cbffa5700e1f965a21ee2c037298fc7fe438351329c31a089a97effe6a7",
+ "sourceHash": "08686933a634e57100a34731f7a9411b41b19d81f676e2654e53a768c14d27a1",
  "items": [
+  {
+   "id": "type-semantic-word",
+   "category": "typography",
+   "title": "Meaning in motion",
+   "description": "One word establishes a reading hold after the movement names it: gather, grow, align or land with weight. Uses real variable axes on full shaped type, with optional individual impacts for short capitals.",
+   "tags": [
+    "typography",
+    "variable font",
+    "cyrillic",
+    "semantic",
+    "collision",
+    "editorial"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 256,
+   "importPath": "src/motion/library/typography/SemanticWord",
+   "usage": "<SemanticWord text=\"Вместе\" intent=\"auto\" at={landingCue} colour={ink} />. The standalone specimen has four editorial examples.",
+   "exports": [
+    "semanticWordSchema",
+    "semanticWordCues",
+    "SemanticWord",
+    "semanticWordDefaults",
+    "semanticWordPreviewSchema",
+    "semanticWordDuration",
+    "semanticWordPreviewCues",
+    "SemanticWordPreview"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+     },
+     "intent": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "grow",
+       "gather",
+       "align",
+       "impact",
+       "still"
+      ]
+     },
+     "at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400
+     },
+     "motionFrames": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 60
+     },
+     "widthShare": {
+      "type": "number",
+      "minimum": 0.15,
+      "maximum": 0.94
+     },
+     "colour": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "specimen": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "text",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Рост",
+    "intent": "auto",
+    "at": 12,
+    "motionFrames": 23,
+    "widthShare": 0.85,
+    "colour": "#F4F0E4",
+    "ground": "#161B18",
+    "specimen": true
+   },
+   "preview": {
+    "image": "docs/library/previews/type-semantic-word.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-semantic-word-L",
+     "Lib-type-semantic-word-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 12,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 35,
+     "kind": "land",
+     "sfx": "none"
+    },
+    {
+     "frame": 76,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 99,
+     "kind": "land",
+     "sfx": "none"
+    },
+    {
+     "frame": 140,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 163,
+     "kind": "land",
+     "sfx": "none"
+    },
+    {
+     "frame": 204,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 217,
+     "kind": "hit",
+     "sfx": "impact"
+    },
+    {
+     "frame": 227,
+     "kind": "land",
+     "sfx": "none"
+    }
+   ]
+  },
   {
    "id": "type-waveform-words",
    "category": "typography",
@@ -5208,6 +5355,7 @@
     "behindPopWordState",
     "behindPopWordCues",
     "BehindPopWord",
+    "BehindPopWordPreview",
     "behindPopWordBox"
    ],
    "inspiredBy": [
@@ -9046,6 +9194,255 @@
    }
   },
   {
+   "id": "grade-comparison",
+   "category": "finish",
+   "title": "Grade comparison · source to print",
+   "description": "Compare the same moving highlight and calibration patches before and after a display-referred grade. The labels keep their original colour.",
+   "tags": [
+    "grade",
+    "finish",
+    "halation",
+    "LUT",
+    "print",
+    "comparison",
+    "colour"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 96,
+   "importPath": "src/motion/library/finish/GradeComparison",
+   "usage": "Apply the grade and halation through FilmFinish. Composite protectedOverlay last. Use colour:grade for input transforms and full three-dimensional LUTs.",
+   "exports": [
+    "gradeComparisonSchema",
+    "gradeComparisonDefaults",
+    "GradeComparison"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "grade": {
+      "type": "object",
+      "properties": {
+       "exposure": {
+        "type": "number",
+        "minimum": -2,
+        "maximum": 2
+       },
+       "contrast": {
+        "type": "number",
+        "minimum": 0.55,
+        "maximum": 1.6
+       },
+       "saturation": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2
+       },
+       "warmth": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       },
+       "toe": {
+        "type": "number",
+        "minimum": -0.12,
+        "maximum": 0.12
+       },
+       "shoulder": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.45
+       },
+       "strength": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "calibration": {
+        "type": "object",
+        "properties": {
+         "source": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "reference": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "source",
+         "reference"
+        ],
+        "additionalProperties": false
+       },
+       "lut": {
+        "minItems": 2,
+        "maxItems": 4096,
+        "type": "array",
+        "items": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          }
+         ],
+         "items": false,
+         "minItems": 3,
+         "maxItems": 3
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "halation": {
+      "type": "object",
+      "properties": {
+       "strength": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "threshold": {
+        "type": "number",
+        "minimum": 0.45,
+        "maximum": 0.99
+       },
+       "radius": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 0.06
+       },
+       "colour": {
+        "type": "string",
+        "pattern": "^#[\\da-f]{6}$"
+       }
+      },
+      "required": [
+       "strength"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "grade",
+     "halation"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "grade": {
+     "exposure": 0.08,
+     "saturation": 0.88,
+     "contrast": 1.025,
+     "warmth": 0.04,
+     "shoulder": 0.13,
+     "lut": [
+      [
+       0.01,
+       0.012,
+       0.014
+      ],
+      [
+       0.252,
+       0.255,
+       0.258
+      ],
+      [
+       0.505,
+       0.5,
+       0.494
+      ],
+      [
+       0.76,
+       0.754,
+       0.748
+      ],
+      [
+       0.99,
+       0.987,
+       0.975
+      ]
+     ]
+    },
+    "halation": {
+     "strength": 0.36,
+     "threshold": 0.72,
+     "radius": 0.011
+    }
+   },
+   "preview": {
+    "image": "docs/library/previews/grade-comparison.jpg",
+    "entry": "src/motion/library/finish/preview.tsx",
+    "compositions": [
+     "Lib-grade-comparison-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 48,
+     "kind": "peak"
+    }
+   ]
+  },
+  {
    "id": "film-finish",
    "category": "finish",
    "title": "Film finish",
@@ -9092,6 +9489,164 @@
        "filmic",
        "tactile"
       ]
+     },
+     "grade": {
+      "type": "object",
+      "properties": {
+       "exposure": {
+        "type": "number",
+        "minimum": -2,
+        "maximum": 2
+       },
+       "contrast": {
+        "type": "number",
+        "minimum": 0.55,
+        "maximum": 1.6
+       },
+       "saturation": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 2
+       },
+       "warmth": {
+        "type": "number",
+        "minimum": -1,
+        "maximum": 1
+       },
+       "toe": {
+        "type": "number",
+        "minimum": -0.12,
+        "maximum": 0.12
+       },
+       "shoulder": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 0.45
+       },
+       "strength": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "calibration": {
+        "type": "object",
+        "properties": {
+         "source": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "reference": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "items": false,
+          "minItems": 3,
+          "maxItems": 3
+         },
+         "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "source",
+         "reference"
+        ],
+        "additionalProperties": false
+       },
+       "lut": {
+        "minItems": 2,
+        "maxItems": 4096,
+        "type": "array",
+        "items": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          }
+         ],
+         "items": false,
+         "minItems": 3,
+         "maxItems": 3
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "halation": {
+      "type": "object",
+      "properties": {
+       "strength": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "threshold": {
+        "type": "number",
+        "minimum": 0.45,
+        "maximum": 0.99
+       },
+       "radius": {
+        "type": "number",
+        "minimum": 0.001,
+        "maximum": 0.06
+       },
+       "colour": {
+        "type": "string",
+        "pattern": "^#[\\da-f]{6}$"
+       }
+      },
+      "required": [
+       "strength"
+      ],
+      "additionalProperties": false
      },
      "grain": {
       "type": "number",
@@ -10830,6 +11385,399 @@
      "kind": "reveal",
      "sfx": "riser",
      "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "ui-interface-dive",
+   "category": "ui",
+   "title": "From the control to the detail",
+   "description": "A measured pointer hold, an isolated result, and a continuous move into the original screen capture. Supply a locally recorded source and marked rectangles, or use the original chart demonstration.",
+   "tags": [
+    "interface",
+    "capture",
+    "isolate",
+    "cursor",
+    "portal",
+    "reveal",
+    "result"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 170,
+   "importPath": "src/motion/library/ui/InterfaceDive",
+   "exports": [
+    "SoundingsChart",
+    "InterfaceDive"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "timing": {
+      "type": "object",
+      "properties": {
+       "approachStart": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 600
+       },
+       "clickFrame": {
+        "type": "integer",
+        "minimum": 4,
+        "maximum": 1200
+       },
+       "holdUntil": {
+        "type": "integer",
+        "minimum": 10,
+        "maximum": 1500
+       },
+       "diveFrames": {
+        "type": "integer",
+        "minimum": 8,
+        "maximum": 120
+       }
+      },
+      "required": [
+       "approachStart",
+       "clickFrame",
+       "holdUntil",
+       "diveFrames"
+      ],
+      "additionalProperties": false
+     },
+     "control": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "width": {
+        "type": "number",
+        "minimum": 0.02,
+        "maximum": 1
+       },
+       "height": {
+        "type": "number",
+        "minimum": 0.02,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "x",
+       "y",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "result": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "width": {
+        "type": "number",
+        "minimum": 0.02,
+        "maximum": 1
+       },
+       "height": {
+        "type": "number",
+        "minimum": 0.02,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "x",
+       "y",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "pointerStart": {
+      "type": "object",
+      "properties": {
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "x",
+       "y"
+      ],
+      "additionalProperties": false
+     },
+     "bend": {
+      "type": "number",
+      "minimum": -0.25,
+      "maximum": 0.25
+     },
+     "isolation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 28
+     },
+     "ground": {
+      "type": "string"
+     },
+     "capture": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "type": "string",
+        "pattern": "^(?:projects|shared)\\/(?:[\\w.-]+\\/)+[\\w.-]+$"
+       },
+       "kind": {
+        "type": "string",
+        "enum": [
+         "video",
+         "still"
+        ]
+       },
+       "width": {
+        "type": "integer",
+        "minimum": 256,
+        "maximum": 7680
+       },
+       "height": {
+        "type": "integer",
+        "minimum": 256,
+        "maximum": 7680
+       },
+       "trimBefore": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "src",
+       "kind",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "timing",
+     "control",
+     "result",
+     "pointerStart",
+     "title",
+     "ground"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "timing": {
+     "approachStart": 21,
+     "clickFrame": 51,
+     "holdUntil": 84,
+     "diveFrames": 44
+    },
+    "control": {
+     "x": 0.038,
+     "y": 0.48,
+     "width": 0.16,
+     "height": 0.07
+    },
+    "result": {
+     "x": 0.24,
+     "y": 0.145,
+     "width": 0.73,
+     "height": 0.775
+    },
+    "pointerStart": {
+     "x": 0.49,
+     "y": 0.81
+    },
+    "bend": 0.11,
+    "isolation": 0.5,
+    "title": "Soundings",
+    "ground": "#102722"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-interface-dive.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-interface-dive-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 51,
+     "kind": "click",
+     "sfx": "click"
+    },
+    {
+     "frame": 84,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 128,
+     "kind": "land",
+     "sfx": "none"
+    }
+   ]
+  },
+  {
+   "id": "ui-layer-study",
+   "category": "ui",
+   "title": "Separate and register layers",
+   "description": "An assembled graphic rotates into depth and parts into the actual layers that made it. Supply co-registered transparent layers to reveal how a surface, data and annotations are built.",
+   "tags": [
+    "interface",
+    "depth",
+    "exploded view",
+    "layers",
+    "print",
+    "register"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 169,
+   "importPath": "src/motion/library/ui/LayerStudy",
+   "exports": [
+    "layerStudySchema",
+    "layerStudyDefaults",
+    "layerStudyDuration",
+    "layerStudyCues",
+    "LayerStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "layers": {
+      "minItems": 2,
+      "maxItems": 5,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "src": {
+         "type": "string",
+         "pattern": "^(?:projects|shared)\\/(?:[\\w.-]+\\/)+[\\w.-]+$"
+        },
+        "title": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 32
+        }
+       },
+       "required": [
+        "src",
+        "title"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "aspect": {
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 2.4
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "travel": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 90
+     },
+     "hold": {
+      "type": "integer",
+      "minimum": 15,
+      "maximum": 180
+     },
+     "ground": {
+      "type": "string"
+     },
+     "ink": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 36
+     }
+    },
+    "required": [
+     "aspect",
+     "start",
+     "travel",
+     "hold",
+     "ground",
+     "ink",
+     "title"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "aspect": 1.45,
+    "start": 24,
+    "travel": 36,
+    "hold": 43,
+    "title": "Field Atlas",
+    "ground": "#1B2525",
+    "ink": "#F0ECD8"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-layer-study.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-layer-study-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 24,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 60,
+     "kind": "land",
+     "sfx": "none"
+    },
+    {
+     "frame": 139,
+     "kind": "land",
+     "sfx": "none"
     }
    ]
   },
@@ -18906,6 +19854,742 @@
    }
   },
   {
+   "id": "continuity-study-object-wipe",
+   "category": "transitions",
+   "title": "Foreground object wipes the cut",
+   "description": "A foreground object crosses the lens and occludes a travelling seam. The composition accepts a foreground plate and falls back to a cut when its matte confidence is low.",
+   "tags": [
+    "research",
+    "continuity",
+    "object-wipe"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"object-wipe\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "object-wipe",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-object-wipe.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-object-wipe-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use a foreground gesture that already belongs to the shot."
+  },
+  {
+   "id": "continuity-study-portal-dive",
+   "category": "transitions",
+   "title": "Enter an aperture between shots",
+   "description": "An expanding optical aperture carries the camera into a destination plate. The centre and vignette follow one axis with an unbroken destination hold.",
+   "tags": [
+    "research",
+    "continuity",
+    "portal-dive"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"portal-dive\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "portal-dive",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-portal-dive.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-portal-dive-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use when an opening names the next place or scale."
+  },
+  {
+   "id": "continuity-study-infinite-canvas",
+   "category": "transitions",
+   "title": "One camera crosses three views",
+   "description": "Travel across a world with three artboards using one transform and a persistent registration point.",
+   "tags": [
+    "research",
+    "continuity",
+    "infinite-canvas"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"infinite-canvas\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "infinite-canvas",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-infinite-canvas.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-infinite-canvas-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use when all views share a meaningful editorial spatial order."
+  },
+  {
+   "id": "continuity-study-liquid-morph",
+   "category": "transitions",
+   "title": "Control the area of a liquid morph",
+   "description": "A rounded figure moves into a disc by interpolating two signed-distance fields and preserving the planned silhouette area.",
+   "tags": [
+    "research",
+    "continuity",
+    "liquid-morph"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"liquid-morph\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "liquid-morph",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-liquid-morph.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-liquid-morph-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use when the two silhouettes retain the same meaning."
+  },
+  {
+   "id": "continuity-study-material-transform",
+   "category": "transitions",
+   "title": "Change the surface and keep the object",
+   "description": "A stylised engraved tile exchanges a tight brushed highlight for a wide satin reflection while its edges remain registered.",
+   "tags": [
+    "research",
+    "continuity",
+    "material-transform"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"material-transform\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "material-transform",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-material-transform.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-material-transform-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use for a close look at texture. Validate a photoreal version with actual lighting and geometry."
+  },
+  {
+   "id": "continuity-study-depth-collapse",
+   "category": "transitions",
+   "title": "Resolve depth into an aligned grid",
+   "description": "Six distinct cards move with preserved drawing order as their depth, angle and offset settle precisely into a common face.",
+   "tags": [
+    "research",
+    "continuity",
+    "depth-collapse"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"depth-collapse\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "depth-collapse",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-depth-collapse.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-depth-collapse-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "peak"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use when a set of separate ideas forms one matrix."
+  },
+  {
+   "id": "continuity-study-reflection-cut",
+   "category": "transitions",
+   "title": "Cut from a reflection to the view",
+   "description": "The reflected scene expands around a known plane and hands off to the matching direct scene at a fixed optical cue.",
+   "tags": [
+    "research",
+    "continuity",
+    "reflection-cut"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"reflection-cut\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "reflection-cut",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-reflection-cut.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-reflection-cut-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "cut"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Verify the reflected and direct plates against each other before publication."
+  },
+  {
+   "id": "continuity-study-motion-match",
+   "category": "transitions",
+   "title": "Carry camera velocity through a cut",
+   "description": "The outgoing and incoming clips use the same position, scale and direction envelope across their hard seam.",
+   "tags": [
+    "research",
+    "continuity",
+    "motion-match"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/transitions/ContinuityStudy",
+   "usage": "<ContinuityStudy study=\"motion-match\" heading={-158} matteTrust={1} />",
+   "exports": [
+    "continuityStudySchema",
+    "continuityStudyDefaults",
+    "continuityStudyCues",
+    "ContinuityStudy"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "study": {
+      "type": "string",
+      "enum": [
+       "object-wipe",
+       "portal-dive",
+       "infinite-canvas",
+       "liquid-morph",
+       "material-transform",
+       "depth-collapse",
+       "reflection-cut",
+       "motion-match"
+      ]
+     },
+     "heading": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+     },
+     "matteTrust": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "study",
+     "heading",
+     "matteTrust"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "study": "motion-match",
+    "heading": -158,
+    "matteTrust": 1
+   },
+   "preview": {
+    "image": "docs/library/previews/continuity-study-motion-match.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-continuity-study-motion-match-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 50,
+     "kind": "cut"
+    },
+    {
+     "frame": 78,
+     "kind": "land"
+    }
+   ],
+   "sparing": "Use when the destination can continue the same visual direction."
+  },
+  {
+   "id": "one-red-dot",
+   "category": "transitions",
+   "title": "One Red Dot",
+   "description": "An original six-second continuity study. A point leaves the title, marks a film strip and becomes a sun over layered water and rock. Compare three edits of the same artwork.",
+   "tags": [
+    "continuity",
+    "short film",
+    "typography",
+    "match cut",
+    "carry",
+    "motion"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/transitions/OneRedDot",
+   "usage": "<OneRedDot edit=\"carry\" language=\"ru\" />. Choose straight, carry or match over the same plates.",
+   "exports": [
+    "redDotCues",
+    "OneRedDot"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "edit": {
+      "type": "string",
+      "enum": [
+       "straight",
+       "carry",
+       "match"
+      ]
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "ru",
+       "en"
+      ]
+     }
+    },
+    "required": [
+     "edit",
+     "language"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "edit": "carry",
+    "language": "ru"
+   },
+   "preview": {
+    "image": "docs/library/previews/one-red-dot.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-one-red-dot-L",
+     "Lib-one-red-dot-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "hit"
+    },
+    {
+     "frame": 30,
+     "kind": "peak"
+    },
+    {
+     "frame": 54,
+     "kind": "land",
+     "sfx": "tick"
+    },
+    {
+     "frame": 89,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 113,
+     "kind": "reveal"
+    }
+   ]
+  },
+  {
    "id": "page-turn",
    "category": "transitions",
    "title": "Paper turns into the next shot",
@@ -19592,6 +21276,7 @@
    "importPath": "src/motion/library/transitions/ZoomThrough",
    "exports": [
     "ZOOM_THROUGH_PEAK",
+    "radialExposureScales",
     "zoomThrough",
     "zoomThroughSchema",
     "ZOOM_THROUGH_FRAMES",
@@ -19633,6 +21318,13 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 4
+     },
+     "optics": {
+      "type": "string",
+      "enum": [
+       "gaussian",
+       "radial"
+      ]
      },
      "transitionFrames": {
       "type": "integer",
@@ -20436,6 +22128,303 @@
      },
      "caption": {
       "type": "string"
+     },
+     "track": {
+      "type": "object",
+      "properties": {
+       "intent": {
+        "type": "string",
+        "enum": [
+         "match",
+         "continue",
+         "stop",
+         "break"
+        ]
+       },
+       "durationFrames": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 600
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "landscape",
+         "vertical",
+         "square"
+        ]
+       },
+       "from": {
+        "type": "object",
+        "properties": {
+         "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+         },
+         "sourceFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         "rect": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "width": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1
+           },
+           "height": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1
+           }
+          },
+          "required": [
+           "x",
+           "y",
+           "width",
+           "height"
+          ],
+          "additionalProperties": false
+         },
+         "pivot": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          },
+          "required": [
+           "x",
+           "y"
+          ],
+          "additionalProperties": false
+         },
+         "velocity": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 12
+           },
+           "y": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 12
+           }
+          },
+          "required": [
+           "x",
+           "y"
+          ],
+          "additionalProperties": false
+         },
+         "rotation": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+         },
+         "depth": {
+          "type": "string",
+          "enum": [
+           "front",
+           "behind-matte"
+          ]
+         },
+         "matte": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+         },
+         "tracking": {
+          "type": "object",
+          "properties": {
+           "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "manual": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "confidence"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "subjectId",
+         "sourceFrame",
+         "rect"
+        ],
+        "additionalProperties": false
+       },
+       "to": {
+        "type": "object",
+        "properties": {
+         "subjectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+         },
+         "sourceFrame": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+         },
+         "rect": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "width": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1
+           },
+           "height": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1
+           }
+          },
+          "required": [
+           "x",
+           "y",
+           "width",
+           "height"
+          ],
+          "additionalProperties": false
+         },
+         "pivot": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          },
+          "required": [
+           "x",
+           "y"
+          ],
+          "additionalProperties": false
+         },
+         "velocity": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 12
+           },
+           "y": {
+            "type": "number",
+            "minimum": -12,
+            "maximum": 12
+           }
+          },
+          "required": [
+           "x",
+           "y"
+          ],
+          "additionalProperties": false
+         },
+         "rotation": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+         },
+         "depth": {
+          "type": "string",
+          "enum": [
+           "front",
+           "behind-matte"
+          ]
+         },
+         "matte": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+         },
+         "tracking": {
+          "type": "object",
+          "properties": {
+           "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "manual": {
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "confidence"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "required": [
+         "subjectId",
+         "sourceFrame",
+         "rect"
+        ],
+        "additionalProperties": false
+       },
+       "fallback": {
+        "type": "string",
+        "enum": [
+         "cut",
+         "hold",
+         "manual"
+        ]
+       }
+      },
+      "required": [
+       "intent",
+       "durationFrames",
+       "from",
+       "to",
+       "fallback"
+      ],
+      "additionalProperties": false
      }
     },
     "required": [
@@ -21087,6 +23076,380 @@
      "kind": "reveal",
      "sfx": "pop",
      "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "optical-camera",
+   "category": "camera",
+   "title": "Independent focus and camera path",
+   "description": "A precision dial crosses three layers while the lens, focus distance and camera target move to separate timed keys. Compose depth planes for a macro, handheld or editorial take and keep screen-space labels above the optics.",
+   "tags": [
+    "aperture",
+    "camera",
+    "macro",
+    "parallax",
+    "focus",
+    "motion"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/camera/OpticalCamera",
+   "usage": "<OpticalCamera plan={plan} overlay={title}><DepthLayer depth={depth}>{plate}</DepthLayer></OpticalCamera>",
+   "exports": [
+    "OPTICAL_CAMERA_FRAMES",
+    "opticalCameraSchema",
+    "opticalCameraDefaults",
+    "opticalCameraCues",
+    "OpticalCamera",
+    "OpticalCameraPreview"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "take": {
+      "type": "string",
+      "enum": [
+       "precision",
+       "luxury",
+       "energetic",
+       "handheld",
+       "macro",
+       "orbit",
+       "fly-through",
+       "documentary"
+      ]
+     },
+     "plan": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "minItems": 2,
+        "maxItems": 8,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "x": {
+           "type": "number",
+           "minimum": -1.5,
+           "maximum": 1.5
+          },
+          "y": {
+           "type": "number",
+           "minimum": -1.5,
+           "maximum": 1.5
+          },
+          "dolly": {
+           "type": "number",
+           "minimum": -1,
+           "maximum": 0.7
+          }
+         },
+         "required": [
+          "x",
+          "y",
+          "dolly"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "travel": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "targetX": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": -0.4,
+           "maximum": 0.4
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "targetY": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": -0.4,
+           "maximum": 0.4
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "focal": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": 0.9,
+           "maximum": 3
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "focus": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": -0.45,
+           "maximum": 0.65
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "aperture": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 0.035
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "nearestDepth": {
+        "type": "number",
+        "minimum": -0.65,
+        "maximum": 0
+       },
+       "roll": {
+        "minItems": 1,
+        "maxItems": 12,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 900
+          },
+          "value": {
+           "type": "number",
+           "minimum": -9,
+           "maximum": 9
+          },
+          "curve": {
+           "type": "string",
+           "enum": [
+            "linear",
+            "drift",
+            "inOut",
+            "expoOut",
+            "expoIn"
+           ]
+          }
+         },
+         "required": [
+          "at",
+          "value"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "hand": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "seed": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+       }
+      },
+      "required": [
+       "path",
+       "travel"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "take"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "take": "macro"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-camera.jpg",
+    "entry": "src/motion/library/camera/preview.tsx",
+    "compositions": [
+     "Lib-optical-camera-L",
+     "Lib-optical-camera-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 65,
+     "kind": "land"
+    },
+    {
+     "frame": 106,
+     "kind": "land"
     }
    ]
   },
@@ -23120,7 +25483,8 @@
     "lockedOnBracketsCorners",
     "LockedOnBrackets",
     "CamLockedOnPreview",
-    "LockedOnBracketsPreview"
+    "LockedOnBracketsPreview",
+    "LockedOnBracketsOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)",
@@ -23282,7 +25646,8 @@
     "lockedOnBracketsCorners",
     "LockedOnBrackets",
     "CamLockedOnPreview",
-    "LockedOnBracketsPreview"
+    "LockedOnBracketsPreview",
+    "LockedOnBracketsOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): a face lock with corner brackets (claude-reel-effects family, idea only, no code)"
@@ -23659,7 +26024,8 @@
     "headlineBoxTitleBox",
     "HeadlineBoxTitle",
     "CamHeadlineBoxPreview",
-    "HeadlineBoxTitlePreview"
+    "HeadlineBoxTitlePreview",
+    "HeadlineBoxTitleOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)",
@@ -23848,7 +26214,8 @@
     "headlineBoxTitleBox",
     "HeadlineBoxTitle",
     "CamHeadlineBoxPreview",
-    "HeadlineBoxTitlePreview"
+    "HeadlineBoxTitlePreview",
+    "HeadlineBoxTitleOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): the picture as a card under a headline (claude-reel-effects family, idea only, no code)"
@@ -24038,7 +26405,8 @@
     "rabbitHoleTunnelBox",
     "RabbitHoleTunnel",
     "CamRabbitHolePreview",
-    "RabbitHoleTunnelPreview"
+    "RabbitHoleTunnelPreview",
+    "RabbitHoleTunnelOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)",
@@ -24207,7 +26575,8 @@
     "rabbitHoleTunnelBox",
     "RabbitHoleTunnel",
     "CamRabbitHolePreview",
-    "RabbitHoleTunnelPreview"
+    "RabbitHoleTunnelPreview",
+    "RabbitHoleTunnelOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): a fall into the speaker (claude-reel-effects family, idea only, no code)"
@@ -26226,6 +28595,165 @@
    ]
   },
   {
+   "id": "surface-to-object",
+   "category": "three",
+   "title": "Aperture · from surface to object",
+   "description": "A moving light reads an engraved instrument in macro. The camera centres the optic and cuts to the same ring in a registered paper print.",
+   "tags": [
+    "macro",
+    "studio",
+    "optics",
+    "metal",
+    "glass",
+    "match cut",
+    "print",
+    "materials"
+   ],
+   "formats": [
+    "landscape",
+    "square"
+   ],
+   "durationInFrames": 240,
+   "importPath": "src/motion/library/three/SurfaceToObject",
+   "usage": "Compare three finishes with metalRoughness 0.18, 0.27 and 0.42. Supply a baked plate with the same framing on the cut to compare external renderers.",
+   "exports": [
+    "SurfaceToObject"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+     },
+     "metalRoughness": {
+      "type": "number",
+      "minimum": 0.16,
+      "maximum": 0.46
+     },
+     "frostRoughness": {
+      "type": "number",
+      "minimum": 0.12,
+      "maximum": 0.65
+     },
+     "plasticRoughness": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 0.8
+     },
+     "focus": {
+      "type": "boolean"
+     },
+     "plate": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "type": "string",
+        "minLength": 1
+       },
+       "firstFrame": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "frameCount": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "at": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "fit": {
+        "type": "string",
+        "enum": [
+         "cover",
+         "contain"
+        ]
+       }
+      },
+      "required": [
+       "src",
+       "frameCount"
+      ],
+      "additionalProperties": false
+     },
+     "finish": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "title",
+     "metalRoughness",
+     "frostRoughness",
+     "plasticRoughness",
+     "focus",
+     "finish"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "title": "Aperture",
+    "metalRoughness": 0.27,
+    "frostRoughness": 0.38,
+    "plasticRoughness": 0.49,
+    "focus": true,
+    "finish": true
+   },
+   "preview": {
+    "image": "docs/library/previews/surface-to-object.jpg",
+    "entry": "src/motion/library/three/preview.tsx",
+    "compositions": [
+     "Lib-surface-to-object-L",
+     "Lib-surface-to-object-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 23,
+     "kind": "peak",
+     "sfx": "none"
+    },
+    {
+     "frame": 79,
+     "kind": "hit",
+     "sfx": "glass",
+     "weight": "support"
+    },
+    {
+     "frame": 111,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 186,
+     "kind": "cut",
+     "sfx": "impact",
+     "weight": "hero"
+    },
+    {
+     "frame": 193,
+     "kind": "hit",
+     "sfx": "none"
+    },
+    {
+     "frame": 205,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 218,
+     "kind": "land",
+     "sfx": "none"
+    }
+   ]
+  },
+  {
    "id": "blender-plate",
    "category": "three",
    "title": "Blender photoreal plate",
@@ -26372,7 +28900,7 @@
    "id": "render-plate",
    "category": "three",
    "title": "External render plate",
-   "description": "A full-frame external Vork or Blender render, keeping RGBA and source-frame timing. The default is an offline vector preview, not a rendered product.",
+   "description": "A full-frame external Vork or Blender render, keeping RGBA and source-frame timing. The catalogue shows a 60-frame Blender turntable followed by the held final frame. The component also accepts an offline vector sample.",
    "tags": [
     "vork",
     "render",
@@ -27917,6 +30445,222 @@
      "frame": 31,
      "kind": "type",
      "sfx": "tick",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "data-ranked-evidence",
+   "category": "data",
+   "title": "Rank a measured change",
+   "description": "Compare two named observations on the same signed scale. Bars change before they reorder. Stable identities, exact numbers, units and a visible source survive the move.",
+   "tags": [
+    "rank",
+    "zero",
+    "signed",
+    "source",
+    "data",
+    "case-study",
+    "comparison"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 143,
+   "importPath": "src/motion/library/data/RankedEvidence",
+   "exports": [
+    "rankedEvidenceCues",
+    "RankedEvidence"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "headline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 55
+     },
+     "firstLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26
+     },
+     "nextLabel": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 26
+     },
+     "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+     },
+     "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12
+     },
+     "locale": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 35
+     },
+     "decimals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+     },
+     "rows": {
+      "minItems": 2,
+      "maxItems": 7,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "name": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 30
+        },
+        "before": {
+         "type": "number",
+         "minimum": -1000000000,
+         "maximum": 1000000000
+        },
+        "after": {
+         "type": "number",
+         "minimum": -1000000000,
+         "maximum": 1000000000
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "before",
+        "after"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 600
+     },
+     "changeFrames": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 80
+     },
+     "rankFrames": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 80
+     },
+     "ground": {
+      "type": "string"
+     },
+     "ink": {
+      "type": "string"
+     },
+     "positive": {
+      "type": "string"
+     },
+     "negative": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "headline",
+     "firstLabel",
+     "nextLabel",
+     "source",
+     "unit",
+     "locale",
+     "decimals",
+     "rows",
+     "start",
+     "changeFrames",
+     "rankFrames",
+     "ground",
+     "ink",
+     "positive",
+     "negative"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "headline": "Route efficiency",
+    "firstLabel": "First survey",
+    "nextLabel": "Second survey",
+    "source": "Illustrative measurements · not field data",
+    "unit": "min",
+    "locale": "en-GB",
+    "decimals": 0,
+    "rows": [
+     {
+      "id": "north",
+      "name": "North ridge",
+      "before": 16,
+      "after": 6
+     },
+     {
+      "id": "harbour",
+      "name": "Inner harbour",
+      "before": 8,
+      "after": 12
+     },
+     {
+      "id": "park",
+      "name": "City park",
+      "before": 0,
+      "after": 0
+     },
+     {
+      "id": "western",
+      "name": "West crossing",
+      "before": -5,
+      "after": 2
+     },
+     {
+      "id": "quay",
+      "name": "Lower quay",
+      "before": -6,
+      "after": -10
+     }
+    ],
+    "start": 37,
+    "changeFrames": 24,
+    "rankFrames": 31,
+    "ground": "#F0EDD9",
+    "ink": "#233E37",
+    "positive": "#105949",
+    "negative": "#AD492C"
+   },
+   "preview": {
+    "image": "docs/library/previews/data-ranked-evidence.jpg",
+    "entry": "src/motion/library/data/preview.tsx",
+    "compositions": [
+     "Lib-data-ranked-evidence-L",
+     "Lib-data-ranked-evidence-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 37,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 92,
+     "kind": "land",
+     "sfx": "none",
      "weight": "hero"
     }
    ]
@@ -33170,6 +35914,117 @@
    }
   },
   {
+   "id": "one-sentence",
+   "category": "scenes",
+   "title": "One Sentence",
+   "description": "Twelve monthly photographs gather into one year. A printed portrait gives way to a countable contact sheet before returning to the speaker. Compare captions alone, a restrained composite and an energetic cut.",
+   "tags": [
+    "portrait",
+    "short film",
+    "cutaway",
+    "editorial",
+    "occlusion",
+    "count",
+    "bilingual"
+   ],
+   "formats": [
+    "vertical"
+   ],
+   "durationInFrames": 360,
+   "importPath": "src/motion/library/scenes/OneSentence",
+   "usage": "<OneSentence language=\"en\" edit=\"restrained\" />. Supply performance with frame-aligned picture, transparent subject and optional voice paths under public.",
+   "exports": [
+    "OneSentence"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "language": {
+      "type": "string",
+      "enum": [
+       "ru",
+       "en"
+      ]
+     },
+     "edit": {
+      "type": "string",
+      "enum": [
+       "captions",
+       "restrained",
+       "energetic"
+      ]
+     },
+     "performance": {
+      "type": "object",
+      "properties": {
+       "picture": {
+        "type": "string",
+        "minLength": 1
+       },
+       "subject": {
+        "type": "string",
+        "minLength": 1
+       },
+       "voice": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "picture",
+       "subject"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "language",
+     "edit"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "language": "ru",
+    "edit": "restrained"
+   },
+   "preview": {
+    "image": "docs/library/previews/one-sentence.jpg",
+    "entry": "src/motion/library/scenes/preview.tsx",
+    "compositions": [
+     "Lib-one-sentence-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 75,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 99,
+     "kind": "land",
+     "sfx": "tick"
+    },
+    {
+     "frame": 163,
+     "kind": "cut",
+     "sfx": "none"
+    },
+    {
+     "frame": 228,
+     "kind": "hit",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 270,
+     "kind": "cut",
+     "sfx": "none"
+    }
+   ]
+  },
+  {
    "id": "scene-hook-title",
    "category": "scenes",
    "title": "Hook title scene",
@@ -35739,6 +38594,9 @@
        "luxury-serif",
        "neon-tech"
       ]
+     },
+     "inheritFinish": {
+      "type": "boolean"
      },
      "beats": {
       "type": "array",
@@ -44076,7 +46934,8 @@
           "rect",
           "circle",
           "triangle",
-          "strip"
+          "strip",
+          "handset"
          ]
         },
         "fill": {
@@ -44273,12 +47132,11 @@
       "from": "right"
      },
      {
-      "shape": "rect",
+      "shape": "handset",
       "halftone": true,
       "rotate": -9,
       "leaveAt": -1,
       "label": "phone",
-      "src": "shared/collage/phone-cutout.png",
       "fill": "#E9E4DA",
       "x": 0.33,
       "y": 0.69,
@@ -46986,6 +49844,7 @@
     "pausePointStrength",
     "pausePointAt",
     "pausePointCues",
+    "PAUSE_PREVIEW_LEAD",
     "PausePointPreview",
     "pausePointArrowSchema",
     "pausePointArrowDefaults",
@@ -46994,7 +49853,8 @@
     "pausePointArrowBox",
     "pausePointArrowState",
     "pausePointArrowCues",
-    "PausePointArrow"
+    "PausePointArrow",
+    "PausePointArrowOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
@@ -47141,6 +50001,7 @@
     "pausePointStrength",
     "pausePointAt",
     "pausePointCues",
+    "PAUSE_PREVIEW_LEAD",
     "PausePointPreview",
     "pausePointArrowSchema",
     "pausePointArrowDefaults",
@@ -47149,7 +50010,8 @@
     "pausePointArrowBox",
     "pausePointArrowState",
     "pausePointArrowCues",
-    "PausePointArrow"
+    "PausePointArrow",
+    "PausePointArrowOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): pause the video and point at a detail (claude-reel-effects family, idea only, no code)"
@@ -47364,13 +50226,15 @@
     "glitchStep",
     "uninstallAt",
     "uninstallCues",
+    "UNINSTALL_PREVIEW_LEAD",
     "UninstallPreview",
     "uninstallSlicesSchema",
     "uninstallSlicesDefaults",
     "uninstallSlicesFrames",
     "uninstallBands",
     "uninstallSlicesCues",
-    "UninstallSlices"
+    "UninstallSlices",
+    "UninstallSlicesOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code)",
@@ -47496,13 +50360,15 @@
     "glitchStep",
     "uninstallAt",
     "uninstallCues",
+    "UNINSTALL_PREVIEW_LEAD",
     "UninstallPreview",
     "uninstallSlicesSchema",
     "uninstallSlicesDefaults",
     "uninstallSlicesFrames",
     "uninstallBands",
     "uninstallSlicesCues",
-    "UninstallSlices"
+    "UninstallSlices",
+    "UninstallSlicesOnPlate"
    ],
    "inspiredBy": [
     "Reel FX (docs/reel-fx.md): an uninstall glitch on a negation (claude-reel-effects family, idea only, no code)",
@@ -47608,6 +50474,823 @@
    }
   },
   {
+   "id": "caption-phrase-hold",
+   "category": "captions",
+   "title": "Phrased interview captions",
+   "description": "A phrase holds in place and leaves room for the next voice or silence. Add editorial boundaries and an optional single marked emphasis to the timed words.",
+   "tags": [
+    "captions",
+    "interview",
+    "silence",
+    "phrase",
+    "speech",
+    "editorial"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/captions/Captions",
+   "usage": "<StyledCaptions {...CAPTION_PRESETS[\"clean-sentence\"]} words={words} phrasing={{ breakAt: boundaries, pauseMs: 420, tailSec: 0.25 }} /> or set the same phrasing in the options of the clean-sentence timeline profile.",
+   "exports": [
+    "StyledCaptions",
+    "StyledCaptionsPreview",
+    "captionCues"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "end": {
+         "type": "number",
+         "minimum": 0
+        },
+        "emphasis": {
+         "type": "boolean"
+        },
+        "kind": {
+         "type": "string",
+         "enum": [
+          "word",
+          "filler",
+          "event"
+         ]
+        },
+        "emoji": {
+         "type": "string"
+        },
+        "speaker": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "start",
+        "end"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
+     "startOffsetSec": {
+      "type": "number",
+      "minimum": 0
+     },
+     "maxWords": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+     },
+     "minPageSec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "middle",
+       "upper"
+      ]
+     },
+     "placement": {
+      "type": "string",
+      "enum": [
+       "safe-zone",
+       "inline"
+      ]
+     },
+     "uiZone": {
+      "type": "string",
+      "enum": [
+       "organic",
+       "ad",
+       "ad-tiktok",
+       "ad-reels",
+       "ad-shorts"
+      ]
+     },
+     "textScale": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.6
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2
+     },
+     "textColor": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "word": {
+         "type": "string",
+         "minLength": 1
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "word"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "heavy",
+       "heavy-italic",
+       "condensed-italic",
+       "extra-condensed",
+       "rounded",
+       "grotesk",
+       "clean",
+       "serif-italic",
+       "mono"
+      ]
+     },
+     "uppercase": {
+      "type": "boolean"
+     },
+     "accent2": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+     },
+     "backing": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "outline"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "width": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.25
+         },
+         "depth": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "width",
+         "depth"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "shadow"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "x": {
+          "default": 0.04,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "y": {
+          "default": 0.06,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "blur": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "opacity": {
+          "default": 1,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "x",
+         "y",
+         "blur",
+         "opacity"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "box"
+         },
+         "fill": {
+          "default": "#FFFFFF",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "scope": {
+          "default": "line",
+          "type": "string",
+          "enum": [
+           "word",
+           "line",
+           "page"
+          ]
+         },
+         "padX": {
+          "default": 0.28,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+         },
+         "padY": {
+          "default": 0.08,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "radius": {
+          "default": 0.2,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+         }
+        },
+        "required": [
+         "kind",
+         "fill",
+         "scope",
+         "padX",
+         "padY",
+         "radius"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "active": {
+      "type": "object",
+      "properties": {
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5
+       },
+       "box": {
+        "type": "boolean"
+       },
+       "boxText": {
+        "type": "string",
+        "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+       },
+       "boxMotion": {
+        "type": "string",
+        "enum": [
+         "slide",
+         "elastic"
+        ]
+       },
+       "upcomingOpacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "fill": {
+        "type": "string",
+        "enum": [
+         "brighten",
+         "switch"
+        ]
+       }
+      },
+      "required": [
+       "recolour",
+       "scale",
+       "box",
+       "boxText",
+       "upcomingOpacity"
+      ],
+      "additionalProperties": false
+     },
+     "emphasis": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "marked",
+         "off"
+        ]
+       },
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 2.4
+       },
+       "serif": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "source",
+       "recolour",
+       "scale",
+       "serif"
+      ],
+      "additionalProperties": false
+     },
+     "entry": {
+      "type": "string",
+      "enum": [
+       "pop",
+       "rise",
+       "fade",
+       "blur",
+       "bounce",
+       "slam",
+       "typewriter",
+       "none"
+      ]
+     },
+     "reveal": {
+      "type": "string",
+      "enum": [
+       "page",
+       "word"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "lines",
+       "stack",
+       "mixed"
+      ]
+     },
+     "maxLines": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+     },
+     "size": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.24
+     },
+     "fallbacks": {
+      "default": [],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "backing": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "outline"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "width": {
+             "default": 0.1,
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 0.25
+            },
+            "depth": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.2
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "width",
+            "depth"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "shadow"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "x": {
+             "default": 0.04,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "y": {
+             "default": 0.06,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "blur": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "opacity": {
+             "default": 1,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "x",
+            "y",
+            "blur",
+            "opacity"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "box"
+            },
+            "fill": {
+             "default": "#FFFFFF",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "scope": {
+             "default": "line",
+             "type": "string",
+             "enum": [
+              "word",
+              "line",
+              "page"
+             ]
+            },
+            "padX": {
+             "default": 0.28,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.8
+            },
+            "padY": {
+             "default": 0.08,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "radius": {
+             "default": 0.2,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.6
+            }
+           },
+           "required": [
+            "kind",
+            "fill",
+            "scope",
+            "padX",
+            "padY",
+            "radius"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "textColor": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent2": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "legibility": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "level": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 3
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "level"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "positions": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "position": {
+         "type": "string",
+         "enum": [
+          "lower",
+          "middle",
+          "upper"
+         ]
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "position"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "words",
+     "startOffsetSec",
+     "maxWords",
+     "minPageSec",
+     "position",
+     "placement",
+     "textScale",
+     "language",
+     "textColor",
+     "accent",
+     "keywords",
+     "face",
+     "uppercase",
+     "accent2",
+     "backing",
+     "active",
+     "emphasis",
+     "entry",
+     "reveal",
+     "layout",
+     "maxLines",
+     "size",
+     "fallbacks",
+     "legibility",
+     "positions"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     {
+      "text": "Сначала",
+      "start": 0.26,
+      "end": 0.62,
+      "speaker": "A"
+     },
+     {
+      "text": "мы",
+      "start": 0.63,
+      "end": 0.73,
+      "speaker": "A"
+     },
+     {
+      "text": "слышим.",
+      "start": 0.74,
+      "end": 1.28,
+      "speaker": "A"
+     },
+     {
+      "text": "Потом",
+      "start": 2.04,
+      "end": 2.35,
+      "speaker": "A"
+     },
+     {
+      "text": "замечаем",
+      "start": 2.36,
+      "end": 2.9,
+      "speaker": "A"
+     },
+     {
+      "text": "паузу.",
+      "start": 2.91,
+      "end": 3.31,
+      "emphasis": true,
+      "speaker": "A"
+     }
+    ],
+    "phrasing": {
+     "breakAt": [
+      2.04
+     ],
+     "pauseMs": 420,
+     "tailSec": 0.24
+    },
+    "startOffsetSec": 0,
+    "maxWords": 5,
+    "minPageSec": 0.8,
+    "position": "lower",
+    "placement": "safe-zone",
+    "textScale": 1,
+    "language": "ru",
+    "textColor": "#FFFFFF",
+    "accent": "#EBCF8D",
+    "keywords": [],
+    "face": "clean",
+    "uppercase": false,
+    "accent2": "#FFFFFF",
+    "backing": {
+     "kind": "outline",
+     "colour": "#101010",
+     "width": 0.045,
+     "depth": 0
+    },
+    "active": {
+     "recolour": false,
+     "scale": 1,
+     "box": false,
+     "boxText": "#FFFFFF",
+     "upcomingOpacity": 1
+    },
+    "emphasis": {
+     "source": "marked",
+     "recolour": true,
+     "scale": 1,
+     "serif": false
+    },
+    "entry": "fade",
+    "reveal": "page",
+    "layout": "lines",
+    "maxLines": 2,
+    "size": 0.08,
+    "fallbacks": [
+     {
+      "backing": {
+       "kind": "outline",
+       "colour": "#101010",
+       "width": 0.07,
+       "depth": 0
+      }
+     }
+    ],
+    "legibility": [],
+    "positions": []
+   },
+   "preview": {
+    "image": "docs/library/previews/caption-phrase-hold.jpg",
+    "entry": "src/motion/library/captions/preview.tsx",
+    "compositions": [
+     "Lib-caption-phrase-hold-V",
+     "Lib-caption-phrase-hold-S",
+     "Lib-caption-phrase-hold-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 8,
+     "kind": "reveal",
+     "sfx": "none"
+    },
+    {
+     "frame": 61,
+     "kind": "reveal",
+     "sfx": "none"
+    }
+   ]
+  },
+  {
    "id": "caption-outline-pop",
    "category": "captions",
    "title": "Outline pop",
@@ -47692,6 +51375,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -48495,6 +52208,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -49309,6 +53052,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -50135,6 +53908,36 @@
        "additionalProperties": false
       }
      },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
      "startOffsetSec": {
       "type": "number",
       "minimum": 0
@@ -50929,6 +54732,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -51733,6 +55566,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -52546,6 +56409,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -53363,6 +57256,36 @@
        "additionalProperties": false
       }
      },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
      "startOffsetSec": {
       "type": "number",
       "minimum": 0
@@ -54173,6 +58096,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
@@ -55001,6 +58954,36 @@
        ],
        "additionalProperties": false
       }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
      },
      "startOffsetSec": {
       "type": "number",
