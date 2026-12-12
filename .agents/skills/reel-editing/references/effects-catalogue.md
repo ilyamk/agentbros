@@ -124,6 +124,9 @@ Placed by a plan's `transitions` on an existing cut between two picture clips.
 | `light-burn` | 8–20 frames, centred on the cut |
 | `cut-flash` | 4–8 frames, centred on the cut |
 | `match-cut` | 6–12 frames, centred on the cut |
+| `slice-panels` | 10–32 frames, centred on the cut |
+| `noise-matte-wipe` | 10–24 frames, centred on the cut |
+| `pixel-resolve` | 12–30 frames, centred on the cut |
 
 ## Planned
 
