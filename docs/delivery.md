@@ -2,6 +2,8 @@
 
 `delivery.ts` is a local release check and packaging command. It makes no provider requests and does not create creative or legal approvals. Requests use `DeliveryRequestSchema` in `src/types/delivery.ts` and reject unknown fields.
 
+See [Studio craft](studio-craft.md) for the timeline monitor default and optional `lockSelectedMaster` comparison on the primary variant.
+
 ```sh
 pnpm tsx scripts/delivery.ts --action snapshot --request delivery-request.json
 # Render each requested format and clean/captioned variant, then review outputs.

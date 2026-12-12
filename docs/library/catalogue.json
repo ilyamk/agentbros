@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "7a8300f92b6634fc2cdc7d20aacc178beb3bdf21ed6890d6bad3be1c30b901cb",
+ "sourceHash": "1c89eaea24cb25968d0b94d875578e28a76e46a0e691f3f379926224ae7e465c",
  "items": [
   {
    "id": "type-semantic-word",
@@ -45161,6 +45161,756 @@
      "frame": 99,
      "kind": "land",
      "sfx": "chime",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-iris",
+   "category": "effects",
+   "title": "Escapement",
+   "description": "An articulated copper iris changes diameter as the viewpoint crosses its axis. Match its opening to a dial or introduce a precision mechanism.",
+   "tags": [
+    "metal",
+    "mechanical",
+    "macro"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "iris",
+    "ground": "#100e0e",
+    "ink": "#ca8152",
+    "glint": "#fff0c8",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-iris.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-iris-L",
+     "Lib-light-form-iris-V",
+     "Lib-light-form-iris-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "tick",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-silk",
+   "category": "effects",
+   "title": "Shot silk",
+   "description": "A violet warp twists across the light. Follow a change of tension or the release of a knot.",
+   "tags": [
+    "thread",
+    "textile",
+    "twist"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "silk",
+    "ground": "#100e25",
+    "ink": "#7972ff",
+    "glint": "#fbf9ff",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-silk.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-silk-L",
+     "Lib-light-form-silk-V",
+     "Lib-light-form-silk-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-relief",
+   "category": "effects",
+   "title": "Survey plate",
+   "description": "Contour lines uncover a ridge and its moving crest. Use as an illustrative chapter break, never as geographic evidence.",
+   "tags": [
+    "map",
+    "paper",
+    "illustration"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "relief",
+    "ground": "#eae5d7",
+    "ink": "#193934",
+    "glint": "#be381c",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-relief.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-relief-L",
+     "Lib-light-form-relief-V",
+     "Lib-light-form-relief-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-prism",
+   "category": "effects",
+   "title": "Prismatic return",
+   "description": "A green glass braid turns through its own reflection. Carry a closed outline between two related ideas.",
+   "tags": [
+    "glass",
+    "refraction",
+    "knot"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "prism",
+    "ground": "#01191f",
+    "ink": "#1dabb3",
+    "glint": "#e3ffcb",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-prism.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-prism-L",
+     "Lib-light-form-prism-V",
+     "Lib-light-form-prism-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "glass",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-resonance",
+   "category": "effects",
+   "title": "Standing wave",
+   "description": "A cloud of suspended points contracts into nodes, then expands. A visual metaphor for rhythm, independent of audio samples.",
+   "tags": [
+    "particles",
+    "rhythm",
+    "wave"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "resonance",
+    "ground": "#10120e",
+    "ink": "#e34a23",
+    "glint": "#fff2bb",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-resonance.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-resonance-L",
+     "Lib-light-form-resonance-V",
+     "Lib-light-form-resonance-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "light-form-tide",
+   "category": "effects",
+   "title": "Under current",
+   "description": "Warm filaments curl into a travelling wake. Move from a static frame to a broad sweep without strobing.",
+   "tags": [
+    "current",
+    "fluid",
+    "wave"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/LightForm",
+   "usage": "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+   "exports": [
+    "drawLightForm",
+    "LightForm"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "form": {
+      "type": "string",
+      "enum": [
+       "iris",
+       "silk",
+       "relief",
+       "prism",
+       "resonance",
+       "tide"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "ink": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "glint": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2
+     },
+     "aperture": {
+      "default": 0.42,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "turns": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "seed": {
+      "default": 17,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+     },
+     "align": {
+      "default": "centre",
+      "type": "string",
+      "enum": [
+       "centre",
+       "start",
+       "end"
+      ]
+     }
+    },
+    "required": [
+     "form",
+     "ground",
+     "ink",
+     "glint",
+     "scale",
+     "aperture",
+     "turns",
+     "seed",
+     "align"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "form": "tide",
+    "ground": "#190c16",
+    "ink": "#e85343",
+    "glint": "#ffdb93",
+    "scale": 1,
+    "aperture": 0.42,
+    "turns": 1,
+    "seed": 17,
+    "align": "centre"
+   },
+   "preview": {
+    "image": "docs/library/previews/light-form-tide.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-light-form-tide-L",
+     "Lib-light-form-tide-V",
+     "Lib-light-form-tide-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
      "weight": "hero"
     }
    ]

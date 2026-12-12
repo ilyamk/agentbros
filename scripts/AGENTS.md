@@ -1,6 +1,6 @@
 # Scripts — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 `playbook --direction` plans, compares and records editorial notes for a bound project ([guide](../docs/playbooks.md#direction-and-review)).
 Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Flag partial reads. Campaign init and next hand off via shell and MCP.
@@ -109,3 +109,5 @@ Journal (2026-11-17, RFC 0004 WP1): every `runScript` CLI appends `cli.start`/`c
 Cards (2026-11-17, RFC 0004 WP11): `console:card --project --kind --data [--expires-in]` validates a card (media inside the project or `out/<id>/`, no HTML), writes `pipeline/cards/<id>.json` and journals `card.posted`; the console server records the answer there (`src/lib/console/cards.ts`).
 Decisions (2026-11-17, RFC 0004 WP5): `film:approve --answer --expect`, `feedback --step S --answer` (revise owner), `channel: "console"` on records when the console spawns.
 Review UI (2026-11-17, RFC 0004 WP13f): `review:ui` is the console alias: it starts or reuses the console and prints its Timeline URL (campaign view for a campaign container), then returns; token URL only to a TTY or with `--print-token` (else a one-use `#pair=` link; `pnpm console` alike); `--open`. No legacy mode.
+
+For shot guidance use `playbook --direction show`. See [Studio craft](../docs/studio-craft.md) for explicit stream selection, caption sampling and temporal checks.

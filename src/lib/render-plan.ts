@@ -22,6 +22,7 @@ import { readWorkflowEvidence } from "./workflows/local-evidence";
 import { verifyRecipeEvidence } from "./templates/recipe-evidence";
 import { compileTimelineIR } from "./timeline-ir/compiler";
 import { numeric } from "./timeline-ir/rational";
+import { assertMovingHandles } from "./timeline-ir/handles";
 import { renderBoundary, freezeRenderData } from "./timeline-ir/render";
 import type { TimelineIR } from "../types/timeline";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
@@ -306,6 +307,7 @@ export function planProjectRender(
             hasAudio: asset?.media.hasAudio,
           };
         }
+      assertMovingHandles(formatSnapshots, timelineAssets);
       if (snapshot.durationInFrames <= 0) throw new Error("Timeline must contain visible or audible clips");
       if (timeline.overlays) {
         const catalogueFile = path.resolve(import.meta.dirname, "../..", CATALOGUE_PATH);

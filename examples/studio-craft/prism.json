@@ -1,0 +1,125 @@
+{
+  "projectId": "study-prism",
+  "recipeId": "product-demo",
+  "topic": "Phase",
+  "durationSec": 12,
+  "formats": [
+    "landscape",
+    "square",
+    "vertical"
+  ],
+  "editorial": {
+    "edition": "short",
+    "art": {
+      "palette": {
+        "background": "#01191f",
+        "text": "#e3ffcb",
+        "accent": "#1dabb3"
+      },
+      "typography": "Single centred sans serif title",
+      "material": "Frosted glass",
+      "light": "Narrow transmitted key",
+      "lens": "70 mm prime",
+      "motion": "kinetic",
+      "sound": "silent",
+      "avoid": []
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "headline": "Phase",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "prism",
+          "ground": "#01191f",
+          "ink": "#1dabb3",
+          "glint": "#e3ffcb",
+          "scale": 1.75,
+          "turns": 1,
+          "aperture": 0.76
+        }
+      }
+    },
+    {
+      "id": "context",
+      "headline": "Phase",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "resonance",
+          "ground": "#01191f",
+          "ink": "#1dabb3",
+          "glint": "#e3ffcb",
+          "scale": 1.11,
+          "turns": 1,
+          "aperture": 0.45
+        }
+      }
+    },
+    {
+      "id": "workflow",
+      "headline": "Phase",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "prism",
+          "ground": "#01191f",
+          "ink": "#1dabb3",
+          "glint": "#e3ffcb",
+          "scale": 1.26,
+          "turns": -1,
+          "aperture": 0.6
+        }
+      }
+    },
+    {
+      "id": "benefit",
+      "headline": "Phase",
+      "durationSec": 4,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "prism",
+          "ground": "#01191f",
+          "ink": "#1dabb3",
+          "glint": "#e3ffcb",
+          "scale": 0.83,
+          "turns": 1,
+          "aperture": 0.24
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "headline": "Phase",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "readingHoldSec": 1.2,
+      "template": {
+        "id": "text.word-reveal",
+        "version": 1,
+        "props": {
+          "text": "PHASE"
+        }
+      }
+    }
+  ]
+}

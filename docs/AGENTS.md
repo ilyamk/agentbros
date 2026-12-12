@@ -1,6 +1,6 @@
 # Docs — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 [README.md](../README.md) links the guides.
 
@@ -74,7 +74,7 @@ Templates, recipes and workflows:
 
 Choosing the kind of video:
 
-- [playbooks](playbooks.md): matching, maturity, coverage, [cut review](playbook-review.html)
+- [playbooks](playbooks.md), [craft](studio-craft.md), [cut review](playbook-review.html)
 
 A user's own footage:
 

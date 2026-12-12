@@ -1,8 +1,10 @@
 # Motion design film playbook
 
-Last updated: 2026-11-21
+Last updated: 2026-12-13
 
 Idents, lyrics, abstract/collage. Ads: [product-promo](../product-promo/AGENTS.md); teach: [explainer](../explainer/AGENTS.md); AI: [ai-film](../ai-film/AGENTS.md).
+
+Use `scene.light-form` for procedural plates. [Six studies](../../docs/studio-craft.md) show the available controls. For a real mark compare the plate with a clean view of the supplied vector.
 
 ## Start
 

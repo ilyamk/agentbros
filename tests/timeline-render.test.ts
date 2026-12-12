@@ -170,3 +170,19 @@ test("registered media with changed original bytes cannot render under the old i
   ]);
   assert.throws(() => planProjectRender("edit-render", "square", root, { timeline: true }), /checksum mismatch/);
 });
+
+test("moving handles preserve the source clock and refuse unavailable neighbouring frames", async () => {
+  const { handleTiming } = await import("../src/lib/timeline-ir/render");
+  const f = (num: number, den = 1) => ({ num, den });
+  const clip = { id: "take", rate: f(3, 2), source: { start: f(24), end: f(96), timebase: f(24) } };
+  const media = { kind: "video", durationSec: 5 };
+  assert.deepEqual(handleTiming(clip, media, 30, 60, 4, 6), { trimBefore: 24, trimAfter: 129, playbackRate: 1.5 });
+  assert.deepEqual(handleTiming(clip, undefined, 30, 60, 0, 0), mediaTiming(clip.source, clip.rate, 30));
+  for (const [lead, rest] of [
+    [22, 0],
+    [0, 22],
+    [5, 3],
+  ] as const)
+    assert.throws(() => handleTiming(clip, media, 30, 60, lead, rest), /frame-exact/);
+  assert.throws(() => handleTiming(clip, undefined, 30, 60, 2, 2), /registered/);
+});

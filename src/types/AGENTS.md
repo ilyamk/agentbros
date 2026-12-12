@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
@@ -35,7 +35,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `feedback.ts` | `pipeline/feedback/fb-NNN.json` (the user's quoted items on a watched render, routed by code) and `pipeline/feedback/open/<step>.json` (a step's open items, its tracked input) | `pnpm feedback`; film:done settles items |
 | `policy.ts` | `pipeline/policy.json` (autonomy policy, revisions appended), `pipeline/decisions.jsonl` (decision ledger), `pipeline/guard.jsonl` (guard log) | `film:policy`, `film:approve --policy`, `film:revert`; film:brief, film:done, film:approve, feedback |
 | `tournament.ts` | `pipeline/tournament/<shot>.json` (a hero shot's variants, packets, decision), the critic's results, and `memory/usage/<project>.json` (blocks a film used) | `shot:tournament`, `library:usage`, film:done on build |
-| `playbook.ts`, `playbook-plan.ts` | Playbooks, project binding and editorial comparisons | content authors; `playbook --use`, `film:init --playbook`, `footage:next --playbook` |
+| `playbook.ts`, `playbook-plan.ts`, `art-direction.ts` | Playbooks, shot intent, tool exclusions and editorial comparisons | content authors; `playbook --use`, `film:init --playbook`, `footage:next --playbook` |
 | `reference.ts` | reference library files (`source`, `shots`, `speech-text`, `audio`, `motion`, `finish`, `edit`, `techniques`, `blueprint`) and `design-reference/library/_corpus.json` | `ref:add`, `ref:analyze`, `reference-analyst`, `ref:corpus` |
 | `calibration.ts` | `out/qa/calibration/`: per-segment `manifest.json`, critic `pairs.json` and `critic-key.json`, `report.json` | `ref:degrade`, `judge:calibrate` |
 | `workflow-*.ts`, `recipes.ts`, `templates.ts`, `longform.ts` | workflow requests (`recut:plan` drafts a recording edit), recipes, templates, `pipeline/chapters.json` | `video:workflow`, `recut:plan`, `video:recipe`, `video:longform` |

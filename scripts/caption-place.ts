@@ -12,6 +12,7 @@ import { planProjectRender } from "../src/lib/render-plan";
 import { DEFAULT_ENTRY, GL_CHOICES, withComposition } from "../src/lib/vision/composition";
 import {
   choosePosition,
+  captionSamples,
   legibilityRanges,
   legibilityTargets,
   positionRanges,
@@ -53,6 +54,12 @@ const SPECS = [
     name: "frames",
     description:
       "Measure only pages within this inclusive frame range, e.g. 0-299, for a preview; other pages keep the defaults",
+  },
+  {
+    name: "sampling",
+    choices: ["single", "motion"],
+    default: "motion",
+    description: "Probe the start, middle, last visible frame and settled line, or only the settled line",
   },
   { name: "output", description: "Command file for timeline:edit (default: pipeline/caption-place.json)" },
   { name: "gl", choices: GL_CHOICES, default: "angle", description: "Chromium GL backend" },
@@ -179,14 +186,24 @@ void runScript(async () => {
           (target) => target.frame >= Number(range[1]) && target.frame <= Number(range[2]),
         );
       const stills: string[] = [];
-      for (const [index, target] of found.targets.entries()) {
+      const frames = found.targets.map((target) =>
+        captionSamples(
+          target,
+          composition.fps,
+          composition.durationInFrames,
+          args.sampling === "single" ? "single" : "motion",
+        ),
+      );
+      const unique = [...new Set(frames.flat())];
+      const lookup = new Map(unique.map((frame, index) => [frame, index]));
+      for (const [index, frame] of unique.entries()) {
         const still = path.join(work, `page-${String(index).padStart(4, "0")}.jpg`);
-        emitProgress(`Clean still ${index + 1}/${found.targets.length} at frame ${target.frame}`);
+        emitProgress(`Clean still ${index + 1}/${unique.length} at frame ${frame}`);
         await renderStill({
           serveUrl,
           composition,
           inputProps,
-          frame: Math.min(target.frame, composition.durationInFrames - 1),
+          frame,
           output: path.resolve(still),
           imageFormat: "jpeg",
           jpegQuality: 90,
@@ -197,7 +214,15 @@ void runScript(async () => {
         });
         stills.push(still);
       }
-      return { ...found, stills, fps: composition.fps, width: composition.width, height: composition.height };
+      return {
+        ...found,
+        frames,
+        lookup,
+        stills,
+        fps: composition.fps,
+        width: composition.width,
+        height: composition.height,
+      };
     },
   );
 
@@ -207,17 +232,32 @@ void runScript(async () => {
       : sampled.stills.map(() => []);
   let previous: { clip: string; position: "lower" | "middle" | "upper" } | null = null;
   const pages = sampled.targets.map((target, index) => {
-    const still = readRgb(sampled.stills[index]!, sampled.width, sampled.height);
+    const sampledFrames = sampled.frames[index]!;
+    const samples = sampledFrames.map((frame) => {
+      const id = sampled.lookup.get(frame)!;
+      return {
+        frame,
+        file: sampled.stills[id]!,
+        faces: faces[id]!,
+        still: readRgb(sampled.stills[id]!, sampled.width, sampled.height),
+      };
+    });
+    const still = samples[0]!.still;
+    const pageFaces = samples.flatMap((sample) => sample.faces);
     // An explicit position in the caption-style options is the editor's: it is measured, never moved.
     const placed = sampled.explicitPosition
       ? { position: target.p.position, box: target.box, candidates: [], findings: [] }
       : choosePosition(target.p, target.layout, target.local, sampled.fps, sampled.height, {
-          faces: faces[index]!,
+          faces: pageFaces,
           still,
           previous: previous?.clip === target.clip ? previous.position : undefined,
         });
     previous = { clip: target.clip, position: placed.position };
-    const choice = chooseLevel(target.p, still, placed.box);
+    const checks = samples.map((sample) => ({
+      frame: sample.frame,
+      ...chooseLevel(target.p, sample.still, placed.box),
+    }));
+    const level = Math.max(...checks.map((check) => check.level));
     return {
       clip: target.clip,
       pageIndex: target.pageIndex,
@@ -226,16 +266,22 @@ void runScript(async () => {
       frame: target.frame,
       text: target.text,
       position: placed.position,
-      level: choice.level,
-      still: sampled.stills[index]!,
-      faces: faces[index]!.map((f) => ({
+      level,
+      sampledFrames,
+      still: samples[0]!.file,
+      faces: pageFaces.map((f) => ({
         left: Math.round(f.left),
         top: Math.round(f.top),
         right: Math.round(f.right),
         bottom: Math.round(f.bottom),
       })),
       candidates: placed.candidates,
-      findings: [...placed.findings, ...(choice.finding ? [choice.finding] : [])].map(({ code, message }) => ({
+      findings: [
+        ...placed.findings,
+        ...checks.flatMap((check) =>
+          check.finding ? [{ ...check.finding, message: "Frame " + check.frame + " — " + check.finding.message }] : [],
+        ),
+      ].map(({ code, message }) => ({
         code,
         message,
       })),
@@ -280,6 +326,7 @@ void runScript(async () => {
       profile: sampled.profile,
       uiZone,
       pages: pages.length,
+      sampledFrames: sampled.stills.length,
       positions: count(pages.map((page) => page.position)),
       levels: count(pages.map((page) => String(page.level))),
       explicitPosition: sampled.explicitPosition,

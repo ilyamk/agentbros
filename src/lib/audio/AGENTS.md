@@ -1,8 +1,8 @@
 # Audio and sync — Agent Rules
 
-Last updated: 2026-11-17
+Last updated: 2026-12-13
 
-Mixer, music analysis, edit plans, SFX and sync in `audio/`, `audio-map/`, `audio-curves/` and their `scripts/workers/`. Parent: [src/lib/AGENTS.md](../AGENTS.md); craft: [sound and sync](../../../design-reference/sound-and-sync.md).
+`audio/`, `audio-map/`, `audio-curves/`, `scripts/workers/`. [Parent](../AGENTS.md) · [sound and sync](../../../design-reference/sound-and-sync.md).
 
 ## Start here
 
@@ -34,3 +34,5 @@ Update this file with the behaviour. Tests: `tests/{audio-map,audio-structure,ed
 ## See also
 
 [Editorial](../../../docs/editorial-audio.md), [QA](../../../docs/local-audio-qa.md), [motion](../../motion/AGENTS.md), [Earshot contracts](../../../docs/audio-integrations.md).
+
+Refresh Studio and delivery’s `music/monitor.wav.json` via `audio:mix` after audio edits.

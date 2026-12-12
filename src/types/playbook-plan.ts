@@ -1,3 +1,4 @@
+import { ArtDirectionSchema, ShotSchema } from "./art-direction";
 import { z } from "zod";
 import { PlaybookFormatSchema, PlaybookIdSchema, PlaybookPlatformSchema } from "./playbook";
 
@@ -19,6 +20,7 @@ const beat = z
     start: frame,
     end: frame,
     hold: frame,
+    shot: ShotSchema.optional(),
     focus: note,
     claim: note,
     source: local,
@@ -34,6 +36,8 @@ const beat = z
   .refine((b) => b.end > b.start && b.hold <= b.end - b.start, "Hold must fit inside a positive beat");
 export const DirectionBriefSchema = z
   .object({
+    art: ArtDirectionSchema.optional(),
+    lockSelectedMaster: z.boolean().optional(),
     platform: PlaybookPlatformSchema,
     format: PlaybookFormatSchema,
     variant: PlaybookIdSchema.optional(),

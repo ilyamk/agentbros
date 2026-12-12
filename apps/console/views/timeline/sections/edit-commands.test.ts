@@ -142,6 +142,9 @@ describe("generic commands (RU-T05–T10, RU-AU03/04)", () => {
     const { track, clip: x } = currentClip(saved, ref);
     const fields = defaultFields("transition", saved, track, x);
     expect(fields["transition-kind"]).toBe("match-cut");
+    expect(
+      structuredCommand("transition", saved, ref, { ...fields, "transition-handles": "source" }).transition,
+    ).toEqual({ ...transition, handles: "source", source: "editor" });
     expect(structuredCommand("transition", saved, ref, fields).transition).toEqual(transition);
     expect(
       structuredCommand("transition", saved, ref, { ...fields, "transition-match-cut-toX": "0.45" }).transition,

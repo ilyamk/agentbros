@@ -1,6 +1,6 @@
 # Components — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-13
 
 Compositions and scene components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here.
 
@@ -46,3 +46,5 @@ After a quick edit, check every changed scene in every format:
 - [ ] Audio synced — voiceover starts when scene appears
 
 Fix immediately. Re-check. Repeat until polished.
+
+Visual presentations default to held edges. With `handles: "source"`, borrow real video frames around the cut and keep dialogue and captions on the original clock.

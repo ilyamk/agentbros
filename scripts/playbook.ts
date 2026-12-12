@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CliErrorObject, parseArgs, runScript, validateProjectId } from "../src/lib/cli";
+import { startingCraft } from "../src/lib/playbooks/craft";
 import { directionFile, runDirection } from "../src/lib/playbooks/direction";
 import { readProjectPlaybook } from "../src/lib/playbooks/project";
 import { projectDir } from "../src/lib/pipeline/paths";
@@ -294,6 +295,7 @@ void runScript(async () => {
         ...(review ? { reviewWarning: review } : {}),
         intake: playbook.intake ?? [],
         profiles: playbook.profiles ?? [],
+        ...(format ? { craft: startingCraft(playbook, format) } : {}),
         starter: format ? starterFor(playbook, format) : (playbook.starter ?? null),
         variants: args.full ? variants : variants.map(({ triggers: _triggers, ...variant }) => variant),
         lessons: lessonsFor(args.id, root),

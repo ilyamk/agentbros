@@ -108,6 +108,9 @@ export const editEn = {
   },
   transition: {
     kind: "Picture transition",
+    edges: "Picture edges",
+    held: "Hold boundary frames",
+    moving: "Use extra source frames",
     cut: "Cut",
     fade: "Cross-fade",
     duration: "Duration in frames at 30 fps",
@@ -331,6 +334,9 @@ export const editRu: Widen<typeof editEn> = {
   },
   transition: {
     kind: "Видеопереход",
+    edges: "Края склейки",
+    held: "Удерживать крайние кадры",
+    moving: "Использовать запас съёмки",
     cut: "Прямая склейка",
     fade: "Наплыв",
     duration: "Длительность в кадрах при 30 к/с",
@@ -552,6 +558,9 @@ export const editZhHans: Widen<typeof editEn> = {
   },
   transition: {
     kind: "画面转场",
+    edges: "剪辑边缘",
+    held: "定格首尾帧",
+    moving: "使用预留素材帧",
     cut: "硬切",
     fade: "交叉淡入淡出",
     duration: "时长（按 30 帧/秒计）",

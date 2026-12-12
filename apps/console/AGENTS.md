@@ -1,6 +1,6 @@
 # Studio console UI — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 The browser half of the studio console ([guide](../../docs/console.md), [RFC 0004](../../docs/rfcs/0004-studio-console.md)): Vite, React 19, Tailwind v4, shadcn/ui on `radix-ui`. Not Remotion code: the determinism law does not apply, but every animation is a 150–250 ms CSS transition (`starting:` for enter), off under `prefers-reduced-motion`. Never imported from `src/`.
 
@@ -20,7 +20,7 @@ The browser half of the studio console ([guide](../../docs/console.md), [RFC 000
 | `shell/`                            | sidebar, project header and control dialog, home, project canvas, settings (`notify.tsx`: notifications), `/` search                                                                                                                          |
 | `panels/`                           | `registry.ts` (`PanelDef`), `generic/`, `groups.ts` (step groups); `film/` (`steps.ts`, `feedback.tsx`, own `i18n/`), `footage/`, `routes/` (replica, recipe, campaign summary), each registered by a call (`registerFilmPanels()`, …) |
 | `media/`                            | `MediaSlot` and the viewers: video (frame strip, stepping, frame comments), audio waveform, image lightbox, `Compare`                                                                                                                  |
-| `views/timeline/`                   | `TimelineView`, the review behind `review:ui`: `api.ts` (review client, G1–G6), `controller.ts`, one file per area in `sections/` (shared `review-kit.tsx`; logic without DOM in `edit-session.ts`, `realtime-controller.ts`)          |
+| `views/timeline/`                   | `TimelineView`, review and source handles in `review:ui`: `api.ts` (review client, G1–G6), `controller.ts`, one file per area in `sections/` (shared `review-kit.tsx`; logic without DOM in `edit-session.ts`, `realtime-controller.ts`)          |
 | `views/campaign/`, `views/library/` | a campaign container's Timeline page; `#/library`                                                                                                                                                                                      |
 | `api/`, `store/`                    | typed HTTP, fixture and snapshot clients; store on `useSyncExternalStore`                                                                                                                                                              |
 | `i18n/`                             | `en.ts` (reference), `ru.ts`, `zh-Hans.ts`                                                                                                                                                                                             |

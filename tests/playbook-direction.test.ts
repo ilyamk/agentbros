@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { withPlaybook } from "../src/lib/pipeline/route";
-import { directionFile, runDirection } from "../src/lib/playbooks/direction";
+import { checkSelectedMaster, directionFile, runDirection } from "../src/lib/playbooks/direction";
 import { loadPlaybooks } from "../src/lib/playbooks/match";
 import { loadPlaybook, writeProjectPlaybook } from "../src/lib/playbooks/project";
 import { starterFor, profileFormats, formatProblems } from "../src/lib/playbooks/starter";
@@ -230,4 +230,115 @@ test("the CLI plans a bound project and compares its own output renders without 
       }),
     /output directory/,
   );
+});
+
+test("a locked master follows the actual reviewed file and rejects stale sources", (t) => {
+  const { dir, book, run } = project(t);
+  run("plan", { ...brief, beats: [beat], lockSelectedMaster: true });
+  const check = (sha: string) => checkSelectedMaster(dir, "square", sha, () => book.route.kind);
+  assert.throws(() => check("unreviewed"), /again/);
+  for (const colour of ["red", "blue"])
+    execFileSync("ffmpeg", [
+      "-v",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "color=c=" + colour + ":s=64x64:r=30:d=1",
+      "-c:v",
+      "libx264",
+      path.join(dir, colour + ".mp4"),
+    ]);
+  const pair = run("compare", {
+    beat: "proof",
+    cuts: ["red.mp4", "blue.mp4"],
+    variable: "Hue of the selection",
+  }).plan.comparisons.at(-1)!;
+  run("review", {
+    key: pair.key,
+    frame: 12,
+    reviewer: "Fixture reader",
+    choice: "B",
+    faithful: true,
+    recall: "Saved card",
+    focus: "One card",
+    rhythm: "Enough time",
+    sound: "Silent",
+    character: "Solid",
+    reason: "Longer hold",
+  });
+  check(pair.digests[1].sha256);
+  assert.throws(() => check(pair.digests[0].sha256), /again/);
+  writeFileSync(path.join(dir, beat.source), "changed");
+  assert.throws(() => check(pair.digests[1].sha256), /stale/);
+});
+
+test("editorial decisions honour explicit evidence, sound handles, exclusions, aspect and gaps", (t) => {
+  const { run } = project(t);
+  const shot = {
+    family: "interface",
+    size: "close",
+    subject: "Saved card",
+    entry: [0.5, 0.5],
+    exit: [0.53, 0.55],
+    outMotion: [0.5, 0],
+    inMotion: [0.52, 0.05],
+    dialogue: "lead",
+    audioHandle: 7,
+  };
+  const beats = brief.beats.map((b) => ({ ...b, block: undefined, shot }));
+  const art = {
+    palette: { accent: "#ffc760", text: "#ffffff", background: "#161514" },
+    typography: "Humanist",
+    lens: "50 mm",
+    light: "Soft left",
+    material: "Paper",
+    motion: "restrained",
+    sound: "dialogue",
+    avoid: ["ui-punch-reframe"],
+  };
+  const plan = run("plan", { ...brief, beats, art });
+  assert.equal(plan.craft.shots[0]!.edit?.picture, "on-action");
+  assert.equal(plan.craft.shots[0]!.edit?.audioFrame, 15);
+  assert.equal(plan.craft.shots[0]!.edit?.sound, "J");
+  assert.ok(
+    !plan.craft.shots.some((s) =>
+      s.options.some((o) => ["ui-camera-read", "ui-punch-reframe", "hero-stat-odometer"].includes(o.id)),
+    ),
+  );
+  assert.throws(() => run("plan", { ...brief, art: { ...art, avoid: ["match-cut"] } }), /excluded/);
+  assert.equal(run("plan", { ...brief, beats, art: { ...art, sound: "silent" } }).craft.shots[0]!.edit?.sound, "sync");
+  assert.equal(
+    run("plan", { ...brief, beats: [beats[0], { ...beats[1], start: 22 }], art }).craft.shots[0]!.edit?.picture,
+    "cut",
+  );
+});
+
+test("every discipline resolves real references, and shot options are executable in the claimed surface", async (t) => {
+  const { disciplines } = await import("../src/lib/playbooks/craft");
+  const { readCatalogue } = await import("../src/lib/playbooks/starter");
+  const { TemplateInstanceSchema } = await import("../src/types/templates");
+  const items = new Set(readCatalogue().items.map((i) => i.id));
+  for (const d of Object.values(disciplines)) {
+    assert.ok(existsSync("docs/" + d.guide + ".md"));
+    for (const id of d.blocks) assert.ok(items.has(id), id);
+  }
+  const art = JSON.parse(readFileSync("examples/studio-craft/iris.json", "utf8")).editorial.art;
+  const input = { ...brief, art, beats: [{ ...beat, block: "light-form-iris", start: 12, end: 90 }] };
+  const { dir, run } = project(t);
+  const result = run("plan", input).craft.shots[0]!.options[0]!;
+  assert.deepEqual(withPlaybook(dir, [], "edit").direction?.shot?.tools, ["light-form-iris"]);
+  assert.equal(result.peakFrame, 51);
+  const template = TemplateInstanceSchema.parse(result.template);
+  assert.equal(template.id, "scene.light-form");
+  if (template.id === "scene.light-form") assert.equal(template.props.ink, art.palette.accent);
+  const footage = project(t, "footage-edit");
+  const profile = footage.book.profiles!.find((p) => p.formats.includes("square"))!;
+  const cut = footage.run("plan", {
+    ...brief,
+    platform: profile.platform,
+    variant: undefined,
+    beats: [{ ...beat, block: "hierarchy-reveal" }],
+  });
+  assert.equal(cut.craft.shots[0]!.options[0]!.surface, "overlay");
 });

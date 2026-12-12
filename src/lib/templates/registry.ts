@@ -1,3 +1,4 @@
+import { lightFormStock } from "../../motion/library/effects/light-form-plan";
 import { vizSceneDefaults } from "../viz/example-plan";
 import { TemplateInstanceSchema, type TemplateId, type TemplateInstance } from "../../types/templates";
 export type TemplateEntry = {
@@ -45,7 +46,7 @@ function entry(
         : id.includes("caption")
           ? "timestamp-derived opacity and emphasis; no independent clock"
           : "frame-driven fade/spring; no CSS animation",
-    recommendedFrames: { entrance, hold: 60, exit: id === "scene.visualisation" ? 0 : 9 },
+    recommendedFrames: { entrance, hold: 60, exit: id === "scene.visualisation" || id === "scene.light-form" ? 0 : 9 },
     syncPoints: ["scene-start", "accent-word", "scene-exit"],
     audioCueSlots: ["optional accent cue"],
     safeZone: "design-tokens",
@@ -68,6 +69,14 @@ const words = [
   { text: "clear", start: 0.7, end: 1.1 },
 ];
 export const TEMPLATE_REGISTRY: readonly TemplateEntry[] = [
+  entry(
+    "scene.light-form",
+    "src/motion/library/effects/LightForm.tsx",
+    "A frame-locked optical insert, with optional space for typography",
+    ["material", "geometry", "particles", "motion"],
+    lightFormStock("iris"),
+    0,
+  ),
   entry(
     "scene.visualisation",
     "src/motion/viz/VizScene.tsx",

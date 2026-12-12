@@ -1,10 +1,10 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
-Capture demos use real before/after plates, camera stops and optional control carry in both orientations. Ground-swap, caused morph and sound share a frame plan. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
+Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
-Reusable, parameterised motion-design blocks that agents choose by a catalogue line and a picture. To use blocks in a film, follow the [motion-library skill](../../../.agents/skills/motion-library/SKILL.md); this file is for changing the library itself. See [primitives](../AGENTS.md) and the [3D pilot and exhibition cut](../../../docs/drei-techniques.md).
+For film use see the [motion-library skill](../../../.agents/skills/motion-library/SKILL.md). For changes see [primitives](../AGENTS.md) and [3D](../../../docs/drei-techniques.md).
 
 ```bash
 pnpm -s library:catalogue                          # regenerate docs/library/catalogue.json after any change
@@ -65,3 +65,5 @@ Motion continuity (2026-11-19): `ui-state-morph` holds one action container thro
 Text entrances (2026-11-19) use `type-text-generate` for fixed word slots with focus, `type-blur-text` for short reading-order rises and `kinetic-binary-text` for one decoded status. Keep one principal gesture per beat and hold the readable result.
 
 Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors (2026-11-22).
+
+`light-form-*` shares `scene.light-form`’s canvas. Check loops in all aspects.

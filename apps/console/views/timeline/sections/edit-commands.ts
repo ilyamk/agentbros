@@ -282,7 +282,9 @@ function transitionCommand(state: ReviewState, clip: ReviewClip, values: FieldVa
     if (!isCutFieldValue(field, value)) throw new EditInputError("transitionFields");
     edited[field.key] = value;
   }
-  if (unchangedDuration && !Object.keys(edited).length) return prior;
+  const handles = values["transition-handles"] ?? prior?.handles ?? "hold";
+  if (handles !== "hold" && handles !== "source") throw new EditInputError("transitionFields");
+  if (unchangedDuration && handles === (prior.handles ?? "hold") && !Object.keys(edited).length) return prior;
   const frames = Number(durationText);
   if (
     !unchangedDuration &&
@@ -291,7 +293,14 @@ function transitionCommand(state: ReviewState, clip: ReviewClip, values: FieldVa
     throw new EditInputError("transitionDuration");
   const duration = unchangedDuration ? prior.duration : cutTimelineDuration(frames, state.timebase ?? DEFAULT_TIMEBASE);
   const props = { ...prior?.props, ...edited };
-  return { kind: "presentation", block, duration, ...(Object.keys(props).length ? { props } : {}), source: "editor" };
+  return {
+    kind: "presentation",
+    block,
+    duration,
+    ...(handles === "source" ? { handles } : {}),
+    ...(Object.keys(props).length ? { props } : {}),
+    source: "editor",
+  };
 }
 
 /** review:ui `integer()`: `Number(value)` must be a safe integer (so a blank field reads as 0, as before). */

@@ -1,3 +1,4 @@
+import { LightForm } from "../../motion/library/effects/LightForm";
 import { UnitTray } from "../../motion/library/data/UnitTray";
 import { VizScene } from "../../motion/viz/VizScene";
 import React from "react";
@@ -52,6 +53,8 @@ export const RegisteredTemplate: React.FC<RegisteredTemplateProps> = ({
   };
   let content: React.ReactNode;
   switch (instance.id) {
+    case "scene.light-form":
+      return <LightForm {...instance.props} lengthFrames={durationInFrames} />;
     case "scene.visualisation":
       return <VizScene {...instance.props} />;
     case "scene.worked-example":

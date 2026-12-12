@@ -52,6 +52,21 @@ export type LegibilityTarget = {
   layout: CaptionLayout;
 };
 
+/** Absolute output frames. Keep the fully set line and probe changes either side. */
+export function captionSamples(
+  target: Pick<LegibilityTarget, "start" | "end" | "frame">,
+  fps: number,
+  duration: number,
+  mode: "single" | "motion",
+) {
+  const clamp = (frame: number) => Math.min(duration - 1, Math.max(0, frame));
+  const anchor = clamp(target.frame);
+  if (mode === "single") return [anchor];
+  const start = clamp(Math.ceil(target.start * fps - 1e-6));
+  const end = Math.max(start, clamp(Math.ceil(target.end * fps - 1e-6) - 1));
+  return [...new Set([anchor, start, Math.floor((start + end) / 2), end])];
+}
+
 const isPreset = (profile: string): profile is keyof typeof CAPTION_PRESETS | keyof typeof LEGACY_CAPTION_PROFILES =>
   profile in CAPTION_PRESETS || profile in LEGACY_CAPTION_PROFILES;
 

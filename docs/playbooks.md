@@ -1,8 +1,10 @@
 # Playbooks: fields, maturity, coverage and adding one
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 The rules an orchestrator follows every time (choose, bind, proceed, the index and coverage tables) are in [playbooks/AGENTS.md](../playbooks/AGENTS.md). This guide is the reference behind them. Schema: `PlaybookSchema` in [playbook.ts](../src/types/playbook.ts). Code: [src/lib/playbooks/](../src/lib/playbooks/).
+
+See [Studio craft](studio-craft.md) for shot selection, edit decisions, six editable studies and optional master locking.
 
 ## Matching
 

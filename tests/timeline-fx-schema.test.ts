@@ -249,3 +249,25 @@ test("fx layers need the block to declare them; behind-subject and anchors need 
     /anchor face needs the subject track/,
   );
 });
+
+test("moving presentations validate both source handles after a trim or a speed change", async () => {
+  const { assertMovingHandles } = await import("../src/lib/timeline-ir/handles");
+  const timeline = applyEdit(base(), {
+    type: "transition",
+    trackId: "visual",
+    clipId: "a",
+    transition: {
+      kind: "presentation",
+      block: "noise-matte-wipe",
+      duration: f(11),
+      source: "editor",
+      handles: "source",
+    },
+  });
+  const verify = (durationSec: number) =>
+    assertMovingHandles([compileTimelineIR(timeline)], { "talk.mp4": { kind: "video", durationSec } });
+  verify(20);
+  assert.throws(() => verify(5), /frame-exact/);
+  timeline.tracks[0]!.clips[1]!.source = { start: f(0), end: f(150), timebase: f(30) };
+  assert.throws(() => verify(20), /frame-exact/);
+});

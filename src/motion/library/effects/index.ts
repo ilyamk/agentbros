@@ -1,3 +1,12 @@
+import { LightForm } from "./LightForm";
+import {
+  lightFormStock,
+  lightFormFrames,
+  lightFormSchema,
+  lightFormCues,
+  lightFormKinds,
+  type LightFormKind,
+} from "./light-form-plan";
 import { defineItem, type LibraryItem } from "../types";
 import {
   AUDIO_PULSE_DEMO_FRAMES,
@@ -58,7 +67,58 @@ import {
 } from "./PrintRegistration";
 import { reelItemsIn } from "../reel";
 
+const studies: Record<LightFormKind, [string, string, string[]]> = {
+  iris: [
+    "Escapement",
+    "An articulated copper iris changes diameter as the viewpoint crosses its axis. Match its opening to a dial or introduce a precision mechanism.",
+    ["metal", "mechanical", "macro"],
+  ],
+  silk: [
+    "Shot silk",
+    "A violet warp twists across the light. Follow a change of tension or the release of a knot.",
+    ["thread", "textile", "twist"],
+  ],
+  relief: [
+    "Survey plate",
+    "Contour lines uncover a ridge and its moving crest. Use as an illustrative chapter break, never as geographic evidence.",
+    ["map", "paper", "illustration"],
+  ],
+  prism: [
+    "Prismatic return",
+    "A green glass braid turns through its own reflection. Carry a closed outline between two related ideas.",
+    ["glass", "refraction", "knot"],
+  ],
+  resonance: [
+    "Standing wave",
+    "A cloud of suspended points contracts into nodes, then expands. A visual metaphor for rhythm, independent of audio samples.",
+    ["particles", "rhythm", "wave"],
+  ],
+  tide: [
+    "Under current",
+    "Warm filaments curl into a travelling wake. Move from a static frame to a broad sweep without strobing.",
+    ["current", "fluid", "wave"],
+  ],
+};
 const own: LibraryItem[] = [
+  ...lightFormKinds.map((form) =>
+    defineItem({
+      id: "light-form-" + form,
+      category: "effects",
+      title: studies[form][0],
+      description: studies[form][1],
+      tags: studies[form][2],
+      component: LightForm,
+      schema: lightFormSchema,
+      defaultProps: lightFormStock(form),
+      durationInFrames: lightFormFrames,
+      formats: ["landscape", "vertical", "square"],
+      importPath: "src/motion/library/effects/LightForm",
+      usage:
+        "<LightForm {...props} lengthFrames={shotFrames} />. Keep an integer number of turns for a seamless loop. Use align to leave space for type.",
+      cues: lightFormCues,
+    }),
+  ),
+
   defineItem({
     id: "print-registration",
     category: "effects",

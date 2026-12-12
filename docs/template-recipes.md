@@ -2,6 +2,8 @@
 
 `video:recipe` lists the maintained registry, seven narrative recipes and opt-in style profiles. Registry entries include ID/version, reusable component, purpose/tags, formats, motion constraints, timing, sync/audio slots, safe-zone/caption rules, source/licence status and validated sample props. Selection by tags returns its rationale; artistic suitability still needs review.
 
+[Six `scene.light-form` studies and `editorial.art`](studio-craft.md).
+
 ```bash
 pnpm video:recipe --action list
 pnpm video:recipe --action preview --input /absolute/path/recipe.json
