@@ -4,6 +4,7 @@ import { CAPTION_SAFE_ZONE } from "../src/lib/captions/readability";
 import { boxMeetsFace, type FaceBox } from "../src/lib/fx/check";
 import { combineCameras } from "../src/motion/fx-camera";
 import { items } from "../src/motion/library/reel/accents";
+import { previewDuration } from "../src/motion/library/types";
 import { CUT_FLASH_PEAK, cutFlashOpacity } from "../src/motion/library/reel/accents/CutFlash";
 import { logoLinkCues, logoLinkDefaults, logoLinkState } from "../src/motion/library/reel/accents/LogoLink";
 import { MATCH_CUT_PEAK, matchCutState } from "../src/motion/library/reel/accents/MatchCut";
@@ -83,6 +84,28 @@ test("family H registers its eight blocks with defaults that parse and durations
     assert.equal(entry.durationForProps?.(entry.defaultProps), entry.durationInFrames, `${id} duration`);
     assert.ok(entry.cues, `${id} has cues`);
     hero(entry.cues!(entry.defaultProps));
+  }
+});
+
+test("short freeze and glitch demos include setup and recovery on the preview clock only", () => {
+  for (const id of ["acc-pause-point", "acc-pause-point-arrow", "acc-uninstall", "acc-uninstall-slices"]) {
+    const entry = item(id);
+    const rawCue = hero(entry.cues!(entry.defaultProps));
+    assert.ok(entry.previewLead && entry.previewTail, id);
+    assert.ok(rawCue >= 0 && rawCue < entry.durationInFrames, id);
+    assert.equal(previewDuration(entry), entry.durationInFrames + entry.previewLead + entry.previewTail, id);
+  }
+  for (const id of [
+    "acc-tape-label",
+    "acc-scribble",
+    "acc-pause-point-arrow",
+    "acc-uninstall-slices",
+    "acc-logo-link",
+    "acc-sticker-pop",
+  ]) {
+    const entry = item(id);
+    assert.ok(entry.previewComponent, id);
+    assert.notEqual(entry.previewComponent, entry.component, id);
   }
 });
 

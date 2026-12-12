@@ -26,6 +26,19 @@ export const libraryEn = {
   usage: "Usage",
   noPreview: "No preview still",
   previewOf: "Preview of {title}",
+  openPreview: "Inspect preview",
+  previewFormat: "Preview aspect ratio",
+  frameStrip: "Frame strip",
+  motionUnavailable: "No local motion preview for this format.",
+  motionStale: "Showing an earlier render. Regenerate the preview to see the current block.",
+  frameBack: "Previous frame",
+  frameNext: "Next frame",
+  heroFrame: "Main cue",
+  sampleFrames: "Sample frames",
+  framePosition: "Current frame",
+  frameNumber: "{frame} of {total}",
+  unmute: "Enable sound",
+  mute: "Mute",
 };
 
 export const libraryRu: Widen<typeof libraryEn> = {
@@ -50,6 +63,19 @@ export const libraryRu: Widen<typeof libraryEn> = {
   usage: "Применение",
   noPreview: "Нет превью",
   previewOf: "Превью: {title}",
+  openPreview: "Открыть превью",
+  previewFormat: "Соотношение сторон",
+  frameStrip: "Лист кадров",
+  motionUnavailable: "Для этого формата нет локального видео.",
+  motionStale: "Показана предыдущая версия. Пересоздайте превью для текущей версии блока.",
+  frameBack: "Кадр назад",
+  frameNext: "Кадр вперёд",
+  heroFrame: "Ключевой кадр",
+  sampleFrames: "Опорные кадры",
+  framePosition: "Текущий кадр",
+  frameNumber: "{frame} из {total}",
+  unmute: "Включить звук",
+  mute: "Выключить звук",
 };
 
 export const libraryZhHans: Widen<typeof libraryEn> = {
@@ -74,6 +100,19 @@ export const libraryZhHans: Widen<typeof libraryEn> = {
   usage: "用法",
   noPreview: "没有预览图",
   previewOf: "{title} 的预览",
+  openPreview: "查看预览",
+  previewFormat: "预览宽高比",
+  frameStrip: "帧序列",
+  motionUnavailable: "此画幅暂无本地动效预览。",
+  motionStale: "正在显示较早的渲染。重新生成预览即可查看当前版本。",
+  frameBack: "上一帧",
+  frameNext: "下一帧",
+  heroFrame: "主要事件帧",
+  sampleFrames: "示例帧",
+  framePosition: "当前帧",
+  frameNumber: "第 {frame} 帧，共 {total} 帧",
+  unmute: "开启声音",
+  mute: "静音",
 };
 
 export const snapshotEn = {

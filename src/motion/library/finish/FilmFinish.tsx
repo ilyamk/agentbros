@@ -1,10 +1,11 @@
 import { loadFont } from "@remotion/google-fonts/Inter";
 import { noise2D } from "@remotion/noise";
-import React, { useId } from "react";
+import React, { useId, useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { FilmGrain } from "../../fx";
 import { resolveFinish, type FilmFinishSettings, type FinishPresetName } from "./presets";
+import { gradePlan, gradeSchema, halationSchema, type HalationSettings } from "./grade-plan";
 import { TextureOverlay } from "./TextureOverlay";
 
 export type { FilmFinishSettings } from "./presets";
@@ -13,6 +14,8 @@ type FilmFinishProps = FilmFinishSettings & {
   /** A named look (`clean`, `filmic`, `tactile`); explicit props override it. With no preset and no props: grain 0.04 only. */
   preset?: FinishPresetName;
   children: React.ReactNode;
+  /** Place lettering or UI here when they must retain exact brand colour and crisp edges. */
+  protectedOverlay?: React.ReactNode;
 };
 
 const BloomFilter: React.FC<{ id: string; strength: number; threshold: number; radius: number }> = ({
@@ -38,6 +41,48 @@ const BloomFilter: React.FC<{ id: string; strength: number; threshold: number; r
     </svg>
   );
 };
+
+const HalationFilter: React.FC<{ id: string; controls: HalationSettings; shortEdge: number }> = ({
+  id,
+  controls: { strength, threshold = 0.76, radius = 0.009, colour = "#eb592b" },
+  shortEdge,
+}) => (
+  <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden>
+    <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="linearRGB">
+      <feColorMatrix
+        in="SourceGraphic"
+        type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2126 .7152 .0722 0 0"
+        result="luminance"
+      />
+      <feComponentTransfer in="luminance" result="threshold">
+        <feFuncA
+          type="table"
+          tableValues={`0 0 ${Array.from({ length: 15 }, (_, index) => Math.max(0, (index + 2) / 16 - threshold) / (1 - threshold)).join(" ")}`}
+        />
+      </feComponentTransfer>
+      <feComposite in="threshold" in2="SourceAlpha" operator="in" result="highlight" />
+      <feGaussianBlur in="highlight" stdDeviation={radius * shortEdge} result="diffuse" />
+      <feComposite in="diffuse" in2="highlight" operator="out" result="fringe" />
+      <feFlood floodColor={colour} floodOpacity={strength} result="dye" />
+      <feComposite in="dye" in2="fringe" operator="in" result="scattered" />
+      <feBlend in="SourceGraphic" in2="scattered" mode="screen" />
+    </filter>
+  </svg>
+);
+
+const GradeFilter: React.FC<{ id: string; transfer: ReturnType<typeof gradePlan> }> = ({ id, transfer }) => (
+  <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden>
+    <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values={transfer.matrix} />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues={transfer.table[0]} />
+        <feFuncG type="table" tableValues={transfer.table[1]} />
+        <feFuncB type="table" tableValues={transfer.table[2]} />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+);
 
 const AberrationFilter: React.FC<{ id: string; offset: number }> = ({ id, offset }) => (
   <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden>
@@ -85,8 +130,10 @@ export const LightLeakLayer: React.FC<{ intensity: number; colour: string; seed:
  * camera, bloom, edge colour fringes, light leak and vignette are opt-in, because they read as stock. Wrap a whole film once. With `aberration` above 0 the children render twice, so keep
  * `<Audio>` and `<OffthreadVideo>` outside this wrapper (or set `aberration={0}`).
  */
-export const FilmFinish: React.FC<FilmFinishProps> = ({ children, preset, ...explicit }) => {
+export const FilmFinish: React.FC<FilmFinishProps> = ({ children, protectedOverlay, preset, ...explicit }) => {
   const {
+    grade,
+    halation,
     grain,
     vignette,
     bloom,
@@ -100,26 +147,36 @@ export const FilmFinish: React.FC<FilmFinishProps> = ({ children, preset, ...exp
     textureOpacity,
   } = resolveFinish(preset, explicit);
   const frame = useCurrentFrame();
-  const { width } = useVideoConfig();
+  const { width, height } = useVideoConfig();
   const ids = useId().replaceAll(":", "");
   const bloomId = `bloom-${ids}`;
   const caId = `ca-${ids}`;
+  const halationId = `halation-${ids}`;
+  const gradeId = `grade-${ids}`;
+  const transfer = useMemo(() => (grade && grade.strength !== 0 ? gradePlan(grade) : undefined), [grade]);
+  const filters = [
+    halation && halation.strength > 0 ? `url(#${halationId})` : "",
+    transfer ? `url(#${gradeId})` : "",
+    bloom > 0 ? `url(#${bloomId})` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const t = frame / 75;
   const scale = 1 + drift * (0.018 + 0.006 * Math.sin(frame / 48));
   const dx = drift * width * 0.004 * noise2D(`${seed}-dx`, t, 0);
   const dy = drift * width * 0.003 * noise2D(`${seed}-dy`, 0, t);
   const roll = drift * 0.12 * noise2D(`${seed}-roll`, t * 0.7, 2);
   const camera = drift > 0 ? `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${roll}deg)` : undefined;
-  const plate = (
-    <AbsoluteFill style={{ transform: camera, filter: bloom > 0 ? `url(#${bloomId})` : undefined }}>
-      {children}
-    </AbsoluteFill>
-  );
+  const plate = <AbsoluteFill style={{ transform: camera, filter: filters || undefined }}>{children}</AbsoluteFill>;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#000" }}>
       {bloom > 0 ? (
         <BloomFilter id={bloomId} strength={bloom * 1.6} threshold={bloomThreshold} radius={width * 0.018} />
       ) : null}
+      {halation && halation.strength > 0 ? (
+        <HalationFilter id={halationId} controls={halation} shortEdge={Math.min(width, height)} />
+      ) : null}
+      {transfer ? <GradeFilter id={gradeId} transfer={transfer} /> : null}
       {plate}
       {aberration > 0 ? (
         <>
@@ -148,6 +205,7 @@ export const FilmFinish: React.FC<FilmFinishProps> = ({ children, preset, ...exp
         />
       ) : null}
       {grain > 0 ? <FilmGrain seed={seed} opacity={grain} cadence={2} frequency={0.78} /> : null}
+      {protectedOverlay}
     </AbsoluteFill>
   );
 };
@@ -155,6 +213,8 @@ export const FilmFinish: React.FC<FilmFinishProps> = ({ children, preset, ...exp
 export const filmFinishSchema = z.object({
   /** "none" renders the settings below; a named look renders that preset as it ships (the settings are the no-preset look, and would override it). */
   preset: z.enum(["none", "clean", "filmic", "tactile"]),
+  grade: gradeSchema.optional(),
+  halation: halationSchema.optional(),
   grain: z.number().min(0).max(0.5),
   vignette: z.number().min(0).max(1),
   bloom: z.number().min(0).max(1),

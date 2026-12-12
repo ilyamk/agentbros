@@ -1,8 +1,8 @@
 # Scripts — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
-Motion renders resolve the composition’s shared assets using its input props.
+Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.
 
 Production CLIs: [JSON contract](../AGENTS.md). Search: `pnpm commands --query <word>`; flags: `pnpm <alias> --help`.
 

@@ -125,7 +125,55 @@ describe("generic commands (RU-T05–T10, RU-AU03/04)", () => {
       ],
     });
     const { track, clip: x } = currentClip(faded, { trackId: "visual", clipId: "x" });
-    expect(defaultFields("transition", faded, track, x)).toEqual({ "fade-frames": "8" });
+    expect(defaultFields("transition", faded, track, x)).toEqual({ "transition-kind": "fade", "fade-frames": "8" });
+  });
+
+  it("opens an existing presentation and preserves its exact duration, props and sound ownership", () => {
+    const transition = {
+      kind: "presentation" as const,
+      block: "match-cut",
+      duration: { num: 88, den: 10 },
+      props: { originX: 0.61, originY: 0.2, maxBlur: 12 },
+    };
+    const saved = editState(3, {
+      tracks: [{ id: "visual", kind: "visual", clips: [clip("x", 0, 30, { transition })] }],
+    });
+    const ref = { trackId: "visual", clipId: "x" };
+    const { track, clip: x } = currentClip(saved, ref);
+    const fields = defaultFields("transition", saved, track, x);
+    expect(fields["transition-kind"]).toBe("match-cut");
+    expect(structuredCommand("transition", saved, ref, fields).transition).toEqual(transition);
+    expect(
+      structuredCommand("transition", saved, ref, { ...fields, "transition-match-cut-toX": "0.45" }).transition,
+    ).toEqual({
+      ...transition,
+      source: "editor",
+      props: { ...transition.props, toX: 0.45 },
+    });
+  });
+
+  it("validates new transition parameters and uses the project's timebase for authored lengths", () => {
+    const slow = { ...state, timebase: { num: 24_000, den: 1001 } };
+    const fields = { "transition-kind": "slice-panels", "transition-slice-panels-duration": "15" };
+    expect(
+      structuredCommand("transition", slow, proof, { ...fields, "transition-slice-panels-count": "4" }).transition,
+    ).toEqual({
+      kind: "presentation",
+      block: "slice-panels",
+      duration: { num: 12_000, den: 1001 },
+      props: { count: 4 },
+      source: "editor",
+    });
+    expect(
+      refusal(() =>
+        structuredCommand("transition", slow, proof, { ...fields, "transition-slice-panels-count": "4.5" }),
+      ),
+    ).toBe("error.transitionFields");
+    expect(
+      refusal(() =>
+        structuredCommand("transition", slow, proof, { ...fields, "transition-slice-panels-duration": "1" }),
+      ),
+    ).toBe("error.transitionDuration");
   });
 
   it("captions change text only and keep every timing (RU-T09)", () => {

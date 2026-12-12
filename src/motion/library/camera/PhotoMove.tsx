@@ -65,26 +65,40 @@ export const photoMoveDefaults: PhotoMoveProps = {
 
 const resolve = (src: string) => (/^(https?:|data:|\/)/.test(src) ? src : staticFile(src));
 
-/** A drawn 4:3 stand-in photo (a person on a hillside at dusk), so the preview needs no media. */
+/** A coastal print with a fixed point of interest at the end of the default crop. */
 const StandIn: React.FC = () => (
   <svg viewBox="0 0 400 300" preserveAspectRatio="none" style={{ width: "100%", height: "100%", display: "block" }}>
     <defs>
-      <linearGradient id="pm-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#2b3a67" />
-        <stop offset="0.6" stopColor="#e07a5f" />
-        <stop offset="1" stopColor="#f2cc8f" />
+      <linearGradient id="evening-sky" x2="0" y2="1">
+        <stop stopColor="#486375" />
+        <stop offset=".62" stopColor="#e7c7a0" />
+        <stop offset="1" stopColor="#bc877c" />
       </linearGradient>
     </defs>
-    <rect width="400" height="300" fill="url(#pm-sky)" />
-    <circle cx="96" cy="150" r="34" fill="#f8e1b0" opacity="0.9" />
-    <path d="M0 210 Q90 160 190 200 T400 180 V300 H0Z" fill="#3d405b" />
-    <path d="M0 250 Q120 215 240 245 T400 235 V300 H0Z" fill="#283044" />
-    <rect x="232" y="128" width="72" height="140" rx="30" fill="#81b29a" />
-    <circle cx="268" cy="104" r="22" fill="#f4d6c3" />
-    <path d="M246 98 Q268 70 290 98 Q284 84 268 84 Q252 84 246 98Z" fill="#3a2a22" />
-    <circle cx="261" cy="104" r="2.2" fill="#2a1d18" />
-    <circle cx="275" cy="104" r="2.2" fill="#2a1d18" />
-    <path d="M262 114 Q268 118 274 114" stroke="#9b4a3c" strokeWidth="2" fill="none" />
+    <rect width="400" height="300" fill="url(#evening-sky)" />
+    <circle cx="292" cy="103" r="35" fill="#ff774d" />
+    <path fill="#8c8881" d="M0 174L115 130L175 157L224 142L281 178L391 131L410 163V205H0Z" />
+    <path fill="#43565a" d="M0 178L132 149L201 188L325 168L373 147L410 169V193H0Z" />
+    <path fill="#7d9691" d="M0 190H400V300H0Z" />
+    {Array.from({ length: 34 }, (_, i) => (
+      <path
+        key={i}
+        stroke={i % 3 ? "#dbbd95" : "#eb8860"}
+        strokeWidth=".8"
+        d={`M${282 + 7 * Math.sin(i * 5)} ${193 + i * 2}h${7 + 19 * Math.abs(Math.cos(i * 17))}`}
+      />
+    ))}
+    <path fill="#152e38" d="M0 298L124 251L185 199L206 169L258 152L309 158L349 192L408 212V300Z" />
+    <path fill="#fae9c7" d="M247 88H266L271 155L243 159Z" />
+    <path fill="#8a543d" d="M260 88H266L271 155L263 156Z" />
+    <path fill="#be4429" d="M245 106H267L268 119H245Z" />
+    <path fill="#102832" d="M242 84H272V90H242ZM244 74L257 65L270 74ZM248 74H266V84H248ZM255 65V58H257V65Z" />
+    <path fill="#ffdd8c" d="M250 76H258V83H250Z" />
+    <path fill="#ca996a" d="M185 199L206 169L258 152L226 169L232 171Z" />
+    <path fill="#0e242e" d="M0 237L72 201L132 224L166 213L196 230L269 199L400 240V300H0Z" />
+    <g stroke="#18323c" fill="none" strokeWidth=".9">
+      <path d="M210 106q4-1 6 2q3-4 6-4M227 92q3-2 5 1q2-4 5-4M204 89q2 0 4 2q1-2 4-3" />
+    </g>
   </svg>
 );
 

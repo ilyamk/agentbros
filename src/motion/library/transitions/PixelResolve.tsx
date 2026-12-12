@@ -118,8 +118,10 @@ type PixelResolveOptions = {
 const Pixelate: React.FC<{ block: number; children: React.ReactNode }> = ({ block, children }) => {
   const id = `px${useId().replaceAll(":", "")}`;
   const { width, height } = useVideoConfig();
-  if (block <= 1) return <AbsoluteFill>{children}</AbsoluteFill>;
-  // Sample one pixel in the middle of every block, then grow each sample into its block.
+  // A subpixel sample can disappear completely when Chromium rasterises a reduced proxy.
+  const sample = Math.max(1, Math.ceil(1 / (globalThis.devicePixelRatio || 1)));
+  if (block <= Math.max(8, 2 * sample)) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const origin = Math.floor((block - sample) / 2);
   return (
     <AbsoluteFill>
       <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden>
@@ -134,7 +136,7 @@ const Pixelate: React.FC<{ block: number; children: React.ReactNode }> = ({ bloc
             height={height}
             colorInterpolationFilters="sRGB"
           >
-            <feFlood x={Math.floor(block / 2)} y={Math.floor(block / 2)} width={1} height={1} floodColor="#000" />
+            <feFlood x={origin} y={origin} width={sample} height={sample} floodColor="#000" />
             <feComposite x={0} y={0} width={block} height={block} />
             <feTile result="dots" />
             <feComposite in="SourceGraphic" in2="dots" operator="in" />

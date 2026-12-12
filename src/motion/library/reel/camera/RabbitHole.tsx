@@ -5,6 +5,7 @@ import { zoomBlur } from "../../../fx-camera";
 import { curves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { ReelPreviewPlate } from "../preview-plate";
 import { coverScale, rollPivot } from "./camera-cover";
 
 /**
@@ -182,22 +183,38 @@ export const RabbitHoleTunnel: React.FC<RabbitHoleTunnelProps> = (p) => {
 };
 
 /** Preview: the fall and its tunnel together (in the preview the tunnel is drawn over the demo, no matte). */
-export const CamRabbitHolePreview: React.FC<CamRabbitHoleProps> = (p) => (
-  <CameraPreview
-    state={(f) => camRabbitHoleAt(f - 10, p)}
-    face={{ x: p.originX, y: p.originY, w: 0.3 }}
-    front={
-      <Sequence from={10} layout="none">
-        <RabbitHoleTunnel
-          {...rabbitHoleTunnelDefaults}
-          ground="transparent"
-          anchorX={p.originX * 1080}
-          anchorY={p.originY * 1920}
-          fallFrames={p.fallFrames}
-        />
-      </Sequence>
-    }
-  />
-);
+export const CamRabbitHolePreview: React.FC<CamRabbitHoleProps> = (p) => {
+  const { width, height } = useVideoConfig();
+  return (
+    <CameraPreview
+      state={(f) => camRabbitHoleAt(f - 10, p)}
+      plate={<ReelPreviewPlate face={{ x: p.originX, y: p.originY, w: 0.34 }} />}
+      front={
+        <Sequence from={10} layout="none">
+          <RabbitHoleTunnel
+            {...rabbitHoleTunnelDefaults}
+            ground="transparent"
+            anchorX={p.originX * 1080}
+            anchorY={(p.originY * 1080 * height) / width}
+            fallFrames={p.fallFrames}
+          />
+        </Sequence>
+      }
+    />
+  );
+};
 
 export const RabbitHoleTunnelPreview: React.FC<RabbitHoleTunnelProps> = (p) => <RabbitHoleTunnel {...p} />;
+
+export const RabbitHoleTunnelOnPlate: React.FC<RabbitHoleTunnelProps> = (p) => {
+  const { width, height } = useVideoConfig();
+  const originX = p.anchorX / 1080;
+  const originY = p.anchorY / 1920;
+  return (
+    <CameraPreview
+      state={(f) => camRabbitHoleAt(f, { ...camRabbitHoleDefaults, fallFrames: p.fallFrames, originX, originY })}
+      plate={<ReelPreviewPlate mode="apparatus" face={{ x: originX, y: originY, w: 0.41 }} />}
+      front={<RabbitHoleTunnel {...p} ground="transparent" anchorY={(originY * 1080 * height) / width} />}
+    />
+  );
+};

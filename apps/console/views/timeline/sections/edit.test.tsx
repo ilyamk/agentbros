@@ -187,6 +187,7 @@ describe("generic edits (RU-T04–T14, G5, G6)", () => {
     type("rate-den", "2");
     expect(await prepared()).toMatchObject({ type: "rate", rate: { num: 1, den: 2 } });
     await selectOperation("transition");
+    chooseOption($("transition-kind"), "fade");
     type("fade-frames", "6");
     expect(await prepared()).toMatchObject({ transition: { kind: "fade", duration: { num: 6, den: 1 } } });
     await selectOperation("captions");
@@ -204,6 +205,34 @@ describe("generic edits (RU-T04–T14, G5, G6)", () => {
     await selectOperation("transfer");
     expect($("fields").textContent).toBe("Transfer supports visual tracks only.");
     expect(api.calls.filter((c) => c.route === "dry-run")).toHaveLength(5);
+  });
+
+  it("prepares a presentation with picture controls, applies on the pinned revision and can undo it", async () => {
+    const { api } = await open();
+    act(() => fireEvent.click(clipButton("proof")));
+    await selectOperation("transition");
+    chooseOption($("transition-kind"), "noise-matte-wipe");
+    chooseOption($("transition-noise-matte-wipe-origin"), "centre");
+    type("transition-noise-matte-wipe-duration", "15");
+    await act(async () => fireEvent.click($("prepare")));
+    const command = {
+      type: "transition",
+      trackId: "visual",
+      clipId: "proof",
+      transition: {
+        kind: "presentation",
+        block: "noise-matte-wipe",
+        duration: { num: 15, den: 1 },
+        props: { origin: "centre" },
+        source: "editor",
+      },
+    };
+    expect(api.calls.at(-1)).toMatchObject({ route: "dry-run", body: { expectedRevision: 3, command } });
+    expect(api.calls.some((call) => call.route === "mutate")).toBe(false);
+    await act(async () => fireEvent.click($("apply")));
+    expect(api.calls.some((call) => call.route === "mutate" && call.body.action === "edit")).toBe(true);
+    await act(async () => fireEvent.click($("undo")));
+    expect(api.calls.some((call) => call.route === "mutate" && call.body.action === "undo")).toBe(true);
   });
 
   it("the advanced command validates raw JSON; an edited command is re-validated before Apply (RU-T11, G5)", async () => {

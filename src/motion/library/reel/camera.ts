@@ -9,6 +9,7 @@ import {
 } from "./camera/DutchTilt";
 import {
   CamHeadlineBoxPreview,
+  HeadlineBoxTitleOnPlate,
   HeadlineBoxTitlePreview,
   camHeadlineBoxAt,
   camHeadlineBoxCues,
@@ -23,6 +24,7 @@ import {
 } from "./camera/HeadlineBox";
 import {
   CamLockedOnPreview,
+  LockedOnBracketsOnPlate,
   LockedOnBracketsPreview,
   camLockedOnAt,
   camLockedOnCues,
@@ -37,6 +39,7 @@ import {
 } from "./camera/LockedOn";
 import {
   CamRabbitHolePreview,
+  RabbitHoleTunnelOnPlate,
   RabbitHoleTunnelPreview,
   camRabbitHoleAt,
   camRabbitHoleCues,
@@ -77,6 +80,7 @@ export const items: LibraryItem[] = [
       "The camera eases onto the speaker's face (1.15–1.3, zoom origin on the face so it grows in place) and lands without a jump (16 frames, soft start, long brake), the moment `cam-locked-on-brackets` closes four thin corner brackets around it. For introducing oneself, a reveal or the stressed claim; place both on the same word.",
     tags: ["lock on", "target", "viewfinder", "brackets", "push in", "face", "introduction", "reel", "footage"],
     component: CamLockedOnPreview,
+    previewLead: 8,
     schema: camLockedOnSchema,
     defaultProps: camLockedOnDefaults,
     durationInFrames: camLockedOnFrames(camLockedOnDefaults) + 16,
@@ -111,6 +115,7 @@ export const items: LibraryItem[] = [
       "Four thin accent corner brackets close in around the face from wide and pinch once as they lock, with a click; only the corners are drawn, outside the face's oval, so eyes and mouth stay clear. The front half of `cam-locked-on`; set faceWidth to the speaker's face and zoom to the camera's scale.",
     tags: ["brackets", "corners", "viewfinder", "lock on", "target", "face", "reel", "footage"],
     component: LockedOnBracketsPreview,
+    previewComponent: LockedOnBracketsOnPlate,
     schema: lockedOnBracketsSchema,
     defaultProps: lockedOnBracketsDefaults,
     durationInFrames: lockedOnBracketsFrames(lockedOnBracketsDefaults),
@@ -145,6 +150,7 @@ export const items: LibraryItem[] = [
       "The camera pushes toward the speaker's shoulder on the card's side (zoom origin on that shoulder), so the face slides to the other side and leaves room for a card over the shoulder. Anchor it on shoulder-right with side right (or left with left) and put a type-lower-third or stamp on the same shoulder; for an example, a list item or a number.",
     tags: ["shoulder", "push in", "offset", "reframe", "card", "room", "example", "reel", "footage"],
     component: CamShoulderZoomPreview,
+    previewLead: 8,
     schema: camShoulderZoomSchema,
     defaultProps: camShoulderZoomDefaults,
     durationInFrames: camShoulderZoomFrames(camShoulderZoomDefaults) + 16,
@@ -176,6 +182,7 @@ export const items: LibraryItem[] = [
       "The whole picture shrinks through several sizes and brakes into a rounded card in the lower part of the frame on a flat ground colour, keeping the frame's shape (scaled, never squashed), with a gentle zoom on the face inside; the band above it holds `cam-headline-box-title`. For a hook or the one rule of a reel.",
     tags: ["headline", "card", "inset", "frame in frame", "title", "rule", "hook", "reel", "footage"],
     component: CamHeadlineBoxPreview,
+    previewLead: 6,
     schema: camHeadlineBoxSchema,
     defaultProps: camHeadlineBoxDefaults,
     durationInFrames: camHeadlineBoxFrames(camHeadlineBoxDefaults) + 12,
@@ -207,6 +214,7 @@ export const items: LibraryItem[] = [
       'A fitted condensed headline ("THE ONE RULE") rises line by line from its baseline mask into the band above the card of `cam-headline-box`, and an accent bar draws under it. Dark ink on the default light ground; on footage alone set ink light and shadow.',
     tags: ["headline", "title", "rule", "hook", "band", "card", "reel", "footage"],
     component: HeadlineBoxTitlePreview,
+    previewComponent: HeadlineBoxTitleOnPlate,
     schema: headlineBoxTitleSchema,
     defaultProps: headlineBoxTitleDefaults,
     durationInFrames: headlineBoxTitleFrames(headlineBoxTitleDefaults),
@@ -238,6 +246,7 @@ export const items: LibraryItem[] = [
       "The camera accelerates toward the face, rolls a few degrees (always zoomed enough to hide the edges) and darkens and blurs into the cut, a fall into the story; `cam-rabbit-hole-tunnel` adds frame outlines receding behind the speaker. For a transition into a story or a reveal, at intensity 4–5; end it on a cut.",
     tags: ["rabbit hole", "fall", "tunnel", "zoom through", "transition", "story", "reveal", "reel", "footage"],
     component: CamRabbitHolePreview,
+    previewLead: 10,
     schema: camRabbitHoleSchema,
     defaultProps: camRabbitHoleDefaults,
     durationInFrames: camRabbitHoleFrames(camRabbitHoleDefaults) + 16,
@@ -270,6 +279,7 @@ export const items: LibraryItem[] = [
       "Frame-shaped outlines recede toward the face behind the speaker, faster and faster, under a closing vignette, while the speaker stays bright in front. The behind half of `cam-rabbit-hole`; same span, same fallFrames.",
     tags: ["tunnel", "frames", "recede", "vignette", "rabbit hole", "behind", "transition", "reel", "footage"],
     component: RabbitHoleTunnelPreview,
+    previewComponent: RabbitHoleTunnelOnPlate,
     schema: rabbitHoleTunnelSchema,
     defaultProps: rabbitHoleTunnelDefaults,
     durationInFrames: rabbitHoleTunnelFrames(rabbitHoleTunnelDefaults) + 12,
@@ -301,6 +311,7 @@ export const items: LibraryItem[] = [
       "The frame snaps to a 4–8° roll on the beat, holds the unease and eases level again, zoomed on every frame just enough that no edge shows. For a contrast, a negation or an uneasy aside; one per few seconds at intensity 4–5.",
     tags: ["dutch", "tilt", "roll", "canted", "unease", "contrast", "negation", "reel", "footage"],
     component: CamDutchTiltPreview,
+    previewLead: 8,
     schema: camDutchTiltSchema,
     defaultProps: camDutchTiltDefaults,
     durationInFrames: camDutchTiltFrames(camDutchTiltDefaults) + 16,

@@ -19,6 +19,7 @@ import { assertOverlayBlocks } from "./timeline-ir/overlays";
 import { CATALOGUE_PATH, type Catalogue } from "./library/catalogue";
 import { inspectChartQuantitySources, chartQuantityHash } from "./chart-quantity-sources";
 import { readWorkflowEvidence } from "./workflows/local-evidence";
+import { verifyRecipeEvidence } from "./templates/recipe-evidence";
 import { compileTimelineIR } from "./timeline-ir/compiler";
 import { numeric } from "./timeline-ir/rational";
 import { renderBoundary, freezeRenderData } from "./timeline-ir/render";
@@ -189,6 +190,7 @@ export function planProjectRender(
       code: "VALIDATION",
       message: "Project needs at least one scene and output format.",
     });
+  verifyRecipeEvidence(project, projectDir, rootDir, validatePublicAsset, inspection);
   const formats = format ? [format] : [...new Set(project.formats)];
   if (formats.some((f) => !Object.hasOwn(PROJECT_COMPOSITION_IDS, f)))
     throw new CliErrorObject({

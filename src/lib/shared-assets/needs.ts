@@ -8,8 +8,8 @@ const HDRI = ["hdri:studio", "hdri:softbox", "hdri:warm", "hdri:loft"];
 export const LIBRARY_NEEDS: Record<string, readonly string[]> = {
   "studio-product-stage": ["3d:phone", "3d:laptop", ...HDRI],
   "scene-product-reveal": ["3d:phone", ...HDRI],
+  "render-plate": ["plates:hero-turntable"],
   "blender-plate": ["plates:hero-turntable"],
-  "paper-collage-assemble": ["collage:phone-cutout"],
 };
 
 /** Compositions outside the library, by exact id. */
@@ -44,7 +44,6 @@ const COMPONENT_NEEDS: Record<string, string> = {
   StudioProductStage: "studio-product-stage",
   SceneProductReveal: "scene-product-reveal",
   BlenderPlate: "blender-plate",
-  PaperCollage: "paper-collage-assemble",
 };
 
 /** Needs of free-form project code or JSON: library component names and manifest targets it mentions. */

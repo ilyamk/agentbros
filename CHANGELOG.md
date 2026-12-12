@@ -2,6 +2,10 @@
 
 ## 0.5.0
 
+### Motion library
+
+- Add 18 motion library blocks, editable timeline transitions and seven recipe pairs, with a local gallery and verified previews for all 534 formats.
+
 ### Providers and pricing
 
 - Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
@@ -12,7 +16,7 @@
 
 ### Bug fixes
 
-- Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted
+- Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
 
 ### Security fixes
 
@@ -20,6 +24,7 @@
 
 ### Contributors
 
+- Motion library: [@ilyamk](https://github.com/ilyamk)
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
