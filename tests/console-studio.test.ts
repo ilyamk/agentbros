@@ -133,7 +133,9 @@ test("C13: full catalogue includes old renders beyond the preview limit", async 
   const { paths, file, view } = studio(t);
   file("vertical.mp4", "final", paths.outDir);
   for (let i = 0; i < 205; i++) file("scenes/" + i + ".mp4", "scene" + i, paths.outDir);
-  assert.equal(view().media.latestRender?.path, "vertical.mp4");
+  const preview = view();
+  assert.equal(preview.media.latestRender?.path, "vertical.mp4");
+  assert.equal(preview.gallery?.truncated, true);
   assert.equal(studioPage(paths.rootDir, "materials", { limit: 50 }, paths.id).total, 206);
 });
 

@@ -235,6 +235,7 @@ export const zhHans: Dictionary = {
     spend: "花费",
     spent: "{spent} / {ceiling}",
     spentNoCeiling: "{spent}，无上限",
+    confirmedCommitted: "已确认 {spent} · 已占用 {committed} / {ceiling}（含预留 {reserved}）",
     spentReserved: "已花费 {spent} · 预留 {reserved} / {ceiling}",
     spentReservedNoCeiling: "已花费 {spent} · 预留 {reserved}，无上限",
   },
@@ -422,7 +423,8 @@ export const zhHans: Dictionary = {
   money: {
     title: "花费",
     spent: "已花费",
-    spentContext: "已完成任务的实际花费",
+    settledJobs: "已结算任务",
+    spentContext: "任务收据扣除退款，加上单独收费",
     reserved: "已预留",
     reservedContext: "为未完成任务保留",
     ceiling: "上限",

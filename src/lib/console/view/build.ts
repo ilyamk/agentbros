@@ -234,7 +234,12 @@ export function buildProjectView(
     : guard("assets", advisories, () => readAssets(paths), { value: [], advisories: [] });
   advisories.push(...assets.advisories);
   const qa = guard("qa", advisories, () => readQa(paths), { value: { findings: [] }, advisories: [] });
-  const media = guard("media", advisories, () => readMedia(paths), {});
+  const { media, truncated: rendersTruncated } = guard<ReturnType<typeof readMedia>>(
+    "media",
+    advisories,
+    () => readMedia(paths),
+    { media: {}, truncated: false },
+  );
   const storeJobs = options.summary ? [] : guard("generations", advisories, () => readStoreJobs(paths), []);
   let generations = options.summary
     ? money.totalJobs
@@ -249,6 +254,7 @@ export function buildProjectView(
         () => readGallery(paths, storeJobs, media, advisories, generations?.jobs),
         undefined,
       );
+  if (gallery && rendersTruncated) gallery.truncated = true;
   // A `project:new` template used only for generations: its render is not the current step (2026-11-20).
   if (
     generations &&

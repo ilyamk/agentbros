@@ -78,7 +78,7 @@ export function useHeaderFacts(view: ProjectView) {
     step: progress.currentStep,
     progress,
     waiting: (view.waitingTotal ?? view.waiting.length) + Number(!!view.manualReview),
-    spent: formatUsd(paid, locale),
+    spent: formatUsd(view.money.spentUsd, locale),
     ceiling: ceiling !== undefined ? formatUsd(ceiling, locale) : undefined,
     ratio:
       ceiling === undefined
@@ -89,15 +89,8 @@ export function useHeaderFacts(view: ProjectView) {
     paidRatio: ceiling ? Math.min(1, paid / ceiling) : 0,
     // Money held for unfinished jobs is shown beside spend, never a bare $0 (2026-11-20).
     reservedLine:
-      view.money.reservedUsd && view.money.reservedUsd > 0
-        ? spendText(
-            { d, f, locale },
-            {
-              spentUsd: paid,
-              reservedUsd: view.money.reservedUsd,
-              ...(ceiling !== undefined ? { ceilingUsd: ceiling } : {}),
-            },
-          )
+      view.money.reservedUsd > 0 || paid !== view.money.spentUsd
+        ? spendText({ d, f, locale }, { ...view.money, ...(ceiling !== undefined ? { ceilingUsd: ceiling } : {}) })
         : undefined,
     liveText:
       live === "working" && active

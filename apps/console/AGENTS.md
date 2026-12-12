@@ -42,7 +42,7 @@ The browser half of the studio console ([guide](../../docs/console.md), [RFC 000
 
 - 2026-11-18: `shell/hooks-banner.tsx` shows a banner at the top of every page while either harness's hooks are `missing` or `stale` (live clients only, not in snapshot mode). Its dialog shows why hooks matter, the status, Check again, Install or Update (the click is the user's yes, after the plan and command) and Close. Its close button hides it for good in this browser (`agentbros.console.hooksBannerDismissed` in localStorage). The banner, its dialog and Settings read one status through `shell/hooks-state.ts`; call `refreshHooks` after an install.
 
-- 2026-12-12: the studio shell uses its own graphite themes. See `shell/catalogue.tsx` for paged attention, media and jobs.
+- 2026-12-12: graphite themes. Show confirmed spend alongside store commitments. See `shell/catalogue.tsx` for paged attention, media and jobs.
 - 2026-11-20: the step rail is `components/step-rail/` ([guide](../../docs/console-steps.md)); fixture `view-step-rail` shows every status. Its `rail-*` keyframes in `styles.css` are the one exception to the transition-only motion rule, always behind `motion-safe:`.
 - 2026-11-20: `panels/generic/generations.tsx` ([guide](../../docs/console.md#generations)) plays `output`, never `outputPath`; prompts open `prompt-block.tsx`; `templateOnly` hides `StudioHeaderButton`; spend uses `spendText`, History `collapseRepeatedRuns`. Media tab: `views/media/` ([guide](../../docs/console.md#media)), `view.gallery` albums; verdicts need a contract change.
 - 2026-11-20: the large view sends `frame-note` ([guide](../../docs/console.md#frame-notes)); `media/marks.ts` draws marks; editor keys only in `variant="full"`.

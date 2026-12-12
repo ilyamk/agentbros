@@ -35,6 +35,9 @@ describe("ProjectHeader", () => {
     const widths = [...container.querySelectorAll<HTMLElement>("[data-header-spend] [style]")].map((item) =>
       parseFloat(item.style.width),
     );
+    const text = container.querySelector("[data-header-spend]")?.textContent;
+    expect(text).toContain("$11.10");
+    expect(text).toContain("$4.50");
     expect(widths[0]).toBeCloseTo(31);
     expect(widths[1]).toBeCloseTo(14);
   });

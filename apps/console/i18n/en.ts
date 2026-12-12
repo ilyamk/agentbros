@@ -244,6 +244,7 @@ export const en = {
     spend: "Spend",
     spent: "{spent} of {ceiling}",
     spentNoCeiling: "{spent}, no ceiling",
+    confirmedCommitted: "{spent} confirmed · {committed} of {ceiling} committed ({reserved} reserved)",
     spentReserved: "{spent} spent · {reserved} reserved of {ceiling}",
     spentReservedNoCeiling: "{spent} spent · {reserved} reserved, no ceiling",
   },
@@ -431,7 +432,8 @@ export const en = {
   money: {
     title: "Money",
     spent: "Spent",
-    spentContext: "Actual spend of finished jobs",
+    settledJobs: "Settled jobs",
+    spentContext: "Job receipts less refunds, plus standalone charges",
     reserved: "Reserved",
     reservedContext: "Held for jobs not finished yet",
     ceiling: "Ceiling",

@@ -60,6 +60,10 @@ for (const harness of ["codex", "claude"] as const) {
     assert.equal(HookCursorSchema.parse(JSON.parse(saved)).project, otherProject);
     assert.ok(!saved.includes("pair="), "pairing links are not stored in the cursor");
 
+    const campaign = (alias: string) =>
+      post(JSON.stringify(result(PROJECT, link())), "Bash", { command: "pnpm " + alias + " --project " + PROJECT });
+    assert.ok(JSON.stringify(await campaign("campaign:production --action init")).includes(link()));
+    assert.ok(!JSON.stringify(await campaign("campaign:next")).includes(link()));
     const resume = await runHook(
       harness,
       "orient",
@@ -71,7 +75,12 @@ for (const harness of ["codex", "claude"] as const) {
       },
       options,
     );
-    assert.match(JSON.stringify(resume), /pnpm next --project another-film/);
+    assert.ok(JSON.stringify(resume).includes("pnpm next --project " + PROJECT));
+    const replay = await post(JSON.stringify(result(PROJECT, link())), "mcp__agentbros__avc_call", {
+      tool: "campaign_next",
+      arguments: { project: PROJECT },
+    });
+    assert.ok(JSON.stringify(replay).includes(link()));
     assert.ok(JSON.stringify(await shell(otherProject, "d")).includes(link(otherProject, "d")));
   });
 }

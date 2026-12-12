@@ -264,6 +264,7 @@ export const ru: Dictionary = {
     spend: "Расходы",
     spent: "{spent} из {ceiling}",
     spentNoCeiling: "{spent}, без потолка",
+    confirmedCommitted: "Подтверждено {spent} · занято {committed} из {ceiling} (в резерве {reserved})",
     spentReserved: "{spent} потрачено · {reserved} в резерве из {ceiling}",
     spentReservedNoCeiling: "{spent} потрачено · {reserved} в резерве, без потолка",
   },
@@ -457,7 +458,8 @@ export const ru: Dictionary = {
   money: {
     title: "Деньги",
     spent: "Потрачено",
-    spentContext: "Фактические расходы завершённых задач",
+    settledJobs: "Оплаченные задачи",
+    spentContext: "Платежи по задачам за вычетом возвратов и отдельные списания",
     reserved: "Зарезервировано",
     reservedContext: "Удержано под незавершённые задачи",
     ceiling: "Потолок",

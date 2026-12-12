@@ -127,6 +127,7 @@ export function readMoney(
     onEntry?: (entry: MoneyEntry) => void;
     summary?: boolean;
     allJobs?: boolean;
+    ledgerRows?: CostEntry[];
   } = {},
 ): MoneyRead {
   const advisories: string[] = [];
@@ -173,7 +174,7 @@ export function readMoney(
       entry.unknownPriced += 1;
     }
   }
-  for (const row of readLedgerRows(paths, advisories)) {
+  for (const row of options.ledgerRows ?? readLedgerRows(paths, advisories)) {
     if (coveredByStore(row, storeIds)) continue;
     if (!inWindow(row.ts)) continue;
     const entry = provider(row.provider ?? row.service ?? "unknown");

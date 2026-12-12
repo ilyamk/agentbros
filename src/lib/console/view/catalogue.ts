@@ -15,7 +15,7 @@ function materials(paths: ProjectPaths, advisories: string[]): MediaItem[] {
   advisories.push(...assets.advisories);
   const jobs = readStoreJobs(paths, advisories);
   const results = readGenerations(paths, assets.value, advisories, jobs, jobs.length)?.jobs ?? [];
-  const gallery = readGallery(paths, jobs, readMedia(paths, true), advisories, results, true);
+  const gallery = readGallery(paths, jobs, readMedia(paths, true).media, advisories, results, true);
   const items = new Map<string, MediaItem>();
   const raw = new Map(jobs.map((job) => [job.operationId, job]));
   for (const job of results) {

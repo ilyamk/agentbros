@@ -54,8 +54,17 @@ export function spendText(
   { d, f, locale }: Pick<I18n, "d" | "f" | "locale">,
   money: { spentUsd: number; settledUsd?: number; reservedUsd?: number; ceilingUsd?: number },
 ): string {
-  const spent = formatUsd(money.settledUsd ?? money.spentUsd, locale);
+  const spent = formatUsd(money.spentUsd, locale);
   const ceiling = money.ceilingUsd !== undefined ? formatUsd(money.ceilingUsd, locale) : undefined;
+  if (ceiling !== undefined && money.settledUsd !== undefined && money.settledUsd !== money.spentUsd) {
+    const committed = formatUsd(money.settledUsd + (money.reservedUsd ?? 0), locale);
+    return f(d.topbar.confirmedCommitted, {
+      spent,
+      committed,
+      ceiling,
+      reserved: formatUsd(money.reservedUsd ?? 0, locale),
+    });
+  }
   if (money.reservedUsd && money.reservedUsd > 0) {
     const reserved = formatUsd(money.reservedUsd, locale);
     return ceiling !== undefined
@@ -311,7 +320,15 @@ export function MoneyPanel({ view }: PanelProps) {
         overLabel={d.money.over}
         nearLabel={d.money.near}
         segments={[
-          { id: "spent", label: d.money.spent, value: money.settledUsd ?? money.spentUsd, color: "var(--chart-1)" },
+          {
+            id: "spent",
+            label:
+              money.settledUsd !== undefined && money.settledUsd !== money.spentUsd
+                ? d.money.settledJobs
+                : d.money.spent,
+            value: money.settledUsd ?? money.spentUsd,
+            color: "var(--chart-1)",
+          },
           { id: "reserved", label: d.money.reserved, value: money.reservedUsd, color: "var(--chart-3)" },
         ]}
       />

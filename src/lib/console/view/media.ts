@@ -61,7 +61,7 @@ export function renderRef(
 }
 
 /** The media section. */
-export function readMedia(paths: ProjectPaths, full = false): ProjectView["media"] {
+export function readMedia(paths: ProjectPaths, full = false): { media: ProjectView["media"]; truncated: boolean } {
   const codeMtime = newestMtime(path.join(paths.rootDir, "src", "projects", paths.id));
   const found: { relative: string; mtime: number }[] = [];
   const walk = (directory: string, prefix: string, depth: number) => {
@@ -111,8 +111,11 @@ export function readMedia(paths: ProjectPaths, full = false): ProjectView["media
     .filter((ref) => ref !== latestRender && ref !== animatic)
     .slice(0, full ? refs.length : MAX_RENDERS);
   return {
-    ...(latestRender ? { latestRender } : {}),
-    ...(animatic ? { animatic } : {}),
-    ...(renders.length ? { renders } : {}),
+    truncated: !full && found.length > renders.length + Number(!!latestRender) + Number(!!animatic),
+    media: {
+      ...(latestRender ? { latestRender } : {}),
+      ...(animatic ? { animatic } : {}),
+      ...(renders.length ? { renders } : {}),
+    },
   };
 }
