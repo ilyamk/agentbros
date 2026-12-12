@@ -4,6 +4,8 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { sha256File } from "../src/lib/shared-assets";
+import { pictureEvidence } from "../src/lib/library/verify-motion";
+import { centredReelAnchor, FORMAT_SIZE, previewDuration } from "../src/motion/library/types";
 import { isCurrentLoop } from "../src/lib/library/motion-preview";
 import { previewFrames } from "../src/lib/library/preview-frames";
 import { sentenceDefaults, sentenceFrame, sentenceCues } from "../src/motion/library/scenes/sentence-plan";
@@ -72,4 +74,22 @@ test("material direction honours audition decisions, rest intervals and quiet ta
   assert.match(dropped[0]!.reason, /line/);
   assert.equal(events.length, 1);
   assert.equal(events[0]!.startFrame, 46);
+});
+
+test("an empty mount fails verification, while a short flash may accompany a visible picture", () => {
+  const take = new Uint8Array(48 * 32 * 3);
+  assert.throws(() => pictureEvidence(take, 3, 1), /No visible subject/);
+  assert.throws(() => pictureEvidence(take, 4, 1), /Expected 4/);
+  take.fill(250, 48 * 32, 48 * 32 * 1.5);
+  assert.deepEqual(pictureEvidence(take, 3, 1), { flatFrames: 2, heroContrast: 125 });
+});
+test("the same centred reel anchor lands inside the frame in every preview format", () => {
+  for (const format of ["vertical", "landscape", "square"] as const) {
+    const { width, height } = FORMAT_SIZE[format];
+    assert.equal((centredReelAnchor(format).anchorY * width) / 1080, height / 2);
+  }
+  const op = { durationInFrames: 40, defaultProps: {}, durationForProps: () => 40 };
+  assert.equal(previewDuration({ ...op, previewLead: 6, previewTail: 6 }), 52);
+  assert.equal(previewDuration({ ...op, durationInFrames: 52, previewLead: 6, previewTail: 6 }), 52);
+  assert.equal(previewDuration(op), 40);
 });

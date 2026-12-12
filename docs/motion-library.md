@@ -17,6 +17,9 @@ Blocks live in `src/motion/library/<category>/`:
 | `three` | Real 3D: product stages, lit objects |
 | `data` | Charts and figures that draw on |
 | `scenes` | Whole shots composed from the blocks above |
+| `kinetic` | Frame-seekable GSAP moves for paths, forms and lettering |
+| `effects` | Compositing, printing, optical treatments and picture accents |
+| `captions` | Timed and fitted captions with speech-aware emphasis |
 
 Finish has three presets for `FilmFinish` (`preset="clean" | "filmic" | "tactile"`, in `src/motion/library/finish/presets.ts`): clean is grain 0.02 and a vignette of 0.08; filmic grain 0.05, vignette 0.18, a slow seeded drift and faint bloom; tactile grain 0.07, the paper texture of `texture-overlay` and vignette 0.12. Explicit props override a preset, and with neither the finish is grain 0.04 alone, as it always was.
 
@@ -96,10 +99,13 @@ pnpm motion:render --entry src/motion/lab/production-proof-reel.tsx --compositio
 ```bash
 pnpm -s library:preview --motion --id film-finish # all checked formats with local playback
 pnpm -s library:preview --motion             # all loops, posters, strips and complete overviews
+pnpm -s library:preview --verify-motion      # decode and check the existing set without rendering
 pnpm -s library:preview --id film-finish     # one item
 pnpm -s library:preview --category data      # a category plus its overview sheet
 pnpm -s library:preview                      # everything (slow: one bundle per category)
 ```
+
+Open `out/library/index.html` after a complete motion pass. The catalogue starts with stills. Select a card to play the clip, step frames, switch aspect or compare another take. Local reference videos stay on the device. The two clocks align at the poster cue and hold the first or last available frame outside their overlap. The gallery keeps an optional larger `editions/<id>-<suffix>-master.mp4` and alternate cuts alongside the previews. Use the [direction plan](motion-library-plan.md) to review the three studies.
 
 The motion pass writes local H.264 clips, native-aspect JPEG posters and JSON receipts under `out/library/motion`. Use `--refresh` with `--motion` for a forced take. Studio reads the local files on demand. Clips run at 30 fps and one third of the composition size. Where the block declares sound, the audition uses the local synth pack. Project dialogue and music are not included. A failed take keeps its previous clip and a failure receipt. Partial categories retain their previous overview. Use the full-size still path for fine print and technical review. Do not distribute a local pack without checking model and capture credits.
 

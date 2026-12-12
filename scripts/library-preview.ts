@@ -45,6 +45,12 @@ const MOMENTS = [{ label: "IN" }, { label: "ACTION" }, { label: "OUT" }] as cons
 
 const SPECS = [
   {
+    name: "verify-motion",
+    type: "boolean",
+    description:
+      "Decode local previews and check receipts, frame counts, sound streams and empty pictures without rendering",
+  },
+  {
     name: "motion",
     type: "boolean",
     description: "Render local H.264 loops, posters and sheets for all selected formats",
@@ -198,6 +204,19 @@ void runScript(async () => {
         : "No library items to render.",
     });
 
+  if (args["verify-motion"]) {
+    if (args.motion || args["overview-only"])
+      throw new CliErrorObject({ code: "INVALID_INPUT", message: "Use --verify-motion separately from rendering." });
+    const { verifyMotion } = await import("../src/lib/library/verify-motion");
+    const proof = await verifyMotion(selected, args["public-dir"]!, args.gl!);
+    if (proof.failed.length)
+      throw new CliErrorObject({
+        code: "VALIDATION",
+        message: "One or more motion previews failed verification.",
+        details: proof,
+      });
+    return { outputs: [], metadata: proof };
+  }
   const failed: Array<{ id: string; error: string }> = [];
   const ready: LibraryItem[] = [];
   for (const item of selected) {

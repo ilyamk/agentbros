@@ -216,6 +216,20 @@
       color: #171716;
       min-width: 85px;
     }
+    details {
+      margin-top: 12px;
+      color: #c3c0b9;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details p {
+      max-width: 94ch;
+    }
+    #master {
+      color: var(--red);
+    }
     #blurb {
       color: #c3c0b9;
       max-width: 90ch;
@@ -312,16 +326,22 @@
       <button id="play">Пуск</button><button id="prev" aria-label="Кадр назад">←</button
       ><button id="next" aria-label="Кадр вперёд">→</button><button id="event">Акцент</button
       ><input id="scrub" type="range" min="0" value="0" aria-label="Кадр" /><output id="clock"></output
-      ><button id="sound">Звук выкл.</button>
+      ><button id="sound">Звук выкл.</button><button id="listenB" hidden>Звук B</button>
     </div>
     <div class="actions">
       <select id="compare" aria-label="Сравнение"></select
       ><label>Сравнить с файлом<input id="local" type="file" accept="video/*" /></label
-      ><button id="sync" hidden>Совместить акценты</button><a id="download" download>Сохранить MP4</a>
+      ><button id="sync" hidden>Совместить акценты</button><a id="download" download>Сохранить MP4</a
+      ><a id="master" hidden download>Оригинал Full HD</a>
     </div>
     <mark role="status" id="notice"></mark>
     <p id="blurb"></p>
     <small id="technical"></small>
+    <details id="details">
+      <summary>Описание и параметры</summary>
+      <p id="contract"></p>
+      <p id="usage"></p>
+    </details>
   </dialog>
   <script>
     const items = __ITEMS__;
@@ -354,7 +374,7 @@
       offset = 0;
     for (const [id, label] of Object.entries(cats)) $("category").add(new Option(label, id));
     for (const [id, label] of Object.entries(ratios)) $("ratio").add(new Option(label, id));
-    $("total").textContent = items.length + " работ / " + items.reduce((n, i) => n + i.clips.length, 0) + " форматов";
+    $("total").textContent = items.length + " работ / " + items.reduce((n, i) => n + i.clips.length, 0) + " видео";
     function el(tag, value) {
       const node = document.createElement(tag);
       if (value) node.textContent = value;
@@ -387,7 +407,7 @@
           (i) =>
             (!category || i.category === category) &&
             (!ratio || i.clips.some((c) => c.format === ratio)) &&
-            [i.title, i.id, i.tags, cats[i.category], i.category].join(" ").toLowerCase().includes(q),
+            [i.title, i.id, i.tags, i.note, cats[i.category], i.category].join(" ").toLowerCase().includes(q),
         )
         .map((i) => card(i, i.clips.find((c) => c.format === ratio) || i.clips[0]));
       $("grid").replaceChildren(...cards);
@@ -448,6 +468,9 @@
       b.pause();
       $("notice").textContent = "";
       b.controls = !!c?.local;
+      b.muted = true;
+      $("listenB").hidden = !c || c.audio === false;
+      $("listenB").textContent = "Звук B";
       other = c;
       b.hidden = !c;
       offset = c ? ((c.hero ?? clip.hero) - clip.hero) / 30 : 0;
@@ -476,6 +499,8 @@
       $("sound").disabled = !c.audio;
       $("sound").textContent = c.audio ? "Звук выкл." : "Без звука";
       $("download").href = c.src;
+      $("master").hidden = !c.master;
+      if (c.master) $("master").href = c.master;
       compare.replaceChildren(new Option("Сравнить с…", ""));
       const options = [
         ...c.variants,
@@ -497,7 +522,10 @@
     function show(item, c) {
       current = item;
       $("heading").textContent = item.title;
-      $("blurb").textContent = item.description;
+      $("blurb").textContent = item.note || item.description;
+      $("details").open = false;
+      $("contract").textContent = (item.subject ? "Для монтажа нужна маска переднего плана. " : "") + item.description;
+      $("usage").textContent = item.usage || "";
       const formats = $("format");
       formats.replaceChildren(...item.clips.map((m) => new Option(ratios[m.format], m.format)));
       formats.value = c.format;
@@ -538,8 +566,16 @@
     a.ontimeupdate = () => update();
     a.onseeked = () => update(true);
     $("sound").onclick = () => {
+      b.muted = true;
+      $("listenB").textContent = "Звук B";
       a.muted = !a.muted;
       $("sound").textContent = a.muted ? "Звук выкл." : "Звук вкл.";
+    };
+    $("listenB").onclick = () => {
+      a.muted = true;
+      $("sound").textContent = clip.audio ? "Звук выкл." : "Без звука";
+      b.muted = !b.muted;
+      $("listenB").textContent = b.muted ? "Звук B" : "Звук B вкл.";
     };
     $("event").onclick = () => {
       stop();

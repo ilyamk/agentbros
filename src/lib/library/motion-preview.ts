@@ -104,7 +104,10 @@ export function loopRevision(publicDir: string, gl: string) {
       pipeline,
       ...(item.id === "surface-to-object" ? { instrument } : {}),
     };
-    const inputs = createHash("sha256").update(JSON.stringify(item.defaultProps)).digest("hex");
+    const defaults = item.previewProps
+      ? item.formats.map((format) => [format, { ...item.defaultProps, ...item.previewProps?.(format) }])
+      : item.defaultProps;
+    const inputs = createHash("sha256").update(JSON.stringify(defaults)).digest("hex");
     const revision = createHash("sha256")
       .update(JSON.stringify([renderer, source, files, inputs, samples]))
       .digest("hex");
