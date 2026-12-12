@@ -8,6 +8,7 @@ import path from "node:path";
 import { readProjectTitle } from "../../project-display";
 import {
   ProjectIdSchema,
+  EVENT_DATA_SCHEMAS,
   ProjectViewSchema,
   type Decision,
   type FormatSchema,
@@ -16,7 +17,8 @@ import {
 } from "../../../types/console";
 import { readProjectPlaybook } from "../../playbooks/project";
 import { TIMELINE_STEPS, timelineNext } from "../../pipeline/timeline-next";
-import { activeRun, agentRuns, JournalCache, runsToday, stepStarts } from "./activity";
+import { MAX_VIEW_CARDS } from "../cards";
+import { activeRun, agentRuns, JournalCache, runsToday, stepLastSeen, stepStarts } from "./activity";
 import { readJsonObject, statOf, text, toIso, projectPaths, type ProjectPaths } from "./files";
 import { filmCurrent, filmSteps, filmWaiting, readFilm, type FilmRead, type QuoteContext } from "./film";
 import { readFilmMaterial } from "./film-material";
@@ -36,6 +38,8 @@ import type { z } from "zod";
 export type BuildOptions = {
   /** The view's revision (the data source's counter); 0 by default. */
   revision?: number;
+  summary?: boolean;
+  onEntry?: (entry: import("./money").MoneyEntry) => void;
   /** Clock for durations, card expiry and "today" (tests pin it). */
   now?: number;
   /** A journal reader kept across builds (incremental); a fresh one reads the whole file. */
@@ -107,7 +111,13 @@ function timelineSteps(paths: ProjectPaths, starts: Map<string, string>) {
         : position === index
           ? next.action === "ask"
             ? "awaiting-gate"
-            : "running"
+            : next.action === "fix"
+              ? "failing"
+              : next.action === "stop"
+                ? "blocked"
+                : next.step === "render" && Object.values(next.state.renders).includes("stale")
+                  ? "stale"
+                  : "ready"
           : "pending",
     reasons: position === index ? [next.why.slice(0, 2000)] : [],
     ...(starts.get(id) ? { startedAt: new Date(starts.get(id)!).toISOString() } : {}),
@@ -139,7 +149,7 @@ export function buildProjectView(
   const events = guard("journal", advisories, () => journal.read(), []);
   const starts = stepStarts(events);
 
-  const context = readMoneyContext(paths);
+  const context = readMoneyContext(paths, { summary: options.summary, onEntry: options.onEntry });
   advisories.push(...context.advisories, ...context.autonomy.advisories);
   const autonomy = context.autonomy;
   const money = context.money;
@@ -165,13 +175,14 @@ export function buildProjectView(
         chain.chain.steps.filter((s) => s.status !== "done" && s.status !== "skipped").map((s) => s.id),
       );
       advisories.push(...(chain.next.advisories ?? []).map((line) => line.slice(0, 2000)));
-      film = guard(
-        "film material",
-        advisories,
-        () => readFilmMaterial(paths, new Map(chain.chain.steps.map((s) => [s.id, s.status])), advisories),
-        undefined,
-      );
-      if (route.route === "replica")
+      if (!options.summary)
+        film = guard(
+          "film material",
+          advisories,
+          () => readFilmMaterial(paths, new Map(chain.chain.steps.map((s) => [s.id, s.status])), advisories),
+          undefined,
+        );
+      if (!options.summary && route.route === "replica")
         replica = guard("replica material", advisories, () => readReplicaMaterial(paths, advisories), undefined);
       const found = guard("waiting", advisories, () => filmWaiting(chain, paths, quoteContext), {
         decisions: [],
@@ -184,7 +195,8 @@ export function buildProjectView(
     const read = guard("footage", advisories, () => readFootageWithState(paths), undefined);
     if (read) {
       const { next, state } = read;
-      footage = guard("footage material", advisories, () => readFootageMaterial(paths, state, advisories), undefined);
+      if (!options.summary)
+        footage = guard("footage material", advisories, () => readFootageMaterial(paths, state, advisories), undefined);
       steps = footageSteps(next, starts, now);
       current = footageCurrent(next);
       advisories.push(...(next.advisories ?? []).map((line) => line.slice(0, 2000)));
@@ -201,10 +213,11 @@ export function buildProjectView(
       steps = timeline.steps;
       current = timeline.current;
     }
-    if (route.route === "recipe")
+    if (!options.summary && route.route === "recipe")
       recipe = guard("recipe material", advisories, () => readRecipeMaterial(paths, advisories), undefined);
   } else if (route.route === "campaign") {
-    campaign = guard("campaign material", advisories, () => readCampaignMaterial(paths, advisories), undefined);
+    if (!options.summary)
+      campaign = guard("campaign material", advisories, () => readCampaignMaterial(paths, advisories), undefined);
     if (!campaign) advisories.push(`Minimal view for the campaign route: ${route.detectedBy}`.slice(0, 2000));
   } else {
     advisories.push(`Minimal view for the ${route.route} route: ${route.detectedBy}`.slice(0, 2000));
@@ -216,18 +229,32 @@ export function buildProjectView(
 
   const control = readControl(paths);
   advisories.push(...control.advisories);
-  const assets = guard("assets", advisories, () => readAssets(paths), { value: [], advisories: [] });
+  const assets = options.summary
+    ? { value: [], advisories: [] }
+    : guard("assets", advisories, () => readAssets(paths), { value: [], advisories: [] });
   advisories.push(...assets.advisories);
   const qa = guard("qa", advisories, () => readQa(paths), { value: { findings: [] }, advisories: [] });
-  const media = guard("media", advisories, () => readMedia(paths), {});
-  const storeJobs = guard("generations", advisories, () => readStoreJobs(paths), []);
-  let generations = guard(
-    "generations",
+  const { media, truncated: rendersTruncated } = guard<ReturnType<typeof readMedia>>(
+    "media",
     advisories,
-    () => readGenerations(paths, assets.value, advisories, storeJobs),
-    undefined,
+    () => readMedia(paths),
+    { media: {}, truncated: false },
   );
-  const gallery = guard("gallery", advisories, () => readGallery(paths, storeJobs, media, advisories), undefined);
+  const storeJobs = options.summary ? [] : guard("generations", advisories, () => readStoreJobs(paths), []);
+  let generations = options.summary
+    ? money.totalJobs
+      ? { jobs: [] }
+      : undefined
+    : guard("generations", advisories, () => readGenerations(paths, assets.value, advisories, storeJobs), undefined);
+  const gallery = options.summary
+    ? undefined
+    : guard(
+        "gallery",
+        advisories,
+        () => readGallery(paths, storeJobs, media, advisories, generations?.jobs),
+        undefined,
+      );
+  if (gallery && rendersTruncated) gallery.truncated = true;
   // A `project:new` template used only for generations: its render is not the current step (2026-11-20).
   if (
     generations &&
@@ -249,7 +276,56 @@ export function buildProjectView(
   }
   const runs = agentRuns(events, { now, ...(openSteps ? { openSteps } : {}) });
   const active = activeRun(runs);
-  const stepGuard = readStepGuard(paths);
+  const lastSeen = stepLastSeen(events);
+  const plans = new Map<string, string>();
+  for (const event of events) {
+    if (event.kind !== "step.planned") continue;
+    const plan = EVENT_DATA_SCHEMAS["step.planned"].safeParse(event.data);
+    if (!plan.success) continue;
+    const { step, title, after, reason } = plan.data;
+    if (steps.length >= 128 || steps.some((row) => row.id === step)) continue;
+    const parent = after ? steps.findIndex((row) => row.id === after) : -1;
+    if (after && parent === -1) continue;
+    plans.set(step, event.at);
+    steps.splice(parent === -1 ? steps.length : parent + 1, 0, {
+      id: step,
+      title,
+      origin: "agent",
+      status: "pending",
+      reasons: [reason],
+      ...(event.agent?.name ? { owner: event.agent.name } : {}),
+    });
+  }
+  const work = new Map<string, (typeof events)[number]>();
+  for (const event of events) {
+    if (!event.step || !(event.kind === "cli.start" || event.kind === "cli.end" || event.kind === "job.state"))
+      continue;
+    if (event.at < (plans.get(event.step) ?? "")) continue;
+    work.set(event.step, event);
+  }
+  for (const row of steps) {
+    row.origin ??= route.chain === "timeline" ? "template" : "chain";
+    const at = lastSeen.get(row.id);
+    if (at) row.lastActivityAt = at;
+    const event = work.get(row.id);
+    const activeRun = runs.some((r) => r.status === "running" && !r.quiet && r.step === row.id);
+    const live =
+      activeRun ||
+      (event &&
+        now - Date.parse(event.at) < 600000 &&
+        (event.kind === "cli.start" || ["running", "queued", "submitting"].includes(String(event.data?.state))));
+    if (row.origin === "agent") {
+      const started = starts.get(row.id);
+      if (started && started >= plans.get(row.id)!) row.startedAt = started;
+      if (event?.kind === "cli.end" || event?.data?.state === "published" || event?.data?.state === "failed") {
+        row.status = event.ok === false || event.data?.state === "failed" ? "failing" : "done";
+        row.closedAt = event.at;
+        if (row.startedAt) row.durationMs = Math.max(0, Date.parse(event.at) - Date.parse(row.startedAt));
+        if (event.error) row.reasons.push(event.error);
+      } else if (live) row.status = "running";
+    } else if (row.status === "ready" && live) row.status = "running";
+  }
+  const stepGuard = options.summary ? undefined : readStepGuard(paths);
 
   const view = {
     v: 1 as const,
@@ -266,15 +342,31 @@ export function buildProjectView(
     },
     control: control.value,
     autonomy: autonomy.value,
+    stepsSource: {
+      route: route.route,
+      kind: plans.size
+        ? ("mixed" as const)
+        : route.chain === "timeline"
+          ? ("template" as const)
+          : route.chain === "none"
+            ? ("none" as const)
+            : ("chain" as const),
+      detectedBy: route.detectedBy.slice(0, 512) || route.route,
+      playbook: meta.playbook,
+    },
     steps,
     ...(current ? { current } : {}),
-    waiting: sortWaiting(waiting),
+    manualReview: steps.some(
+      (row) => row.id === current?.step && row.status === "awaiting-gate" && !waiting.some((d) => d.step === row.id),
+    ),
+    waiting: sortWaiting(waiting).slice(0, 64),
+    waitingTotal: waiting.length,
     agents: { ...(active ? { active } : {}), today: runsToday(runs, now) },
     money,
     media,
     assets: assets.value,
     qa: qa.value,
-    cards: cards.value.cards,
+    cards: cards.value.cards.slice(0, MAX_VIEW_CARDS),
     advisories: [...new Set(advisories.map((line) => line.slice(0, 2000)))].slice(0, 64),
     ...(film ? { film } : {}),
     ...(replica ? { replica } : {}),

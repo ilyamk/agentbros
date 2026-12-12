@@ -28,11 +28,31 @@ describe("ProjectHeader", () => {
     expect(within(header).queryByRole("button", { name: "Stop" })).toBeNull();
   });
 
+  it("uses only store commitments for utilisation, including when ledger costs are higher", () => {
+    const { container } = renderWith(
+      <ProjectHeader view={{ ...film, money: { ...film.money, spentUsd: 11.1, settledUsd: 3.1 } }} page="budget" />,
+    );
+    const widths = [...container.querySelectorAll<HTMLElement>("[data-header-spend] [style]")].map((item) =>
+      parseFloat(item.style.width),
+    );
+    const text = container.querySelector("[data-header-spend]")?.textContent;
+    expect(text).toContain("$11.10");
+    expect(text).toContain("$4.50");
+    expect(widths[0]).toBeCloseTo(31);
+    expect(widths[1]).toBeCloseTo(14);
+  });
   it("switches pages with icons and marks the current one", () => {
     renderWith(<ProjectHeader view={film} page="history" />);
     const tabs = screen.getByRole("navigation", { name: film.project.title });
     const links = within(tabs).getAllByRole("link");
-    expect(links.map((link) => link.textContent)).toEqual(["Canvas", "Media", "History", "Timeline"]);
+    expect(links.map((link) => link.textContent)).toEqual([
+      "Overview",
+      "Media",
+      "Team",
+      "Budget",
+      "Timeline",
+      "History",
+    ]);
     for (const link of links) expect(link.querySelector("svg")).toBeTruthy();
     expect(within(tabs).getByRole("link", { name: "History" }).getAttribute("aria-current")).toBe("page");
   });

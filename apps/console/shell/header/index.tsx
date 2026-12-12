@@ -85,14 +85,14 @@ export function ProjectHeader({ view, page }: { view: ProjectView; page: Page })
       </div>
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3 px-4 py-3 lg:px-6">
         <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1.5">
-          <h1 className="truncate font-display text-xl leading-tight font-semibold">{facts.title}</h1>
+          <h1 className="truncate font-display text-2xl leading-tight font-bold lg:text-3xl">{facts.title}</h1>
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             <MetaLine facts={facts} />
-            <SpendMeter facts={facts} className="w-36" />
             <AutonomySetting view={view} />
           </span>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <SpendMeter facts={facts} className="w-fit max-w-full min-w-48" />
+        <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2">
           <ProjectTabs view={view} page={page} />
           <ProjectTools view={view} />
         </div>

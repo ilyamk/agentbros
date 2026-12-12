@@ -11,9 +11,11 @@
  *
  * A job's own result is not repeated here: the Generations album shows `generations.jobs`.
  */
+import { resolveConfined } from "../../local-server/paths";
 import { readdirSync } from "node:fs";
 import path from "node:path";
-import type { Gallery, MediaAlbum, MediaItem, MediaRef, ProjectView } from "../../../types/console";
+import { isSafeRelativePath } from "../../../types/console";
+import type { Gallery, Generation, MediaAlbum, MediaItem, MediaRef, ProjectView } from "../../../types/console";
 import { AssetRegistrySchema, type AssetRecord } from "../../../types/assets";
 import type { GenerationJob } from "../../jobs/types";
 import { hashFile, locate, mediaKind, readJsonFile, statOf, toIso, type ProjectPaths } from "./files";
@@ -79,7 +81,7 @@ function readPreparations(paths: ProjectPaths): Preparations {
 function walk(paths: ProjectPaths, relative: string, skip: Set<string>, found: string[], budget: { left: number }) {
   let entries: import("node:fs").Dirent[];
   try {
-    entries = readdirSync(path.join(paths.projectDir, relative), { withFileTypes: true });
+    entries = readdirSync(resolveConfined(paths.projectDir, relative), { withFileTypes: true });
   } catch {
     return;
   }
@@ -109,27 +111,28 @@ export function readGallery(
   jobs: readonly GenerationJob[],
   media: ProjectView["media"],
   advisories: string[],
+  generations: readonly Generation[] = [],
+  full = false,
 ): Gallery | undefined {
   const registry = readRegistry(paths, advisories);
   const byId = new Map(registry.map((asset) => [asset.id, asset]));
   const preparations = readPreparations(paths);
-  const jobIds = new Set(jobs.map((job) => job.operationId));
-  // Files the store's jobs plan or published: shown on their job card, not again here.
   const jobPaths = new Set<string>();
   const jobHashes = new Set<string>();
+  for (const { output } of generations) {
+    if (!output) continue;
+    jobPaths.add(output.path);
+    if (output.sha256) jobHashes.add(output.sha256);
+  }
   // Registered videos a job took as input: material prepared for a generation.
   const jobInputs = new Set<string>();
   for (const job of jobs) {
-    const planned = job.publication?.output ? locate(paths, job.publication.output) : undefined;
-    if (planned?.root === "project") jobPaths.add(planned.path);
-    const published = record(record(job.result)?.published);
-    for (const hash of Array.isArray(published?.hashes) ? published.hashes : [])
-      if (typeof hash === "string") jobHashes.add(hash);
     for (const id of job.publication?.referenceAssetIds ?? []) if (byId.get(id)?.kind === "video") jobInputs.add(id);
   }
   const footageNames = new Set<string>();
   const footage: string[] = [];
-  walk(paths, "footage", new Set(), footage, { left: MAX_WALK });
+  const budget = { left: full ? 100000 : MAX_WALK };
+  walk(paths, "footage", new Set(), footage, budget);
   for (const file of footage) footageNames.add(file.split("/").at(-1)!);
 
   const items = new Map<string, MediaItem>();
@@ -152,13 +155,8 @@ export function readGallery(
 
   for (const asset of registry) {
     const generationJobId = asset.provenance.generationJobId;
-    if (generationJobId && jobIds.has(generationJobId)) {
-      jobHashes.add(asset.hash);
-      continue;
-    }
-    if (jobHashes.has(asset.hash)) continue;
     const where = locate(paths, asset.files.original);
-    if (!where || where.root !== "project") continue;
+    if (!where || where.root !== "project" || (!full && jobPaths.has(where.path))) continue;
     const kind = mediaKind(where.path);
     if (!kind || kind === "document") continue;
     const prepared = preparations.prepared.get(asset.id);
@@ -168,6 +166,15 @@ export function readGallery(
       asset.hash,
     );
     if (!ref) continue;
+    // A stale registry hash must not hide an intact source or link different bytes to a job.
+    if (
+      (generationJobId || jobHashes.has(asset.hash)) &&
+      hashFile(path.join(paths.projectDir, ref.path)) !== asset.hash
+    ) {
+      advisories.push("gallery: a generation asset no longer matches its registered hash.");
+      continue;
+    }
+    if (!full && jobHashes.has(asset.hash)) continue;
     const tool = asset.provenance.tool;
     const isSource = preparations.sources.has(asset.id) || footageNames.has(asset.provenance.originalFilename ?? "");
     const album: MediaAlbum =
@@ -190,11 +197,12 @@ export function readGallery(
       ...(tool && tool !== "unknown" ? { tool: tool.slice(0, 64) } : {}),
       ...(iso(asset.createdAt) ? { createdAt: iso(asset.createdAt) } : {}),
       ...(parent && parent.path !== ref.path ? { parent } : {}),
-      ...(generationJobId ? { generation: generationJobId.slice(0, 128) } : {}),
+      ...(generationJobId ? { generation: generationJobId.slice(0, 200) } : {}),
       ...(prepared ? { preparation: prepared.preparation } : {}),
     });
   }
 
+  const registeredPaths = new Set([...items.values()].map((i) => i.media.path));
   const knownSizes = new Set(registry.map((asset) => asset.files.bytes));
   for (const job of jobs)
     for (const output of [job.publication?.output])
@@ -205,26 +213,32 @@ export function readGallery(
       }
   // Files no registry entry lists: an alias when the bytes match, else shown as not registered.
   const loose: string[] = [...footage];
-  walk(paths, "assets", new Set(["assets/imported"]), loose, { left: MAX_WALK });
+  for (const folder of ["source", "incoming", "refs", "music", "voiceover", "assets"])
+    walk(paths, folder, new Set(), loose, budget);
+  if (budget.left < 0) advisories.push("gallery: file scan limit reached.");
   for (const relative of loose) {
-    if (jobPaths.has(relative)) continue;
+    if (!isSafeRelativePath(relative) || registeredPaths.has(relative) || jobPaths.has(relative)) continue;
     const file = path.join(paths.projectDir, relative);
     const info = statOf(file);
     if (!info?.isFile()) continue;
     // Only a file the size of a registered asset or a job's published file can be one of them; a large recording
     // the registry does not know is listed without reading its bytes.
     const hash = info.size <= MAX_HASH_BYTES && knownSizes.has(info.size) ? hashFile(file) : undefined;
-    if (hash && jobHashes.has(hash)) continue;
+    if (!full && hash && jobHashes.has(hash)) continue;
     const known = hash ? items.get(hash) : undefined;
     if (known) {
-      if (known.registered && (known.aliases?.length ?? 0) < 8) known.aliases = [...(known.aliases ?? []), relative];
+      if (/^(source|incoming|footage|refs)\//.test(relative)) known.album = "sources";
+      if (known.media.path !== relative) {
+        if ((known.aliases?.length ?? 0) < 8) known.aliases = [...(known.aliases ?? []), relative];
+        else if (full) advisories.push("gallery: alias limit reached.");
+      }
       continue;
     }
     const ref = refOf(relative, relative.split("/").at(-1)!, hash);
     if (!ref) continue;
     items.set(hash ?? `file:${relative}`, {
       id: `file:${relative}`.slice(0, 1100),
-      album: relative.startsWith("footage/") ? "sources" : "unregistered",
+      album: /^(source|incoming|footage|refs)\//.test(relative) ? "sources" : "unregistered",
       media: ref,
       registered: false,
       createdAt: toIso(info.mtimeMs),
@@ -252,7 +266,7 @@ export function readGallery(
       a.id.localeCompare(b.id),
   );
   return {
-    items: sorted.slice(0, MAX_ITEMS),
-    ...(sorted.length > MAX_ITEMS ? { truncated: true } : {}),
+    items: full ? sorted : sorted.slice(0, MAX_ITEMS),
+    ...(budget.left < 0 || (!full && sorted.length > MAX_ITEMS) ? { truncated: true } : {}),
   };
 }

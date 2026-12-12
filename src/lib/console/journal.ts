@@ -441,7 +441,12 @@ export function beginCliRun(
       (project ? projectTarget(rootDir, project) : undefined) ??
       (GLOBAL_ALIASES.includes(alias) ? globalTarget(rootDir) : undefined);
     if (!target) return undefined;
-    const step = project && target.requireDir ? leasedStep(target.base, now) : undefined;
+    const proposed = env["AGENTBROS_STEP"];
+    const step =
+      project && target.requireDir
+        ? (leasedStep(target.base, now) ??
+          (proposed && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(proposed) ? proposed : undefined))
+        : undefined;
     const agent = harnessOf(env);
     const who = attributionFor(env, argv, rootDir);
     current = {
@@ -647,7 +652,7 @@ export function recordJobState(
         ...(PROJECT_ID.test(projectId) ? { project: projectId } : {}),
         ...(cost !== undefined ? { costUsd: cost } : {}),
         data: {
-          jobId: String(job.operationId).slice(0, 128),
+          jobId: String(job.operationId).slice(0, 200),
           state: job.state,
           ...(job.provider ? { provider: job.provider } : {}),
           ...(job.endpoint ? { endpoint: job.endpoint } : {}),

@@ -105,12 +105,12 @@ describe("media tab", () => {
   });
 
   it("counts each album and hides an empty Not registered album", () => {
-    expect(albumCounts(view)).toEqual({ sources: 2, preparation: 2, generations: 3, builds: 0, unregistered: 1 });
+    expect(albumCounts(view)).toEqual({ sources: 2, preparation: 1, generations: 1, builds: 0, unregistered: 1 });
     renderWith(<MediaView view={view} />);
     expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "Sources2",
-      "Preparation2",
-      "Generations3",
+      "Preparation1",
+      "Generations1",
       "Builds0",
       "Not registered1",
     ]);

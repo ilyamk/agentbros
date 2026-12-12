@@ -261,10 +261,14 @@ export type MediaRef = z.infer<typeof MediaRefSchema>;
 // 6.1 Journal event
 // ---------------------------------------------------------------------------
 
+/** A paid job's operation ID, as the job store writes it (src/lib/jobs/types.ts `OperationInputSchema`). */
+export const OperationIdSchema = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/, "an operation id");
+
 export const EVENT_KINDS = [
   "cli.start",
   "cli.end",
   "cli.progress",
+  "step.planned",
   "agent.dispatch",
   "agent.start",
   "agent.end",
@@ -293,6 +297,12 @@ export const EVENT_DATA_SCHEMAS = {
   "cli.start": z.looseObject({ cwd: z.string().optional() }),
   "cli.end": z.looseObject({}),
   "cli.progress": z.looseObject({ text: Text(512) }),
+  "step.planned": z.strictObject({
+    step: ConsoleIdSchema.max(64),
+    title: Text(160),
+    after: Text(64).optional(),
+    reason: Text(2000),
+  }),
   /** `film:brief`: which agent was sent where. */
   "agent.dispatch": z.looseObject({
     brief: RelativePathSchema,
@@ -333,7 +343,7 @@ export const EVENT_DATA_SCHEMAS = {
     text: z.string().optional(),
   }),
   "job.state": z.looseObject({
-    jobId: Text(128),
+    jobId: Text(200),
     state: JobStateSchema,
     provider: z.string().optional(),
     endpoint: z.string().optional(),
@@ -1530,11 +1540,13 @@ export const AgentRunSchema = z.strictObject({
    */
   lastNote: Text(512).optional(),
   lastNoteAt: IsoTimeSchema.optional(),
+  lastActivityAt: IsoTimeSchema.optional(),
+  quiet: z.boolean().optional(),
 });
 export type AgentRun = z.infer<typeof AgentRunSchema>;
 
 export const JobSummarySchema = z.strictObject({
-  id: Text(128),
+  id: OperationIdSchema,
   provider: Text(64),
   endpoint: Text(256).optional(),
   step: Text(64).optional(),
@@ -1559,6 +1571,7 @@ export type JobSummary = z.infer<typeof JobSummarySchema>;
 
 export const ProviderSpendSchema = z.strictObject({
   provider: Text(64),
+  estimatedUsd: UsdSchema.optional(),
   spentUsd: UsdSchema,
   reservedUsd: UsdSchema,
   jobs: Count,
@@ -1585,7 +1598,7 @@ export const AssetSummarySchema = z.strictObject({
     .optional(),
   costUsd: UsdSchema.optional(),
   /** The paid job that produced it (`provenance.generationJobId`); its money is that job's (`money.jobs`), 2026-12-10. */
-  generation: Text(128).optional(),
+  generation: Text(200).optional(),
   /** Scenes, shots or files that use it. */
   usedIn: z.array(Text(256)).max(256),
   approved: z.boolean().optional(),
@@ -1611,6 +1624,8 @@ export const FindingSchema = z.strictObject({
 export type Finding = z.infer<typeof FindingSchema>;
 
 export const StepRowSchema = z.strictObject({
+  origin: z.enum(["chain", "template", "agent"]).optional(),
+  lastActivityAt: IsoTimeSchema.optional(),
   id: Text(64),
   title: Text(160),
   status: StepStatusSchema,
@@ -1650,7 +1665,7 @@ export const CompositionInfoSchema = z.strictObject({
  * The prompt is the request's own `prompt` field; uploaded or signed provider URLs never enter the view.
  */
 export const GenerationSchema = z.strictObject({
-  id: Text(128),
+  id: OperationIdSchema,
   provider: Text(64),
   endpoint: Text(256).optional(),
   model: Text(256).optional(),
@@ -1705,6 +1720,7 @@ export type ModelPreparationView = z.infer<typeof ModelPreparationViewSchema>;
 export const GenerationsSchema = z.strictObject({
   /** Newest first. */
   jobs: z.array(GenerationSchema).max(200),
+  totalJobs: Count.optional(),
   preparation: ModelPreparationViewSchema.optional(),
   /**
    * The project's route has no material of its own (a `project:new` template with no code, render, music or voice)
@@ -1739,7 +1755,7 @@ export const MediaItemSchema = z.strictObject({
   /** The file it was made from, when the lineage says so. */
   parent: MediaRefSchema.optional(),
   /** The paid job that produced it. */
-  generation: Text(128).optional(),
+  generation: Text(200).optional(),
   /** The model preparation it belongs to. */
   preparation: Text(80).optional(),
 });
@@ -1779,6 +1795,14 @@ export const ProjectViewSchema = z
       finalReviewOnly: z.boolean().optional(),
       source: z.enum(["film:policy", "budget", "none"]),
     }),
+    stepsSource: z
+      .strictObject({
+        kind: z.enum(["chain", "template", "mixed", "none"]),
+        detectedBy: Text(512),
+        route: RouteSchema,
+        playbook: Text(64).optional(),
+      })
+      .optional(),
     steps: z.array(StepRowSchema).max(128),
     current: z
       .strictObject({
@@ -1789,11 +1813,21 @@ export const ProjectViewSchema = z
       .optional(),
     /** Derived from chain or footage state, never only from the journal (FR2). */
     waiting: z.array(DecisionSchema).max(64),
+    waitingTotal: Count.optional(),
+    manualReview: z.boolean().optional(),
     agents: z.strictObject({ active: AgentRunSchema.optional(), today: z.array(AgentRunSchema).max(500) }),
     money: z.strictObject({
       ceilingUsd: UsdSchema.optional(),
       reservedUsd: UsdSchema,
       spentUsd: UsdSchema,
+      estimatedUsd: UsdSchema.optional(),
+      settledUsd: UsdSchema.optional(),
+      availableUsd: UsdSchema.optional(),
+      maxAdmissibleUsd: UsdSchema.nullable().optional(),
+      awaitingReceiptUsd: UsdSchema.optional(),
+      inFlightUsd: UsdSchema.optional(),
+      totalJobs: Count.optional(),
+      incomplete: z.boolean().optional(),
       unknownPriced: Count,
       byProvider: z.array(ProviderSpendSchema).max(64),
       jobs: z.array(JobSummarySchema).max(1000),
@@ -1866,6 +1900,11 @@ export const ProjectSummarySchema = z.strictObject({
   stepStatus: StepStatusSchema.optional(),
   activeAgent: z.strictObject({ name: Text(128), role: Text(64).optional(), since: IsoTimeSchema }).optional(),
   waiting: Count,
+  manualReview: z.boolean().optional(),
+  settledUsd: UsdSchema.optional(),
+  estimatedUsd: UsdSchema.optional(),
+  unknownPriced: Count.optional(),
+  incomplete: z.boolean().optional(),
   control: ControlStateSchema,
   spentUsd: UsdSchema,
   /** Money held by unsettled jobs (2026-11-20); shown beside spent, never folded into it. */
@@ -1891,12 +1930,39 @@ export const ProjectsResponseSchema = z.strictObject({
   /** Waiting decisions across projects, newest first (home "Waiting for you"). */
   waiting: z.array(DecisionSchema).max(200),
   monthSpentUsd: UsdSchema.optional(),
+  monthEstimatedUsd: UsdSchema.optional(),
+  monthUnknownPriced: Count.optional(),
+  timeZone: Text(128).optional(),
+  unreadableProjects: z.array(ProjectIdSchema).optional(),
   recentDeliveries: z
     .array(z.strictObject({ project: ProjectIdSchema, media: MediaRefSchema, checkedAt: IsoTimeSchema }))
     .max(50)
     .optional(),
 });
 export type ProjectsResponse = z.infer<typeof ProjectsResponseSchema>;
+
+export const StudioQuerySchema = z.strictObject({
+  q: z.string().max(256).optional(),
+  cursor: Sha256Schema.optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+});
+export type StudioQuery = z.infer<typeof StudioQuerySchema>;
+export const StudioItemSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("material"), project: ProjectIdSchema, item: MediaItemSchema }),
+  z.strictObject({ kind: z.literal("operation"), project: ProjectIdSchema, job: JobSummarySchema }),
+  z.strictObject({ kind: z.literal("decision"), project: ProjectIdSchema, decision: DecisionSchema }),
+  z.strictObject({ kind: z.literal("review"), project: ProjectIdSchema, step: Text(64), title: Text(160) }),
+]);
+export type StudioItem = z.infer<typeof StudioItemSchema>;
+export const StudioPageSchema = z.strictObject({
+  v: z.literal(1),
+  items: z.array(StudioItemSchema).max(200),
+  total: Count,
+  next: Sha256Schema.nullable(),
+  incomplete: z.array(ProjectIdSchema),
+  reset: z.boolean().optional(),
+});
+export type StudioPage = z.infer<typeof StudioPageSchema>;
 
 /** `GET /api/projects/:id/view` returns a {@link ProjectViewSchema}. */
 export const ProjectViewResponseSchema = ProjectViewSchema;
@@ -2014,9 +2080,6 @@ export const ControlResponseSchema = z.strictObject({
   result: CliEnvelopeSchema.optional(),
 });
 export type ControlResponse = z.infer<typeof ControlResponseSchema>;
-
-/** A paid job's operation ID, as the job store writes it (src/lib/jobs/types.ts `OperationInputSchema`). */
-export const OperationIdSchema = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,199}$/, "an operation id");
 
 /** What a cancel did (D12): never faked; `unavailable` when the provider or the job's state allows no cancel. */
 export const JOB_CANCEL_OUTCOMES = ["cancelled", "requested", "unavailable", "refused", "busy"] as const;

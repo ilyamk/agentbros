@@ -113,7 +113,7 @@ const pending = (projectId: string, createdAt: string) => ({
   createdAt,
 });
 
-test("durationStats and monthStarts: nearest-rank median and p90; UTC months newest first", () => {
+test("durationStats and monthStarts: nearest-rank median and p90; local months newest first", () => {
   assert.deepEqual(durationStats([]), { count: 0 });
   assert.deepEqual(durationStats([5, 1, 3, 2, 4, 6, 7, 8, 9, 10]), { count: 10, medianMs: 5, p90Ms: 9 });
   assert.deepEqual(
@@ -350,12 +350,12 @@ test("an unreadable job store makes spend unknown, never $0; a project without o
 
 test("MetricsCache recomputes when the month changes, even at the same revisions", (t) => {
   const root = scratch(t);
-  project(root, "promo", [], [], [{ ts: "2026-11-30T23:00:00Z", provider: "fal", actualUsd: 2 }]);
+  project(root, "promo", [], [], [{ ts: new Date(2026, 10, 30, 23).toISOString(), provider: "fal", actualUsd: 2 }]);
   const cache = new MetricsCache(root, { write: false });
   const views = [view("promo", { revision: 3 } as Partial<ProjectView>)];
-  const november = cache.get(views, Date.parse("2026-11-30T23:30:00Z"));
+  const november = cache.get(views, new Date(2026, 10, 30, 23, 30).getTime());
   assert.equal(november.spend.months[0]!.month, "2026-11");
-  const december = cache.get(views, Date.parse("2026-12-01T00:30:00Z"));
+  const december = cache.get(views, new Date(2026, 11, 1, 0, 30).getTime());
   assert.deepEqual(
     december.spend.months.slice(0, 2).map((row) => [row.month, row.spentUsd]),
     [

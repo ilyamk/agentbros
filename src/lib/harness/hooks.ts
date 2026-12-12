@@ -48,7 +48,7 @@ export const CLAUDE_GUARD_MATCHER = "Bash|Read|Write|Edit|MultiEdit|NotebookEdit
 /** Codex: shell (`Bash`) and file edits (`apply_patch`, which Codex also matches as `Edit`/`Write`). */
 export const CODEX_GUARD_MATCHER = "Bash|apply_patch";
 export const CONSOLE_PRESENT_MATCHER =
-  "^(Bash|(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|call))$";
+  "^(Bash|(?:mcp__[A-Za-z0-9_.-]+__)?avc_(next|film_init|film_next|footage_next|project_create|campaign_production|campaign_next|call))$";
 
 export interface HookGroup {
   matcher?: string;
