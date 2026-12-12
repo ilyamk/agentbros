@@ -58,6 +58,27 @@ describe("console shell", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
+  it("keeps the studio queue in sync with the project counts", async () => {
+    const client = new FixtureApiClient();
+    const home = await client.projects();
+    const page = await client.catalogue("attention");
+    for (const project of home.projects) {
+      expect(page.items.filter((row) => row.project === project.id)).toHaveLength(project.waiting);
+    }
+  });
+
+  it("keeps a visible explanation when a stale cursor returns to the first page", async () => {
+    const client = new FixtureApiClient();
+    const page = await client.catalogue("materials");
+    vi.spyOn(client, "catalogue").mockImplementation(async (_scope, _project, _q, cursor) =>
+      cursor ? { ...page, reset: true } : { ...page, next: "0".repeat(64) },
+    );
+    await renderApp("#/materials", client);
+    await userEvent.setup().click(await screen.findByRole("button", { name: "Next page" }));
+    await waitFor(() => expect(client.catalogue).toHaveBeenCalledTimes(3));
+    expect(screen.getByText("The list changed. Showing the first page.")).toBeTruthy();
+  });
+
   it("lists projects in the sidebar with their waiting count", async () => {
     await renderApp("#/");
     const nav = await screen.findByRole("navigation", { name: "Main navigation" });

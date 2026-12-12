@@ -65,7 +65,8 @@ function summaryOf(view: ProjectView): ProjectSummary {
     activeAgent: view.agents.active
       ? { name: view.agents.active.name, role: view.agents.active.role, since: view.agents.active.startedAt }
       : undefined,
-    waiting: view.waiting.length,
+    waiting: view.waiting.length + Number(!!view.manualReview),
+    manualReview: view.manualReview,
     control: view.control.state,
     spentUsd: view.money.spentUsd,
     ...(view.money.reservedUsd > 0 ? { reservedUsd: view.money.reservedUsd } : {}),
@@ -99,8 +100,14 @@ export class FixtureApiClient implements ApiClient {
       this.views.set(view.project.id, clone(view));
     }
     const home = clone(fixtureProjects);
-    const listed = new Set(home.projects.map((project) => project.id));
-    for (const view of this.views.values()) if (!listed.has(view.project.id)) home.projects.push(summaryOf(view));
+    home.waiting = [];
+    for (const view of this.views.values()) {
+      const summary = summaryOf(view);
+      const index = home.projects.findIndex((project) => project.id === view.project.id);
+      if (index === -1) home.projects.push(summary);
+      else home.projects[index] = summary;
+      home.waiting.push(...view.waiting);
+    }
     this.home = home;
   }
 
@@ -127,6 +134,15 @@ export class FixtureApiClient implements ApiClient {
     }
     for (const [id, view] of this.views) {
       if (project && id !== project) continue;
+      if (scope === "attention" && view.manualReview && view.current) {
+        const step = view.current.step;
+        rows.push({
+          kind: "review",
+          project: id,
+          step,
+          title: view.steps.find((row) => row.id === step)?.title ?? step,
+        });
+      }
       if (scope === "operations") for (const job of view.money.jobs) rows.push({ kind: "operation", project: id, job });
       if (scope === "materials") {
         for (const item of view.gallery?.items ?? []) rows.push({ kind: "material", project: id, item });
@@ -228,7 +244,7 @@ export class FixtureApiClient implements ApiClient {
       const step = view.steps.find((item) => item.id === decision.step);
       if (step?.status === "awaiting-gate" && option?.id === "approve") step.status = "done";
     }
-    this.home.waiting = this.home.waiting.filter((item) => item.id !== decision.id);
+    this.home.waiting = this.home.waiting.filter((item) => item.project !== project || item.id !== decision.id);
     this.touch(view);
     return { ok: true, decision };
   }
@@ -427,7 +443,7 @@ export class FixtureApiClient implements ApiClient {
     view.generatedAt = new Date(this.now()).toISOString();
     const summary = this.home.projects.find((item) => item.id === view.project.id);
     if (summary) {
-      summary.waiting = view.waiting.length;
+      summary.waiting = view.waiting.length + Number(!!view.manualReview);
       summary.control = view.control.state;
     }
     for (const { project, handlers } of this.listeners)

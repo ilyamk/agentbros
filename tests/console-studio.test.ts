@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
 import { buildProjectView, ProjectorDataSource } from "../src/lib/console/view";
+import { listPlaybookIds, writeProjectPlaybook } from "../src/lib/playbooks/project";
 import { projectPaths } from "../src/lib/console/view/files";
 import { StudioQuerySchema } from "../src/types/console";
 import { readMoney } from "../src/lib/console/view/money";
@@ -134,4 +135,55 @@ test("C13: full catalogue includes old renders beyond the preview limit", async 
   for (let i = 0; i < 205; i++) file("scenes/" + i + ".mp4", "scene" + i, paths.outDir);
   assert.equal(view().media.latestRender?.path, "vertical.mp4");
   assert.equal(studioPage(paths.rootDir, "materials", { limit: 50 }, paths.id).total, 206);
+});
+
+test("project and studio views preserve the binding of every installed playbook", async (t) => {
+  const { paths, view, source } = studio(t);
+  const ids = listPlaybookIds();
+  assert.ok(ids.length);
+  for (const id of ids) {
+    writeProjectPlaybook(paths.projectDir, id, "user", undefined, { force: true });
+    const project = view();
+    assert.equal(project.project.playbook, id);
+    assert.equal(project.stepsSource?.playbook, id);
+    assert.equal((await source.listProjects()).projects[0]?.playbook, id);
+  }
+});
+
+test("C13: attention finds the 65th decision and flags projects omitted by the read model", async (t) => {
+  const { studioPage } = await import("../src/lib/console/view/catalogue");
+  const { file, paths, source, view } = studio(t);
+  for (let i = 0; i < 65; i++) {
+    const id = "card-" + i;
+    file("pipeline/cards/" + id + ".json", {
+      v: 1,
+      project: paths.id,
+      id,
+      createdAt: new Date(Date.UTC(2026, 10, 17, 9, i)).toISOString(),
+      kind: "choice",
+      title: "Review " + id,
+      from: { agent: "design-director" },
+      options: [
+        { id: "a", label: "A" },
+        { id: "b", label: "B" },
+      ],
+      expectsAnswer: true,
+    });
+  }
+  assert.equal(view().waiting.length, 64);
+  const home = await source.listProjects();
+  assert.equal(home.projects[0]?.waiting, 65);
+  const first = studioPage(paths.rootDir, "attention", { limit: 64 }, home);
+  assert.equal(first.total, 65);
+  assert.ok(first.next);
+  const last = studioPage(
+    paths.rootDir,
+    "attention",
+    { limit: 64, cursor: first.next },
+    { ...home, unreadableProjects: ["omitted"] },
+  );
+  assert.deepEqual(last.incomplete, ["omitted"]);
+  assert.equal(last.items.length, 1);
+  assert.ok(last.items[0]?.kind === "decision");
+  assert.equal(last.items[0].decision.cardId, "card-0");
 });

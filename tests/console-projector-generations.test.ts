@@ -406,4 +406,33 @@ test("C03: moved and overwritten publications resolve only verified bytes, with 
   assert.equal(item.item.generation, "hf:published");
   writeFileSync(path.join(dir, "assets/imported/" + original.hash + ".mp4"), "corrupt");
   assert.equal(result(), undefined);
+  const recovered = studioPage(root, "materials", { limit: 3, q: "alias.mp4" }, PROJECT);
+  assert.deepEqual(recovered.incomplete, [PROJECT]);
+  const source = recovered.items[0];
+  assert.ok(source?.kind === "material");
+  assert.equal(source.item.media.path, "source/alias.mp4");
+  assert.equal(source.item.generation, undefined);
+});
+
+test("C13: the operation catalogue includes attempts beyond the 200 generation previews", async (t) => {
+  const { studioPage } = await import("../src/lib/console/view/catalogue");
+  const { root, dir } = workspace(t);
+  await threeJobs(dir);
+  const file = path.join(dir, "pipeline/operations.json");
+  const database = JSON.parse(readFileSync(file, "utf8"));
+  for (let i = 0; i < 198; i++) {
+    const operationId = "hf:failed-" + i;
+    database.jobs[operationId] = { ...database.jobs["hf:failed"], operationId };
+  }
+  writeFileSync(file, JSON.stringify(database));
+  const v = view(root);
+  assert.equal(v.generations?.jobs.length, 200);
+  assert.equal(v.generations?.totalJobs, 201);
+  const first = studioPage(root, "operations", { limit: 200 }, PROJECT);
+  assert.equal(first.total, 201);
+  assert.ok(first.next);
+  const last = studioPage(root, "operations", { limit: 200, cursor: first.next }, PROJECT);
+  assert.equal(last.items.length, 1);
+  assert.equal(last.next, null);
+  assert.equal(new Set([...first.items, ...last.items].map((row) => row.kind === "operation" && row.job.id)).size, 201);
 });

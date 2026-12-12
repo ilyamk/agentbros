@@ -92,7 +92,9 @@ export function studioPage(
 ): StudioPage {
   const projects = typeof input === "string" ? [{ id: input }] : input.projects;
   const rows: StudioItem[] = [];
-  const incomplete = new Set<string>();
+  const listed = new Set(projects.map((project) => project.id));
+  const omitted = typeof input === "string" ? [] : input.unreadableProjects?.filter((id) => !listed.has(id));
+  const incomplete = new Set<string>(omitted);
   const term = query.q?.trim().toLowerCase();
   for (const summary of projects) {
     const project = summary.id;

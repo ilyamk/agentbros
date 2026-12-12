@@ -155,7 +155,6 @@ export function readGallery(
 
   for (const asset of registry) {
     const generationJobId = asset.provenance.generationJobId;
-    if (!full && jobHashes.has(asset.hash)) continue;
     const where = locate(paths, asset.files.original);
     if (!where || where.root !== "project" || (!full && jobPaths.has(where.path))) continue;
     const kind = mediaKind(where.path);
@@ -167,6 +166,15 @@ export function readGallery(
       asset.hash,
     );
     if (!ref) continue;
+    // A stale registry hash must not hide an intact source or link different bytes to a job.
+    if (
+      (generationJobId || jobHashes.has(asset.hash)) &&
+      hashFile(path.join(paths.projectDir, ref.path)) !== asset.hash
+    ) {
+      advisories.push("gallery: a generation asset no longer matches its registered hash.");
+      continue;
+    }
+    if (!full && jobHashes.has(asset.hash)) continue;
     const tool = asset.provenance.tool;
     const isSource = preparations.sources.has(asset.id) || footageNames.has(asset.provenance.originalFilename ?? "");
     const album: MediaAlbum =
@@ -220,8 +228,10 @@ export function readGallery(
     const known = hash ? items.get(hash) : undefined;
     if (known) {
       if (/^(source|incoming|footage|refs)\//.test(relative)) known.album = "sources";
-      if (known.media.path !== relative && (known.aliases?.length ?? 0) < 8)
-        known.aliases = [...(known.aliases ?? []), relative];
+      if (known.media.path !== relative) {
+        if ((known.aliases?.length ?? 0) < 8) known.aliases = [...(known.aliases ?? []), relative];
+        else if (full) advisories.push("gallery: alias limit reached.");
+      }
       continue;
     }
     const ref = refOf(relative, relative.split("/").at(-1)!, hash);

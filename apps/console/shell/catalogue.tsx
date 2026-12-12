@@ -48,7 +48,7 @@ export function Catalogue({
           .catalogue(scope, scope === "attention" ? undefined : project, target ?? search, cursor, abort.signal)
           .then((result) => {
             if (abort.signal.aborted) return;
-            setPage(result);
+            setPage((previous) => (previous?.reset && !cursor ? { ...result, reset: true } : result));
             setLoading(false);
             if (result.reset) setHistory([]);
           })
