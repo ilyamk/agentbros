@@ -9,6 +9,23 @@ export const W = 540,
 export const serif = "Georgia, serif",
   sans = "Arial, sans-serif",
   mono = "Menlo, monospace";
+/** Use the same centre crop for the picture, alpha, clean room and destination shot. */
+export function portraitCrop(width: number, height: number) {
+  const scale = Math.min(width / W, height / H);
+  const w = W * scale,
+    h = H * scale;
+  return { x: (width - w) / 2, y: (height - h) / 2, w, h };
+}
+
+export function fullFrame(image: HTMLImageElement): Picture {
+  const { naturalWidth: width, naturalHeight: height } = image;
+  if (width * H === height * W) return image;
+  const crop = portraitCrop(width, height);
+  const ctx = surface(Math.max(1, Math.round(crop.w)), Math.max(1, Math.round(crop.h)));
+  ctx.drawImage(image, crop.x, crop.y, crop.w, crop.h, 0, 0, ctx.canvas.width, ctx.canvas.height);
+  return ctx.canvas;
+}
+
 export function surface(w = W, h = H) {
   const c = document.createElement("canvas");
   c.width = w;

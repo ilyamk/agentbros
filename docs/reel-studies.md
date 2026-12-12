@@ -4,6 +4,14 @@
 
 Two private demonstrations contain **38 distinct beats**. Each has a full-picture Remotion block and a three-frame preview. The previews use a procedurally drawn camera so the catalogue can be rebuilt without the private files. The names below describe the visible techniques. They do not identify the original plug-ins, keyframes or production software.
 
+## Portrait studies
+
+[![Thirty-eight still compositions on the Davos interview](readme/shorts-editing-portraits.jpg)](readme/shorts-editing-portraits.jpg)
+
+Each panel shows a single design frame. The edit uses the interview itself as the main image. An orbit passes behind the speaker, the focus shifts between the face and the room, and a newspaper opens onto the original picture. The handset, cards and interface are part of their named treatments. For review, keep the guide empty and compare the opening, action and landing on the actual shot.
+
+Interview by the World Economic Forum. Toronto cutaways by LeoTor. Both are cropped and composited under CC BY 4.0. [Originals, edits and licence](reels-interview.md). The display text and figures are editorial examples.
+
 ## How to read the cuts
 
 The analysis uses a 30 fps presentation clock for both 720 × 1280 sources. Frame ranges include the first frame and exclude the end. Seconds are rounded for reading. When the guide changes before the picture settles, the boundary marks the new active item. For variable frame rate input, use timestamps to resample before indexing frames.
@@ -81,7 +89,7 @@ const shot = {
 export const OrbitShot = () => <ReelStudy {...shot} />;
 ```
 
-- Place files under `public/`, with paths relative to that directory. For a 9:16 take at 30 fps, `ffmpeg -i take.mov -vf fps=30 -start_number 0 -q:v 2 public/take/%03d.jpg` creates a sequence after you create the output directory. Use stills for fixed elements. Match the mask crop, orientation and numbering to the take.
+- Place files under `public/`, with paths relative to that directory. For a 9:16 take at 30 fps, `ffmpeg -i take.mov -vf fps=30 -start_number 0 -q:v 2 public/take/%03d.jpg` creates a sequence after you create the output directory. Use stills for fixed elements. Match the mask crop, orientation and numbering to the take. A wider or taller source is centre-cropped to 9:16. The same crop applies to the mask, clean plate and next shot. Preframe off-centre subjects before exporting.
 - Supply `matte` as RGBA PNG with subject coverage in **alpha**. An opaque greyscale image cannot separate the subject. With a supplied plate, only `digital-zoom`, `phone-mockup`, `zoom-through`, `pull-back`, `live-cursor`, `predict-keys`, `letter-dive` and `blade-slice` work without a mask. A mask on its own is invalid.
 - Use `clean` for a matching empty room. Without it the renderer supplies a studio background. Check the last frame of B20 for residual edges. For B13, A15 and B17 keep the background perspective consistent. Their depth changes are two-dimensional composites.
 - Supply `next` for A09 and B08, or for the handset screen in A06. Otherwise the block uses a tighter crop. Up to 24 `images` can feed the cards. Use cleared artwork. The generated interfaces, print and edition graphics are illustrative.

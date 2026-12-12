@@ -13,6 +13,7 @@ import {
   sourceFrame,
   needsMask,
 } from "../src/motion/library/effects/reel-studies/plan";
+import { portraitCrop } from "../src/motion/library/effects/reel-studies/stage";
 import { previewFrames } from "../src/lib/library/preview-frames";
 
 test("two source clocks include the unnumbered comment and exclude the social slate", () => {
@@ -81,4 +82,11 @@ test("24 fps edits preserve the 30 fps source phase over a non-integral boundary
     [b.start - 1, b.start].map((f) => sourceFrame(source, f, 24)),
     [131, 132],
   );
+});
+
+test("portrait plates and masks of different resolutions crop to the same field of view", () => {
+  assert.deepEqual(portraitCrop(1080, 1920), { x: 0, y: 0, w: 1080, h: 1920 });
+  assert.deepEqual(portraitCrop(1920, 1080), { x: 656.25, y: 0, w: 607.5, h: 1080 });
+  assert.deepEqual(portraitCrop(960, 540), { x: 328.125, y: 0, w: 303.75, h: 540 });
+  assert.deepEqual(portraitCrop(540, 1200), { x: 0, y: 120, w: 540, h: 960 });
 });

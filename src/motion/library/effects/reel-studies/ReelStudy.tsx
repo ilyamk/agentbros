@@ -10,7 +10,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { profiles, sourceFrame, imageAt, studySchema, type Study, type StudyProps } from "./plan";
-import { Stage, H, W, cover, product, surface, studioBackdrop, type Picture, type Draw } from "./stage";
+import { Stage, H, W, cover, fullFrame, product, surface, studioBackdrop, type Picture, type Draw } from "./stage";
 import { depth } from "./depth";
 import { interfaces } from "./interface";
 import { transitions } from "./transitions";
@@ -61,11 +61,11 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
         if (!active) return;
         const get = (file: string) => images[files.indexOf(file)]!;
         const demo = p.plate ? null : product(frame / p.lengthFrames);
-        const plate = demo?.plate ?? get(paths[0]!);
-        const subject = demo?.subject ?? (p.matte ? masked(plate, get(paths[1]!)) : plate);
-        const room = p.clean ? get(paths[2]!) : (demo?.room ?? studioBackdrop().canvas);
+        const plate = demo?.plate ?? fullFrame(get(paths[0]!));
+        const subject = demo?.subject ?? (p.matte ? masked(plate, fullFrame(get(paths[1]!))) : plate);
+        const room = p.clean ? fullFrame(get(paths[2]!)) : (demo?.room ?? studioBackdrop().canvas);
         let next: Picture;
-        if (p.next) next = get(paths[3]!);
+        if (p.next) next = fullFrame(get(paths[3]!));
         else {
           const tight = surface();
           tight.translate(W * p.focusX, H * p.focusY);
@@ -76,7 +76,7 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
         const photos = offsets.length
           ? offsets.map((_, i) => {
               const start = 4 + p.images.length + 2 * i;
-              return masked(get(paths[start]!), get(paths[start + 1]!));
+              return masked(fullFrame(get(paths[start]!)), fullFrame(get(paths[start + 1]!)));
             })
           : p.images.map((file) => get(at(file)));
         const c = node.getContext("2d")!;

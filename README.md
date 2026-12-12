@@ -683,6 +683,7 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
 <p align="center"><strong>82 edits on one interview</strong><br><sub>World Economic Forum interview, Davos 2026. Each example uses the same 4.4 seconds. Twelve camera and artwork pairs play together. <a href="docs/reels-interview.md">Shots, sources and reproduction</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
 
 <p align="center">38 more editing techniques and two timed layouts · <a href="docs/reel-studies.md">View the shot map and contact sheets</a></p>
+<p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="38 portrait studies on one interview" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
 
 <details>
 <summary>Open the storyboard · 01–82</summary>
