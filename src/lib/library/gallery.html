@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Bros — Монтажная</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      color-scheme: dark;
+      --paper: #f3efe6;
+      --red: #ff6541;
+      --line: #3b3b3a;
+      background: #151515;
+      color: var(--paper);
+      font:
+        15px/1.4 Helvetica Neue,
+        Arial,
+        sans-serif;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 1780px;
+      padding: 24px clamp(12px, 3.4vw, 68px) 55px;
+    }
+    header,
+    .row,
+    footer,
+    .meta,
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer,
+    .meta {
+      justify-content: space-between;
+    }
+    header,
+    footer {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    mark {
+      background: none;
+      color: var(--red);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(42px, 8.6vw, 142px);
+      letter-spacing: -0.075em;
+      line-height: 1.05;
+      font-weight: 550;
+      margin: 4vh 0;
+    }
+    h2 {
+      font-size: clamp(19px, 2.3vw, 38px);
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      font-weight: 550;
+    }
+    small,
+    output,
+    footer,
+    header,
+    .meta {
+      font:
+        12px/1.4 ui-monospace,
+        monospace;
+      letter-spacing: 0.02em;
+      color: #c8c2b6;
+    }
+    header b {
+      color: var(--paper);
+      letter-spacing: 0.14em;
+    }
+    a {
+      color: inherit;
+    }
+    button,
+    input,
+    select,
+    label {
+      min-width: 0;
+      max-width: 100%;
+      font: inherit;
+      color: inherit;
+      border: 1px solid var(--line);
+      background: #20201f;
+      border-radius: 5px;
+      padding: 10px 12px;
+    }
+    button,
+    label,
+    select {
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    button:hover:not(:disabled),
+    label:hover {
+      border-color: #aaa;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    label:focus-within {
+      outline: 2px solid var(--red);
+    }
+    #hero,
+    #grid {
+      display: grid;
+      gap: clamp(10px, 1.3vw, 24px);
+    }
+    #hero {
+      grid-template-columns: 1.58fr 0.5fr 1.58fr;
+      margin-bottom: 5vh;
+    }
+    #grid {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+      row-gap: 32px;
+    }
+    .card {
+      background: none;
+      text-align: left;
+      padding: 0;
+      border: none;
+      display: block;
+    }
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: contain;
+      background: #090909;
+      display: block;
+      border-radius: 2px;
+    }
+    #hero .thumb {
+      aspect-ratio: auto;
+      height: min(25vw, 402px);
+    }
+    .card:hover img {
+      outline: 1px solid var(--paper);
+    }
+    .card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 17px;
+      letter-spacing: -0.023em;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+    .meta {
+      margin-top: 5px;
+      color: #a8a69d;
+    }
+    nav {
+      margin: 0 0 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+    nav input {
+      flex: 1;
+      min-width: 150px;
+    }
+    nav output {
+      margin-left: auto;
+    }
+    footer {
+      margin-top: 55px;
+    }
+    dialog {
+      width: min(1320px, 98vw);
+      max-height: 97dvh;
+      padding: clamp(10px, 1.9vw, 28px);
+      background: #1c1c1c;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: auto;
+    }
+    dialog::backdrop {
+      background: #000d;
+    }
+    dialog .row h2 {
+      flex: 1;
+    }
+    #stage {
+      display: flex;
+      background: #080808;
+      gap: 2px;
+      margin: 16px 0;
+    }
+    video {
+      width: 100%;
+      min-width: 0;
+      object-fit: contain;
+      height: clamp(180px, 52dvh, 660px);
+    }
+    #scrub {
+      flex: 1;
+      accent-color: var(--red);
+      min-width: 85px;
+      padding: 0;
+    }
+    #play {
+      background: var(--paper);
+      color: #171716;
+      min-width: 85px;
+    }
+    details {
+      margin-top: 12px;
+      color: #c3c0b9;
+      overflow-wrap: anywhere;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details p {
+      max-width: 94ch;
+    }
+    #master {
+      color: var(--red);
+    }
+    #blurb {
+      color: #c3c0b9;
+      max-width: 90ch;
+      margin: 14px 0 6px;
+    }
+    #compare {
+      max-width: 260px;
+    }
+    .actions {
+      margin-top: 12px;
+    }
+    #clock {
+      min-width: 94px;
+    }
+    #local {
+      width: 1px;
+      opacity: 0;
+      position: absolute;
+    }
+    #hero:empty {
+      display: none;
+    }
+    @media (max-width: 720px) {
+      #hero {
+        grid-template-columns: 1fr 1fr;
+      }
+      #hero button:first-child {
+        grid-column: span 2;
+      }
+      #hero .thumb {
+        height: 43vw;
+      }
+      #hero .card:first-child .thumb {
+        height: 52vw;
+      }
+      button,
+      input,
+      select,
+      label {
+        padding: 8px;
+        font-size: 14px;
+      }
+      .meta {
+        font-size: 11px;
+      }
+      video {
+        height: 40dvh;
+      }
+      #stage:has(#b:not([hidden])) {
+        flex-direction: column;
+      }
+      #stage:has(#b:not([hidden])) video {
+        height: 26dvh;
+      }
+      #scrub {
+        order: -1;
+        min-width: 100%;
+      }
+      #compare {
+        max-width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <b><mark>●</mark> AGENT BROS</b><span id="total"></span>
+  </header>
+  <h1>Монтажная<mark>.</mark></h1>
+  <section id="hero" aria-label="Три короткие работы"></section>
+  <nav class="row">
+    <input type="search" id="search" placeholder="Название, приём или ID" aria-label="Поиск" />
+    <select id="category" aria-label="Раздел">
+      <option value="">Все разделы</option>
+    </select>
+    <select id="ratio" aria-label="Пропорции">
+      <option value="">Все форматы</option>
+    </select>
+    <output id="found"></output>
+  </nav>
+  <main id="grid"></main>
+  <footer>
+    <span>Локальная коллекция · 30 кадров/с · H.264</span><span>Пробел — пауза · ← → — по кадрам · Esc — закрыть</span>
+  </footer>
+  <dialog id="viewer" aria-labelledby="heading">
+    <div class="row">
+      <h2 id="heading"></h2>
+      <select id="format" aria-label="Формат"></select
+      ><button id="close">Закрыть ×</button>
+    </div>
+    <div id="stage">
+      <video id="a" playsinline muted preload="metadata"></video
+      ><video id="b" playsinline muted hidden preload="metadata"></video>
+    </div>
+    <div class="row">
+      <button id="play">Пуск</button><button id="prev" aria-label="Кадр назад">←</button
+      ><button id="next" aria-label="Кадр вперёд">→</button><button id="event">Акцент</button
+      ><input id="scrub" type="range" min="0" value="0" aria-label="Кадр" /><output id="clock"></output
+      ><button id="sound">Звук выкл.</button><button id="listenB" hidden>Звук B</button>
+    </div>
+    <div class="actions">
+      <select id="compare" aria-label="Сравнение"></select
+      ><label>Сравнить с файлом<input id="local" type="file" accept="video/*" /></label
+      ><button id="sync" hidden>Совместить акценты</button><a id="download" download>Сохранить MP4</a
+      ><a id="master" hidden download>Оригинал Full HD</a>
+    </div>
+    <mark role="status" id="notice"></mark>
+    <p id="blurb"></p>
+    <small id="technical"></small>
+    <details id="details">
+      <summary>Описание и параметры</summary>
+      <p id="contract"></p>
+      <p id="usage"></p>
+    </details>
+  </dialog>
+  <script>
+    const items = __ITEMS__;
+    const $ = (id) => document.getElementById(id);
+    const ratios = { vertical: "9∶16", landscape: "16∶9", square: "1∶1" };
+    const cats = {
+      typography: "Типографика",
+      ui: "Интерфейсы",
+      camera: "Камера",
+      three: "Предметная 3D-съёмка",
+      transitions: "Переходы",
+      effects: "Эффекты",
+      captions: "Субтитры",
+      finish: "Цвет и фактура",
+      backgrounds: "Фоны",
+      kinetic: "Кинетика",
+      scenes: "Сцены",
+      data: "Инфографика",
+    };
+    const features = ["one-red-dot", "one-sentence", "surface-to-object"];
+    const viewer = $("viewer"),
+      a = $("a"),
+      b = document.querySelector("video#b"),
+      scrub = $("scrub"),
+      compare = $("compare");
+    let current,
+      clip,
+      other,
+      localURL,
+      offset = 0;
+    for (const [id, label] of Object.entries(cats)) $("category").add(new Option(label, id));
+    for (const [id, label] of Object.entries(ratios)) $("ratio").add(new Option(label, id));
+    $("total").textContent = items.length + " работ / " + items.reduce((n, i) => n + i.clips.length, 0) + " видео";
+    function el(tag, value) {
+      const node = document.createElement(tag);
+      if (value) node.textContent = value;
+      return node;
+    }
+    const roles = { experiment: "Эксперимент", companion: "Парный слой" };
+    function card(item, c, featured = false) {
+      const button = el("button");
+      button.className = "card";
+      const image = el("img");
+      image.alt = "";
+      image.className = "thumb";
+      image.loading = featured ? "eager" : "lazy";
+      image.src = c.poster;
+      const meta = el("div");
+      meta.className = "meta";
+      meta.append(
+        el("span", roles[c.role] || cats[item.category]),
+        el("span", ratios[c.format] + " · " + (c.frames / 30).toFixed(1) + " с"),
+      );
+      button.append(image, el("strong", item.title), meta);
+      button.onclick = () => show(item, c);
+      return button;
+    }
+    function list() {
+      const ratio = $("ratio").value,
+        category = $("category").value,
+        q = $("search").value.trim().toLowerCase();
+      const cards = items
+        .filter(
+          (i) =>
+            (!category || i.category === category) &&
+            (!ratio || i.clips.some((c) => c.format === ratio)) &&
+            [i.title, i.id, i.tags, i.note, cats[i.category], i.category, roles[i.clips[0].role]]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
+        )
+        .map((i) => card(i, i.clips.find((c) => c.format === ratio) || i.clips[0]));
+      $("grid").replaceChildren(...cards);
+      $("found").textContent = cards.length + " / " + items.length;
+      $("hero").replaceChildren(
+        ...(q || category || ratio
+          ? []
+          : features
+              .map((id) => items.find((i) => i.id === id))
+              .filter(Boolean)
+              .map((i) => card(i, i.clips[0], true))),
+      );
+    }
+    for (const id of ["ratio", "category", "search"]) $(id).oninput = list;
+    function seek(frame) {
+      a.currentTime = Math.max(0, Math.min(clip.frames - 1, Number(frame))) / 30;
+      update(true);
+    }
+    function stop() {
+      a.pause();
+      b.pause();
+    }
+    function toggle() {
+      if (!a.paused) stop();
+      else a.play().catch(() => {});
+    }
+    function update(exact = false) {
+      const f = Math.min(clip.frames - 1, Math.round(a.currentTime * 30));
+      scrub.value = f;
+      $("clock").textContent = f + " / " + (clip.frames - 1);
+      if (!b.hidden && b.readyState) {
+        const at = a.currentTime + offset,
+          limit = Math.max(0, b.duration - 1 / 30);
+        if (exact || Math.abs(b.currentTime - at) > 0.045) b.currentTime = Math.max(0, Math.min(limit, at));
+        if (a.paused || at < 0 || at >= limit) b.pause();
+        else if (b.paused) b.play().catch(() => {});
+      }
+    }
+    function info() {
+      $("technical").textContent =
+        current.id +
+        "  ·  " +
+        clip.width +
+        " × " +
+        clip.height +
+        "  ·  " +
+        clip.frames +
+        " к." +
+        (other
+          ? " / B " +
+            Math.round(b.duration * 30 || other.frames || 0) +
+            " к.  ·  сдвиг " +
+            Math.round(offset * 30) +
+            " к."
+          : "");
+    }
+    function second(c) {
+      b.pause();
+      $("notice").textContent = "";
+      b.onloadedmetadata = null;
+      if (localURL) {
+        URL.revokeObjectURL(localURL);
+        localURL = undefined;
+      }
+      const local = c instanceof File;
+      b.controls = local;
+      b.muted = true;
+      $("listenB").hidden = !c || c.audio === false;
+      $("listenB").textContent = "Звук B";
+      other = c;
+      b.hidden = !c;
+      offset = c ? ((c.hero ?? clip.hero) - clip.hero) / 30 : 0;
+      $("sync").hidden = !local;
+      if (c) {
+        if (local) {
+          localURL = URL.createObjectURL(c);
+          b.src = localURL;
+        } else {
+          if (!/^(motion|editions)\/[a-z0-9-]+-[LVS](-[a-z]+)?\.mp4$/.test(c.src))
+            throw new Error("Invalid comparison clip");
+          b.src = c.src;
+        }
+        b.onloadedmetadata = () => {
+          update(true);
+          info();
+        };
+      } else {
+        b.removeAttribute("src");
+        b.load();
+      }
+      info();
+    }
+    function choose(c) {
+      stop();
+      clip = c;
+      second(null);
+      a.src = c.src;
+      a.poster = c.poster;
+      a.muted = true;
+      a.loop = true;
+      scrub.max = c.frames - 1;
+      $("sound").disabled = !c.audio;
+      $("sound").textContent = c.audio ? "Звук выкл." : "Без звука";
+      $("download").href = c.src;
+      $("master").hidden = !c.master;
+      if (c.master) $("master").href = c.master;
+      compare.replaceChildren(new Option("Сравнить с…", ""));
+      const options = [
+        ...c.variants,
+        ...items.flatMap((i) =>
+          i.clips.filter((m) => m !== c && m.format === c.format).map((m) => ({ ...m, label: i.title })),
+        ),
+      ];
+      options.forEach((m, i) => compare.add(new Option(m.label, String(i))));
+      compare.onchange = () => second(options[compare.selectedIndex - 1] ?? null);
+      a.onloadedmetadata = () => {
+        seek(c.hero);
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          seek(0);
+          a.play().catch(() => {});
+        }
+      };
+      info();
+    }
+    function show(item, c) {
+      current = item;
+      $("heading").textContent = item.title;
+      $("blurb").textContent = (roles[c.role] ? roles[c.role] + ". " : "") + (item.note || item.description);
+      $("details").open = false;
+      $("contract").textContent = (item.subject ? "Для монтажа нужна маска переднего плана. " : "") + item.description;
+      $("usage").textContent = item.usage || "";
+      const formats = $("format");
+      formats.replaceChildren(...item.clips.map((m) => new Option(ratios[m.format], m.format)));
+      formats.value = c.format;
+      formats.onchange = () => choose(item.clips.find((m) => m.format === formats.value));
+      viewer.showModal();
+      choose(c);
+    }
+    $("local").onchange = (e) => {
+      const file = e.currentTarget.files[0];
+      if (!(file instanceof File)) return;
+      compare.value = "";
+      second(file);
+      e.currentTarget.value = "";
+    };
+    $("sync").onclick = () => {
+      stop();
+      offset = b.currentTime - clip.hero / 30;
+      seek(clip.hero);
+      info();
+    };
+    for (const media of [a, b])
+      media.onerror = () => {
+        if (media.getAttribute("src"))
+          $("notice").textContent = "Не удалось открыть видео. Проверьте файл и поддержку формата в браузере.";
+      };
+    $("play").onclick = toggle;
+    a.onclick = toggle;
+    a.onplay = () => {
+      $("play").textContent = "Пауза";
+      update(true);
+    };
+    a.onpause = () => {
+      $("play").textContent = "Пуск";
+      b.pause();
+    };
+    a.ontimeupdate = () => update();
+    a.onseeked = () => update(true);
+    $("sound").onclick = () => {
+      b.muted = true;
+      $("listenB").textContent = "Звук B";
+      a.muted = !a.muted;
+      $("sound").textContent = a.muted ? "Звук выкл." : "Звук вкл.";
+    };
+    $("listenB").onclick = () => {
+      a.muted = true;
+      $("sound").textContent = clip.audio ? "Звук выкл." : "Без звука";
+      b.muted = !b.muted;
+      $("listenB").textContent = b.muted ? "Звук B" : "Звук B вкл.";
+    };
+    $("event").onclick = () => {
+      stop();
+      seek(clip.hero);
+    };
+    function step(d) {
+      stop();
+      seek(Math.round(a.currentTime * 30) + d);
+    }
+    $("prev").onclick = () => step(-1);
+    $("next").onclick = () => step(1);
+    scrub.oninput = () => {
+      stop();
+      seek(scrub.value);
+    };
+    $("close").onclick = () => viewer.close();
+    viewer.onclose = () => {
+      stop();
+      a.onloadedmetadata = null;
+      a.removeAttribute("src");
+      a.load();
+      second(null);
+    };
+    viewer.onkeydown = (e) => {
+      if (
+        ["SELECT", "INPUT", "VIDEO"].includes(e.target.tagName) ||
+        (e.key === " " && ["BUTTON", "A"].includes(e.target.tagName))
+      )
+        return;
+      if (e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        if (e.key === " ") toggle();
+        else step(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    };
+    list();
+  </script>
+</html>

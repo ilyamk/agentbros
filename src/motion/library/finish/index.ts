@@ -10,9 +10,27 @@ import {
   chromaEdgeSchema,
 } from "./ChromaEdge";
 import { TEXTURE_OVERLAY_FRAMES, TextureOverlayPreview, textureOverlaySchema } from "./TextureOverlay";
+import { GRADE_FRAMES, GradeComparison, gradeComparisonDefaults, gradeComparisonSchema } from "./GradeComparison";
 import { reelItemsIn } from "../reel";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "grade-comparison",
+    category: "finish",
+    title: "Grade comparison · source to print",
+    description:
+      "Compare the same moving highlight and calibration patches before and after a display-referred grade. The labels keep their original colour.",
+    tags: ["grade", "finish", "halation", "LUT", "print", "comparison", "colour"],
+    component: GradeComparison,
+    schema: gradeComparisonSchema,
+    defaultProps: gradeComparisonDefaults,
+    durationInFrames: GRADE_FRAMES,
+    formats: ["landscape"],
+    importPath: "src/motion/library/finish/GradeComparison",
+    usage:
+      "Apply the grade and halation through FilmFinish. Composite protectedOverlay last. Use colour:grade for input transforms and full three-dimensional LUTs.",
+    cues: () => [{ frame: 48, kind: "peak", label: "Compare neutral patches and halo" }],
+  }),
   defineItem({
     id: "film-finish",
     category: "finish",

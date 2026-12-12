@@ -169,7 +169,7 @@ export const captionBlocks = Object.fromEntries(
 ) as Record<CaptionPresetId | LegacyCaptionProfileId, CaptionBlock>;
 export type CaptionBlockId = keyof typeof captionBlocks;
 
-export const items: LibraryItem[] = (Object.keys(CAPTION_PRESETS) as CaptionPresetId[]).map((id) =>
+const presets: LibraryItem[] = (Object.keys(CAPTION_PRESETS) as CaptionPresetId[]).map((id) =>
   defineItem({
     id: `caption-${id}`,
     category: "captions",
@@ -190,3 +190,43 @@ export const items: LibraryItem[] = (Object.keys(CAPTION_PRESETS) as CaptionPres
     cues: (p) => captionCues(p),
   }),
 );
+
+const phraseDefaults = captionStyleSchema.parse({
+  ...CAPTION_PRESETS["clean-sentence"],
+  language: "ru",
+  maxWords: 5,
+  active: { ...CAPTION_PRESETS["clean-sentence"].active, upcomingOpacity: 1 },
+  emphasis: { source: "marked", recolour: true, scale: 1, serif: false },
+  accent: "#EBCF8D",
+  keywords: [],
+  words: [
+    { text: "Сначала", start: 0.26, end: 0.62, speaker: "A" },
+    { text: "мы", start: 0.63, end: 0.73, speaker: "A" },
+    { text: "слышим.", start: 0.74, end: 1.28, speaker: "A" },
+    { text: "Потом", start: 2.04, end: 2.35, speaker: "A" },
+    { text: "замечаем", start: 2.36, end: 2.9, speaker: "A" },
+    { text: "паузу.", start: 2.91, end: 3.31, speaker: "A", emphasis: true },
+  ],
+  phrasing: { breakAt: [2.04], pauseMs: 420, tailSec: 0.24 },
+});
+
+export const items: LibraryItem[] = [
+  defineItem({
+    id: "caption-phrase-hold",
+    category: "captions",
+    title: "Phrased interview captions",
+    description:
+      "A phrase holds in place and leaves room for the next voice or silence. Add editorial boundaries and an optional single marked emphasis to the timed words.",
+    tags: ["captions", "interview", "silence", "phrase", "speech", "editorial"],
+    component: StyledCaptionsPreview,
+    schema: captionStyleSchema,
+    defaultProps: phraseDefaults,
+    durationInFrames: DURATION,
+    formats: [...FORMATS],
+    importPath: "src/motion/library/captions/Captions",
+    usage:
+      '<StyledCaptions {...CAPTION_PRESETS["clean-sentence"]} words={words} phrasing={{ breakAt: boundaries, pauseMs: 420, tailSec: 0.25 }} /> or set the same phrasing in the options of the clean-sentence timeline profile.',
+    cues: captionCues,
+  }),
+  ...presets,
+];

@@ -29,7 +29,7 @@ import {
 import { primaryFont } from "../../../../lib/fonts";
 import { useFittedLinesFontSize } from "../../../text";
 import { intendedOverflow } from "../../overflow";
-import { Speaker } from "../camera/CameraPreview";
+import { PrintPortrait } from "../../scenes/PrintPortrait";
 import { TONES, type ArrayItem, type IconKey } from "./array-plan";
 
 /** lucide-static (ISC) SVG strings by the family's icon keys. */
@@ -223,9 +223,16 @@ export const BehindStage: React.FC<{
   anchorY: number;
   faceWidth: number;
   children: React.ReactNode;
-}> = ({ ground, anchorX, anchorY, faceWidth, children }) => (
-  <AbsoluteFill style={{ backgroundColor: ground, overflow: "hidden" }}>
-    {children}
-    {ground === "transparent" ? null : <Speaker face={{ x: anchorX / 1080, y: anchorY / 1920, w: faceWidth / 1080 }} />}
-  </AbsoluteFill>
-);
+}> = ({ ground, anchorX, anchorY, faceWidth, children }) =>
+  ground === "transparent" ? (
+    <AbsoluteFill style={{ overflow: "hidden" }}>{children}</AbsoluteFill>
+  ) : (
+    <PrintPortrait
+      ground={ground}
+      centre={anchorX / 1080}
+      top={(anchorY - faceWidth * 0.59) / 1920}
+      push={faceWidth / 710}
+    >
+      {children}
+    </PrintPortrait>
+  );

@@ -29,10 +29,33 @@ import {
 import { SPEED_RAMP_FRAMES, SpeedRampPreview, speedRampCues, speedRampDefaults, speedRampSchema } from "./SpeedRamp";
 
 import { GlassLens, glassLensCues, glassLensDefaults, glassLensSchema } from "./GlassLens";
+import {
+  OPTICAL_CAMERA_FRAMES,
+  OpticalCameraPreview,
+  opticalCameraCues,
+  opticalCameraDefaults,
+  opticalCameraSchema,
+} from "./OpticalCamera";
 import { items as reelCamera } from "./ReelCamera";
 import { reelItemsIn } from "../reel";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "optical-camera",
+    category: "camera",
+    title: "Independent focus and camera path",
+    description:
+      "A precision dial crosses three layers while the lens, focus distance and camera target move to separate timed keys. Compose depth planes for a macro, handheld or editorial take and keep screen-space labels above the optics.",
+    tags: ["aperture", "camera", "macro", "parallax", "focus", "motion"],
+    component: OpticalCameraPreview,
+    schema: opticalCameraSchema,
+    defaultProps: opticalCameraDefaults,
+    durationInFrames: OPTICAL_CAMERA_FRAMES,
+    formats: ["landscape", "vertical"],
+    importPath: "src/motion/library/camera/OpticalCamera",
+    usage: "<OpticalCamera plan={plan} overlay={title}><DepthLayer depth={depth}>{plate}</DepthLayer></OpticalCamera>",
+    cues: opticalCameraCues,
+  }),
   defineItem({
     id: "glass-lens",
     category: "camera",

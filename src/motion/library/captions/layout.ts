@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { buildCaptionPages, type CaptionPage, type CaptionWord } from "../../../lib/captions/pages";
+import { buildCaptionPages, type CaptionPage, type CaptionWord, type PageOptions } from "../../../lib/captions/pages";
 import {
   CAPTION_UI_ZONES,
   captionBox,
@@ -23,9 +23,21 @@ export const captionWordSchema = z.object({
   speaker: z.string().nullable().optional(),
 });
 
+/** Authored boundaries and the maximum pause the editor wants subtitles to bridge. */
+export const captionPhrasingSchema = z
+  .object({
+    breakAt: z.array(z.number().nonnegative()).max(1000).optional(),
+    pauseMs: z.number().int().min(120).max(2000).default(420),
+    tailSec: z.number().min(0.04).max(0.66).default(0.25),
+  })
+  .strict();
+
+export type CaptionPhrasing = z.infer<typeof captionPhrasingSchema>;
+
 /** Props every caption preset shares. */
 export const captionBaseShape = {
   words: z.array(captionWordSchema),
+  phrasing: captionPhrasingSchema.optional(),
   /** Caption-clock seconds at this block's frame 0 (a clip that starts mid-transcript). */
   startOffsetSec: z.number().min(0),
   /** Words per page, 1–6: 1 shows one word at a time; 2–4 reads best for talking heads. */
@@ -49,6 +61,7 @@ export const captionBaseShape = {
 
 export type CaptionBaseProps = {
   words: CaptionWord[];
+  phrasing?: CaptionPhrasing;
   startOffsetSec: number;
   maxWords: number;
   minPageSec: number;
@@ -135,13 +148,17 @@ export const captionLayout = (
   const usable = activeWidth(box.right - box.left, metrics.activeScale) - maxFontPx * metrics.wordPadEm * 4;
   const charEm = metrics.charWidthEm * (metrics.uppercase ? 1.15 : 1);
   const maxCharsPerLine = Math.max(6, Math.floor(usable / (maxFontPx * charEm)));
-  const pages = buildCaptionPages(p.words, {
-    maxWords: p.maxWords,
-    minPageSec: p.minPageSec,
-    maxCharsPerLine,
-    maxLines: Math.min(maxLines, 2),
-    strictWords: metrics.strictWords,
-  });
+  const pages = phrasePages(
+    p.words,
+    {
+      maxWords: p.maxWords,
+      minPageSec: p.minPageSec,
+      maxCharsPerLine,
+      maxLines: Math.min(maxLines, 2),
+      strictWords: metrics.strictWords,
+    },
+    p.phrasing,
+  );
   return {
     format,
     uiZone: p.uiZone ?? "organic",
@@ -153,6 +170,43 @@ export const captionLayout = (
     lineHeightPx,
     maxCharsPerLine,
   };
+};
+
+/**
+ * Pre-split the word stream at an authored boundary or at quiet. Keep each group through the normal layout
+ * so page merging cannot bridge the boundary, and clip only the display tail, never a word's times.
+ */
+export const phrasePages = (
+  words: readonly CaptionWord[],
+  options: Partial<PageOptions>,
+  phrasing?: CaptionPhrasing,
+): CaptionPage[] => {
+  if (!phrasing) return buildCaptionPages(words, options);
+  const boundaries = [...new Set(phrasing.breakAt ?? [])].sort((a, b) => a - b);
+  const groups: CaptionWord[][] = [];
+  let group: CaptionWord[] = [];
+  let boundary = 0;
+  const audible = words.filter((word) => word.kind !== "event" && word.end > word.start && word.text.trim());
+  for (const word of audible) {
+    const last = group.at(-1);
+    const priorBoundary = boundary;
+    while (boundary < boundaries.length && boundaries[boundary]! <= word.start) boundary++;
+    if (last && (boundary > priorBoundary || (word.start - last.end) * 1000 >= phrasing.pauseMs)) {
+      groups.push(group);
+      group = [];
+    }
+    group.push(word);
+  }
+  if (group.length) groups.push(group);
+
+  return groups.flatMap((phrase, index) => {
+    const next = groups[index + 1]?.[0]?.start ?? Infinity;
+    const phraseEnd = Math.min(next, phrase.at(-1)!.end + phrasing.tailSec);
+    return buildCaptionPages(phrase, { ...options, holdSec: phrasing.tailSec }).map((page) => ({
+      ...page,
+      end: Math.min(page.end, phraseEnd),
+    }));
+  });
 };
 
 export const displayText = (text: string, uppercase: boolean, language: string) =>

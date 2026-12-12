@@ -1,5 +1,6 @@
 import {
   BehindPopWord,
+  BehindPopWordPreview,
   behindPopWordBox,
   behindPopWordCues,
   behindPopWordDefaults,
@@ -17,7 +18,7 @@ import {
 import { HookText, hookTextBox, hookTextCues, hookTextDefaults, hookTextFrames, hookTextSchema } from "./HookText";
 import { Stamp, stampBox, stampCues, stampDefaults, stampFrames, stampSchema } from "./Stamp";
 import type React from "react";
-import { defineItem, type LibraryItem } from "../types";
+import { centredReelAnchor, defineItem, type LibraryItem } from "../types";
 import { EditorialLines, editorialLinesDefaults, editorialLinesSchema } from "./EditorialLines";
 import { HeroWord, heroWordCues, heroWordDefaults, heroWordSchema } from "./HeroWord";
 import {
@@ -73,8 +74,33 @@ const BASE = "src/motion/library/typography";
 
 import { WaveformWords, waveformWordCues, waveformWordsDefaults, waveformWordsSchema } from "./WaveformWords";
 import { reelItemsIn } from "../reel";
+import {
+  SemanticWordPreview,
+  semanticWordDefaults,
+  semanticWordDuration,
+  semanticWordPreviewCues,
+  semanticWordPreviewSchema,
+} from "./SemanticWord";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "type-semantic-word",
+    category: "typography",
+    title: "Meaning in motion",
+    description:
+      "One word establishes a reading hold after the movement names it: gather, grow, align or land with weight. Uses real variable axes on full shaped type, with optional individual impacts for short capitals.",
+    tags: ["typography", "variable font", "cyrillic", "semantic", "collision", "editorial"],
+    component: SemanticWordPreview,
+    schema: semanticWordPreviewSchema,
+    defaultProps: semanticWordDefaults,
+    durationInFrames: semanticWordDuration(semanticWordDefaults),
+    durationForProps: semanticWordDuration,
+    formats: ["landscape", "vertical"],
+    importPath: `${BASE}/SemanticWord`,
+    usage:
+      '<SemanticWord text="Вместе" intent="auto" at={landingCue} colour={ink} />. The standalone specimen has four editorial examples.',
+    cues: semanticWordPreviewCues,
+  }),
   defineItem({
     id: "type-waveform-words",
     category: "typography",
@@ -818,6 +844,7 @@ const own: LibraryItem[] = [
       "One condensed word pops in above the shoulders and the speaker's head covers its lower letters, so it reads as part of the room. The Reels punchline device: one word, the payoff, at most once or twice a reel. Needs the subject track (a matte); never on a face-free shot.",
     tags: ["behind the head", "behind subject", "occlusion", "punchline", "reel", "big word", "footage"],
     component: BehindPopWord,
+    previewComponent: BehindPopWordPreview,
     schema: behindPopWordSchema,
     defaultProps: behindPopWordDefaults,
     durationInFrames: behindPopWordFrames(behindPopWordDefaults),
@@ -887,6 +914,7 @@ const own: LibraryItem[] = [
       'One or two words in a tilted red double frame, thrown in from twice the size and landing with a short shudder and an impact. Use on a spoken negation, a myth or a verdict ("no", "myth", "done"); beside or below the face, never on it.',
     tags: ["stamp", "slam", "verdict", "negation", "myth", "reel", "impact", "red", "footage"],
     component: Stamp,
+    previewProps: centredReelAnchor,
     schema: stampSchema,
     defaultProps: stampDefaults,
     durationInFrames: stampFrames(stampDefaults),

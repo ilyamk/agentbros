@@ -15,8 +15,26 @@ const importPath = (file: string): string => `src/motion/library/data/${file}`;
 
 import { BarsFormNumber, barsFormNumberCues, barsFormNumberDefaults, barsFormNumberSchema } from "./BarsFormNumber";
 import { reelItemsIn } from "../reel";
+import { RankedEvidence, rankedEvidenceCues } from "./RankedEvidence";
+import { rankedEvidenceDefaults, rankedEvidenceDuration, rankedEvidenceSchema } from "./ranked-evidence-plan";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "data-ranked-evidence",
+    category: "data",
+    title: "Rank a measured change",
+    description:
+      "Compare two named observations on the same signed scale. Bars change before they reorder. Stable identities, exact numbers, units and a visible source survive the move.",
+    tags: ["rank", "zero", "signed", "source", "data", "case-study", "comparison"],
+    component: RankedEvidence,
+    schema: rankedEvidenceSchema,
+    defaultProps: rankedEvidenceDefaults,
+    durationInFrames: rankedEvidenceDuration(rankedEvidenceDefaults),
+    durationForProps: rankedEvidenceDuration,
+    formats: ["landscape", "vertical"],
+    importPath: importPath("RankedEvidence"),
+    cues: rankedEvidenceCues,
+  }),
   defineItem({
     id: "bars-form-number",
     category: "data",

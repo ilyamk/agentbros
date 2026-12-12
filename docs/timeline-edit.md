@@ -22,6 +22,9 @@ Caption intervals use **source frames** and compile to output frames after
 trimming and playback-rate conversion. A source word crossing a split is clipped
 into the two owned output intervals.
 
+Studio aligns the visual peak with the cut, leaving audio and captions in place.
+See [transition timing and ownership](motion-library-release.md#editing-in-studio).
+
 `compileTimelineIR()` returns a deeply frozen snapshot with exact rational
 intervals and `durationInFrames` rounded up only for the final render boundary.
 A renderer must preserve these source mappings rather than rounding each edit.

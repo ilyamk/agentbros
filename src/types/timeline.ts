@@ -74,7 +74,7 @@ export const TimelineClipSchema = z
         z.object({ kind: z.literal("fade"), duration: RationalSchema }).strict(),
         /**
          * A library transition presentation (whip pan, zoom through…) centred on the cut into the next clip: the
-         * outgoing picture holds its last frame and the incoming its first for half the duration each; sound stays cut.
+         * outgoing picture holds its last frame and the incoming its first across the effect's window.
          */
         z
           .object({
@@ -85,6 +85,8 @@ export const TimelineClipSchema = z
               .max(200),
             duration: RationalSchema,
             props: z.record(z.string(), z.unknown()).optional(),
+            /** Studio-authored picture edit. Reel FX preserves this cut and does not place an automatic sound on it. */
+            source: z.literal("editor").optional(),
           })
           .strict(),
       ])

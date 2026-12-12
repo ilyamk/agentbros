@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
 
@@ -66,7 +66,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 - A schema is the only definition of its file: import or link it, never redeclare its shape.
 - Most schemas are `.strict()`: an unknown field is an error, so a new field lands in the schema before anything writes it.
 - Versions are literals (`schemaVersion`/`version: z.literal(1)`). A breaking change adds a literal and keeps the old shape as a `z.discriminatedUnion` branch (`RecordingEditRequestSchema`, versions 1–3), so old files parse; `migrateTimeline` (`src/lib/timeline-ir/legacy.ts`) is the explicit converter for timelines.
-- Motion plan shots (`creative.ts`) may carry `function`, `weight` and `picture`, the plan a `signature`; all optional.
+- Optional shot `carryMotion` names seam anchors. `editorial` declares inputs and locks for the shortlist.
 - `line-picture.ts` (2026-11-30): one vocabulary for a line's picture `{shows, link, source}`, used by script beats, plan shots, the critic's `lineMatch` and reference `lineToPicture` ([guide](../../docs/line-picture.md)).
 - Cue sheet cues (`film.ts`) carry the sound decision: `sfx` or `silent: {reason}`, `layers` on a hero, `weight`. Optional in the schema so old sheets parse; `cueDecision()` in `src/lib/audio/cut-decisions.ts` is the one rule for which cues must decide.
 - `reference.ts` layers are tracked per reference, not `.strict()`: new fields optional, enums only grow. `ShotCorrectionSchema` normalises a `move`'s `shotId` to `shotIds`; read corrections through `correctedShots()` (`src/lib/reference/corrected.ts`), and a technique's `typography`, one object or one per role, through `typographyEntries()`. `ReferenceSpeechTextSchema` serves both forms: the tracked `speech-text.json` is structure only (no `text`), the git-ignored `media/speech-text.full.json` holds the words; write it through `writeLayer` or `writeSpeechText` (`src/lib/reference/speech-text.ts`), which split them.

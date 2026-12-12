@@ -5,6 +5,7 @@ import { zoomBlur } from "../../../fx-camera";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { previewFaceWidth, ReelPreviewPlate } from "../preview-plate";
 import { landEase } from "./camera-cover";
 
 /**
@@ -198,26 +199,31 @@ export const LockedOnBrackets: React.FC<LockedOnBracketsProps> = (p) => {
 };
 
 /** Preview: the camera move and its brackets together, as a plan pairs them. */
-export const CamLockedOnPreview: React.FC<CamLockedOnProps> = (p) => (
-  <CameraPreview
-    state={(f) => camLockedOnAt(f - PREVIEW_LEAD, p)}
-    face={{ x: p.originX, y: p.originY, w: lockedOnBracketsDefaults.faceWidth / 1080 }}
-    front={
-      <Sequence from={PREVIEW_LEAD} layout="none">
-        <LockedOnBrackets
-          {...lockedOnBracketsDefaults}
-          ground="transparent"
-          anchorX={p.originX * 1080}
-          anchorY={p.originY * 1920}
-          zoom={p.scale}
-          inFrames={p.inFrames}
-          holdFrames={p.holdFrames}
-          exitFrames={p.releaseFrames}
-        />
-      </Sequence>
-    }
-  />
-);
+export const CamLockedOnPreview: React.FC<CamLockedOnProps> = (p) => {
+  const { width, height } = useVideoConfig();
+  const face = { x: p.originX, y: p.originY, w: lockedOnBracketsDefaults.faceWidth / 1080 };
+  return (
+    <CameraPreview
+      state={(f) => camLockedOnAt(f - PREVIEW_LEAD, p)}
+      plate={<ReelPreviewPlate face={face} />}
+      front={
+        <Sequence from={PREVIEW_LEAD} layout="none">
+          <LockedOnBrackets
+            {...lockedOnBracketsDefaults}
+            ground="transparent"
+            anchorX={p.originX * 1080}
+            anchorY={(p.originY * 1080 * height) / width}
+            faceWidth={(previewFaceWidth(face, width, height) * 1080) / width}
+            zoom={p.scale}
+            inFrames={p.inFrames}
+            holdFrames={p.holdFrames}
+            exitFrames={p.releaseFrames}
+          />
+        </Sequence>
+      }
+    />
+  );
+};
 const PREVIEW_LEAD = 8;
 
 /** Preview and overlay component: on a dark preview ground a neutral oval stands where the face would be. */
@@ -229,6 +235,22 @@ export const LockedOnBracketsPreview: React.FC<LockedOnBracketsProps> = (p) => (
     <LockedOnBrackets {...p} ground="transparent" />
   </AbsoluteFill>
 );
+
+export const LockedOnBracketsOnPlate: React.FC<LockedOnBracketsProps> = (p) => {
+  const { width, height } = useVideoConfig();
+  const face = { x: p.anchorX / 1080, y: p.anchorY / 1920, w: p.faceWidth / 1080 };
+  return (
+    <>
+      <ReelPreviewPlate face={face} />
+      <LockedOnBrackets
+        {...p}
+        ground="transparent"
+        anchorY={(face.y * 1080 * height) / width}
+        faceWidth={(previewFaceWidth(face, width, height) * 1080) / width}
+      />
+    </>
+  );
+};
 
 /** A neutral oval where the face would be, so the preview shows the brackets' clearance. */
 const FacePlaceholder: React.FC<{ anchorX: number; anchorY: number; faceWidth: number }> = (p) => {

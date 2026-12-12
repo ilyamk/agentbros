@@ -1,9 +1,10 @@
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, random, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { cameraCss, combineCameras } from "../../../fx-camera";
 import type { CameraState, Cue } from "../../types";
 import { LightPortrait } from "../light/LightPortrait";
+import { ReelPreviewPlate } from "../preview-plate";
 import { rgba } from "./shared";
 
 /**
@@ -52,18 +53,26 @@ export const uninstallAt = (frame: number, p: UninstallProps, seed = p.seed): Ca
 
 export const uninstallCues = (): Cue[] => [{ frame: 0, kind: "hit", weight: "hero", sfx: "glass", label: "glitch" }];
 
-export const UninstallPreview: React.FC<UninstallProps> = (p) => {
+export const UNINSTALL_PREVIEW_LEAD = 10;
+const UninstallPlate: React.FC<{ camera: UninstallProps; slices?: UninstallSlicesProps }> = ({ camera, slices }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const state = combineCameras([uninstallAt(frame, p)]);
+  const state = combineCameras([uninstallAt(frame - UNINSTALL_PREVIEW_LEAD, camera)]);
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0b0c" }}>
       <AbsoluteFill style={cameraCss(state, width, height)}>
-        <LightPortrait />
+        <ReelPreviewPlate mode="apparatus" subjectFrame={frame} />
       </AbsoluteFill>
+      {slices ? (
+        <Sequence from={UNINSTALL_PREVIEW_LEAD} layout="none">
+          <UninstallSlices {...slices} ground="transparent" />
+        </Sequence>
+      ) : null}
     </AbsoluteFill>
   );
 };
+
+export const UninstallPreview: React.FC<UninstallProps> = (p) => <UninstallPlate camera={p} />;
 
 export const uninstallSlicesSchema = z.object({
   glitchFrames: z.number().int().min(2).max(UNINSTALL_MAX_FRAMES).default(6),
@@ -176,3 +185,7 @@ export const UninstallSlices: React.FC<UninstallSlicesProps> = (p) => {
     </AbsoluteFill>
   );
 };
+
+export const UninstallSlicesOnPlate: React.FC<UninstallSlicesProps> = (p) => (
+  <UninstallPlate camera={{ ...uninstallDefaults, glitchFrames: p.glitchFrames, seed: p.seed }} slices={p} />
+);

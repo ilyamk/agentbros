@@ -32,6 +32,13 @@ For recorded workflow demos, the [Field Atlas pipeline guide](../examples/field-
 | Library        | `#/library`                             | The motion library's blocks with previews (read-only)                                                                                                                                                                                                                                             |
 | Settings       | `#/settings`                            | Language (English, Russian, Chinese), theme (dark studio, light), notifications per kind, paired browsers, hooks status per harness with the install command and an Install button (runs `harness:setup --hooks --apply` after a confirm; `GET /api/hooks`, `POST /api/hooks/install`), port hint |
 
+Open **Inspect preview** in the Library to see the full frame strip, choose a
+rendered aspect ratio and step to the main cue. The video loads on request and
+starts muted. Library cards use an uncropped poster or strip. The console serves
+local motion files from `out/library/motion` using catalogue IDs and declared
+formats. If an older valid render is the only one available, Studio marks it as
+such. A missing local video still permits review of the published strip.
+
 Route panels on the canvas:
 
 - **Film** (bespoke chain, replica): brief and strategy, discovery and truth, ideas, music, script, look, beat sheet, material, narration, animatic and build, critic and fixes, QA and delivery, final verdict. Idea and script pools are shown blind (anonymous ids, per-axis scores, pairwise results, the top three and the arguments against); the chosen one appears only after the user's step.

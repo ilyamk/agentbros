@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs";
+import type { EditorialInput, MotionPlan } from "../../types/creative";
+import type { CueSheet } from "../../types/film";
+import type { CatalogueItem } from "../library/catalogue";
 import type { BeatKind } from "../../types/fx-plan";
 
 /**
@@ -248,6 +251,155 @@ export function grammarBlocks(rows: readonly GrammarRow[] = GRAMMAR): string[] {
       for (const match of cell.matchAll(/`([a-z0-9-]+)`/g))
         if (!["ticks", "capture:app", "ugc-ad", "source"].includes(match[1]!)) ids.add(match[1]!);
   return [...ids];
+}
+
+type EditorialShot = MotionPlan["shots"][number];
+type Technique = NonNullable<EditorialShot["function"]>;
+
+const EDITORIAL_BEATS: Partial<Record<Technique, BeatKind>> = {
+  hook: "hook",
+  reveal: "reveal",
+  proof: "proof",
+  transition: "transition",
+  emphasis: "claim",
+  cta: "cta",
+};
+
+const REQUIRED_INPUTS: Readonly<Record<string, readonly EditorialInput[]>> = {
+  "re-card-drop": ["capture"],
+  "behind-headline-wall": ["artwork"],
+  "behind-profile-wall": ["artwork"],
+  "behind-orbit": ["artwork"],
+  "before-after-split": ["paired-plates"],
+  "fx-grade-swipe": ["paired-plates"],
+  "whip-pan": ["paired-plates"],
+  "light-burn": ["paired-plates"],
+  "zoom-through": ["paired-plates"],
+  "match-cut": ["paired-plates", "subject-track"],
+  "data-stat-odometer": ["verified-data"],
+};
+
+const cellIds = (value: string) => [...value.matchAll(/`([a-z0-9-]+)`/g)].map((match) => match[1]!);
+
+const requiredFor = (item: CatalogueItem): EditorialInput[] => {
+  const overlay = item.overlay;
+  const inputs = new Set(REQUIRED_INPUTS[item.id] ?? []);
+  if (overlay?.layers.includes("camera")) inputs.add("footage");
+  if (overlay?.needsSubject) inputs.add("subject-track");
+  if (overlay?.layers.includes("behind-subject")) inputs.add("matte");
+  if (overlay?.ui === "real-capture") inputs.add("capture");
+  if (overlay?.ui === "dated-replica") inputs.add("dated-reference");
+  return [...inputs];
+};
+
+type EditorialChoice = {
+  block: string;
+  why: string;
+  requires: EditorialInput[];
+  pairsWith: string[];
+  avoidWith: string[];
+  layers: NonNullable<CatalogueItem["overlay"]>["layers"];
+  cost: { estimate: "low" | "medium" | "high"; reason: string };
+};
+
+function checkCost(item: CatalogueItem): EditorialChoice["cost"] {
+  if (item.category === "three")
+    return { estimate: "high", reason: "Render dependent on geometry, lighting and the graphics backend." };
+  if (item.overlay?.layers.includes("behind-subject"))
+    return { estimate: "high", reason: "Prepare and composite a frame-matched subject matte." };
+  if (item.category === "transitions")
+    return { estimate: "medium", reason: "Two picture plates across a bounded seam." };
+  if (item.overlay?.layers.includes("camera"))
+    return { estimate: "medium", reason: "Transform and inspect the moving source plate." };
+  return { estimate: "low", reason: "Single page, graphic or typography layer." };
+}
+
+/** Read-only audition choices. Never alters a planned block, cue or approval. */
+export function editorialShortlist(plan: MotionPlan, catalogue: readonly CatalogueItem[], cueSheet?: CueSheet) {
+  const items = new Map(catalogue.map((item) => [item.id, item]));
+  return plan.shots.map((shot, index) => {
+    const editorial = shot.editorial;
+    const beat = shot.function ? EDITORIAL_BEATS[shot.function] : undefined;
+    const row = GRAMMAR.find((candidate) => beat && candidate.beats.includes(beat));
+    const strength = editorial?.intensity ?? 3;
+    const motion = strength > 3 ? row?.high : strength === 3 ? row?.mid : row?.low;
+    const control =
+      index + 1 < plan.shots.length
+        ? { action: "cut" as const, why: "Let the next shot carry the change without an added presentation." }
+        : { action: "hold" as const, why: "Let the final image settle for reading." };
+    const cues =
+      cueSheet?.cues.filter((cue) =>
+        cue.shotId
+          ? cue.shotId === shot.id
+          : cue.frame / cueSheet.fps >= shot.startFrame / plan.fps &&
+            cue.frame / cueSheet.fps < (shot.startFrame + shot.durationFrames) / plan.fps,
+      ) ?? [];
+    const sound = cues.some((cue) => cue.silent)
+      ? { action: "preserve" as const, why: "Keep the stated silence and its reason." }
+      : cues.some((cue) => cue.sfx && cue.sfx !== "none")
+        ? { action: "preserve" as const, why: "Keep the authored sound choices." }
+        : { action: "silent-control" as const, why: "Audition the picture without an added effect sound." };
+    const picked: EditorialChoice[] = [];
+    const blocked: { block: string; reasons: string[] }[] = [];
+    const current = (shot.blocks ?? []).filter((id) => !id.startsWith("custom:"));
+    const locked = editorial?.locked ?? false;
+    if (!locked && row && motion && !(strength === 1 && motion.startsWith("skip")) && motion !== "hard cut") {
+      const inherits = (cell: string) => /^(same|as 3)(?:$|[ ,])/.test(cell);
+      const low = cellIds(row.low);
+      const middle = [...(inherits(row.mid) ? low : []), ...cellIds(row.mid)];
+      const primary =
+        strength <= 2 ? low : strength === 3 ? middle : [...(inherits(row.high) ? middle : []), ...cellIds(row.high)];
+      const candidates = [...new Set([...primary, ...cellIds(row.alternatives)])];
+      const available = new Set(editorial?.inputs ?? []);
+      for (const id of candidates) {
+        const item = items.get(id);
+        if (!item || item.sparing || item.shotTechnique?.experiment || current.includes(id)) continue;
+        const requires = requiredFor(item);
+        const reasons = requires.filter((input) => !available.has(input)).map((input) => `missing ${input}`);
+        const range = item.overlay?.intensity;
+        if (range && (strength < range[0] || strength > range[1]))
+          reasons.push(`needs intensity ${range[0]}–${range[1]}`);
+        if (editorial?.format && !item.formats.includes(editorial.format))
+          reasons.push(`no ${editorial.format} composition`);
+        const avoidWith = item.overlay?.avoidWith ?? [];
+        const collisions = current.filter(
+          (active) => avoidWith.includes(active) || items.get(active)?.overlay?.avoidWith?.includes(id),
+        );
+        if (collisions.length) reasons.push(`conflicts with ${collisions.join(", ")}`);
+        if (
+          item.overlay?.class === "camera" &&
+          current.some((active) => items.get(active)?.overlay?.class === "camera")
+        )
+          reasons.push("a camera move is already placed");
+        if (item.overlay?.class === "major" && current.some((active) => items.get(active)?.overlay?.class === "major"))
+          reasons.push("a primary effect is already placed");
+        if (reasons.length) {
+          blocked.push({ block: id, reasons });
+          continue;
+        }
+        if (picked.length >= 2) continue;
+        picked.push({
+          block: id,
+          why: `${primary.includes(id) ? "Primary" : "Alternate"} grammar choice for ${beat}. ${item.description}`,
+          requires,
+          pairsWith: (item.overlay?.pairsWith ?? []).filter((pair) => items.has(pair)),
+          avoidWith,
+          layers: item.overlay?.layers ?? [],
+          cost: checkCost(item),
+        });
+      }
+    }
+    return {
+      shot: shot.id,
+      beat: beat ?? null,
+      locked,
+      existing: shot.blocks ?? [],
+      choices: picked,
+      blocked,
+      control,
+      sound,
+    };
+  });
 }
 
 const cell = (text: string, planned: ReadonlySet<string>) =>
