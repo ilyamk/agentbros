@@ -1,6 +1,7 @@
 /** The fixed shell (RFC 0004 §5.1): sidebar (a sheet below 1024 px), routed main, notifications, search, live region. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Menu } from "lucide-react";
+import { Catalogue } from "./catalogue";
+import { Menu, Search } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { useConsole, useConsoleStore } from "@/store/context";
 import { navigate, useRoute } from "@/lib/router";
@@ -29,7 +30,7 @@ export function AppShell() {
   const notices = useConsole((s) => s.notices);
   const session = useConsole((s) => s.session);
   const shellWatches = route.name !== "project" && route.name !== "home" && route.name !== "metrics";
-  const waiting = useConsole((s) => s.home.data?.waiting.length ?? 0);
+  const waiting = useConsole((s) => s.home.data?.projects.reduce((sum, p) => sum + p.waiting, 0) ?? 0);
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const openSearch = useCallback(() => setSearch(true), []);
@@ -39,6 +40,22 @@ export function AppShell() {
   useEffect(() => {
     if (session.status === "ready" && shellWatches) store.watch(undefined);
   }, [store, session.status, shellWatches]);
+
+  const watchedProject = route.name === "project" ? route.project : undefined;
+  useEffect(() => {
+    if (store.client.mode !== "http" || session.status !== "ready") return;
+    const refresh = () => {
+      if (document.hidden) return;
+      if (watchedProject) void store.loadView(watchedProject);
+      else void store.loadHome();
+    };
+    const timer = window.setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [store, session.status, watchedProject]);
 
   // Confirmations fade out by themselves; errors and warnings stay until dismissed.
   useEffect(() => {
@@ -80,7 +97,14 @@ export function AppShell() {
         />
       </main>
     );
-  else if (route.name === "home") page = <HomePage />;
+  else if (route.name === "materials" || route.name === "attention")
+    page = (
+      <main id="main" tabIndex={-1} className="min-w-0 p-4 lg:p-8">
+        <Catalogue key={route.name} scope={route.name} />
+      </main>
+    );
+  else if (route.name === "home" || route.name === "projects")
+    page = <HomePage projectsOnly={route.name === "projects"} />;
   else if (route.name === "settings") page = <SettingsPage focusKeys={route.focusKeys} />;
   else if (route.name === "library") page = <LibraryPage />;
   else if (route.name === "metrics") page = <MetricsPage />;
@@ -107,7 +131,7 @@ export function AppShell() {
           {d.app.skipToContent}
         </a>
         <div className="flex min-h-dvh">
-          <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r bg-sidebar text-sidebar-foreground lg:block">
+          <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 border-r bg-sidebar text-sidebar-foreground lg:block">
             <SidebarNav onSearch={openSearch} />
           </aside>
           <div className="flex min-w-0 flex-1 flex-col">
@@ -130,6 +154,15 @@ export function AppShell() {
               <a href="#/" className="truncate text-sm font-semibold lg:hidden">
                 {d.app.name}
               </a>
+              <button
+                type="button"
+                onClick={openSearch}
+                className="hidden w-72 items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm text-muted-foreground hover:text-foreground lg:flex"
+              >
+                <Search aria-hidden="true" className="size-4" />
+                {d.nav.search}
+                <kbd className="ms-auto rounded border px-1.5">/</kbd>
+              </button>
               <div className="ms-auto flex items-center">
                 <GithubButton />
               </div>

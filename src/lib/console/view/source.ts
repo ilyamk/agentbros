@@ -27,7 +27,7 @@ import { MetricsCache, type ConsoleMetrics } from "../metrics";
 import { JournalCache } from "./activity";
 import { buildProjectView, isProject } from "./build";
 import { sha256, statOf, projectPaths, type ProjectPaths } from "./files";
-import { readMoney } from "./money";
+
 import { projectSummary } from "./summary";
 
 /** Clock-bound fields (durations, today's runs, card expiry) are refreshed at least this often. */
@@ -39,6 +39,15 @@ type ProjectState = {
   revision: number;
   fingerprint?: string;
   cached?: { revision: number; builtAt: number; view: ProjectView };
+  summary?: {
+    revision: number;
+    builtAt: number;
+    month: number;
+    view: ProjectView;
+    spent: number;
+    estimated: number;
+    unknown: number;
+  };
   journal: JournalCache;
   watchers: number;
   /** Set while watched: pushes `view.changed` for a change found by the fingerprint rather than a watcher. */
@@ -89,7 +98,7 @@ export class ProjectorDataSource implements ConsoleDataSource {
   private readonly hubs = new Map<string, Hub>();
   private homeRevision = 0;
   private homeFingerprint?: string;
-  /** Items this month with an unknown price, from the last `listProjects()` (the contract has no field for it yet). */
+  /** Items this month with an unknown price, from the last `listProjects()`. */
   monthUnknownPriced = 0;
   private metricsCache?: MetricsCache;
 
@@ -169,22 +178,53 @@ export class ProjectorDataSource implements ConsoleDataSource {
     month.setHours(0, 0, 0, 0);
     let monthSpentUsd = 0;
     let monthUnknownPriced = 0;
+    const unreadableProjects: string[] = [];
+    let monthEstimatedUsd = 0;
+    const now = this.now();
     for (const id of this.projectIds()) {
-      const view = await this.view(id).catch(() => undefined);
-      if (!view) continue;
-      const state = this.projects.get(id);
+      const state = this.state(id);
       if (!state) continue;
-      projects.push(projectSummary(view, state.paths));
-      waiting.push(...view.waiting);
       try {
-        const { money } = readMoney(state.paths, { since: month.getTime() });
-        monthSpentUsd += money.spentUsd;
-        monthUnknownPriced += money.unknownPriced;
+        let row = state.summary;
+        // Home watches the projects tree. Recheck unwatched files and missed changes on expiry.
+        const fresh = row && now - row.builtAt < VIEW_MAX_AGE_MS;
+        const revision = this.hubs.has("") && fresh ? state.revision : this.refresh(state);
+        if (
+          !row ||
+          row.revision !== revision ||
+          row.month !== month.getTime() ||
+          now - row.builtAt >= VIEW_MAX_AGE_MS
+        ) {
+          let spent = 0,
+            estimated = 0,
+            unknown = 0;
+          const view = buildProjectView(this.rootDir, id, {
+            revision,
+            now,
+            journal: state.journal,
+            summary: true,
+            onEntry(entry) {
+              if (entry.at < month.getTime()) return;
+              spent += entry.spentUsd;
+              estimated += entry.estimatedUsd;
+              unknown += entry.unknownPriced;
+            },
+          });
+          if (!view) continue;
+          row = state.summary = { revision, builtAt: now, month: month.getTime(), view, spent, estimated, unknown };
+        }
+        const { view } = row;
+        projects.push(projectSummary(view, state.paths));
+        waiting.push(...view.waiting);
+        if (view.money.incomplete) unreadableProjects.push(id);
+        monthSpentUsd += row.spent;
+        monthEstimatedUsd += row.estimated;
+        monthUnknownPriced += row.unknown;
+        if (view.qa.delivery?.ok && view.media.latestRender)
+          deliveries.push({ project: id, media: view.media.latestRender, checkedAt: view.qa.delivery.checkedAt });
       } catch {
-        // a corrupt store is already an advisory in its view
+        unreadableProjects.push(id);
       }
-      if (view.qa.delivery?.ok && view.media.latestRender)
-        deliveries.push({ project: id, media: view.media.latestRender, checkedAt: view.qa.delivery.checkedAt });
     }
     projects.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.id.localeCompare(b.id));
     this.monthUnknownPriced = monthUnknownPriced;
@@ -192,9 +232,11 @@ export class ProjectorDataSource implements ConsoleDataSource {
       v: 1,
       projects,
       waiting: waiting.sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id)).slice(0, 200),
-      // A total missing unknown-priced items would read as complete: it is left out until the contract can carry the
-      // count beside it (see `monthUnknownPriced`); each project's view still shows its own count.
-      ...(monthUnknownPriced === 0 ? { monthSpentUsd: Math.round(monthSpentUsd * 1e6) / 1e6 } : {}),
+      monthSpentUsd: Math.round(monthSpentUsd * 1e6) / 1e6,
+      monthEstimatedUsd: Math.round(monthEstimatedUsd * 1e6) / 1e6,
+      monthUnknownPriced,
+      unreadableProjects,
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       recentDeliveries: deliveries.sort((a, b) => b.checkedAt.localeCompare(a.checkedAt)).slice(0, 50),
     };
   }
@@ -339,7 +381,9 @@ export class ProjectorDataSource implements ConsoleDataSource {
     if (!statOf(this.projectsDir)?.isDirectory()) return () => undefined;
     return watchTree(
       this.projectsDir,
-      () => {
+      (changed) => {
+        const ids = new Set(changed.map((file) => file.split("/")[0]));
+        for (const [id, state] of this.projects) if (!changed.length || ids.has(id)) state.summary = undefined;
         this.homeRevision += 1;
         emit({ type: "view.changed", revision: this.homeRevision });
       },

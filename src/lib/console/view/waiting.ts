@@ -39,9 +39,9 @@ export function cardDecisions(paths: ProjectPaths, cards: readonly Card[], files
   });
 }
 
-/** Newest first (cards and gates alike), at most 64. */
+/** Newest first (cards and gates alike). */
 export const sortWaiting = (decisions: Decision[]): Decision[] =>
-  [...decisions].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id)).slice(0, 64);
+  [...decisions].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
 
 /** The project's waiting decisions plus what could not be derived, as advisory lines. */
 export function waitingWithAdvisories(

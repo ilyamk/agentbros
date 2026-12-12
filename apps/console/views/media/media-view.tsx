@@ -5,6 +5,7 @@
  * their state, error, money, prompt and result; the Preparation album the latest model preparation. Read-only: it shows
  * `view.gallery` and `view.generations`, which the server rebuilds from the project's files as they change.
  */
+import { Catalogue } from "@/shell/catalogue";
 import { useState } from "react";
 import type { MediaAlbum, MediaItem, ProjectView } from "@contract";
 import { MEDIA_ALBUMS } from "@contract";
@@ -26,8 +27,8 @@ const comparable = (a: MediaItem["media"], b: MediaItem["media"]) =>
 export function albumCounts(view: ProjectView): Record<MediaAlbum, number> {
   const counts = Object.fromEntries(MEDIA_ALBUMS.map((album) => [album, 0])) as Record<MediaAlbum, number>;
   for (const item of view.gallery?.items ?? []) counts[item.album] += 1;
-  counts.generations += view.generations?.jobs.length ?? 0;
-  if (view.generations?.preparation) counts.preparation += 1;
+  counts.generations += view.generations?.jobs.filter((job) => job.output).length ?? 0;
+  // A preparation receipt is metadata. Its files are counted in the gallery.
   return counts;
 }
 
@@ -115,7 +116,10 @@ export function MediaView({ view }: { view: ProjectView }) {
   const { d } = useI18n();
   const counts = albumCounts(view);
   const total = MEDIA_ALBUMS.reduce((sum, album) => sum + counts[album], 0);
-  const first = counts.generations ? "generations" : (MEDIA_ALBUMS.find((album) => counts[album]) ?? "sources");
+  const [browse, setBrowse] = useState(false);
+  const attempts = view.generations?.totalJobs ?? view.generations?.jobs.length ?? 0;
+  const first =
+    attempts || counts.generations ? "generations" : (MEDIA_ALBUMS.find((album) => counts[album]) ?? "sources");
   const [album, setAlbum] = useState<string>(first);
   return (
     <section aria-labelledby="media-heading" className="flex flex-col gap-3">
@@ -125,7 +129,21 @@ export function MediaView({ view }: { view: ProjectView }) {
         </h2>
         <p className="text-sm text-muted-foreground">{d.mediaTab.subtitle}</p>
       </div>
-      {total ? (
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        <span>
+          {d.studio.files} ·{" "}
+          {view.gallery?.truncated || attempts > (view.generations?.jobs.length ?? 0) ? total + "+" : total}
+        </span>
+        <span>
+          {d.studio.attempts} · {attempts}
+        </span>
+        <button type="button" className="text-link underline" aria-expanded={browse} onClick={() => setBrowse(!browse)}>
+          {d.studio.allFiles}
+        </button>
+      </div>
+      {browse ? (
+        <Catalogue scope="materials" project={view.project.id} revision={view.revision} />
+      ) : total || attempts || view.generations?.preparation ? (
         <Tabs value={album} onValueChange={setAlbum}>
           <TabsList aria-label={d.mediaTab.albums} className="h-auto flex-wrap">
             {MEDIA_ALBUMS.filter((name) => name !== "unregistered" || counts.unregistered).map((name) => (

@@ -30,7 +30,7 @@ import { deriveWaiting } from "./view/waiting";
  */
 export const NEXT_CURSOR_DIR = `${CONSOLE_OUT_DIR}/next-cursor`;
 /** How long a next-step command waits for a new server (D16: low latency; a live one is reused at once). */
-export const NEXT_START_TIMEOUT_MS = 4000;
+export const NEXT_START_TIMEOUT_MS = 10_000;
 /** At most this many decisions per answer (newest kept); the first answer for a project shows only the last few. */
 export const APPLIED_SINCE_MAX = 10;
 export const APPLIED_SINCE_FIRST = 3;

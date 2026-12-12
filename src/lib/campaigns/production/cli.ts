@@ -1,3 +1,4 @@
+import { consoleNextFields } from "../../console/next-block";
 import path from "node:path";
 import { assertPathWithin, parseArgs, runScript, CliErrorObject } from "../../cli";
 import { requireUserWords } from "../../cli/user-words";
@@ -96,7 +97,14 @@ export function campaignCli(mode: "production" | "next" | "brief" | "approve" | 
     if (mode !== "execute" && args["allow-paid"]) refuse("Paid authority is accepted only by campaign:execute");
     if (args["max-tasks"] !== undefined && (!Number.isInteger(args["max-tasks"]) || args["max-tasks"] < 1))
       refuse("max-tasks must be a positive integer");
-    if (mode === "next") return { metadata: campaignNext(root, id) };
+    if (mode === "next")
+      return {
+        metadata: {
+          ...campaignNext(root, id),
+          projectId: id,
+          ...(await consoleNextFields({ rootDir: root, project: id })),
+        },
+      };
     if (mode === "brief") {
       if (!args.task) refuse("Select an agent task");
       const result = campaignBrief(root, id, args.task);
@@ -145,6 +153,9 @@ export function campaignCli(mode: "production" | "next" | "brief" | "approve" | 
           reusePlan: plan.reusePlan?.slice(0, 20),
           truncated: plan.members.length > 20,
           ...(args.action !== "plan" ? { planFile: file } : {}),
+          ...(args.action === "init"
+            ? { projectId: id, ...(await consoleNextFields({ rootDir: root, project: id })) }
+            : {}),
           generationRequests: 0,
           productionReady: false,
         },

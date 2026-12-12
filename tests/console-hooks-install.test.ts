@@ -96,7 +96,13 @@ test("entries: relative commands, bounded handlers and matchers scoped to each r
         assert.equal(hook.event, "PostToolUse");
         assert.equal(hook.matcher, CONSOLE_PRESENT_MATCHER);
         const matcher = new RegExp(hook.matcher!);
-        for (const tool of ["Bash", "mcp__agentbros__avc_next", "mcp__agentbros__avc_film_init"])
+        for (const tool of [
+          "Bash",
+          "mcp__agentbros__avc_next",
+          "mcp__agentbros__avc_film_init",
+          "mcp__agentbros__avc_campaign_next",
+          "avc_campaign_production",
+        ])
           assert.ok(matcher.test(tool));
         assert.ok(!matcher.test("mcp__agentbros__avc_generate_video"));
       } else if (["PreToolUse", "PostToolUse", "PostToolUseFailure"].includes(hook.event))

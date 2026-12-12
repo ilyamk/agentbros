@@ -36,7 +36,7 @@ const row = (id: string, status: StepStatus = "pending"): StepRow => ({ id, titl
 describe("step rail model", () => {
   it("maps every status to one motion", () => {
     for (const status of STEP_STATUSES) expect(stepMotion(status)).toBe(EXPECTED_MOTION[status]);
-    expect(stepMotion("pending", true)).toBe("orbit");
+    expect(stepMotion("ready")).toBe("ready");
     expect(new Set(STEP_STATUSES.map((status) => stepMotion(status)))).toEqual(new Set(MOTIONS));
   });
 

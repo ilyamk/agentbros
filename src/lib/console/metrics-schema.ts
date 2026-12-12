@@ -35,6 +35,7 @@ export const MetricsProjectSchema = z.strictObject({
   waiting: Count,
   refused: Count,
   spentUsd: Usd,
+  estimatedUsd: Usd.optional(),
   reservedUsd: Usd,
   /** Jobs and ledger rows whose price is unknown: never counted as 0 in `spentUsd`. */
   unknownPriced: Count,
@@ -81,6 +82,7 @@ export const ConsoleMetricsSchema = z.strictObject({
   steps: z.array(MetricsStepSchema).max(200),
   spend: z.strictObject({
     spentUsd: Usd,
+    estimatedUsd: Usd.optional(),
     reservedUsd: Usd,
     unknownPriced: Count,
     /** Projects whose job store or ledger could not be read: the sums leave them out, so spend is unknown, not $0. */
@@ -91,12 +93,13 @@ export const ConsoleMetricsSchema = z.strictObject({
      * could not be tied to a step. Optional only so older metrics files still parse; computeMetrics always writes it.
      */
     wasted: z.strictObject({ usd: Usd, items: Count, unknownPriced: Count, unattributed: Count }).optional(),
-    /** Calendar months (UTC), newest first; `unreadable` as above, for that month. */
+    /** Local calendar months, newest first; `unreadable` as above, for that month. */
     months: z
       .array(
         z.strictObject({
           month: z.string().regex(/^\d{4}-\d{2}$/),
           spentUsd: Usd,
+          estimatedUsd: Usd.optional(),
           unknownPriced: Count,
           unreadable: Count,
         }),

@@ -27,7 +27,9 @@ import {
   validateProjectId,
   assertPathWithin,
 } from "../src/lib/cli/index.js";
-import { readLedger, totalUsd } from "../src/lib/cli/cost-log.js";
+import { ledgerOperationId, readLedgerRows, readMoney, type Money } from "../src/lib/console/view/money.js";
+import { projectPaths } from "../src/lib/console/view/files.js";
+import { type CostEntry, totalUsd } from "../src/lib/cli/cost-log.js";
 import { pipelineDir } from "../src/lib/pipeline/paths.js";
 import { OperationStore } from "../src/lib/jobs/store.js";
 
@@ -56,35 +58,36 @@ interface Aggregate {
   byModel: Record<string, { units: number; usd: number | null; count: number }>;
 }
 
-function aggregate(entries: ReturnType<typeof readLedger>): Aggregate {
+function aggregate(entries: CostEntry[]): Aggregate {
   const out: Aggregate = {
     totalUsd: totalUsd(entries),
     totalEntries: entries.length,
     unknownEntries: entries.filter((e) => (e.actualUsd ?? e.estimatedUsd) == null).length,
     knownSubtotalUsd: entries.reduce((sum, e) => sum + (e.actualUsd ?? e.estimatedUsd ?? 0), 0),
-    byStage: {},
-    byService: {},
-    byModel: {},
+    byStage: Object.create(null),
+    byService: Object.create(null),
+    byModel: Object.create(null),
   };
   for (const e of entries) {
     const cost = e.actualUsd ?? e.estimatedUsd;
     const stage = e.stage ?? "unknown";
+    const model = e.model ?? "unknown";
+    const service = e.service ?? "unknown";
     out.byStage[stage] = cost == null || out.byStage[stage] === null ? null : (out.byStage[stage] ?? 0) + cost;
-    out.byService[e.service] =
-      cost == null || out.byService[e.service] === null ? null : (out.byService[e.service] ?? 0) + cost;
-    if (!out.byModel[e.model]) {
-      out.byModel[e.model] = { units: 0, usd: 0, count: 0 };
+    out.byService[service] =
+      cost == null || out.byService[service] === null ? null : (out.byService[service] ?? 0) + cost;
+    if (!out.byModel[model]) {
+      out.byModel[model] = { units: 0, usd: 0, count: 0 };
     }
-    out.byModel[e.model].units += e.units ?? 0;
-    out.byModel[e.model].usd =
-      cost == null || out.byModel[e.model].usd === null ? null : out.byModel[e.model].usd! + cost;
-    out.byModel[e.model].count += 1;
+    out.byModel[model].units += Number.isFinite(e.units) ? e.units! : 0;
+    out.byModel[model].usd = cost == null || out.byModel[model].usd === null ? null : out.byModel[model].usd! + cost;
+    out.byModel[model].count += 1;
   }
   return out;
 }
 
-function fmtUsd(v: number | null): string {
-  if (v === null) return "Unknown";
+function fmtUsd(v: number | null | undefined): string {
+  if (v == null) return "Unknown";
   return `$${v.toFixed(4).replace(/\.?0+$/, "")}`;
 }
 
@@ -94,13 +97,12 @@ type Pending = (ReturnType<OperationStore["pendingReconciliation"]>[number] & { 
  * Pending jobs whose estimate the ledger already holds (Higgsfield writes an estimate row at its result, actual null):
  * that amount is inside `totalUsd` as an estimate, so it is not added again as reserved-outside-the-total (2026-12-10).
  */
-function markLedgerEstimates(
-  pending: ReturnType<OperationStore["pendingReconciliation"]>,
-  raw: ReturnType<typeof readLedger>,
-): Pending {
+function markLedgerEstimates(pending: ReturnType<OperationStore["pendingReconciliation"]>, raw: CostEntry[]): Pending {
   return pending.map((job) => {
     const estimate = raw
-      .filter((row) => row.operationId === job.operationId && row.actualUsd == null && (row.estimatedUsd ?? 0) > 0)
+      .filter(
+        (row) => ledgerOperationId(row) === job.operationId && row.actualUsd == null && (row.estimatedUsd ?? 0) > 0,
+      )
       .reduce((sum, row) => sum + (row.estimatedUsd ?? 0), 0);
     return estimate > 0 ? { ...job, estimateInTotalUsd: estimate } : job;
   });
@@ -109,17 +111,33 @@ function markLedgerEstimates(
 function buildMarkdown(
   projectId: string,
   agg: Aggregate,
-  raw: ReturnType<typeof readLedger>,
-  pending: Pending,
+  raw: CostEntry[],
+  pending: Pending | null,
+  money: Money,
 ): string {
   const lines: string[] = [];
   lines.push(`# Cost report — ${projectId}\n`);
+  lines.push(
+    "**Confirmed** " +
+      fmtUsd(money.spentUsd) +
+      " · **Reserved** " +
+      fmtUsd(pending ? money.reservedUsd : null) +
+      " · **Standalone estimates** " +
+      fmtUsd(money.estimatedUsd ?? 0) +
+      " · **Unknown prices** " +
+      money.unknownPriced +
+      "\n",
+  );
+  if (money.incomplete) lines.push("Some records could not be read. Totals may be incomplete.\n");
+  lines.push("## Ledger only\n");
   lines.push(`**Combined recorded actual/estimated total:** ${fmtUsd(agg.totalUsd)}  `);
   lines.push(`**Known subtotal:** ${fmtUsd(agg.knownSubtotalUsd)}; **Unpriced entries:** ${agg.unknownEntries}  `);
   lines.push(`**Ledger entries:** ${agg.totalEntries}\n`);
 
   // Durable paid jobs (fal and others) write no ledger rows: a submitted job without a receipt is reserved, not spent.
-  if (pending.length) {
+  if (!pending)
+    lines.push("The pending operation list could not be read. Check the operation store before reconciling.\n");
+  if (pending?.length) {
     const outside = pending.filter((job) => job.estimateInTotalUsd === undefined);
     lines.push("## Reserved, awaiting a billing receipt\n");
     lines.push(
@@ -134,9 +152,11 @@ function buildMarkdown(
 
   if (agg.totalEntries === 0) {
     lines.push(
-      pending.length
-        ? "_No cost-ledger rows; see the reserved jobs above._\n"
-        : "_No paid API calls recorded for this project._\n",
+      money.incomplete
+        ? "_No readable ledger rows._\n"
+        : pending?.length
+          ? "_No cost-ledger rows; see the reserved jobs above._\n"
+          : "_No cost-ledger rows recorded for this project._\n",
     );
     return lines.join("\n");
   }
@@ -170,10 +190,9 @@ function buildMarkdown(
   lines.push("| Time | Stage | Service / model | Asset | Units | Estimated | Actual |");
   lines.push("|---|---|---|---|---|---|---|");
   for (const e of [...raw].reverse()) {
-    const cost = e.actualUsd ?? e.estimatedUsd;
     const t = e.ts.split("T")[1]?.split(".")[0] ?? e.ts;
     lines.push(
-      `| ${t} | ${e.stage ?? "-"} | ${e.service} / \`${e.model}\` | ${e.assetId ?? "-"} | ${e.units}${e.unitName} | ${fmtUsd(e.estimatedUsd)} | ${e.actualUsd != null ? fmtUsd(e.actualUsd) : "-"} |`,
+      `| ${t} | ${e.stage ?? "-"} | ${e.service ?? "unknown"} / \`${e.model ?? "unknown"}\` | ${e.assetId ?? "-"} | ${e.units ?? "-"}${e.unitName ?? ""} | ${fmtUsd(e.estimatedUsd)} | ${e.actualUsd != null ? fmtUsd(e.actualUsd) : "-"} |`,
     );
   }
   lines.push("");
@@ -202,17 +221,28 @@ runScript(async () => {
   }
 
   emitProgress(`Reading ledger for ${projectId}…`);
-  const entries = readLedger(projectId);
+  const paths = projectPaths(process.cwd(), projectId);
+  const warnings: string[] = [];
+  const entries = readLedgerRows(paths, warnings);
   const agg = aggregate(entries);
-  const pending = markLedgerEstimates(new OperationStore(projectId).pendingReconciliation(), entries);
+  if (warnings.length) agg.totalUsd = null;
+  const { money, advisories } = readMoney(paths, { summary: true, ledgerRows: entries });
+  warnings.push(...advisories);
+  let pending: Pending | null = null;
+  try {
+    pending = markLedgerEstimates(new OperationStore(projectId).pendingReconciliation(), entries);
+  } catch {
+    warnings.push("Pending operations could not be read.");
+  }
+  if (warnings.length) money.incomplete = true;
   const reservedMicros = pending
-    .filter((job) => job.estimateInTotalUsd === undefined)
+    ?.filter((job) => job.estimateInTotalUsd === undefined)
     .reduce((sum, job) => sum + Math.round(job.reservedUsd * 1_000_000), 0);
 
   let outPath: string | undefined;
   if (!jsonOnly) {
     outPath = path.join(dir, "cost-report.md");
-    writeFileSync(outPath, buildMarkdown(projectId, agg, entries, pending), { encoding: "utf-8" });
+    writeFileSync(outPath, buildMarkdown(projectId, agg, entries, pending, money), { encoding: "utf-8" });
     emitProgress(`Wrote ${outPath}`);
   }
 
@@ -220,6 +250,12 @@ runScript(async () => {
     outputs: outPath ? [outPath] : [],
     metadata: {
       projectId,
+      confirmedUsd: money.spentUsd,
+      standaloneEstimatedUsd: money.estimatedUsd ?? 0,
+      reservedUsd: pending ? money.reservedUsd : null,
+      unknownPriced: money.unknownPriced,
+      incomplete: money.incomplete ?? false,
+      ...(warnings.length ? { warnings } : {}),
       totalUsd: agg.totalUsd,
       totalEntries: agg.totalEntries,
       unknownEntries: agg.unknownEntries,
@@ -230,7 +266,7 @@ runScript(async () => {
       // Durable jobs with a paid attempt and no receipt or release. `reservedUnreconciledUsd` sums those outside
       // totalUsd; one with `estimateInTotalUsd` is already inside totalUsd at its estimate.
       pendingReconciliation: pending,
-      reservedUnreconciledUsd: reservedMicros / 1_000_000,
+      reservedUnreconciledUsd: reservedMicros === undefined ? null : reservedMicros / 1_000_000,
     },
   };
 });

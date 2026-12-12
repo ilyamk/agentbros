@@ -128,6 +128,8 @@ Shot-level 3D techniques are discoverable through the motion library catalogue. 
 
 Paid generation inside any step goes `providers/` → `jobs/` (durable, resumable by operation ID) → `budget/` admission, with prices from `pricing.ts` and the model registry ([paid execution](paid-execution.md)).
 
+The console reads bounded project views and smaller home summaries from the same projector. `src/lib/console/view/catalogue.ts` reads full lists on demand for search and pagination. The journal can add descriptive work to a route. Only the existing decision and job paths may change its approvals or money.
+
 ## Single sources of truth
 
 Change the fact here. Everything else reads it or is generated from it.

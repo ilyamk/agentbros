@@ -61,7 +61,7 @@ export function renderRef(
 }
 
 /** The media section. */
-export function readMedia(paths: ProjectPaths): ProjectView["media"] {
+export function readMedia(paths: ProjectPaths, full = false): { media: ProjectView["media"]; truncated: boolean } {
   const codeMtime = newestMtime(path.join(paths.rootDir, "src", "projects", paths.id));
   const found: { relative: string; mtime: number }[] = [];
   const walk = (directory: string, prefix: string, depth: number) => {
@@ -99,16 +99,23 @@ export function readMedia(paths: ProjectPaths): ProjectView["media"] {
       ? build.composition.trim().slice(0, 128)
       : undefined;
   const refs = found
-    .slice(0, MAX_RENDERS + 2)
+    .filter(
+      (file, index) => full || index < MAX_RENDERS + 2 || finals.has(file.relative) || file.relative === "animatic.mp4",
+    )
     .map((item) => renderRef(paths, item.relative, labelOf(item.relative), codeMtime))
     .filter((ref): ref is MediaRef => !!ref)
     .map((ref) => (composition && finals.has(ref.path) ? { ...ref, composition } : ref));
   const latestRender = refs.find((ref) => finals.has(ref.path));
   const animatic = refs.find((ref) => ref.path === "animatic.mp4");
-  const renders = refs.filter((ref) => ref !== latestRender && ref !== animatic).slice(0, MAX_RENDERS);
+  const renders = refs
+    .filter((ref) => ref !== latestRender && ref !== animatic)
+    .slice(0, full ? refs.length : MAX_RENDERS);
   return {
-    ...(latestRender ? { latestRender } : {}),
-    ...(animatic ? { animatic } : {}),
-    ...(renders.length ? { renders } : {}),
+    truncated: !full && found.length > renders.length + Number(!!latestRender) + Number(!!animatic),
+    media: {
+      ...(latestRender ? { latestRender } : {}),
+      ...(animatic ? { animatic } : {}),
+      ...(renders.length ? { renders } : {}),
+    },
   };
 }

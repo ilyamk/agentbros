@@ -20,7 +20,7 @@ Last updated: 2026-12-12
 - Never track machine paths, run logs or replay snapshots. Diagnostics go in ignored `out/qa/`; tracked docs describe current contracts, provenance and active scope.
 - Fixtures establish neither live-provider nor human creative acceptance.
 - Prefer existing guides. Index new guides in the README and below. Start plans with a `Status:` line.
-- [Console](console.md): strategy editing, approvals, project settings and API keys.
+- [Console](console.md) covers review, media, spend, project settings and keys.
 - Before cleanup: `pnpm repo:hygiene --check` and `pnpm docs:audit --write` ([policy](cleanup.md)). Logs remain diagnostics.
 
 ## Guides

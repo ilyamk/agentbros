@@ -17,7 +17,8 @@ import {
   type ModelPreparationView,
 } from "../../../types/console";
 import type { GenerationJob } from "../../jobs/types";
-import { locate, mediaKind, readJsonFile, statOf, text, type ProjectPaths } from "./files";
+import { resolveConfined } from "../../local-server/paths";
+import { hashFile, locate, mediaKind, readJsonFile, statOf, text, type ProjectPaths } from "./files";
 import { jobCostUsd, jobNoCharge, openStore } from "./money";
 
 const MAX_JOBS = 200;
@@ -55,7 +56,11 @@ export function mediaRef(paths: ProjectPaths, file: string, label?: string): Med
   if (!where || where.root !== "project" || !isSafeRelativePath(where.path)) return undefined;
   const kind = mediaKind(where.path);
   if (!kind || kind === "document") return undefined;
-  if (!statOf(path.join(paths.projectDir, where.path))?.isFile()) return undefined;
+  try {
+    if (!statOf(resolveConfined(paths.projectDir, where.path))?.isFile()) return undefined;
+  } catch {
+    return undefined;
+  }
   return { path: where.path, kind, ...(label ? { label: label.slice(0, 160) } : {}) };
 }
 
@@ -78,11 +83,75 @@ function originalNames(paths: ProjectPaths): Map<string, string> {
   return names;
 }
 
+function verifiedTakes(paths: ProjectPaths, assets: Map<string, AssetSummary>) {
+  const takes = new Map<string, MediaRef>();
+  try {
+    const base = resolveConfined(paths.projectDir, "voiceover");
+    for (const entry of readdirSync(base, { withFileTypes: true })) {
+      if (!entry.isFile() || entry.name.startsWith(".") || !entry.name.endsWith(".take.json")) continue;
+      const receipt = record(readJsonFile(path.join(base, entry.name)));
+      if (
+        typeof receipt?.operationId !== "string" ||
+        typeof receipt.assetId !== "string" ||
+        typeof receipt.sha256 !== "string" ||
+        assets.get(receipt.assetId)?.sha256 !== receipt.sha256
+      )
+        continue;
+      const name = entry.name.slice(0, -10);
+      const file = path.join(base, name);
+      const ref = mediaRef(paths, file, name);
+      if (ref?.kind === "audio" && hashFile(file) === receipt.sha256)
+        takes.set(receipt.operationId, { ...ref, sha256: receipt.sha256 });
+    }
+  } catch {
+    /* Voiceover is optional. */
+  }
+  return takes;
+}
+
+export function publishedFiles(job: GenerationJob, paths: ProjectPaths): MediaRef[] {
+  const published = record(record(job.result)?.published);
+  if (!SHOWN.has(job.state) || !Array.isArray(published?.outputs) || !Array.isArray(published.hashes)) return [];
+  const hashes = published.hashes;
+  return published.outputs.flatMap((value, index) => {
+    const digest = hashes[index];
+    if (typeof value !== "string" || typeof digest !== "string") return [];
+    const file = locate(paths, value)
+      ? value
+      : isSafeRelativePath(value)
+        ? path.join(paths.projectDir, value)
+        : undefined;
+    const ref = file ? mediaRef(paths, file, path.basename(file)) : undefined;
+    return ref && hashFile(path.join(paths.projectDir, ref.path)) === digest ? [{ ...ref, sha256: digest }] : [];
+  });
+}
+
+function recoveredOutput(
+  job: GenerationJob,
+  paths: ProjectPaths,
+  assets: Map<string, AssetSummary>,
+  names: Map<string, string>,
+) {
+  const published = record(record(job.result)?.published);
+  const hashes = new Set(Array.isArray(published?.hashes) ? published.hashes : []);
+  const ids = new Set(Array.isArray(published?.assetIds) ? published.assetIds : []);
+  for (const asset of assets.values()) {
+    if (!asset.sha256 || (asset.generation !== job.operationId && !ids.has(asset.id) && !hashes.has(asset.sha256)))
+      continue;
+    if (hashes.size && !hashes.has(asset.sha256)) continue;
+    const file = path.join(paths.projectDir, asset.path);
+    const ref = mediaRef(paths, file, names.get(asset.id) ?? path.basename(file));
+    if (ref && hashFile(file) === asset.sha256) return { ...ref, sha256: asset.sha256 };
+  }
+  return undefined;
+}
+
 function generationOf(
   job: GenerationJob,
   paths: ProjectPaths,
   assets: Map<string, AssetSummary>,
-  names: Map<string, string> = new Map(),
+  names: Map<string, string>,
+  takes: Map<string, MediaRef>,
 ): Generation {
   const at = (states: string[]) => job.history.find((entry) => states.includes(entry.state))?.at;
   const finished = TERMINAL.has(job.state)
@@ -90,10 +159,21 @@ function generationOf(
     : undefined;
   const planned = job.publication?.output ? locate(paths, job.publication.output) : undefined;
   const outputPath = planned?.root === "project" && isSafeRelativePath(planned.path) ? planned.path : undefined;
-  const output =
+  let direct =
     outputPath && SHOWN.has(job.state)
       ? mediaRef(paths, path.join(paths.projectDir, outputPath), outputPath.split("/").at(-1))
       : undefined;
+  const published = record(record(job.result)?.published);
+  if (direct && Array.isArray(published?.hashes) && published.hashes.length) {
+    const hash = hashFile(path.join(paths.projectDir, direct.path));
+    direct = hash && published.hashes.includes(hash) ? { ...direct, sha256: hash } : undefined;
+  }
+  const output = SHOWN.has(job.state)
+    ? (takes.get(job.operationId) ??
+      direct ??
+      publishedFiles(job, paths)[0] ??
+      recoveredOutput(job, paths, assets, names))
+    : undefined;
   const fields = requestFields(job.requestBody ?? job.quotedRequestBody);
   const references = (job.publication?.referenceAssetIds ?? []).flatMap((id): MediaRef[] => {
     const asset = assets.get(id);
@@ -109,7 +189,7 @@ function generationOf(
   const submitted = at(["submitting", "queued", "running"]);
   const source = references.find((ref) => ref.kind === "video");
   return {
-    id: job.operationId.slice(0, 128),
+    id: job.operationId,
     provider: text(job.provider, 64) ?? "unknown",
     ...(text(job.endpoint, 256) ? { endpoint: text(job.endpoint, 256) } : {}),
     ...(text(job.publication?.model, 256) && job.publication?.model !== job.endpoint
@@ -255,11 +335,12 @@ export function timelineWithoutMaterial(paths: ProjectPaths, hasRenders: boolean
 }
 
 /** The job store's jobs, or none when there is no readable store (money already reports an unreadable one). */
-export function readStoreJobs(paths: ProjectPaths): GenerationJob[] {
+export function readStoreJobs(paths: ProjectPaths, advisories?: string[]): GenerationJob[] {
   try {
     const opened = openStore(paths);
     return opened ? Object.values(opened.database.jobs) : [];
   } catch {
+    advisories?.push("generations: operation store could not be read.");
     return [];
   }
 }
@@ -269,13 +350,15 @@ export function readGenerations(
   assets: readonly AssetSummary[],
   advisories: string[],
   jobs: readonly GenerationJob[] = readStoreJobs(paths),
+  limit = MAX_JOBS,
 ): Generations | undefined {
   const byId = new Map(assets.map((asset) => [asset.id, asset]));
   const names = jobs.length ? originalNames(paths) : new Map<string, string>();
+  const takes = jobs.length ? verifiedTakes(paths, byId) : new Map<string, MediaRef>();
   const generations = jobs
     .map((job) => {
       try {
-        return generationOf(job, paths, byId, names);
+        return generationOf(job, paths, byId, names, takes);
       } catch (error) {
         advisories.push(
           `generations: job ${job.operationId.slice(0, 64)} cannot be shown (${String(error)})`.slice(0, 2000),
@@ -289,7 +372,7 @@ export function readGenerations(
         (b.submittedAt ?? b.createdAt ?? "").localeCompare(a.submittedAt ?? a.createdAt ?? "") ||
         a.id.localeCompare(b.id),
     )
-    .slice(0, MAX_JOBS);
+    .slice(0, limit);
   let preparation: ModelPreparationView | undefined;
   try {
     preparation = readLatestPreparation(paths);
@@ -297,5 +380,5 @@ export function readGenerations(
     advisories.push(`generations: model preparations cannot be read (${String(error)})`.slice(0, 2000));
   }
   if (!generations.length && !preparation) return undefined;
-  return { jobs: generations, ...(preparation ? { preparation } : {}) };
+  return { jobs: generations, totalJobs: jobs.length, ...(preparation ? { preparation } : {}) };
 }

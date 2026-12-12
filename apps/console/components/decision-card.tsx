@@ -12,7 +12,7 @@ import type { Decision } from "@contract";
 import { ArrowDown, CircleCheck, CircleX, Coins, Hash, Hourglass, RotateCw, Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n";
-import { useConsoleStore } from "@/store/context";
+import { useConsole, useConsoleStore } from "@/store/context";
 import { asFailure, isAmbiguous } from "@/api/errors";
 import { useNow } from "@/lib/clock";
 import { commandLine, formatRelative, formatUsd, shortHash } from "@/lib/format";
@@ -92,13 +92,20 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
   const [outcome, setOutcome] = useState<Outcome>();
   const [hint, setHint] = useState<string>();
   const sending = useRef(false);
+  const unavailable = useConsole(
+    (s) =>
+      s.stream === "offline" ||
+      s.stream === "closed" ||
+      s.views[live.project]?.status === "error" ||
+      (s.home.status === "error" && !s.views[live.project]?.data),
+  );
   const stale = live.id !== decision.id || reviewSignature(live) !== reviewSignature(decision);
   const busy = phase !== "idle";
 
   // A change under an open confirmation closes it: the user confirms only what they saw.
   useEffect(() => {
-    if (stale) setConfirming(false);
-  }, [stale]);
+    if (stale || unavailable) setConfirming(false);
+  }, [stale, unavailable]);
 
   const choose = (optionId: string, focusWords = false) => {
     setChoice(optionId);
@@ -110,7 +117,7 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
   const submit = async (optionId: string | undefined, answer: string) => {
     setConfirming(false);
     // One request at a time (a double click or a held key sends once), and never for material the user did not see.
-    if (sending.current) return;
+    if (unavailable || card.current?.closest("fieldset:disabled") || sending.current) return;
     if (reviewSignature(liveRef.current) !== reviewSignature(decision)) return;
     sending.current = true;
     setPhase("sending");
@@ -176,7 +183,7 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
 
   const onHotkey = useCallback(
     (name: CardHotkey) => {
-      if (busy || stale) return;
+      if (busy || stale || unavailable || card.current?.closest("fieldset:disabled,details:not([open])")) return;
       if (name === "approve") {
         const option = approveOption(options);
         if (!option) return;
@@ -190,7 +197,7 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [busy, stale, options, edited, text, decision, d],
+    [busy, stale, unavailable, options, edited, text, decision, d],
   );
   useCardHotkeys(card, onHotkey);
 
@@ -215,26 +222,37 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
     >
       <header className="flex flex-wrap items-center gap-2">
         <ToneBadge tone="waiting">{kindLabel}</ToneBadge>
+        <a
+          className="truncate text-xs font-medium text-link"
+          href={projectHref(decision.project) + "/decision/" + decision.id}
+        >
+          {decision.project}
+        </a>
         {decision.step ? <span className="text-xs text-muted-foreground">{decision.step}</span> : null}
         <h3 id={`${id}-title`} className="w-full text-base font-semibold break-words">
           {decision.title}
         </h3>
       </header>
 
-      {decision.media?.length || decision.quote ? (
-        <section aria-label={d.decision.material} className="flex flex-col gap-3">
-          {decision.media?.length ? (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
-              {decision.media.map((media) => (
-                <MediaSlot
-                  key={`${media.root ?? "project"}:${media.path}`}
-                  project={decision.project}
-                  media={media}
-                  variant="thumb"
-                />
-              ))}
-            </div>
-          ) : null}
+      {unavailable ? (
+        <p className="text-status-waiting" role="status">
+          {d.studio.stale}
+        </p>
+      ) : null}
+      {decision.media?.length ? (
+        <section className="studio-preview grid min-w-0 gap-2" aria-label={d.decision.material}>
+          {decision.media.map((media, index) => (
+            <MediaSlot
+              key={(media.root ?? "project") + ":" + media.path}
+              project={decision.project}
+              media={media}
+              variant={index === 0 ? "inline" : "thumb"}
+            />
+          ))}
+        </section>
+      ) : null}
+      {decision.quote ? (
+        <section className="flex flex-col gap-3">
           {decision.quote ? <QuoteFacts quote={decision.quote} locale={locale} /> : null}
         </section>
       ) : null}
@@ -303,7 +321,7 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
                   key={option.id}
                   variant={isChoice ? "default" : "outline"}
                   size="sm"
-                  disabled={busy || done || stale}
+                  disabled={busy || done || stale || unavailable}
                   aria-pressed={isChoice}
                   data-option={option.id}
                   onClick={() => (isChoice ? send(option.id) : choose(option.id, option.id !== "approve"))}
@@ -419,7 +437,7 @@ export function DecisionCard({ decision: live, className }: { decision: Decision
             <Button variant="outline" onClick={() => setConfirming(false)}>
               {d.app.cancel}
             </Button>
-            <Button disabled={stale || busy} onClick={() => void submit(choice, text)}>
+            <Button disabled={stale || busy || unavailable} onClick={() => void submit(choice, text)}>
               {d.decision.confirm}
             </Button>
           </DialogFooter>
