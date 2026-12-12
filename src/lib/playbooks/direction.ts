@@ -13,8 +13,9 @@ import { assertPathWithin, CliErrorObject } from "../cli";
 import { withFileLock } from "../console/file-lock";
 import { probe, sha256File } from "../multicam/media";
 
+import { craftPlan, disciplines, startingCraft } from "./craft";
 import { starterFor, readCatalogue } from "./starter";
-import { playbookDir, readProjectPlaybook } from "./project";
+import { loadPlaybook, playbookDir, readProjectPlaybook } from "./project";
 
 export const directionFile = (dir: string) => path.join(dir, "pipeline", "playbook-plan.json");
 type Route = DirectionPlan["route"];
@@ -99,6 +100,25 @@ function current(plan: DirectionPlan, book: Playbook, route: Route, hash: Return
   });
 }
 
+/** Optional single-master delivery policy. Checks the actual selected bytes, never grants production approval. */
+export function checkSelectedMaster(dir: string, format: string, sha256: string, route: () => Route | null) {
+  const plan = read(dir);
+  if (!plan?.brief.lockSelectedMaster || plan.brief.format !== format) return;
+  const id = readProjectPlaybook(dir)?.id;
+  if (!id || plan.playbook !== id) refuse("Restore the direction binding before delivery");
+  const book = loadPlaybook(id);
+  const states = current(plan, book, route() ?? book.route.kind, fingerprints(dir));
+  for (const state of states) {
+    const pair = plan.comparisons.find((c) => c.key === state.key);
+    if (
+      !pair ||
+      (state.status !== "A" && state.status !== "B") ||
+      pair.digests[state.status === "A" ? 0 : 1].sha256 !== sha256
+    )
+      refuse("Review this exact master again for " + state.beat + " (" + state.status + ")");
+  }
+}
+
 function compare(dir: string, plan: DirectionPlan, input: unknown, hash: ReturnType<typeof fingerprints>): Pair {
   const request = PairSchema.parse(input);
   const beat = plan.brief.beats.find((b) => b.id === request.beat) ?? refuse("Unknown beat");
@@ -143,6 +163,10 @@ export function runDirection(dir: string, book: Playbook, route: Route, action: 
           refuse("Unsupported platform and format pair");
         if (brief.variant && !book.variants?.some((v) => v.id === brief.variant)) refuse("Unknown playbook variant");
         const blocks = new Map(readCatalogue().items.map((item) => [item.id, item.formats]));
+        for (const id of brief.art?.avoid ?? []) if (!blocks.has(id)) refuse("Unknown excluded block: " + id);
+        for (const beat of brief.beats)
+          if (beat.block && brief.art?.avoid.includes(beat.block))
+            refuse("A selected block is excluded: " + beat.block);
         for (const beat of brief.beats)
           if (beat.block && !blocks.get(beat.block)?.includes(brief.format))
             refuse("Unsupported block or aspect: " + beat.block);
@@ -191,6 +215,7 @@ export function runDirection(dir: string, book: Playbook, route: Route, action: 
         states: current(plan, book, route, hash),
         starter: starterFor(book, plan.brief.format),
         direction: book.direction,
+        craft: craftPlan(book, plan.brief),
       };
     },
     { what: "Playbook direction", waitMs: 2000, staleMs: 120000 },
@@ -201,6 +226,15 @@ type StepDirection = {
   cue: string;
   warning?: string;
   pending?: ReturnType<typeof current>[number];
+  inspect?: string;
+  shot?: {
+    focus: string;
+    control: string;
+    tools: string[];
+    checkFrames: number[];
+    edit?: ReturnType<typeof import("./craft").editAt>;
+  };
+  action?: string;
   reviewed?: number;
   file?: string;
 } & Partial<Omit<DirectionPlan["brief"], "beats">>;
@@ -232,7 +266,23 @@ export function directionForStep(
     const pending =
       states.find((s) => s.status === "stale" || s.status === "revise") ??
       states.find((s) => s.status === "compare" || s.status === "planned");
-    const { objective, motif, variant, platform, format, exclusions } = plan.brief;
+    const { objective, motif, variant, platform, format, exclusions, art } = plan.brief;
+    const beat = plan.brief.beats.find((b) => b.id === pending?.beat);
+    const family = beat?.shot?.family ?? startingCraft(book, format).family;
+    const shot =
+      pending && pending.status !== "stale" && (beat?.shot || art)
+        ? craftPlan(book, plan.brief).shots.find((s) => s.beat === pending.beat)
+        : undefined;
+    const action =
+      pending?.status === "stale"
+        ? "Replan changed inputs before editing."
+        : pending?.status === "revise"
+          ? "Repair the marked frame and submit a fresh pair."
+          : pending?.status === "compare"
+            ? "Review the two cuts in docs/playbook-review.html. Record unaided recall."
+            : pending
+              ? "Read the shot options with --direction show. Compare against the plain control."
+              : "Recheck hashes with --direction show before delivery.";
     return {
       cue,
       objective,
@@ -242,6 +292,20 @@ export function directionForStep(
       format,
       exclusions,
       ...(pending ? { pending } : { reviewed: states.length }),
+      ...(art ? { art } : {}),
+      ...(shot
+        ? {
+            shot: {
+              focus: shot.focus,
+              control: shot.control,
+              tools: shot.options.map((o) => o.id),
+              checkFrames: shot.checkFrames,
+              edit: shot.edit,
+            },
+          }
+        : {}),
+      inspect: disciplines[family].inspect,
+      action,
       file: "pipeline/playbook-plan.json",
     };
   } catch {

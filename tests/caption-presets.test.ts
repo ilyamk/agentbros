@@ -441,3 +441,10 @@ test("placement decision: keeps the preset's position when clear, moves off a fa
   assert.deepEqual(override.positions, []);
   assert.equal(override.position, "middle");
 });
+
+test("motion probes keep the settled line and both sides of the visible page, deduplicating short holds", async () => {
+  const { captionSamples } = await import("../src/motion/library/captions/legibility");
+  assert.deepEqual(captionSamples({ start: 1, end: 2, frame: 50 }, 30, 90, "motion"), [50, 30, 44, 59]);
+  assert.deepEqual(captionSamples({ start: 1, end: 2, frame: 50 }, 30, 90, "single"), [50]);
+  assert.deepEqual(captionSamples({ start: 1, end: 1.4, frame: 32 }, 30, 31, "motion"), [30]);
+});

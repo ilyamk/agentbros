@@ -11,7 +11,7 @@ import { compileTimeline } from "../timeline";
 import { findExperiment } from "../experiments/registry";
 import { TEMPLATE_REGISTRY } from "./registry";
 import { CliErrorObject } from "../cli";
-import { editorialPlan, type RecipeBinding } from "./editorial";
+import { RECIPE_EDITIONS, editorialPlan, type RecipeBinding } from "./editorial";
 export const RECIPES = [
   {
     id: "social-hook",
@@ -120,10 +120,41 @@ const SELF_CONTAINED_TEMPLATES = new Set([
   "text.word-reveal",
   "text.scale-emphasis",
   "text.line-reveal",
+  "scene.optical",
+  "scene.light-form",
   "scene.hook",
   "scene.metric",
   "scene.physical-data",
 ]);
+
+/** One visual argument per beat. Keep source-backed shots free of extra typography. */
+function titleTreatment(id: string, headline: string, entrance: "fade" | "scale", quiet: boolean, duration: number) {
+  const words = headline.trim().split(/\s+/u);
+  const staggerSec = Math.min(0.12, Math.max(0.03, (duration - 20) / (30 * words.length)));
+  if (quiet || ["evidence", "proof", "resolution", "recap", "definition", "context", "cta", "resolve"].includes(id))
+    return TemplateInstanceSchema.parse({
+      id: "text.clip-reveal",
+      version: 1,
+      props: { text: headline, direction: "left" },
+    });
+  if (["question", "explanation", "interpretation", "application", "setup", "build"].includes(id)) {
+    const lines = headline
+      .split(/\n/u)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    return TemplateInstanceSchema.parse({
+      id: "text.line-reveal",
+      version: 1,
+      props: { lines: lines.length && lines.length <= 5 ? lines : [headline] },
+    });
+  }
+  const accent = id === "accent" || id === "payoff" || (entrance === "scale" && id === "hook");
+  return TemplateInstanceSchema.parse({
+    id: accent ? "text.scale-emphasis" : "text.word-reveal",
+    version: 1,
+    props: { text: headline, staggerSec },
+  });
+}
 
 export function buildRecipe(input: RecipeRequest): {
   request: ReturnType<typeof RecipeRequestSchema.parse>;
@@ -181,7 +212,7 @@ export function buildRecipe(input: RecipeRequest): {
   const filmStyle = request.styleCard ? selectFilmStyle(request.styleCard) : undefined;
   const preset = filmStyle ? getStyle(filmStyle.preset) : undefined;
   const fps = 30,
-    count = recipe.beats.length;
+    edition = RECIPE_EDITIONS[request.recipeId];
   if (
     !request.editorial &&
     request.beats.some((beat) => beat.mediaSlot || beat.evidence || beat.readingHoldSec || beat.transition)
@@ -192,9 +223,10 @@ export function buildRecipe(input: RecipeRequest): {
     });
   const direction = request.editorial ? editorialPlan(request, recipe.beats, fps) : undefined;
   const targetFrames = Math.round((request.durationSec ?? recipe.durationSec) * fps);
-  const sequenceFrames = targetFrames + (count - 1) * 12;
-  const baseFrames = Math.floor(sequenceFrames / count),
-    remainder = sequenceFrames % count;
+  const weights = edition.weights;
+  const total = weights.reduce((sum, w) => sum + w, 0);
+  const boundary = (index: number) =>
+    Math.round((targetFrames * weights.slice(0, index).reduce((sum, w) => sum + w, 0)) / total);
   const scenes: Scene[] = recipe.beats.map((id, index) => {
     const override = request.beats.find((b) => b.id === id);
     const media = direction
@@ -218,12 +250,13 @@ export function buildRecipe(input: RecipeRequest): {
         });
     }
     const headline = override?.headline ?? (direction ? request.topic : `${request.topic} — ${id}`);
+    const transitionToNext = timing?.transition ?? (edition.fadeAfter.includes(index) ? "fade" : "cut");
     const durationInFrames =
       timing?.duration ??
       (override?.durationSec === undefined
-        ? baseFrames + (index < remainder ? 1 : 0)
+        ? boundary(index + 1) - boundary(index) + (transitionToNext === "fade" ? 12 : 0)
         : Math.round(override.durationSec * fps));
-    const transitionToNext = timing?.transition ?? "fade";
+
     if (direction && media?.kind === "video" && template && "imageUrl" in template.props)
       throw new CliErrorObject({
         code: "VALIDATION",
@@ -248,14 +281,13 @@ export function buildRecipe(input: RecipeRequest): {
         override?.template ??
         (media
           ? undefined
-          : TemplateInstanceSchema.parse({
-              id: profile.entrance === "scale" ? "text.scale-emphasis" : "text.word-reveal",
-              version: 1,
-              props:
-                profile.entrance === "scale"
-                  ? { text: headline, bounce: "none", staggerSec: 0.12 }
-                  : { text: headline, staggerSec: 0.12 },
-            })),
+          : titleTreatment(
+              id,
+              headline,
+              profile.entrance,
+              !!direction?.settings.quiet || direction?.settings.art?.motion === "still",
+              durationInFrames,
+            )),
       durationInFrames,
       transitionToNext,
       ...(transitionToNext === "fade" ? { transitionDurationFrames: 12 } : {}),
@@ -266,7 +298,7 @@ export function buildRecipe(input: RecipeRequest): {
     productName: request.topic,
     tagline: recipe.title,
     formats: [...new Set(request.formats)],
-    colors: preset?.palette ?? profile.colors,
+    colors: direction?.settings.art?.palette ?? preset?.palette ?? profile.colors,
     musicVolume: direction?.settings.soundtrack?.volume ?? 0,
     musicPrompt: "Plan music after the edit direction is approved",
     scenes,

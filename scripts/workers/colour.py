@@ -1165,6 +1165,45 @@ def gate_check(request: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any],
     return verdict, policy, round(float(100 * skin.mean()), 3), rows
 
 
+def pulse_check(path: str) -> dict[str, Any]:
+    """Spot brief global excursions that return immediately, leaving persistent shot changes alone."""
+    width, height = 32, 18
+    size = width * height * 3
+    # Eight-bit Y, Cb, Cr code differences. A pulse needs a stable neighbour on either side.
+    threshold = np.array([18.0, 12.0, 12.0])
+    history: list[np.ndarray] = []
+    hits: list[int] = []
+    count = total = 0
+    minimum_frames = 3
+    with stream_frames(path, width, height, "yuv444p") as proc:
+        if proc.stdout is None:
+            fail("Missing colour probe pipe")
+        while data := proc.stdout.read(size):
+            if len(data) != size:
+                fail("Incomplete frame in temporal colour check")
+            sample = np.frombuffer(data, dtype=np.uint8).reshape(3, -1).mean(axis=1)
+            if len(history) == 2:  # noqa: PLR2004 -- previous two frames
+                first, centre = history
+                stable = np.abs(first - sample) < threshold * 0.4
+                excursion = np.minimum(np.abs(centre - first), np.abs(centre - sample))
+                if (stable & (excursion >= threshold)).any():
+                    total += 1
+                    if len(hits) < 24:  # noqa: PLR2004 -- bounded review list
+                        hits.append(count - 1)
+                history.pop(0)
+            history.append(sample)
+            count += 1
+        if proc.wait() or not count:
+            fail("Could not decode the temporal colour probe")
+    return {
+        "id": "temporal.pulse",
+        "status": "warn" if total or count < minimum_frames else "pass",
+        "text": f"{total} isolated pulses in {count} frames. Inspect intentional flashes and cuts.",
+        "frames": hits,
+        "decoded": count,
+    }
+
+
 def op_check(request: dict[str, Any]) -> dict[str, Any]:
     """The gate against the source (and reference), and the profile checks against a target, in one report."""
     verdict: dict[str, Any] = {"status": "pass", "checks": [], "failed": [], "warnings": []}
@@ -1184,6 +1223,9 @@ def op_check(request: dict[str, Any]) -> dict[str, Any]:
         verdict.update(merged)
     out_dir = Path(request["output"])
     out_dir.mkdir(parents=True, exist_ok=True)
+    if request.get("temporal"):
+        verdict["checks"].append(pulse_check(request["input"]))
+        verdict.update(cp.verdict(verdict["checks"]))
     lines = [f"[{c['status'].upper():4}] {c['text']}" for c in verdict["checks"] if not c["id"].startswith("target.")]
     if lines:
         rows.append([sc.text_panel(lines, 640, 300, f"Gate: {verdict['status'].upper()}")])

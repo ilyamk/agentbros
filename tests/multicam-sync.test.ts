@@ -208,3 +208,16 @@ test("multicam:sync fails clearly on unrelated audio", worker, () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("long takes need a reliable second measurement, short takes remain eligible", () => {
+  const start = { referenceSec: 1, offsetSec: 0, peakRatio: 6 };
+  const verdict = (span: number, end: typeof start | null) =>
+    assess({ offsetSec: 0, standardScore: 20 }, { overlap: [0, span], start, end }, DEFAULT_THRESHOLDS);
+  assert.equal(verdict(29, null).confidence, "high");
+  for (const end of [null, start, { ...start, referenceSec: 3599, peakRatio: 2 }]) {
+    const result = verdict(3600, end);
+    assert.equal(result.confidence, "low");
+    assert.equal(result.drift.measured, false);
+    assert.match(result.reasons.join(" "), /clock drift/);
+  }
+});

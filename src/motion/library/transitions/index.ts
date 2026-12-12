@@ -113,7 +113,24 @@ const studyNotes: Record<ContinuityStudyKind, { title: string; description: stri
   },
 };
 
+import { CrystalGatePreview, gateCues, gateDefaults, gateFrames, gateSchema } from "./CrystalGate";
 const own: LibraryItem[] = [
+  defineItem({
+    id: "crystal-gate",
+    category: "transitions",
+    title: "Crystal shutter",
+    description:
+      "Cut between two pictures under a bank of passing prism facets. Use on a hard direction change with a motivated glint.",
+    tags: ["crystal", "wipe", "shutter", "glass"],
+    component: CrystalGatePreview,
+    schema: gateSchema,
+    defaultProps: gateDefaults,
+    durationInFrames: gateFrames,
+    formats: ["landscape", "vertical", "square"],
+    importPath: "src/motion/library/transitions/CrystalGate",
+    usage: "crystalGate({ direction, facets, edge }) in TransitionSeries, or use crystal-gate on a timeline cut.",
+    cues: gateCues,
+  }),
   ...STUDIES.map((study) =>
     defineItem({
       id: `continuity-study-${study}`,

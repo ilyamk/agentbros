@@ -153,10 +153,8 @@ the output start. No implicit ripple, loop toggle or speech/caption edit occurs.
 The review form prepares a command; explicit Apply checks CAS. Original asset
 previews and old exports remain unchanged. Direct timeline playback respects
 clip attenuation/loop but does not apply mixer bus automation or ducking.
-An explicitly mounted measured master replaces track audio: remix with
-`pnpm audio:mix --project ID --output public/projects/ID/music/master.wav`
-after audio edits, then mount the new verified master for render and measure
-encoded output.
+For Studio and timeline delivery use [the monitor mix](studio-craft.md).
+Rebuild after audio edits and measure the encoded output.
 
 
 `dryRun()` reads and validates without changing bytes. `apply/undo/redo` require
@@ -238,7 +236,8 @@ All output boundaries use an exact integer ceil of the rational conversion to
 the nearest Remotion source frame at the output fps. Fractions smaller than one
 output frame may collapse a clip; the planner rejects such clips explicitly.
 Outgoing visual dissolves hold their last owned source frame instead of reading
-past the source trim. No extra speech is played during a visual dissolve.
+past the source trim. Presentation transitions may use `handles: "source"`
+with sufficient registered video either side. Neither extends speech.
 
 The journal remains a separate artifact; rendering never rewrites `project.json`.
 Browser verification is opt-in: `RUN_RENDER_TESTS=1 pnpm exec tsx --test

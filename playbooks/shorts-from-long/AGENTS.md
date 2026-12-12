@@ -1,6 +1,6 @@
 # Shorts from a long recording playbook
 
-Last updated: 2026-11-15
+Last updated: 2026-12-13
 
 Choose it when the user wants shorts, reels or clips cut out of their own long recording (talk, podcast, interview, lesson, stream). Editing the whole recording as one film is [footage-edit](../footage-edit/AGENTS.md).
 
@@ -34,18 +34,20 @@ pnpm footage:next --project <id>         # repeat, doing what it returns
 ## Method
 
 1. **Brief in one message.** Who the shorts are for, which platforms, how many, whether any will be monetised on TikTok (then over 60 s), and whether the recording carries third-party music (then 60 s or less for YouTube). The answers become `--shorts-brief` and the length flags; with `shorts:prepare` add `--count` for more than five.
-2. **Recut first, with short-form pace.** Shorts may cross the recut's pause, filler and retake cuts, so tighten once for all of them: give `footage:next` `--mid-pause-ms 250 --sentence-pause-ms 300` (saved, and repeated in every `recut:plan` it prints). Without the `recut` goal every pause stays, which drags in a short. Rules for that review: [footage-edit](../footage-edit/AGENTS.md).
+2. **Recut once.** Tighten pauses, fillers and retakes before extracting shorts. Give `footage:next` the `recut` goal and `--mid-pause-ms 250 --sentence-pause-ms 300`. It carries both flags into each `recut:plan`. Follow the [review](../footage-edit/AGENTS.md).
 3. **Captions and crop on the recut.** Episodes are sliced from the recut's timeline and keep its caption style, crop path and the placement `captions:place` measured, moved to each short's clock; a short's first page may regroup, so check it in each short (step 7). For shorts choose a style that reads in motion: `outline-pop`, `italic-shadow`, `keyword-colour` or `single-punch` for the hook-heavy kind ([choice table](../../.agents/skills/captions-and-localization/references/caption-styles.md)).
 4. **Write candidates as an editor** (the `agent-task` that `footage:next` returns). Read every chunk, then write two to three times as many candidates as the shorts wanted, so ranking has a choice. Look for:
    - a story with an ending; a claim against common sense followed by its reason; a question answered in full; a number with its meaning; a disagreement between two speakers; a strong reaction;
    - a range whose first sentence works as a hook on its own. If the best line sits mid-answer, start there only when what follows stands alone. Never splice it in front: one contiguous range of whole sentences, in order;
    - an ending that returns to the opening question, so the loop reads as a restart rather than a jump.
    Score the six axes honestly with verbatim quotes, and use the vetoes (`needsSetup`, `endsBeforePayoff`, `claimOutOfContext`) rather than a low score.
-5. **Rank and repair.** `shorts:rank` with the speech mask. For each rejection ("starts in running speech", a cut removes a quoted word, a protected span split) choose another first or last sentence; do not argue with the check.
+5. **Rank and repair.** Run `shorts:rank` with the speech mask. If a boundary clips speech, loses a quoted word or splits a protected span, change the first or last sentence.
 6. **The user chooses.** Show `proposals.md`; the user watches each range. Their approval goes through `shorts:request --approved-by` in their own words, at least two clips. Never pick for them.
-7. **Create, render, check each short.** `video:workflow --scenario shorts-series` (plan, then create), then a vertical `render --timeline` per episode. Look at stills of each short's first second, a page change and last frame: the first page starts on the clip's first word, captions clear the face, the last frame is the thumbnail. If a page is still off, do not edit the episode (an edited episode journal fails the series render guard): show the user the still.
+7. **Create and review.** Plan and create with `video:workflow --scenario shorts-series`, then run a vertical `render --timeline` per episode. Inspect the opening second, a page change and the last frame (thumbnail). Check first-word sync and face clearance. Show defects to the user. Editing an episode journal blocks series rendering.
 8. **Learn the user's taste.** After the user has rated ten clips 1–5, `shorts:calibrate` sets the project's threshold.
-9. **Webinar extras.** Chapters for the full replay: export the recut's SRT with `captions:export --timeline` and pick topic starts from its times (at least three, first at 00:00, each 10 s or longer, YouTube help); no command writes them. A summary clip of several moments is a hand-written `recording-edit` request whose `keepSpans` stay chronological (no reordering exists), planned with `video:workflow --scenario recording-edit --action plan` and approved by edit hash like any recut.
+9. **Webinars.** Export replay chapters manually from `captions:export --timeline` SRT topic starts. For YouTube use at least three from 00:00, each ≥10 s. For highlights, write a `recording-edit` request with chronological `keepSpans`. Plan via `video:workflow --scenario recording-edit --action plan` and approve the edit hash.
+
+**Full-picture edits.** Apply one [study](../../docs/reel-studies.md) to the full shot with matching mask and source frames. Keep dialogue in sync. Inspect edges and holds. Reserve `StudySequence` for demos. Verify figures, comments and quotations.
 
 ## Tools
 

@@ -1,3 +1,6 @@
+import { KickEnvelopeSchema } from "./art-direction";
+import { opticalSchema } from "../motion/library/effects/optical/plan";
+import { lightFormSchema } from "../motion/library/effects/light-form-plan";
 import { z } from "zod";
 import { unitTrayContentSchema } from "../motion/library/data/unit-tray-plan";
 import { VizPlanSchema, VizBindingSchema } from "./viz";
@@ -89,6 +92,14 @@ const bilingualCues = z
     });
   });
 export const TemplateInstanceSchema = z.discriminatedUnion("id", [
+  z
+    .object({
+      id: z.literal("scene.optical"),
+      version: z.literal(1),
+      props: opticalSchema.extend({ kick: KickEnvelopeSchema.optional() }),
+    })
+    .strict(),
+  z.object({ id: z.literal("scene.light-form"), version: z.literal(1), props: lightFormSchema }).strict(),
   z
     .object({
       id: z.literal("scene.visualisation"),

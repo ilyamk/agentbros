@@ -189,3 +189,55 @@ test("concurrent project inputs changed before atomic publication leave output u
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("Studio hears the same measured monitor as next, including automation and ducking", async (t) => {
+  const { studioProps } = await import("../src/lib/console/studio");
+  const { timelineNext } = await import("../src/lib/pipeline/timeline-next");
+  const root = mkdtempSync(path.join(tmpdir(), "monitor-mix-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const { project } = audioProject(root);
+  const output = path.join(project, "music", "monitor.wav");
+  mkdirSync(path.dirname(output), { recursive: true });
+  const before = (await studioProps(root, "demo", "square")) as { audioMaster?: unknown };
+  assert.equal(before.audioMaster, undefined);
+  execFileSync(
+    process.execPath,
+    [
+      path.resolve("node_modules/tsx/dist/cli.mjs"),
+      path.resolve("scripts/mix-audio.ts"),
+      "--project",
+      "demo",
+      "--output",
+      output,
+    ],
+    { cwd: root },
+  );
+  const after = (await studioProps(root, "demo", "square")) as { audioMaster: { source: string } };
+  assert.equal(after.audioMaster.source, "projects/demo/music/monitor.wav");
+  assert.ok(
+    timelineNext("demo", root).commands[0]?.includes("--audio-master public/projects/demo/music/monitor.wav.json"),
+  );
+  const { captureDeliverySnapshot } = await import("../src/lib/delivery/service");
+  const snapshot = (audioMaster?: string) =>
+    captureDeliverySnapshot(
+      {
+        version: 1,
+        projectId: "demo",
+        formats: ["square"],
+        variants: ["captioned", "clean"],
+        placements: ["website"],
+        timeline: true,
+        audioMaster,
+        loudness: { targetLufs: -16, toleranceLu: 1, maxTruePeakDb: -1, audioRequired: true },
+      },
+      { rootDir: root },
+    ).snapshot;
+  const implicit = snapshot();
+  assert.equal(implicit.identities.length, 2);
+  assert.equal(implicit.id, snapshot("public/projects/demo/music/monitor.wav.json").id);
+  writeFileSync(output, "stale");
+  await assert.rejects(studioProps(root, "demo", "square"), /checksum/);
+  assert.match(timelineNext("demo", root).commands[0]!, /^pnpm audio:mix/);
+  rmSync(output + ".json");
+  assert.doesNotMatch(timelineNext("demo", root).commands[0]!, /--audio-master/);
+});

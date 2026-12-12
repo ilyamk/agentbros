@@ -1,6 +1,6 @@
 # Caption styles: research and recipes
 
-Last updated: 2026-11-13
+Last updated: 2026-12-13
 
 How short-form captions are made by the tools and creators people copy, and how the presets in
 `src/motion/library/captions/style.ts` turn that into numbers. Choosing a preset for a film: the
@@ -81,7 +81,7 @@ Mechanics worth knowing:
   as 50%.
 - **Legibility ladder** (`fallbacks`, `legibility`): each preset whose treatment can fail carries up to three rungs,
   each changing only the backing or colours (never the page or its geometry). `pnpm captions:place --project <id>`
-  renders a clean still of every caption page, picks the mildest rung that passes with `chooseLevel` and writes a
+  checks up to four clean frames per page (`--sampling single` for one), keeps the strongest required level and writes a
   `caption-style` command whose `options.legibility` lists page ranges in output seconds; apply it with `timeline:edit`,
   so every later render draws the same levels. Shadow presets step to an outline with a hard drop of the same depth:
   the meter cannot credit a heavier shadow (it covers one edge whatever its size), so a shadow rung would never be

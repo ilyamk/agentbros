@@ -650,12 +650,48 @@ flowchart LR
 
 ## ✂️ 短视频剪辑
 
-<p align="center"><img alt="短视频剪辑：42 种剪辑手法，全部渲染在同一段竖屏素材上" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
-<p align="center"><sub>来自 <code>pnpm fx:showcase</code> 的真实画面：同一段库存演讲，每格一种手法。Stock footage, Pexels.</sub></p>
+<p align="center"><img alt="同一段访谈的 82 种剪辑示例" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
+<p align="center"><strong>同一段访谈的 82 种剪辑示例</strong><br><sub>2026 年达沃斯世界经济论坛访谈。所有示例都使用同一段 4.4 秒的素材，其中 12 组关联组件配合展示。 <a href="docs/reels-interview.md">参数、素材来源与复现方法</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
+
+<p align="center">另有 38 种剪辑手法和两种定时演示布局 · <a href="docs/reel-studies.md">查看时间码、设置与预览</a></p>
+<p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="同一段访谈的 38 种人像剪辑示例" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
+
+<details>
+<summary>展开分镜 · 01–82</summary>
+
+**01–13 · 文字点缀**
+
+![文字点缀](docs/readme/shorts-editing-accents.jpg)
+
+**14–24 · 字幕**
+
+![字幕](docs/readme/shorts-editing-captions.jpg)
+
+**25–32 · 镜头运动**
+
+![镜头运动](docs/readme/shorts-editing-camera.jpg)
+
+**33–41 · 转场**
+
+![转场](docs/readme/shorts-editing-cuts.jpg)
+
+**42–57 · 人物背后的图文**
+
+![人物背后的图文](docs/readme/shorts-editing-depth.jpg)
+
+**58–69 · 构图与光影**
+
+![构图与光影](docs/readme/shorts-editing-picture.jpg)
+
+**70–82 · 界面与数据**
+
+![界面与数据](docs/readme/shorts-editing-cards.jpg)
+
+</details>
 
 短视频剪辑把一段长录像，或已剪好的演讲，切成可以独立观看的竖屏短片。剧组先转写素材并按短视频节奏收紧，再按开场钩子为候选片段排序，放上字幕和跟随说话人的竖屏裁切，最后写出与台词逐词对应、强度 1 到 5 的特效方案。每一步都是可审阅的文件：由你批准片段和方案的哈希，并在发布前亲自试听。方法：[`shorts-from-long`](playbooks/shorts-from-long/AGENTS.md) · [剪辑自己的素材](docs/footage-editing.md) · [Reel FX](docs/reel-fx.md)。
 
-**我们拥有的全部手法：** **剪切：** 3 秒内的钩子（`shorts:rank` 排序）· 片段独立成立 · 结尾落在要点 · 干净的循环结尾 · 短视频节奏（停顿、口头禅、重录）· 章节与系列 · 多机位 · 跟随说话人的竖屏裁切 · 平台安全区。**字幕：** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter。**镜头：** 推近强调 · 缓推 · 镜头冲击 · 锁定人脸角框 · 推向肩部 · 标题卡片 · 兔子洞 · 荷兰角。**转场：** 甩镜 · 穿越变焦 · 光晕烧白 · 闪白 · 匹配剪辑。**人物背后的文字：** 弹出字 · 巨型划线字 · 蜡笔字 · LED 灯牌 · 粉彩字 · 红色拼贴 · 头条墙 · 快捷键雨 · 小票 · 噪声墙。**人物背后的阵列：** 环绕 · 轮播 · 扇形卡片 · 头像墙 · 手机扇 · 卡片列队。**光线与调色：** 情绪调色 · 暗角 · 前后对比划变 · 聚光灯 · 网点显现 · 胶片条。**重构画面：** 分屏标题 · 卡片落下 · B-roll 分屏 · 短视频框 · 网格单元 · 杂志封面 · 网点印刷。**界面：** 清单 · 勾选胶囊 · 分级榜 · 设置开关 · 消息气泡 · 小组件圆环。**数据：** 玻璃图表与 bento · 选框缩放 · 翻页倒计时 · 波形裁剪 · 数字滚动计数。**点缀：** 钩子文字 · 人名条 · 印章 · 循环结尾卡 · 纸胶带标签 · 品牌胶囊 · 贴纸弹出 · 马克笔圈画 · 暂停指向 · 卸载故障。
+**我们拥有的全部手法：** **剪切：** 3 秒内的钩子（`shorts:rank` 排序）· 片段独立成立 · 结尾落在要点 · 干净的循环结尾 · 短视频节奏（停顿、口头禅、重录）· 章节与系列 · 多机位 · 跟随说话人的竖屏裁切 · 平台安全区。**字幕：** outline pop · italic shadow · keyword colour · word box · line box · chunky stack · editorial mix · clean sentence · single punch · typewriter。**镜头：** 推近强调 · 缓推 · 镜头冲击 · 锁定人脸角框 · 推向肩部 · 标题卡片 · 兔子洞 · 荷兰角。**转场：** 甩镜 · 穿越变焦 · 光晕烧白 · 闪白 · 匹配剪辑 · 晶面转场 · 分片转场 · 噪波遮罩 · 像素重组。**人物背后的文字：** 弹出字 · 巨型划线字 · 蜡笔字 · LED 灯牌 · 粉彩字 · 红色拼贴 · 头条墙 · 快捷键雨 · 小票 · 噪声墙。**人物背后的阵列：** 环绕 · 轮播 · 扇形卡片 · 头像墙 · 手机扇 · 卡片列队。**光线与调色：** 情绪调色 · 暗角 · 前后对比划变 · 聚光灯 · 网点显现 · 胶片条。**重构画面：** 分屏标题 · 卡片落下 · B-roll 分屏 · 短视频框 · 网格单元 · 杂志封面 · 网点印刷。**界面：** 清单 · 勾选胶囊 · 分级榜 · 设置开关 · 消息气泡 · 小组件圆环。**数据：** 玻璃图表与 bento · 选框缩放 · 翻页倒计时 · 波形裁剪 · 数字滚动计数。**点缀：** 文字对焦 · 撕票 · 记号笔涂色 · 钩子文字 · 人名条 · 印章 · 循环结尾卡 · 纸胶带标签 · 品牌胶囊 · 贴纸弹出 · 马克笔圈画 · 暂停指向 · 卸载故障。
 
 <p align="right"><sub><a href="#top">回到顶部 ↑</a></sub></p>
 

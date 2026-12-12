@@ -1,3 +1,4 @@
+import { ArtDirectionSchema } from "./art-direction";
 import { FilmStyleKeySchema } from "./film-styles";
 import { z } from "zod";
 import { StyleProfileIdSchema, TemplateInstanceSchema } from "./templates";
@@ -14,6 +15,7 @@ const slotId = z.string().regex(/^[a-z0-9][a-z0-9-]{0,47}$/);
 
 export const RecipeEditorialSchema = z
   .object({
+    art: ArtDirectionSchema.optional(),
     edition: z.enum(["short", "long"]),
     language: z
       .string()

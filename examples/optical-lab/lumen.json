@@ -1,0 +1,136 @@
+{
+  "projectId": "lumen-study",
+  "recipeId": "music-motion",
+  "topic": "Lumen",
+  "durationSec": 12,
+  "formats": [
+    "landscape",
+    "square",
+    "vertical"
+  ],
+  "editorial": {
+    "edition": "short",
+    "art": {
+      "palette": {
+        "background": "#070b10",
+        "accent": "#73baba",
+        "text": "#fde6c2"
+      },
+      "typography": "A single cast metal wordmark",
+      "material": "Sea glass, nacre and brushed bronze",
+      "light": "Amber strip against a deep blue fill",
+      "lens": "85 mm prime",
+      "motion": "kinetic",
+      "sound": "silent",
+      "avoid": []
+    },
+    "tempo": {
+      "bpm": 160
+    }
+  },
+  "beats": [
+    {
+      "id": "motif",
+      "headline": "LUMEN",
+      "durationSec": 3,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.optical",
+        "version": 1,
+        "props": {
+          "kind": "liquid",
+          "ground": "#0a101a",
+          "body": "#12655f",
+          "accent": "#ffcb82",
+          "scale": 1.12,
+          "push": 0.22,
+          "cycles": 1
+        }
+      }
+    },
+    {
+      "id": "build",
+      "headline": "LUMEN",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.optical",
+        "version": 1,
+        "props": {
+          "kind": "organic",
+          "ground": "#071419",
+          "body": "#3d8788",
+          "accent": "#ffc895",
+          "scale": 1.32,
+          "push": -0.28,
+          "cycles": 1
+        }
+      }
+    },
+    {
+      "id": "accent",
+      "headline": "LUMEN",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.optical",
+        "version": 1,
+        "props": {
+          "kind": "particles",
+          "ground": "#080e14",
+          "body": "#b17556",
+          "accent": "#ffe4b2",
+          "scale": 1.55,
+          "push": -0.36,
+          "cycles": -1
+        }
+      }
+    },
+    {
+      "id": "variation",
+      "headline": "LUMEN",
+      "durationSec": 4,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.optical",
+        "version": 1,
+        "props": {
+          "kind": "glass",
+          "ground": "#080e14",
+          "body": "#88e6df",
+          "accent": "#eda36f",
+          "scale": 1.12,
+          "push": -0.14,
+          "cycles": 1
+        }
+      }
+    },
+    {
+      "id": "resolve",
+      "headline": "LUMEN",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "readingHoldSec": 0.9,
+      "template": {
+        "id": "scene.optical",
+        "version": 1,
+        "props": {
+          "kind": "type",
+          "ground": "#100e0e",
+          "body": "#a66a42",
+          "accent": "#ffe4a7",
+          "scale": 0.63,
+          "push": 0.11,
+          "cycles": 1,
+          "label": "LUMEN",
+          "holdFrames": 27
+        }
+      }
+    }
+  ]
+}

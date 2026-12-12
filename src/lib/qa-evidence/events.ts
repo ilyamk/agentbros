@@ -1,3 +1,4 @@
+import { cutSplit } from "../fx/cut-transitions";
 import { compileTimeline } from "../timeline";
 import { compileTimelineIR } from "../timeline-ir/compiler";
 import { renderBoundary } from "../timeline-ir/render";
@@ -31,8 +32,13 @@ export function planEvidenceEvents(
             add(Math.floor((startWord + endWord) / 2), `${clip.id}/${word.id}:caption-active`);
           }
         if (clip.transition.kind === "fade" || clip.transition.kind === "presentation") {
-          const fade = renderBoundary(clip.transition.duration, compiled.timebase, fps);
-          for (const offset of [0, Math.floor(fade / 2), fade - 1]) add(end + offset, `${clip.id}:transition`);
+          const frames = renderBoundary(clip.transition.duration, compiled.timebase, fps);
+          if (frames > 0) {
+            const lead = clip.transition.kind === "presentation" ? cutSplit(clip.transition.block, frames).lead : 0;
+            const middle =
+              clip.transition.kind === "presentation" ? Math.min(lead, frames - 1) : Math.floor(frames / 2);
+            for (const offset of [0, middle, frames - 1]) add(end - lead + offset, `${clip.id}:transition`);
+          }
         }
         if (track.kind === "visual") add(start + Math.min(30, Math.floor((end - start) / 2)), `${clip.id}:reveal-hold`);
         add(Math.max(start, end - 10), `${clip.id}:final-reveal-hold`);

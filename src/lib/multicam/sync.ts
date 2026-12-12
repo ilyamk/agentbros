@@ -55,7 +55,15 @@ export function assess(
   else if (start.peakRatio < thresholds.minPeakRatio)
     reasons.push(`GCC-PHAT peak ratio ${start.peakRatio.toFixed(2)} < ${thresholds.minPeakRatio}`);
   const [overlapStart, overlapEnd] = refined.overlap;
-  const end = refined.end && refined.end.peakRatio >= thresholds.minPeakRatio ? refined.end : null;
+  const end =
+    start &&
+    refined.end &&
+    refined.end.referenceSec > start.referenceSec &&
+    refined.end.peakRatio >= thresholds.minPeakRatio
+      ? refined.end
+      : null;
+  if (start && !end && overlapEnd - overlapStart >= MIN_DRIFT_SPAN_SEC)
+    reasons.push("No reliable late sync window to measure clock drift");
   const ppm = start && end ? ((end.offsetSec - start.offsetSec) / (end.referenceSec - start.referenceSec)) * 1e6 : null;
   const accumulatedMs = ppm === null ? null : ppm * 1e-6 * (overlapEnd - overlapStart) * 1000;
   const offsetSec = start

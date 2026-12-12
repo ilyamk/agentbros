@@ -45,7 +45,14 @@ export interface ReviewClip {
   transition?:
     | { kind: "cut" }
     | { kind: "fade"; duration: Rational }
-    | { kind: "presentation"; block: string; duration: Rational; props?: Record<string, unknown>; source?: "editor" };
+    | {
+        kind: "presentation";
+        handles?: "hold" | "source";
+        block: string;
+        duration: Rational;
+        props?: Record<string, unknown>;
+        source?: "editor";
+      };
   captions?: ReviewCaption[];
   payload?: Record<string, unknown>;
 }
