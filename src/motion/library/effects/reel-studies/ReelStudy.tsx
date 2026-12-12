@@ -10,7 +10,19 @@ import {
   useVideoConfig,
 } from "remotion";
 import { profiles, sourceFrame, imageAt, studySchema, type Study, type StudyProps } from "./plan";
-import { Stage, H, W, cover, fullFrame, product, surface, studioBackdrop, type Picture, type Draw } from "./stage";
+import {
+  Stage,
+  H,
+  W,
+  cover,
+  fullFrame,
+  pictureSize,
+  product,
+  surface,
+  studioBackdrop,
+  type Picture,
+  type Draw,
+} from "./stage";
 import { depth } from "./depth";
 import { interfaces } from "./interface";
 import { transitions } from "./transitions";
@@ -22,10 +34,11 @@ export { studySchema, studyDefaults } from "./plan";
 const treatments: Record<Study, Draw> = { ...depth, ...interfaces, ...transitions, ...print, ...craft };
 
 function masked(plate: Picture, matte: Picture) {
-  const ctx = surface(plate.width, plate.height);
+  const { width, height } = pictureSize(plate);
+  const ctx = surface(width, height);
   ctx.drawImage(plate, 0, 0);
   ctx.globalCompositeOperation = "destination-in";
-  ctx.drawImage(matte, 0, 0, plate.width, plate.height);
+  ctx.drawImage(matte, 0, 0, width, height);
   return ctx.canvas;
 }
 

@@ -2,6 +2,12 @@ import { clamp, range, smooth, type StudyProps } from "./plan";
 
 export type Brush = CanvasRenderingContext2D;
 export type Picture = HTMLImageElement | HTMLCanvasElement;
+// A hidden source image can occupy a single CSS pixel in Studio.
+export function pictureSize(
+  image: Pick<Picture, "width" | "height"> & Partial<Pick<HTMLImageElement, "naturalWidth" | "naturalHeight">>,
+) {
+  return { width: image.naturalWidth ?? image.width, height: image.naturalHeight ?? image.height };
+}
 export type Draw = (s: Stage) => void;
 export const W = 540,
   H = 960,
@@ -97,11 +103,12 @@ export function label(
   c.fillText(word, x, y, width);
 }
 export function cover(c: Brush, img: Picture, x = 0, y = 0, w = W, h = H, r = 0) {
-  const k = Math.max(w / img.width, h / img.height);
+  const { width, height } = pictureSize(img);
+  const k = Math.max(w / width, h / height);
   saved(c, () => {
     box(c, x, y, w, h, r);
     c.clip();
-    c.drawImage(img, x + (w - img.width * k) / 2, y + (h - img.height * k) / 2, img.width * k, img.height * k);
+    c.drawImage(img, x + (w - width * k) / 2, y + (h - height * k) / 2, width * k, height * k);
   });
 }
 export function angle(c: Brush, x: number, y: number, deg: number, k: number, run: () => void) {
