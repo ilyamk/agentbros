@@ -109,7 +109,11 @@ function triggerRuns(request: string[], trigger: string): number[][] {
 // positive evidence for a variant or an exact-copy modifier.
 function requestedClauses(text: string): string {
   return text
-    .replace(/(?:不要|无需|别|禁止)(?!仅)[^，。！？,;.!?]*?(?=但是|而是|只要|[，。！？,;.!?]|$)/gu, " ")
+    .replace(
+      /(?<!\p{L})(?:без|without|no)(?!\p{L})\s+[^,;.!?\n]+?\s+(?=(?:please|cut|make|create|edit|for|сделай|создай|смонтируй|для|нарежь)(?!\p{L}))/giu,
+      " ",
+    )
+    .replace(/(?:不要|无需|别(?!的|人)|禁止)(?!仅)[^，。！？,;.!?]*?(?=但是|而是|只要|[，。！？,;.!?]|$)/gu, " ")
     .replace(
       /(?<![\p{L}\p{N}])(?:без|не(?!\s+только)|никак(?:их|ой)|нет|without|no|not(?!\s+only)|don['’]t|do\s+not|avoid)(?![\p{L}\p{N}])[^,;.!?\n]*?(?=\s+(?:а|но|зато|вместо|but|instead|just|rather|then)(?!\p{L})|[,;.!?\n]|$)/giu,
       " ",
@@ -219,6 +223,9 @@ export function matchAgainst(text: string, playbooks: Playbook[], options: Match
       if (
         playbook.id === "shorts-from-long" &&
         hit.specific &&
+        /\b(?:interview|recording|podcast|webinar|stream|episode|talk|footage|lecture)\b|подкаст|интервью|вебинар|запис|лекци|стрим|выпуск/iu.test(
+          requested,
+        ) &&
         /(?:\binto\s+|нарежь|\bextract\b|сделай|вырежи).{0,85}?(?:\d+|two|three|four|five|several|два|три|четыре|пять|несколько)\s+(?:[\p{L}-]+\s+){0,3}(?:clips|shorts|reels|клип|шортс|ролик)/iu.test(
           requested,
         )

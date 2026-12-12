@@ -262,7 +262,14 @@ function campaignNextRead(root: string, id: string) {
       ),
     heldTaskCount: allowed ? plan.tasks.length - allowed.size : 0,
   };
-  const next = <T extends { action: string }>(value: T) => ({ ...common, status, ...value });
+  const next = <T extends { action: string; reasonCode?: string }>(value: T) => ({
+    ...common,
+    status,
+    ...(value.reasonCode?.includes("REVIEW") && common.direction
+      ? { direction: withPlaybook(directory, [], "review").direction }
+      : {}),
+    ...value,
+  });
   for (const member of plan.members.filter(
     (member) =>
       !member.excluded && member.adapter.kind === "localise" && eligible.some((task) => task.memberId === member.id),

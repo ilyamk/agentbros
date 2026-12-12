@@ -256,5 +256,20 @@
       },
       "changes": "Separate capture and composition at 1200x1600 (or 1600x1200), copy sized for the larger screen; store:conform --class ipad checks it (delivery cannot)."
     }
-  ]
+  ],
+  "adaptations": {
+    "landscape": {
+      "ui-touch-hotspot": "ui-annotate"
+    }
+  },
+  "direction": {
+    "opening": "Open on a captured result at actual device scale.",
+    "development": "Trace a single genuine tap to its response and clear the marker before the change.",
+    "landing": "Hold the resulting state without a finger, frame or badge covering it.",
+    "sound": "Judge muted first. Any narration must support the visible action.",
+    "comparison": "Unmarked capture against a brief annotation, same action.",
+    "reject": "The marker obscures confirmation on a phone.",
+    "repair": "Move the label to empty space or omit it and extend the hold.",
+    "viewerTest": "Can a new user locate the action and outcome with sound off?"
+  }
 }

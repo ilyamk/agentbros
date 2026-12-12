@@ -1157,6 +1157,16 @@ test("direction briefs select their intended playbooks without turning exclusion
     assert.deepEqual(matchAgainst(text, books).modifiers, ["reference-style"], text);
   }
   assert.deepEqual(matchAgainst("An exact copy", books).modifiers, ["replica"]);
+  assert.equal(
+    matchAgainst("No voiceover needed for the app store preview", books).candidates[0]?.id,
+    "app-store-preview",
+  );
+  assert.equal(matchAgainst("Без голоса сделай рекламу продукта", books).candidates[0]?.id, "product-promo");
+  assert.notEqual(
+    matchAgainst("Make a product promo into three vertical clips for different audiences", books).strength,
+    "clear",
+  );
+  assert.equal(matchAgainst("用别的产品做产品教程", books).candidates[0]?.id, "product-tutorial");
   assert.equal(matchAgainst("Cut this interview into three short clips", books).candidates[0]?.id, "shorts-from-long");
   assert.equal(
     matchAgainst("Не делай шортсы из подкаста, просто удали паузы в записи.", books).candidates[0]?.id,

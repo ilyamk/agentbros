@@ -1,10 +1,10 @@
 # Tests — Agent Rules
 
-Last updated: 2026-11-20
+Last updated: 2026-12-12
 
 `node:test`/`tsx`; synthetic fixtures, no paid APIs. Check both A/B arms.
 
-2026-11-18: fixtures cover authority, campaign bounds, export scope, v4 speech and reversible phrase edits.
+Fixtures cover authority, campaigns, export scope, v4 speech, phrase edits and playbook cut review.
 
 ```bash
 pnpm test                 # default suite; heavy suites skip themselves

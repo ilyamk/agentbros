@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
@@ -20,6 +20,8 @@ Agent Bros. Pictures is a **harness**, not an app. Coding agents (Claude Code, C
 Projects may opt into a versioned experiment at a named step. The selection is pinned to the project and enters the step answer and its owner brief. The same checkout can compare independently rendered control and candidate projects. [Project experiments](experiments.md)
 
 The design rule behind all four: **decisions that can be computed live in code and data; judgement lives with agents; approvals belong to the user.** An agent never works out the next step from prose. It asks `pnpm next`, which reads the project's files and answers.
+
+A bound project may retain a [direction plan](playbooks.md#direction-and-review) in `pipeline/playbook-plan.json`. The route supplies one cue per step. Beat-level comparisons reference exact sources and renders. Their editorial notes cannot advance production gates.
 
 A project can pin a [film style card](film-styles.md). The film chain includes bounded guidance for each owning step, and render receipts retain the exact version.
 

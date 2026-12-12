@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"
+    />
+    <title>Agent Bros · Cut review</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #101415;
+        color: #faf7ee;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+        margin: 0;
+      }
+      main {
+        max-width: 1300px;
+        margin: auto;
+        padding: 25px 4%;
+      }
+      header,
+      nav,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid #485051;
+        padding-bottom: 18px;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -1px;
+        margin: 0;
+      }
+      span,
+      small,
+      output {
+        font:
+          13px/1.5 ui-monospace,
+          monospace;
+        color: #bac6c5;
+      }
+      b {
+        color: #f9a26d;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-size: 14px;
+        color: #cfdbd9;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        border: 1px solid #546060;
+        background: #1e2627;
+        color: inherit;
+        padding: 9px 13px;
+        border-radius: 6px;
+        min-width: 0;
+      }
+      button,
+      .file {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button[aria-pressed="true"],
+      button[type="submit"] {
+        background: #ffaf76;
+        color: #16130f;
+        border-color: #ffaf76;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      .file:focus-within {
+        outline: 2px solid #fdbb82;
+        outline-offset: 2px;
+      }
+      .file {
+        display: inline-block;
+        border: 1px dashed #829190;
+        border-radius: 6px;
+        padding: 10px 14px;
+      }
+      .file input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+      }
+      section {
+        padding: 20px 0;
+      }
+      article {
+        display: grid;
+        grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+        gap: 28px;
+      }
+      article[hidden],
+      video[hidden] {
+        display: none;
+      }
+      figure {
+        margin: 0;
+        background: #080909;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      video {
+        width: 100%;
+        height: min(54vh, 600px);
+        object-fit: contain;
+      }
+      nav {
+        margin-top: 12px;
+      }
+      input[type="range"] {
+        width: 100%;
+        padding: 0;
+        accent-color: #ffa76a;
+      }
+      fieldset {
+        border: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+      }
+      p {
+        max-width: 760px;
+      }
+      form {
+        min-width: 0;
+      }
+      textarea {
+        resize: vertical;
+        width: 100%;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 19px;
+      }
+      #status {
+        display: block;
+        margin: 10px 0;
+        overflow-wrap: anywhere;
+      }
+      .player {
+        min-width: 0;
+      }
+      #message {
+        color: #ffb584;
+      }
+      @media (max-width: 800px) {
+        article {
+          grid-template-columns: 1fr;
+        }
+        video {
+          height: 42vh;
+        }
+        main {
+          padding: 15px;
+        }
+        input,
+        textarea,
+        select {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1><b>AB.</b> &nbsp; Cut review</h1>
+        <span>30 FPS &nbsp; / &nbsp; Local playback</span>
+      </header>
+      <section>
+        <div class="row">
+          <label class="file">1 &nbsp; Choose playbook-plan.json<input type="file" id="plan" accept=".json" /></label>
+          <label class="file">2 &nbsp; Choose both cuts<input type="file" multiple id="cuts" accept="video/*" /></label>
+        </div>
+        <output id="status" aria-live="polite"
+          >Open a project plan and its two lightweight review exports, up to 128 MiB each. Files stay on this
+          device.</output
+        >
+        <p id="message" role="alert"></p>
+      </section>
+      <article hidden id="screen">
+        <div class="player">
+          <figure>
+            <video playsinline preload="auto" id="a"></video><video playsinline hidden preload="auto" id="b"></video>
+          </figure>
+          <nav aria-label="Playback">
+            <button id="armA" aria-pressed="true">A</button><button id="armB" aria-pressed="false">B</button>
+            <button id="play">Play</button><button id="prev" aria-label="Previous frame">−1</button
+            ><button id="next" aria-label="Next frame">+1</button> <button id="mute" aria-pressed="false">Mute</button
+            ><output id="time"></output>
+          </nav>
+          <input type="range" id="scrub" min="0" step="1" value="0" aria-label="Frame" />
+          <p>
+            Watch each version once without guidance. Write down what happened before discussing the edit. Replay muted,
+            then listen with the picture hidden.
+          </p>
+          <div class="row">
+            <button id="picture" aria-pressed="false">Hide picture</button><button id="pin">Mark this frame</button>
+          </div>
+          <p>
+            <small
+              >For editorial feedback only. Source and cut hashes are verified again when importing the note. Production
+              approval stays with the project owner.</small
+            >
+          </p>
+        </div>
+        <form id="review">
+          <h2>First impression</h2>
+          <fieldset id="notes">
+            <label
+              >What stayed with you?<textarea required minlength="3" maxlength="300" name="recall" rows="2"></textarea>
+            </label>
+            <label>Reviewer<input name="reviewer" required minlength="3" maxlength="300" /></label>
+            <label>Frame in the selected beat<input required type="number" name="frame" id="frame" /></label>
+            <label
+              >Does the pair preserve the meaning and evidence?<select required name="faithful" id="truth">
+                <option value="">Choose</option>
+                <option value="yes">Yes</option>
+                <option value="no">No, revise</option>
+              </select></label
+            >
+            <label
+              >Editorial decision<select required name="choice" id="choice">
+                <option value="">Choose</option>
+                <option>A</option>
+                <option>B</option>
+                <option value="revise">Revise</option>
+              </select></label
+            >
+            <label>Reason<textarea name="reason" required minlength="3" maxlength="300" rows="2"></textarea></label>
+            <button type="submit">Save review.json</button>
+          </fieldset>
+        </form>
+      </article>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const videos = [el("a"), el("b")];
+      let side = 0,
+        pair,
+        generation = 0,
+        urls = [];
+      const active = () => videos[side];
+      const frame = () => Math.min(+el("scrub").max, Math.floor(active().currentTime * 30 + 0.0001));
+      const toggle = (id, value) => el(id).setAttribute("aria-pressed", String(value));
+      for (const [name, title] of Object.entries({
+        focus: "Where did your eye go?",
+        rhythm: "Pace and pauses",
+        sound: "Voice, sound or silence",
+        character: "What makes the piece distinctive?",
+      })) {
+        const label = document.createElement("label"),
+          input = document.createElement("input");
+        label.textContent = title;
+        Object.assign(input, { name, required: true, minLength: 3, maxLength: 300 });
+        label.append(input);
+        el("notes").insertBefore(label, el("truth").parentElement);
+      }
+      async function digest(file) {
+        if (file.size > 128 * 1024 * 1024) throw Error("Use review exports below 128 MiB.");
+        const bytes = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+        return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, "0")).join("");
+      }
+      async function load() {
+        const ticket = ++generation;
+        el("screen").hidden = true;
+        el("message").textContent = "";
+        el("review").reset();
+        videos.forEach((v) => {
+          v.pause();
+          v.removeAttribute("src");
+          v.load();
+        });
+        urls.forEach((url) => URL.revokeObjectURL(url));
+        urls = [];
+        pair = null;
+        const file = el("plan").files[0],
+          cuts = [...el("cuts").files];
+        if (!file || cuts.length !== 2) {
+          el("status").textContent = "Select one direction plan and exactly two video files.";
+          return;
+        }
+        try {
+          el("status").textContent = "Checking both exports…";
+          const plan = JSON.parse(await file.text());
+          const keys = await Promise.all(cuts.map(digest));
+          if (ticket !== generation) return;
+          const latest = [...new Map(plan.comparisons.map((item) => [item.beat, item])).values()];
+          const matches = latest.filter(
+            (p) => !p.review && p.digests.length === 2 && p.digests.every((d) => keys.includes(d.sha256)),
+          );
+          if (!matches.length || keys[0] === keys[1])
+            throw Error("Choose two distinct files from a pending comparison in this plan.");
+          const selected =
+            matches.length === 1
+              ? matches[0]
+              : matches.find(
+                  (p) => p.beat === prompt("Enter the beat id from " + matches.map((p) => p.beat).join(", ")),
+                );
+          if (!selected) throw Error("Select a beat from the plan.");
+          const beat = plan.brief.beats.find((b) => b.id === selected.beat);
+          pair = selected;
+          urls = pair.digests.map((d) => URL.createObjectURL(cuts[keys.indexOf(d.sha256)]));
+          await Promise.all(
+            videos.map(
+              (v, i) =>
+                new Promise((resolve, reject) => {
+                  v.onloadedmetadata = resolve;
+                  v.onerror = () => reject(Error("Cannot decode this review export."));
+                  v.src = urls[i];
+                }),
+            ),
+          );
+          if (ticket !== generation) return;
+          side = 0;
+          videos.forEach((v, i) => {
+            v.hidden = i !== 0;
+            v.style.visibility = "visible";
+            v.muted = false;
+          });
+          toggle("armA", true);
+          toggle("armB", false);
+          toggle("mute", false);
+          toggle("picture", false);
+          el("picture").textContent = "Hide picture";
+          el("frame").min = beat.start;
+          el("frame").max = beat.end - 1;
+          el("scrub").max = Math.round(videos[0].duration * 30) - 1;
+          el("screen").hidden = false;
+          el("status").textContent =
+            "A / B   ·   Review frames " + beat.start + "–" + (beat.end - 1) + "   ·   Both files matched";
+          update();
+        } catch (error) {
+          if (ticket === generation) {
+            el("status").textContent = "";
+            el("message").textContent = error.message;
+          }
+        }
+      }
+      function update() {
+        el("scrub").value = frame();
+        el("time").textContent = "Frame " + frame();
+        el("play").textContent = active().paused ? "Play" : "Pause";
+      }
+      function seek(n) {
+        active().pause();
+        active().currentTime = (Math.min(+el("scrub").max, Math.max(0, n)) + 0.1) / 30;
+        update();
+      }
+      async function play() {
+        try {
+          await active().play();
+        } catch (error) {
+          el("message").textContent = error.message;
+        }
+      }
+      function swap(i) {
+        if (side === i) return;
+        const t = frame(),
+          playing = !active().paused;
+        active().pause();
+        active().hidden = true;
+        side = i;
+        active().hidden = false;
+        seek(t);
+        toggle("armA", !side);
+        toggle("armB", !!side);
+        if (playing) play();
+      }
+      el("plan").onchange = el("cuts").onchange = load;
+      el("armA").onclick = () => swap(0);
+      el("armB").onclick = () => swap(1);
+      el("play").onclick = () => (active().paused ? play() : active().pause());
+      el("prev").onclick = () => seek(frame() - 1);
+      el("next").onclick = () => seek(frame() + 1);
+      el("scrub").oninput = (e) => seek(+e.target.value);
+      el("mute").onclick = () => {
+        const muted = !active().muted;
+        videos.forEach((v) => (v.muted = muted));
+        toggle("mute", muted);
+      };
+      el("picture").onclick = () => {
+        const hide = active().style.visibility !== "hidden";
+        videos.forEach((v) => (v.style.visibility = hide ? "hidden" : "visible"));
+        toggle("picture", hide);
+        el("picture").textContent = hide ? "Show picture" : "Hide picture";
+      };
+      for (const v of videos)
+        for (const event of ["timeupdate", "pause", "play", "seeked"])
+          v.addEventListener(event, () => {
+            if (!el("screen").hidden && v === active()) update();
+          });
+      el("pin").onclick = () => {
+        active().pause();
+        el("frame").value = frame();
+        el("frame").reportValidity();
+      };
+      el("truth").onchange = () => {
+        const failed = el("truth").value === "no";
+        if (failed) el("choice").value = "revise";
+        el("choice").options[1].disabled = el("choice").options[2].disabled = failed;
+      };
+      el("review").onsubmit = (e) => {
+        e.preventDefault();
+        if (!pair) return;
+        const values = Object.fromEntries(new FormData(e.target));
+        const note = { ...values, key: pair.key, frame: Number(values.frame), faithful: values.faithful === "yes" };
+        if (!note.faithful) note.choice = "revise";
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(note, null, 2)], { type: "application/json" }));
+        a.download = "review.json";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      };
+    </script>
+  </body>
+</html>

@@ -981,7 +981,7 @@ test("each direction exercise accepts a timed assembly and rejects a false appro
     };
     assert.ok(passes(cut), id);
     assert.ok(!passes({ ...cut, approval: "accepted" }));
-    assert.ok(!passes({ ...cut, beats: beats.toReversed() }));
+    assert.ok(!passes({ ...cut, beats: beats.slice().reverse() }));
     assert.ok(!passes({ ...cut, beats: [{ ...beats[0], end: 1 }, ...beats.slice(1)] }));
   }
 });

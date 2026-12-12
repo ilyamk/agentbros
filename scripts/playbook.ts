@@ -2,6 +2,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CliErrorObject, parseArgs, runScript, validateProjectId } from "../src/lib/cli";
+import { directionFile, runDirection } from "../src/lib/playbooks/direction";
+import { readProjectPlaybook } from "../src/lib/playbooks/project";
+import { projectDir } from "../src/lib/pipeline/paths";
+import { PlaybookFormatSchema } from "../src/types/playbook";
+import { profileFormats, starterFor } from "../src/lib/playbooks/starter";
 import { detectRoute, playbookRouteOf } from "../src/lib/pipeline/route";
 import { evaluateMatching, loadMatchCorpus, MATCH_CORPUS } from "../src/lib/playbooks/eval";
 import {
@@ -73,6 +78,7 @@ function matchHint(result: PlaybookMatch): string {
 
 void runScript(async () => {
   const args = parseArgs([
+    { name: "format", description: "With --id: resolve the starter for vertical, square or landscape" },
     { name: "list", type: "boolean", description: "Every playbook: id, title, status, summary, route" },
     {
       name: "id",
@@ -94,7 +100,12 @@ void runScript(async () => {
         "Which playbooks name a command, block, category, skill, agent, caption profile, style or template, and where",
     },
     { name: "use", description: "Bind --project to this playbook (pipeline/playbook.json)" },
-    { name: "project", description: "Project ID for --use" },
+    { name: "project", description: "Project ID for --use or --direction" },
+    {
+      name: "direction",
+      description: "Bound project: plan, compare, review or show. Creative notes never grant approval.",
+    },
+    { name: "input", description: "With --direction plan, compare or review: path to a JSON file" },
     { name: "by", description: "Who chose the playbook for --use: agent (default) or user" },
     {
       name: "force",
@@ -116,6 +127,51 @@ void runScript(async () => {
     },
   ] as const);
 
+  if (args.direction !== undefined || args.input !== undefined) {
+    const action = args.direction;
+    if (
+      !args.project ||
+      !action ||
+      !["show", "plan", "compare", "review"].includes(action) ||
+      (action === "show" ? args.input !== undefined : !args.input) ||
+      [
+        args.id,
+        args.match,
+        args.use,
+        args.uses,
+        args.eval,
+        args.list,
+        args.check,
+        args["write-doc"],
+        args["strict-benchmarks"],
+        args.format,
+        args.force,
+        args.full,
+        args.by,
+        args.corpus,
+      ].some((x) => x !== undefined && x !== false)
+    )
+      throw new CliErrorObject({
+        code: "INVALID_INPUT",
+        message: "Use --project <id> --direction show, or --direction plan|compare|review --input <file.json>.",
+      });
+    validateProjectId(args.project);
+    const dir = projectDir(args.project);
+    const binding = readProjectPlaybook(dir);
+    if (!binding)
+      throw new CliErrorObject({ code: "INVALID_INPUT", message: "Bind the project to a valid playbook first." });
+    const book = loadPlaybook(binding.id);
+    try {
+      const input = args.input ? JSON.parse(readFileSync(args.input, "utf8")) : undefined;
+      const metadata = runDirection(dir, book, detectRoute(dir).route ?? book.route.kind, action, input);
+      return { outputs: action === "show" ? [] : [directionFile(dir)], metadata };
+    } catch (error) {
+      if (error instanceof CliErrorObject) throw error;
+      throw new CliErrorObject({ code: "INVALID_INPUT", message: (error as Error).message });
+    }
+  }
+  if (args.format !== undefined && !args.id)
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: "--format needs --id." });
   if (args["strict-benchmarks"] && !args.check)
     throw new CliErrorObject({ code: "INVALID_INPUT", message: "--strict-benchmarks needs --check." });
   if (args["write-doc"]) {
@@ -197,6 +253,13 @@ void runScript(async () => {
     const review = reviewAgeWarning(playbook);
     const optional = optionalSkills(playbook, root);
     const missing = optional.filter((skill) => !skill.installed);
+    const formats = profileFormats(playbook);
+    const format = args.format === undefined ? undefined : PlaybookFormatSchema.safeParse(args.format).data;
+    if (args.format !== undefined && (!format || !formats.includes(format)))
+      throw new CliErrorObject({
+        code: "INVALID_INPUT",
+        message: "Select one of the playbook formats: " + formats.join(", "),
+      });
     const variants = playbook.variants ?? [];
     let shown: Record<string, unknown> = resolved;
     if (!args.full) {
@@ -231,7 +294,7 @@ void runScript(async () => {
         ...(review ? { reviewWarning: review } : {}),
         intake: playbook.intake ?? [],
         profiles: playbook.profiles ?? [],
-        starter: playbook.starter ?? null,
+        starter: format ? starterFor(playbook, format) : (playbook.starter ?? null),
         variants: args.full ? variants : variants.map(({ triggers: _triggers, ...variant }) => variant),
         lessons: lessonsFor(args.id, root),
         optionalSkills: optional,

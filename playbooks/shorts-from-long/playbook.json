@@ -58,5 +58,15 @@
   "variants": [
     {"id": "webinar", "title": "Webinar or stream repurposing", "triggers": {"en": ["my webinar", "webinar recording", "stream recording", "my livestream", "after the stream", "webinar"], "ru": ["запись вебинара", "мой вебинар", "запись стрима", "после стрима", "запись эфира", "вебинар"], "zh": ["直播回放", "直播录像", "录播", "的直播", "场直播", "线上分享", "讲座录像", "网络研讨会"]}, "changes": "Recut the dead air first (setup, 'can you see my screen', Q&A waits) and rank against the recut; chapters for the full replay from the recut's SRT; clips keep the screen when the point is on it (square or a static crop instead of a face track); one summary clip as a hand-written recording-edit request with chronological keepSpans"},
     {"id": "podcast-clips", "title": "Podcast or interview clips", "triggers": {"en": ["podcast clips", "clips from my podcast", "interview clips"], "ru": ["нарежь подкаст", "нарежь интервью", "клипы из подкаста"], "zh": ["播客切片", "访谈切片", "采访切片", "播客剪成", "播客精彩片段", "播客金句"]}, "changes": "Speaker labels (--speakers N); a clip carries the question and the whole answer, and its hook may be the strongest line of the answer only when the clip still makes sense without the question; the vertical crop follows the speaker map or angles; captions break at speaker changes"}
-  ]
+  ],
+  "direction": {
+    "opening": "Open on a complete hook within three seconds and keep the question if needed.",
+    "development": "Return the limiting clause from the original recording and caption by phrase.",
+    "landing": "Let the thought and the reaction finish before any end treatment.",
+    "sound": "Protect the original breath and room tone, especially before a qualification.",
+    "comparison": "Compare two pause lengths without changing the words or their order.",
+    "reject": "The clip reverses meaning by dropping an exception.",
+    "repair": "Listen to the adjacent source ranges, reinstate the clause and check for duplicate clips.",
+    "viewerTest": "Can a viewer unfamiliar with the episode repeat the claim with its condition?"
+  }
 }

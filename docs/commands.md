@@ -14,7 +14,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `studio` - Remotion Studio preview
 - `projects` - List projects under public/projects/; `avc_project_list`
 - `next` - Any project's next step: detects its route (film, footage, campaign, timeline, playbook); playbook first in read; MCP
-- `playbook` - Choose (--match), show, bind (--use) a task playbook; --uses: which playbooks name a tool ([guide](../playbooks/AGENTS.md)); MCP
+- `playbook` - Choose (--match), adapt (--id, --format), bind (--use) and review cuts (--direction). Find tools with --uses ([guide](../playbooks/AGENTS.md)); MCP
 - `memory` - The user's local memory (decisions, preferences, lessons, observations, episodes, gaps) and proposals ([guide](../memory/AGENTS.md)); MCP
 - `memory:upstream` - Applied proposal as local patches and PR.md, leak-scanned; never pushes ([guide](../memory/AGENTS.md))
 - `project:new` - Create a project directory and project.json; `avc_project_create`

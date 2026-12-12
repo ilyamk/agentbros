@@ -1287,6 +1287,15 @@ test("film chain tools scope every path and leave approvals and doc regeneration
       "footage-edit",
     );
     assert.equal(prepareCommand(find("playbook")!, { uses: "captions" }, options).flags.uses, "captions");
+    assert.equal(
+      prepareCommand(find("playbook")!, { project: "test", direction: "show" }, options).flags.direction,
+      "show",
+    );
+    assert.equal(
+      prepareCommand(find("playbook")!, { id: "product-promo", format: "square" }, options).flags.format,
+      "square",
+    );
+    assert.throws(() => prepareCommand(find("playbook")!, { project: "test", direction: "review" }, options));
     for (const flag of ["write-doc", "check", "by", "force"])
       assert.throws(() => prepareCommand(find("playbook")!, { [flag]: flag === "by" ? "user" : true }, options), flag);
   } finally {

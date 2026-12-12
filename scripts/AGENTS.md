@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-12
 
+`playbook --direction` plans, compares and records editorial notes for a bound project ([guide](../docs/playbooks.md#direction-and-review)).
+
 Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.
 
 Production CLIs: [JSON contract](../AGENTS.md). Search: `pnpm commands --query <word>`; flags: `pnpm <alias> --help`.
