@@ -38,11 +38,14 @@ export const ArtDirectionSchema = z
 export type ArtDirection = z.infer<typeof ArtDirectionSchema>;
 const position = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 const vector = z.tuple([z.number().min(-1).max(1), z.number().min(-1).max(1)]);
+export const KickEnvelopeSchema = z.array(z.number().min(0).max(1)).min(1).max(18000);
 export const ShotSchema = z
   .object({
     family: FamilySchema,
     size: z.enum(["wide", "medium", "close", "macro", "graphic"]),
     subject: note,
+    kick: KickEnvelopeSchema.optional(),
+    headline: z.string().trim().min(1).max(24).optional(),
     entry: position,
     exit: position,
     inMotion: vector.optional(),

@@ -1,3 +1,4 @@
+import { HDRIS } from "./studio-hdri";
 import React, { useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { ContactShadows, Environment, PerspectiveCamera, RoundedBox, useGLTF } from "@react-three/drei";
@@ -84,13 +85,6 @@ const SHAPES = {
 const MODELS = {
   phone: { file: "shared/3d/phone.glb", metres: 0.1596, axis: "y" },
   laptop: { file: "shared/3d/laptop.glb", metres: 0.3557, axis: "x" },
-} as const;
-
-const HDRIS = {
-  studio: "shared/hdri/studio_small_09_2k.hdr",
-  softbox: "shared/hdri/studio_small_08_2k.hdr",
-  warm: "shared/hdri/brown_photostudio_02_2k.hdr",
-  loft: "shared/hdri/photo_studio_loft_hall_2k.hdr",
 } as const;
 
 const roundedRectGeometry = (w: number, h: number, r: number) => {

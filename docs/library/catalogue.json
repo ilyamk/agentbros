@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "1c89eaea24cb25968d0b94d875578e28a76e46a0e691f3f379926224ae7e465c",
+ "sourceHash": "56029a08b60eb858b3170c1c726c4e98e643583efb02041876c2cee2c972c56a",
  "items": [
   {
    "id": "type-semantic-word",
@@ -19852,6 +19852,96 @@
      "h": 0.2677083333333333
     }
    }
+  },
+  {
+   "id": "crystal-gate",
+   "category": "transitions",
+   "title": "Crystal shutter",
+   "description": "Cut between two pictures under a bank of passing prism facets. Use on a hard direction change with a motivated glint.",
+   "tags": [
+    "crystal",
+    "wipe",
+    "shutter",
+    "glass"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 84,
+   "importPath": "src/motion/library/transitions/CrystalGate",
+   "usage": "crystalGate({ direction, facets, edge }) in TransitionSeries, or use crystal-gate on a timeline cut.",
+   "exports": [
+    "gateSchema",
+    "gateDefaults",
+    "gateFrames",
+    "gateCues",
+    "gatePosition",
+    "crystalGate",
+    "CrystalGatePreview"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "direction": {
+      "type": "string",
+      "enum": [
+       "left",
+       "right"
+      ]
+     },
+     "facets": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 12
+     },
+     "edge": {
+      "type": "string"
+     },
+     "transitionFrames": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 36
+     },
+     "seamFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     }
+    },
+    "required": [
+     "direction",
+     "facets",
+     "edge",
+     "transitionFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "direction": "right",
+    "facets": 7,
+    "edge": "#ffcf90",
+    "transitionFrames": 26
+   },
+   "preview": {
+    "image": "docs/library/previews/crystal-gate.jpg",
+    "entry": "src/motion/library/transitions/preview.tsx",
+    "compositions": [
+     "Lib-crystal-gate-L",
+     "Lib-crystal-gate-V",
+     "Lib-crystal-gate-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 42,
+     "kind": "cut",
+     "sfx": "whoosh",
+     "weight": "hero"
+    }
+   ]
   },
   {
    "id": "continuity-study-object-wipe",
@@ -45161,6 +45251,1761 @@
      "frame": 99,
      "kind": "land",
      "sfx": "chime",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-terrain",
+   "category": "effects",
+   "title": "Aurum · terrain",
+   "description": "Track a copper pulse across a carved mineral landscape. Use as an abstract establishing shot, never as surveyed data.",
+   "tags": [
+    "terrain",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "terrain",
+    "ground": "#050c12",
+    "body": "#25a6c5",
+    "accent": "#ff9235",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-terrain.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-terrain-L",
+     "Lib-optical-terrain-V",
+     "Lib-optical-terrain-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-liquid",
+   "category": "effects",
+   "title": "Inkwell · liquid",
+   "description": "An advected film of ink separates into lacquer and gold veins. Use behind a fragrance reveal.",
+   "tags": [
+    "liquid",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "liquid",
+    "ground": "#090d1a",
+    "body": "#128580",
+    "accent": "#ffce78",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-liquid.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-liquid-L",
+     "Lib-optical-liquid-V",
+     "Lib-optical-liquid-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-fabric",
+   "category": "effects",
+   "title": "Moiré · fabric",
+   "description": "Grazing light travels across the nap of deep satin. Let a fold lead into a fashion or title cut.",
+   "tags": [
+    "fabric",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "fabric",
+    "ground": "#170414",
+    "body": "#aa1239",
+    "accent": "#ffd1ac",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-fabric.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-fabric-L",
+     "Lib-optical-fabric-V",
+     "Lib-optical-fabric-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-optics",
+   "category": "effects",
+   "title": "Arc light · optics",
+   "description": "Refracted wave fronts break into spectral arcs. Match a hard edge to a moving light source.",
+   "tags": [
+    "optics",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "optics",
+    "ground": "#040416",
+    "body": "#6452ff",
+    "accent": "#ffb169",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-optics.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-optics-L",
+     "Lib-optical-optics-V",
+     "Lib-optical-optics-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-atmosphere",
+   "category": "effects",
+   "title": "Polar veil · atmosphere",
+   "description": "Layered light shafts hang in a moving bank of mist. Leave space for a quiet opening credit.",
+   "tags": [
+    "atmosphere",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "atmosphere",
+    "ground": "#040c17",
+    "body": "#265aa2",
+    "accent": "#77ffca",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-atmosphere.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-atmosphere-L",
+     "Lib-optical-atmosphere-V",
+     "Lib-optical-atmosphere-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-particles",
+   "category": "effects",
+   "title": "Perihelion · particles",
+   "description": "A cloud of individually seeded motes coils into a stellar disc. Use for a discovery or science ident.",
+   "tags": [
+    "particles",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "particles",
+    "ground": "#040615",
+    "body": "#7861ff",
+    "accent": "#ffb673",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-particles.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-particles-L",
+     "Lib-optical-particles-V",
+     "Lib-optical-particles-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-glass",
+   "category": "effects",
+   "title": "Vessel · glass",
+   "description": "A ribbed crystal loop turns in an emissive studio. Use its silhouette to frame an object or an end card.",
+   "tags": [
+    "glass",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "glass",
+    "ground": "#120d18",
+    "body": "#92dbe0",
+    "accent": "#ffaf67",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-glass.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-glass-L",
+     "Lib-optical-glass-V",
+     "Lib-optical-glass-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-organic",
+   "category": "effects",
+   "title": "Nacre · organic",
+   "description": "A ray-marched pearlescent organism breathes through a flowing membrane. Use as abstract biology or a sculptural ident.",
+   "tags": [
+    "organic",
+    "optical",
+    "material",
+    "cinematic",
+    "plate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "organic",
+    "ground": "#071419",
+    "body": "#428c99",
+    "accent": "#ffbc9c",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-organic.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-organic-L",
+     "Lib-optical-organic-V",
+     "Lib-optical-organic-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "optical-type",
+   "category": "effects",
+   "title": "Foundry · type",
+   "description": "A moving band of light picks out the bevel and grain of a metal title. Set label to a short headline.",
+   "tags": [
+    "type",
+    "optical",
+    "material",
+    "cinematic",
+    "title"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/effects/optical/Optical",
+   "usage": "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+   "exports": [
+    "Optical"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "terrain",
+       "liquid",
+       "fabric",
+       "optics",
+       "atmosphere",
+       "particles",
+       "glass",
+       "organic",
+       "type"
+      ]
+     },
+     "ground": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "body": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "accent": {
+      "type": "string",
+      "pattern": "^#[\\da-f]{6}$"
+     },
+     "seed": {
+      "default": 31,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0.55,
+      "maximum": 1.8
+     },
+     "cycles": {
+      "default": 1,
+      "type": "integer",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "energy": {
+      "default": 0.68,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "focus": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.7,
+      "maximum": 0.7
+     },
+     "push": {
+      "default": 0,
+      "type": "number",
+      "minimum": -0.4,
+      "maximum": 0.45
+     },
+     "beatDrive": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "default": 0,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "grain": {
+      "default": 0.016,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.08
+     },
+     "quality": {
+      "default": "master",
+      "type": "string",
+      "enum": [
+       "draft",
+       "master"
+      ]
+     },
+     "label": {
+      "default": "AURA",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "hdri": {
+      "type": "string",
+      "enum": [
+       "studio",
+       "warm",
+       "softbox",
+       "loft"
+      ]
+     },
+     "backend": {
+      "default": "webgl",
+      "type": "string",
+      "enum": [
+       "webgl",
+       "webgpu"
+      ]
+     }
+    },
+    "required": [
+     "kind",
+     "ground",
+     "body",
+     "accent",
+     "seed",
+     "scale",
+     "cycles",
+     "energy",
+     "focus",
+     "push",
+     "beatDrive",
+     "holdFrames",
+     "grain",
+     "quality",
+     "label",
+     "backend"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "kind": "type",
+    "ground": "#100e0e",
+    "body": "#a66a42",
+    "accent": "#ffe4a7",
+    "seed": 31,
+    "scale": 1,
+    "cycles": 1,
+    "energy": 0.68,
+    "focus": 0,
+    "push": 0,
+    "beatDrive": 0,
+    "holdFrames": 0,
+    "grain": 0.016,
+    "quality": "master",
+    "label": "AURA",
+    "backend": "webgl"
+   },
+   "preview": {
+    "image": "docs/library/previews/optical-type.jpg",
+    "entry": "src/motion/library/effects/preview.tsx",
+    "compositions": [
+     "Lib-optical-type-L",
+     "Lib-optical-type-V",
+     "Lib-optical-type-S"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 60,
+     "kind": "peak",
+     "sfx": "none",
      "weight": "hero"
     }
    ]

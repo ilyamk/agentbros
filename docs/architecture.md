@@ -10,6 +10,8 @@ Making a video is not covered here: that starts at the root [AGENTS.md](../AGENT
 
 [Studio craft](studio-craft.md) follows a shot from a playbook brief through editable recipe templates, timeline source handles, monitor mixes and delivery. The plan records intent and comparison evidence. The edit journal owns the cut. Render receipts bind the picture and mix. Human review remains mandatory for manual delivery.
 
+[Optical Lab](optical-lab.md) links shot planning, the `scene.optical` template, the WebGL and Three.js renderers, a timeline transition and a Blender plate.
+
 ## What the system is
 
 Agent Bros. Pictures is a **harness**, not an app. Coding agents (Claude Code, Codex, Cursor, Copilot and others, wired by `pnpm harness:setup`: [harnesses](harnesses.md)) are the runtime: they read instructions, call CLIs and dispatch leaf subagents, and the repository supplies everything else:

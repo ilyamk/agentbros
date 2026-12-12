@@ -35,6 +35,7 @@ export function needsForLibraryItems(ids: readonly string[]): string[] {
 export function needsForComposition(composition: string, props: Readonly<Record<string, unknown>> = {}): string[] {
   if (COMPOSITION_NEEDS[composition]) return [...COMPOSITION_NEEDS[composition]];
   const match = /^Lib-(.+)-[^-]+$/.exec(composition);
+  if (match?.[1] === "optical-glass") return HDRI.filter((id) => id === "hdri:" + props.hdri);
   if (match?.[1] === "library-reel" && props.capture && typeof props.capture === "object") return [];
   if (match?.[1] === "scene-product-reveal" && props.presentation === "screen" && props.screenImage) return [];
   return match ? needsForLibraryItems([match[1]!]) : [];
@@ -52,5 +53,10 @@ export function needsForSource(text: string, targets: ReadonlyMap<string, string
     .filter(([name]) => text.includes(name))
     .map(([, item]) => item);
   const direct = [...targets].filter(([target]) => text.includes(target.replace(/^public\//, ""))).map(([, id]) => id);
+  if (text.includes("scene.optical") || text.includes("Optical")) {
+    for (const [, name] of text.matchAll(/\bhdri["']?\s*[:=]\s*["'](\w+)["']/g)) {
+      if (HDRI.includes("hdri:" + name)) direct.push("hdri:" + name);
+    }
+  }
   return [...new Set([...needsForLibraryItems(items), ...direct])];
 }

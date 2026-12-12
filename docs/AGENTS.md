@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-[README.md](../README.md) links the guides.
+[README](../README.md) · [Optical Lab](optical-lab.md)
 
 | Kind | Where | Treat as |
 |------|-------|----------|

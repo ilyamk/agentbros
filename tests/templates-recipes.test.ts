@@ -17,15 +17,15 @@ test("invalid recipe requests produce a caller validation error", () => {
 });
 
 test("registry samples and components are usable in all three formats", () => {
-  assert.equal(TEMPLATE_REGISTRY.length, 21);
-  assert.equal(new Set(TEMPLATE_REGISTRY.map((e) => e.id)).size, 21);
+  assert.equal(TEMPLATE_REGISTRY.length, 22);
+  assert.equal(new Set(TEMPLATE_REGISTRY.map((e) => e.id)).size, 22);
   for (const entry of TEMPLATE_REGISTRY) {
     TemplateInstanceSchema.parse(entry.sample);
     assert.equal(existsSync(entry.component), true);
     assert.equal(entry.formats.length, 3);
     assert.equal(
       entry.recommendedFrames.exit,
-      entry.id === "scene.visualisation" || entry.id === "scene.light-form" ? 0 : 9,
+      entry.id === "scene.visualisation" || entry.id === "scene.light-form" || entry.id === "scene.optical" ? 0 : 9,
     );
   }
   const selection = selectTemplates(["education", "proof"]);

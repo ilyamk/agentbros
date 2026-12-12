@@ -9,6 +9,7 @@ import { cutFlash } from "../motion/library/reel/accents/CutFlash";
 import { matchCut } from "../motion/library/reel/accents/MatchCut";
 import { slicePanels } from "../motion/library/transitions/SlicePanels";
 import { noiseMatteWipe, type NoiseMatteOrigin } from "../motion/library/transitions/NoiseMatteWipe";
+import { crystalGate } from "../motion/library/transitions/CrystalGate";
 import { pixelResolve } from "../motion/library/transitions/PixelResolve";
 
 type Presentation = TransitionPresentation<Record<string, unknown>>;
@@ -16,6 +17,12 @@ type Presentation = TransitionPresentation<Record<string, unknown>>;
 /** The library presentation of a cut transition block with the plan's props (craft defaults otherwise). */
 const presentationOf = (block: string, props: Record<string, unknown> = {}): Presentation | null => {
   if (!isCutPresentation(block)) return null;
+  if (block === "crystal-gate")
+    return crystalGate({
+      direction: props.direction === "left" ? "left" : "right",
+      facets: typeof props.facets === "number" ? props.facets : 7,
+      edge: typeof props.edge === "string" ? props.edge : "#ffcf90",
+    }) as unknown as Presentation;
   if (block === "whip-pan")
     return whipPan({
       direction: (props.direction as WhipDirection | undefined) ?? "left",

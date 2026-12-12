@@ -99,7 +99,28 @@ const studies: Record<LightFormKind, [string, string, string[]]> = {
     ["current", "fluid", "wave"],
   ],
 };
+import { Optical } from "./optical/Optical";
+import { kinds, opticalStock, opticalSchema, frames, profiles, opticalCues } from "./optical/plan";
+
 const own: LibraryItem[] = [
+  ...kinds.map((kind) =>
+    defineItem({
+      id: "optical-" + kind,
+      category: "effects",
+      title: profiles[kind][0] + " · " + kind,
+      description: profiles[kind][1],
+      tags: [kind, "optical", "material", "cinematic", kind === "type" ? "title" : "plate"],
+      component: Optical,
+      schema: opticalSchema,
+      defaultProps: opticalStock(kind),
+      durationInFrames: frames,
+      formats: ["landscape", "vertical", "square"],
+      importPath: "src/motion/library/effects/optical/Optical",
+      usage:
+        "<Optical {...props} lengthFrames={shotFrames} />. Use WebGL 2 or a local plate. Energy follows light intensity or movement. See docs/optical-lab.md.",
+      cues: opticalCues,
+    }),
+  ),
   ...lightFormKinds.map((form) =>
     defineItem({
       id: "light-form-" + form,

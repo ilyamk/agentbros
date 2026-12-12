@@ -4,6 +4,8 @@ Last updated: 2026-12-13
 
 The browser half of the studio console ([guide](../../docs/console.md), [RFC 0004](../../docs/rfcs/0004-studio-console.md)): Vite, React 19, Tailwind v4, shadcn/ui on `radix-ui`. Not Remotion code: the determinism law does not apply, but every animation is a 150–250 ms CSS transition (`starting:` for enter), off under `prefers-reduced-motion`. Never imported from `src/`.
 
+Crystal Gate uses the shared cut field definitions.
+
 ## Hosting rules (the server serves exactly `index.html`, `app.js`, `style.css` under a strict CSP)
 
 - No inline script or style, no `data:`/`blob:` URLs, no fonts, CDNs or remote URLs; `pnpm console:build` verifies the bundle.

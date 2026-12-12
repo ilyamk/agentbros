@@ -120,6 +120,7 @@ const SELF_CONTAINED_TEMPLATES = new Set([
   "text.word-reveal",
   "text.scale-emphasis",
   "text.line-reveal",
+  "scene.optical",
   "scene.light-form",
   "scene.hook",
   "scene.metric",

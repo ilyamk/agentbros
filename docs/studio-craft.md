@@ -2,6 +2,8 @@
 
 Last updated: 2026-12-13
 
+For shader plates, physical glass and a five-shot example, see [Optical Lab](optical-lab.md).
+
 ## Start with one decision
 
 Write down what the viewer should notice and which source proves it. Screen the simplest cut at delivery size. Spend movement on the moment that changes what the viewer understands. Keep the clean cut for comparison.

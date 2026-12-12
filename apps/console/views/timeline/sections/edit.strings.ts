@@ -125,6 +125,7 @@ export const editEn = {
       "match-cut": "Face match cut",
       "slice-panels": "Panel reveal",
       "noise-matte-wipe": "Noise matte wipe",
+      "crystal-gate": "Crystal shutter",
       "pixel-resolve": "Pixel ring reveal",
     },
     props: {
@@ -149,6 +150,8 @@ export const editEn = {
       feather: "Edge softness",
       seed: "Noise seed",
       cell: "Pixel cell size",
+      facets: "Facets",
+      edge: "Glint colour",
       ringColour: "Pixel edge colour",
     },
     directions: {
@@ -350,6 +353,7 @@ export const editRu: Widen<typeof editEn> = {
       "match-cut": "Склейка по лицу",
       "slice-panels": "Панельное раскрытие",
       "noise-matte-wipe": "Раскрытие по шумовой маске",
+      "crystal-gate": "Хрустальная шторка",
       "pixel-resolve": "Пиксельное кольцо",
     },
     props: {
@@ -374,6 +378,8 @@ export const editRu: Widen<typeof editEn> = {
       feather: "Мягкость края",
       seed: "Начальное значение шума",
       cell: "Размер пиксельной ячейки",
+      facets: "Грани",
+      edge: "Цвет блика",
       ringColour: "Цвет края кольца",
     },
     directions: {
@@ -574,6 +580,7 @@ export const editZhHans: Widen<typeof editEn> = {
       "match-cut": "人脸匹配剪切",
       "slice-panels": "分栏揭示",
       "noise-matte-wipe": "噪声遮罩擦除",
+      "crystal-gate": "水晶快门",
       "pixel-resolve": "像素环揭示",
     },
     props: {
@@ -598,6 +605,8 @@ export const editZhHans: Widen<typeof editEn> = {
       feather: "边缘柔和度",
       seed: "噪声种子",
       cell: "像素单元尺寸",
+      facets: "切面",
+      edge: "高光颜色",
       ringColour: "像素环边缘颜色",
     },
     directions: { left: "左", right: "右", up: "上移", down: "下移", top: "上", bottom: "下", centre: "中央" },

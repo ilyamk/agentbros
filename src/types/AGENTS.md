@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-13
 
-Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
+Zod. Workflow v3 reads v2. Proof is opt-in. Optical shots accept literal headlines and local kick samples. Corpora grant no approval.
 
 `console-credentials.ts` validates key names, values and save revisions.
 

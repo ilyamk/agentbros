@@ -164,4 +164,4 @@ A new template, recipe or style goes into the playbooks of the tasks it serves i
 
 `scene.visualisation` displays pinned prepared plans directly, retaining the final reading hold; it does not inherit the older template exit fade.
 
-`scene.light-form` takes its clock from the containing scene. Use [the editable studies](../../examples/studio-craft) to test close-ups and title holds.
+[Optical Lab](../../docs/optical-lab.md) covers `scene.optical` and measured light cues. `scene.light-form` takes its clock from the containing scene. Use [the editable studies](../../examples/studio-craft) to test close-ups and title holds.

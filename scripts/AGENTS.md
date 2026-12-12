@@ -110,4 +110,4 @@ Cards (2026-11-17, RFC 0004 WP11): `console:card --project --kind --data [--expi
 Decisions (2026-11-17, RFC 0004 WP5): `film:approve --answer --expect`, `feedback --step S --answer` (revise owner), `channel: "console"` on records when the console spawns.
 Review UI (2026-11-17, RFC 0004 WP13f): `review:ui` is the console alias: it starts or reuses the console and prints its Timeline URL (campaign view for a campaign container), then returns; token URL only to a TTY or with `--print-token` (else a one-use `#pair=` link; `pnpm console` alike); `--open`. No legacy mode.
 
-For shot guidance use `playbook --direction show`. See [Studio craft](../docs/studio-craft.md) for explicit stream selection, caption sampling and temporal checks.
+`library:preview --id` accepts comma-separated IDs. For shot guidance use `playbook --direction show`. See [Studio craft](../docs/studio-craft.md) for explicit stream selection, caption sampling and temporal checks.

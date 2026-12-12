@@ -1,3 +1,4 @@
+import { kinds, opticalStock } from "../../motion/library/effects/optical/plan";
 import { OVERLAY_CATEGORIES } from "../timeline-ir/overlays";
 import { lightFormKinds, lightFormStock } from "../../motion/library/effects/light-form-plan";
 import type { Family } from "../../types/art-direction";
@@ -11,32 +12,49 @@ type Profile = { blocks: string[]; inspect: string; guide: string };
 
 export const disciplines = {
   continuity: {
-    blocks: ["shared-element-carry", "match-cut"],
+    blocks: ["shared-element-carry", "match-cut", "crystal-gate"],
     inspect: "Track a single landmark on both sides of the cut. Compare with a straight cut at normal speed.",
     guide: "motion-library",
   },
   material: {
-    blocks: ["light-form-silk", "light-form-tide", "material-fill", "liquid-light", "ripple-drain"],
+    blocks: [
+      "optical-fabric",
+      "optical-liquid",
+      "optical-organic",
+      "light-form-silk",
+      "light-form-tide",
+      "material-fill",
+      "liquid-light",
+      "ripple-drain",
+    ],
     inspect: "Check viscosity against scale, silhouettes and light direction. Simulate only after the movement reads.",
     guide: "vork",
   },
   optics: {
-    blocks: ["optical-camera", "focus-pull", "parallax-rig"],
+    blocks: ["optical-optics", "optical-glass", "optical-camera", "focus-pull", "parallax-rig"],
     inspect: "Track the focus plane and near-plane parallax. Hold the subject sharp during its reading window.",
     guide: "photoreal-3d",
   },
   particles: {
-    blocks: ["light-form-resonance", "particle-assemble", "scatter-field"],
+    blocks: ["optical-particles", "light-form-resonance", "particle-assemble", "scatter-field"],
     inspect: "Follow particle identity through the attraction and release. Inspect the silhouette at thumbnail size.",
     guide: "vork",
   },
   geometry: {
-    blocks: ["light-form-iris", "light-form-prism", "point-sphere", "extruded-mark"],
+    blocks: [
+      "optical-terrain",
+      "optical-organic",
+      "optical-glass",
+      "light-form-iris",
+      "light-form-prism",
+      "point-sphere",
+      "extruded-mark",
+    ],
     inspect: "Scrub the widest rotation for collisions, disappearing edges and density changes.",
     guide: "drei-techniques",
   },
   type: {
-    blocks: ["type-hero-word", "hierarchy-reveal", "behind-pop-word"],
+    blocks: ["optical-type", "type-hero-word", "hierarchy-reveal", "behind-pop-word"],
     inspect: "Read at delivery size. Check glyph coverage, accents, line breaks and the settled hold in each language.",
     guide: "captions-styles",
   },
@@ -67,7 +85,7 @@ export const disciplines = {
     guide: "chart-evidence",
   },
   atmosphere: {
-    blocks: ["film-finish", "camera-breath", "mesh-gradient"],
+    blocks: ["optical-atmosphere", "optical-optics", "film-finish", "camera-breath", "mesh-gradient"],
     inspect: "Compare clean and finished plates at equal exposure. Look for pumping blacks and moving grain on type.",
     guide: "colour-grading",
   },
@@ -210,7 +228,24 @@ export function craftPlan(book: Playbook, brief: DirectionBrief) {
         if (isCutPresentation(id) && free < CUT_PRESENTATIONS[id].minFrames)
           return reject("insufficient movement time");
         const form = lightFormKinds.find((f) => id === "light-form-" + f);
+        const treatment = kinds.find((k) => id === "optical-" + k);
         const palette = brief.art?.palette;
+        const headline = beat.shot?.headline;
+        if (treatment === "type" && !headline) return reject("supply the approved shot headline");
+        if (treatment && free < 18) return reject("reserve at least 18 movement frames");
+        const optical = treatment
+          ? {
+              ...opticalStock(treatment),
+              ...(palette ? { ground: palette.background, body: palette.accent, accent: palette.text } : {}),
+              holdFrames: beat.hold,
+              push: brief.art?.motion === "kinetic" ? 0.16 : 0.05,
+              ...(beat.shot?.kick && brief.art?.sound === "score" ? { beatDrive: 0.48, kick: beat.shot.kick } : {}),
+              ...(treatment === "type" && headline
+                ? { label: headline, scale: 0.91 }
+                : { focus: Math.min(0.42, Math.max(-0.42, ((beat.shot?.entry[0] ?? 0.5) - 0.5) * 1.2)) }),
+              energy: brief.art?.motion === "restrained" ? 0.32 : brief.art?.motion === "kinetic" ? 0.88 : 0.65,
+            }
+          : undefined;
         const cue = item.cues.find(
           (c) => c.kind === "land" || c.kind === "reveal" || c.kind === "hit" || c.kind === "peak",
         );
@@ -218,6 +253,17 @@ export function craftPlan(book: Playbook, brief: DirectionBrief) {
           {
             id,
             surface,
+            ...(optical
+              ? {
+                  template: { id: "scene.optical", version: 1, props: optical },
+                  renderer: treatment === "glass" ? "three" : "webgl2",
+                  guide: "docs/optical-lab.md",
+                  checkLoop: [beat.start, beat.end - 1],
+                  ...(treatment === "type"
+                    ? { confirm: "Verify the literal headline and glyph coverage before rendering." }
+                    : {}),
+                }
+              : {}),
             ...(form
               ? {
                   peakFrame: beat.start + Math.floor((beat.end - beat.start) / 2),
@@ -232,7 +278,7 @@ export function craftPlan(book: Playbook, brief: DirectionBrief) {
                 }
               : {}),
             ...(item.overlay ? { layers: item.overlay.layers } : {}),
-            ...(cue && !form ? { defaultCue: cue.frame } : {}),
+            ...(cue && !form && !optical ? { defaultCue: cue.frame } : {}),
             ...(item.sparing ? { justify: item.sparing } : {}),
           },
         ];

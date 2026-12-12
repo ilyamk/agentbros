@@ -21,6 +21,8 @@ New projects use the generic compositions. Do not add a per-project composition 
 
 The timeline renderer silences a presenter segment marked `speechMuted` by a reviewed speech replacement. The replacement plays on the voiceover track.
 
+`TimelineCutPresentation` maps Crystal Gate to the cut midpoint.
+
 `src/lib/timeline.ts` fades 12 frames between scenes unless a scene sets `transitionToNext: "cut"` or `transitionDurationFrames`. Most existing scene components and `RegisteredTemplate` fade out over their last 9 frames, the final scene included. That is current behaviour rather than a rule: new scenes choose their exit, and the final frame does not fade unless the script intends it.
 
 Some scene components pick their format with `height > width ? "vertical" : "square"`, so they treat landscape as square. Handle landscape explicitly when adding or reusing one for that format.

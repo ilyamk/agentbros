@@ -61,7 +61,7 @@ const SPECS = [
     description: "Render local H.264 loops, posters and sheets for all selected formats",
   },
   { name: "refresh", type: "boolean", description: "With --motion, replace even matching cached loops" },
-  { name: "id", description: "Render one item's sheet" },
+  { name: "id", description: "Render one or more sheets by comma-separated item IDs" },
   {
     name: "category",
     choices: CATEGORIES,
@@ -198,9 +198,12 @@ void runScript(async () => {
   ensureFfmpeg();
   const { loadLibrary } = await import("../src/lib/library/load");
   const { items } = await loadLibrary();
-  const selected = items.filter((item) =>
-    args.id ? item.id === args.id : !args.category || item.category === args.category,
-  );
+  const ids = args.id ? new Set(args.id.split(",").map((id) => id.trim())) : undefined;
+  const selected = items.filter((item) => (ids ? ids.has(item.id) : !args.category || item.category === args.category));
+  if (ids && selected.length !== ids.size) {
+    const missing = [...ids].filter((id) => !selected.some((item) => item.id === id));
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: "Unknown library item(s): " + missing.join(", ") });
+  }
   if (!selected.length)
     throw new CliErrorObject({
       code: "INVALID_INPUT",
