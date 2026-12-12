@@ -1,6 +1,6 @@
 # Shorts from a long recording playbook
 
-Last updated: 2026-11-15
+Last updated: 2026-12-13
 
 Choose it when the user wants shorts, reels or clips cut out of their own long recording (talk, podcast, interview, lesson, stream). Editing the whole recording as one film is [footage-edit](../footage-edit/AGENTS.md).
 
@@ -46,6 +46,8 @@ pnpm footage:next --project <id>         # repeat, doing what it returns
 7. **Create, render, check each short.** `video:workflow --scenario shorts-series` (plan, then create), then a vertical `render --timeline` per episode. Look at stills of each short's first second, a page change and last frame: the first page starts on the clip's first word, captions clear the face, the last frame is the thumbnail. If a page is still off, do not edit the episode (an edited episode journal fails the series render guard): show the user the still.
 8. **Learn the user's taste.** After the user has rated ten clips 1–5, `shorts:calibrate` sets the project's threshold.
 9. **Webinar extras.** Chapters for the full replay: export the recut's SRT with `captions:export --timeline` and pick topic starts from its times (at least three, first at 00:00, each 10 s or longer, YouTube help); no command writes them. A summary clip of several moments is a hand-written `recording-edit` request whose `keepSpans` stay chronological (no reordering exists), planned with `video:workflow --scenario recording-edit --action plan` and approved by edit hash like any recut.
+
+**Full-picture edits.** For a specific visual beat, look up the [38 source studies](../../docs/reel-studies.md). Use a single `reel-*` treatment as a composed shot. Keep the dialogue clock, supply matched plate and mask frames and inspect both edges and the hold. Use `StudySequence` only for a catalogue demonstration. A real number, comment or quote needs its own source.
 
 ## Tools
 

@@ -2,6 +2,19 @@ import { previewDuration, type LibraryItem } from "../../motion/library/types";
 
 // The middle exposure is also the poster. Keep transient flashes off the cover.
 const authored: Record<string, [number, number, number]> = {
+  "reel-paper-tear": [0, 36, 69],
+  "reel-blow-away": [0, 32, 68],
+  "reel-zoom-through": [16, 32, 59],
+  "reel-impact-frame": [14, 27, 62],
+  "reel-letter-dive": [7, 22, 59],
+  "reel-layer-explode": [0, 34, 71],
+  "reel-rack-focus": [0, 38, 71],
+  "reel-dolly-zoom": [0, 35, 71],
+  "reel-vertigo": [0, 35, 71],
+  "reel-digital-zoom": [0, 22, 54],
+  "reel-blade-slice": [0, 34, 71],
+  "reel-frame-break": [0, 43, 68],
+  "reel-sketch-words": [8, 57, 69],
   "type-scramble-hero": [16, 55, 68],
   "type-odometer-stat": [28, 75, 93],
   "lead-plus-value-word": [39, 137, 154],

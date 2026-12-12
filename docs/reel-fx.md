@@ -6,7 +6,7 @@ Reel FX is the editing layer that puts Reels, Shorts and TikTok effects on an ed
 
 Status: the chain runs end to end by commands (`subject:track`, `fx:plan`, `fx:check`, `fx:stills`, `fx:apply`, `fx:excerpt`, `fx:showcase`) with 72 blocks in eight families, nine cut transitions and their sound. Marked _planned_ below: the `footage:next` goal `fx`, captions moving below a card, the two Instagram replicas and the playbooks.
 
-[Interview storyboard and edit settings](reels-interview.md) · [See all 82 edits](../README.md#shorts-editing)
+[38 full-picture editing studies](reel-studies.md) · [Interview storyboard and edit settings](reels-interview.md) · [See all 82 edits](../README.md#shorts-editing)
 
 ## Families
 

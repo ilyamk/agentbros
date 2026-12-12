@@ -653,6 +653,8 @@ flowchart LR
 <p align="center"><img alt="82 варианта монтажа одного интервью" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
 <p align="center"><strong>82 варианта монтажа одного интервью</strong><br><sub>Интервью на Всемирном экономическом форуме в Давосе, 2026 год. Во всех примерах одни и те же 4,4 секунды. В 12 примерах связанные блоки показаны вместе. <a href="docs/reels-interview.md">Настройки, исходники и сборка</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
 
+<p align="center">Ещё 38 монтажных приёмов и две схемы показа · <a href="docs/reel-studies.md">Таймкоды, настройки и превью</a></p>
+
 <details>
 <summary>Открыть раскадровку · 01–82</summary>
 

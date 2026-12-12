@@ -102,7 +102,37 @@ const studies: Record<LightFormKind, [string, string, string[]]> = {
 import { Optical } from "./optical/Optical";
 import { kinds, opticalStock, opticalSchema, frames, profiles, opticalCues } from "./optical/plan";
 
+import { ReelStudy } from "./reel-studies/ReelStudy";
+import {
+  modes as studyModes,
+  profiles as studyProfiles,
+  studyDefaults,
+  studySchema,
+  studyCues,
+} from "./reel-studies/plan";
+
 const own: LibraryItem[] = [
+  ...studyModes.map((mode) => {
+    const profile = studyProfiles[mode];
+    const defaults = studyDefaults(mode);
+    return defineItem({
+      id: "reel-" + mode,
+      category: "effects",
+      title: profile.title,
+      description: profile.description,
+      tags: ["reel", "shorts", "vertical", "footage", ...mode.split("-")],
+      component: ReelStudy,
+      schema: studySchema,
+      defaultProps: defaults,
+      durationInFrames: defaults.lengthFrames,
+      durationForProps: (p) => p.lengthFrames,
+      formats: ["vertical"],
+      importPath: "src/motion/library/effects/reel-studies/ReelStudy",
+      usage: `<ReelStudy {...studyDefaults("${mode}")} plate="take/%03d.jpg" matte="mask/%03d.png" clean="room.jpg" />. Frame sequences under public/. See docs/reel-studies.md for inputs and timing.`,
+      inspiredBy: [`User-supplied editing study ${profile.source}, visual technique only. See docs/reel-studies.md.`],
+      cues: studyCues,
+    });
+  }),
   ...kinds.map((kind) =>
     defineItem({
       id: "optical-" + kind,

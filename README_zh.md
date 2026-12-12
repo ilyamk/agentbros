@@ -653,6 +653,8 @@ flowchart LR
 <p align="center"><img alt="同一段访谈的 82 种剪辑示例" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
 <p align="center"><strong>同一段访谈的 82 种剪辑示例</strong><br><sub>2026 年达沃斯世界经济论坛访谈。所有示例都使用同一段 4.4 秒的素材，其中 12 组关联组件配合展示。 <a href="docs/reels-interview.md">参数、素材来源与复现方法</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
 
+<p align="center">另有 38 种剪辑手法和两种定时演示布局 · <a href="docs/reel-studies.md">查看时间码、设置与预览</a></p>
+
 <details>
 <summary>展开分镜 · 01–82</summary>
 

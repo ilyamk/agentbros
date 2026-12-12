@@ -86,7 +86,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 <table>
   <tr>
     <td align="center" width="20%"><h2>26</h2><sub>genres<br>(17 ready)</sub></td>
-    <td align="center" width="20%"><h2>263</h2><sub>motion-design<br>blocks (154 verified)</sub></td>
+    <td align="center" width="20%"><h2>301</h2><sub>motion-design<br>blocks (162 verified)</sub></td>
     <td align="center" width="20%"><h2>24</h2><sub>crew agents<br>on set</sub></td>
     <td align="center" width="20%"><h2>3</h2><sub>formats<br>9:16 · 1:1 · 16:9</sub></td>
     <td align="center" width="20%"><h2>0</h2><sub>API keys needed<br>to render</sub></td>
@@ -681,6 +681,8 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
 
 <p align="center"><img alt="82 edits on one interview" src="docs/readme/shorts-editing-grid.jpg" width="100%"></p>
 <p align="center"><strong>82 edits on one interview</strong><br><sub>World Economic Forum interview, Davos 2026. Each example uses the same 4.4 seconds. Twelve camera and artwork pairs play together. <a href="docs/reels-interview.md">Shots, sources and reproduction</a> · World Economic Forum / LeoTor · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub></p>
+
+<p align="center">38 more editing techniques and two timed layouts · <a href="docs/reel-studies.md">View the shot map and contact sheets</a></p>
 
 <details>
 <summary>Open the storyboard · 01–82</summary>
