@@ -256,6 +256,7 @@ export function ProjectActions({ view }: { view: ProjectView }) {
       <Button
         variant={primary === "running" ? "default" : "outline"}
         size="sm"
+        className="transition-[box-shadow,opacity]"
         data-control={primary}
         onClick={() => setTarget(primary)}
       >

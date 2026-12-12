@@ -227,6 +227,10 @@ test.describe("fixture mode", () => {
         await page.evaluate(() => (location.hash = "#/projects/promo-acme/timeline"));
         const banner = page.getByRole("region", { name: "The agent is paused while you edit" });
         await expect(banner).toBeVisible();
+        // Pause and Resume invert foreground and background. Cross-fading them briefly erases the label.
+        const resume = page.locator('[data-control="running"]');
+        await expect(resume).toBeVisible();
+        expect(await resume.evaluate((button) => getComputedStyle(button).transitionProperty)).not.toMatch(/all|color/);
         expect(await page.evaluate(() => document.documentElement.scrollWidth), "no horizontal page scroll").toBe(
           width,
         );
