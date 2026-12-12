@@ -1,6 +1,6 @@
 # Agent Bros. Pictures · Motion library production plan
 
-Status: proposed for review, 12 December 2026. No changes to rendering, export or project formats are authorised by this document.
+Planning baseline of 12 December 2026. See the [screening copy record](motion-library-release.md) for the implemented scope, measurements and outstanding artistic checks.
 
 Baseline: `agentbros` at `89462e48ad0e869458b7f340dc4e3007f0bab0bf`, 11 December 2026. Use the tracked registry at that revision when reproducing the audit. Exclude local experiments and unfinished worktrees. Refresh the counts before scheduling an implementation.
 
