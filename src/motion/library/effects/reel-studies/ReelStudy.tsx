@@ -44,6 +44,29 @@ function masked(plate: Picture, matte: Picture) {
 
 export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ sourceOffset = 0, ...input }) => {
   const p = studySchema.parse(input);
+  return (
+    <ShotCanvas
+      p={p}
+      sourceOffset={sourceOffset}
+      title={profiles[p.mode].title}
+      offsets={p.mode === "clone-row" && p.matte ? [-8, -4, 0, 4, 8] : []}
+      draw={(stage) => {
+        treatments[p.mode](stage);
+        drawGuide(stage, p.mode);
+      }}
+    />
+  );
+};
+
+export const ShotCanvas: React.FC<{
+  p: Stage["p"];
+  title: string;
+  offsets: number[];
+  sourceOffset?: number;
+  draw: Draw;
+  depth?: string;
+  prepare?: () => Promise<unknown>;
+}> = ({ p, title, offsets, sourceOffset = 0, draw, prepare, depth: depthPath }) => {
   const frame = useCurrentFrame(),
     { width, height, fps } = useVideoConfig();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -51,16 +74,17 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
   const source = sourceFrame(p, frame + sourceOffset, fps);
   const at = (file: string) => imageAt(file, source);
   const paths = [p.plate, p.matte, p.clean, p.next, ...p.images].map(at);
-  const offsets = p.mode === "clone-row" && p.matte ? [-8, -4, 0, 4, 8] : [];
+
   for (const offset of offsets) {
     const f = sourceFrame(p, frame + sourceOffset + offset, fps);
     paths.push(imageAt(p.plate, f), imageAt(p.matte, f));
   }
+  if (depthPath) paths.push(at(depthPath));
   const files = [...new Set(paths.filter(Boolean))];
   useLayoutEffect(() => {
     const node = canvas.current!,
       images = Array.from(inputs.current!.querySelectorAll("img"));
-    const ticket = delayRender("Reel study · " + profiles[p.mode].title);
+    const ticket = delayRender("Shot · " + title);
     let active = true;
     let released = false;
     const release = () => {
@@ -69,7 +93,7 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
         continueRender(ticket);
       }
     };
-    Promise.all(images.map((img) => img.decode()))
+    Promise.all([...images.map((img) => img.decode()), ...(prepare ? [prepare()] : [])])
       .then(() => {
         if (!active) return;
         const get = (file: string) => images[files.indexOf(file)]!;
@@ -89,7 +113,9 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
         const photos = offsets.length
           ? offsets.map((_, i) => {
               const start = 4 + p.images.length + 2 * i;
-              return masked(fullFrame(get(paths[start]!)), fullFrame(get(paths[start + 1]!)));
+              return demo
+                ? product((frame + offsets[i]!) / p.lengthFrames).subject
+                : masked(fullFrame(get(paths[start]!)), fullFrame(get(paths[start + 1]!)));
             })
           : p.images.map((file) => get(at(file)));
         const c = node.getContext("2d")!;
@@ -98,9 +124,18 @@ export const ReelStudy: React.FC<StudyProps & { sourceOffset?: number }> = ({ so
         try {
           c.fillStyle = p.ink;
           c.fillRect(0, 0, W, H);
-          const stage = new Stage(c, p, frame, plate, subject, room, next, photos);
-          treatments[p.mode](stage);
-          drawGuide(stage);
+          const stage = new Stage(
+            c,
+            p,
+            frame,
+            plate,
+            subject,
+            room,
+            next,
+            photos,
+            depthPath ? fullFrame(get(at(depthPath))) : undefined,
+          );
+          draw(stage);
         } finally {
           c.restore();
         }

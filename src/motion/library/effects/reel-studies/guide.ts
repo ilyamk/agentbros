@@ -2,10 +2,10 @@ import { modes, profiles, type Study } from "./plan";
 import { box, cover, label, mono, saved, shadow, surface, W, H, type Stage } from "./stage";
 
 /** Framing around the study is optional. It never changes the effect's own coordinate system. */
-export function drawGuide(s: Stage) {
+export function drawGuide(s: Stage, study: Study) {
   const { p, c } = s;
   if (!p.guide) return;
-  const active = profiles[p.mode].source,
+  const active = profiles[study].source,
     series = active[0]!;
   const list = modes.filter((mode) => profiles[mode].source.startsWith(series));
   const compact = series === "A";

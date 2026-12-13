@@ -202,7 +202,7 @@ export const profiles = {
   },
   "impact-frame": {
     title: "Impact frame",
-    description: "Hold an inked contour against radial speed lines, then release into live motion.",
+    description: "Track the inked contour against radial speed lines, then return to the untreated picture.",
     word: "IMPACT",
     source: "B16",
   },
@@ -266,47 +266,47 @@ const noMask = new Set<Study>([
   "blade-slice",
 ]);
 export const needsMask = (mode: Study) => !noMask.has(mode);
-export const studySchema = z
-  .object({
-    mode: z.enum(modes as [Study, ...Study[]]),
-    word: z.string().trim().min(1).max(24),
-    guide: z.string().trim().max(38).default(""),
-    lines: z
-      .array(z.string().trim().min(1).max(42))
-      .min(3)
-      .max(8)
-      .default(["Select the take", "Shape the story", "Check the cut"]),
-    accent: z
-      .string()
-      .regex(/^#[0-9a-f]{6}$/i)
-      .default("#E2F96D"),
-    paper: z
-      .string()
-      .regex(/^#[0-9a-f]{6}$/i)
-      .default("#F3EDDE"),
-    ink: z
-      .string()
-      .regex(/^#[0-9a-f]{6}$/i)
-      .default("#142420"),
-    plate: path.default(""),
-    matte: path.default(""),
-    clean: path.default(""),
-    next: path.default(""),
-    images: z.array(path.min(1)).max(24).default([]),
-    sourceStart: z.number().int().min(0).default(0),
-    sourceFps: z.number().min(1).max(240).default(30),
-    sourceFrames: z.number().int().min(1).max(1000000).default(90),
-    lengthFrames: z.number().int().min(2).max(900).default(72),
-    focusX: z.number().min(0.05).max(0.95).default(0.5),
-    focusY: z.number().min(0.08).max(0.84).default(0.3),
-    value: z.number().int().min(0).max(99999999).default(128),
-    samples: z
-      .array(z.number().min(0).max(1))
-      .min(4)
-      .max(256)
-      .default([0.18, 0.43, 0.32, 0.49, 0.28, 0.57, 0.78, 0.68, 0.86, 0.93]),
-    seed: z.number().int().min(0).max(999999).default(17),
-  })
+export const studyInput = z.object({
+  mode: z.enum(modes as [Study, ...Study[]]),
+  word: z.string().trim().min(1).max(24),
+  guide: z.string().trim().max(38).default(""),
+  lines: z
+    .array(z.string().trim().min(1).max(42))
+    .min(3)
+    .max(8)
+    .default(["Select the take", "Shape the story", "Check the cut"]),
+  accent: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .default("#E2F96D"),
+  paper: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .default("#F3EDDE"),
+  ink: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .default("#142420"),
+  plate: path.default(""),
+  matte: path.default(""),
+  clean: path.default(""),
+  next: path.default(""),
+  images: z.array(path.min(1)).max(24).default([]),
+  sourceStart: z.number().int().min(0).default(0),
+  sourceFps: z.number().min(1).max(240).default(30),
+  sourceFrames: z.number().int().min(1).max(1000000).default(90),
+  lengthFrames: z.number().int().min(2).max(900).default(72),
+  focusX: z.number().min(0.05).max(0.95).default(0.5),
+  focusY: z.number().min(0.08).max(0.84).default(0.3),
+  value: z.number().int().min(0).max(99999999).default(128),
+  samples: z
+    .array(z.number().min(0).max(1))
+    .min(4)
+    .max(256)
+    .default([0.18, 0.43, 0.32, 0.49, 0.28, 0.57, 0.78, 0.68, 0.86, 0.93]),
+  seed: z.number().int().min(0).max(999999).default(17),
+});
+export const studySchema = studyInput
   .refine((p) => !p.matte || Boolean(p.plate), {
     path: ["plate"],
     message: "Supply the matching plate with an alpha matte.",
@@ -325,8 +325,11 @@ export const smooth = (t: number, a: number, b: number) => {
 };
 export const imageAt = (pattern: string, frame: number) =>
   pattern.replace(/%0?([1-9]?)d/, (_, digits: string) => String(frame).padStart(Number(digits), "0"));
-export const sourceFrame = (p: StudyProps, f: number, fps: number) =>
-  p.sourceStart + Math.min(p.sourceFrames - 1, Math.max(0, Math.floor((f * p.sourceFps) / fps)));
+export const sourceFrame = (
+  p: Pick<StudyProps, "sourceStart" | "sourceFrames" | "sourceFps">,
+  f: number,
+  fps: number,
+) => p.sourceStart + Math.min(p.sourceFrames - 1, Math.max(0, Math.floor((f * p.sourceFps) / fps)));
 export function studyCues(p: StudyProps): Cue[] {
   const cut = ["zoom-through", "blade-slice", "paper-tear", "letter-dive", "impact-frame"].includes(p.mode);
   const press = ["predict-keys", "live-cursor", "checklist", "comment-drop"].includes(p.mode);

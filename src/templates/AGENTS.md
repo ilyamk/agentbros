@@ -1,6 +1,6 @@
 # Templates — Agent Rules
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 Reusable frame-driven components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here. `src/lib/design-tokens.ts` holds the default values. `RegisteredTemplate` and `TalkingHeadScene` still fade out over their last 9 frames; that is current behaviour, not a rule.
 

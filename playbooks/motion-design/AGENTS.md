@@ -6,6 +6,8 @@ Idents, lyrics, abstract/collage. Ads: [product-promo](../product-promo/AGENTS.m
 
 Try [Optical Lab](../../docs/optical-lab.md) or [six light studies](../../docs/studio-craft.md). Reserve a reading hold. For a real mark compare the plate with a clean view of the supplied vector.
 
+For original footage, [process the shot](../../docs/live-motion.md) with one `live-*` block. Inspect the moving matte, type hold and cut handles against the untreated take.
+
 ## Start
 
 ```bash

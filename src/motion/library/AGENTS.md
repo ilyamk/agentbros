@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-13
+Last updated: 2026-12-12
 
 Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
@@ -31,6 +31,8 @@ pnpm exec tsx --test tests/motion-library.test.ts  # contract checks for every i
 Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through `src/lib/library/load.ts`, which resolves ESM-only render packages. Load it lazily, after argument parsing: the component graph takes seconds. That is why `library:list` reads `docs/library/catalogue.json`, written by `library:catalogue` (`src/lib/library/catalogue.ts`).
 
 `data-unit-tray` uses a fixed grid and exact integer count for material-led evidence. The count and rendered objects share one frame function.
+
+[Live shots](../../../docs/live-motion.md) need synced picture and matte. Check both cut handles.
 
 ## Adding an item
 

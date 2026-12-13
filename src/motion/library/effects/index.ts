@@ -1,3 +1,4 @@
+import { liveItems } from "./live/LiveShot";
 import { LightForm } from "./LightForm";
 import {
   lightFormStock,
@@ -112,6 +113,7 @@ import {
 } from "./reel-studies/plan";
 
 const own: LibraryItem[] = [
+  ...liveItems,
   ...studyModes.map((mode) => {
     const profile = studyProfiles[mode];
     const defaults = studyDefaults(mode);

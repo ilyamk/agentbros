@@ -1,3 +1,4 @@
+import { PreviewSource } from "../preview-source";
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 
@@ -16,6 +17,17 @@ export const PrintPortrait: React.FC<{
 }> = ({ children, cool = false, top = 0.275, push = 1, ground, centre = 0.5 }) => {
   const f = useCurrentFrame();
   const { width, height } = useVideoConfig();
+  const plates = React.useContext(PreviewSource);
+  if (plates)
+    return (
+      <AbsoluteFill style={{ overflow: "hidden" }}>
+        <AbsoluteFill style={{ background: ground ?? "#11191c" }} />
+        {children}
+        <AbsoluteFill style={{ transform: "translateY(" + Math.max(0, top - 0.08) * 100 + "%)" }}>
+          {plates.foreground}
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
   const scale = Math.min(width / 1040, height / 1560) * push;
   const blink = Math.min(1, ...[38, 127, 279, 345].map((b) => Math.abs(f - b) / 3));
   const angle = 2.8 * Math.sin(f / 24) - 2 * Math.sin(f / 53);

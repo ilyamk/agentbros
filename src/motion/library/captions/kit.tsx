@@ -1,3 +1,4 @@
+import { sweepClip } from "./speech";
 import { PrintPortrait } from "../scenes/PrintPortrait";
 import React, { useLayoutEffect, useMemo, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
@@ -89,6 +90,10 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
     w.treated && backing.kind === "shadow"
       ? `${backing.x * w.fontSize}px ${backing.y * w.fontSize}px ${backing.blur * w.fontSize}px ${rgba(backing.colour, backing.opacity)}`
       : undefined;
+  const speech = w.speech;
+  const reveal = speech && speech.reveal < 1 ? `inset(-28% -30% ${100 * (1 - speech.reveal) - 26}% -30%)` : undefined;
+  const accent = speech && speech.sweep > 0 ? speech.accent : undefined;
+  const sweep = accent && speech && speech.sweep < 1 ? sweepClip(w.text, w.width, w.padX, speech.sweep) : undefined;
   const type: React.CSSProperties = {
     fontFamily: f.fontFamily,
     fontWeight: f.fontWeight,
@@ -113,6 +118,7 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
         color: outline ? "transparent" : w.colour,
         textShadow: shadow,
         opacity: w.opacity,
+        clipPath: reveal,
         transform: `translateY(${w.translateY}px) scale(${w.scale})`,
         filter: w.blurPx > 0.05 ? `blur(${w.blurPx}px)` : undefined,
       }}
@@ -149,7 +155,28 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
           >
             {w.text}
           </text>
+          {accent ? (
+            <g style={{ clipPath: sweep }}>
+              <text x={w.padX} y={w.height / 2} dominantBaseline="central" style={type} fill={accent}>
+                {w.text}
+              </text>
+            </g>
+          ) : null}
         </svg>
+      ) : accent ? (
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: 0,
+            padding: `0 ${w.padX}px`,
+            color: accent,
+            textShadow: "none",
+            clipPath: sweep,
+          }}
+        >
+          {w.text}
+        </span>
       ) : null}
     </div>
   );

@@ -655,6 +655,8 @@ flowchart LR
 
 <p align="center">另有 38 种剪辑手法和两种定时演示布局 · <a href="docs/reel-studies.md">查看时间码、设置与预览</a></p>
 <p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="同一段访谈的 38 种人像剪辑示例" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
+<p align="center"><a href="docs/live-motion.md">动态影像 · 28 种全画面效果与语音同步字幕</a></p>
+<p align="center"><a href="docs/live-motion.md"><img alt="动态影像 · 28 种全画面效果与语音同步字幕" src="docs/readme/live-motion.jpg" width="100%"></a></p>
 
 <details>
 <summary>展开分镜 · 01–82</summary>

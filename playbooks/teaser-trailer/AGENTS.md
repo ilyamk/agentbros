@@ -1,8 +1,10 @@
 # Teaser and trailer playbook
 
-Last updated: 2026-11-17
+Last updated: 2026-12-13
 
 Choose for a 6–60 s teaser/trailer building anticipation before release (product, event, course, channel or countdown), ending on a title, date and where. Released product: [product-promo](../product-promo/AGENTS.md); animation without an announcement: [motion-design](../motion-design/AGENTS.md); filmed recap: [event-recap](../event-recap/AGENTS.md); montage without reveal: [stock-montage](../stock-montage/AGENTS.md).
+
+For [live cuts](../../docs/live-motion.md), confirm both handles. Test `live-light-leak` against the scene lighting or `live-cinematic-title` for a single reading hold.
 
 ## Start
 
