@@ -2,7 +2,7 @@
 category: audio
 bump: minor
 breaking: false
-pr: 0
+pr: 129
 authors: [ilyamk]
 harness: claude-code
 ---
