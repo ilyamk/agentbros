@@ -328,10 +328,11 @@
     speed.onchange = () => (player.playbackRate = Number(speed.value));
     search.oninput = category.onchange = show;
     document.onkeydown = (e) => {
-      if (e.target.matches("input,select,video")) return;
-      if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
+      const { key, target } = e;
+      if (target.matches("input,select,video")) return;
+      if (["ArrowLeft", "ArrowRight"].includes(key)) {
         e.preventDefault();
-        step(e.key === "ArrowLeft" ? -1 : 1);
+        step(key === "ArrowLeft" ? -1 : 1);
       }
     };
     choose(group);
