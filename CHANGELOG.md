@@ -34,11 +34,13 @@
 
 ### Guides and documentation
 
-- README Premieres: the OKKO product film and the Stark VFX breakdown, with previews, storyboards, what the crew did and links to the films; the placeholder posters and the number-race still are gone
+- README Premieres: the OKKO product film and the Stark VFX breakdown, with previews, storyboards, what the crew did and links to the films; the placeholder posters and the number-race still are gone ([#126](https://github.com/ilyamk/agentbros/pull/126))
 
 ### Security fixes
 
 - Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
+
+- Allow suno.com, help.suno.com and api.suno.com, Suno's own documentation and MCP endpoint, in the instruction URL allow-list
 
 ### Contributors
 
