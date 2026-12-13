@@ -24,13 +24,17 @@
 
 - Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
 
-- Keep the picture moving through typography, optical treatments and transitions. Add 28 full-shot treatments, the speech ribbon caption preset and a stock-backed review of every library item.
+- Keep the picture moving through typography, optical treatments and transitions. Add 28 full-shot treatments, the speech ribbon caption preset and a stock-backed review of every library item. ([#124](https://github.com/ilyamk/agentbros/pull/124))
 
 - Respect exclusions and multi-clip requests, resolve playable starters by aspect and close the eight missing benchmark links. All 26 playbooks now include editorial direction, with optional source-bound cut comparisons and offline review. ([#122](https://github.com/ilyamk/agentbros/pull/122))
 
 - Keep Studio playback, edits and delivery checks aligned with the chosen source frames, mix and master. Preserve microphone offsets, check source handles, inspect moving captions and grade shot windows. Let playbooks reserve reading time and respond to measured beats.
 
   Add six light studies, nine optical treatments, Crystal Gate, a Blender iris and the Lumen study. Expand short-form editing with three accents, measured waveform bins, 38 full-picture treatments and two timed layouts. Compare 82 edits on the same interview and inspect individual techniques through the shot map and preview sheets. ([#123](https://github.com/ilyamk/agentbros/pull/123))
+
+### Guides and documentation
+
+- README Premieres: the OKKO product film and the Stark VFX breakdown, with previews, storyboards, what the crew did and links to the films; the placeholder posters and the number-race still are gone
 
 ### Security fixes
 
@@ -42,6 +46,7 @@
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Guides and documentation: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.4.0
