@@ -42,7 +42,7 @@ No answer, no delivery: say the rights are open.
    - **exclude:** a list;
    - **sections:** one per part of the film, each with bracketed cues;
    - optional key and lyrics.
-4. **Design.** `pnpm music:suno --action design --brief <brief.json> --output-dir public/projects/<id>/pipeline/music`. It writes `suno-design.json` and `suno-prompt.md`. Fix every warning: negatives in the style, a field over its limit, an event off its bar.
+4. **Design.** `pnpm music:suno --action design --brief <brief.json> --output-dir public/projects/<id>/pipeline/music`. It writes the design (suno-design.json) and the prompt sheet (suno-prompt.md) there. Fix every warning: negatives in the style, a field over its limit, an event off its bar.
 5. **Generate.** Choose one of the two routes below.
 6. **Measure every take.** Put each file in `public/projects/<id>/music/`, then:
    - `pnpm audio:map --input <take> --output <map.json> --stems`;
@@ -61,7 +61,7 @@ No answer, no delivery: say the rights are open.
 ## The two generation routes
 
 **A. The user generates (default, proven).**
-- Give the user `suno-prompt.md`. They paste the three fields into Suno's custom mode.
+- Give the user the prompt sheet. They paste the three fields into Suno's custom mode.
 - Ask for two to four takes. If their form has a Variety control, ask them to keep it low; this is reported by guides, not by Suno.
 - Ask them to download while on a paid plan.
 - They send the files; import each with `asset:import` or copy it into the project's `music/`.
