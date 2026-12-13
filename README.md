@@ -123,7 +123,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 > *“мне нужно сделать сильный видео ролик с презентацией продукта в стиле Apple и мной в главной роли на 30 секунд”*<br>
 > <sub>“I need a strong 30-second product film in the Apple style, starring me.” The founder's opening request, verbatim.</sub>
 
-**▶ Watch:** [English 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4) · [Russian 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-16x9.mp4) · [English 9:16, word-by-word captions](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-9x16-subs.mp4) · [Russian 9:16, word-by-word captions](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-9x16-subs.mp4)
+**▶ Watch:** [the full film (English, 30 s)](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4)
 
 **From storyboard to film.** Claude wrote the brief; Codex drew the six-frame storyboard from it and one photo of the founder, who approved it:
 
@@ -151,12 +151,12 @@ The final cut, every shot and the end card:
 
 ### Stark · face swap and VFX breakdown · 49 s
 
-<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4"><img alt="The founder in a holographic lab, volumetric orbs floating around him in depth" src="docs/readme/premiere-stark.gif" width="100%"></a>
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4"><img alt="The founder in a holographic lab, volumetric orbs floating around him in depth" src="docs/readme/premiere-stark.gif" width="100%"></a>
 
 > *“add me to the iron man scene with jarvis”*<br>
 > <sub>The request, verbatim, with one photo attached.</sub>
 
-**▶ Watch:** [the shot, v5](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4) · [the 49-second breakdown film](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
+**▶ Watch:** [the 49-second breakdown film](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
 
 <img alt="Frames of the breakdown film: the prompt, the generation timeline, reference and versions side by side, a colour grade check, the scene cuts and the audio map, orbs in versions 3 to 5, the agents' timeline and the end card" src="docs/readme/premiere-stark-breakdown.jpg" width="100%">
 

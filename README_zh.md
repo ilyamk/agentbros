@@ -120,7 +120,7 @@
 > *“мне нужно сделать сильный видео ролик с презентацией продукта в стиле Apple и мной в главной роли на 30 секунд”*<br>
 > <sub>“我需要一支 Apple 风格、由我主演的 30 秒有力的产品片。”创始人的第一句请求，原话照录。</sub>
 
-**▶ 观看：** [英语 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4) · [俄语 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-16x9.mp4) · [英语 9:16，逐词字幕](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-9x16-subs.mp4) · [俄语 9:16，逐词字幕](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-9x16-subs.mp4)
+**▶ 观看：** [英语版成片，30 秒](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4)
 
 **从分镜到成片。** Claude 写了简报，Codex 根据简报和创始人的一张照片画出六格分镜，创始人批准了它：
 
@@ -148,12 +148,12 @@
 
 ### Stark · 换脸与 VFX 拆解 · 49 秒
 
-<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4"><img alt="创始人置身全息实验室，体积光球在他周围的纵深中漂浮" src="docs/readme/premiere-stark.gif" width="100%"></a>
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4"><img alt="创始人置身全息实验室，体积光球在他周围的纵深中漂浮" src="docs/readme/premiere-stark.gif" width="100%"></a>
 
 > *“add me to the iron man scene with jarvis”*<br>
 > <sub>请求原话，附一张照片。</sub>
 
-**▶ 观看：** [镜头第 5 版](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4) · [49 秒拆解影片](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
+**▶ 观看：** [49 秒拆解影片](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
 
 <img alt="拆解影片的画面：提示词、生成时间线、参考与各版本并排、调色检查、场景剪辑点与音频图、第 3 至 5 版的光球、智能体工作时间线和片尾" src="docs/readme/premiere-stark-breakdown.jpg" width="100%">
 

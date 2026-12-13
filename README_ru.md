@@ -115,12 +115,12 @@
 
 ### OKKO · «Обычный день» · 30-секундный продуктовый ролик
 
-<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-16x9.mp4"><img alt="OKKO: основатель идёт по улице в хаосе, летят бумаги, такси уходит в занос, вид сверху на затор на перекрёстке" src="docs/readme/premiere-okko.gif" width="100%"></a>
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4"><img alt="OKKO: основатель идёт по улице в хаосе, летят бумаги, такси уходит в занос, вид сверху на затор на перекрёстке" src="docs/readme/premiere-okko.gif" width="100%"></a>
 
 > *«мне нужно сделать сильный видео ролик с презентацией продукта в стиле Apple и мной в главной роли на 30 секунд»*<br>
 > <sub>Первый запрос основателя, дословно.</sub>
 
-**▶ Смотреть:** [русский 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-16x9.mp4) · [английский 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4) · [русский 9:16, субтитры по словам](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-9x16-subs.mp4) · [английский 9:16, субтитры по словам](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-9x16-subs.mp4)
+**▶ Смотреть:** [фильм на английском, 30 с](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4)
 
 **От раскадровки к фильму.** Claude написал бриф, Codex нарисовал по нему и одной фотографии основателя раскадровку из шести кадров, основатель её утвердил:
 
@@ -148,12 +148,12 @@
 
 ### Stark · замена лица и VFX-брейкдаун · 49 с
 
-<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4"><img alt="Основатель в голографической лаборатории, вокруг в глубине парят объёмные сферы" src="docs/readme/premiere-stark.gif" width="100%"></a>
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4"><img alt="Основатель в голографической лаборатории, вокруг в глубине парят объёмные сферы" src="docs/readme/premiere-stark.gif" width="100%"></a>
 
 > *«add me to the iron man scene with jarvis»*<br>
 > <sub>Запрос дословно, с одной приложенной фотографией.</sub>
 
-**▶ Смотреть:** [кадр, версия 5](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4) · [49-секундный фильм о создании](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
+**▶ Смотреть:** [49-секундный фильм о создании](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
 
 <img alt="Кадры фильма о создании: запрос, таймлайн генерации, референс и версии рядом, проверка цвета, склейки сцены и аудиокарта, сферы в версиях 3–5, таймлайн работы агентов и концовка" src="docs/readme/premiere-stark-breakdown.jpg" width="100%">
 
