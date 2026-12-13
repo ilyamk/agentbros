@@ -63,6 +63,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 
 <br>
 
+[**Premieres**](#premieres) &nbsp;·&nbsp;
 [**Quick start**](#quick-start) &nbsp;·&nbsp;
 [**Who it's for**](#who-its-for) &nbsp;·&nbsp;
 [**The Studio**](#the-studio) &nbsp;·&nbsp;
@@ -106,6 +107,80 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 > **Your first take:** open this repository in Claude Code or Codex and say
 > *“Make a 20-second vertical ad for my app, here is the landing page.”*
 > The brothers plan it, build it in code, render it locally, watch their own frames and show you the cut.
+
+<a id="premieres"></a>
+
+<p align="center"><img alt="Premieres" src="docs/readme/banner-premieres.png" width="720"></p>
+
+## 🏆 Premieres
+
+<sub>Two finished films, made end to end in this repository by Claude Code and Codex, each with the sentence that started it. Click a preview to watch the full film with sound.</sub>
+
+### OKKO · *An ordinary day* · 30-second product film
+
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4"><img alt="OKKO: the founder walks through a street in chaos, rain of paper, a taxi swerves, a top shot of a jammed crossing" src="docs/readme/premiere-okko.gif" width="100%"></a>
+
+> *“мне нужно сделать сильный видео ролик с презентацией продукта в стиле Apple и мной в главной роли на 30 секунд”*<br>
+> <sub>“I need a strong 30-second product film in the Apple style, starring me.” The founder's opening request, verbatim.</sub>
+
+**▶ Watch:** [the full film (English, 30 s)](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4)
+
+**From storyboard to film.** Claude wrote the brief; Codex drew the six-frame storyboard from it and one photo of the founder, who approved it:
+
+<img alt="Codex's six-frame storyboard: the founder walks with coffee while boxes fall, a van spills paper, a drone hits a café, firefighters spray the street" src="docs/readme/premiere-okko-codex-board.jpg" width="100%">
+
+The final cut, every shot and the end card:
+
+<img alt="The thirteen shots of the final cut and the OKKO end card" src="docs/readme/premiere-okko-storyboard.jpg" width="100%">
+
+| Stage | What the crew did |
+|---|---|
+| 🎯 Idea | Studied the opening of a street comedy as the reference; the founder rejected glowing symbols as cartoonish, so the film became live action: a calm walk through a city where everything goes wrong |
+| 🎨 Storyboard | Six frames by Codex (`image_gen`) from Claude's brief and one photo; approved before any paid shot |
+| 🎥 Shots | Image-to-video takes with the founder's photo as the identity reference; a police car replaced by a generated taxi insert |
+| ✂️ Edit | 13 cuts on the music, per-shot reframing for every format, frame-exact cut boundaries (one black frame found and fixed) |
+| 🎙️ Voice | The founder's own cloned voice, eight lines, as the voice in his head. The last line was rewritten and re-voiced to land on the product: *“Everyone has the same AI. Mine remembers.”* |
+| 🌍 Languages | Russian and English: two voice tracks, two mixes, captions and SRT files |
+| 🎵 Music | Cut and mixed to the founder's own track, music ducked under the voice; mastered to −1.6 dBTP true peak |
+| 💎 End card | A liquid-glass logo, built in code |
+| 📐 Formats | 16:9, 16:9 captioned, 9:16, 9:16 with word-by-word captions, 1:1, in both languages: 10 masters in 4K |
+| 🔍 Finish | An AI 4K upscale was tried and rejected for plastic skin; the 4K masters are scaled at render without AI, keeping the original grain |
+| 💵 Cost | About $5.70 of paid generation reserved, not yet reconciled with the provider bills; editing, mixing and rendering ran locally |
+
+<img alt="The same moment in 16:9 with line captions, 9:16 with the current word lit in yellow, and 1:1" src="docs/readme/premiere-okko-formats.jpg" width="100%">
+
+### Stark · face swap and VFX breakdown · 49 s
+
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4"><img alt="The founder in a holographic lab, volumetric orbs floating around him in depth" src="docs/readme/premiere-stark.gif" width="100%"></a>
+
+> *“add me to the iron man scene with jarvis”*<br>
+> <sub>The request, verbatim, with one photo attached.</sub>
+
+**▶ Watch:** [the 49-second breakdown film](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
+
+<img alt="Frames of the breakdown film: the prompt, the generation timeline, reference and versions side by side, a colour grade check, the scene cuts and the audio map, orbs in versions 3 to 5, the agents' timeline and the end card" src="docs/readme/premiere-stark-breakdown.jpg" width="100%">
+
+| Stage | What the crew did |
+|---|---|
+| 🎭 Face swap | Motion transfer and object swap from one photo, three runs |
+| 📷 Matchmove | Solved the camera of the new plate: 274 of 280 frames, 0.79 px mean error. It is now a harness command, `pnpm camera:solve` |
+| 🔮 Orbs | Broke down every hologram orb of the original, then rebuilt them as 3D volumes in the solved camera: one ray-marched shader in Vork, seeded variants, seven render passes with focus pull and motion blur |
+| 🧪 Composite | Linear-light comp held out by the person's matte; orb light landing on him stays under 0.004% |
+| 🔁 Five versions | Each of the founder's notes became a cause, a fix and the evidence for it: too many orbs, wrong colour, flat look, orbs over the face |
+| 🎬 Breakdown | A 49-second making-of in Remotion from the project's real data: the prompt, the generation timeline, before and after wipes, the agents' work; cut to a licensed track |
+| 💵 Cost | About $5.60 estimated for generation; the breakdown film rendered locally for $0 |
+
+<sub>Source scene: *Iron Man 2* (Marvel Studios), used as a VFX study. Trademarks belong to their owners.</sub>
+
+**From the community**
+
+<!-- showcases:start -->
+
+Verified community films will appear here. [Share a showcase](docs/showcases.md).
+
+<!-- showcases:end -->
+
+<p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
 
 ## 📽️ How it works
 
@@ -753,52 +828,6 @@ Shorts editing turns a long recording, or a talk you already cut, into vertical 
 | **One-off guesswork** | Every film starts from zero; last week's notes are forgotten | 🧠 local memory of your verdicts, read at every step |
 | **The surprise bill** | Generation reruns until the card says no | 🤖 a budget reserved before every paid call, resumed, never resubmitted |
 
-<a id="premieres"></a>
-
-<p align="center"><img alt="Premieres" src="docs/readme/banner-premieres.png" width="720"></p>
-
-## 🏆 Premieres
-
-<sub>Finished pictures made end to end by the brothers, with the exact sentence that started each one. The first three are coming soon.</sub>
-
-<table>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 1: poster 2:3 (600×900) + link to the full MP4.
-           A real launch film made with the repo. -->
-      <img alt="Premiere #1: coming soon" src="docs/readme/poster-1.jpg" width="100%"><br>
-      <b>Premiere #1</b><br>
-      <sub>Product launch · 30 s · 16:9</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 2: poster 2:3 + link. A vertical Reel. -->
-      <img alt="Premiere #2: coming soon" src="docs/readme/poster-2.jpg" width="100%"><br>
-      <b>Premiere #2</b><br>
-      <sub>Reel · 15 s · 9:16</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 3: poster 2:3 + link. A lesson or explainer. -->
-      <img alt="Premiere #3: coming soon" src="docs/readme/poster-3.jpg" width="100%"><br>
-      <b>Premiere #3</b><br>
-      <sub>Lesson · 90 s · 16:9</sub>
-    </td>
-  </tr>
-</table>
-
-<!-- For each premiere, when it ships: the user's one-sentence request, the
-     playbook used, what the user approved, time to first cut, and cost (0 if
-     local only), as a table under a "The script behind each premiere" details. -->
-
-**From the community**
-
-<!-- showcases:start -->
-
-Verified community films will appear here. [Share a showcase](docs/showcases.md).
-
-<!-- showcases:end -->
-
-<p align="right"><sub><a href="#top">back to top ↑</a></sub></p>
-
 <a id="for-teams"></a>
 
 ## 🏢 For teams &amp; agencies
@@ -842,9 +871,8 @@ Give the harness a film you admire and it learns the method, not the film. `pnpm
 
 All six structural changes land within 24 ms of a beat, against a 14% chance per change: a rule an agent can reuse ("cut on the beat, reveal words off it"), with the evidence attached.
 
-**From many films to a block.** `pnpm ref:corpus` reads every analysis together, so a pace or an ease comes from the spread of professional films rather than one taste. A move seen in two films or more becomes a technique card and a motion-library block, rendered from our own code:
+**From many films to a block.** `pnpm ref:corpus` reads every analysis together, so a pace or an ease comes from the spread of professional films rather than one taste. A move seen in two films or more becomes a technique card and a motion-library block, rendered from our own code.
 
-<p align="center"><img src="docs/library/previews/type-number-race.jpg" alt="Our type-number-race block rendering a figure rolling up, frame by frame" width="720"></p>
 
 **Checking a recreation.** `pnpm ref:compare` aligns our render with the analysis and reports timing, not taste: each cut's offset from the reference in frames, from numbers only.
 
@@ -1004,7 +1032,7 @@ Find any command with `pnpm commands --query <word>`; `pnpm next --project <id>`
 - **Your product, your access.** Real-UI shots need the real app or site running; the agents ask when the source isn't obvious.
 - **Generation costs money.** Rendering is local and needs no provider account; image, video, voice and music models run on your own provider accounts and budgets.
 - **Some genres are in beta.** Their methods are still drafts (marked <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square"> above); Vork 3D is experimental.
-- **Early access.** No public premieres yet; the first ones are in production, and the cards above are illustrations, not frames from them.
+- **Early access.** Two premieres so far, both made with the maintainer as the client; community films are still to come.
 - **Larger companies may need two licences.** A company with more than three Personnel needs our commercial licence for production use, and a for-profit company with more than three employees also needs a Remotion Company License to render ([FAQ](#faq), [licence](#licence)).
 
 <details>
