@@ -655,6 +655,8 @@ flowchart LR
 
 <p align="center">Ещё 38 монтажных приёмов и две схемы показа · <a href="docs/reel-studies.md">Таймкоды, настройки и превью</a></p>
 <p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="38 монтажных приёмов на портрете Илона Маска" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
+<p align="center"><a href="docs/live-motion.md">Обработка видео · 28 эффектов для кадра и субтитры в ритме речи</a></p>
+<p align="center"><a href="docs/live-motion.md"><img alt="Обработка видео · 28 эффектов для кадра и субтитры в ритме речи" src="docs/readme/live-motion.jpg" width="100%"></a></p>
 
 <details>
 <summary>Открыть раскадровку · 01–82</summary>

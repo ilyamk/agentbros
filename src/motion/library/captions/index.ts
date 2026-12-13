@@ -122,6 +122,13 @@ const ENTRIES: Record<CaptionPresetId, Entry> = {
       "abdulah 34.0-36.5 s: 4-5 white serif words a line, each turning accent in one frame as spoken (steps(1))",
     ],
   },
+  "speech-ribbon": {
+    title: "Speech ribbon",
+    description:
+      "Subtitle lines reveal in sequence. A warm sweep follows the stressed word or its measured syllables. Use performance analysis to select emphasis and tracked rectangles to clear faces and graphics through each phrase.",
+    tags: ["captions", "speech", "syllables", "interview", "editorial", "tracked", "accent"],
+    inspiredBy: [],
+  },
   "single-punch": {
     title: "Single-word punch",
     description:

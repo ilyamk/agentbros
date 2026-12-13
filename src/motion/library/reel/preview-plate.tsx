@@ -1,3 +1,4 @@
+import { usePreviewSource } from "../preview-source";
 import React, { useId } from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 
@@ -56,6 +57,8 @@ export const ReelPreviewPlate: React.FC<{
 }> = ({ face = faceAt, mode = "portrait", subjectFrame = 0, detail }) => {
   const { width, height } = useVideoConfig();
   const id = useId().replace(/[^a-z0-9]/gi, "");
+  const source = usePreviewSource();
+  if (source) return <>{source}</>;
   const tint = (name: string) => `url(#${id}-${name})`;
   const u = Math.min(width, height);
   const w = previewFaceWidth(face, width, height);

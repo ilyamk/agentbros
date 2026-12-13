@@ -32,6 +32,8 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 `data-unit-tray` uses a fixed grid and exact integer count for material-led evidence. The count and rendered objects share one frame function.
 
+[Live treatments](../../../docs/live-motion.md) process moving pictures before import. Use matched source and matte clocks, then inspect the entrance, action and exit. `speech-ribbon` accepts measured stress and obstacle tracks.
+
 ## Adding an item
 
 - One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory; a Reel FX block lives in `src/motion/library/reel/<family>/` instead ([block recipe](../../../docs/reel-fx-block-recipe.md)).

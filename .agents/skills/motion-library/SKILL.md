@@ -18,6 +18,8 @@ Write bespoke code only for what no block or combination of blocks can show. Pri
 
 ## Choosing
 
+For footage, use [live motion](../../../docs/live-motion.md) to choose between a shot treatment, overlay and caption. A `live-*` block takes synchronised frame sequences. Check one fixed effect phase with two different source frames, then import the rendered picture through `motion:render`.
+
 Full rules: [craft-rules.md](../../../design-reference/craft-rules.md) **Block choice**.
 
 - `sparing` items (listed last, with why) never by default: only when the idea names what they do.

@@ -80,8 +80,51 @@ export type LegibilityRange = z.infer<typeof legibilityRangeSchema>;
 export const ENTRIES = ["pop", "rise", "fade", "blur", "bounce", "slam", "typewriter", "none"] as const;
 export type CaptionEntry = (typeof ENTRIES)[number];
 
+/** A word's performance on the caption clock. `through` is the cumulative grapheme count at a syllable's end. */
+const speechWordSchema = z
+  .object({
+    start: z.number().nonnegative(),
+    stress: z.number().min(0).max(1).optional(),
+    energy: z.number().min(0).max(1).optional(),
+    syllables: z
+      .array(z.object({ end: z.number().nonnegative(), through: z.number().int().positive().max(256) }).strict())
+      .min(1)
+      .max(32)
+      .optional(),
+  })
+  .strict()
+  .refine(
+    (word) =>
+      word.syllables?.every((segment, index, segments) =>
+        index
+          ? segment.end > segments[index - 1]!.end && segment.through > segments[index - 1]!.through
+          : segment.end > word.start,
+      ) ?? true,
+    "Syllable times and grapheme counts must increase from the word start.",
+  );
+
+/** A face, hand or graphic to leave clear. Bounds are normalised output coordinates, kept for the given interval. */
+const avoidRangeSchema = z
+  .object({
+    from: z.number().nonnegative(),
+    to: z.number().nonnegative(),
+    left: z.number().min(0).max(1),
+    top: z.number().min(0).max(1),
+    right: z.number().min(0).max(1),
+    bottom: z.number().min(0).max(1),
+  })
+  .strict()
+  .refine(
+    (box) => box.to > box.from && box.right > box.left && box.bottom > box.top,
+    "The time range and rectangle must have a positive size.",
+  );
+
 export const captionStyleSchema = z.object({
   ...captionBaseShape,
+  /** Line reveals and a swept accent, timed to speech. */
+  motion: z.literal("speech-ribbon").optional(),
+  performance: z.array(speechWordSchema).max(20_000).optional(),
+  avoid: z.array(avoidRangeSchema).max(20_000).optional(),
   face: z.enum(FACE_IDS),
   uppercase: z.boolean(),
   /** Second accent, for the serif word of a mixed-scale page. */
@@ -305,6 +348,29 @@ export const CAPTION_PRESETS = {
     size: 0.08,
     fallbacks: [{ backing: { kind: "outline", colour: "#101010", width: 0.07, depth: 0 } }],
   },
+  "speech-ribbon": {
+    ...base,
+    maxWords: 5,
+    minPageSec: 0.75,
+    face: "clean",
+    uppercase: false,
+    textColor: "#FFF7E8",
+    accent: "#FFCC83",
+    accent2: "#FFFFFF",
+    backing: { kind: "outline", colour: "#161417", width: 0.05, depth: 0.027 },
+    active: { ...quiet, upcomingOpacity: 0.75 },
+    emphasis: { source: "auto", recolour: true, scale: 1.12, serif: false },
+    entry: "none",
+    motion: "speech-ribbon",
+    reveal: "page",
+    layout: "lines",
+    maxLines: 2,
+    size: 0.081,
+    fallbacks: [
+      { backing: { kind: "outline", colour: "#120F13", width: 0.083, depth: 0 } },
+      { backing: { kind: "box", fill: "#151218", scope: "page", padX: 0.18, padY: 0.07, radius: 0.1 } },
+    ],
+  },
   /** One huge condensed word at a time, slammed in; key words yellow. For hooks and fast cuts. */
   "single-punch": {
     ...base,
@@ -464,5 +530,9 @@ export const legibilityLevel = (p: CaptionStyleProps, pageStart: number): number
   );
 
 /** The position recorded for a page starting at `pageStart`, else the props' `position`. */
-export const positionAt = (p: CaptionStyleProps, pageStart: number): CaptionStyleProps["position"] =>
-  p.positions.find((range) => pageStart >= range.from - 1e-6 && pageStart < range.to)?.position ?? p.position;
+export const positionAt = (
+  p: CaptionStyleProps,
+  pageStart: number,
+  fallback = p.position,
+): CaptionStyleProps["position"] =>
+  p.positions.find((range) => pageStart >= range.from - 1e-6 && pageStart < range.to)?.position ?? fallback;

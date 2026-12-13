@@ -20,6 +20,7 @@ export const CaptionProfileIdSchema = z.enum([
   "chunky-stack",
   "editorial-mix",
   "clean-sentence",
+  "speech-ribbon",
   "single-punch",
   "typewriter",
   "word-highlight",

@@ -147,13 +147,14 @@ export class Stage {
   readonly pop: number;
   constructor(
     readonly c: Brush,
-    readonly p: StudyProps,
+    readonly p: Omit<StudyProps, "mode"> & { mode: string },
     readonly frame: number,
     readonly plate: Picture,
     readonly subject: Picture,
     readonly room: Picture,
     readonly next: Picture,
     readonly photos: Picture[],
+    readonly depthMap?: Picture,
   ) {
     this.x = W * p.focusX;
     this.y = H * p.focusY;

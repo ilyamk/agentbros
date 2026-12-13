@@ -1,3 +1,4 @@
+import { usePreviewSource } from "../preview-source";
 import { Video } from "@remotion/media";
 import React from "react";
 import { AbsoluteFill, Img, random, staticFile, useVideoConfig } from "remotion";
@@ -73,6 +74,8 @@ export const ProcPlate: React.FC<{ kind: PlateKind; seed?: string; palette?: [st
 }) => {
   const { width, height } = useVideoConfig();
   const [g, m, l] = palette ?? DEFAULT_PALETTE[kind];
+  const source = usePreviewSource(kind === "disc");
+  if (source) return <>{source}</>;
   const s = Math.min(width, height);
   const cx = width / 2;
   const cy = height / 2;

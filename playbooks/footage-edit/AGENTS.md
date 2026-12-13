@@ -1,8 +1,10 @@
 # Edit my recording playbook
 
-Last updated: 2026-11-16
+Last updated: 2026-12-13
 
 Cut, caption or reframe the user's recording: presenter, podcast, interview, lecture, vlog or multicam. Shorts: [shorts-from-long](../shorts-from-long/AGENTS.md); screencasts: [product-tutorial](../product-tutorial/AGENTS.md); translation: [localise](../localise/AGENTS.md); creator ads: [ugc-ad](../ugc-ad/AGENTS.md); events: [event-recap](../event-recap/AGENTS.md).
+
+For timed emphasis use `speech-ribbon` with measured intervals. For [picture effects](../../docs/live-motion.md), import a checked visual render, preserve dialogue and recheck captions.
 
 ## Start
 

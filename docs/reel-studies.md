@@ -2,7 +2,7 @@
 
 [Interview storyboard](reels-interview.md) · [Timeline effects](reel-fx.md) · [Source code](../src/motion/library/effects/reel-studies/)
 
-Two private demonstrations contain **38 distinct beats**. Each has a full-picture Remotion block and a three-frame preview. The previews use a procedurally drawn camera so the catalogue can be rebuilt without the private files. The names below describe the visible techniques. They do not identify the original plug-ins, keyframes or production software.
+Two private demonstrations contain **38 distinct beats**. Each has a full-picture Remotion block and a three-frame preview. The preview sheets use a [stock studio take](live-motion.md#stock-review). The default composition uses a procedural camera for offline work. The names below describe the visible techniques. They do not identify the original plug-ins, keyframes or production software.
 
 ## Portrait studies
 
@@ -62,7 +62,7 @@ The analysis uses a 30 fps presentation clock for both 720 × 1280 sources. Fram
 | B13 | 17.20–18.37 | 516–551 | [reel-rack-focus](library/previews/reel-rack-focus.jpg) | Attention transfers between the face and the room through changing sharpness. | Transfer sharpness between the subject and the background without changing scale. |
 | B14 | 18.37–19.43 | 551–583 | [reel-banknote](library/previews/reel-banknote.jpg) | An engraved oval portrait anchors a rolling six-digit figure. | Print a portrait in oval guilloché, then roll an edition number into register. |
 | B15 | 19.43–20.30 | 583–609 | [reel-voice-note](library/previews/reel-voice-note.jpg) | An audio bubble combines a travelling playhead with a phrase below it. | Draw an audio message with a playback head and unfolding transcript. |
-| B16 | 20.30–21.10 | 609–633 | [reel-impact-frame](library/previews/reel-impact-frame.jpg) | Rapid alternating ink frames interrupt the live shot. The adaptation keeps one graphic hold. | Hold an inked contour against radial speed lines, then release into live motion. |
+| B16 | 20.30–21.10 | 609–633 | [reel-impact-frame](library/previews/reel-impact-frame.jpg) | Rapid alternating ink frames interrupt the live shot. The adaptation tracks a single ink treatment over moving frames. | Track the inked contour against radial speed lines, then return to the untreated picture. |
 | B17 | 21.10–21.50 | 633–645 | [reel-dolly-zoom](library/previews/reel-dolly-zoom.jpg) | The brief room push lasts twelve frames with little change to the head size. | Drive the room in while the face retains its size, then return to the source. |
 | B18 | 21.50–22.60 | 645–678 | [reel-press-front](library/previews/reel-press-front.jpg) | A serif masthead, narrow columns and a screened portrait establish a printed page. | Assemble a newspaper front page around an engraved moving portrait. |
 | B19 | 22.60–24.07 | 678–722 | [reel-paper-tear](library/previews/reel-paper-tear.jpg) | Rough edges separate down the page as the live shot opens underneath. | Open a fibrous split down the printed page and curl both halves off the picture. |
