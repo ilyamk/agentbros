@@ -27,8 +27,6 @@ Last updated: 2026-12-12
 
 ## Changes
 
-Suno scoring (2026-12-14): `audio-map/suno-score.ts` (pure) chooses a tempo whose bar starts hold the film's events, lays sections on bars and writes Suno's style, exclude and lyrics fields within their limits; `checkConformance()` compares a take's audio map with the design (tempo error, offset per event, ignored silences) and returns `fits`, `retime-picture` or `regenerate`.
-
 Speech replacement (2026-11-18): the project mix and its input hash exclude muted presenter segments. The replacement voiceover supplies their speech.
 
 Update this file with the behaviour. Tests: `tests/{audio-map,audio-structure,edit-plan,audio-curves,audio-masking,cue-sounds,sfx-*,earshot,earshot-integration}.test.ts`.
