@@ -52,7 +52,7 @@ Recast: `models:pick --use-case replace-person`, `model:prepare` ([modes](../../
 | Mystery | `kinetic-decode`, `type-scramble-hero`, `focus-pull`, `light-rays`, `spotlight-studio` |
 | Build, drop | `snap-zoom`, `ground-swap-cut`, `speed-ramp-flurry`, `zoom-through`; `light-burn`, `flare-pulse`, `type-impact-slam` |
 | Title, date | `type-hero-word`, `type-odometer-stat`, `type-word-pulse`, `scene-end-card` |
-| Sound | `music`, `audio:map`, `edit:plan`, `music:backtime`, `music:suno`, `sfx:synth`, `sfx:cues`, `sfx:generate`, `edit:snap` |
+| Sound | `music`, `audio:map`, `edit:plan`, `music:backtime`, `sfx:synth`, `sfx:cues`, `sfx:generate`, `edit:snap` |
 | Generated shot | `refs:profiles`, `refs:plan`, `refs:derive`, `refs:pack`: inputs planned and packed, markers compiled, before any paid request (`reference-preparation`) |
 
 ## Anti-patterns
