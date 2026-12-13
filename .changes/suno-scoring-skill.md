@@ -2,7 +2,7 @@
 category: agent-skill
 bump: minor
 breaking: false
-pr: 0
+pr: 131
 authors: [ilyamk]
 harness: claude-code
 ---
