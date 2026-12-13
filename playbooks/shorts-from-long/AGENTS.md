@@ -47,7 +47,7 @@ pnpm footage:next --project <id>         # repeat, doing what it returns
 8. **Learn the user's taste.** After the user has rated ten clips 1–5, `shorts:calibrate` sets the project's threshold.
 9. **Webinars.** Export replay chapters manually from `captions:export --timeline` SRT topic starts. For YouTube use at least three from 00:00, each ≥10 s. For highlights, write a `recording-edit` request with chronological `keepSpans`. Plan via `video:workflow --scenario recording-edit --action plan` and approve the edit hash.
 
-**Full-picture edits.** For a full shot, [choose one treatment](../../docs/live-motion.md) by beat. Compare against a clean cut. Keep masks and dialogue in sync. Use `speech-ribbon` for timed emphasis. Verify quotations and figures.
+Compare [live effects](../../docs/live-motion.md) with a clean cut. Sync masks and `speech-ribbon` to the take.
 
 ## Tools
 

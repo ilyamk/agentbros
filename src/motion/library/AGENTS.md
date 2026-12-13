@@ -32,7 +32,7 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 `data-unit-tray` uses a fixed grid and exact integer count for material-led evidence. The count and rendered objects share one frame function.
 
-[Live treatments](../../../docs/live-motion.md) process moving pictures before import. Use matched source and matte clocks, then inspect the entrance, action and exit. `speech-ribbon` accepts measured stress and obstacle tracks.
+[Live shots](../../../docs/live-motion.md) need synced picture and matte. Check both cut handles.
 
 ## Adding an item
 
