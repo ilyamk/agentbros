@@ -20,6 +20,10 @@
 
 - generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
 
+### Audio analysis and mixing
+
+- audio-map/suno-score.ts: choose a tempo whose bars hold the film's events, lay sections on bars, write Suno's style, exclude and lyrics fields within their limits, and check a returned take's audio map against the design
+
 ### Bug fixes
 
 - Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
@@ -40,13 +44,14 @@
 
 - Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
 
-- Allow suno.com, help.suno.com and api.suno.com, Suno's own documentation and MCP endpoint, in the instruction URL allow-list
+- Allow suno.com, help.suno.com and api.suno.com, Suno's own documentation and MCP endpoint, in the instruction URL allow-list ([#128](https://github.com/ilyamk/agentbros/pull/128))
 
 ### Contributors
 
 - Motion library: [@ilyamk](https://github.com/ilyamk)
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Audio analysis and mixing: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
 - Guides and documentation: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
