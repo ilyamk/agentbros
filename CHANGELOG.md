@@ -20,9 +20,11 @@
 
 - generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
 
+- pnpm music:suno: --action tempo ranks tempos whose bars hold the film's events, --action design writes suno-design.json and a paste-ready suno-prompt.md (style, exclude, lyrics within Suno's limits), --action check compares a take's audio map with the design
+
 ### Audio analysis and mixing
 
-- audio-map/suno-score.ts: choose a tempo whose bars hold the film's events, lay sections on bars, write Suno's style, exclude and lyrics fields within their limits, and check a returned take's audio map against the design
+- audio-map/suno-score.ts: choose a tempo whose bars hold the film's events, lay sections on bars, write Suno's style, exclude and lyrics fields within their limits, and check a returned take's audio map against the design ([#129](https://github.com/ilyamk/agentbros/pull/129))
 
 ### Bug fixes
 

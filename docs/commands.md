@@ -136,6 +136,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 
 - `music` - Music route question, stock and chart search, shortlist, acquire, record, rights check ([guide](../design-reference/music-sources.md)); MCP
 - `music:backtime` - Rank track offsets that land a strong moment on the end card
+- `music:suno` - Design a Suno score on the film's bar grid; check a take against it
 - `elevenlabs:capabilities` - Offline ElevenLabs capabilities; optional explicit metadata refresh ([guide](../docs/audio-integrations.md)); MCP
 - `voices` - Search voices or inspect readiness; never creates or selects one ([guide](../docs/audio-integrations.md)); MCP
 - `voices:manage` - Plan or resume voice design, creation, cloning, training and pronunciation dictionaries ([guide](../docs/audio-integrations.md)) **may-spend**; MCP
