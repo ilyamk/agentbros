@@ -2410,6 +2410,17 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     NOT_YET,
     "Rank track offsets that land a strong moment on the end card",
   ),
+  k(
+    ["suno", "soundtrack", "compose"],
+    c(
+      "music:suno",
+      "music-suno.ts",
+      "audio",
+      "none",
+      NOT_YET,
+      "Design a Suno score on the film's bar grid; check a take against it",
+    ),
+  ),
   g(
     "docs/audio-integrations.md",
     c(
