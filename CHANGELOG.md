@@ -20,11 +20,15 @@
 
 - generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
 
-- pnpm music:suno: --action tempo ranks tempos whose bars hold the film's events, --action design writes suno-design.json and a paste-ready suno-prompt.md (style, exclude, lyrics within Suno's limits), --action check compares a take's audio map with the design
+- pnpm music:suno: --action tempo ranks tempos whose bars hold the film's events, --action design writes suno-design.json and a paste-ready suno-prompt.md (style, exclude, lyrics within Suno's limits), --action check compares a take's audio map with the design ([#130](https://github.com/ilyamk/agentbros/pull/130))
 
 ### Audio analysis and mixing
 
 - audio-map/suno-score.ts: choose a tempo whose bars hold the film's events, lay sections on bars, write Suno's style, exclude and lyrics fields within their limits, and check a returned take's audio map against the design ([#129](https://github.com/ilyamk/agentbros/pull/129))
+
+### Agent and skill definitions
+
+- New suno-scoring skill: rights by Suno plan, a seven-step method around music:suno, two generation routes (the user in Suno by default, or the official Suno MCP with consent per generation), prompt-field reference, MCP reference and a measured-take lesson; linked from the teaser-trailer playbook
 
 ### Bug fixes
 
@@ -54,6 +58,7 @@
 - Providers and pricing: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
 - Audio analysis and mixing: [@ilyamk](https://github.com/ilyamk)
+- Agent and skill definitions: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
 - Guides and documentation: [@ilyamk](https://github.com/ilyamk)
 - Security fixes: [@ilyamk](https://github.com/ilyamk)
