@@ -45,12 +45,16 @@ const slice: Draw = (s) => {
 };
 const dust: Draw = (s) => {
   const { p, c, t } = s;
-  s.image(s.room);
   const v = smooth(t, 0.09, 0.9);
   if (v <= 0) {
-    s.image(s.subject);
+    s.image(s.plate);
     return;
   }
+  // Remove the outgoing background before the first fragments reveal it.
+  const clear = smooth(t, 0.09, 0.24);
+  if (clear < 1) s.image(s.plate);
+  s.image(s.room, 1, 0, 0, 0, clear);
+  if (p.next) s.image(s.next, 1, 0, 0, 0, smooth(t, 0.33, 0.74));
   if (v >= 1) return;
   const size = 7;
   for (let y = 0; y < H; y += size)

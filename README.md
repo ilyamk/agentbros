@@ -86,7 +86,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 <table>
   <tr>
     <td align="center" width="20%"><h2>26</h2><sub>genres<br>(17 ready)</sub></td>
-    <td align="center" width="20%"><h2>301</h2><sub>motion-design<br>blocks (162 verified)</sub></td>
+    <td align="center" width="20%"><h2>330</h2><sub>motion-design<br>blocks (191 verified)</sub></td>
     <td align="center" width="20%"><h2>24</h2><sub>crew agents<br>on set</sub></td>
     <td align="center" width="20%"><h2>3</h2><sub>formats<br>9:16 · 1:1 · 16:9</sub></td>
     <td align="center" width="20%"><h2>0</h2><sub>API keys needed<br>to render</sub></td>
@@ -684,6 +684,8 @@ Three 30-second interface loops for one fictional product, each a dense dashboar
 
 <p align="center">38 more editing techniques and two timed layouts · <a href="docs/reel-studies.md">View the shot map and contact sheets</a></p>
 <p align="center"><a href="docs/reel-studies.md#portrait-studies"><img alt="38 portrait studies on one interview" src="docs/readme/shorts-editing-portraits.jpg" width="100%"></a></p>
+<p align="center"><a href="docs/live-motion.md">Live motion · 28 full-picture treatments and speech-timed captions</a></p>
+<p align="center"><a href="docs/live-motion.md"><img alt="Live motion · 28 full-picture treatments and speech-timed captions" src="docs/readme/live-motion.jpg" width="100%"></a></p>
 
 <details>
 <summary>Open the storyboard · 01–82</summary>

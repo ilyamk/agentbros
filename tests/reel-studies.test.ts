@@ -13,7 +13,14 @@ import {
   sourceFrame,
   needsMask,
 } from "../src/motion/library/effects/reel-studies/plan";
-import { portraitCrop, pictureSize } from "../src/motion/library/effects/reel-studies/stage";
+import { transitions } from "../src/motion/library/effects/reel-studies/transitions";
+import {
+  Stage,
+  type Brush,
+  type Picture,
+  portraitCrop,
+  pictureSize,
+} from "../src/motion/library/effects/reel-studies/stage";
 import { previewFrames } from "../src/lib/library/preview-frames";
 
 test("two source clocks include the unnumbered comment and exclude the social slate", () => {
@@ -95,4 +102,21 @@ test("hidden image sources use decoded dimensions while canvases use their backi
   const portrait = { width: 540, height: 960 };
   assert.deepEqual(pictureSize({ width: 1, height: 2, naturalWidth: 540, naturalHeight: 960 }), portrait);
   assert.deepEqual(pictureSize(portrait), portrait);
+});
+
+test("blow away opens on the full plate and ends on the moving destination when supplied", () => {
+  const props = studyDefaults("blow-away");
+  const [plate, subject, room, next] = [{}, {}, {}, {}] as [Picture, Picture, Picture, Picture];
+  const visible = (frame: number, destination: string) => {
+    const stage = new Stage({} as Brush, { ...props, next: destination }, frame, plate, subject, room, next, []);
+    let result: Picture | undefined;
+    stage.image = (source, _scale, _dx, _dy, _blur, opacity = 1) => {
+      if (opacity === 1) result = source;
+    };
+    transitions["blow-away"](stage);
+    return result;
+  };
+  assert.equal(visible(0, "reverse/%03d.jpg"), plate);
+  assert.equal(visible(props.lengthFrames - 1, "reverse/%03d.jpg"), next);
+  assert.equal(visible(props.lengthFrames - 1, ""), room);
 });

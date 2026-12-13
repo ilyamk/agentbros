@@ -1,6 +1,6 @@
 # Shorts from a long recording playbook
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
 Choose it when the user wants shorts, reels or clips cut out of their own long recording (talk, podcast, interview, lesson, stream). Editing the whole recording as one film is [footage-edit](../footage-edit/AGENTS.md).
 
@@ -47,7 +47,7 @@ pnpm footage:next --project <id>         # repeat, doing what it returns
 8. **Learn the user's taste.** After the user has rated ten clips 1–5, `shorts:calibrate` sets the project's threshold.
 9. **Webinars.** Export replay chapters manually from `captions:export --timeline` SRT topic starts. For YouTube use at least three from 00:00, each ≥10 s. For highlights, write a `recording-edit` request with chronological `keepSpans`. Plan via `video:workflow --scenario recording-edit --action plan` and approve the edit hash.
 
-**Full-picture edits.** Apply one [study](../../docs/reel-studies.md) to the full shot with matching mask and source frames. Keep dialogue in sync. Inspect edges and holds. Reserve `StudySequence` for demos. Verify figures, comments and quotations.
+Compare [live effects](../../docs/live-motion.md) with a clean cut. Sync masks and `speech-ribbon` to the take.
 
 ## Tools
 

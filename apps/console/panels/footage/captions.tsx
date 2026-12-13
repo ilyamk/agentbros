@@ -20,6 +20,7 @@ const SKETCH: Record<string, { box?: string; word?: string; key?: string; text?:
   "chunky-stack": { text: "font-black leading-none text-white", upper: true },
   "editorial-mix": { text: "font-serif text-white", key: "text-xl font-bold italic" },
   "clean-sentence": { text: "font-medium text-white", box: "px-1" },
+  "speech-ribbon": { text: "font-bold text-white", key: "text-[#EFAD66] underline underline-offset-4" },
   "single-punch": { text: "text-xl font-black text-white", upper: true },
   typewriter: { text: "font-mono text-white", box: "bg-black/60 px-1" },
   karaoke: { text: "font-bold text-white/60", key: "text-white" },

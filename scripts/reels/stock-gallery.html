@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motion studies · Agent Bros.</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #151514;
+      color: #edece8;
+      font:
+        15px/1.4 system-ui,
+        sans-serif;
+      color-scheme: dark;
+    }
+    main {
+      max-width: 1600px;
+      margin: auto;
+      padding: 0 4vw 4vw;
+    }
+    header,
+    nav,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 22px 0;
+      border-bottom: 1px solid #44443d;
+      margin-bottom: 24px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(25px, 3vw, 42px);
+      letter-spacing: -0.06em;
+      font-weight: 550;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.025em;
+      margin: 8px 0;
+    }
+    small,
+    code {
+      font:
+        12px/1.6 ui-monospace,
+        monospace;
+      color: #c4c1b9;
+    }
+    small {
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+    a,
+    .gold {
+      color: #ffbf80;
+    }
+    article {
+      display: grid;
+      grid-template-columns: minmax(310px, 36%) 1fr;
+      gap: 3vw;
+      align-items: start;
+    }
+    aside {
+      position: sticky;
+      top: 12px;
+      min-width: 0;
+    }
+    video {
+      background: #090908;
+      width: 100%;
+      height: clamp(275px, 65vh, 840px);
+      display: block;
+      object-fit: contain;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+    input,
+    select,
+    button,
+    .save {
+      font: inherit;
+      background: #242422;
+      color: inherit;
+      border: 1px solid #45453e;
+      border-radius: 5px;
+      padding: 8px 11px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      cursor: text;
+    }
+    button:hover,
+    .save:hover,
+    select:hover {
+      border-color: #ffbf80;
+    }
+    button[aria-pressed="true"] {
+      background: #ffbf80;
+      color: #171613;
+      border-color: #ffbf80;
+    }
+    nav {
+      justify-content: flex-start;
+      margin: 0 0 10px;
+      font-size: 14px;
+    }
+    #grid {
+      margin-top: 18px;
+      display: grid;
+      gap: 20px 12px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+    #grid button {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      align-items: flex-start;
+      gap: 6px;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.24;
+      overflow-wrap: anywhere;
+    }
+    #grid img {
+      width: 100%;
+      aspect-ratio: 9/14;
+      object-fit: contain;
+      border-radius: 5px;
+      background: #0e0e0d;
+    }
+    #grid button:hover img,
+    #grid [aria-current="true"] img {
+      outline: 2px solid #ffbf80;
+      outline-offset: 2px;
+    }
+    #grid [aria-current="true"] {
+      color: #ffbf80;
+    }
+    #grid small {
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid #44443d;
+      padding-top: 20px;
+      font-size: 13px;
+      color: #bbb9b4;
+    }
+    @media (max-width: 760px) {
+      article {
+        display: block;
+      }
+      aside {
+        top: 0;
+        z-index: 1;
+        background: #151514;
+        padding: 8px 0 12px;
+        margin-bottom: 12px;
+      }
+      video {
+        height: 36svh;
+        margin-bottom: 6px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 3px 0;
+      }
+      header {
+        margin-bottom: 0;
+        padding: 12px 0;
+      }
+      #grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      button,
+      input,
+      select,
+      .save {
+        padding: 6px 8px;
+      }
+      nav,
+      .row {
+        font-size: 13px;
+        gap: 6px;
+      }
+      code,
+      small {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <h1>Motion studies</h1>
+      <small>Agent Bros. &nbsp; / &nbsp; <span class="gold">Studio edition</span></small>
+    </header>
+    <article>
+      <aside>
+        <video controls muted autoplay loop playsinline aria-label="Selected study"></video>
+        <div class="row"><code id="slug"></code><small id="duration"></small></div>
+        <h2></h2>
+        <div class="row">
+          <button id="prev" aria-label="Previous study">←</button><button id="next" aria-label="Next study">→</button>
+          <select id="speed" aria-label="Playback speed">
+            <option value="1">1× speed</option>
+            <option value=".5">0.5× speed</option>
+            <option value=".25">0.25× speed</option>
+          </select>
+          <a class="save" download>Save MP4</a>
+        </div>
+      </aside>
+      <section>
+        <nav aria-label="Collections"></nav>
+        <div class="row">
+          <input type="search" placeholder="Search by name or ID" aria-label="Search studies" /><select
+            id="category"
+            aria-label="Category"
+          >
+            <option value="">All categories</option></select
+          ><small id="total" aria-live="polite"></small>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </article>
+    <footer>
+      <span>Silent studies · 15 fps · Illustrative captions and titles</span
+      ><span
+        >Footage by cottonbro studio on Pexels &nbsp;
+        <a href="https://www.pexels.com/video/man-doing-podcast-6878202/">Speaker</a> ·
+        <a href="https://www.pexels.com/video/man-doing-podcast-6892735/">Reverse</a> ·
+        <a href="https://www.pexels.com/video/a-man-talking-in-microphone-6878205/">Detail</a></span
+      >
+    </footer>
+  </main>
+  <script>
+    const shots = __SHOTS__;
+    const $ = (selector) => document.querySelector(selector);
+    const collections = {
+      "New studies": shots.filter((s) => s.id.startsWith("live-") || s.id === "caption-speech-ribbon"),
+      Reels: shots.filter((s) => s.id.startsWith("reel-")),
+      "Full library": shots,
+    };
+    const player = $("video"),
+      grid = $("#grid"),
+      search = $("input"),
+      category = $("#category"),
+      speed = $("#speed");
+    let group = "New studies",
+      current = shots.find((s) => s.id === "live-dimensional-type"),
+      visible = [];
+    function play(s) {
+      if (!s) return;
+      current = s;
+      $("h2").textContent = s.title;
+      $("#slug").textContent = s.id;
+      $("#duration").textContent = (s.frames / 15).toFixed(1) + " s · " + s.format;
+      player.poster = "posters/" + s.id + ".jpg";
+      player.src = $(".save").href = "clips/" + s.id + ".mp4";
+      player.playbackRate = Number(speed.value);
+      player.play().catch(() => {});
+      for (const card of grid.children) card.setAttribute("aria-current", String(card.dataset.id === s.id));
+    }
+    function show() {
+      const query = search.value.trim().toLowerCase();
+      visible = collections[group].filter(
+        (s) =>
+          (!category.value || s.category === category.value) && [s.title, s.id].join(" ").toLowerCase().includes(query),
+      );
+      $("#total").textContent = visible.length + " found";
+      grid.replaceChildren();
+      for (const s of visible) {
+        const button = document.createElement("button"),
+          img = new Image(),
+          label = document.createElement("small");
+        button.dataset.id = s.id;
+        button.setAttribute("aria-current", String(s === current));
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = "posters/" + s.id + ".jpg";
+        label.textContent = s.cutaway ? "Cutaway" : s.category;
+        button.append(img, label, s.title);
+        button.onclick = () => play(s);
+        grid.append(button);
+      }
+      $("#prev").disabled = $("#next").disabled = !visible.length;
+      if (!visible.length) grid.textContent = "No matching studies. Try a different name or category.";
+      else if (!visible.includes(current)) play(visible[0]);
+    }
+    function choose(name) {
+      group = name;
+      search.value = "";
+      category.length = 1;
+      for (const value of [...new Set(collections[name].map((s) => s.category))].sort())
+        category.add(new Option(value, value));
+      for (const button of $("nav").children) button.setAttribute("aria-pressed", String(button.dataset.name === name));
+      show();
+    }
+    for (const [name, items] of Object.entries(collections)) {
+      const button = document.createElement("button");
+      button.dataset.name = name;
+      button.textContent = name + " · " + items.length;
+      button.onclick = () => choose(name);
+      $("nav").append(button);
+    }
+    function step(delta) {
+      if (visible.length) play(visible[(visible.indexOf(current) + delta + visible.length) % visible.length]);
+    }
+    $("#prev").onclick = () => step(-1);
+    $("#next").onclick = () => step(1);
+    speed.onchange = () => (player.playbackRate = Number(speed.value));
+    search.oninput = category.onchange = show;
+    document.onkeydown = (e) => {
+      const { key, target } = e;
+      if (target.matches("input,select,video")) return;
+      if (["ArrowLeft", "ArrowRight"].includes(key)) {
+        e.preventDefault();
+        step(key === "ArrowLeft" ? -1 : 1);
+      }
+    };
+    choose(group);
+    play(current);
+  </script>
+</html>

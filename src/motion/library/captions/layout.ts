@@ -9,6 +9,7 @@ import {
   type CaptionUiZone,
 } from "../../../lib/captions/readability";
 import type { Cue, SfxKind } from "../types";
+import type { SpeechIndex } from "./speech";
 
 export const captionWordSchema = z.object({
   text: z.string().min(1),
@@ -119,6 +120,8 @@ export type CaptionLayout = {
   maxFontPx: number;
   lineHeightPx: number;
   maxCharsPerLine: number;
+  speech?: SpeechIndex;
+  trackedPositions?: CaptionPosition[];
 };
 
 /** Room inside the box for outline, shadow and the active word's pop, so none of them leaves the safe zone. */

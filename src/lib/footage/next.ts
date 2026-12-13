@@ -993,7 +993,7 @@ export function wantedFormats(state: FootageState): FootageFormat[] {
   return [...new Set(formats)];
 }
 
-/** The ten presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
+/** The presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
 export const CAPTION_CHOICES = [
   "outline-pop",
   "italic-shadow",
@@ -1003,6 +1003,7 @@ export const CAPTION_CHOICES = [
   "chunky-stack",
   "editorial-mix",
   "clean-sentence",
+  "speech-ribbon",
   "single-punch",
   "typewriter",
   "karaoke",
@@ -1080,7 +1081,7 @@ export function decideNext(state: FootageState, playbook?: string): FootageNext 
       "Ask the user these in one message:",
       "1. What should come out: cut silences, fillers and false starts (recut); subtitles (captions); a vertical or square version; shorts; several cameras of one event (multicam)?",
       "2. Formats: landscape, vertical, square (default: the recording's own shape, plus vertical for the vertical goal).",
-      `3. Caption style, if captions: ${CAPTION_CHOICES.slice(0, 10).join(", ")}.`,
+      `3. Caption style, if captions: ${CAPTION_CHOICES.filter((id) => id !== "karaoke").join(", ")}.`,
       "4. Which language is spoken (e.g. ru, en)?",
       `5. Transcription: ElevenLabs Scribe (paid, ${scribeCost}; verbatim, so fillers can be cut) or the free local engine (marks few fillers)?`,
     ].join("\n");

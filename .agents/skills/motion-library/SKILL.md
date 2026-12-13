@@ -18,6 +18,8 @@ Write bespoke code only for what no block or combination of blocks can show. Pri
 
 ## Choosing
 
+[Live shots](../../../docs/live-motion.md) need synchronised frames. Test two source frames at one effect phase before import.
+
 Full rules: [craft-rules.md](../../../design-reference/craft-rules.md) **Block choice**.
 
 - `sparing` items (listed last, with why) never by default: only when the idea names what they do.
