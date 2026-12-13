@@ -74,6 +74,8 @@ export const NON_PRODUCTION_SECTIONS: Partial<Record<CommandSection, string>> = 
 
 /** Commands that serve every playbook, each with why no single playbook owns it. */
 export const GENERAL_COMMANDS: Record<string, string> = {
+  "music:suno":
+    "designs a score for the user's Suno and checks each take, for any film with original music; the suno-scoring skill",
   "fx:check":
     "checks a word-anchored Reel FX plan on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
   "fx:apply":

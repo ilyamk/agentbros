@@ -72579,6 +72579,91 @@
       "unknown": []
     },
     {
+      "alias": "music:suno",
+      "flags": [
+        {
+          "choices": [
+            "tempo",
+            "design",
+            "check"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "brief",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "design",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "events",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "map",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": 150,
+          "name": "max-bpm",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "default": 4,
+          "name": "meter",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "default": 80,
+          "name": "min-bpm",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "output-dir",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": 0.1,
+          "name": "tolerance",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "default": 5,
+          "name": "top",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "script": "scripts/music-suno.ts",
+      "section": "audio",
+      "spend": "none",
+      "unknown": []
+    },
+    {
       "alias": "narration:check",
       "flags": [
         {
