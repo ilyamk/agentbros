@@ -337,7 +337,8 @@ const depth: Draw = (s) => {
   const { c, p, t } = s;
   s.image(s.plate);
   const emerge = smooth(t, 0.04, 0.59);
-  const y = Math.max(90, Math.min(540, s.y - 42 - emerge * 88));
+  const entry = Math.max(110, Math.min(540, s.y - 42));
+  const y = entry + (94 - entry) * emerge;
   scrim(s, y, 0.48);
   saved(c, () => {
     c.globalAlpha = smooth(t, 0.02, 0.18);
@@ -357,7 +358,7 @@ const depth: Draw = (s) => {
     c.globalAlpha = smooth(t, 0.27, 0.5);
     const length = 42 + 18 * emerge;
     const left = 40;
-    const yMark = y + 86;
+    const yMark = y + 61;
     line(c, left, yMark, left + length, yMark, p.accent, 1.2);
     label(c, p.lines[0] ?? "", left, yMark + 14, 12, p.paper, 230, mono, 500, "left");
   });
