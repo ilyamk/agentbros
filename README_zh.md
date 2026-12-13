@@ -60,6 +60,7 @@
 
 <br>
 
+[**首映**](#premieres) &nbsp;·&nbsp;
 [**快速开始**](#quick-start) &nbsp;·&nbsp;
 [**适合谁**](#who-its-for) &nbsp;·&nbsp;
 [**工作室**](#the-studio) &nbsp;·&nbsp;
@@ -103,6 +104,80 @@
 > **你的第一条镜头：** 在 Claude Code 或 Codex 中打开本仓库，然后说
 > *“为我的 App 做一支 20 秒的竖屏广告，这是落地页。”*
 > 兄弟俩会完成策划、用代码搭建、在本地渲染、亲自审看每一帧，再把成片拿给你看。
+
+<a id="premieres"></a>
+
+<p align="center"><img alt="首映" src="docs/readme/banner-premieres.png" width="720"></p>
+
+## 🏆 首映
+
+<sub>两部成片，由 Claude Code 和 Codex 在本仓库中从头到尾完成，并附上开启每部作品的那句话。点击预览即可观看带声音的完整影片。</sub>
+
+### OKKO · 《平常的一天》 · 30 秒产品片
+
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4"><img alt="OKKO：创始人走过一条混乱的街道，纸张漫天飞舞，出租车急转，俯拍堵死的十字路口" src="docs/readme/premiere-okko.gif" width="100%"></a>
+
+> *“мне нужно сделать сильный видео ролик с презентацией продукта в стиле Apple и мной в главной роли на 30 секунд”*<br>
+> <sub>“我需要一支 Apple 风格、由我主演的 30 秒有力的产品片。”创始人的第一句请求，原话照录。</sub>
+
+**▶ 观看：** [英语 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-16x9.mp4) · [俄语 16:9](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-16x9.mp4) · [英语 9:16，逐词字幕](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-en-9x16-subs.mp4) · [俄语 9:16，逐词字幕](https://github.com/ilyamk/agentbros/releases/download/premieres/okko-ru-9x16-subs.mp4)
+
+**从分镜到成片。** Claude 写了简报，Codex 根据简报和创始人的一张照片画出六格分镜，创始人批准了它：
+
+<img alt="Codex 的六格分镜：创始人拿着咖啡走路，箱子倒下，货车里纸张喷涌而出，无人机撞进咖啡馆，消防员冲洗街道" src="docs/readme/premiere-okko-codex-board.jpg" width="100%">
+
+最终剪辑的每一个镜头和片尾：
+
+<img alt="最终剪辑的十三个镜头和 OKKO 片尾" src="docs/readme/premiere-okko-storyboard.jpg" width="100%">
+
+| 阶段 | 团队做了什么 |
+|---|---|
+| 🎯 创意 | 以一部街头喜剧的开场作为参考；创始人认为发光符号太卡通，于是影片改为真人实拍风格：在一切都出错的城市里从容漫步 |
+| 🎨 分镜 | Codex（`image_gen`）根据 Claude 的简报和一张照片画出六格分镜；在任何付费生成之前获批 |
+| 🎥 镜头 | 以创始人照片作为身份参考的图生视频；警车替换为生成的出租车插入镜头 |
+| ✂️ 剪辑 | 随音乐的 13 个剪辑点，每个镜头针对每种画幅重新构图，剪辑点精确到帧（发现并修复了一帧黑场） |
+| 🎙️ 配音 | 创始人本人的克隆声音，八句台词，作为他脑中的声音。最后一句被重写并重新配音，以引出产品：*“Everyone has the same AI. Mine remembers.”* |
+| 🌍 语言 | 俄语和英语：两条配音、两版混音、字幕和 SRT 文件 |
+| 🎵 音乐 | 按创始人自己的曲目剪辑和混音，人声出现时音乐自动压低；母带真峰值 −1.6 dBTP |
+| 💎 片尾 | 用代码构建的液态玻璃 Logo |
+| 📐 画幅 | 16:9、带字幕 16:9、9:16、逐词高亮字幕 9:16、1:1，两种语言：共 10 个 4K 母版 |
+| 🔍 收尾 | 尝试过 AI 4K 放大，但因皮肤显得像塑料而放弃；4K 母版在渲染时不借助 AI 放大，保留原始颗粒 |
+| 💵 费用 | 付费生成约预留 $5.70，尚未与供应商账单核对；剪辑、混音和渲染均在本地完成 |
+
+<img alt="同一时刻的 16:9 行字幕版、当前词以黄色高亮的 9:16 版和 1:1 版" src="docs/readme/premiere-okko-formats.jpg" width="100%">
+
+### Stark · 换脸与 VFX 拆解 · 49 秒
+
+<a href="https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4"><img alt="创始人置身全息实验室，体积光球在他周围的纵深中漂浮" src="docs/readme/premiere-stark.gif" width="100%"></a>
+
+> *“add me to the iron man scene with jarvis”*<br>
+> <sub>请求原话，附一张照片。</sub>
+
+**▶ 观看：** [镜头第 5 版](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-shot-v5.mp4) · [49 秒拆解影片](https://github.com/ilyamk/agentbros/releases/download/premieres/stark-breakdown.mp4)
+
+<img alt="拆解影片的画面：提示词、生成时间线、参考与各版本并排、调色检查、场景剪辑点与音频图、第 3 至 5 版的光球、智能体工作时间线和片尾" src="docs/readme/premiere-stark-breakdown.jpg" width="100%">
+
+| 阶段 | 团队做了什么 |
+|---|---|
+| 🎭 换脸 | 基于一张照片的动作迁移和物体替换，共三次运行 |
+| 📷 摄影机反求 | 反求新画面的摄影机：280 帧中解出 274 帧，平均误差 0.79 px。现已成为工具命令 `pnpm camera:solve` |
+| 🔮 光球 | 拆解原片中的每一个全息光球，再在反求的摄影机中重建为 3D 体积：Vork 中的一个光线步进着色器、按种子生成的变体、七个带焦点转移和运动模糊的渲染通道 |
+| 🧪 合成 | 线性光合成，用人物遮罩抠出；落在人物身上的光球光线低于 0.004% |
+| 🔁 五个版本 | 创始人的每条意见都变成原因、修复和证据：光球太多、颜色不对、看起来扁平、光球挡住脸 |
+| 🎬 拆解片 | 用 Remotion 基于项目真实数据制作的 49 秒幕后影片：提示词、生成时间线、前后对比擦除、智能体的工作；配有授权曲目 |
+| 💵 费用 | 生成费用估算约 $5.60；拆解影片在本地渲染，费用 $0 |
+
+<sub>原始场景：*Iron Man 2*（Marvel Studios），作为 VFX 练习使用。商标归其各自所有者。</sub>
+
+**来自社区**
+
+<!-- showcases:start -->
+
+经过验证的社区影片将在此展示。[分享你的作品](docs/showcases.md)。
+
+<!-- showcases:end -->
+
+<p align="right"><sub><a href="#top">返回顶部 ↑</a></sub></p>
 
 ## 📽️ 工作原理
 
@@ -724,52 +799,6 @@ flowchart LR
 | **每次都靠瞎猜** | 每部影片都从零开始；上周的意见早已忘光 | 🧠 记录你评价的本地记忆，每一步都会读取 |
 | **意外账单** | 生成一遍遍重跑，直到信用卡被拒 | 🤖 每次付费调用前先预留预算，可续接，绝不重复提交 |
 
-<a id="premieres"></a>
-
-<p align="center"><img alt="首映" src="docs/readme/banner-premieres.png" width="720"></p>
-
-## 🏆 首映
-
-<sub>由兄弟俩从头到尾完成的成片，附上启动每部影片的那一句原话。首批三部即将上映。</sub>
-
-<table>
-  <tr>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 1: poster 2:3 (600×900) + link to the full MP4.
-           A real launch film made with the repo. -->
-      <img alt="首映 #1：即将上映" src="docs/readme/poster-1.jpg" width="100%"><br>
-      <b>首映 #1</b><br>
-      <sub>产品发布 · 30 秒 · 16:9</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 2: poster 2:3 + link. A vertical Reel. -->
-      <img alt="首映 #2：即将上映" src="docs/readme/poster-2.jpg" width="100%"><br>
-      <b>首映 #2</b><br>
-      <sub>Reel · 15 秒 · 9:16</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <!-- ASSET premiere 3: poster 2:3 + link. A lesson or explainer. -->
-      <img alt="首映 #3：即将上映" src="docs/readme/poster-3.jpg" width="100%"><br>
-      <b>首映 #3</b><br>
-      <sub>课程 · 90 秒 · 16:9</sub>
-    </td>
-  </tr>
-</table>
-
-<!-- For each premiere, when it ships: the user's one-sentence request, the
-     playbook used, what the user approved, time to first cut, and cost (0 if
-     local only), as a table under a "The script behind each premiere" details. -->
-
-**来自社区**
-
-<!-- showcases:start -->
-
-经过验证的社区影片将在此展示。[分享你的作品](docs/showcases.md)。
-
-<!-- showcases:end -->
-
-<p align="right"><sub><a href="#top">返回顶部 ↑</a></sub></p>
-
 <a id="for-teams"></a>
 
 ## 🏢 面向团队与代理公司
@@ -813,9 +842,8 @@ Agent Bros. Pictures 在以下情形可免费用于生产：个人以自己的�
 
 全部六处结构性变化都落在距节拍 24 毫秒以内，而每处变化碰巧如此的概率只有 14%：这就是一条智能体可以复用的规则（“剪辑卡在拍点上，文字错开拍点出现”），并附有证据。
 
-**从多部影片到一个模块。** `pnpm ref:corpus` 会把所有分析放在一起读取，因此节奏或缓动取自众多专业影片的分布，而非某一个人的口味。在两部及以上影片中出现过的手法，会成为一张技巧卡和一个动效库模块，由我们自己的代码渲染：
+**从多部影片到一个模块。** `pnpm ref:corpus` 会把所有分析放在一起读取，因此节奏或缓动取自众多专业影片的分布，而非某一个人的口味。在两部及以上影片中出现过的手法，会成为一张技巧卡和一个动效库模块，由我们自己的代码渲染。
 
-<p align="center"><img src="docs/library/previews/type-number-race.jpg" alt="我们的 type-number-race 模块逐帧渲染一个不断滚动增长的数字" width="720"></p>
 
 **检验复刻效果。** `pnpm ref:compare` 将我们的渲染结果与分析对齐，只报告时间，不评判品味：每个剪辑点与参考影片相差多少帧，完全基于数字。
 
@@ -975,7 +1003,7 @@ of video you can make.
 - **你的产品，你的访问权限。** 真实界面镜头需要真实的 App 或网站处于运行状态；来源不明确时，智能体会主动询问。
 - **生成需要花钱。** 渲染在本地进行，无需服务商账户；图像、视频、语音和音乐模型运行在你自己的服务商账户和预算上。
 - **部分类型仍处于测试阶段。** 它们的方法仍是草稿（上文标有 <img alt="测试版" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square">）；Vork 3D 为实验性功能。
-- **抢先体验阶段。** 目前还没有公开的首映作品；首批作品正在制作中，上面的卡片是示意插图，并非出自这些作品的画面。
+- **抢先体验阶段。** 目前有两部首映作品，均以维护者为客户制作；社区影片尚待出现。
 - **大公司可能需要两份许可。** 超过三人（包括承包商）的公司用于生产需要我们的商业许可；员工超过三人的营利公司渲染还需要 Remotion Company License（[常见问题](#faq)、[许可证](#licence)）。
 
 <details>
