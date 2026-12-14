@@ -9,7 +9,7 @@ The library in `src/motion/library/` holds reusable, parameterised, frame-driven
 
 - Before writing a scene: something close probably exists. A block driven by props beats new code.
 - When a scene needs a finish (grain, drift): `film-finish` wraps any shot.
-- For burned captions over footage: `--category captions` (ten presets: outline pop, yellow italic shadow, key-word colour, sliding word box, line box, chunky stack, editorial mixed scale, clean sentence, single-word punch, typewriter); choosing one: [caption styles](../captions-and-localization/references/caption-styles.md).
+- For burned captions over footage: `--category captions` (thirteen presets: outline pop, yellow italic shadow, key-word colour, sliding word box, line box, chunky stack, editorial mixed scale, clean sentence, single-word punch, typewriter, haze soft, neon sign, ghost ink); choosing one: [caption styles](../captions-and-localization/references/caption-styles.md).
 - For metaphor B-roll in halftone paper collage (cut-outs assembling on a flat field): `paper-collage-assemble`, with craft, prompts and QA in [references/paper-collage.md](references/paper-collage.md).
 - For any cut-out (a collage piece, `grade-step-flash` `matteSrc`, `parallax-rig` layers, a title behind a person with `subject-occlusion`): `pnpm matte`, free and local, on a still or a frame range ([matte](../../../docs/matte.md)). `rmbg` is paid and only on the user's approval, after `matte` has failed on the picture.
 - When you have built something reusable that the next film will want: add it as a block (below).

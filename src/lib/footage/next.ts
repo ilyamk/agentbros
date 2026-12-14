@@ -993,7 +993,7 @@ export function wantedFormats(state: FootageState): FootageFormat[] {
   return [...new Set(formats)];
 }
 
-/** The presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
+/** The thirteen presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
 export const CAPTION_CHOICES = [
   "outline-pop",
   "italic-shadow",
@@ -1006,6 +1006,9 @@ export const CAPTION_CHOICES = [
   "speech-ribbon",
   "single-punch",
   "typewriter",
+  "haze-soft",
+  "neon-sign",
+  "ghost-ink",
   "karaoke",
 ];
 
@@ -1575,7 +1578,7 @@ export function decideNext(state: FootageState, playbook?: string): FootageNext 
         why: "Captions are a goal but no style is chosen.",
         ...(captionPolicy.warning ? { advisories: [captionPolicy.warning] } : {}),
         question:
-          "Which caption style: outline pop, yellow italic shadow, key-word colour, sliding word box, line box, chunky stack, editorial mixed scale, clean sentence, single-word punch or typewriter?",
+          "Which caption style: outline pop, yellow italic shadow, key-word colour, sliding word box, line box, chunky stack, editorial mixed scale, clean sentence, single-word punch, typewriter, haze soft, neon sign or ghost ink?",
         answers: CAPTION_CHOICES,
         thenRun: [line(next(state.projectId, "--caption-style", "<style>"))],
         show: [".agents/skills/captions-and-localization/references/caption-styles.md"],

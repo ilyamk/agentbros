@@ -28,7 +28,7 @@ void runScript(async () => {
     {
       name: "caption-style",
       description:
-        "Caption profile: outline-pop, italic-shadow, keyword-colour, word-box, line-box, chunky-stack, editorial-mix, clean-sentence, single-punch, typewriter or karaoke (the older word-highlight, bold-upper, boxed-word and keyword-emphasis still work)",
+        "Caption profile: outline-pop, italic-shadow, keyword-colour, word-box, line-box, chunky-stack, editorial-mix, clean-sentence, single-punch, typewriter, haze-soft, neon-sign, ghost-ink or karaoke (the older word-highlight, bold-upper, boxed-word and keyword-emphasis still work)",
     },
     { name: "language", description: "Spoken language code, e.g. en, ru" },
     {

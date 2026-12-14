@@ -118,6 +118,16 @@ The motion pass writes local H.264 clips, native-aspect JPEG posters and JSON re
 
 Sheets are about 1200 px wide JPEGs, committed with the code so that agents can look without rendering. Each category may have its own `preview.tsx` entry, which keeps bundles small.
 
+### Type effects demo
+
+`src/motion/library/typography/fx/showcase.tsx` holds four compositions of the [type effects](type-effects-plan.md) with their default props: `TypeFxBoard` loops all twenty-two `typography/fx/` blocks and the `ghost-ink`, `neon-sign` and `haze-soft` captions on a 5×5 grid, and `TypeFxReel` plays them back to back. `-V` versions are 1080×1920 for shorts, with every block laid out for vertical. [Board poster](library/previews/type-fx-board.jpg).
+
+```bash
+npx remotion render src/motion/library/typography/fx/showcase.tsx TypeFxBoard-V out/type-fx/board-vertical.mp4 --public-dir=out/qa/empty-public
+```
+
+Pass an empty `--public-dir`: the default copies all of `public/` into every bundle. The videos stay out of Git.
+
 ## Guarantees
 
 - `tests/motion-library.test.ts`: unique kebab-case ids, schemas that parse their defaults, non-empty formats, positive durations, existing import paths inside the category directory, unique style ids, and `catalogue.json` ids matching the registry (slow: loads the live registry).

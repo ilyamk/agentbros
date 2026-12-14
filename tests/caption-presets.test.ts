@@ -50,7 +50,7 @@ const props = (id: (typeof CAPTION_PRESET_IDS)[number], extra: Partial<CaptionSt
   captionStyleSchema.parse({ ...CAPTION_PRESETS[id], words: SAMPLE_EN, ...extra });
 
 test("the schema accepts every preset and every legacy profile, from the timeline and as block props", () => {
-  assert.ok(CAPTION_PRESET_IDS.length >= 8 && CAPTION_PRESET_IDS.length <= 12);
+  assert.ok(CAPTION_PRESET_IDS.length >= 8 && CAPTION_PRESET_IDS.length <= 16);
   for (const id of [...CAPTION_PRESET_IDS, ...Object.keys(LEGACY_CAPTION_PROFILES)]) {
     assert.equal(CaptionProfileIdSchema.parse(id), id);
     assert.equal(resolveCaptionStyle({ captionStyle: { profile: id } }).profile, id);
@@ -209,7 +209,7 @@ test("every preset plans each frame deterministically and keeps its words inside
 });
 
 test("entries are short, settle to rest, and are pure functions of the frame", () => {
-  for (const entry of ["pop", "rise", "fade", "blur", "bounce", "slam", "none"] as const) {
+  for (const entry of ["pop", "rise", "fade", "blur", "bounce", "slam", "condense", "ignite", "none"] as const) {
     assert.equal(entryAt(entry, 9, 10, 30).opacity, 0, `${entry} is hidden before it arrives`);
     const settled = entryAt(entry, 10 + 12, 10, 30);
     assert.ok(

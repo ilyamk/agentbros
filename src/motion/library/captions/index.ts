@@ -143,6 +143,50 @@ const ENTRIES: Record<CaptionPresetId, Entry> = {
     tags: ["captions", "subtitles", "typewriter", "mono", "cursor", "type-on", "box", "tech"],
     inspiredBy: ["Typewriter caption effect with cursor (method only)"],
   },
+  "haze-soft": {
+    title: "Haze soft",
+    description:
+      "Sentence-case grotesk (Inter Tight ExtraBold) in white on a soft shadow; each word condenses out of a short cool haze as it is spoken (7 frames: blur to sharp, a 0.25 em rise, a pale tint settling to white). 4 words a page. Calm explainers, wellness, product stories.",
+    tags: [
+      "captions",
+      "subtitles",
+      "sentence-case",
+      "haze",
+      "blur-in",
+      "condense",
+      "soft",
+      "calm",
+      "per-word",
+      "premium",
+    ],
+    inspiredBy: ["Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"],
+  },
+  "neon-sign": {
+    title: "Neon sign",
+    description:
+      "Condensed white caps with a black outline that strike on like neon tubes as they are spoken (6 frames with one seeded dropout); only the spoken word glows hot pink #FF3EA5. 3 words a page. Night-life, music, gaming and bold hooks.",
+    tags: [
+      "captions",
+      "subtitles",
+      "uppercase",
+      "condensed",
+      "neon",
+      "glow",
+      "flicker",
+      "pink",
+      "active-word",
+      "night",
+    ],
+    inspiredBy: ["Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"],
+    sample: "ru",
+  },
+  "ghost-ink": {
+    title: "Ghost ink",
+    description:
+      "The whole page appears at once in a dim ghost tone (35%); each word ink-fills to full white from left to right in 4 frames as it is spoken, a feathered horizontal wipe with no reflow. 6 words a page. Read-along tutorials, interviews, quotes and lyrics.",
+    tags: ["captions", "subtitles", "sentence-case", "read-along", "karaoke", "ink", "wipe", "fill", "ghost", "calm"],
+    inspiredBy: ["Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"],
+  },
 };
 
 const defaults = (id: CaptionPresetId): CaptionStyleProps => {

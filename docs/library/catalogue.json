@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "83a798edea0b196dcef497d9eb3128ebae3c09a1f0f9826a40f7d14d907232c0",
+ "sourceHash": "feca8bb207d185aa9c004459add29d04b37a8a25800677daa2d843dac718bd8f",
  "items": [
   {
    "id": "type-semantic-word",
@@ -6130,6 +6130,4370 @@
      "h": 0.24479166666666666
     }
    }
+  },
+  {
+   "id": "type-condense",
+   "category": "typography",
+   "title": "Condense out of haze",
+   "description": "A headline condenses out of a drifting coloured haze glyph by glyph (left, right, centre-out, edges-in or seeded order): each starts as a soft, wide, warped smear below its place and settles into crisp ink with no overshoot, while a faint plume rises off the finished word; `exit: \"evaporate\"` lifts it back into haze. For calm, atmospheric titles: an idea taking shape, something appearing from nothing.",
+   "tags": [
+    "haze",
+    "smoke",
+    "vapour",
+    "condense",
+    "per-glyph",
+    "turbulence",
+    "soft",
+    "atmospheric",
+    "title",
+    "calm",
+    "entrance",
+    "evaporate"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/typography/fx/Condense",
+   "exports": [
+    "condenseSchema",
+    "condenseDuration",
+    "condenseCuesOf",
+    "Condense",
+    "condenseDefaults"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verticalLines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "hazeColor": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "order": {
+      "type": "string",
+      "enum": [
+       "left",
+       "right",
+       "centre-out",
+       "edges-in",
+       "seeded"
+      ]
+     },
+     "seed": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "stagger": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "glyphFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "plumeFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 40
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "exit": {
+      "type": "string",
+      "enum": [
+       "none",
+       "evaporate"
+      ]
+     },
+     "turbulence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+     },
+     "softness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "lines",
+     "verticalLines",
+     "face",
+     "color",
+     "hazeColor",
+     "ground",
+     "order",
+     "seed",
+     "startFrame",
+     "stagger",
+     "glyphFrames",
+     "plumeFrames",
+     "holdFrames",
+     "exit",
+     "turbulence",
+     "softness",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Out of thin air."
+    ],
+    "verticalLines": [
+     "Out of",
+     "thin air."
+    ],
+    "face": "serif",
+    "color": "#F4F1FA",
+    "hazeColor": "#C8BEDF",
+    "ground": "#0E0D13",
+    "order": "left",
+    "seed": "condense",
+    "startFrame": 6,
+    "stagger": 3,
+    "glyphFrames": 16,
+    "plumeFrames": 12,
+    "holdFrames": 30,
+    "exit": "none",
+    "turbulence": 1,
+    "softness": 1,
+    "width": 0.86,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-condense.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-condense-L",
+     "Lib-type-condense-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 58,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-neon-ignite",
+   "category": "typography",
+   "title": "Neon sign strikes on",
+   "description": "Letters hang as dim, unlit glass tubes, then strike on one by one in a seeded order, each with two to four short flickers before it holds, a pale hot core and a stacked coloured glow; the spill on the wall grows with every lit letter, and a slow hum and one stutter keep it alive. For night, nightlife, late-hours, retro and \"we're open\" moments; `backplate: \"none\"` with a transparent ground lays it over footage.",
+   "tags": [
+    "neon",
+    "sign",
+    "glow",
+    "flicker",
+    "strike on",
+    "night",
+    "retro",
+    "per-letter",
+    "light",
+    "tube",
+    "bar",
+    "open"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 92,
+   "importPath": "src/motion/library/typography/fx/NeonIgnite",
+   "exports": [
+    "neonIgniteSchema",
+    "neonIgniteDuration",
+    "neonIgniteCues",
+    "NeonIgnite",
+    "neonIgniteDefaults"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verticalLines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "tubeColor": {
+      "type": "string"
+     },
+     "tube": {
+      "type": "string",
+      "enum": [
+       "outline",
+       "solid"
+      ]
+     },
+     "backplate": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "mount": {
+      "type": "boolean"
+     },
+     "stutter": {
+      "type": "boolean"
+     },
+     "seed": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "igniteFrames": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 150
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "lines",
+     "verticalLines",
+     "face",
+     "tubeColor",
+     "tube",
+     "backplate",
+     "ground",
+     "mount",
+     "stutter",
+     "seed",
+     "startFrame",
+     "igniteFrames",
+     "holdFrames",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Open late"
+    ],
+    "verticalLines": [
+     "Open",
+     "late"
+    ],
+    "face": "grotesk",
+    "tubeColor": "#FF3E8A",
+    "tube": "outline",
+    "backplate": "#1A1213",
+    "ground": "#0A0909",
+    "mount": true,
+    "stutter": true,
+    "seed": "neon",
+    "startFrame": 6,
+    "igniteFrames": 48,
+    "holdFrames": 40,
+    "width": 0.8,
+    "grain": 0.05
+   },
+   "preview": {
+    "image": "docs/library/previews/type-neon-ignite.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-neon-ignite-L",
+     "Lib-type-neon-ignite-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 10,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 14,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 22,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 27,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 31,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 35,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 52,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-light-sweep",
+   "category": "typography",
+   "title": "Light sweeps over dim text",
+   "description": "A line or short paragraph sits dimmed until a soft warm light travels across it (left-right, diagonal, or `follow-words` visiting the `*marked*` words in order); text under the light comes up to full colour with a faint bloom, marked words take the accent, and passed text stays lit (`trail: \"keep\"`) or falls back (`\"fade\"`). For a quote, a thesis line or a reveal that should be read as it is lit.",
+   "tags": [
+    "light",
+    "sweep",
+    "reveal",
+    "spotlight",
+    "dim",
+    "quote",
+    "paragraph",
+    "highlight",
+    "warm",
+    "calm",
+    "premium",
+    "key words"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 100,
+   "importPath": "src/motion/library/typography/fx/LightSweep",
+   "exports": [
+    "lightSweepSchema",
+    "lightSweepDuration",
+    "lightSweepCues",
+    "LightSweep",
+    "lightSweepDefaults"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verticalLines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "dimOpacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.6
+     },
+     "path": {
+      "type": "string",
+      "enum": [
+       "left-right",
+       "diagonal",
+       "follow-words"
+      ]
+     },
+     "trail": {
+      "type": "string",
+      "enum": [
+       "keep",
+       "fade"
+      ]
+     },
+     "radius": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 3
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "sweepFrames": {
+      "type": "integer",
+      "minimum": 12,
+      "maximum": 240
+     },
+     "dwellFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "settleFrames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "lines",
+     "verticalLines",
+     "face",
+     "color",
+     "accent",
+     "ground",
+     "dimOpacity",
+     "path",
+     "trail",
+     "radius",
+     "startFrame",
+     "sweepFrames",
+     "dwellFrames",
+     "settleFrames",
+     "holdFrames",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Some ideas only show",
+     "when the *light* finds them."
+    ],
+    "verticalLines": [
+     "Some ideas",
+     "only show",
+     "when the *light*",
+     "finds them."
+    ],
+    "face": "grotesk",
+    "color": "#F2EEE6",
+    "accent": "#FFB443",
+    "ground": "#0D0C0B",
+    "dimOpacity": 0.18,
+    "path": "left-right",
+    "trail": "keep",
+    "radius": 1.4,
+    "startFrame": 6,
+    "sweepFrames": 54,
+    "dwellFrames": 8,
+    "settleFrames": 10,
+    "holdFrames": 30,
+    "width": 0.86,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-light-sweep.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-light-sweep-L",
+     "Lib-type-light-sweep-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 70,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-letter-morph",
+   "category": "typography",
+   "title": "Letter morph",
+   "description": "One word becomes the next: letters the words share glide from their measured place in the old word to their place in the new one, the others shrink away or grow in a beat later, and the line re-centres as its width changes. For a word that sharpens into a claim (Ideas → Ideals → Details), a verb turning into its result.",
+   "tags": [
+    "morph",
+    "word change",
+    "letters",
+    "glide",
+    "shared letters",
+    "transform",
+    "headline",
+    "calm",
+    "premium"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 122,
+   "importPath": "src/motion/library/typography/fx/LetterMorph",
+   "exports": [
+    "letterMorphSchema",
+    "LetterMorph",
+    "letterMorphDefaults",
+    "letterMorphDuration",
+    "letterMorphCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "minItems": 2,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "accentNew": {
+      "type": "boolean"
+     },
+     "matchCase": {
+      "type": "boolean"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 120
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "words",
+     "face",
+     "color",
+     "accent",
+     "accentNew",
+     "matchCase",
+     "startFrame",
+     "holdFrames",
+     "width",
+     "ground",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     "Ideas",
+     "Ideals",
+     "Details"
+    ],
+    "face": "grotesk",
+    "color": "#F4F1EA",
+    "accent": "#FF6A3D",
+    "accentNew": true,
+    "matchCase": false,
+    "startFrame": 6,
+    "holdFrames": 24,
+    "width": 0.82,
+    "ground": "#0D0D10",
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-letter-morph.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-letter-morph-V",
+     "Lib-type-letter-morph-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 40,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 78,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "hero"
+    },
+    {
+     "frame": 92,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-letter-reels",
+   "category": "typography",
+   "title": "Letter reels",
+   "description": "Each letter is a reel of glyphs spinning fast enough to blur; the reels lock left to right onto the word with a small overshoot, in dark counter cells (`window`) or as bare type. For a reveal that should feel won: a launch, a name, a result, a departures-board line.",
+   "tags": [
+    "reels",
+    "slot",
+    "counter",
+    "departures board",
+    "lock",
+    "spin",
+    "motion blur",
+    "reveal",
+    "tick"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 83,
+   "importPath": "src/motion/library/typography/fx/LetterReels",
+   "exports": [
+    "letterReelsSchema",
+    "LetterReels",
+    "letterReelsDefaults",
+    "letterReelsLocks",
+    "letterReelsDuration",
+    "letterReelsCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 24
+     },
+     "charset": {
+      "type": "string",
+      "enum": [
+       "letters",
+       "digits",
+       "alnum",
+       "symbols"
+      ]
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "spinColor": {
+      "type": "string"
+     },
+     "window": {
+      "type": "boolean"
+     },
+     "windowColor": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "firstLock": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 90
+     },
+     "lockStagger": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "settleFrames": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "overshoot": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.4
+     },
+     "seed": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 240
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "charset",
+     "face",
+     "color",
+     "spinColor",
+     "window",
+     "windowColor",
+     "startFrame",
+     "firstLock",
+     "lockStagger",
+     "settleFrames",
+     "overshoot",
+     "seed",
+     "width",
+     "holdFrames",
+     "ground",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "SHIPPED",
+    "charset": "letters",
+    "face": "condensed",
+    "color": "#F7F4EC",
+    "spinColor": "#6E7380",
+    "window": true,
+    "windowColor": "#1D2027",
+    "startFrame": 6,
+    "firstLock": 18,
+    "lockStagger": 3,
+    "settleFrames": 5,
+    "overshoot": 0.12,
+    "seed": "reels",
+    "width": 0.92,
+    "holdFrames": 36,
+    "ground": "#0B0C0F",
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-letter-reels.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-letter-reels-V",
+     "Lib-type-letter-reels-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 24,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 27,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 30,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 33,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 36,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 39,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "land",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-glyph-wall",
+   "category": "typography",
+   "title": "Glyph wall",
+   "description": "The frame fills with a wall of monospaced glyphs re-rolling at their own pace; then, line by line, the cells that spell each phrase settle into it under a passing cursor while the rest of the wall dims and slows. For a message found in noise: data, search, security, a signal among many.",
+   "tags": [
+    "matrix",
+    "grid",
+    "monospace",
+    "noise",
+    "signal",
+    "decode",
+    "data",
+    "terminal",
+    "reveal"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 108,
+   "importPath": "src/motion/library/typography/fx/GlyphWall",
+   "exports": [
+    "glyphWallSchema",
+    "GlyphWall",
+    "glyphWallDefaults",
+    "glyphWallDuration",
+    "glyphWallCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 28
+      }
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "cellEm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2.4
+     },
+     "color": {
+      "type": "string"
+     },
+     "wallColor": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "wallStrength": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1
+     },
+     "wallOpacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "clearWall": {
+      "type": "boolean"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "firstPhrase": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 120
+     },
+     "phraseGap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 240
+     },
+     "seed": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "lines",
+     "rows",
+     "cellEm",
+     "color",
+     "wallColor",
+     "accent",
+     "wallStrength",
+     "wallOpacity",
+     "clearWall",
+     "startFrame",
+     "firstPhrase",
+     "phraseGap",
+     "holdFrames",
+     "seed",
+     "ground",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "THE SIGNAL",
+     "WAS ALWAYS",
+     "IN THE NOISE."
+    ],
+    "rows": [],
+    "cellEm": 1.32,
+    "color": "#F2F4F7",
+    "wallColor": "#7C8699",
+    "accent": "#3DDC97",
+    "wallStrength": 0.42,
+    "wallOpacity": 0.12,
+    "clearWall": false,
+    "startFrame": 6,
+    "firstPhrase": 22,
+    "phraseGap": 6,
+    "holdFrames": 36,
+    "seed": "wall",
+    "ground": "#07090C",
+    "grain": 0.03
+   },
+   "preview": {
+    "image": "docs/library/previews/type-glyph-wall.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-glyph-wall-V",
+     "Lib-type-glyph-wall-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 28,
+     "kind": "type",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 44,
+     "kind": "type",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 60,
+     "kind": "type",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 72,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-ghost-complete",
+   "category": "typography",
+   "title": "Ghost complete",
+   "description": "A line types with a caret; after each typed part a grey inline suggestion appears, holds and is accepted, inking in left to right while the caret jumps to its end beside a small Tab chip, in a soft editor panel or as bare type. For AI writing tools, autocomplete and 'it finishes your sentence'.",
+   "tags": [
+    "typing",
+    "autocomplete",
+    "suggestion",
+    "AI",
+    "caret",
+    "editor",
+    "ghost text",
+    "writing",
+    "tab"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 133,
+   "importPath": "src/motion/library/typography/fx/GhostComplete",
+   "exports": [
+    "ghostCompleteSchema",
+    "GhostComplete",
+    "ghostCompleteDefaults",
+    "ghostCompleteDuration",
+    "ghostCompleteCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "segments": {
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "typed": {
+         "type": "string"
+        },
+        "ghost": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "typed",
+        "ghost"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "ghostColor": {
+      "type": "string"
+     },
+     "caretColor": {
+      "type": "string"
+     },
+     "acceptLabel": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "string",
+      "enum": [
+       "editor",
+       "none"
+      ]
+     },
+     "panelColor": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "framesPerChar": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 6
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 240
+     },
+     "size": {
+      "type": "number",
+      "minimum": 0.03,
+      "maximum": 0.15
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "segments",
+     "face",
+     "color",
+     "ghostColor",
+     "caretColor",
+     "acceptLabel",
+     "frame",
+     "panelColor",
+     "startFrame",
+     "framesPerChar",
+     "holdFrames",
+     "size",
+     "ground",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "segments": [
+     {
+      "typed": "Write a launch post that ",
+      "ghost": "sounds like us,"
+     },
+     {
+      "typed": " not ",
+      "ghost": "like a press release."
+     }
+    ],
+    "face": "grotesk",
+    "color": "#ECEDEF",
+    "ghostColor": "#5C6370",
+    "caretColor": "#7AA2FF",
+    "acceptLabel": "Tab",
+    "frame": "editor",
+    "panelColor": "#16181D",
+    "startFrame": 10,
+    "framesPerChar": 1.3,
+    "holdFrames": 36,
+    "size": 0.085,
+    "ground": "#0B0C0F",
+    "grain": 0.03
+   },
+   "preview": {
+    "image": "docs/library/previews/type-ghost-complete.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-ghost-complete-V",
+     "Lib-type-ghost-complete-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "type",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 58,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 91,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "hero"
+    },
+    {
+     "frame": 97,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-shard-assemble",
+   "category": "typography",
+   "title": "Shard assemble",
+   "description": "A headline assembles from glass shards: each glyph is cut into 4–7 seeded triangles that fly in tilting through 3D and land with a tiny overshoot, a bright line traces the seams once and the word holds whole and crisp; `exit: \"shatter\"` bursts it from an impact point and lets the pieces fall. For a reveal about clarity, precision or fragility; `material: \"solid\"` for flat ink.",
+   "tags": [
+    "shards",
+    "glass",
+    "assemble",
+    "shatter",
+    "break",
+    "3d",
+    "physical",
+    "headline",
+    "reveal",
+    "fragile",
+    "precision"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 110,
+   "importPath": "src/motion/library/typography/fx/ShardAssemble",
+   "exports": [
+    "shardAssembleSchema",
+    "shardGlyphCount",
+    "shardAssembleFrames",
+    "shardShatterFrame",
+    "ShardAssemble",
+    "shardAssembleDefaults",
+    "shardAssembleCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "verticalText": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "material": {
+      "type": "string",
+      "enum": [
+       "solid",
+       "glass"
+      ]
+     },
+     "edge": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "exit": {
+      "type": "string",
+      "enum": [
+       "shatter",
+       "none"
+      ]
+     },
+     "seed": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "verticalText",
+     "face",
+     "ink",
+     "ground",
+     "material",
+     "edge",
+     "startFrame",
+     "holdFrames",
+     "exit",
+     "seed",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Clear as glass",
+    "verticalText": "Clear\nas glass",
+    "face": "wide",
+    "ink": "#EAF1FF",
+    "ground": "#0A0D14",
+    "material": "glass",
+    "edge": "#FFFFFF",
+    "startFrame": 6,
+    "holdFrames": 40,
+    "exit": "shatter",
+    "seed": "shards",
+    "width": 0.86,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-shard-assemble.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-shard-assemble-L",
+     "Lib-type-shard-assemble-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 46,
+     "kind": "land",
+     "sfx": "glass",
+     "weight": "hero"
+    },
+    {
+     "frame": 86,
+     "kind": "hit",
+     "sfx": "glass",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-domino-topple",
+   "category": "typography",
+   "title": "Domino topple",
+   "description": "Letters stand as slabs; a push tips the first about its baseline corner, it strikes the next and the word topples like dominoes, each letter leaning on the next and the last lying flat, with a short contact shadow; after a rest the letters spring back up in reverse order, or `rebuild: \"swap\"` raises `nextText`. For momentum, a knock-on effect or one action setting off many.",
+   "tags": [
+    "domino",
+    "topple",
+    "chain reaction",
+    "physical",
+    "fall",
+    "rebuild",
+    "momentum",
+    "letters",
+    "knock-on",
+    "swap"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 149,
+   "importPath": "src/motion/library/typography/fx/DominoTopple",
+   "exports": [
+    "dominoToppleSchema",
+    "dominoScheduleFor",
+    "dominoToppleFrames",
+    "FALLBACK_FACE_METRICS",
+    "DominoTopple",
+    "dominoToppleDefaults",
+    "dominoToppleCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "shadow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "restFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "rebuild": {
+      "type": "string",
+      "enum": [
+       "reverse",
+       "swap"
+      ]
+     },
+     "nextText": {
+      "type": "string"
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "face",
+     "ink",
+     "ground",
+     "shadow",
+     "startFrame",
+     "restFrames",
+     "rebuild",
+     "nextText",
+     "holdFrames",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Momentum",
+    "face": "condensed",
+    "ink": "#16130F",
+    "ground": "#ECE6DA",
+    "shadow": 0.32,
+    "startFrame": 8,
+    "restFrames": 22,
+    "rebuild": "reverse",
+    "nextText": "",
+    "holdFrames": 30,
+    "width": 0.9,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-domino-topple.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-domino-topple-L",
+     "Lib-type-domino-topple-V"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 8,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 15,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 20,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 25,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 30,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 34,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 38,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 42,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 54,
+     "kind": "land",
+     "sfx": "impact",
+     "weight": "support"
+    },
+    {
+     "frame": 119,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-cylinder-lines",
+   "category": "typography",
+   "title": "Lines turning on a drum",
+   "description": "Three to ten lines sit on the face of a horizontal drum in CSS 3D; the drum turns line by line, each rising from below to the front and holding while the others dim and soften by angle, the front line in an accent. `mode: \"land\"` ends still on the last line; `\"loop\"` keeps turning. For a list of steps, features or claims that should read one at a time.",
+   "tags": [
+    "drum",
+    "cylinder",
+    "3d",
+    "list",
+    "rotate",
+    "turn",
+    "steps",
+    "features",
+    "one at a time",
+    "slot"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 172,
+   "importPath": "src/motion/library/typography/fx/CylinderLines",
+   "exports": [
+    "cylinderLinesSchema",
+    "cylinderTiming",
+    "CylinderLines",
+    "cylinderLinesDefaults",
+    "cylinderLinesFrames",
+    "cylinderLinesCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 3,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "enterFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "turnFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 120
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "land",
+       "loop"
+      ]
+     },
+     "loopTurns": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40
+     },
+     "endHold": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     },
+     "stepDeg": {
+      "type": "number",
+      "minimum": 16,
+      "maximum": 60
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "dimFloor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "maxBlur": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 12
+     }
+    },
+    "required": [
+     "lines",
+     "face",
+     "ink",
+     "accent",
+     "ground",
+     "grain",
+     "startFrame",
+     "enterFrames",
+     "turnFrames",
+     "holdFrames",
+     "mode",
+     "loopTurns",
+     "endHold",
+     "stepDeg",
+     "width",
+     "dimFloor",
+     "maxBlur"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Plan the shot",
+     "Write the scene",
+     "Cut to the beat",
+     "Grade the light",
+     "Ship the film"
+    ],
+    "face": "grotesk",
+    "ink": "auto",
+    "accent": "#FF6A3D",
+    "ground": "#0E0E10",
+    "grain": 0.04,
+    "startFrame": 6,
+    "enterFrames": 16,
+    "turnFrames": 12,
+    "holdFrames": 18,
+    "mode": "land",
+    "loopTurns": 5,
+    "endHold": 30,
+    "stepDeg": 26,
+    "width": 0.84,
+    "dimFloor": 0.1,
+    "maxBlur": 3
+   },
+   "preview": {
+    "image": "docs/library/previews/type-cylinder-lines.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-cylinder-lines-V",
+     "Lib-type-cylinder-lines-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 52,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 82,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 112,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 142,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 142,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-wave-lines",
+   "category": "typography",
+   "title": "Sea of text lines in swells",
+   "description": "Rows of repeated phrases fill the frame and every letter rides a travelling sine swell while a focus band drifts over them: rows near it are sharp, rows away blur and fade like depth of field. With `settle`, the swell calms to flat, the drift brakes and one hero row comes sharp, centred and accented. For an atmospheric opener or a mood line that should land out of motion.",
+   "tags": [
+    "wave",
+    "swell",
+    "sea",
+    "rows",
+    "depth of field",
+    "focus",
+    "ambient",
+    "settle",
+    "repeat",
+    "texture"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 132,
+   "importPath": "src/motion/library/typography/fx/WaveLines",
+   "exports": [
+    "waveLinesSchema",
+    "waveTiming",
+    "WaveLines",
+    "waveLinesDefaults",
+    "waveLinesFrames",
+    "waveLinesCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "separator": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "minRows": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 16
+     },
+     "heroWidth": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "heroRow": {
+      "type": "integer",
+      "minimum": -6,
+      "maximum": 6
+     },
+     "amplitude": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.2
+     },
+     "wavelength": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 20
+     },
+     "speed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "rowPhase": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 6.283185307179586
+     },
+     "drift": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "maxBlur": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 16
+     },
+     "dimFloor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "swellFrames": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 600
+     },
+     "settle": {
+      "type": "boolean"
+     },
+     "settleFrames": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 90
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     }
+    },
+    "required": [
+     "lines",
+     "separator",
+     "face",
+     "ink",
+     "accent",
+     "ground",
+     "grain",
+     "minRows",
+     "heroWidth",
+     "heroRow",
+     "amplitude",
+     "wavelength",
+     "speed",
+     "rowPhase",
+     "drift",
+     "maxBlur",
+     "dimFloor",
+     "startFrame",
+     "swellFrames",
+     "settle",
+     "settleFrames",
+     "holdFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Ride the swell",
+     "Stay in motion",
+     "Every frame moves"
+    ],
+    "separator": "  ·  ",
+    "face": "grotesk",
+    "ink": "auto",
+    "accent": "#8FD4FF",
+    "ground": "#0A0C10",
+    "grain": 0.04,
+    "minRows": 9,
+    "heroWidth": 0.9,
+    "heroRow": 0,
+    "amplitude": 0.35,
+    "wavelength": 6,
+    "speed": 0.45,
+    "rowPhase": 0.7,
+    "drift": 0.035,
+    "maxBlur": 6,
+    "dimFloor": 0.16,
+    "startFrame": 6,
+    "swellFrames": 66,
+    "settle": true,
+    "settleFrames": 30,
+    "holdFrames": 30
+   },
+   "preview": {
+    "image": "docs/library/previews/type-wave-lines.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-wave-lines-V",
+     "Lib-type-wave-lines-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 102,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-path-flow",
+   "category": "typography",
+   "title": "Text flowing along a curve",
+   "description": "A line of text set on an SVG curve (`arc`, `wave`, `spiral`, `s-curve` or a custom path) flows in from the curve's start, glyphs fading in at that edge, behind an optional thin guide line that draws ahead; `mode: \"rest\"` glides to a still, readable rest, `\"marquee\"` keeps a repeated phrase streaming. For a tagline that should feel like it travels, a route, a journey or a loop.",
+   "tags": [
+    "path",
+    "curve",
+    "arc",
+    "spiral",
+    "wave",
+    "flow",
+    "marquee",
+    "textPath",
+    "journey",
+    "tagline"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 76,
+   "importPath": "src/motion/library/typography/fx/PathFlow",
+   "exports": [
+    "pathFlowSchema",
+    "pathFlowTiming",
+    "PathFlow",
+    "pathFlowDefaults",
+    "pathFlowFrames",
+    "pathFlowCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "path": {
+      "type": "string",
+      "minLength": 1
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "rest",
+       "marquee"
+      ]
+     },
+     "separator": {
+      "type": "string"
+     },
+     "fill": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1
+     },
+     "restAt": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "drawPath": {
+      "type": "boolean"
+     },
+     "pathColour": {
+      "type": "string"
+     },
+     "fadeEm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 6
+     },
+     "area": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "flowFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 180
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     },
+     "speed": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1
+     },
+     "marqueeFrames": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 900
+     }
+    },
+    "required": [
+     "text",
+     "path",
+     "face",
+     "ink",
+     "ground",
+     "grain",
+     "mode",
+     "separator",
+     "fill",
+     "restAt",
+     "drawPath",
+     "pathColour",
+     "fadeEm",
+     "area",
+     "startFrame",
+     "flowFrames",
+     "holdFrames",
+     "speed",
+     "marqueeFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Every idea finds its line",
+    "path": "arc",
+    "face": "grotesk",
+    "ink": "auto",
+    "ground": "#F3F1EC",
+    "grain": 0.03,
+    "mode": "rest",
+    "separator": "  ·  ",
+    "fill": 0.8,
+    "restAt": 0.5,
+    "drawPath": true,
+    "pathColour": "auto",
+    "fadeEm": 1.2,
+    "area": 0.96,
+    "startFrame": 6,
+    "flowFrames": 40,
+    "holdFrames": 30,
+    "speed": 0.008,
+    "marqueeFrames": 150
+   },
+   "preview": {
+    "image": "docs/library/previews/type-path-flow.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-path-flow-V",
+     "Lib-type-path-flow-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "cut",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 46,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-orbit-rings",
+   "category": "typography",
+   "title": "Text rings around a globe",
+   "description": "A shaded globe with one to three rings of repeated text orbiting it at different tilts and speeds; each glyph is projected from a 3D circle, so the far side passes behind the globe smaller and dimmer while the near side reads in front. Rings scale in one after another, then brake to a still end. For global reach, an ecosystem, or a brand world with several claims at once.",
+   "tags": [
+    "orbit",
+    "globe",
+    "planet",
+    "rings",
+    "3d",
+    "global",
+    "world",
+    "ecosystem",
+    "rotate",
+    "depth"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 120,
+   "importPath": "src/motion/library/typography/fx/OrbitRings",
+   "exports": [
+    "orbitRingsSchema",
+    "orbitTiming",
+    "OrbitRings",
+    "orbitRingsDefaults",
+    "orbitRingsFrames",
+    "orbitRingsCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "phrases": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "separator": {
+      "type": "string"
+     },
+     "rings": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "radius": {
+         "type": "number",
+         "minimum": 0.5,
+         "maximum": 1
+        },
+        "tilt": {
+         "type": "number",
+         "minimum": -80,
+         "maximum": 80
+        },
+        "yaw": {
+         "type": "number",
+         "minimum": -180,
+         "maximum": 180
+        },
+        "roll": {
+         "type": "number",
+         "minimum": -60,
+         "maximum": 60
+        },
+        "speed": {
+         "type": "number",
+         "minimum": -1,
+         "maximum": 1
+        }
+       },
+       "required": [
+        "radius",
+        "tilt",
+        "yaw",
+        "roll",
+        "speed"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "globe": {
+      "type": "string",
+      "enum": [
+       "sphere",
+       "none"
+      ]
+     },
+     "globeColour": {
+      "type": "string"
+     },
+     "orbitLines": {
+      "type": "boolean"
+     },
+     "glyphSize": {
+      "type": "number",
+      "minimum": 0.06,
+      "maximum": 0.3
+     },
+     "depthFloor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "globeLead": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60
+     },
+     "ringFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 60
+     },
+     "stagger": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 600
+     },
+     "brakeFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120
+     }
+    },
+    "required": [
+     "phrases",
+     "separator",
+     "rings",
+     "face",
+     "ink",
+     "ground",
+     "grain",
+     "globe",
+     "globeColour",
+     "orbitLines",
+     "glyphSize",
+     "depthFloor",
+     "startFrame",
+     "globeLead",
+     "ringFrames",
+     "stagger",
+     "holdFrames",
+     "brakeFrames"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "phrases": [
+     "Around the world",
+     "Always on"
+    ],
+    "separator": "  ✦  ",
+    "rings": [
+     {
+      "radius": 1,
+      "tilt": 13,
+      "yaw": 0,
+      "roll": -10,
+      "speed": 0.06
+     },
+     {
+      "radius": 0.74,
+      "tilt": -20,
+      "yaw": 0,
+      "roll": 12,
+      "speed": -0.08
+     },
+     {
+      "radius": 0.6,
+      "tilt": 30,
+      "yaw": 0,
+      "roll": -24,
+      "speed": 0.1
+     }
+    ],
+    "face": "wide",
+    "ink": "auto",
+    "ground": "#07080D",
+    "grain": 0.04,
+    "globe": "sphere",
+    "globeColour": "#3554F0",
+    "orbitLines": true,
+    "glyphSize": 0.11,
+    "depthFloor": 0.22,
+    "startFrame": 6,
+    "globeLead": 8,
+    "ringFrames": 20,
+    "stagger": 6,
+    "holdFrames": 80,
+    "brakeFrames": 30
+   },
+   "preview": {
+    "image": "docs/library/previews/type-orbit-rings.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-orbit-rings-V",
+     "Lib-type-orbit-rings-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 40,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-text-cube",
+   "category": "typography",
+   "title": "Words on a turning cube",
+   "description": "A solid cube in CSS 3D carries one word per face (two to six); it holds each word square to the viewer, then makes a quarter turn with a slight tilt that settles back, faces darkening as they turn away, under a soft contact shadow. `axis: \"x\"` rolls up, `\"y\"` turns sideways; faces alternate two colours. For a short list of verbs, steps or values that should feel like one solid object.",
+   "tags": [
+    "cube",
+    "3d",
+    "turn",
+    "rotate",
+    "roll",
+    "words",
+    "list",
+    "steps",
+    "solid",
+    "object"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 152,
+   "importPath": "src/motion/library/typography/fx/TextCube",
+   "exports": [
+    "textCubeSchema",
+    "TextCube",
+    "textCubeDefaults",
+    "textCubeFrames",
+    "textCubeCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "minItems": 2,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "faceColor": {
+      "type": "string"
+     },
+     "altFaceColor": {
+      "type": "string"
+     },
+     "ink": {
+      "type": "string"
+     },
+     "axis": {
+      "type": "string",
+      "enum": [
+       "x",
+       "y"
+      ]
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "enterFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 120
+     },
+     "turnFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 40
+     },
+     "endHold": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     },
+     "tiltDeg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 15
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "shade": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "shadow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "words",
+     "face",
+     "faceColor",
+     "altFaceColor",
+     "ink",
+     "axis",
+     "ground",
+     "grain",
+     "startFrame",
+     "enterFrames",
+     "holdFrames",
+     "turnFrames",
+     "endHold",
+     "tiltDeg",
+     "width",
+     "shade",
+     "shadow"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     "Plan",
+     "Shoot",
+     "Cut",
+     "Ship"
+    ],
+    "face": "condensed",
+    "faceColor": "#F4F1EA",
+    "altFaceColor": "#FF6A3D",
+    "ink": "auto",
+    "axis": "x",
+    "ground": "#101012",
+    "grain": 0.04,
+    "startFrame": 6,
+    "enterFrames": 16,
+    "holdFrames": 20,
+    "turnFrames": 12,
+    "endHold": 34,
+    "tiltDeg": 4,
+    "width": 0.8,
+    "shade": 0.6,
+    "shadow": 0.45
+   },
+   "preview": {
+    "image": "docs/library/previews/type-text-cube.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-text-cube-V",
+     "Lib-type-text-cube-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 44,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 76,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 108,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "hero"
+    },
+    {
+     "frame": 118,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-ribbon-band",
+   "category": "typography",
+   "title": "Text printed on a twisting ribbon",
+   "description": "A long band runs across the frame on a gentle S or a helix (`shape`) and twists about its own length; a repeated phrase printed on it scrolls along the band, letters squashing where it turns edge-on, the back darker with its text mirrored and dim, an optional second band behind at lower contrast. It draws in from the left, runs, then brakes to a still pose with the middle square to the viewer. For a slogan, a brand line or a loopable title strip.",
+   "tags": [
+    "ribbon",
+    "band",
+    "twist",
+    "3d",
+    "marquee",
+    "scroll",
+    "slogan",
+    "banner",
+    "helix",
+    "strip"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 156,
+   "importPath": "src/motion/library/typography/fx/RibbonBand",
+   "exports": [
+    "ribbonBandSchema",
+    "RibbonBand",
+    "ribbonBandDefaults",
+    "ribbonBandFrames",
+    "ribbonBandCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "separator": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ribbonColor": {
+      "type": "string"
+     },
+     "backColor": {
+      "type": "string"
+     },
+     "ink": {
+      "type": "string"
+     },
+     "shape": {
+      "type": "string",
+      "enum": [
+       "s",
+       "helix"
+      ]
+     },
+     "twists": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 4
+     },
+     "amplitude": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.25
+     },
+     "angle": {
+      "type": "number",
+      "minimum": -40,
+      "maximum": 40
+     },
+     "bandHeight": {
+      "type": "number",
+      "minimum": 0.08,
+      "maximum": 0.4
+     },
+     "speed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "secondBand": {
+      "type": "boolean"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "runFrames": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 600
+     },
+     "brakeFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 120
+     },
+     "endHold": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     }
+    },
+    "required": [
+     "text",
+     "separator",
+     "face",
+     "ribbonColor",
+     "backColor",
+     "ink",
+     "shape",
+     "twists",
+     "amplitude",
+     "angle",
+     "bandHeight",
+     "speed",
+     "secondBand",
+     "ground",
+     "grain",
+     "startFrame",
+     "runFrames",
+     "brakeFrames",
+     "endHold"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Made to move",
+    "separator": "  ✦  ",
+    "face": "wide",
+    "ribbonColor": "#FF6A3D",
+    "backColor": "#7A2A14",
+    "ink": "auto",
+    "shape": "s",
+    "twists": 1.3,
+    "amplitude": 0.07,
+    "angle": -9,
+    "bandHeight": 0.2,
+    "speed": 2.4,
+    "secondBand": true,
+    "ground": "#0F0F12",
+    "grain": 0.04,
+    "startFrame": 6,
+    "runFrames": 84,
+    "brakeFrames": 36,
+    "endHold": 30
+   },
+   "preview": {
+    "image": "docs/library/previews/type-ribbon-band.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-ribbon-band-V",
+     "Lib-type-ribbon-band-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 24,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    },
+    {
+     "frame": 126,
+     "kind": "stop",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-silk-banner",
+   "category": "typography",
+   "title": "Headline on fabric in a breeze",
+   "description": "A headline printed on soft cloth (or type alone with `clothColor: \"none\"`) ripples in a breeze: a travelling wave with slow noise lifts each column of cloth and the letters with it, folds lighter as they rise and darker in the troughs. A gust doubles the ripple for 20 frames; with `calm` the cloth settles flat and still for the final hold. For a soft, tactile title: fashion, textiles, comfort, a calm brand line.",
+   "tags": [
+    "silk",
+    "cloth",
+    "fabric",
+    "flag",
+    "banner",
+    "wave",
+    "ripple",
+    "breeze",
+    "soft",
+    "headline"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 146,
+   "importPath": "src/motion/library/typography/fx/SilkBanner",
+   "exports": [
+    "silkBannerSchema",
+    "SilkBanner",
+    "silkBannerDefaults",
+    "silkBannerFrames",
+    "silkBannerCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "clothColor": {
+      "type": "string"
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "gustFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "calm": {
+      "type": "boolean"
+     },
+     "calmStart": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "calmFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 120
+     },
+     "endHold": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     },
+     "amplitude": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.4
+     },
+     "waves": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 4
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1
+     },
+     "seed": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "lines",
+     "face",
+     "clothColor",
+     "ink",
+     "ground",
+     "grain",
+     "startFrame",
+     "gustFrame",
+     "calm",
+     "calmStart",
+     "calmFrames",
+     "endHold",
+     "amplitude",
+     "waves",
+     "width",
+     "seed"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "Made to",
+     "move you"
+    ],
+    "face": "serif",
+    "clothColor": "#E9E2D3",
+    "ink": "auto",
+    "ground": "#1B1A1F",
+    "grain": 0.04,
+    "startFrame": 6,
+    "gustFrame": 50,
+    "calm": true,
+    "calmStart": 86,
+    "calmFrames": 30,
+    "endHold": 30,
+    "amplitude": 0.09,
+    "waves": 1.3,
+    "width": 0.9,
+    "seed": "silk"
+   },
+   "preview": {
+    "image": "docs/library/previews/type-silk-banner.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-silk-banner-V",
+     "Lib-type-silk-banner-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 55,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "hero"
+    },
+    {
+     "frame": 116,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-flip-swap",
+   "category": "typography",
+   "title": "Letters flip in 3D to the next word",
+   "description": "Each letter is a 3D card with the old letter on its front and the new on its back; the cards flip one after another, left to right, with a small bounce past the half-turn, darkening edge-on, while cards fold in or out and the line re-centres when the words differ in length. The last word lands in an accent and holds. For a word that swaps into the next, a list of names or a status that updates.",
+   "tags": [
+    "flip",
+    "3d",
+    "letters",
+    "cards",
+    "split flap",
+    "swap",
+    "rotate",
+    "word change",
+    "status",
+    "list"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 144,
+   "importPath": "src/motion/library/typography/fx/FlipSwap",
+   "exports": [
+    "flipSwapSchema",
+    "FlipSwap",
+    "flipSwapDefaults",
+    "flipSwapFrames",
+    "flipSwapCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "minItems": 2,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "color": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "tile": {
+      "type": "string"
+     },
+     "axis": {
+      "type": "string",
+      "enum": [
+       "x",
+       "y"
+      ]
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 120
+     },
+     "endHold": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "shade": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "words",
+     "face",
+     "color",
+     "accent",
+     "tile",
+     "axis",
+     "ground",
+     "grain",
+     "startFrame",
+     "holdFrames",
+     "endHold",
+     "width",
+     "shade"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     "Draft",
+     "Refine",
+     "Release"
+    ],
+    "face": "grotesk",
+    "color": "auto",
+    "accent": "#FF6A3D",
+    "tile": "none",
+    "axis": "x",
+    "ground": "#0E0E10",
+    "grain": 0.04,
+    "startFrame": 6,
+    "holdFrames": 22,
+    "endHold": 34,
+    "width": 0.86,
+    "shade": 0.55
+   },
+   "preview": {
+    "image": "docs/library/previews/type-flip-swap.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-flip-swap-V",
+     "Lib-type-flip-swap-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 8,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 10,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 12,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 14,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 46,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 48,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 50,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 52,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 54,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 56,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 92,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 94,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "hero"
+    },
+    {
+     "frame": 96,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 98,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 100,
+     "kind": "click",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 110,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-glitch-hit",
+   "category": "typography",
+   "title": "Glitch hit",
+   "description": "A clean word glitches on the beat: at each hit it tears into 3–6 horizontal bands that jump sideways on twos with red and cyan copies split apart, one band flicks to scrambled glyphs and a scan line flashes; between hits it is perfectly still and clean. For a drop, an error, a hacked or lost signal; `intensity` 1–3.",
+   "tags": [
+    "glitch",
+    "rgb split",
+    "chromatic",
+    "scan line",
+    "beat",
+    "hit",
+    "digital",
+    "error",
+    "signal",
+    "tear",
+    "headline"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 74,
+   "importPath": "src/motion/library/typography/fx/GlitchHit",
+   "exports": [
+    "glitchHitSchema",
+    "glitchHitFrames",
+    "GlitchHit",
+    "glitchHitDefaults",
+    "glitchHitCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "verticalText": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "red": {
+      "type": "string"
+     },
+     "cyan": {
+      "type": "string"
+     },
+     "scan": {
+      "type": "string"
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "hits": {
+      "minItems": 1,
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "intensity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "seed": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "verticalText",
+     "face",
+     "ink",
+     "ground",
+     "red",
+     "cyan",
+     "scan",
+     "startFrame",
+     "hits",
+     "intensity",
+     "holdFrames",
+     "seed",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "SIGNAL LOST",
+    "verticalText": "SIGNAL\nLOST",
+    "face": "wide",
+    "ink": "#F4F6FA",
+    "ground": "#08090D",
+    "red": "#FF2A4F",
+    "cyan": "#22E4FF",
+    "scan": "#FFFFFF",
+    "startFrame": 4,
+    "hits": [
+     14,
+     36
+    ],
+    "intensity": 2,
+    "holdFrames": 30,
+    "seed": "glitch",
+    "width": 0.92,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-glitch-hit.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-glitch-hit-V",
+     "Lib-type-glitch-hit-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 36,
+     "kind": "hit",
+     "sfx": "tick",
+     "weight": "support"
+    },
+    {
+     "frame": 44,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "hero"
+    }
+   ]
+  },
+  {
+   "id": "type-scatter-return",
+   "category": "typography",
+   "title": "Scatter return",
+   "description": "On an impulse the letters burst outward from a point, spinning and slowing by drag, then spring back to their places with a slight overshoot, each a frame or two apart, and the word holds whole; `mode: \"breath\"` drifts them gently apart and back instead. For an impact, a jolt of energy, a word that will not stay together.",
+   "tags": [
+    "scatter",
+    "burst",
+    "explode",
+    "spring",
+    "return",
+    "letters",
+    "impact",
+    "energy",
+    "physics",
+    "breath",
+    "headline"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 84,
+   "importPath": "src/motion/library/typography/fx/ScatterReturn",
+   "exports": [
+    "scatterReturnSchema",
+    "scatterReturnLand",
+    "scatterReturnFrames",
+    "ScatterReturn",
+    "scatterReturnDefaults",
+    "scatterReturnCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "verticalText": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "burst",
+       "breath"
+      ]
+     },
+     "point": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "seeded"
+       },
+       {
+        "type": "object",
+        "properties": {
+         "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "x",
+         "y"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "burstFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "seed": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "blur": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "verticalText",
+     "face",
+     "ink",
+     "ground",
+     "mode",
+     "point",
+     "startFrame",
+     "burstFrame",
+     "holdFrames",
+     "seed",
+     "width",
+     "blur",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "Shake it up",
+    "verticalText": "Shake\nit up",
+    "face": "grotesk",
+    "ink": "#141414",
+    "ground": "#F1EEE8",
+    "mode": "burst",
+    "point": "seeded",
+    "startFrame": 2,
+    "burstFrame": 14,
+    "holdFrames": 30,
+    "seed": "scatter",
+    "width": 0.9,
+    "blur": 0.6,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-scatter-return.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-scatter-return-V",
+     "Lib-type-scatter-return-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 14,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    },
+    {
+     "frame": 54,
+     "kind": "land",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-slice-fall",
+   "category": "typography",
+   "title": "Slice fall",
+   "description": "A thin bright line cuts across the word at an angle; the part below slips along the cut and falls away, tipping and fading, leaving the top half; after a rest it rises back and snaps in with a flash along the seam, or (`rebuild: false`) stays gone. For a price cut, a split, a clean break or a before and after.",
+   "tags": [
+    "slice",
+    "cut",
+    "split",
+    "fall",
+    "break",
+    "seam",
+    "price cut",
+    "sale",
+    "sharp",
+    "headline",
+    "rebuild"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 93,
+   "importPath": "src/motion/library/typography/fx/SliceFall",
+   "exports": [
+    "sliceFallSchema",
+    "sliceScheduleFor",
+    "sliceFallFrames",
+    "SliceFall",
+    "sliceFallDefaults",
+    "sliceFallCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "verticalText": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "lineColor": {
+      "type": "string"
+     },
+     "angle": {
+      "type": "number",
+      "minimum": -35,
+      "maximum": 35
+     },
+     "cutAt": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 0.8
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "restFrames": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "rebuild": {
+      "type": "boolean"
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "verticalText",
+     "face",
+     "ink",
+     "ground",
+     "lineColor",
+     "angle",
+     "cutAt",
+     "startFrame",
+     "restFrames",
+     "rebuild",
+     "holdFrames",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "CLEAN CUT",
+    "verticalText": "CUT",
+    "face": "condensed",
+    "ink": "#F5F1EA",
+    "ground": "#111014",
+    "lineColor": "#FFD84A",
+    "angle": -12,
+    "cutAt": 0.52,
+    "startFrame": 10,
+    "restFrames": 14,
+    "rebuild": true,
+    "holdFrames": 26,
+    "width": 0.9,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-slice-fall.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-slice-fall-V",
+     "Lib-type-slice-fall-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 10,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "support"
+    },
+    {
+     "frame": 16,
+     "kind": "hit",
+     "sfx": "impact",
+     "weight": "hero"
+    },
+    {
+     "frame": 65,
+     "kind": "land",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 67,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-elastic-stretch",
+   "category": "typography",
+   "title": "Elastic stretch",
+   "description": "A word is grabbed at one end and pulled like rubber: its letters stretch apart unevenly, widening most at the grabbed end and thinning a little, then it is released and snaps back with a damped wobble that compresses past rest once and settles still. `direction` left, right or up. For flexibility, tension and release, a playful bounce.",
+   "tags": [
+    "elastic",
+    "stretch",
+    "rubber",
+    "pull",
+    "snap",
+    "wobble",
+    "bounce",
+    "flexible",
+    "playful",
+    "tension",
+    "headline"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 69,
+   "importPath": "src/motion/library/typography/fx/ElasticStretch",
+   "exports": [
+    "elasticStretchSchema",
+    "elasticScheduleFor",
+    "elasticStretchLand",
+    "elasticStretchFrames",
+    "ElasticStretch",
+    "elasticStretchDefaults",
+    "elasticStretchCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "verticalText": {
+      "type": "string"
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "grotesk",
+       "wide",
+       "condensed",
+       "serif"
+      ]
+     },
+     "ink": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "string"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "left",
+       "right",
+       "up"
+      ]
+     },
+     "verticalDirection": {
+      "type": "string",
+      "enum": [
+       "same",
+       "left",
+       "right",
+       "up"
+      ]
+     },
+     "stretch": {
+      "type": "number",
+      "minimum": 1.1,
+      "maximum": 1.6
+     },
+     "startFrame": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "pullFrames": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "text",
+     "verticalText",
+     "face",
+     "ink",
+     "ground",
+     "direction",
+     "verticalDirection",
+     "stretch",
+     "startFrame",
+     "pullFrames",
+     "holdFrames",
+     "width",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "text": "SNAP BACK",
+    "verticalText": "SNAP\nBACK",
+    "face": "condensed",
+    "ink": "#101010",
+    "ground": "#FFD23F",
+    "direction": "right",
+    "verticalDirection": "up",
+    "stretch": 1.6,
+    "startFrame": 8,
+    "pullFrames": 14,
+    "holdFrames": 26,
+    "width": 0.9,
+    "grain": 0.04
+   },
+   "preview": {
+    "image": "docs/library/previews/type-elastic-stretch.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-elastic-stretch-V",
+     "Lib-type-elastic-stretch-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 8,
+     "kind": "peak",
+     "sfx": "riser",
+     "weight": "support"
+    },
+    {
+     "frame": 22,
+     "kind": "peak",
+     "sfx": "whoosh",
+     "weight": "hero"
+    },
+    {
+     "frame": 43,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "type-glyph-ripple",
+   "category": "typography",
+   "title": "Glyph ripple",
+   "description": "Text set in a monospaced grid ripples like water: from seeded points at given frames rings spread across the grid, and as a crest passes each cell its glyph steps through a density ramp and back to its letter, brightening and lifting, over a faint field of dots; the first drop writes the text in and the words stay readable between rings. For a signal spreading, an idea that travels, data in motion.",
+   "tags": [
+    "ripple",
+    "ascii",
+    "glyph",
+    "grid",
+    "monospace",
+    "wave",
+    "rings",
+    "data",
+    "signal",
+    "spread",
+    "tech",
+    "water"
+   ],
+   "formats": [
+    "vertical",
+    "landscape"
+   ],
+   "durationInFrames": 89,
+   "importPath": "src/motion/library/typography/fx/GlyphRipple",
+   "exports": [
+    "glyphRippleSchema",
+    "glyphRippleCalm",
+    "glyphRippleFrames",
+    "GlyphRipple",
+    "glyphRippleDefaults",
+    "glyphRippleCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "lines": {
+      "minItems": 1,
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 24
+      }
+     },
+     "verticalLines": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 24
+      }
+     },
+     "ink": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "fieldColor": {
+      "type": "string"
+     },
+     "field": {
+      "type": "boolean"
+     },
+     "drops": {
+      "minItems": 1,
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 9007199254740991
+      }
+     },
+     "rings": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4
+     },
+     "cellEm": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 2
+     },
+     "holdFrames": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 9007199254740991
+     },
+     "seed": {
+      "type": "string"
+     },
+     "width": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1
+     },
+     "ground": {
+      "type": "string"
+     },
+     "grain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.2
+     }
+    },
+    "required": [
+     "lines",
+     "verticalLines",
+     "ink",
+     "accent",
+     "fieldColor",
+     "field",
+     "drops",
+     "rings",
+     "cellEm",
+     "holdFrames",
+     "seed",
+     "width",
+     "ground",
+     "grain"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "lines": [
+     "SMALL SIGNALS",
+     "TRAVEL FAR"
+    ],
+    "verticalLines": [
+     "SMALL",
+     "SIGNALS",
+     "TRAVEL",
+     "FAR"
+    ],
+    "ink": "#F2F5F8",
+    "accent": "#5CE1E6",
+    "fieldColor": "#3A4656",
+    "field": true,
+    "drops": [
+     6,
+     34
+    ],
+    "rings": 3,
+    "cellEm": 1.2,
+    "holdFrames": 26,
+    "seed": "ripple",
+    "width": 0.92,
+    "ground": "#070A0F",
+    "grain": 0.03
+   },
+   "preview": {
+    "image": "docs/library/previews/type-glyph-ripple.jpg",
+    "entry": "src/motion/library/typography/preview.tsx",
+    "compositions": [
+     "Lib-type-glyph-ripple-V",
+     "Lib-type-glyph-ripple-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 6,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 34,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "hero"
+    },
+    {
+     "frame": 63,
+     "kind": "reveal",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
   },
   {
    "id": "behind-huge-strike",
@@ -75357,6 +79721,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -76285,6 +80652,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -77219,6 +81589,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -78164,6 +82537,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -79120,6 +83496,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -80046,6 +84425,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -80981,6 +85363,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -81925,6 +86310,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -82872,6 +87260,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -83811,6 +88202,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -84764,6 +89158,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -85723,6 +90120,9 @@
        "bounce",
        "slam",
        "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
        "none"
       ]
      },
@@ -86105,6 +90505,2821 @@
      "Lib-caption-typewriter-V",
      "Lib-caption-typewriter-S",
      "Lib-caption-typewriter-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 24,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 62,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 101,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "caption-haze-soft",
+   "category": "captions",
+   "title": "Haze soft",
+   "description": "Sentence-case grotesk (Inter Tight ExtraBold) in white on a soft shadow; each word condenses out of a short cool haze as it is spoken (7 frames: blur to sharp, a 0.25 em rise, a pale tint settling to white). 4 words a page. Calm explainers, wellness, product stories. Pages from TranscriptSchema words (`wordsFromTranscript`) or a words.json (`wordsFromAlignment`), never across a speaker change or sentence end, inside the platform safe zone; no blurred scrim, legibility comes from the preset's outline, shadow or box.",
+   "tags": [
+    "captions",
+    "subtitles",
+    "sentence-case",
+    "haze",
+    "blur-in",
+    "condense",
+    "soft",
+    "calm",
+    "per-word",
+    "premium"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/captions/Captions",
+   "usage": "<StyledCaptions {...CAPTION_PRESETS[\"haze-soft\"]} words={wordsFromTranscript(transcript)} startOffsetSec={clipStartSec} /> (or the timeline: {\"type\":\"caption-style\",\"style\":{\"profile\":\"haze-soft\"}})",
+   "exports": [
+    "StyledCaptions",
+    "StyledCaptionsPreview",
+    "captionCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)",
+    "remotion: @remotion/captions createTikTokStyleCaptions (MIT, used as a dependency)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "end": {
+         "type": "number",
+         "minimum": 0
+        },
+        "emphasis": {
+         "type": "boolean"
+        },
+        "kind": {
+         "type": "string",
+         "enum": [
+          "word",
+          "filler",
+          "event"
+         ]
+        },
+        "emoji": {
+         "type": "string"
+        },
+        "speaker": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "start",
+        "end"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
+     "startOffsetSec": {
+      "type": "number",
+      "minimum": 0
+     },
+     "maxWords": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+     },
+     "minPageSec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "middle",
+       "upper"
+      ]
+     },
+     "placement": {
+      "type": "string",
+      "enum": [
+       "safe-zone",
+       "inline"
+      ]
+     },
+     "uiZone": {
+      "type": "string",
+      "enum": [
+       "organic",
+       "ad",
+       "ad-tiktok",
+       "ad-reels",
+       "ad-shorts"
+      ]
+     },
+     "textScale": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.6
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2
+     },
+     "textColor": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "word": {
+         "type": "string",
+         "minLength": 1
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "word"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "motion": {
+      "type": "string",
+      "const": "speech-ribbon"
+     },
+     "performance": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "stress": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "energy": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "syllables": {
+         "minItems": 1,
+         "maxItems": 32,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "end": {
+            "type": "number",
+            "minimum": 0
+           },
+           "through": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 256
+           }
+          },
+          "required": [
+           "end",
+           "through"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "start"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "avoid": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "left": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "top": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "right": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "bottom": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "left",
+        "top",
+        "right",
+        "bottom"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "heavy",
+       "heavy-italic",
+       "condensed-italic",
+       "extra-condensed",
+       "rounded",
+       "grotesk",
+       "clean",
+       "serif-italic",
+       "mono"
+      ]
+     },
+     "uppercase": {
+      "type": "boolean"
+     },
+     "accent2": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+     },
+     "backing": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "outline"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "width": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.25
+         },
+         "depth": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "width",
+         "depth"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "shadow"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "x": {
+          "default": 0.04,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "y": {
+          "default": 0.06,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "blur": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "opacity": {
+          "default": 1,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "x",
+         "y",
+         "blur",
+         "opacity"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "box"
+         },
+         "fill": {
+          "default": "#FFFFFF",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "scope": {
+          "default": "line",
+          "type": "string",
+          "enum": [
+           "word",
+           "line",
+           "page"
+          ]
+         },
+         "padX": {
+          "default": 0.28,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+         },
+         "padY": {
+          "default": 0.08,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "radius": {
+          "default": 0.2,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+         }
+        },
+        "required": [
+         "kind",
+         "fill",
+         "scope",
+         "padX",
+         "padY",
+         "radius"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "active": {
+      "type": "object",
+      "properties": {
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5
+       },
+       "box": {
+        "type": "boolean"
+       },
+       "boxText": {
+        "type": "string",
+        "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+       },
+       "boxMotion": {
+        "type": "string",
+        "enum": [
+         "slide",
+         "elastic"
+        ]
+       },
+       "upcomingOpacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "fill": {
+        "type": "string",
+        "enum": [
+         "brighten",
+         "switch"
+        ]
+       }
+      },
+      "required": [
+       "recolour",
+       "scale",
+       "box",
+       "boxText",
+       "upcomingOpacity"
+      ],
+      "additionalProperties": false
+     },
+     "emphasis": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "marked",
+         "off"
+        ]
+       },
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 2.4
+       },
+       "serif": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "source",
+       "recolour",
+       "scale",
+       "serif"
+      ],
+      "additionalProperties": false
+     },
+     "entry": {
+      "type": "string",
+      "enum": [
+       "pop",
+       "rise",
+       "fade",
+       "blur",
+       "bounce",
+       "slam",
+       "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
+       "none"
+      ]
+     },
+     "reveal": {
+      "type": "string",
+      "enum": [
+       "page",
+       "word"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "lines",
+       "stack",
+       "mixed"
+      ]
+     },
+     "maxLines": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+     },
+     "size": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.24
+     },
+     "fallbacks": {
+      "default": [],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "backing": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "outline"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "width": {
+             "default": 0.1,
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 0.25
+            },
+            "depth": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.2
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "width",
+            "depth"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "shadow"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "x": {
+             "default": 0.04,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "y": {
+             "default": 0.06,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "blur": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "opacity": {
+             "default": 1,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "x",
+            "y",
+            "blur",
+            "opacity"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "box"
+            },
+            "fill": {
+             "default": "#FFFFFF",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "scope": {
+             "default": "line",
+             "type": "string",
+             "enum": [
+              "word",
+              "line",
+              "page"
+             ]
+            },
+            "padX": {
+             "default": 0.28,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.8
+            },
+            "padY": {
+             "default": 0.08,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "radius": {
+             "default": 0.2,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.6
+            }
+           },
+           "required": [
+            "kind",
+            "fill",
+            "scope",
+            "padX",
+            "padY",
+            "radius"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "textColor": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent2": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "legibility": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "level": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 3
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "level"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "positions": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "position": {
+         "type": "string",
+         "enum": [
+          "lower",
+          "middle",
+          "upper"
+         ]
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "position"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "words",
+     "startOffsetSec",
+     "maxWords",
+     "minPageSec",
+     "position",
+     "placement",
+     "textScale",
+     "language",
+     "textColor",
+     "accent",
+     "keywords",
+     "face",
+     "uppercase",
+     "accent2",
+     "backing",
+     "active",
+     "emphasis",
+     "entry",
+     "reveal",
+     "layout",
+     "maxLines",
+     "size",
+     "fallbacks",
+     "legibility",
+     "positions"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     {
+      "text": "Most",
+      "start": 0.2,
+      "end": 0.42
+     },
+     {
+      "text": "people",
+      "start": 0.46,
+      "end": 0.76
+     },
+     {
+      "text": "quit",
+      "start": 0.8,
+      "end": 1.22,
+      "emphasis": true
+     },
+     {
+      "text": "right",
+      "start": 1.28,
+      "end": 1.52
+     },
+     {
+      "text": "before",
+      "start": 1.56,
+      "end": 1.86
+     },
+     {
+      "text": "it",
+      "start": 1.9,
+      "end": 2.02
+     },
+     {
+      "text": "works.",
+      "start": 2.06,
+      "end": 2.56,
+      "emphasis": true
+     },
+     {
+      "text": "Here's",
+      "start": 2.91,
+      "end": 3.17
+     },
+     {
+      "text": "the",
+      "start": 3.21,
+      "end": 3.33
+     },
+     {
+      "text": "fix.",
+      "start": 3.37,
+      "end": 3.92,
+      "emphasis": true
+     }
+    ],
+    "startOffsetSec": 0,
+    "maxWords": 4,
+    "minPageSec": 0.8,
+    "position": "lower",
+    "placement": "safe-zone",
+    "textScale": 1,
+    "language": "en",
+    "textColor": "#FFFFFF",
+    "accent": "#B8C4FF",
+    "keywords": [],
+    "face": "grotesk",
+    "uppercase": false,
+    "accent2": "#FFFFFF",
+    "backing": {
+     "kind": "shadow",
+     "colour": "#000000",
+     "x": 0,
+     "y": 0.04,
+     "blur": 0.14,
+     "opacity": 0.8
+    },
+    "active": {
+     "recolour": false,
+     "scale": 1,
+     "box": false,
+     "boxText": "#FFFFFF",
+     "upcomingOpacity": 1
+    },
+    "emphasis": {
+     "source": "off",
+     "recolour": false,
+     "scale": 1,
+     "serif": false
+    },
+    "entry": "condense",
+    "reveal": "word",
+    "layout": "lines",
+    "maxLines": 2,
+    "size": 0.088,
+    "fallbacks": [
+     {
+      "backing": {
+       "kind": "outline",
+       "colour": "#000000",
+       "width": 0.06,
+       "depth": 0
+      }
+     }
+    ],
+    "legibility": [],
+    "positions": []
+   },
+   "preview": {
+    "image": "docs/library/previews/caption-haze-soft.jpg",
+    "entry": "src/motion/library/captions/preview.tsx",
+    "compositions": [
+     "Lib-caption-haze-soft-V",
+     "Lib-caption-haze-soft-S",
+     "Lib-caption-haze-soft-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 24,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 62,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 101,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "caption-neon-sign",
+   "category": "captions",
+   "title": "Neon sign",
+   "description": "Condensed white caps with a black outline that strike on like neon tubes as they are spoken (6 frames with one seeded dropout); only the spoken word glows hot pink #FF3EA5. 3 words a page. Night-life, music, gaming and bold hooks. Pages from TranscriptSchema words (`wordsFromTranscript`) or a words.json (`wordsFromAlignment`), never across a speaker change or sentence end, inside the platform safe zone; no blurred scrim, legibility comes from the preset's outline, shadow or box.",
+   "tags": [
+    "captions",
+    "subtitles",
+    "uppercase",
+    "condensed",
+    "neon",
+    "glow",
+    "flicker",
+    "pink",
+    "active-word",
+    "night"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/captions/Captions",
+   "usage": "<StyledCaptions {...CAPTION_PRESETS[\"neon-sign\"]} words={wordsFromTranscript(transcript)} startOffsetSec={clipStartSec} /> (or the timeline: {\"type\":\"caption-style\",\"style\":{\"profile\":\"neon-sign\"}})",
+   "exports": [
+    "StyledCaptions",
+    "StyledCaptionsPreview",
+    "captionCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)",
+    "remotion: @remotion/captions createTikTokStyleCaptions (MIT, used as a dependency)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "end": {
+         "type": "number",
+         "minimum": 0
+        },
+        "emphasis": {
+         "type": "boolean"
+        },
+        "kind": {
+         "type": "string",
+         "enum": [
+          "word",
+          "filler",
+          "event"
+         ]
+        },
+        "emoji": {
+         "type": "string"
+        },
+        "speaker": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "start",
+        "end"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
+     "startOffsetSec": {
+      "type": "number",
+      "minimum": 0
+     },
+     "maxWords": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+     },
+     "minPageSec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "middle",
+       "upper"
+      ]
+     },
+     "placement": {
+      "type": "string",
+      "enum": [
+       "safe-zone",
+       "inline"
+      ]
+     },
+     "uiZone": {
+      "type": "string",
+      "enum": [
+       "organic",
+       "ad",
+       "ad-tiktok",
+       "ad-reels",
+       "ad-shorts"
+      ]
+     },
+     "textScale": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.6
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2
+     },
+     "textColor": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "word": {
+         "type": "string",
+         "minLength": 1
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "word"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "motion": {
+      "type": "string",
+      "const": "speech-ribbon"
+     },
+     "performance": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "stress": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "energy": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "syllables": {
+         "minItems": 1,
+         "maxItems": 32,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "end": {
+            "type": "number",
+            "minimum": 0
+           },
+           "through": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 256
+           }
+          },
+          "required": [
+           "end",
+           "through"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "start"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "avoid": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "left": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "top": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "right": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "bottom": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "left",
+        "top",
+        "right",
+        "bottom"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "heavy",
+       "heavy-italic",
+       "condensed-italic",
+       "extra-condensed",
+       "rounded",
+       "grotesk",
+       "clean",
+       "serif-italic",
+       "mono"
+      ]
+     },
+     "uppercase": {
+      "type": "boolean"
+     },
+     "accent2": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+     },
+     "backing": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "outline"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "width": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.25
+         },
+         "depth": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "width",
+         "depth"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "shadow"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "x": {
+          "default": 0.04,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "y": {
+          "default": 0.06,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "blur": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "opacity": {
+          "default": 1,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "x",
+         "y",
+         "blur",
+         "opacity"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "box"
+         },
+         "fill": {
+          "default": "#FFFFFF",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "scope": {
+          "default": "line",
+          "type": "string",
+          "enum": [
+           "word",
+           "line",
+           "page"
+          ]
+         },
+         "padX": {
+          "default": 0.28,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+         },
+         "padY": {
+          "default": 0.08,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "radius": {
+          "default": 0.2,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+         }
+        },
+        "required": [
+         "kind",
+         "fill",
+         "scope",
+         "padX",
+         "padY",
+         "radius"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "active": {
+      "type": "object",
+      "properties": {
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5
+       },
+       "box": {
+        "type": "boolean"
+       },
+       "boxText": {
+        "type": "string",
+        "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+       },
+       "boxMotion": {
+        "type": "string",
+        "enum": [
+         "slide",
+         "elastic"
+        ]
+       },
+       "upcomingOpacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "fill": {
+        "type": "string",
+        "enum": [
+         "brighten",
+         "switch"
+        ]
+       }
+      },
+      "required": [
+       "recolour",
+       "scale",
+       "box",
+       "boxText",
+       "upcomingOpacity"
+      ],
+      "additionalProperties": false
+     },
+     "emphasis": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "marked",
+         "off"
+        ]
+       },
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 2.4
+       },
+       "serif": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "source",
+       "recolour",
+       "scale",
+       "serif"
+      ],
+      "additionalProperties": false
+     },
+     "entry": {
+      "type": "string",
+      "enum": [
+       "pop",
+       "rise",
+       "fade",
+       "blur",
+       "bounce",
+       "slam",
+       "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
+       "none"
+      ]
+     },
+     "reveal": {
+      "type": "string",
+      "enum": [
+       "page",
+       "word"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "lines",
+       "stack",
+       "mixed"
+      ]
+     },
+     "maxLines": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+     },
+     "size": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.24
+     },
+     "fallbacks": {
+      "default": [],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "backing": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "outline"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "width": {
+             "default": 0.1,
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 0.25
+            },
+            "depth": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.2
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "width",
+            "depth"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "shadow"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "x": {
+             "default": 0.04,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "y": {
+             "default": 0.06,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "blur": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "opacity": {
+             "default": 1,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "x",
+            "y",
+            "blur",
+            "opacity"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "box"
+            },
+            "fill": {
+             "default": "#FFFFFF",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "scope": {
+             "default": "line",
+             "type": "string",
+             "enum": [
+              "word",
+              "line",
+              "page"
+             ]
+            },
+            "padX": {
+             "default": 0.28,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.8
+            },
+            "padY": {
+             "default": 0.08,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "radius": {
+             "default": 0.2,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.6
+            }
+           },
+           "required": [
+            "kind",
+            "fill",
+            "scope",
+            "padX",
+            "padY",
+            "radius"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "textColor": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent2": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "legibility": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "level": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 3
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "level"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "positions": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "position": {
+         "type": "string",
+         "enum": [
+          "lower",
+          "middle",
+          "upper"
+         ]
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "position"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "words",
+     "startOffsetSec",
+     "maxWords",
+     "minPageSec",
+     "position",
+     "placement",
+     "textScale",
+     "language",
+     "textColor",
+     "accent",
+     "keywords",
+     "face",
+     "uppercase",
+     "accent2",
+     "backing",
+     "active",
+     "emphasis",
+     "entry",
+     "reveal",
+     "layout",
+     "maxLines",
+     "size",
+     "fallbacks",
+     "legibility",
+     "positions"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     {
+      "text": "Монтаж",
+      "start": 0.2,
+      "end": 0.62
+     },
+     {
+      "text": "занимает",
+      "start": 0.66,
+      "end": 1.1
+     },
+     {
+      "text": "пять",
+      "start": 1.14,
+      "end": 1.44
+     },
+     {
+      "text": "минут,",
+      "start": 1.48,
+      "end": 1.88,
+      "emphasis": true
+     },
+     {
+      "text": "а",
+      "start": 2.08,
+      "end": 2.18
+     },
+     {
+      "text": "не",
+      "start": 2.22,
+      "end": 2.36
+     },
+     {
+      "text": "пять",
+      "start": 2.4,
+      "end": 2.7
+     },
+     {
+      "text": "часов.",
+      "start": 2.74,
+      "end": 3.29,
+      "emphasis": true
+     },
+     {
+      "text": "Вот",
+      "start": 3.59,
+      "end": 3.83
+     },
+     {
+      "text": "как.",
+      "start": 3.87,
+      "end": 4.32
+     }
+    ],
+    "startOffsetSec": 0,
+    "maxWords": 3,
+    "minPageSec": 0.8,
+    "position": "lower",
+    "placement": "safe-zone",
+    "textScale": 1,
+    "language": "ru",
+    "textColor": "#FFFFFF",
+    "accent": "#FF3EA5",
+    "keywords": [],
+    "face": "extra-condensed",
+    "uppercase": true,
+    "accent2": "#FFFFFF",
+    "backing": {
+     "kind": "outline",
+     "colour": "#000000",
+     "width": 0.06,
+     "depth": 0
+    },
+    "active": {
+     "recolour": false,
+     "scale": 1,
+     "box": false,
+     "boxText": "#FFFFFF",
+     "upcomingOpacity": 1
+    },
+    "emphasis": {
+     "source": "off",
+     "recolour": false,
+     "scale": 1,
+     "serif": false
+    },
+    "entry": "ignite",
+    "reveal": "word",
+    "layout": "lines",
+    "maxLines": 2,
+    "size": 0.13,
+    "fallbacks": [],
+    "legibility": [],
+    "positions": []
+   },
+   "preview": {
+    "image": "docs/library/previews/caption-neon-sign.jpg",
+    "entry": "src/motion/library/captions/preview.tsx",
+    "compositions": [
+     "Lib-caption-neon-sign-V",
+     "Lib-caption-neon-sign-S",
+     "Lib-caption-neon-sign-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 44,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    },
+    {
+     "frame": 82,
+     "kind": "hit",
+     "sfx": "pop",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "caption-ghost-ink",
+   "category": "captions",
+   "title": "Ghost ink",
+   "description": "The whole page appears at once in a dim ghost tone (35%); each word ink-fills to full white from left to right in 4 frames as it is spoken, a feathered horizontal wipe with no reflow. 6 words a page. Read-along tutorials, interviews, quotes and lyrics. Pages from TranscriptSchema words (`wordsFromTranscript`) or a words.json (`wordsFromAlignment`), never across a speaker change or sentence end, inside the platform safe zone; no blurred scrim, legibility comes from the preset's outline, shadow or box.",
+   "tags": [
+    "captions",
+    "subtitles",
+    "sentence-case",
+    "read-along",
+    "karaoke",
+    "ink",
+    "wipe",
+    "fill",
+    "ghost",
+    "calm"
+   ],
+   "formats": [
+    "vertical",
+    "square",
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/captions/Captions",
+   "usage": "<StyledCaptions {...CAPTION_PRESETS[\"ghost-ink\"]} words={wordsFromTranscript(transcript)} startOffsetSec={clipStartSec} /> (or the timeline: {\"type\":\"caption-style\",\"style\":{\"profile\":\"ghost-ink\"}})",
+   "exports": [
+    "StyledCaptions",
+    "StyledCaptionsPreview",
+    "captionCues"
+   ],
+   "inspiredBy": [
+    "Agent Bros. type effects plan 2026-12 (behaviour spec, clean-room)",
+    "remotion: @remotion/captions createTikTokStyleCaptions (MIT, used as a dependency)"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "words": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "minLength": 1
+        },
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "end": {
+         "type": "number",
+         "minimum": 0
+        },
+        "emphasis": {
+         "type": "boolean"
+        },
+        "kind": {
+         "type": "string",
+         "enum": [
+          "word",
+          "filler",
+          "event"
+         ]
+        },
+        "emoji": {
+         "type": "string"
+        },
+        "speaker": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "text",
+        "start",
+        "end"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "phrasing": {
+      "type": "object",
+      "properties": {
+       "breakAt": {
+        "maxItems": 1000,
+        "type": "array",
+        "items": {
+         "type": "number",
+         "minimum": 0
+        }
+       },
+       "pauseMs": {
+        "default": 420,
+        "type": "integer",
+        "minimum": 120,
+        "maximum": 2000
+       },
+       "tailSec": {
+        "default": 0.25,
+        "type": "number",
+        "minimum": 0.04,
+        "maximum": 0.66
+       }
+      },
+      "required": [
+       "pauseMs",
+       "tailSec"
+      ],
+      "additionalProperties": false
+     },
+     "startOffsetSec": {
+      "type": "number",
+      "minimum": 0
+     },
+     "maxWords": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+     },
+     "minPageSec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 3
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "lower",
+       "middle",
+       "upper"
+      ]
+     },
+     "placement": {
+      "type": "string",
+      "enum": [
+       "safe-zone",
+       "inline"
+      ]
+     },
+     "uiZone": {
+      "type": "string",
+      "enum": [
+       "organic",
+       "ad",
+       "ad-tiktok",
+       "ad-reels",
+       "ad-shorts"
+      ]
+     },
+     "textScale": {
+      "type": "number",
+      "minimum": 0.6,
+      "maximum": 1.6
+     },
+     "language": {
+      "type": "string",
+      "minLength": 2
+     },
+     "textColor": {
+      "type": "string"
+     },
+     "accent": {
+      "type": "string"
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "word": {
+         "type": "string",
+         "minLength": 1
+        },
+        "emoji": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "word"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "motion": {
+      "type": "string",
+      "const": "speech-ribbon"
+     },
+     "performance": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "start": {
+         "type": "number",
+         "minimum": 0
+        },
+        "stress": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "energy": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "syllables": {
+         "minItems": 1,
+         "maxItems": 32,
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "end": {
+            "type": "number",
+            "minimum": 0
+           },
+           "through": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 256
+           }
+          },
+          "required": [
+           "end",
+           "through"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "start"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "avoid": {
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "left": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "top": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "right": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        },
+        "bottom": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "left",
+        "top",
+        "right",
+        "bottom"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "face": {
+      "type": "string",
+      "enum": [
+       "heavy",
+       "heavy-italic",
+       "condensed-italic",
+       "extra-condensed",
+       "rounded",
+       "grotesk",
+       "clean",
+       "serif-italic",
+       "mono"
+      ]
+     },
+     "uppercase": {
+      "type": "boolean"
+     },
+     "accent2": {
+      "type": "string",
+      "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+     },
+     "backing": {
+      "oneOf": [
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "outline"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "width": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 0.25
+         },
+         "depth": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "width",
+         "depth"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "shadow"
+         },
+         "colour": {
+          "default": "#000000",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "x": {
+          "default": 0.04,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "y": {
+          "default": 0.06,
+          "type": "number",
+          "minimum": -0.2,
+          "maximum": 0.2
+         },
+         "blur": {
+          "default": 0,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "opacity": {
+          "default": 1,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         }
+        },
+        "required": [
+         "kind",
+         "colour",
+         "x",
+         "y",
+         "blur",
+         "opacity"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "object",
+        "properties": {
+         "kind": {
+          "type": "string",
+          "const": "box"
+         },
+         "fill": {
+          "default": "#FFFFFF",
+          "type": "string",
+          "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+         },
+         "scope": {
+          "default": "line",
+          "type": "string",
+          "enum": [
+           "word",
+           "line",
+           "page"
+          ]
+         },
+         "padX": {
+          "default": 0.28,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+         },
+         "padY": {
+          "default": 0.08,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.5
+         },
+         "radius": {
+          "default": 0.2,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+         }
+        },
+        "required": [
+         "kind",
+         "fill",
+         "scope",
+         "padX",
+         "padY",
+         "radius"
+        ],
+        "additionalProperties": false
+       }
+      ]
+     },
+     "active": {
+      "type": "object",
+      "properties": {
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 1.5
+       },
+       "box": {
+        "type": "boolean"
+       },
+       "boxText": {
+        "type": "string",
+        "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+       },
+       "boxMotion": {
+        "type": "string",
+        "enum": [
+         "slide",
+         "elastic"
+        ]
+       },
+       "upcomingOpacity": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       },
+       "fill": {
+        "type": "string",
+        "enum": [
+         "brighten",
+         "switch"
+        ]
+       }
+      },
+      "required": [
+       "recolour",
+       "scale",
+       "box",
+       "boxText",
+       "upcomingOpacity"
+      ],
+      "additionalProperties": false
+     },
+     "emphasis": {
+      "type": "object",
+      "properties": {
+       "source": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "marked",
+         "off"
+        ]
+       },
+       "recolour": {
+        "type": "boolean"
+       },
+       "scale": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 2.4
+       },
+       "serif": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "source",
+       "recolour",
+       "scale",
+       "serif"
+      ],
+      "additionalProperties": false
+     },
+     "entry": {
+      "type": "string",
+      "enum": [
+       "pop",
+       "rise",
+       "fade",
+       "blur",
+       "bounce",
+       "slam",
+       "typewriter",
+       "condense",
+       "ignite",
+       "ghost",
+       "none"
+      ]
+     },
+     "reveal": {
+      "type": "string",
+      "enum": [
+       "page",
+       "word"
+      ]
+     },
+     "layout": {
+      "type": "string",
+      "enum": [
+       "lines",
+       "stack",
+       "mixed"
+      ]
+     },
+     "maxLines": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+     },
+     "size": {
+      "type": "number",
+      "minimum": 0.04,
+      "maximum": 0.24
+     },
+     "fallbacks": {
+      "default": [],
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "backing": {
+         "oneOf": [
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "outline"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "width": {
+             "default": 0.1,
+             "type": "number",
+             "minimum": 0.02,
+             "maximum": 0.25
+            },
+            "depth": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.2
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "width",
+            "depth"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "shadow"
+            },
+            "colour": {
+             "default": "#000000",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "x": {
+             "default": 0.04,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "y": {
+             "default": 0.06,
+             "type": "number",
+             "minimum": -0.2,
+             "maximum": 0.2
+            },
+            "blur": {
+             "default": 0,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "opacity": {
+             "default": 1,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 1
+            }
+           },
+           "required": [
+            "kind",
+            "colour",
+            "x",
+            "y",
+            "blur",
+            "opacity"
+           ],
+           "additionalProperties": false
+          },
+          {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "const": "box"
+            },
+            "fill": {
+             "default": "#FFFFFF",
+             "type": "string",
+             "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+            },
+            "scope": {
+             "default": "line",
+             "type": "string",
+             "enum": [
+              "word",
+              "line",
+              "page"
+             ]
+            },
+            "padX": {
+             "default": 0.28,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.8
+            },
+            "padY": {
+             "default": 0.08,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.5
+            },
+            "radius": {
+             "default": 0.2,
+             "type": "number",
+             "minimum": 0,
+             "maximum": 0.6
+            }
+           },
+           "required": [
+            "kind",
+            "fill",
+            "scope",
+            "padX",
+            "padY",
+            "radius"
+           ],
+           "additionalProperties": false
+          }
+         ]
+        },
+        "textColor": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        },
+        "accent2": {
+         "type": "string",
+         "pattern": "^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "legibility": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "level": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 3
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "level"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "positions": {
+      "default": [],
+      "maxItems": 20000,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "from": {
+         "type": "number",
+         "minimum": 0
+        },
+        "to": {
+         "type": "number",
+         "minimum": 0
+        },
+        "position": {
+         "type": "string",
+         "enum": [
+          "lower",
+          "middle",
+          "upper"
+         ]
+        }
+       },
+       "required": [
+        "from",
+        "to",
+        "position"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "words",
+     "startOffsetSec",
+     "maxWords",
+     "minPageSec",
+     "position",
+     "placement",
+     "textScale",
+     "language",
+     "textColor",
+     "accent",
+     "keywords",
+     "face",
+     "uppercase",
+     "accent2",
+     "backing",
+     "active",
+     "emphasis",
+     "entry",
+     "reveal",
+     "layout",
+     "maxLines",
+     "size",
+     "fallbacks",
+     "legibility",
+     "positions"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "words": [
+     {
+      "text": "Most",
+      "start": 0.2,
+      "end": 0.42
+     },
+     {
+      "text": "people",
+      "start": 0.46,
+      "end": 0.76
+     },
+     {
+      "text": "quit",
+      "start": 0.8,
+      "end": 1.22,
+      "emphasis": true
+     },
+     {
+      "text": "right",
+      "start": 1.28,
+      "end": 1.52
+     },
+     {
+      "text": "before",
+      "start": 1.56,
+      "end": 1.86
+     },
+     {
+      "text": "it",
+      "start": 1.9,
+      "end": 2.02
+     },
+     {
+      "text": "works.",
+      "start": 2.06,
+      "end": 2.56,
+      "emphasis": true
+     },
+     {
+      "text": "Here's",
+      "start": 2.91,
+      "end": 3.17
+     },
+     {
+      "text": "the",
+      "start": 3.21,
+      "end": 3.33
+     },
+     {
+      "text": "fix.",
+      "start": 3.37,
+      "end": 3.92,
+      "emphasis": true
+     }
+    ],
+    "startOffsetSec": 0,
+    "maxWords": 6,
+    "minPageSec": 0.8,
+    "position": "lower",
+    "placement": "safe-zone",
+    "textScale": 1,
+    "language": "en",
+    "textColor": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "keywords": [],
+    "face": "grotesk",
+    "uppercase": false,
+    "accent2": "#FFFFFF",
+    "backing": {
+     "kind": "outline",
+     "colour": "#0A0A0A",
+     "width": 0.06,
+     "depth": 0
+    },
+    "active": {
+     "recolour": false,
+     "scale": 1,
+     "box": false,
+     "boxText": "#FFFFFF",
+     "upcomingOpacity": 0.35
+    },
+    "emphasis": {
+     "source": "off",
+     "recolour": false,
+     "scale": 1,
+     "serif": false
+    },
+    "entry": "ghost",
+    "reveal": "page",
+    "layout": "lines",
+    "maxLines": 2,
+    "size": 0.08,
+    "fallbacks": [],
+    "legibility": [],
+    "positions": []
+   },
+   "preview": {
+    "image": "docs/library/previews/caption-ghost-ink.jpg",
+    "entry": "src/motion/library/captions/preview.tsx",
+    "compositions": [
+     "Lib-caption-ghost-ink-V",
+     "Lib-caption-ghost-ink-S",
+     "Lib-caption-ghost-ink-L"
     ]
    },
    "cues": [

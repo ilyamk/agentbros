@@ -77,7 +77,19 @@ export const legibilityRangeSchema = z
   .strict();
 export type LegibilityRange = z.infer<typeof legibilityRangeSchema>;
 
-export const ENTRIES = ["pop", "rise", "fade", "blur", "bounce", "slam", "typewriter", "none"] as const;
+export const ENTRIES = [
+  "pop",
+  "rise",
+  "fade",
+  "blur",
+  "bounce",
+  "slam",
+  "typewriter",
+  "condense",
+  "ignite",
+  "ghost",
+  "none",
+] as const;
 export type CaptionEntry = (typeof ENTRIES)[number];
 
 /** A word's performance on the caption clock. `through` is the cumulative grapheme count at a syllable's end. */
@@ -162,7 +174,12 @@ export const captionStyleSchema = z.object({
       serif: z.boolean(),
     })
     .strict(),
-  /** How each word or page arrives. Entries last 4–8 frames at 30 fps, so captions stay on the voice. */
+  /**
+   * How each word or page arrives. Entries last 4–8 frames at 30 fps, so captions stay on the voice. `condense`: the
+   * word forms out of a short haze (blur, a small rise, a tint from `accent` to the text colour). `ignite`: the word
+   * strikes on with one seeded dropout frame, and the spoken word glows in `accent`. `ghost`: the page sits whole at
+   * `active.upcomingOpacity` and each word ink-fills left to right as it is spoken.
+   */
   entry: z.enum(ENTRIES),
   /** `page`: the page arrives whole; `word`: each word arrives as it is spoken, its place kept so nothing reflows. */
   reveal: z.enum(["page", "word"]),
@@ -404,6 +421,59 @@ export const CAPTION_PRESETS = {
     emphasis: noEmphasis,
     entry: "typewriter",
     reveal: "word",
+    layout: "lines",
+    maxLines: 2,
+    size: 0.08,
+    fallbacks: [],
+  },
+  /** Sentence-case grotesk on a soft shadow; each word condenses out of a cool haze as it is spoken. */
+  "haze-soft": {
+    ...base,
+    maxWords: 4,
+    face: "grotesk",
+    uppercase: false,
+    accent: "#B8C4FF",
+    accent2: "#FFFFFF",
+    backing: { kind: "shadow", colour: "#000000", x: 0, y: 0.04, blur: 0.14, opacity: 0.8 },
+    active: quiet,
+    emphasis: noEmphasis,
+    entry: "condense",
+    reveal: "word",
+    layout: "lines",
+    maxLines: 2,
+    size: 0.088,
+    fallbacks: [{ backing: { kind: "outline", colour: "#000000", width: 0.06, depth: 0 } }],
+  },
+  /** Condensed white caps struck on like tubes, black outline; the spoken word glows hot pink. */
+  "neon-sign": {
+    ...base,
+    face: "extra-condensed",
+    uppercase: true,
+    accent: "#FF3EA5",
+    accent2: "#FFFFFF",
+    backing: { kind: "outline", colour: "#000000", width: 0.06, depth: 0 },
+    active: quiet,
+    emphasis: noEmphasis,
+    entry: "ignite",
+    reveal: "word",
+    layout: "lines",
+    maxLines: 2,
+    size: 0.13,
+    fallbacks: [],
+  },
+  /** The whole page in a dim ghost tone; each word ink-fills left to right as it is spoken. */
+  "ghost-ink": {
+    ...base,
+    maxWords: 6,
+    face: "grotesk",
+    uppercase: false,
+    accent: "#FFFFFF",
+    accent2: "#FFFFFF",
+    backing: { kind: "outline", colour: "#0A0A0A", width: 0.06, depth: 0 },
+    active: { ...quiet, upcomingOpacity: 0.35 },
+    emphasis: noEmphasis,
+    entry: "ghost",
+    reveal: "page",
     layout: "lines",
     maxLines: 2,
     size: 0.08,

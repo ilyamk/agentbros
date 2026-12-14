@@ -1,4 +1,5 @@
-import { interpolate, spring } from "remotion";
+import { noise2D } from "@remotion/noise";
+import { interpolate, interpolateColors, random, spring } from "remotion";
 import { pageTiers } from "../../../lib/captions/emphasis";
 import { pageAt, type CaptionPage, type CaptionWord } from "../../../lib/captions/pages";
 import {
@@ -53,6 +54,13 @@ export type PlannedWord = {
   treated: boolean;
   /** `small`: a connective word set below the base size in a mixed page; minimum sizes differ. */
   role: WordRole;
+  /** `ignite`: strength 0–1 of the accent glow around the word (only the spoken word glows). */
+  glow?: { colour: string; strength: number };
+  /**
+   * `ghost`: the word is drawn twice in its slot, a ghost at `ghostOpacity` and the ink at full strength, and the ink
+   * is revealed from the left edge to `progress` (0–1) of the slot's width. Nothing moves, so nothing reflows.
+   */
+  ink?: { progress: number; ghostOpacity: number };
 };
 
 export type PlannedBox = {
@@ -163,13 +171,37 @@ const arrange = (p: CaptionStyleProps, page: CaptionPage, roles: readonly WordRo
 
 const frameOf = (seconds: number, p: CaptionStyleProps, fps: number) => Math.round((seconds - p.startOffsetSec) * fps);
 
-/** Entry of one element arriving at frame `at`: opacity, scale, rise (em) and blur (em). Every value is a function of the frame. */
+/** The first frame whose time (`frame / fps + startOffsetSec`, as the planner reads it) reaches `seconds`. */
+const firstSpokenFrame = (seconds: number, p: CaptionStyleProps, fps: number): number => {
+  let f = Math.ceil((seconds - p.startOffsetSec) * fps);
+  while (f / fps + p.startOffsetSec < seconds) f++;
+  while ((f - 1) / fps + p.startOffsetSec >= seconds) f--;
+  return f;
+};
+
+/** Frames of the `condense` entry: blur, rise and tint settle together. */
+export const CONDENSE_FRAMES = 7;
+/** Frames of the `ignite` strike; one frame in 1..3 of it drops out to the unlit glass. */
+export const IGNITE_FRAMES = 6;
+/** Frames a `ghost` word takes to ink-fill from its left edge to its right. */
+export const GHOST_INK_FRAMES = 4;
+
+/** The frame (from the strike's start, 1–3) on which an `ignite` word drops out for one frame, seeded by `at`. */
+export const igniteDropout = (at: number): number => 1 + Math.floor(random(`caption-ignite-${at}`) * 3);
+
+/** Share 0–1 of a `ghost` word inked at `frame` when its ink starts at `at`: left to right, eased at both ends. */
+export const inkProgress = (frame: number, at: number): number => progress(frame, at, GHOST_INK_FRAMES, "drift");
+
+/**
+ * Entry of one element arriving at frame `at`: opacity, scale, rise (em), blur (em) and, for `condense`, `tint` (1 at
+ * the start, the haze colour; 0 settled, the text colour). Every value is a function of the frame.
+ */
 export const entryAt = (
   entry: CaptionStyleProps["entry"],
   frame: number,
   at: number,
   fps: number,
-): { opacity: number; scale: number; riseEm: number; blurEm: number } => {
+): { opacity: number; scale: number; riseEm: number; blurEm: number; tint?: number } => {
   if (frame < at) return { opacity: 0, scale: 1, riseEm: 0, blurEm: 0 };
   const appear = progress(frame, at, 2, "linear");
   switch (entry) {
@@ -197,6 +229,24 @@ export const entryAt = (
     case "slam": {
       const t = progress(frame, at, 5, "expoOut");
       return { opacity: appear, scale: 1 + 0.45 * (1 - t), riseEm: 0, blurEm: (1 - t) * 0.05 };
+    }
+    case "condense": {
+      // Out of a short haze: soft and a little low and wide, then sharp, in place and in the text colour by frame 7.
+      const t = progress(frame, at, CONDENSE_FRAMES, "expoOut");
+      return {
+        opacity: 0.3 + 0.7 * progress(frame, at, 4, "linear"),
+        scale: 1 + 0.035 * (1 - t),
+        riseEm: (1 - t) * 0.25,
+        blurEm: (1 - t) * 0.065,
+        tint: 1 - progress(frame, at, CONDENSE_FRAMES, "drift"),
+      };
+    }
+    case "ignite": {
+      // A tube striking on: a first half-bright flash, one seeded frame back to the dim glass, then lit for good.
+      const step = Math.floor(frame - at);
+      if (step >= IGNITE_FRAMES) return { opacity: 1, scale: 1, riseEm: 0, blurEm: 0 };
+      const opacity = step === igniteDropout(at) ? 0.16 : step === 0 ? 0.55 : 1;
+      return { opacity, scale: 1, riseEm: 0, blurEm: 0 };
     }
     default:
       return { opacity: 1, scale: 1, riseEm: 0, blurEm: 0 };
@@ -263,7 +313,7 @@ export const planCaptionFrame = (
   const texts = page.words.map((word) => displayText(word.text, p.uppercase, p.language));
   const wordPadEm = backing.kind === "box" && backing.scope === "word" ? backing.padX : p.active.box ? 0.14 : 0;
   const gapEm = p.uppercase ? 0.3 : 0.26;
-  const grow = Math.max(p.active.scale, p.entry === "pop" ? 1.05 : 1) - 1;
+  const grow = Math.max(p.active.scale, p.entry === "pop" ? 1.05 : p.entry === "condense" ? 1.035 : 1) - 1;
   // The widest edge any rung of the ladder draws, so a page has the same geometry at every legibility level.
   const edgeEm = Math.max(
     ...[preset.backing, ...preset.fallbacks.flatMap((rung) => (rung.backing ? [rung.backing] : []))].map((b) =>
@@ -430,6 +480,8 @@ export const planCaptionFrame = (
 
   // When each word stopped being the spoken one: the next word's start, or the end of the page.
   const releaseFrame = (index: number) => frameOf(page.words[index + 1]?.start ?? page.end, p, fps);
+  // The word that glows: the last one spoken, kept lit through the pause after it until the next word strikes.
+  const lastSpoken = page.words.reduce((last, word, index) => (time >= word.start ? index : last), -1);
   page.words.forEach((word, index) => {
     const role = roles[index]!;
     const slot = slots[index]!;
@@ -447,11 +499,16 @@ export const planCaptionFrame = (
             (frame >= releaseFrame(index) ? 1 : 0);
     }
     const switched = p.active.fill === "switch";
-    let opacity = p.reveal === "page" && !spoken && !switched ? p.active.upcomingOpacity : 1;
+    const ghost = p.entry === "ghost";
+    let opacity = p.reveal === "page" && !spoken && !switched && !ghost ? p.active.upcomingOpacity : 1;
     let translateY = 0;
     let blurPx = 0;
+    let tint = 0;
+    let strike = 1;
     let text = texts[index]!;
-    if (p.reveal === "word") {
+    if (ghost) {
+      // The whole page stands in the ghost tone from its first frame, whatever the reveal; spoken words ink over it.
+    } else if (p.reveal === "word") {
       if (p.entry === "typewriter") text = text.slice(0, typedCount(word, text, time));
       else {
         const e = entryAt(p.entry, frame, wordFrame, fps);
@@ -459,14 +516,20 @@ export const planCaptionFrame = (
         scale *= e.scale;
         translateY = e.riseEm * fontSize * s;
         blurPx = e.blurEm * fontSize * s;
+        tint = e.tint ?? 0;
+        strike = e.opacity;
       }
     } else if (p.entry !== "typewriter" && p.entry !== "none" && p.entry !== "fade") {
       // A page that pops arrives word by word, one frame apart, so it lands with a ripple instead of a block.
       const e = entryAt(p.entry, frame, pageFrame + Math.min(index, 4), fps);
-      if (p.entry === "pop" || p.entry === "bounce") {
+      if (p.entry === "pop" || p.entry === "bounce" || p.entry === "condense" || p.entry === "ignite") {
         opacity *= e.opacity;
         scale *= e.scale;
         translateY = e.riseEm * fontSize * s;
+      }
+      if (p.entry === "condense") {
+        blurPx = e.blurEm * fontSize * s;
+        tint = e.tint ?? 0;
       }
     }
     let speech: PlannedWord["speech"];
@@ -488,7 +551,7 @@ export const planCaptionFrame = (
       translateY += (1 - reveal) * 0.27 * s * fontSize;
     }
     const inActiveBox = p.active.box && active;
-    const colour = inActiveBox
+    const plainColour = inActiveBox
       ? p.active.boxText
       : (active && p.active.recolour) || (switched && spoken)
         ? p.accent
@@ -497,6 +560,27 @@ export const planCaptionFrame = (
           : role === "key" && p.emphasis.recolour && !speech
             ? p.accent
             : p.textColor;
+    // `condense` starts in a haze tone (the accent lifted towards white, then halfway to the word's own colour).
+    const haze =
+      tint > 0.001
+        ? interpolateColors(0.5, [0, 1], [interpolateColors(0.35, [0, 1], [p.accent, "#FFFFFF"]), plainColour])
+        : null;
+    const colour = haze ? interpolateColors(tint, [0, 1], [plainColour, haze]) : plainColour;
+    let glow: PlannedWord["glow"];
+    if (p.entry === "ignite" && spoken) {
+      // Only the spoken word glows: it lights with the strike, hums ±4 %, and fades over 5 frames once the next word starts.
+      const lit = index === lastSpoken ? strike : 1 - progress(frame, releaseFrame(index), 5, "expoOut");
+      const strength = lit * (0.96 + 0.04 * noise2D("caption-neon-hum", frame * 0.12, index));
+      if (strength > 0.005) glow = { colour: p.accent, strength };
+    }
+    // The wipe's first step lands on the first frame the word counts as spoken (`time >= word.start`), whichever way
+    // its start rounds, so none of the 4 frames is spent at 0 after the word is already spoken.
+    const ink = ghost
+      ? {
+          progress: spoken ? inkProgress(frame, firstSpokenFrame(word.start, p, fps) - 1) : 0,
+          ghostOpacity: p.active.upcomingOpacity,
+        }
+      : undefined;
     words.push({
       key: `${index}`,
       text,
@@ -515,6 +599,8 @@ export const planCaptionFrame = (
       blurPx,
       treated: !(backing.kind === "box") && !inActiveBox,
       role,
+      ...(glow ? { glow } : {}),
+      ...(ink ? { ink } : {}),
     });
     if (backing.kind === "box" && backing.scope === "word" && opacity > 0)
       boxes.push({

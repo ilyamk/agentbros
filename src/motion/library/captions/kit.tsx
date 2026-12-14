@@ -83,7 +83,12 @@ const rgba = (hex: string, opacity: number) => {
   return `rgba(${parseInt(full.slice(1, 3), 16)},${parseInt(full.slice(3, 5), 16)},${parseInt(full.slice(5, 7), 16)},${(alpha * opacity).toFixed(3)})`;
 };
 
-const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backing }) => {
+/** The word's text and its treatment (shadow or round-jointed SVG outline), filling the box it is placed in. */
+const Glyphs: React.FC<{ w: PlannedWord; backing: CaptionBacking; style?: React.CSSProperties }> = ({
+  w,
+  backing,
+  style,
+}) => {
   const f = loadFace(w.face);
   const outline = w.treated && backing.kind === "outline";
   const shadow =
@@ -103,11 +108,8 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
   };
   return (
     <div
-      data-avc-text-role="spoken-caption"
       style={{
         position: "absolute",
-        left: w.left,
-        top: w.top,
         width: w.width,
         height: w.height,
         padding: `0 ${w.padX}px`,
@@ -117,10 +119,8 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
         whiteSpace: "pre",
         color: outline ? "transparent" : w.colour,
         textShadow: shadow,
-        opacity: w.opacity,
         clipPath: reveal,
-        transform: `translateY(${w.translateY}px) scale(${w.scale})`,
-        filter: w.blurPx > 0.05 ? `blur(${w.blurPx}px)` : undefined,
+        ...style,
       }}
     >
       {w.text}
@@ -178,6 +178,96 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
           {w.text}
         </span>
       ) : null}
+    </div>
+  );
+};
+
+/**
+ * A `ghost` word: the ghost layer and the ink layer share the slot exactly; a feathered horizontal mask hands the
+ * slot from one to the other, left to right. The layers extend `margin` past the slot so the mask never crops the
+ * outline or shadow that spills over the slot's edge.
+ */
+const InkedGlyphs: React.FC<{ w: PlannedWord; backing: CaptionBacking; ink: NonNullable<PlannedWord["ink"]> }> = ({
+  w,
+  backing,
+  ink,
+}) => {
+  const margin = 0.3 * w.fontSize;
+  const feather = 0.45 * w.fontSize;
+  const total = w.width + margin * 2;
+  // The solid edge travels from just before the layer's left edge to its right edge, the feather leading it.
+  const solid = -feather + ink.progress * (total + feather);
+  const clear = solid + feather;
+  const layer = (mask: string | undefined, opacity: number) => (
+    <div
+      style={{
+        position: "absolute",
+        left: -margin,
+        top: -margin,
+        width: total,
+        height: w.height + margin * 2,
+        opacity,
+        maskImage: mask,
+        WebkitMaskImage: mask,
+      }}
+    >
+      <Glyphs w={w} backing={backing} style={{ left: margin, top: margin }} />
+    </div>
+  );
+  const done = ink.progress >= 1;
+  const unstarted = ink.progress <= 0;
+  return (
+    <>
+      {done
+        ? null
+        : layer(
+            unstarted ? undefined : `linear-gradient(90deg, transparent ${solid}px, #000 ${clear}px)`,
+            ink.ghostOpacity,
+          )}
+      {unstarted
+        ? null
+        : layer(done ? undefined : `linear-gradient(90deg, #000 ${solid}px, transparent ${clear}px)`, 1)}
+    </>
+  );
+};
+
+const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backing }) => {
+  const filters = [
+    w.blurPx > 0.05 ? `blur(${w.blurPx}px)` : "",
+    // A neon tube's glow: a tight bright halo inside a wide soft bloom, both in the accent, scaled by the strength.
+    w.glow
+      ? [
+          [0.05, 1],
+          [0.18, 1],
+          [0.45, 0.9],
+          [0.9, 0.55],
+        ]
+          .map(
+            ([radius, alpha]) =>
+              `drop-shadow(0 0 ${radius! * w.fontSize}px ${rgba(w.glow!.colour, alpha! * w.glow!.strength)})`,
+          )
+          .join(" ")
+      : "",
+  ].filter(Boolean);
+  return (
+    <div
+      data-avc-text-role="spoken-caption"
+      style={{
+        position: "absolute",
+        left: w.left,
+        top: w.top,
+        width: w.width,
+        height: w.height,
+        opacity: w.opacity,
+        transform: `translateY(${w.translateY}px) scale(${w.scale})`,
+        filter: filters.length ? filters.join(" ") : undefined,
+      }}
+    >
+      {w.ink ? (
+        <InkedGlyphs w={w} backing={backing} ink={w.ink} />
+      ) : (
+        <Glyphs w={w} backing={backing} style={{ left: 0, top: 0 }} />
+      )}
     </div>
   );
 };
