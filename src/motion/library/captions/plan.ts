@@ -181,6 +181,9 @@ const firstSpokenFrame = (seconds: number, p: CaptionStyleProps, fps: number): n
 
 /** Frames of the `condense` entry: blur, rise and tint settle together. */
 export const CONDENSE_FRAMES = 7;
+/** How far (em) the `ignite` bloom reaches past the glyphs; layout keeps this margin inside the safe zone. */
+export const IGNITE_GLOW_EM = 0.9;
+
 /** Frames of the `ignite` strike; one frame in 1..3 of it drops out to the unlit glass. */
 export const IGNITE_FRAMES = 6;
 /** Frames a `ghost` word takes to ink-fill from its left edge to its right. */
@@ -320,6 +323,8 @@ export const planCaptionFrame = (
       b.kind === "box" && b.scope !== "word" ? b.padX * 2 : b.kind === "outline" ? b.width * 2 : 0.1,
     ),
   );
+  // `ignite` draws a bloom up to about this far past the glyphs; the page keeps it inside the safe zone.
+  const glowEm = p.entry === "ignite" ? IGNITE_GLOW_EM : 0;
   const staggerEm = p.layout === "mixed" && lines.length > 1 ? 0.35 : 0;
   const lineGapEm =
     backing.kind === "box" && backing.scope !== "word" ? backing.padY * 2 : p.layout === "mixed" ? -0.04 : 0.02;
@@ -349,7 +354,7 @@ export const planCaptionFrame = (
     );
     const lineSize = lines.map((line) => Math.max(...line.map((index) => sizeOf(roles[index]!))));
     const heightEm = lineSize.reduce((sum, size) => sum + size * lineHeight, 0) + lineGapEm * (lines.length - 1);
-    const byWidth = lineEm.map((em) => (boxWidth * 0.97) / (em + edgeEm + staggerEm * (lines.length - 1)));
+    const byWidth = lineEm.map((em) => (boxWidth * 0.97) / (em + edgeEm + glowEm * 2 + staggerEm * (lines.length - 1)));
     const fontSize = Math.min(layout.maxFontPx, ...byWidth, maxHeight / heightEm);
     const binding = byWidth.indexOf(Math.min(...byWidth));
     return {
@@ -376,8 +381,8 @@ export const planCaptionFrame = (
 
   // Vertical placement: lower pages sit on the bottom of the box, upper on its top, middle on the frame centre.
   const blockHeight = heightEm * fontSize;
-  const safeTop = zone.top + layout.padPx;
-  const safeBottom = zone.bottom - layout.padPx;
+  const safeTop = zone.top + layout.padPx + glowEm * fontSize;
+  const safeBottom = zone.bottom - layout.padPx - glowEm * fontSize;
   const top =
     p.placement === "inline"
       ? 0
