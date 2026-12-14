@@ -1,5 +1,70 @@
 # Changelog
 
+## 0.5.0
+
+### Breaking changes
+
+- Keep studio costs, media and review requests visible across projects, separate reservations from spend and refresh the console layout.
+
+  Migration: Rebuild the console with `pnpm console:build`, restart the server and reload open tabs together. Update standalone strict clients to accept the new optional fields, `step.planned` and job identifiers up to 200 characters. Existing projects and financial records need no migration. ([#120](https://github.com/ilyamk/agentbros/pull/120))
+
+### Motion library
+
+- Add 18 motion library blocks, editable timeline transitions and seven recipe pairs, with a local gallery and verified previews for all 534 formats. ([#118](https://github.com/ilyamk/agentbros/pull/118))
+
+### Providers and pricing
+
+- Partial fal catalogue refresh of 2026-12-10/11: add Nano Banana 3 Edit (google/nano-banana-3/edit, price unknown), cache the Happy Wan reference-to-video schema, refresh the ByteDance video upscaler schema, and regenerate the three affected price-matrix shards ([#117](https://github.com/ilyamk/agentbros/pull/117))
+
+- Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
+
+### CLI commands
+
+- generate:model --dry-run reports which fal references would be uploaded to storage and which stay inline (metadata.referenceTransport); RFC 0007 and the harness-assets guide describe fal storage uploads ([#115](https://github.com/ilyamk/agentbros/pull/115))
+
+- pnpm music:suno: --action tempo ranks tempos whose bars hold the film's events, --action design writes suno-design.json and a paste-ready suno-prompt.md (style, exclude, lyrics within Suno's limits), --action check compares a take's audio map with the design ([#130](https://github.com/ilyamk/agentbros/pull/130))
+
+### Audio analysis and mixing
+
+- audio-map/suno-score.ts: choose a tempo whose bars hold the film's events, lay sections on bars, write Suno's style, exclude and lyrics fields within their limits, and check a returned take's audio map against the design ([#129](https://github.com/ilyamk/agentbros/pull/129))
+
+### Agent and skill definitions
+
+- New suno-scoring skill: rights by Suno plan, a seven-step method around music:suno, two generation routes (the user in Suno by default, or the official Suno MCP with consent per generation), prompt-field reference, MCP reference and a measured-take lesson; linked from the teaser-trailer playbook ([#131](https://github.com/ilyamk/agentbros/pull/131))
+
+### Bug fixes
+
+- Daily model refresh: a time-boxed fal historical rotation is no longer a failure; 429s pause both workers and are counted ([#116](https://github.com/ilyamk/agentbros/pull/116))
+
+- Keep the picture moving through typography, optical treatments and transitions. Add 28 full-shot treatments, the speech ribbon caption preset and a stock-backed review of every library item. ([#124](https://github.com/ilyamk/agentbros/pull/124))
+
+- Respect exclusions and multi-clip requests, resolve playable starters by aspect and close the eight missing benchmark links. All 26 playbooks now include editorial direction, with optional source-bound cut comparisons and offline review. ([#122](https://github.com/ilyamk/agentbros/pull/122))
+
+- Keep Studio playback, edits and delivery checks aligned with the chosen source frames, mix and master. Preserve microphone offsets, check source handles, inspect moving captions and grade shot windows. Let playbooks reserve reading time and respond to measured beats.
+
+  Add six light studies, nine optical treatments, Crystal Gate, a Blender iris and the Lumen study. Expand short-form editing with three accents, measured waveform bins, 38 full-picture treatments and two timed layouts. Compare 82 edits on the same interview and inspect individual techniques through the shot map and preview sheets. ([#123](https://github.com/ilyamk/agentbros/pull/123))
+
+### Guides and documentation
+
+- README Premieres: the OKKO product film and the Stark VFX breakdown, with previews, storyboards, what the crew did and links to the films; the placeholder posters and the number-race still are gone ([#126](https://github.com/ilyamk/agentbros/pull/126))
+
+### Security fixes
+
+- Allow rest.fal.ai, fal's storage upload host, in the instruction URL allow-list (RFC 0007) ([#113](https://github.com/ilyamk/agentbros/pull/113))
+
+- Allow suno.com, help.suno.com and api.suno.com, Suno's own documentation and MCP endpoint, in the instruction URL allow-list ([#128](https://github.com/ilyamk/agentbros/pull/128))
+
+### Contributors
+
+- Motion library: [@ilyamk](https://github.com/ilyamk)
+- Providers and pricing: [@ilyamk](https://github.com/ilyamk)
+- CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Audio analysis and mixing: [@ilyamk](https://github.com/ilyamk)
+- Agent and skill definitions: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Guides and documentation: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.4.0
 
 ### Task playbooks
