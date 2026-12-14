@@ -1,6 +1,6 @@
 # Console project page: header, step rail and agent control
 
-Status: the step rail is shipped (2026-11-20, the user's pick, concept A of three). The project header is shipped too (2026-11-20, the user's pick, concept C of three). The agent-control part is a proposal.
+Status: implemented for route steps and agent additions, 2026-12-12.
 
 The project canvas's step rail had three problems the user named: too little spacing, labels wrapping onto two lines, and no way to tell how many steps there are, where they come from or what each icon means. Three concepts were shown side by side; the user chose A ("Orbit"), and the other two and the old rail were removed.
 
@@ -63,40 +63,10 @@ Code: `apps/console/shell/header/` (`index.tsx` `ProjectHeader`, `parts.tsx` fac
 
 The journal already carries step facts: every event has an optional `step` (from the step lease), and `stepStarts` (`src/lib/console/view/activity.ts`) takes a step's start from its first `cli.start`, `agent.dispatch` or `agent.start`. `cli.end` (with `ok`, `error`, `elapsedMs`) and `job.state` carry the same `step` but are not used for step status. `view.current` is the next-step answer's step. `apps/console/panels/groups.ts` then groups step ids into panels (current, waiting, attention, closed).
 
-## Gaps
+## Agent additions and activity
 
-1. **Template steps on any timeline project.** A `project:new` project whose real work is a model generation (a face swap, an image set) still shows render → editorial QA → delivery check. Nothing says these are the generic finish rather than the work.
-2. **No origin in the contract.** `StepRow` has no source, and `ProjectView` drops `RouteInfo.detectedBy`; the rail infers the origin from the route and step ids.
-3. **`running` is a guess on the timeline route.** It means "the next step and the action is not `ask`"; nothing confirms an agent is working on it.
-4. **Failures and staleness do not surface.** `timelineNext` action `fix` (QA errors) and stale renders map to `running`, never to `failing` or `stale`.
-5. **No close time or duration** on timeline steps, so the done list shows none.
-6. **No step can be added during work.** Steps are recomputed from fixed lists; a critic round, an extra format or a generation job never appears as a step, and no journal event announces one.
+The route owns gates, progress and its next command. The optional `stepsSource` records detection, playbook and origin. A journal writer can use `recordEvent` with kind `step.planned` and data `{ step, title, after?, reason }` to insert a descriptive row. A duplicate id or a missing anchor leaves the route intact. Extra steps cannot approve, skip or replace route steps, or initiate paid work. Campaign children retain their own steps.
 
-## Proposal: agents drive steps through events, the projector stays the source
+A lease takes precedence over the optional `AGENTBROS_STEP` environment value for CLI attribution. Recent starts and queued or running work can mark a ready step as running. A planned row can close or fail from the result of its own command or job. Missing end events alone prove neither success nor failure. Timeline actions distinguish ready, stale, failing, awaiting a manual review and blocked. Delivery stays with the existing manual review tools.
 
-The console stays a view: steps are never written by the browser. Agents and CLIs record step facts in the project journal; the projector derives `StepRow` from chain state first and journal second.
-
-**Contract (additive, `src/types/console.ts`):**
-
-- `StepRow.origin?: "chain" | "template" | "agent"` and `ProjectView.stepsSource?: { route, playbook?, detectedBy, kind: "chain" | "template" | "mixed" }`.
-- `StepRow.closedAt` and `durationMs` filled for every route.
-
-**Journal (reuse the existing kinds, add one):**
-
-| Event                                                                      | Today                     | Proposed use for steps                                                                                             |
-| -------------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `cli.start` / `agent.dispatch` / `agent.start` with `step`                 | Start time (`stepStarts`) | Also the only thing that makes a step `running`; without it the next step is `ready`                               |
-| `cli.end` with `step`, `ok`, `error`, `elapsedMs`                          | History only              | Closes the step: `ok` → `done` with `closedAt`, `ok: false` → `failing` with `error` as the reason                 |
-| `job.state` with `step`                                                    | Money and jobs panels     | A paid generation (`generate:*`) shows as the step's work: queued/running keeps it `running`, `failed` → `failing` |
-| `step.planned { step, title, after?, reason }` (new kind in `EVENT_KINDS`) | —                         | Adds an agent-planned step (it animates in) from the orchestrator or a playbook; never removes a chain step        |
-
-Commands outside the film and footage chains (`render`, `qa:editorial`, `delivery`, `generate:*`) hold no step lease, so their events carry no `step` today. They should set it from the timeline step they serve (`--step`, or the next-step answer's step passed through `AGENTBROS_STEP` the way `AGENTBROS_RUN_ID` already propagates). Skips keep going through `film:done --skip`, which already journals its `cli.end`; stale stays derived from file times, not from events.
-
-**Projector rules:**
-
-1. Chain routes (film, footage) keep their chain as the truth; events only add timing, owners and agent-planned steps after a chain step.
-2. The timeline route builds its steps from the bound playbook when it declares them (`playbooks/<id>/` steps, e.g. `generate → review → deliver` for a model job), else from `step.planned` events, and only falls back to `TIMELINE_STEPS` marked `origin: "template"`.
-3. `timelineNext` actions map faithfully: `fix` → `failing`, stale render → `stale`, `ask` → `awaiting-gate`, `run` → `ready` until a `cli.start` or `agent.start` for that step arrives.
-4. A step whose last `cli.start` has no `cli.end` after the process ended is `failing` with "interrupted".
-
-**Tests:** projector unit tests per route for each event, a fixture per origin, and the rail's existing status tests (`apps/console/components/step-rail/step-rail.test.tsx`).
+See `tests/console-studio.test.ts` and `apps/console/components/step-rail/step-rail.test.tsx` for examples.

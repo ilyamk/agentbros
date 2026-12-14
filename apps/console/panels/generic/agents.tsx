@@ -74,7 +74,7 @@ export function AgentsPanel({ view }: PanelProps) {
       ) : (
         [...groups.entries()].map(([step, runs]) => {
           const total = runs.reduce((sum, run) => sum + runDuration(run, now), 0);
-          const statuses = runs.map((run) => STATUS[run.status]);
+          const statuses = runs.map((run) => (run.quiet ? "quiet" : STATUS[run.status]));
           const failed = runs.filter((run) => run.status === "failed" || run.status === "interrupted").length;
           return (
             <ToolCallGroup
@@ -91,11 +91,13 @@ export function AgentsPanel({ view }: PanelProps) {
                   key={run.id}
                   name={run.name}
                   icon={agentIcon(run.name)}
-                  status={STATUS[run.status]}
+                  status={run.quiet ? "quiet" : STATUS[run.status]}
                   statusLabel={
-                    run.status === "failed" || run.status === "interrupted"
-                      ? d.agents.status[run.status]
-                      : formatDuration(runDuration(run, now), d.units)
+                    run.quiet
+                      ? d.studio.quiet + " · " + formatTime(run.lastActivityAt ?? run.startedAt, locale)
+                      : run.status === "failed" || run.status === "interrupted"
+                        ? d.agents.status[run.status]
+                        : formatDuration(runDuration(run, now), d.units)
                   }
                   summary={[
                     run.lastNote,

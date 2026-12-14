@@ -1,9 +1,16 @@
 /** Pure finish settings and presets: no React, so tests and style tooling import it directly. */
 
+import type { LibraryStyle } from "../types";
+import type { ColourGradeSettings, HalationSettings } from "./grade-plan";
+
 export type TextureKind = "paper" | "halftone" | "scanlines";
 export type FinishPresetName = "clean" | "filmic" | "tactile";
 
 export type FilmFinishSettings = {
+  /** Display-referred sRGB adjustment. Apply input conversions when preparing the plate. */
+  grade?: ColourGradeSettings;
+  /** A restrained highlight-only red-orange scatter pass, upstream of the grade. */
+  halation?: HalationSettings;
   /** Grain strength; 0.04 default (near-invisible), 0.06 to 0.09 for a filmic look. 0 removes the layer. */
   grain?: number;
   /** Black at the frame edge, 0 to 1; transparent to 55% of the radius. Off by default: it greys light grounds. */
@@ -26,7 +33,18 @@ export type FilmFinishSettings = {
   textureOpacity?: number;
 };
 
-export type ResolvedFinish = Required<FilmFinishSettings>;
+export type ResolvedFinish = Required<Omit<FilmFinishSettings, "grade" | "halation">> &
+  Pick<FilmFinishSettings, "grade" | "halation">;
+
+export type FinishLayer = "footage" | "three" | "graphics" | "text";
+
+/** Style inheritance is explicit. The final UI and lettering layers keep their authored colour. */
+export const finishForStyle = (style: LibraryStyle, layer: FinishLayer = "footage"): FilmFinishSettings => {
+  const { grain, vignette, glow, preset } = style.finish;
+  if (layer === "text") return { grain: 0 };
+  if (layer === "graphics") return { grain: Math.min(grain, 0.026) };
+  return { ...(preset ? finishPresets[preset] : {}), grain, vignette, bloom: Math.min(glow, 0.12) };
+};
 
 /** What `FilmFinish` renders with no preset and no props: grain only, exactly as before presets existed. */
 export const FILM_FINISH_DEFAULTS: ResolvedFinish = {

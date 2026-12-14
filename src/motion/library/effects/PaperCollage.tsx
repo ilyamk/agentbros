@@ -10,7 +10,7 @@ const pieceSchema = z.object({
   /** PNG with alpha inside public/ for a real cut-out; without it the piece is a cardstock shape. */
   src: z.string().optional(),
   /** Cardstock shape when there is no `src`; "strip" is film with sprocket holes. */
-  shape: z.enum(["rect", "circle", "triangle", "strip"]),
+  shape: z.enum(["rect", "circle", "triangle", "strip", "handset"]),
   /** Cardstock colour, or the paper under a halftone photo. */
   fill: z.string(),
   /** Print as halftone dots: a photo turns black-and-white dots; a shape is shaded by a light from the top left. */
@@ -88,6 +88,7 @@ export const paperCollageCues = ({
           frame: collageLanding(piece, travel, step),
           kind: "stop",
           sfx: "click",
+          foley: { material: "paper" },
           weight: "hero",
           label: `${piece.label} completes the picture`,
         }
@@ -95,6 +96,7 @@ export const paperCollageCues = ({
           frame: collageLanding(piece, travel, step),
           kind: "land",
           sfx: "click",
+          foley: { material: "paper", position: i % 2 ? "right" : "left" },
           weight: "support",
           label: piece.label,
         },
@@ -117,6 +119,7 @@ const shapeClip: Record<CollagePiece["shape"], string> = {
   circle: "circle(50% at 50% 50%)",
   triangle: "polygon(50% 0%, 100% 100%, 0% 100%)",
   strip: "inset(0)",
+  handset: "inset(0 round 14% / 7%)",
 };
 
 /**
@@ -246,6 +249,24 @@ const Sprockets: React.FC<{ vertical: boolean; size: number }> = ({ vertical, si
   );
 };
 
+/** Original cut-paper artwork, with a sliver of the clock carried onto the screen. */
+const Handset = () => (
+  <svg viewBox="0 0 240 500" width="100%" height="100%" preserveAspectRatio="none" aria-hidden>
+    <rect width="240" height="500" fill="#171717" />
+    <rect x="10" y="10" width="220" height="480" fill="#d9d9d9" rx="26" />
+    <path d="M10 264L230 89V298L10 446Z" fill="#9a9a9a" />
+    <circle cx="120" cy="238" r="96" fill="#fafafa" />
+    <circle cx="120" cy="238" r="86" fill="none" stroke="#252525" strokeWidth="3" />
+    {Array.from({ length: 12 }, (_, i) => (
+      <path key={i} d="M120 157v12" transform={`rotate(${i * 30} 120 238)`} stroke="#171717" strokeWidth="4" />
+    ))}
+    <path d="M120 177V238L167 263" fill="none" stroke="#141414" strokeWidth="10" />
+    <circle cx="120" cy="238" r="10" fill="#141414" />
+    <rect x="76" y="21" width="88" height="14" rx="7" fill="#181818" />
+    <rect x="73" y="469" width="94" height="6" rx="3" fill="#181818" />
+  </svg>
+);
+
 const ShapeShade: React.FC<{ shape: CollagePiece["shape"] }> = ({ shape }) => (
   <AbsoluteFill
     style={{
@@ -345,7 +366,7 @@ export const PaperCollage: React.FC<PaperCollageProps> = ({
                 )
               ) : piece.halftone ? (
                 <Halftone dot={dot * u}>
-                  <ShapeShade shape={piece.shape} />
+                  {piece.shape === "handset" ? <Handset /> : <ShapeShade shape={piece.shape} />}
                 </Halftone>
               ) : null}
               {piece.shape === "strip" && !piece.src ? <Sprockets vertical={vertical} size={size} /> : null}
@@ -407,7 +428,7 @@ export const paperCollageDefaults: PaperCollageProps = {
     }),
     piece({
       label: "phone",
-      src: "shared/collage/phone-cutout.png",
+      shape: "handset",
       halftone: true,
       fill: "#E9E4DA",
       x: 0.33,

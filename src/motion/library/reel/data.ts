@@ -1,4 +1,4 @@
-import { defineItem, type LibraryItem } from "../types";
+import { centredReelAnchor, defineItem, type LibraryItem } from "../types";
 import {
   CountdownFlip,
   countdownFlipBox,
@@ -66,6 +66,7 @@ export const items: LibraryItem[] = [
       "data",
     ],
     component: GlassGraph,
+    previewProps: centredReelAnchor,
     schema: glassGraphSchema,
     defaultProps: glassGraphDefaults,
     durationInFrames: glassGraphFrames(glassGraphDefaults),
@@ -117,6 +118,7 @@ export const items: LibraryItem[] = [
       "data",
     ],
     component: SelectResize,
+    previewProps: centredReelAnchor,
     schema: selectResizeSchema,
     defaultProps: selectResizeDefaults,
     durationInFrames: selectResizeFrames(selectResizeDefaults),
@@ -153,6 +155,7 @@ export const items: LibraryItem[] = [
       "Split-flap digits flip from a start number to an end number, each digit on its own seeded schedule (a short lag, an extra lap), fast first and slow last, all locking on the hit; a blank leading flap then folds away so the number re-centres, a label pill under it. For a countdown, a from-to figure or a number that opens a reel; the plan gives the figure a source.",
     tags: ["split flap", "flip", "countdown", "departure board", "digits", "number", "hook", "reel", "footage", "data"],
     component: CountdownFlip,
+    previewProps: centredReelAnchor,
     schema: countdownFlipSchema,
     defaultProps: countdownFlipDefaults,
     durationInFrames: countdownFlipFrames(countdownFlipDefaults),
@@ -203,6 +206,7 @@ export const items: LibraryItem[] = [
       "data",
     ],
     component: WaveTrim,
+    previewProps: centredReelAnchor,
     schema: waveTrimSchema,
     defaultProps: waveTrimDefaults,
     durationInFrames: waveTrimFrames(waveTrimDefaults),
@@ -239,6 +243,7 @@ export const items: LibraryItem[] = [
       "One big number rolls up on odometer reels in a solid dark card, its unreached digits waiting as ghost zeros so the number fills the card from the start, a label under it and an optional delta chip (+38%) that pops after the landing; the number then holds still. For the one figure a line is about; the plan must give its source.",
     tags: ["odometer", "stat", "number", "count up", "roll", "delta", "glass", "card", "reel", "footage", "data"],
     component: StatOdometer,
+    previewProps: centredReelAnchor,
     schema: statOdometerSchema,
     defaultProps: statOdometerDefaults,
     durationInFrames: statOdometerFrames(statOdometerDefaults),

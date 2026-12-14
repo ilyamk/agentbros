@@ -568,3 +568,53 @@ test("the Looks & colour library page is generated from the looks", async () => 
   assert.equal(readFileSync(doc, "utf8"), await formatMarkdown(looksDoc(), doc), "run pnpm colour:looks --write-doc");
   for (const look of LOOKS) assert.ok(readFileSync(doc, "utf8").includes(`\`${look.id}\``), look.id);
 });
+
+test("temporal scan flags a single-frame exposure jump, ignoring a sustained cut", worker, () => {
+  const clip = encode(
+    path.join(work, "pulse.mp4"),
+    "color=c=0x373737:s=160x90:r=30,drawbox=color=white:t=fill:enable='eq(n,6)+gte(n,16)'",
+  );
+  const result = cli("colour-check.ts", [
+    "--input",
+    clip,
+    "--source",
+    clip,
+    "--output",
+    path.join(work, "pulse-report"),
+    "--temporal",
+  ]);
+  const check = (result.metadata!.checks as { id: string; frames: number[]; decoded: number; status: string }[]).find(
+    (c) => c.id === "temporal.pulse",
+  )!;
+  assert.equal(check.status, "warn");
+  assert.deepEqual(check.frames, [6]);
+  assert.equal(check.decoded, 30);
+});
+
+test("a timeline window uses source time and stops at its exclusive end", worker, () => {
+  const clip = path.join(work, "grey.mp4");
+  ffmpeg("-f", "lavfi", "-i", "color=c=0x505050:s=160x90:r=30", "-frames:v", "30", "-c:v", "libx264", ...TAGS, clip);
+  const file = path.join(work, "patch.json"),
+    timeline = path.join(work, "window-timeline.json");
+  writeFileSync(
+    file,
+    JSON.stringify({
+      windows: [
+        {
+          name: "centre",
+          mask: { kind: "shape", shape: "rectangle", box: [0.25, 0.25, 0.5, 0.5], softness: 0.01 },
+          grade: { exposure: 1 },
+        },
+      ],
+    }),
+  );
+  writeFileSync(timeline, JSON.stringify({ version: 1, segments: [{ start: 0.2, end: 0.6, grade: "patch.json" }] }));
+  const output = path.join(work, "shot-window.mp4");
+  cli("colour-grade.ts", ["--timeline", timeline, "--input", clip, "--output", output]);
+  const { stdout } = spawnSync("ffmpeg", ["-v", "error", "-i", output, "-f", "rawvideo", "-pix_fmt", "gray", "-"]);
+  const pixel = (frame: number, x = 80) => stdout[frame * 160 * 90 + 45 * 160 + x]!;
+  assert.equal(stdout.length, 160 * 90 * 30);
+  assert.ok(pixel(6) > pixel(5) + 10);
+  assert.ok(pixel(17) > pixel(18) + 10);
+  assert.ok(Math.abs(pixel(8, 5) - pixel(0, 5)) <= 3);
+});

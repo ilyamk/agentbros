@@ -7,10 +7,10 @@
  * timing comes from the caller (the journal), and strings from i18n.
  */
 import { useId, useState, type ReactNode } from "react";
-import { Bot, Check, ChevronDown, CircleX } from "lucide-react";
+import { Bot, Clock, Check, ChevronDown, CircleX } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type ToolCallStatus = "running" | "success" | "error";
+export type ToolCallStatus = "running" | "success" | "error" | "quiet";
 
 export interface ToolCallCardProps {
   name: string;
@@ -25,6 +25,7 @@ export interface ToolCallCardProps {
 }
 
 function StatusMark({ status }: { status: ToolCallStatus }) {
+  if (status === "quiet") return <Clock className="size-4 text-muted-foreground" aria-hidden="true" />;
   if (status === "success") return <Check className="size-4 text-status-done" aria-hidden="true" />;
   if (status === "error") return <CircleX className="size-4 text-status-blocked" aria-hidden="true" />;
   return <span aria-hidden="true" className="size-2.5 rounded-full bg-status-current ring-4 ring-status-current/25" />;

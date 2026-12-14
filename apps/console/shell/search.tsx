@@ -64,7 +64,7 @@ export function SearchPalette({ open, onOpenChange }: { open: boolean; onOpenCha
               <CommandItem
                 key={step.id}
                 value={`step ${step.id} ${step.title}`}
-                onSelect={() => go(projectHref(view.project.id))}
+                onSelect={() => go(projectHref(view.project.id) + "/step/" + encodeURIComponent(step.id))}
               >
                 <ListOrdered aria-hidden="true" />
                 {step.title}

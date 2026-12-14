@@ -4,7 +4,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { FalVerifiedFileSchema, type FalCatalogEntry, type FalDriftReport } from "../../types/fal-catalog";
-import { HiggsfieldSchemaDocSchema, type HiggsfieldSchemaDoc } from "../../types/higgsfield";
+import {
+  HiggsfieldProbedFileSchema,
+  HiggsfieldSchemaDocSchema,
+  type HiggsfieldSchemaDoc,
+} from "../../types/higgsfield";
 import { CliErrorObject } from "../cli";
 import {
   computeDrift,
@@ -28,6 +32,7 @@ export const HF_DOCS_BASE = "https://docs.higgsfield.ai/docs/models/";
 export const HF_CATALOG_URL = "https://dash.higgsfield.ai/api/v2/catalog-models/?page_size=100";
 export const HF_DRIFT_REPORT_FILE = "out/qa/model-refresh/hf-catalog-drift.md";
 const verifiedFile = fileURLToPath(new URL("./hf-verified.json", import.meta.url));
+const probedFile = fileURLToPath(new URL("./hf-probed.json", import.meta.url));
 const ListingSchema = z.object({ results: z.array(z.unknown()), next: z.string().nullable().optional() });
 
 export type HiggsfieldSyncOptions = {
@@ -39,6 +44,8 @@ export type HiggsfieldSyncOptions = {
   checkpointDir?: string;
   reportFile?: string;
   verifiedFile?: string;
+  /** Schemas recorded from the estimate validator for undocumented modes (hf-probed.json). */
+  probedFile?: string;
   now?: () => Date;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
@@ -49,6 +56,8 @@ export type HiggsfieldSyncOptions = {
 export type HiggsfieldSyncResult = {
   entries: number;
   workflows: number;
+  /** Undocumented modes indexed from hf-probed.json. */
+  probed: number;
   schemas: number;
   counts: Record<string, number>;
   familiesWithoutDocs: string[];
@@ -212,6 +221,11 @@ export async function runHiggsfieldSync(options: HiggsfieldSyncOptions = {}): Pr
     warnings.push("Public Higgsfield catalogue unavailable; indexing documentation only.");
     options.log?.(warnings[0]!);
   }
+  // Probed modes join only a family the catalogue lists, and documentation always wins.
+  const familySlugs = new Set(catalogue.families.map((family) => family.slug));
+  const probed = HiggsfieldProbedFileSchema.parse(JSON.parse(readFileSync(options.probedFile ?? probedFile, "utf8")));
+  for (const row of probed.entries)
+    if (!workflows.has(row.endpoint) && familySlugs.has(row.family)) workflows.set(row.endpoint, row);
   const outDir = options.outDir ?? hfCatalogDir(),
     schemaDir = options.schemaDir ?? hfSchemaDir();
   resetProviderCatalogCache();
@@ -241,6 +255,7 @@ export async function runHiggsfieldSync(options: HiggsfieldSyncOptions = {}): Pr
         usageNotes: workflow.usageNotes,
         schema: workflow.schema,
         asOf: today,
+        ...(workflow.probe ? { probe: workflow.probe } : {}),
       });
       const sha = higgsfieldSchemaSha256(doc.schema);
       if (!docs.has(sha)) docs.set(sha, doc);
@@ -271,7 +286,8 @@ export async function runHiggsfieldSync(options: HiggsfieldSyncOptions = {}): Pr
   for (const entry of active) counts[entry.category] = (counts[entry.category] ?? 0) + 1;
   const result: HiggsfieldSyncResult = {
     entries: active.length,
-    workflows: workflows.size,
+    workflows: [...workflows.values()].filter((workflow) => workflow.docsUrl).length,
+    probed: [...workflows.values()].filter((workflow) => workflow.probe).length,
     schemas: docs.size,
     counts,
     familiesWithoutDocs,

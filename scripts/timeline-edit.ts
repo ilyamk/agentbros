@@ -1,3 +1,4 @@
+import { assertProjectHandles } from "../src/lib/timeline-ir/handles";
 import { assertProjectCopyEdits } from "../src/lib/review-ui/copy-validation";
 import { assertProjectAudioEdits } from "../src/lib/audio/edit-validation";
 import { assertOverlayBlocks, touchedOverlayIds } from "../src/lib/timeline-ir/overlays.js";
@@ -30,6 +31,7 @@ runScript(async () => {
   const store = new TimelineEditStore(file, (timeline, command) => {
     assertProjectAudioEdits(timeline, command, id);
     assertProjectCopyEdits(timeline, command, id);
+    assertProjectHandles(timeline, id);
     const overlayIds = touchedOverlayIds(command);
     if (overlayIds.length) {
       const catalogue = readCatalogue();

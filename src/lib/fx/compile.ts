@@ -1,9 +1,10 @@
 import type { Cue, LibraryOverlay } from "../../motion/library/types";
-import { CUT_PRESENTATIONS, isCutPresentation } from "./cut-transitions";
+import { CUT_PRESENTATIONS, invalidCutProps, isCutPresentation } from "./cut-transitions";
 import type { FxPlan, FxEffect } from "../../types/fx-plan";
 import type { EditCommand, OverlayAnchor, TimelineIR, TimelineOverlay } from "../../types/timeline";
 import { compileTimelineIR } from "../timeline-ir/compiler";
-import { fraction, numeric } from "../timeline-ir/rational";
+import { compare, fraction, numeric } from "../timeline-ir/rational";
+import { renderBoundary } from "../timeline-ir/render";
 import { explainOrphan, timelineFps, wordClockFromTimeline, type ClockWord, type OrphanReason } from "./words";
 
 /** What the compiler needs of a library block, for the props the plan passes (the catalogue's cues use defaults). */
@@ -203,23 +204,36 @@ export function compileFxPlan(plan: FxPlan, timeline: TimelineIR, context: FxCom
     const at = track.clips.findIndex((clip) => clip.id === transition.afterClip);
     const clip = track.clips[at]!;
     const next = track.clips[at + 1];
-    if (!next || numeric(next.start) !== numeric(clip.end)) {
+    if (!next || compare(next.start, clip.end) !== 0) {
       excluded.push({ id, reason: `clip ${clip.id} has no clip joined after it` });
+      continue;
+    }
+    if (clip.transition.kind === "presentation" && clip.transition.source === "editor") {
+      excluded.push({ id, reason: `clip ${clip.id} has a transition chosen in Studio` });
+      continue;
+    }
+    if (transitions.some((placed) => placed.trackId === track.id && placed.clipId === clip.id)) {
+      excluded.push({ id, reason: `more than one transition on the cut after ${clip.id}` });
       continue;
     }
     const limits = CUT_PRESENTATIONS[transition.block];
     const durationFrames = Math.min(
-      limits.maxFrames,
-      Math.max(limits.minFrames, Math.round(msToFrames(transition.durationMs, fps))),
+      Math.round((limits.maxFrames * fps) / 30),
+      Math.max(Math.round((limits.minFrames * fps) / 30), Math.round(msToFrames(transition.durationMs, fps))),
     );
     if (durationFrames >= Math.min(numeric(clip.duration), numeric(next.duration))) {
       excluded.push({ id, reason: `${durationFrames} frames do not fit both clips around the cut after ${clip.id}` });
       continue;
     }
     const props = { ...transition.props };
+    const invalid = invalidCutProps(transition.block, props);
+    if (invalid.length) {
+      excluded.push({ id, reason: `unsupported ${transition.block} properties: ${invalid.join(", ")}` });
+      continue;
+    }
     // A match cut meets the two shots on the speaker's face: the outgoing face before the cut, the incoming after it.
     if (transition.block === "match-cut" && context.resolveAnchor) {
-      const cut = Math.round(numeric(clip.end));
+      const cut = renderBoundary(clip.end, snapshot.timebase, fps);
       const share = (point: { x: number; y: number }) => ({
         x: Number(Math.min(1, Math.max(0, point.x / FX_OUTPUT.width)).toFixed(4)),
         y: Number(Math.min(1, Math.max(0, point.y / FX_OUTPUT.height)).toFixed(4)),

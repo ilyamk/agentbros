@@ -1,3 +1,5 @@
+import { sweepClip } from "./speech";
+import { PrintPortrait } from "../scenes/PrintPortrait";
 import React, { useLayoutEffect, useMemo, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { faceReady, face as loadFace, type FaceId } from "./faces";
@@ -88,6 +90,10 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
     w.treated && backing.kind === "shadow"
       ? `${backing.x * w.fontSize}px ${backing.y * w.fontSize}px ${backing.blur * w.fontSize}px ${rgba(backing.colour, backing.opacity)}`
       : undefined;
+  const speech = w.speech;
+  const reveal = speech && speech.reveal < 1 ? `inset(-28% -30% ${100 * (1 - speech.reveal) - 26}% -30%)` : undefined;
+  const accent = speech && speech.sweep > 0 ? speech.accent : undefined;
+  const sweep = accent && speech && speech.sweep < 1 ? sweepClip(w.text, w.width, w.padX, speech.sweep) : undefined;
   const type: React.CSSProperties = {
     fontFamily: f.fontFamily,
     fontWeight: f.fontWeight,
@@ -112,6 +118,7 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
         color: outline ? "transparent" : w.colour,
         textShadow: shadow,
         opacity: w.opacity,
+        clipPath: reveal,
         transform: `translateY(${w.translateY}px) scale(${w.scale})`,
         filter: w.blurPx > 0.05 ? `blur(${w.blurPx}px)` : undefined,
       }}
@@ -148,7 +155,28 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
           >
             {w.text}
           </text>
+          {accent ? (
+            <g style={{ clipPath: sweep }}>
+              <text x={w.padX} y={w.height / 2} dominantBaseline="central" style={type} fill={accent}>
+                {w.text}
+              </text>
+            </g>
+          ) : null}
         </svg>
+      ) : accent ? (
+        <span
+          aria-hidden
+          style={{
+            position: "absolute",
+            inset: 0,
+            padding: `0 ${w.padX}px`,
+            color: accent,
+            textShadow: "none",
+            clipPath: sweep,
+          }}
+        >
+          {w.text}
+        </span>
       ) : null}
     </div>
   );
@@ -265,19 +293,14 @@ export const CaptionPages: React.FC<{ p: CaptionStyleProps }> = ({ p }) => {
   return <AbsoluteFill style={{ pointerEvents: "none" }}>{content}</AbsoluteFill>;
 };
 
-/** A muted stand-in for footage behind a preview, so caption contrast is judged over picture, not black. */
+/** Use the same animated silhouette and reading ground for every caption style. */
 export const PreviewFootage: React.FC<{ children: React.ReactNode; tone?: "warm" | "cool" }> = ({
   children,
   tone = "warm",
 }) => (
-  <AbsoluteFill
-    style={{
-      background:
-        tone === "warm"
-          ? "radial-gradient(120% 80% at 30% 25%, #d8c6b0 0%, #8d7863 45%, #3b3129 100%)"
-          : "radial-gradient(120% 80% at 70% 30%, #c3d3df 0%, #5b6f80 45%, #252f3a 100%)",
-    }}
-  >
+  <AbsoluteFill style={{ overflow: "hidden" }}>
+    <PrintPortrait cool={tone === "cool"} top={0.08} />
+    <AbsoluteFill style={{ background: "linear-gradient(transparent 42%, #10152290 78%, #111825ad)" }} />
     {children}
   </AbsoluteFill>
 );

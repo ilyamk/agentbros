@@ -3,6 +3,76 @@
   "entries": [
     {
       "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan-prime/reference-to-video",
+      "category": "video-to-video",
+      "roles": [
+        "cinematic",
+        "reference"
+      ],
+      "notes": "Happy Wan Prime reference mode: a new shot built from reference video (space, people), images and audio together. All three of video_urls, image_urls and audio_urls are required.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan-prime/text-to-video",
+      "category": "text-to-video",
+      "roles": [
+        "cinematic"
+      ],
+      "notes": "Happy Wan Prime: up to 45 s with dialogue in many languages, from text only. It takes no reference media; for a place, person or sound from a video, image or audio use alibaba/happy-wan-prime/reference-to-video.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan-prime/video-edit",
+      "category": "video-to-video",
+      "roles": [
+        "edit",
+        "reference"
+      ],
+      "notes": "Happy Wan Prime edit: changes an existing clip and keeps its camera motion and length; optional image and audio references.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan/reference-to-video",
+      "category": "video-to-video",
+      "roles": [
+        "cinematic",
+        "reference"
+      ],
+      "notes": "Happy Wan reference mode: a new shot built from reference video (space, people), images and audio together. All three of video_urls, image_urls and audio_urls are required.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan/text-to-video",
+      "category": "text-to-video",
+      "roles": [
+        "cinematic"
+      ],
+      "notes": "Happy Wan: up to 45 s with dialogue in many languages, from text only. It takes no reference media; for a place, person or sound from a video, image or audio use alibaba/happy-wan/reference-to-video.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
+      "endpoint": "alibaba/happy-wan/video-edit",
+      "category": "video-to-video",
+      "roles": [
+        "edit",
+        "reference"
+      ],
+      "notes": "Happy Wan edit: changes an existing clip and keeps its camera motion and length; optional image and audio references.",
+      "source": "src/lib/models/hf-probed.json",
+      "reviewedAt": "2026-12-10"
+    },
+    {
+      "provider": "higgsfield",
       "endpoint": "bytedance/seedance-2.5/image-to-video",
       "category": "image-to-video",
       "roles": [

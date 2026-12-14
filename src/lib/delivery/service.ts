@@ -1,3 +1,6 @@
+import { monitorMaster } from "../audio/monitor";
+import { checkSelectedMaster } from "../playbooks/direction";
+import { detectRoute } from "../pipeline/route";
 import { assertImportedLocalAssets } from "../apple/provenance";
 import { assertImportedVorkAssets } from "../vork/provenance";
 import { assertNoDraftLocalAssets } from "../apple/tasks";
@@ -48,7 +51,7 @@ import {
 import { CliErrorObject } from "../cli";
 import { reviewGates, reviewRights, reviewClaims, reviewBespokeClaims, type Finding } from "./reviews";
 import { OperationStore } from "../jobs/store";
-import { planProjectRender } from "../render-plan";
+import { assertProjectId, planProjectRender } from "../render-plan";
 import { ProjectVideoSchema, type ProjectVideoProps } from "../project-props";
 import { captionCues, subtitleText } from "../captions/delivery";
 import { adaptLegacyProject } from "../timeline-ir/legacy";
@@ -131,9 +134,17 @@ function refuseBespoke(root: string, request: z.output<typeof DeliveryRequestSch
       message: `${request.projectId} is a bespoke film (film chain, film:render): ${problems.join("; ")}. See docs/delivery.md, "Bespoke films".`,
     });
 }
+function resolveMix(input: DeliveryRequest, root: string) {
+  const request = DeliveryRequestSchema.parse(input);
+  if (request.timeline && !request.audioMaster) {
+    assertProjectId(request.projectId);
+    request.audioMaster = monitorMaster(root, request.projectId);
+  }
+  return request;
+}
 export function captureDeliverySnapshot(input: DeliveryRequest, options: { rootDir?: string } = {}) {
-  const request = DeliveryRequestSchema.parse(input),
-    root = path.resolve(options.rootDir ?? process.cwd());
+  const root = path.resolve(options.rootDir ?? process.cwd()),
+    request = resolveMix(input, root);
   const bespoke = isBespokeDelivery(root, request.projectId);
   if (bespoke) refuseBespoke(root, request);
   const identities = bespoke
@@ -228,7 +239,7 @@ export function assertReadonlyNativeFontIdentities(
   input: DeliveryRequest,
   snapshotInput: DeliverySnapshot,
 ) {
-  const request = DeliveryRequestSchema.parse(input),
+  const request = resolveMix(input, root),
     snapshot = DeliverySnapshotSchema.parse(snapshotInput);
   if (!request.platformAudioPlacement) throw Error("Read-only font identity mode is restricted to native recovery");
   if (!request.fontContext) return;
@@ -261,9 +272,9 @@ export function checkDelivery(
   snapshotInput: unknown,
   options: { rootDir?: string; persistReport?: false } = {},
 ) {
-  const request = DeliveryRequestSchema.parse(input),
+  const root = path.resolve(options.rootDir ?? process.cwd()),
+    request = resolveMix(input, root),
     snapshot = DeliverySnapshotSchema.parse(snapshotInput),
-    root = path.resolve(options.rootDir ?? process.cwd()),
     project = path.join(root, "public/projects", request.projectId);
   assertPathWithin(path.join(root, "public/projects"), project);
   if (options.persistReport === false && !request.platformAudioPlacement)
@@ -430,6 +441,12 @@ export function checkDelivery(
       }
       const outputSha256 = hashFile(output),
         receiptFile = `${output}.receipt.json`;
+      try {
+        if (variant === "captioned" || !request.variants.includes("captioned"))
+          checkSelectedMaster(project, identity.format, outputSha256, () => detectRoute(project).route);
+      } catch (problem) {
+        error("DIRECTION_REVIEW_REQUIRED", problem instanceof Error ? problem.message : String(problem), output);
+      }
       let receipt = request.renderBindings.find(
         (r) => r.outputSha256 === outputSha256 && r.format === identity.format && r.captions === identity.captions,
       );

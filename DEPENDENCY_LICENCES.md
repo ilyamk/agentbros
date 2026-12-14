@@ -199,48 +199,48 @@ Includes production, development, optional/platform packages and the package man
 | @react-three/fiber | 9.8.2 | MIT | allowed | 0 | conditional |
 | @react-three/postprocessing | 3.2.2 | MIT | allowed | 1 | Automatic policy |
 | @reduxjs/toolkit | 2.16.0 | MIT | allowed | 1 | Automatic policy |
-| @remotion/bundler | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/captions | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/cli | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/codemods | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/compositor-darwin-arm64 | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-darwin-x64 | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-gnu | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-arm64-musl | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-gnu | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-linux-x64-musl | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/compositor-win32-x64-msvc | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/effects | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/elevenlabs | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/fonts | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/gif | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/google-fonts | 4.0.547 | MIT | allowed | 1 | Automatic policy |
-| @remotion/gsap | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/layout-utils | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/licensing | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/light-leaks | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/lottie | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/media-utils | 4.0.547 | MIT | allowed | 1 | Automatic policy |
-| @remotion/media | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/motion-blur | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/noise | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/openai-whisper | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/paths | 4.0.547 | MIT | allowed | 1 | Automatic policy |
-| @remotion/player | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/sdk | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/shapes | 4.0.547 | MIT | allowed | 1 | Automatic policy |
-| @remotion/streaming | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/studio-protocol | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/studio-server | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/studio-shared | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/studio | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/tailwind-v4 | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/three | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/timeline-utils | 4.0.547 | MIT | allowed | 0 | conditional |
-| @remotion/transitions | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 2 | conditional |
-| @remotion/web-renderer | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
-| @remotion/zod-types | 4.0.547 | MIT | allowed | 0 | conditional |
+| @remotion/bundler | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/captions | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/cli | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/codemods | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/compositor-darwin-arm64 | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-darwin-x64 | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-arm64-gnu | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-arm64-musl | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-x64-gnu | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-linux-x64-musl | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/compositor-win32-x64-msvc | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/effects | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/elevenlabs | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/fonts | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/gif | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/google-fonts | 4.0.548 | MIT | allowed | 1 | Automatic policy |
+| @remotion/gsap | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/layout-utils | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/licensing | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/light-leaks | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/lottie | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/media-utils | 4.0.548 | MIT | allowed | 1 | Automatic policy |
+| @remotion/media | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/motion-blur | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/noise | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/openai-whisper | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/paths | 4.0.548 | MIT | allowed | 1 | Automatic policy |
+| @remotion/player | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/renderer | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/sdk | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/shapes | 4.0.548 | MIT | allowed | 1 | Automatic policy |
+| @remotion/streaming | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/studio-protocol | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/studio-server | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/studio-shared | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/studio | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/tailwind-v4 | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/three | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/timeline-utils | 4.0.548 | MIT | allowed | 0 | conditional |
+| @remotion/transitions | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 2 | conditional |
+| @remotion/web-renderer | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| @remotion/zod-types | 4.0.548 | MIT | allowed | 0 | conditional |
 | @rolldown/binding-android-arm-eabi | 1.2.19 | MIT | allowed | 0 | conditional |
 | @rolldown/binding-android-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
 | @rolldown/binding-darwin-arm64 | 1.2.19 | MIT | allowed | 0 | conditional |
@@ -652,7 +652,7 @@ Includes production, development, optional/platform packages and the package man
 | recharts | 3.11.3 | MIT | allowed | 1 | Automatic policy |
 | redux-thunk | 3.1.0 | MIT | allowed | 1 | Automatic policy |
 | redux | 5.0.1 | MIT | allowed | 1 | Automatic policy |
-| remotion | 4.0.547 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
+| remotion | 4.0.548 | SEE LICENSE IN LICENSE.md | refused | 1 | conditional |
 | require-from-string | 2.0.2 | MIT | allowed | 1 | Automatic policy |
 | reselect | 5.2.0 | MIT | allowed | 1 | Automatic policy |
 | resolve-from | 4.0.0 | MIT | allowed | 1 | Automatic policy |
@@ -754,6 +754,7 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg (sha256 `f5e79a35…`) | Public domain | See source record | [Record](credits/assets-abraham-lincoln-o-77-matte-collodion-print-alexander-gardner-1863-449cd6b9.json) |
 | unrecorded | unrecorded | See source record | [Record](credits/assets-background-patterns-gradient-svg-dark-light-1abadf37.json) |
 | Derived from the iPhone 16 Pro mockup above, screen filled with a grey gradient (2026-11-11) | Same as the device mockups: unrecorded | See source record | [Record](credits/assets-collage-sample-cut-out-phone-cutout-png-4b6ec319.json) |
+| [World Economic Forum, Conversation with Elon Musk, 2026](https://commons.wikimedia.org/wiki/File:Conversation_with_Elon_Musk_-_World_Economic_Forum_Annual_Meeting_2026.webm) and [LeoTor, A380 Taking off from YYZ](https://commons.wikimedia.org/wiki/File:A380_Taking_off_from_YYZ.webm) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | See source record | [Record](credits/assets-davos-interview.json) |
 | unrecorded (likely Apple Design Resources) | unrecorded; Apple bezel licence limited to App Store apps per `photoreal-3d-pipeline.md` | See source record | [Record](credits/assets-device-mockup-pngs-iphone-16-16-plus-16-pro-16-pro-max-17-17-pro-d70f09da.json) |
 | Freesound, IDs in filenames | Recorded in `public/shared/sfx/click/manifest.json` and `chime/manifest.json`, which hold copies | See source record | [Record](credits/assets-freesound-528561-soft-ui-button-click-846674-little-bell-dfb958a3.json) |
 | https://fonts.google.com | OFL (Golos Text stated in `PROVENANCE.md`; others unrecorded per face) | See source record | [Record](credits/assets-google-fonts-via-remotion-google-fonts-inter-space-grotesk-bebas-b36fc949.json) |
@@ -762,10 +763,12 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 | https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip (sha256 `f2193d07…`) | CC0 (https://opengameart.org/content/interface-sounds) | See source record | [Record](credits/assets-kenney-interface-sounds-294e261a.json) |
 | https://opengameart.org/sites/default/files/UI_SFX_Set.zip (sha256 `66026b9e…`) | CC0 (https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks) | See source record | [Record](credits/assets-kenney-ui-audio-51-ui-sound-effects-4556ae49.json) |
 | https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4, downloaded from https://raw.githubusercontent.com/novoluxor/website/main/assets/models/macbook.glb (sha256 `6c5b9b44…`); normalised as above | CC BY 4.0, as recorded by the same file; attribution required | See source record | [Record](credits/assets-laptop-model-laptop-glb-macbook-pro-m3-16-inch-2024-by-jackbaeten-79a784b9.json) |
+| cottonbro studio on Pexels, [speaker](https://www.pexels.com/video/man-doing-podcast-6878202/), [reverse](https://www.pexels.com/video/man-doing-podcast-6892735/) and [microphone](https://www.pexels.com/video/a-man-talking-in-microphone-6878205/) | [Pexels licence](https://www.pexels.com/license/) | See source record | [Record](credits/assets-live-studio.json) |
 | none stored (`public/shared/music/`, `public/shared/lottie/` empty); providers: Openverse, ccMixter, Internet Archive, Freesound, Jamendo, Incompetech, ElevenLabs Music; source survey in `design-reference/music-sources.md` | Per track, recorded at acquire | See source record | [Record](credits/assets-music-lottie-bede93f2.json) |
 | https://sketchfab.com/3d-models/apple-iphone-15-pro-max-black-df17520841214c1792fb8a44c6783ee7, downloaded from https://raw.githubusercontent.com/adrianhajdin/iphone/main/public/models/scene.glb (sha256 `a628339b…`); normalised by `scripts/blender/prepare_devices.py` | CC BY 4.0, as recorded by novoluxor/website `MODEL-CREDITS.txt` (Sketchfab page not re-read); attribution required | See source record | [Record](credits/assets-phone-model-phone-glb-apple-iphone-15-pro-max-black-by-polyman-710d5a4c.json) |
 | https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100078, https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100810 | CC BY 4.0; credit "<title> — Kevin MacLeod (incompetech.com), CC BY 4.0" | See source record | [Record](credits/assets-pilot-pilot-firecrawl-stock-tracks-shiny-tech-isrc-usuan1100078-a-8dada012.json) |
 | Own Blender render of `phone.glb` (`scripts/blender/hero_turntable.py`) | Inherits the phone's CC BY 4.0 attribution | See source record | [Record](credits/assets-plate-hero-turntable-mp4-60e1cc3e.json) |
+| User-supplied vertical videos identified in the [shot map](docs/reel-studies.md) | Private study only. No redistribution assumed. | See source record | [Record](credits/assets-reel-technique-studies.json) |
 | Freesound API hq mp3 previews (116; IDs and URLs per file), Kenney packs above (17), synth pack (18), ElevenLabs sound generation (10; 242 credits by the `character-cost` header, per file in `notes`; called with curl, not recorded in the paid ledger) | Freesound: CC0-1.0 (76), CC-BY-4.0 (27), CC-BY-3.0 (13), attribution string per file; Kenney CC0; synth and ElevenLabs generated | See source record | [Record](credits/assets-sfx-collection-by-kind-161-sounds-click-pop-whoosh-impact-chime-r-72612fc9.json) |
 | unrecorded | unrecorded | See source record | [Record](credits/assets-shared-images-img-4713-jpeg-img-4714-jpeg-3ee91324.json) |
 | Blender render (`coffee-pour.mp4`), Hyperframes (`roast-shader.mp4`), headless Chrome capture (`order-capture.mp4`) | Own renders; see section 1 for Hyperframes/GSAP | See source record | [Record](credits/assets-showcase-clips-7edc267d.json) |

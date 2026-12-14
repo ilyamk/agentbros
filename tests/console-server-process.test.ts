@@ -171,6 +171,39 @@ describe("console server processes", () => {
     }
   });
 
+  test("the first navigation waits for a cold build while the API remains available", async () => {
+    const { raw } = await import("./helpers/console-server");
+    let finish!: () => void;
+    const building = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const server = await startTestServer(root, {
+      bundle: "new-build",
+      build: true,
+      builder: async () => {
+        await building;
+        return {
+          ok: true,
+          built: true,
+          bundle: "new-build",
+          distDir: path.join(root, "out/console/dist"),
+          elapsedMs: 1,
+        };
+      },
+    });
+    try {
+      assert.equal(server.bundle.state.kind, "building");
+      const first = raw(server.port, { path: "/" });
+      const api = await raw(server.port, { path: "/api/projects", headers: { "x-console-token": server.token } });
+      assert.equal(api.status, 200);
+      finish();
+      assert.equal((await first).status, 200);
+    } finally {
+      finish();
+      await server.close();
+    }
+  });
+
   test("a failed bundle build still serves the API and an error page", async () => {
     const dist = path.join(root, "out/console/broken-dist");
     mkdirSync(dist, { recursive: true });

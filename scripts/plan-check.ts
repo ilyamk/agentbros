@@ -4,6 +4,8 @@ import path from "node:path";
 import { CliErrorObject, emitProgress, emitResult, parseArgs, requireProject, runScript } from "../src/lib/cli";
 import { writeJsonAtomic } from "../src/lib/film/evidence";
 import { projectPipeline, readJsonFile } from "../src/lib/film/inputs";
+import { editorialShortlist } from "../src/lib/fx/grammar";
+import { readCatalogue } from "../src/lib/library/catalogue";
 import { checkPlan, type PlanContext, type ReferencePace } from "../src/lib/film/plan-check";
 import { referencePace } from "../src/lib/film/targets";
 import { ReferenceEditSchema, ReferenceShotsSchema } from "../src/types/reference";
@@ -31,6 +33,11 @@ const SPECS = [
       "Audio map JSON for the advisory structure leg (cuts on phrases, surges, downbeats; ending on the stop). Defaults to the project's pipeline/audio-map.json",
   },
   { name: "output", description: "Output JSON path" },
+  {
+    name: "shortlist",
+    type: "boolean",
+    description: "Include read-only editorial alternatives, input requirements and a quiet comparison for each shot",
+  },
 ] as const;
 
 /** The pace of the reference this film studies, from its corrected shots; undefined when it has no usable layers. */
@@ -92,13 +99,25 @@ void runScript(async () => {
   const plan = readJsonFile(planPath, MotionPlanSchema, "Motion plan");
   const context = args.project ? projectContext(args.project, plan) : {};
   if (args.project) assertVizMotionPlan(process.cwd(), args.project, plan);
-  const result = checkPlan(
+  const cueSheet = cuePath ? readJsonFile(cuePath, CueSheetSchema, "Cue sheet") : undefined;
+  const report = checkPlan(
     plan,
     readJsonFile(targetsPath, FilmTargetsSchema, "Targets"),
-    cuePath ? readJsonFile(cuePath, CueSheetSchema, "Cue sheet") : undefined,
+    cueSheet,
     mapPath ? readJsonFile(mapPath, AudioMapSchema, "Audio map") : undefined,
     context,
   );
+  const requested = args.shortlist || plan.shots.some((shot) => shot.editorial !== undefined);
+  const catalogue = requested ? readCatalogue() : undefined;
+  const result = requested
+    ? {
+        ...report,
+        shortlist: editorialShortlist(plan, catalogue?.items ?? [], cueSheet),
+        ...(catalogue
+          ? {}
+          : { shortlistWarning: "Library catalogue unavailable. The report has only control choices." }),
+      }
+    : report;
   for (const finding of result.findings)
     emitProgress(`${finding.status.padEnd(4)} ${finding.score.toFixed(1)} ${finding.dimension}: ${finding.message}`);
   for (const finding of result.advisory ?? [])

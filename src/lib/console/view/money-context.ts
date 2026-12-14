@@ -16,14 +16,14 @@ export type MoneyContext = {
   advisories: string[];
 };
 
-export function readMoneyContext(paths: ProjectPaths): MoneyContext {
+export function readMoneyContext(paths: ProjectPaths, options?: Parameters<typeof readMoney>[1]): MoneyContext {
   const advisories: string[] = [];
   let read: MoneyRead;
   try {
-    read = readMoney(paths);
+    read = readMoney(paths, options);
   } catch (error) {
     advisories.push(`money: ${(error as Error).message ?? String(error)}`);
-    read = { money: emptyMoney(), maxAdmissibleUsd: null, advisories: [] };
+    read = { money: { ...emptyMoney(), incomplete: true }, maxAdmissibleUsd: null, advisories: [] };
   }
   advisories.push(...read.advisories);
   const autonomy = readAutonomy(paths, read.money.ceilingUsd);

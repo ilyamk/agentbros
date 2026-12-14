@@ -26,6 +26,14 @@ import { ShadedOrb, shadedOrbCues, shadedOrbSchema, type ShadedOrbProps } from "
 import { ParticleAssemble, particleAssembleSchema, type ParticleAssembleProps } from "./ParticleAssemble";
 import { StudioProductStage, studioProductStageSchema } from "./StudioProductStage";
 
+import {
+  SurfaceToObject,
+  SURFACE_TO_OBJECT_FRAMES,
+  surfaceToObjectCues,
+  surfaceToObjectDefaults,
+  surfaceToObjectSchema,
+} from "./SurfaceToObject";
+
 import { THREE_SHOT_EXPERIMENT } from "../../../lib/experiments/registry";
 import { ModelShot, modelShotSchema } from "./ModelShot";
 import { InstancedAssembly, assemblySchema } from "./InstancedAssembly";
@@ -178,6 +186,23 @@ const shotItems = [
 
 export const items: LibraryItem[] = [
   ...shotItems,
+  defineItem({
+    id: "surface-to-object",
+    category: "three",
+    title: "Aperture · from surface to object",
+    description:
+      "A moving light reads an engraved instrument in macro. The camera centres the optic and cuts to the same ring in a registered paper print.",
+    tags: ["macro", "studio", "optics", "metal", "glass", "match cut", "print", "materials"],
+    component: SurfaceToObject,
+    schema: surfaceToObjectSchema,
+    defaultProps: surfaceToObjectDefaults,
+    durationInFrames: SURFACE_TO_OBJECT_FRAMES,
+    formats: ["landscape", "square"],
+    importPath: "src/motion/library/three/SurfaceToObject",
+    usage:
+      "Compare three finishes with metalRoughness 0.18, 0.27 and 0.42. Supply a baked plate with the same framing on the cut to compare external renderers.",
+    cues: surfaceToObjectCues,
+  }),
   defineItem<BlenderPlateProps>({
     id: "blender-plate",
     category: "three",
@@ -213,9 +238,12 @@ export const items: LibraryItem[] = [
     category: "three",
     title: "External render plate",
     description:
-      "A full-frame external Vork or Blender render, keeping RGBA and source-frame timing. The default is an offline vector preview, not a rendered product.",
+      "A full-frame external Vork or Blender render, keeping RGBA and source-frame timing. The catalogue shows a 60-frame Blender turntable followed by the held final frame. The component also accepts an offline vector sample.",
     tags: ["vork", "render", "plate", "alpha", "external", "3d"],
     component: RenderPlate,
+    previewProps: () => ({
+      plate: { src: "shared/3d/plates/hero-turntable.mp4", frameCount: 60, fit: "contain" as const },
+    }),
     schema: renderPlateSchema,
     defaultProps: {
       plate: { src: renderPlatePreview, firstFrame: 0, frameCount: 90, fit: "contain" },

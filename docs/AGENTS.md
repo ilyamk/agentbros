@@ -1,18 +1,18 @@
 # Docs — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-12
 
-[README.md](../README.md) links the guides.
+[README](../README.md) · [Optical Lab](optical-lab.md) · [Reel studies](reel-studies.md)
 
 | Kind | Where | Treat as |
 |------|-------|----------|
 | Guides | `docs/*.md` without a `-plan` suffix, `workflows/` (listed below) | Current behaviour |
-| Plans | `*-plan.md`, `workflows/recording-edit.md` | Active product scope or a maintained workflow contract. Each plan opens with a `Status:` line; completed plans are removed once current guidance covers them |
+| Plans | `*-plan.md`, `workflows/recording-edit.md` | Active scope or workflow contracts. Begin with `Status:` and remove once covered in a guide. |
 | RFCs | `rfcs/NNNN-<slug>.md` | Public proposals; each opens with a `Status:` line. [0001](rfcs/0001-contribution-system.md): open contribution system; [0002](rfcs/0002-value-first-contribution.md): value-first contribution (draft); [0003](rfcs/0003-reference-packs.md): reference packs for model inputs (implemented; guide below); [0004](rfcs/0004-studio-console.md): studio console (implemented; guide below); [0006](rfcs/0006-micro-drama-series.md): micro-drama series (draft) |
 | Run evidence | Ignored `out/qa/`; legacy `verification/` is also ignored | Local diagnostics, never tracked product inputs |
 | Examples | `examples/` | Schema-tested requests; keep them valid |
 | Vendored references | [reference/](reference/elevenlabs/README.md) | Upstream API facts and licences, not skills |
-| README visuals | `readme/` | Illustrations and prompts (`readme/PROMPTS.md`); not renders |
+| README visuals | `readme/` | Illustrations (`readme/PROMPTS.md`) and [interview renders](reels-interview.md) |
 | Generated | `dependency-licence-review.md`, `library/` (catalogue and previews), `film-types.md` and `film-types/`, `commands.md` | Rebuilt by `pnpm library:catalogue`, `pnpm library:preview`, `pnpm film:route --write-doc` and `pnpm commands --write-doc`; never edit by hand |
 
 ## Rules
@@ -20,7 +20,7 @@ Last updated: 2026-12-08
 - Never track machine paths, run logs or replay snapshots. Diagnostics go in ignored `out/qa/`; tracked docs describe current contracts, provenance and active scope.
 - Fixtures establish neither live-provider nor human creative acceptance.
 - Prefer existing guides. Index new guides in the README and below. Start plans with a `Status:` line.
-- [Console](console.md): strategy editing, approvals, project settings and API keys.
+- [Console](console.md) covers review, media, spend, project settings and keys.
 - Before cleanup: `pnpm repo:hygiene --check` and `pnpm docs:audit --write` ([policy](cleanup.md)). Logs remain diagnostics.
 
 ## Guides
@@ -74,7 +74,7 @@ Templates, recipes and workflows:
 
 Choosing the kind of video:
 
-- [playbooks](playbooks.md): playbook fields, maturity, matching, coverage and adding one
+- [playbooks](playbooks.md), [craft](studio-craft.md), [cut review](playbook-review.html)
 
 A user's own footage:
 
@@ -131,7 +131,7 @@ Contribution and maintenance:
 - [releases](releases.md): change entries, release plans and generated credits
 - [GitHub automation](github.md): workflow trust boundaries, CLA, claims, CI, repository security settings, Scorecard and release provenance
 - [showcases](showcases.md): who fills each page, gallery manifests, media, contributor profiles and the Pages site (landing, genres, library, crew, needs board)
-- [benchmark](benchmark.md): harness runs, signed results and calibrated picture comparisons
+- [benchmark](benchmark.md): signed runs and picture comparisons
 
 QA and delivery:
 

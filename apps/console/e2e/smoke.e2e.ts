@@ -92,7 +92,7 @@ for (const theme of ["dark", "light"] as const) {
     test(`home ${theme} ${width}px: screenshot and accessibility`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(`./?fixture=projects-response&lang=en&theme=${theme}#/`);
-      await expect(page.getByRole("heading", { level: 1, name: "Home" })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1, name: "Studio overview" })).toBeVisible();
       await shot(page, `home-${theme}-${width}.png`);
       expect(await axe(page)).toEqual([]);
     });
@@ -199,4 +199,30 @@ test("strict CSP: no violation while opening dialogs, sheets, menus, palette and
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   expect(await collect()).toEqual([]);
+});
+
+for (const lang of ["ru", "zh-Hans", "en"]) {
+  test("studio pages fit a phone and expired decisions never select another request · " + lang, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("./?fixture=view-film-build&theme=light&lang=" + lang + "#/projects/promo-acme/decision/expired");
+    await expect(page.locator("[data-card=decision]").first()).toBeVisible();
+    await expect(page.locator("[data-card=decision]:focus")).toHaveCount(0);
+    for (const name of ["team", "budget", "media", "canvas"]) {
+      await page.locator("[data-page=" + name + "]").click();
+      await expect(page.locator("[data-page=" + name + "]")).toHaveAttribute("aria-current", "page");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), lang + " " + name).toBe(390);
+    }
+  });
+}
+test("studio material search opens the source project", async ({ page }) => {
+  await page.goto("./?fixture=view-generations&lang=en#/materials");
+  const input = page.getByRole("searchbox");
+  await input.fill("no-such-file");
+  await expect(page.getByText("No matches")).toBeVisible();
+  await input.fill("published");
+  await page
+    .getByRole("link", { name: /Open source project/ })
+    .first()
+    .click();
+  await expect(page.locator("[data-page=media]")).toHaveAttribute("aria-current", "page");
 });

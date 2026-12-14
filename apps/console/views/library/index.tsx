@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Disclosure } from "@/components/ui/disclosure";
+import { LibraryMotionReview, motionUrl, previewUrl } from "./motion-preview";
+export { previewUrl } from "./motion-preview";
 
 type Load =
   | { state: "loading" }
@@ -36,8 +38,6 @@ export function filterLibrary(items: readonly LibraryItem[], query: string, cate
     return words.every((word) => text.includes(word));
   });
 }
-
-export const previewUrl = (id: string) => `/library/preview/${encodeURIComponent(id)}`;
 
 export function LibraryPage() {
   const { d, p } = useI18n();
@@ -155,18 +155,22 @@ export function LibraryPage() {
 
 function LibraryCard({ item }: { item: LibraryItem }) {
   const { d, f } = useI18n();
-  const [broken, setBroken] = useState(false);
+  const [broken, setBroken] = useState<string[]>([]);
+  const poster = item.motion?.find((variant) => variant.poster);
+  const candidate = poster ? motionUrl(item.id, poster.format, "poster") : undefined;
+  const fallback = item.preview ? previewUrl(item.id) : undefined;
+  const source = [candidate, fallback].find((url) => url && !broken.includes(url));
   return (
     <li className="flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card" data-block={item.id}>
-      {item.preview && !broken ? (
+      {source ? (
         <img
-          src={previewUrl(item.id)}
+          src={source}
           alt={f(d.library.previewOf, { title: item.title })}
           loading="lazy"
           decoding="async"
           draggable={false}
-          onError={() => setBroken(true)}
-          className="aspect-video w-full bg-muted object-cover"
+          onError={() => setBroken((previous) => [...previous, source])}
+          className="aspect-video w-full bg-muted object-contain"
         />
       ) : (
         <div className="flex aspect-video w-full items-center justify-center bg-muted text-xs text-muted-foreground">
@@ -179,6 +183,7 @@ function LibraryCard({ item }: { item: LibraryItem }) {
           <span className="rounded-full border px-2 text-xs text-muted-foreground">{item.category}</span>
         </div>
         <p className="line-clamp-4 text-sm break-words text-muted-foreground">{item.description}</p>
+        <LibraryMotionReview item={item} />
         <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
           {item.formats.length ? (
             <>

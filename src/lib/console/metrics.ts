@@ -7,7 +7,7 @@
  *   error code; time to decision from the inbox (`createdAt`, the gate's ready time, to `decidedAt`), per step too;
  *   decisions waiting now and since when (from the views, recomputed on every call).
  * - Rework: changes asked (`feedback`) per gate decided; rounds per step.
- * - Spend: per project from the money context (job store and ledger), per calendar month (UTC) from the store's
+ * - Spend: per project from the money context (job store and ledger), per local calendar month from the store's
  *   receipts; unknown-priced items are counted beside every sum, never as 0. Wasted spend (§12): spend on outputs a
  *   later user rejection superseded ({@link wastedSpend}, wasted.ts).
  * - Agents: runs and time per agent and per step (`agentRuns`, hooks, dispatches and CLI runs).
@@ -17,17 +17,7 @@
  * events were left out), at most {@link METRICS_INBOX_MAX} inbox files per project, and the result without the waiting
  * section is cached by the views' revisions ({@link MetricsCache}).
  */
-import {
-  closeSync,
-  mkdirSync,
-  openSync,
-  readdirSync,
-  readFileSync,
-  readSync,
-  renameSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
+import { closeSync, mkdirSync, openSync, readdirSync, readSync, renameSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import {
   EVENTS_FILE,
@@ -43,7 +33,7 @@ import { ConsoleMetricsSchema, type ConsoleMetrics, type DurationStats } from ".
 import { agentRuns } from "./view/activity";
 import { projectPaths, readJsonFile, type ProjectPaths } from "./view/files";
 import { readMoney } from "./view/money";
-import { readMoneyContext } from "./view/money-context";
+
 import { CHANGE_CHOICES, wastedSpend, type WastedSpend } from "./wasted";
 
 export { ConsoleMetricsSchema, type ConsoleMetrics } from "./metrics-schema";
@@ -134,13 +124,13 @@ const flag = (argv: readonly string[], name: string): string | undefined => {
 const has = (argv: readonly string[], name: string) =>
   argv.some((token) => token === name || token.startsWith(`${name}=`));
 
-/** UTC month starts, newest first: this month and the `count - 1` before it. */
+/** Local month starts, newest first: this month and the `count - 1` before it. */
 export function monthStarts(now: number, count: number = METRICS_MONTHS): { month: string; start: number }[] {
   const date = new Date(now);
   return Array.from({ length: count }, (_, index) => {
-    const start = Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - index, 1);
+    const start = new Date(date.getFullYear(), date.getMonth() - index, 1).getTime();
     const at = new Date(start);
-    return { month: `${at.getUTCFullYear()}-${String(at.getUTCMonth() + 1).padStart(2, "0")}`, start };
+    return { month: `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, "0")}`, start };
   });
 }
 
@@ -200,7 +190,8 @@ type Acc = {
   scores: Map<string, number[]>;
   delivered: number;
   withVerdict: number;
-  months: Map<string, { spentUsd: number; unknownPriced: number; unreadable: number }>;
+  estimatedUsd: number;
+  months: Map<string, { estimatedUsd: number; spentUsd: number; unknownPriced: number; unreadable: number }>;
   spentUsd: number;
   reservedUsd: number;
   unknownPriced: number;
@@ -302,34 +293,31 @@ function projectMetrics(acc: Acc, paths: ProjectPaths, view: ProjectView | undef
     if (run.step) stepOf(acc, run.step).agentMs += ms;
   }
 
-  const context = readMoneyContext(paths);
-  const money = context.money;
-  const unreadable = moneyUnreadable(context.advisories) || ledgerUnreadable(paths.projectDir);
-  if (unreadable) acc.unreadable++;
+  const periods = monthStarts(now);
+  const rows = periods.map(({ month }) => {
+    const row = acc.months.get(month) ?? { spentUsd: 0, estimatedUsd: 0, unknownPriced: 0, unreadable: 0 };
+    acc.months.set(month, row);
+    return row;
+  });
+  const { money, advisories } = readMoney(paths, {
+    summary: true,
+    onEntry(entry) {
+      const row = rows[periods.findIndex(({ start }) => entry.at >= start)];
+      if (!row) return;
+      row.spentUsd += entry.spentUsd;
+      row.estimatedUsd += entry.estimatedUsd;
+      row.unknownPriced += entry.unknownPriced;
+    },
+  });
+  const unreadable = moneyUnreadable(advisories);
+  if (unreadable) {
+    acc.unreadable++;
+    for (const row of rows) row.unreadable++;
+  }
+  acc.estimatedUsd += money.estimatedUsd ?? 0;
   acc.spentUsd += money.spentUsd;
   acc.reservedUsd += money.reservedUsd;
   acc.unknownPriced += money.unknownPriced;
-  // Month k = spend since its start minus spend since the next month's start (the store's receipts, the ledger's ts).
-  let later = { spentUsd: 0, unknownPriced: 0 };
-  for (const { month, start } of monthStarts(now)) {
-    let since: { spentUsd: number; unknownPriced: number };
-    let monthUnreadable = unreadable;
-    try {
-      const read = readMoney(paths, { since: start });
-      since = read.money;
-      monthUnreadable ||= moneyUnreadable(read.advisories);
-    } catch {
-      since = later;
-      monthUnreadable = true;
-    }
-    const row = acc.months.get(month) ?? { spentUsd: 0, unknownPriced: 0, unreadable: 0 };
-    if (monthUnreadable) row.unreadable++;
-    row.spentUsd += Math.max(0, since.spentUsd - later.spentUsd);
-    row.unknownPriced += Math.max(0, since.unknownPriced - later.unknownPriced);
-    acc.months.set(month, row);
-    later = since;
-  }
-
   let wasted: WastedSpend | undefined;
   try {
     wasted = wastedSpend(paths, {
@@ -356,6 +344,7 @@ function projectMetrics(acc: Acc, paths: ProjectPaths, view: ProjectView | undef
     waiting: view?.waiting.length ?? 0,
     refused,
     spentUsd: money.spentUsd,
+    estimatedUsd: money.estimatedUsd ?? 0,
     reservedUsd: money.reservedUsd,
     unknownPriced: money.unknownPriced,
     spendUnreadable: unreadable,
@@ -367,16 +356,6 @@ function projectMetrics(acc: Acc, paths: ProjectPaths, view: ProjectView | undef
 
 /** readMoney reports an unreadable job store (or a failed read) as a `money:` advisory instead of throwing. */
 const moneyUnreadable = (advisories: readonly string[]) => advisories.some((line) => line.startsWith("money:"));
-
-/** The cost ledger exists but cannot be read (readLedgerRows reads that as no rows; here it is unknown spend). */
-function ledgerUnreadable(projectDir: string): boolean {
-  try {
-    readFileSync(path.join(projectDir, "pipeline", "cost-ledger.jsonl"));
-    return false;
-  } catch (error) {
-    return (error as NodeJS.ErrnoException).code !== "ENOENT";
-  }
-}
 
 // --- All projects ---
 
@@ -423,6 +402,7 @@ export function computeMetrics(input: MetricsInput): ConsoleMetrics {
     delivered: 0,
     withVerdict: 0,
     months: new Map(),
+    estimatedUsd: 0,
     spentUsd: 0,
     reservedUsd: 0,
     unknownPriced: 0,
@@ -472,13 +452,20 @@ export function computeMetrics(input: MetricsInput): ConsoleMetrics {
       .slice(0, 200),
     spend: {
       spentUsd: usd(acc.spentUsd),
+      estimatedUsd: usd(acc.estimatedUsd),
       reservedUsd: usd(acc.reservedUsd),
       unknownPriced: acc.unknownPriced,
       unreadable: acc.unreadable,
       wasted: { ...acc.wasted, usd: usd(acc.wasted.usd) },
       months: monthStarts(now).map(({ month }) => {
-        const row = acc.months.get(month) ?? { spentUsd: 0, unknownPriced: 0, unreadable: 0 };
-        return { month, spentUsd: usd(row.spentUsd), unknownPriced: row.unknownPriced, unreadable: row.unreadable };
+        const row = acc.months.get(month) ?? { spentUsd: 0, estimatedUsd: 0, unknownPriced: 0, unreadable: 0 };
+        return {
+          month,
+          ...(row.estimatedUsd ? { estimatedUsd: usd(row.estimatedUsd) } : {}),
+          spentUsd: usd(row.spentUsd),
+          unknownPriced: row.unknownPriced,
+          unreadable: row.unreadable,
+        };
       }),
     },
     agents: {
@@ -519,7 +506,7 @@ export class MetricsCache {
 
   get(views: readonly ProjectView[], now: number = Date.now()): ConsoleMetrics {
     // The month is part of the key: the spend per month moves with the calendar, not only with the revisions.
-    const month = new Date(now).toISOString().slice(0, 7);
+    const month = monthStarts(now, 1)[0]!.month;
     const key = `${month}#${views
       .map((view) => `${view.project.id}:${view.revision}`)
       .sort()

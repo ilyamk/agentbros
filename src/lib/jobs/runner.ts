@@ -125,6 +125,22 @@ export async function runGenerationStep(options: {
             message: "Prepared Higgsfield body differs from the estimated request.",
           });
         job = store.persistSubmission(job.operationId, { requestBody });
+      } else if (
+        !provider.idempotentSubmit &&
+        provider.prepareInput &&
+        job.state === "reserved" &&
+        job.requestBody === undefined
+      ) {
+        // fal storage uploads (fal-uploads.ts): identity and quote stay on `input`; only the frozen body carries
+        // the uploaded URLs. Each upload is persisted before the next, so a resume from `reserved` reuses them.
+        const prepared = await provider.prepareInput(input, {
+          uploads: job.uploads ?? [],
+          persistUpload: (upload) => {
+            job = store.persistSubmission(job.operationId, { upload });
+          },
+        });
+        if (prepared !== input)
+          job = store.persistSubmission(job.operationId, { requestBody: generationRequestBody(prepared) });
       }
       if (job.state === "reserved") {
         try {

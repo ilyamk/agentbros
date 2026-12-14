@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -141,4 +141,31 @@ test("cost:report counts a Higgsfield estimate row once: inside totalUsd, not ag
   assert.ok(markdown.includes(`pnpm budget --project hf --operation-id ${id} --receipt <receipt.json>`), markdown);
   // The store still holds the estimate against the ceiling, as spent by estimate awaiting a receipt.
   assert.equal(store.summary().awaitingReceiptUsd, 0.5);
+});
+
+test("cost:report retains readable charges without treating partial records as a complete total", (t) => {
+  const root = mkdtempSync(path.join(tmpdir(), "cost-report-partial-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const dir = path.join(root, "public/projects/partial/pipeline");
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, "cost-ledger.jsonl");
+  const ledger = JSON.stringify({ ts: "2026-12-01T18:00:00Z", service: "voice", actualUsd: 0.004 }) + "\n{";
+  writeFileSync(file, ledger);
+  const partial = report(root, "partial").metadata;
+  assert.equal(partial.incomplete, true);
+  assert.equal(partial.confirmedUsd, 0.004);
+  assert.equal(partial.knownSubtotalUsd, 0.004);
+  assert.equal(partial.totalUsd, null);
+  assert.deepEqual(partial.pendingReconciliation, []);
+  writeFileSync(path.join(dir, "operations.json"), "{");
+  const broken = report(root, "partial").metadata;
+  assert.equal(broken.confirmedUsd, 0.004);
+  assert.equal(broken.reservedUsd, null);
+  assert.equal(broken.pendingReconciliation, null);
+  assert.equal(broken.reservedUnreconciledUsd, null);
+  assert.equal(broken.incomplete, true);
+  assert.match(readFileSync(path.join(dir, "cost-report.md"), "utf8"), /Totals may be incomplete/);
+  assert.doesNotMatch(readFileSync(path.join(dir, "cost-report.md"), "utf8"), /undefined/);
+  assert.equal(readFileSync(file, "utf8"), ledger);
+  assert.equal(readFileSync(path.join(dir, "operations.json"), "utf8"), "{");
 });

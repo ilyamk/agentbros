@@ -190,7 +190,12 @@ export function agentRuns(
   }
   for (const [child, parent] of links) {
     const run = runs.get(child);
-    if (run) run.parentId = safeId(parent);
+    if (run) {
+      run.parentId = safeId(parent);
+      const owner = runs.get(parent);
+      const signal = run.endedAt ?? run.lastNoteAt ?? run.startedAt;
+      if (owner && ms(signal) > ms(owner.lastActivityAt ?? owner.startedAt)) owner.lastActivityAt = signal;
+    }
   }
 
   // A hook run of the dispatched agent's type that starts soon after the dispatch is that dispatch.
@@ -268,12 +273,23 @@ export function agentRuns(
             return run;
           })()
         : undefined);
-    if (!target || event.kind !== "cli.start") continue;
+    if (!target) continue;
+    if (!target.lastActivityAt || ms(event.at) > ms(target.lastActivityAt)) target.lastActivityAt = event.at;
+    if (event.kind !== "cli.start") continue;
     target.commands = (target.commands ?? 0) + 1;
     if (event.alias) target.lastAlias = event.alias.slice(0, 64);
   }
   return [...all, ...cliRuns.values()]
     .map(({ sessionId: _session, agentType: _type, inferred: _inferred, ...run }) => {
+      const last = Math.max(
+        ms(run.startedAt),
+        ms(run.lastActivityAt ?? run.startedAt),
+        ms(run.lastNoteAt ?? run.startedAt),
+      );
+      if (run.status === "running") {
+        run.lastActivityAt = new Date(last).toISOString();
+        if (options.now - last >= 600000) run.quiet = true;
+      }
       const open = run.status === "running" ? { durationMs: Math.max(0, options.now - ms(run.startedAt)) } : {};
       return AgentRunSchema.safeParse({ ...run, ...open });
     })
@@ -289,7 +305,7 @@ function lastStepEvent(events: readonly ConsoleEvent[], step: string | undefined
 
 /** The run the user should see as active: the newest running subagent, else the newest running run. */
 export function activeRun(runs: readonly AgentRun[]): AgentRun | undefined {
-  const running = runs.filter((run) => run.status === "running");
+  const running = runs.filter((run) => run.status === "running" && !run.quiet);
   return running.filter((run) => run.parentId || run.source !== "hook").at(-1) ?? running.at(-1);
 }
 

@@ -12,6 +12,15 @@ import {
 import { progress } from "../../timing";
 import { faceMetrics, type FaceId } from "./faces";
 import { captionLayout, displayText, keywordOf, type CaptionLayout, type CaptionMetrics } from "./layout";
+import {
+  indexPerformance,
+  lineEntrance,
+  performanceAt,
+  phraseOpacity,
+  speechKey,
+  sweepAt,
+  trackPositions,
+} from "./speech";
 import { escalate, legibilityLevel, positionAt, type CaptionBacking, type CaptionStyleProps } from "./style";
 
 /** Width of `text` set in `face` at 1 px, and the face's ascent and descent in em: measured in the browser, faked in tests. */
@@ -35,6 +44,7 @@ export type PlannedWord = {
   /** Horizontal padding inside the slot, px. */
   padX: number;
   colour: string;
+  speech?: { reveal: number; sweep: number; accent: string };
   opacity: number;
   scale: number;
   translateY: number;
@@ -93,16 +103,34 @@ export const presetMetrics = (p: CaptionStyleProps): CaptionMetrics => {
 };
 
 // Stacked and mixed pages put words on their own lines, so a page needs only its word limit, not a character budget.
-export const presetLayout = (p: CaptionStyleProps, width: number, height: number): CaptionLayout =>
-  captionLayout(p, p.layout === "lines" ? presetMetrics(p) : { ...presetMetrics(p), charWidthEm: 0.01 }, width, height);
+export const presetLayout = (p: CaptionStyleProps, width: number, height: number): CaptionLayout => {
+  const layout = captionLayout(
+    p,
+    p.layout === "lines" ? presetMetrics(p) : { ...presetMetrics(p), charWidthEm: 0.01 },
+    width,
+    height,
+  );
+  layout.trackedPositions = trackPositions(p, layout, width, height);
+  if (p.motion && p.performance?.length) layout.speech = indexPerformance(p.performance);
+  return layout;
+};
 
 export type WordRole = "small" | "base" | "key" | "serif";
 
 /** Roles for one page: key words from `pageTiers`, and in mixed layout with `serif` the runner-up as the serif word. */
-export const pageRoles = (p: CaptionStyleProps, words: readonly CaptionWord[]): WordRole[] => {
+export const pageRoles = (
+  p: CaptionStyleProps,
+  words: readonly CaptionWord[],
+  speech = p.motion && p.performance?.length ? indexPerformance(p.performance) : undefined,
+): WordRole[] => {
   const keywords = p.keywords.map((keyword) => keyword.word);
   const mixedSerif = p.layout === "mixed" && p.emphasis.serif && words.length >= 3;
   const tiers = pageTiers(words, p.language, { keywords, source: p.emphasis.source, maxKeys: mixedSerif ? 2 : 1 });
+  if (p.emphasis.source === "auto" && speech && !mixedSerif) {
+    const explicitlyMarked = pageTiers(words, p.language, { keywords, source: "marked" }).includes("key");
+    const key = explicitlyMarked ? -1 : speechKey(words, speech, p.language);
+    if (key !== -1) return tiers.map((tier, index) => (index === key ? "key" : tier === "key" ? "base" : tier));
+  }
   if (!mixedSerif) return tiers;
   const keys = tiers.flatMap((tier, index) => (tier === "key" ? [index] : []));
   if (keys.length < 2) return tiers;
@@ -221,13 +249,13 @@ export const planCaptionFrame = (
   const time = frame / fps + preset.startOffsetSec;
   const state = pageAt(layout.pages, time);
   if (!state) return null;
-  const { page, activeIndex } = state;
+  const { page, pageIndex, activeIndex } = state;
   // Pages were built from the preset; a level changes only colours and the backing, so the page stays the same.
   const level = forceLevel ?? legibilityLevel(preset, page.start);
-  const position = forcePosition ?? positionAt(preset, page.start);
+  const position = forcePosition ?? positionAt(preset, page.start, layout.trackedPositions?.[pageIndex]);
   const p = { ...escalate(preset, level), position };
   const zone = layout.boxes[position];
-  const roles = pageRoles(p, page.words);
+  const roles = pageRoles(p, page.words, layout.speech);
   const lines = arrange(p, page, roles);
   const backing = p.backing;
   const lineHeight = LINE_HEIGHT[p.layout];
@@ -314,8 +342,11 @@ export const planCaptionFrame = (
   const words: PlannedWord[] = [];
   const boxes: PlannedBox[] = [];
   const slots: { left: number; top: number; width: number; height: number }[] = [];
+  const speeches: number[] = [];
   let y = top;
   lines.forEach((line, lineIndex) => {
+    const reveal = p.motion ? lineEntrance(page.start, page.words[line[0]!]!.start, lineIndex, time) : 1;
+    for (const index of line) speeches[index] = reveal;
     const size = lineSize[lineIndex]!;
     const height = size * lineHeight * fontSize;
     // Baselines align across sizes and faces: the tallest baseline in the line sets it.
@@ -374,7 +405,7 @@ export const planCaptionFrame = (
           height: height + padY * 2,
           radius: backing.radius * fontSize,
           fill: backing.fill,
-          opacity: 1,
+          opacity: reveal,
         });
       }
     }
@@ -438,6 +469,24 @@ export const planCaptionFrame = (
         translateY = e.riseEm * fontSize * s;
       }
     }
+    let speech: PlannedWord["speech"];
+    if (p.motion === "speech-ribbon") {
+      const reveal = speeches[index] ?? 1;
+      const key = role === "key" && p.emphasis.recolour;
+      const measured = layout.speech ? performanceAt(layout.speech, word) : undefined;
+      speech = {
+        reveal,
+        sweep: key
+          ? sweepAt(word, measured, time, p.language, (prefix) =>
+              measure.width(displayText(prefix, p.uppercase, p.language), faceOf(role)),
+            )
+          : 0,
+        accent: p.accent,
+      };
+      opacity *= reveal;
+      if (!spoken) opacity = p.active.upcomingOpacity * reveal;
+      translateY += (1 - reveal) * 0.27 * s * fontSize;
+    }
     const inActiveBox = p.active.box && active;
     const colour = inActiveBox
       ? p.active.boxText
@@ -445,7 +494,7 @@ export const planCaptionFrame = (
         ? p.accent
         : role === "serif"
           ? p.accent2
-          : role === "key" && p.emphasis.recolour
+          : role === "key" && p.emphasis.recolour && !speech
             ? p.accent
             : p.textColor;
     words.push({
@@ -459,6 +508,7 @@ export const planCaptionFrame = (
       height: slot.height,
       padX: wordEm[index]!.pad * fontSize,
       colour,
+      ...(speech ? { speech } : {}),
       opacity,
       scale,
       translateY,
@@ -577,7 +627,7 @@ export const planCaptionFrame = (
     cursor,
     emoji,
     page: {
-      opacity: pageEntry.opacity,
+      opacity: pageEntry.opacity * (p.motion ? phraseOpacity(page, time) : 1),
       scale: pageEntry.scale,
       translateY: pageEntry.riseEm * fontSize,
       blurPx: pageEntry.blurEm * fontSize,

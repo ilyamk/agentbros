@@ -49,14 +49,14 @@ export function HooksBanner() {
           <section
             aria-labelledby="hooks-banner-title"
             data-hooks-banner
-            className="flex flex-wrap items-center gap-3 rounded-xl border border-status-waiting/50 bg-status-waiting/10 p-4 text-sm"
+            className="flex flex-wrap items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm"
           >
             <Plug className="size-5 shrink-0 text-status-waiting" aria-hidden="true" />
-            <div className="flex min-w-0 flex-1 basis-60 flex-col gap-1">
+            <div className="flex min-w-0 flex-1 basis-36 flex-col gap-1">
               <h2 id="hooks-banner-title" className="font-semibold">
                 {hooksStale(hooks.status) ? t.titleStale : t.title}
               </h2>
-              <p className="text-muted-foreground">{t.body}</p>
+              <p className="sr-only">{t.body}</p>
             </div>
             <div className="flex items-center gap-2">
               <Button size="sm" onClick={() => setOpen(true)} data-hooks-banner-open>

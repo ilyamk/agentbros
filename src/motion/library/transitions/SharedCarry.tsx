@@ -1,6 +1,8 @@
 import React, { useId } from "react";
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
+import { carryTrackSchema, type CarryTrack } from "../../../types/visual-continuity";
+import { carryTrackPose } from "./carry-track";
 import { morphRect, type LayoutKeyframe } from "../../kinetic-math";
 import { CAMERA_EASE } from "../camera/ParallaxRig";
 import { DEMO } from "./demo";
@@ -23,6 +25,10 @@ type SharedCarryProps = {
   carry: (rect: CarryRect, scale: number) => React.ReactNode;
   /** Peak directional smear in pixels; craft rules put a carried element at 6–12. */
   maxBlur?: number;
+  /** Uses normalised anchors and authored tangents instead of the legacy pixel rectangles. */
+  track?: CarryTrack;
+  /** Only the isolated matte layer that passes in front of the carry. */
+  foreground?: (matte: string, frame: number) => React.ReactNode;
 };
 
 const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
@@ -44,34 +50,49 @@ export const SharedCarry: React.FC<SharedCarryProps> = ({
   after,
   carry,
   maxBlur = 10,
+  track,
+  foreground,
 }) => {
   const frame = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+  const travelFrames = track?.durationFrames ?? frames;
   const id = useId().replaceAll(":", "");
   const keys: LayoutKeyframe[] = [
     { at, ...from },
-    { at: at + frames, ...to, curve: CAMERA_EASE },
+    { at: at + travelFrames, ...to, curve: CAMERA_EASE },
   ];
-  const rect = morphRect(frame, keys);
+  const pose = track ? carryTrackPose(track, frame - at, travelFrames, fps, { width, height }) : undefined;
+  const t = (frame - at) / travelFrames;
+  const radius = from.radius + (to.radius - from.radius) * clamp01(t);
+  const rect = pose ? { ...pose.rect, radius } : morphRect(frame, keys);
   const next = morphRect(frame + 1, keys);
   const prev = morphRect(frame - 1, keys);
-  const vx = (next.x + next.width / 2 - (prev.x + prev.width / 2)) / 2;
-  const vy = (next.y + next.height / 2 - (prev.y + prev.height / 2)) / 2;
+  const vx = pose?.velocity.x ?? (next.x + next.width / 2 - (prev.x + prev.width / 2)) / 2;
+  const vy = pose?.velocity.y ?? (next.y + next.height / 2 - (prev.y + prev.height / 2)) / 2;
   const sx = Math.min(Math.abs(vx) * 0.15, maxBlur);
   const sy = Math.min(Math.abs(vy) * 0.15, maxBlur);
   const blurred = sx > 0.4 || sy > 0.4;
-  const t = (frame - at) / frames;
   // Blur swap around the element: A leaves over the first 35%, B builds over the last 40%.
-  const out = clamp01(t / 0.35);
-  const inn = clamp01((t - 0.6) / 0.4);
+  const breaking = track?.intent === "break";
+  const out = breaking ? Number(t >= 0.5) : clamp01(t / 0.35);
+  const inn = breaking ? Number(t >= 0.5) : clamp01((t - 0.6) / 0.4);
+  const scaleBase = track ? track.to.rect.width * width : to.width;
+  const transformOrigin = pose
+    ? `${rect.x + pose.pivot.x * rect.width}px ${rect.y + pose.pivot.y * rect.height}px`
+    : undefined;
   return (
     <AbsoluteFill>
-      <Sequence durationInFrames={Math.ceil(at + frames * 0.35) + 1} layout="none" name="Before carry">
-        <AbsoluteFill style={{ opacity: 1 - out, filter: out > 0 ? `blur(${8 * out}px)` : undefined }}>
+      <Sequence
+        durationInFrames={Math.ceil(at + travelFrames * (breaking ? 0.5 : 0.35)) + 1}
+        layout="none"
+        name="Before carry"
+      >
+        <AbsoluteFill style={{ opacity: 1 - out, filter: !breaking && out > 0 ? `blur(${8 * out}px)` : undefined }}>
           {before}
         </AbsoluteFill>
       </Sequence>
-      <Sequence from={Math.floor(at + frames * 0.6)} layout="none" name="After carry">
-        <AbsoluteFill style={{ opacity: inn, filter: inn < 1 ? `blur(${8 * (1 - inn)}px)` : undefined }}>
+      <Sequence from={Math.floor(at + travelFrames * (breaking ? 0.5 : 0.6))} layout="none" name="After carry">
+        <AbsoluteFill style={{ opacity: inn, filter: !breaking && inn < 1 ? `blur(${8 * (1 - inn)}px)` : undefined }}>
           {after}
         </AbsoluteFill>
       </Sequence>
@@ -83,8 +104,13 @@ export const SharedCarry: React.FC<SharedCarryProps> = ({
             </filter>
           </svg>
         ) : null}
-        {carry(rect, rect.width / to.width)}
+        <AbsoluteFill
+          style={{ transform: pose?.rotation ? `rotate(${pose.rotation}deg)` : undefined, transformOrigin }}
+        >
+          {carry(rect, rect.width / scaleBase)}
+        </AbsoluteFill>
       </AbsoluteFill>
+      {pose?.depth === "behind-matte" && pose.matte ? foreground?.(pose.matte, frame) : null}
     </AbsoluteFill>
   );
 };
@@ -171,13 +197,20 @@ export const sharedCarrySchema = z.object({
   maxBlur: z.number().min(0).max(20),
   headline: z.string(),
   caption: z.string(),
+  track: carryTrackSchema.optional(),
 });
 
 export type SharedCarryPreviewProps = z.infer<typeof sharedCarrySchema>;
 
 export const SHARED_CARRY_FRAMES = 96;
 
-export const SharedCarryPreview: React.FC<SharedCarryPreviewProps> = ({ frames, maxBlur, headline, caption }) => {
+export const SharedCarryPreview: React.FC<SharedCarryPreviewProps> = ({
+  frames,
+  maxBlur,
+  headline,
+  caption,
+  track,
+}) => {
   const { width, height } = useVideoConfig();
   const u = Math.min(width, height) / 1080;
   const vertical = height > width;
@@ -262,7 +295,15 @@ export const SharedCarryPreview: React.FC<SharedCarryPreviewProps> = ({ frames, 
         before={before}
         after={after}
         maxBlur={maxBlur}
-        carry={(rect, scale) => <ChartCard rect={rect} scale={scale} base={to} u={u} />}
+        track={track}
+        carry={(rect, scale) => (
+          <ChartCard
+            rect={rect}
+            scale={scale}
+            base={track ? { ...to, width: track.to.rect.width * width, height: track.to.rect.height * height } : to}
+            u={u}
+          />
+        )}
       />
     </AbsoluteFill>
   );

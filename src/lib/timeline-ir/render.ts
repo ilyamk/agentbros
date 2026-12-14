@@ -1,4 +1,4 @@
-import type { Rational } from "../../types/timeline";
+import type { Rational, TimelineClip } from "../../types/timeline";
 import { numeric } from "./rational";
 
 /** Quantize shared boundaries upward exactly once; adjacent clips cannot drift. */
@@ -21,6 +21,27 @@ export function mediaTiming(
     trimAfter: Math.round((numeric(source.end) * outputFps) / numeric(source.timebase)),
     playbackRate: numeric(rate),
   };
+}
+
+/** Decode neighbouring media only on explicit request. The edit and sound clocks stay fixed. */
+export function handleTiming(
+  clip: Pick<TimelineClip, "id" | "source" | "rate" | "payload">,
+  asset: { kind: string; durationSec?: number } | undefined,
+  fps: number,
+  owned: number,
+  before: number,
+  after: number,
+) {
+  const timing = mediaTiming(clip.source, clip.rate, fps);
+  if (!before && !after) return timing;
+  if (asset?.kind !== "video" || !asset.durationSec || clip.payload?.scene || clip.payload?.loop)
+    throw new Error(`Moving handles require a registered, unlooped source video on clip ${clip.id}`);
+  const offset = before * timing.playbackRate;
+  const trimBefore = timing.trimBefore - offset;
+  const trimAfter = after ? Math.ceil(timing.trimBefore + (owned + after) * timing.playbackRate) : timing.trimAfter;
+  if (!Number.isSafeInteger(offset) || trimBefore < 0 || trimAfter > Math.floor(asset.durationSec * fps + 1e-6))
+    throw new Error(`No frame-exact source handles for ${clip.id}. Trim the cut, adjust speed or choose hold.`);
+  return { ...timing, trimBefore, trimAfter };
 }
 
 /** Freeze the selected render inputs so a frame cannot mutate later frames. */

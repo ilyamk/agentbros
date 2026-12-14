@@ -16,6 +16,7 @@ import {
   LibraryResponseSchema,
   ProjectViewResponseSchema,
   ProjectsResponseSchema,
+  StudioPageSchema,
   SSE_EVENTS,
   StudioOpenRequestSchema,
   StudioOpenResponseSchema,
@@ -197,6 +198,22 @@ export class HttpApiClient implements ApiClient {
     return parse(LibraryResponseSchema, await this.request("GET", "/api/library", undefined, undefined, signal));
   }
 
+  async catalogue(
+    scope: "attention" | "materials" | "operations",
+    project?: string,
+    q?: string,
+    cursor?: string,
+    signal?: AbortSignal,
+  ) {
+    const params = new URLSearchParams();
+    if (q) params.set("q", q);
+    if (cursor) params.set("cursor", cursor);
+    const prefix = project ? "/api/projects/" + encodeURIComponent(project) : "/api";
+    return parse(
+      StudioPageSchema,
+      await this.request("GET", prefix + "/" + scope + "?" + params, undefined, undefined, signal),
+    );
+  }
   async projects(signal?: AbortSignal) {
     return parse(ProjectsResponseSchema, await this.request("GET", "/api/projects", undefined, undefined, signal));
   }

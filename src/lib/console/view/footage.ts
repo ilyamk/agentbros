@@ -35,7 +35,7 @@ export function footageSteps(next: FootageNext, starts: Map<string, string>, now
             ? "awaiting-gate"
             : next.action === "stop"
               ? "blocked"
-              : "running"
+              : "ready"
           : "pending";
     const started = starts.get(step.id);
     return {
@@ -124,7 +124,11 @@ export function footageWaiting(
       maxAdmissibleUsd: money.maxAdmissibleUsd,
       budgetAfterUsd:
         ceiling !== undefined && amountUsd !== null
-          ? Math.max(0, Math.round((ceiling - money.reservedUsd - money.spentUsd - amountUsd) * 1e6) / 1e6)
+          ? Math.max(
+              0,
+              Math.round(((money.availableUsd ?? ceiling - money.reservedUsd - money.spentUsd) - amountUsd) * 1e6) /
+                1e6,
+            )
           : null,
       ceilingUsd: ceiling ?? null,
       summary: `${next.cost.minutes} min at list price (${next.cost.source}, ${next.cost.asOf}).`.slice(0, 240),

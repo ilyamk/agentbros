@@ -1,12 +1,16 @@
 # Architecture
 
-Last updated: 2026-12-10
+Last updated: 2026-12-13
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
 The whole repository on one page, for an agent or a person about to change the harness: what each part is for, how the parts connect, where each fact is defined, and how to extend the system without breaking its shape. It links to the area `AGENTS.md` files for detail and never restates their tables. When this page and an area `AGENTS.md` disagree, the area file and the code win; fix this page.
 
 Making a video is not covered here: that starts at the root [AGENTS.md](../AGENTS.md) ("Start here"). A shorter tour for people: [how it works](how-it-works.md).
+
+[Studio craft](studio-craft.md) follows a shot from a playbook brief through editable recipe templates, timeline source handles, monitor mixes and delivery. The plan records intent and comparison evidence. The edit journal owns the cut. Render receipts bind the picture and mix. Human review remains mandatory for manual delivery.
+
+[Optical Lab](optical-lab.md) links shot planning, the `scene.optical` template, the WebGL and Three.js renderers, a timeline transition and a Blender plate.
 
 ## What the system is
 
@@ -20,6 +24,8 @@ Agent Bros. Pictures is a **harness**, not an app. Coding agents (Claude Code, C
 Projects may opt into a versioned experiment at a named step. The selection is pinned to the project and enters the step answer and its owner brief. The same checkout can compare independently rendered control and candidate projects. [Project experiments](experiments.md)
 
 The design rule behind all four: **decisions that can be computed live in code and data; judgement lives with agents; approvals belong to the user.** An agent never works out the next step from prose. It asks `pnpm next`, which reads the project's files and answers.
+
+A bound project may retain a [direction plan](playbooks.md#direction-and-review) in `pipeline/playbook-plan.json`. The route supplies one cue per step. Beat-level comparisons reference exact sources and renders. Their editorial notes cannot advance production gates.
 
 A project can pin a [film style card](film-styles.md). The film chain includes bounded guidance for each owning step, and render receipts retain the exact version.
 
@@ -125,6 +131,8 @@ Shot-level 3D techniques are discoverable through the motion library catalogue. 
 **Studio console.** Beside this loop, every CLI run appends to the project's journal (`pipeline/events.jsonl`) and the next-step answers start the console (`src/lib/console/`), which projects the project's files into a read model and applies the user's decisions by spawning the same CLIs with the user's words (`AGENTBROS_CHANNEL=console`, signed grant). A paused project refuses every non-control CLI with `PAUSED` ([console](console.md)).
 
 Paid generation inside any step goes `providers/` → `jobs/` (durable, resumable by operation ID) → `budget/` admission, with prices from `pricing.ts` and the model registry ([paid execution](paid-execution.md)).
+
+The console reads bounded project views and smaller home summaries from the same projector. `src/lib/console/view/catalogue.ts` reads full lists on demand for search and pagination. The journal can add descriptive work to a route. Only the existing decision and job paths may change its approvals or money.
 
 ## Single sources of truth
 

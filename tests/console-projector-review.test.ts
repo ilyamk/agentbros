@@ -142,7 +142,8 @@ describe("money", () => {
       ].join("\n") + "\n",
     );
     const { money } = readMoney(f.paths);
-    assert.equal(money.spentUsd, 0.25, "only the row no store job covers");
+    assert.equal(money.spentUsd, 0);
+    assert.equal(money.estimatedUsd, 0.25, "only the row no store job covers");
     assert.equal(money.reservedUsd, 1);
     assert.equal(
       ledgerOperationId({
@@ -230,7 +231,8 @@ describe("money", () => {
       }) + "\n",
     );
     let home: ProjectsResponse = await source.listProjects();
-    assert.equal(home.monthSpentUsd, 0.5);
+    assert.equal(home.monthSpentUsd, 0);
+    assert.equal(home.monthEstimatedUsd, 0.5);
     assert.equal(source.monthUnknownPriced, 0);
     writeFileSync(
       path.join(f.pipeline, "cost-ledger.jsonl"),
@@ -246,7 +248,8 @@ describe("money", () => {
       { flag: "a" },
     );
     home = await source.listProjects();
-    assert.equal(home.monthSpentUsd, undefined, "a partial total is not shown as the month's spend");
+    assert.equal(home.monthSpentUsd, 0);
+    assert.equal(home.monthUnknownPriced, 1);
     assert.equal(source.monthUnknownPriced, 1);
     source.close();
   });
@@ -269,6 +272,12 @@ describe("money", () => {
     assert.equal(readMoney(f.paths, { since: now + 60_000 }).money.unknownPriced, 0, "another month does not");
     const source = new ProjectorDataSource(f.root, { now: () => now + 40 * 24 * 3600_000 });
     assert.equal((await source.listProjects()).monthSpentUsd, 0, "last month's job does not hide this month's total");
+    store.releaseReservation("elevenlabs:old", {
+      confirmationId: "receipt-1",
+      reason: "confirmed-no-charge",
+      source: "provider",
+    });
+    assert.equal(readMoney(f.paths).money.unknownPriced, 0);
     source.close();
   });
 });

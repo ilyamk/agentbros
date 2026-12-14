@@ -1,6 +1,7 @@
 import { patchAuthoredCopy } from "./authored-copy";
 import { EditCommandSchema, VisualReframesSchema, type EditCommand, type TimelineIR } from "../../types/timeline";
 import { validateTimeline, clipDuration, outputToSource, compileTimelineIR } from "./compiler";
+import { CUT_PRESENTATIONS, cutReferenceFrames, invalidCutProps, isCutPresentation } from "../fx/cut-transitions";
 import { add, sub, compare, fraction } from "./rational";
 import { replaceSpeechOnTimeline } from "./speech-replacement";
 
@@ -222,6 +223,16 @@ export function applyEdit(input: unknown, rawCommand: unknown): TimelineIR {
         clip.rate = cmd.rate;
         break;
       case "transition":
+        if (cmd.transition.kind === "presentation" && cmd.transition.source === "editor") {
+          const { block, duration, props } = cmd.transition;
+          if (!isCutPresentation(block)) throw new Error(`Unsupported timeline transition: ${block}`);
+          const { minFrames, maxFrames } = CUT_PRESENTATIONS[block];
+          const frames = cutReferenceFrames(duration, ir.timebase);
+          if (frames < minFrames || frames > maxFrames)
+            throw new Error(`Invalid transition duration for ${block}: use ${minFrames}–${maxFrames} frames at 30 fps`);
+          const invalid = invalidCutProps(block, props ?? {});
+          if (invalid.length) throw new Error(`Invalid transition properties for ${block}: ${invalid.join(", ")}`);
+        }
         clip.transition = cmd.transition;
         break;
       case "captions":

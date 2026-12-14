@@ -19,6 +19,7 @@ import {
   PROJECTS_DIR,
   ProjectIdSchema,
   StreamQuerySchema,
+  StudioQuerySchema,
   StudioOpenRequestSchema,
   ThumbQuerySchema,
 } from "../../../types/console";
@@ -41,6 +42,7 @@ import { resolveMedia, serveMedia } from "../media";
 import type { SseHub } from "../sse";
 import type { ThumbnailService } from "../thumbs";
 import type { projectSettings } from "../project-settings";
+import { studioPage } from "../view/catalogue";
 import { isProject } from "../view/build";
 import { projectPaths } from "../view/files";
 
@@ -116,6 +118,16 @@ export async function handleRead(
   if (second === "projects" && third === undefined) {
     parseQuery(query, EMPTY_QUERY);
     sendJson(res, 200, await context.source.listProjects());
+    return true;
+  }
+  if ((second === "attention" || second === "materials") && third === undefined) {
+    const options = parseQuery(query, StudioQuerySchema);
+    sendJson(res, 200, studioPage(context.rootDir, second, options, await context.source.listProjects()));
+    return true;
+  }
+  if (second === "projects" && (fourth === "materials" || fourth === "operations") && !rest.length) {
+    const project = requireProject(context.rootDir, third);
+    sendJson(res, 200, studioPage(context.rootDir, fourth, parseQuery(query, StudioQuerySchema), project));
     return true;
   }
   if (second === "projects" && fourth === "view" && !rest.length) {

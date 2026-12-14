@@ -64,6 +64,23 @@ export const PlaybookRouteSchema = z.discriminatedUnion("kind", [
     .strict(),
 ]);
 
+export const PlaybookFormatSchema = z.enum(["vertical", "square", "landscape"]);
+export type PlaybookFormat = z.infer<typeof PlaybookFormatSchema>;
+
+const cue = z.string().trim().min(8).max(300);
+export const PlaybookDirectionSchema = z
+  .object({
+    opening: cue,
+    development: cue,
+    landing: cue,
+    sound: cue,
+    comparison: cue,
+    reject: cue,
+    repair: cue,
+    viewerTest: cue,
+  })
+  .strict();
+
 /** Where a film is published. Safe zones per format: CAPTION_SAFE_ZONE and the UI bands in src/lib/captions/readability.ts. */
 export const PlaybookPlatformSchema = z.enum([
   "tiktok",
@@ -83,7 +100,7 @@ export const PlaybookPlatformSchema = z.enum([
 export const PlaybookProfileSchema = z
   .object({
     platform: PlaybookPlatformSchema,
-    formats: z.array(z.enum(["vertical", "square", "landscape"])).min(1),
+    formats: z.array(PlaybookFormatSchema).min(1),
     /** Length band in seconds that works for this task on this platform. */
     durationSec: z.object({ min: z.number().positive(), max: z.number().positive() }).strict(),
     /** Integrated loudness target, when the platform states or normalises to one. */
@@ -207,6 +224,11 @@ export const PlaybookSchema = z
     /** Delivery facts per platform. */
     profiles: z.array(PlaybookProfileSchema).optional(),
     starter: PlaybookStarterSchema.optional(),
+    /** An explicit null retains the clean plate instead of applying an unsupported block. */
+    adaptations: z
+      .partialRecord(PlaybookFormatSchema, z.record(PlaybookIdSchema, PlaybookIdSchema.nullable()))
+      .optional(),
+    direction: PlaybookDirectionSchema.optional(),
     variants: z.array(PlaybookVariantSchema).optional(),
     /** Accepted real projects; required for `proven`. */
     evidence: z.array(PlaybookEvidenceSchema).optional(),

@@ -82,7 +82,7 @@ export function readAutonomy(paths: ProjectPaths, storeCeilingUsd?: number): Sec
 const KIND = new Set(["image", "video", "audio", "model3d", "text", "json"]);
 const url = z.url();
 
-export function readAssets(paths: ProjectPaths): Section<AssetSummary[]> {
+export function readAssets(paths: ProjectPaths, limit = 5000): Section<AssetSummary[]> {
   const file = path.join(paths.projectDir, "pipeline", "asset-registry.json");
   const raw = readJsonObject(file);
   if (raw === undefined) return { value: [], advisories: [] };
@@ -122,15 +122,15 @@ export function readAssets(paths: ProjectPaths): Section<AssetSummary[]> {
         : {}),
       ...(Object.keys(licence).length ? { licence } : {}),
       ...(billing.status === "reported" && billing.apiUsd !== undefined ? { costUsd: billing.apiUsd } : {}),
-      ...(text(asset.provenance.generationJobId, 128)
-        ? { generation: text(asset.provenance.generationJobId, 128) }
+      ...(text(asset.provenance.generationJobId, 200)
+        ? { generation: text(asset.provenance.generationJobId, 200) }
         : {}),
       usedIn: [...new Set(usedBy.get(where.path) ?? [])].slice(0, 256).map((entry) => entry.slice(0, 256)),
       sha256: asset.hash,
       ...(thumbnailKind ? { thumbnail: { path: where.path, kind: thumbnailKind, sha256: asset.hash } } : {}),
     });
   }
-  return { value: assets.slice(0, 5000), advisories: [] };
+  return { value: assets.slice(0, limit), advisories: [] };
 }
 
 // --- QA and delivery ---
@@ -229,7 +229,7 @@ export function readCards(paths: ProjectPaths, project: string, now: number): Se
   const files = new Map<string, string>();
   for (const card of [...scan.cards, ...scan.expired])
     files.set(card.id, rel(paths, path.join(paths.projectDir, CARDS_DIR, `${card.id}.json`)));
-  return { value: { cards: orderViewCards(scan.cards), expired: scan.expired, files }, advisories };
+  return { value: { cards: orderViewCards(scan.cards, scan.cards.length), expired: scan.expired, files }, advisories };
 }
 
 // --- Step guard ---

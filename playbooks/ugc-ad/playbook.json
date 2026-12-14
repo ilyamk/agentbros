@@ -220,7 +220,9 @@
     "For a paid placement, captions clear the ad interface (footage:next --placement ad passes captions:place --placement ad); an on-screen CTA is checked on the platform's ad safe-zone template",
     "Paid ads carry only commercially licensed music, never a trending sound taken from the feed"
   ],
-  "benchmarks": [],
+  "benchmarks": [
+    "ugc-ad"
+  ],
   "intake": [
     {
       "ask": "Is the video already recorded? Who is on camera: you, a hired creator, or a real customer?",
@@ -370,5 +372,15 @@
       },
       "changes": "The creator records the whole script once per hook. Each take is its own source project and recut (project:new, then footage:next --project <id>-hook-b --playbook ugc-ad --source <take>), so no hook is spliced onto another take's body; 3-5 variants per ad group is TikTok's guidance."
     }
-  ]
+  ],
+  "direction": {
+    "opening": "Lead with a disclosed, authentic attempt and the product in the first three seconds.",
+    "development": "Keep the creator's natural cadence through the real demonstration.",
+    "landing": "Let the qualification and required disclosure remain legible at phone size.",
+    "sound": "Preserve live sound and a natural intake of breath around the claim.",
+    "comparison": "Compare a continuous demonstration with one cut to the actual detail.",
+    "reject": "A scripted splice changes personal experience into a guarantee.",
+    "repair": "Restore the full take and separate sourced brand copy from personal testimony.",
+    "viewerTest": "Can viewers distinguish the author's experience from a brand claim?"
+  }
 }

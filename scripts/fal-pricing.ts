@@ -307,6 +307,7 @@ runScript(async () => {
         failed: result.failed,
         records: result.records.length,
         requests: result.requests,
+        rateLimited: result.rateLimited,
         checkpointFile,
         syncedAt: result.syncedAt,
       },

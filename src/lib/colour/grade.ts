@@ -94,6 +94,7 @@ interface VideoFacts {
   height: number;
   pixFmt: string;
   colorSpace?: string;
+  transfer?: string;
   colorRange?: string;
   duration: number;
   hasAudio: boolean;
@@ -106,7 +107,7 @@ export function probeVideo(file: string): VideoFacts {
       "-v",
       "error",
       "-show_entries",
-      "stream=codec_type,width,height,pix_fmt,color_space,color_range:format=duration",
+      "stream=codec_type,width,height,pix_fmt,color_space,color_range,color_transfer:format=duration",
       "-of",
       "json",
       file,
@@ -123,6 +124,7 @@ export function probeVideo(file: string): VideoFacts {
       pix_fmt?: string;
       color_space?: string;
       color_range?: string;
+      color_transfer?: string;
     }[];
     format?: { duration?: string };
   };
@@ -135,6 +137,7 @@ export function probeVideo(file: string): VideoFacts {
     pixFmt: video.pix_fmt ?? "",
     colorSpace: video.color_space,
     colorRange: video.color_range,
+    transfer: video.color_transfer,
     duration: Number(data.format?.duration ?? 0) || 0,
     hasAudio: data.streams.some((s) => s.codec_type === "audio"),
   };
@@ -177,11 +180,13 @@ export interface RenderOptions {
   crf: number;
   matrix?: string;
   range?: string;
-  /** Spatial corrections over a single-segment grade: the window's cube applies on top of the base inside its mask. */
+  inputConverted?: boolean;
+  /** Masks use the absolute source clock, including when the base grade changes. */
   windows?: RenderWindow[];
 }
 
 export interface RenderWindow {
+  active?: { start: number; end: number }[];
   cube: string;
   /** A grey matte video (shape windows), or a `pnpm matte` alpha sequence. */
   mask:
@@ -197,6 +202,15 @@ export interface RenderWindow {
  */
 export function renderGraded(options: RenderOptions) {
   const facts = probeVideo(options.input);
+  if (
+    facts.transfer &&
+    ["smpte2084", "arib-std-b67", "log100", "log316"].includes(facts.transfer) &&
+    !options.inputConverted
+  )
+    throw new CliErrorObject({
+      code: "INVALID_INPUT",
+      message: "Supply an input conversion LUT for " + facts.transfer + " in every used grade before rendering Rec.709",
+    });
   const tags = decodeTags(facts, { matrix: options.matrix, range: options.range });
   const still = /\.(png|tiff?)$/i.test(options.output);
   const work = mkdtempSync(path.join(tmpdir(), "colour-render-"));
@@ -217,15 +231,17 @@ export function renderGraded(options: RenderOptions) {
     const lut = (cube: string | null) => (cube ? `lut3d=file=${cube}:interp=tetrahedral` : "null");
     const args = ["-v", "error", "-nostdin", "-y", "-i", options.input];
     const windows = options.windows ?? [];
-    if (windows.length && cubes.length !== 1)
-      throw new CliErrorObject({
-        code: "INVALID_INPUT",
-        message: "Windows apply to one grade, not to a per-shot timeline",
-      });
+    const during = (ranges: { start: number; end: number }[]) =>
+      ":enable='" + ranges.map((s) => `gte(t,${s.start})*lt(t,${s.end})`).join("+") + "'";
+
     if (windows.length) {
       const size = `${facts.width}:${facts.height}`;
+      const base =
+        cubes.length === 1
+          ? lut(cubes[0]!)
+          : cubes.flatMap((cube, i) => (cube ? [lut(cube) + during([options.segments[i]!])] : [])).join(",") || "null";
       const parts = [
-        `[0:v]${toRgb},${lut(cubes[0]!)},format=gbrp16le,split=${windows.length + 1}[b0]${windows.map((_, i) => `[c${i}]`).join("")}`,
+        `[0:v]${toRgb},setpts=PTS-STARTPTS,${base},format=gbrp16le,split=${windows.length + 1}[b0]${windows.map((_, i) => `[c${i}]`).join("")}`,
       ];
       windows.forEach((window, i) => {
         const cube = path.join(work, `w${i}.cube`);
@@ -255,7 +271,9 @@ export function renderGraded(options: RenderOptions) {
         parts.push(
           `[${i + 1}:v]format=gray${pad},scale=${size}:flags=bilinear${feather}${invert},format=gbrp16le${strength}[m${i}]`,
         );
-        parts.push(`[b${i}][w${i}][m${i}]maskedmerge[b${i + 1}]`);
+        parts.push(
+          `[b${i}][w${i}][m${i}]maskedmerge${window.active ? "=" + during(window.active).slice(1) : ""}[b${i + 1}]`,
+        );
       });
       parts.push(`[b${windows.length}]${back}[v]`);
       args.push("-filter_complex", parts.join(";"));

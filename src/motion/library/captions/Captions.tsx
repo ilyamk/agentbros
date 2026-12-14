@@ -14,8 +14,17 @@ export const StyledCaptionsPreview: React.FC<CaptionStyleProps> = (p) => (
   </PreviewFootage>
 );
 
-/** A cue on every word the viewer is pushed towards: marked or listed keywords, and with automatic emphasis each page's key word. */
+/** A cue on every word the viewer is pushed towards: marked or listed keywords, and with automatic emphasis each page's key word. Authored phrases give silent page cues. */
 export const captionCues = (p: CaptionStyleProps, fps = 30): Cue[] => {
+  if (p.phrasing)
+    return presetLayout(p, 1080, 1920)
+      .pages.filter((page) => page.start >= p.startOffsetSec)
+      .map((page) => ({
+        frame: Math.round((page.start - p.startOffsetSec) * fps),
+        kind: "reveal",
+        sfx: "none",
+        label: page.words.map((word) => word.text).join(" "),
+      }));
   const keys = new Set<object>();
   if (p.emphasis.source === "auto")
     for (const page of presetLayout(p, 1080, 1920).pages)

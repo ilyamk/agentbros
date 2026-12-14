@@ -1,6 +1,6 @@
 # Library — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
 [CLIs](../../scripts/AGENTS.md).
 
@@ -35,7 +35,7 @@ Last updated: 2026-12-10
 | `setup/`, `harness/` | First-run setup: key registry (`setup/keys.ts`, matched to `.env.example`), plan scopes and user report (`setup/plan.ts`); harness wiring (`harness/`; hooks installer, `hooksStatus` in `harness/hooks.ts`, 2026-11-17) | [SETUP.md](../../SETUP.md), [harnesses](../../docs/harnesses.md) |
 | `pipeline/` | Paths and footprint, creative checks and timeline render, QA and delivery. `route.ts` detects routes and supplies ordered playbook reads, suggestions for unbound projects and fresh memory | [delivery](../../docs/delivery.md) |
 | `workspace/` | Guarded cleanup plans (`cleanup.ts`) and source portability/output checks (`workspace/hygiene.ts`) | [cleanup](../../docs/cleanup.md) |
-| `playbooks/` | Task playbooks: load, bind a project (`project.ts`), match a request, resolve, validate, tagged lessons, index table | [playbooks](../../playbooks/AGENTS.md) |
+| `playbooks/` | Match, bind, adapt, rank optical and edit tools, compare cuts and check selected masters | [playbooks](../../playbooks/AGENTS.md) |
 | `memory/` | The user's local memory: store, index, query, consolidate | [memory](../../memory/AGENTS.md), [code](memory/AGENTS.md) |
 | `film/` | Bespoke film chain: steps and rules (`chain.ts`), film-type routes (`routes.ts`), briefs, critic pack, plan check, rubric | [production chain](../../docs/production-chain.md), [film types](../../docs/film-types.md) |
 | `feedback/` | The user's feedback on a watched film, recording or campaign variant: film table `feedback/route.ts`, records `feedback/store.ts`, film `apply.ts`, footage steps with baselines `feedback/footage.ts`, campaign fix drafts `feedback/campaign.ts`. `cli/user-words.ts` refuses placeholder `--answer`/quotes | [production chain](../../docs/production-chain/feedback.md) |
@@ -158,9 +158,9 @@ Hardening (2026-11-16): `audio/local-mix.ts` `scopeMixPlanSources` contains a pl
 
 Legacy cleanup (2026-11-16): ElevenLabs voiceover and forced alignment live in `elevenlabs/tts.ts`; `elevenlabs-scribe.ts` and `elevenlabs-music.ts` stay at their protected paths.
 
-Environment prefix (2026-11-16): every repository environment variable uses `AGENTBROS_` (the old `AVC_` prefix is gone, e.g. `AGENTBROS_MEMORY_ROOT`, `AGENTBROS_NO_SPEND`, `AGENTBROS_FAL_PRICES`); new variables must use it too.
+Environment prefix (2026-11-16): every repo environment variable, new ones too, uses `AGENTBROS_`, not the old `AVC_` (e.g. `AGENTBROS_MEMORY_ROOT`, `AGENTBROS_NO_SPEND`, `AGENTBROS_FAL_PRICES`).
 Rules as code (2026-11-16): `lintProjectCode` runs the render rules over `src/projects/<id>`; `workspace/hygiene.ts` owns `MEDIA_BINARY`/`TRACKED_MEDIA_FOLDERS` for `repo:hygiene --check`.
 Autonomy policy (2026-11-17): `autonomy/policy.ts` reads and appends `pipeline/policy.json`; `jobs/store.ts` binds to its budget (ceiling, per-job, providers, user-bound quotes) ([autonomy](../../docs/production-chain/autonomy.md)). Pre-answers (2026-11-17): `autonomy/pre-answers.ts` checks each key against the project and options; `autonomy/project.ts` opens a film or a recording's source project; `footage/policy.ts` (read) and `footage/policy-apply.ts` (write, ledger) answer the caption style and shorts approval.
 Step guard (2026-11-17): `runScript` loads `step-lease/guard.ts` only when `--project` names a project with `pipeline/session/lease.json`; `AGENTBROS_STEP_GUARD=warn|enforce|off`, unset: `effectiveGuardMode` (enforce for an autonomous policy or benchmark, else warn); `AGENTBROS_STEP_ADMITTED` admits an admitted command's children ([step lease](../../docs/step-lease.md)). Stale only from another step's seal: refreshed in place (`stepRecords`, 2026-11-28).
-Paid path (2026-11-17): `BUDGET_EXCEEDED` carries amounts; `cost:report` lists unreconciled jobs; fal inlines local `_url`; `models/capabilities.ts` is the vocabulary ([guide](../../docs/fal-catalogue.md#capabilities)).
-Console (2026-11-17, RFC 0004): `console/` journal (`cli.*` into an existing `pipeline/`; id `console` reserved), server, bundle, Studio, `view/`, `notify*.ts`, journal replay (`replay.ts`); a live older server may yield a pairing link.
+Paid path (2026-11-17): `BUDGET_EXCEEDED` carries amounts; `cost:report` lists unreconciled jobs; fal inlines `_url` paths, uploads >10MiB (`jobs/fal-uploads.ts`, 2026-12-11); `models/capabilities.ts` is the vocabulary ([guide](../../docs/fal-catalogue.md#capabilities)).
+Console (2026-12-12, RFC 0004) uses `view/catalogue.ts` and `view/money.ts`. Label capped previews. Wait for builds on navigation only. Include campaign tools in hook matchers.

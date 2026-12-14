@@ -21,7 +21,7 @@ import { listFeedback } from "../feedback/store";
 import type { ConsoleEvent, InboxDecisionFile } from "../../types/console";
 import type { GenerationJob } from "../jobs/types";
 import type { ProjectPaths } from "./view/files";
-import { jobCostUsd, ledgerOperationId, openStore, readLedgerRows } from "./view/money";
+import { unknownPrice, jobCostUsd, ledgerOperationId, openStore, readLedgerRows } from "./view/money";
 
 export type Rejection = { step: string; at: number };
 export type WastedSpend = {
@@ -146,8 +146,6 @@ const madeAt = (job: GenerationJob): number | undefined =>
   time(job.history.at(-1)?.at) ??
   time(job.updatedAt);
 
-/** A job whose price is unknown until a receipt arrives (the money panel's rule: `user-bound` quotes). */
-const unknownPrice = (job: GenerationJob) => job.quote.confidence === "user-bound" && !job.receipt;
 /** States in which a job produced (or may have produced) a billed output. */
 const PRODUCED = new Set(["validated", "published", "running", "queued", "unknown", "submitting"]);
 
@@ -197,12 +195,8 @@ export function wastedSpend(
   for (const row of readLedgerRows(paths)) {
     const id = ledgerOperationId(row);
     if (id !== undefined && storeIds.has(id)) continue;
-    const usd =
-      typeof row.actualUsd === "number"
-        ? row.actualUsd
-        : typeof row.estimatedUsd === "number"
-          ? row.estimatedUsd
-          : null;
+    if (row.actualUsd == null && row.estimatedUsd != null) continue;
+    const usd = row.actualUsd ?? null;
     consider(spendStep({ stage: row.stage }), time(row.ts), usd);
   }
   result.usd = Math.round(result.usd * 1_000_000) / 1_000_000;

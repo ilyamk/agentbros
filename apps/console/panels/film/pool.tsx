@@ -128,8 +128,8 @@ function PoolJudgement({ pool }: { pool: FilmPool }) {
         <div className="flex flex-col gap-1">
           <p className="text-xs text-muted-foreground">{t.pairwise}</p>
           <ul className="flex flex-wrap gap-1.5 text-xs" data-pairs="">
-            {pool.pairs.map((pair) => (
-              <li key={`${pair.a}|${pair.b}`} className="rounded bg-card px-1.5 py-0.5 font-mono">
+            {pool.pairs.map((pair, index) => (
+              <li key={`${pair.a}|${pair.b}|${index}`} className="rounded bg-card px-1.5 py-0.5 font-mono">
                 {pair.agreed && pair.winner
                   ? f(t.pairWon, { winner: pair.winner, loser: pair.winner === pair.a ? pair.b : pair.a })
                   : f(t.pairSplit, { a: pair.a, b: pair.b })}

@@ -25,7 +25,7 @@ export const railInput = (view: ProjectView): RailInput => ({
 export const MOTIONS = ["orbit", "pulse", "check", "error", "stale", "skipped", "ready", "pending"] as const;
 export type Motion = (typeof MOTIONS)[number];
 
-export function stepMotion(status: StepStatus, isCurrent = false): Motion {
+export function stepMotion(status: StepStatus): Motion {
   switch (status) {
     case "running":
       return "orbit";
@@ -43,9 +43,9 @@ export function stepMotion(status: StepStatus, isCurrent = false): Motion {
     case "skipped":
       return "skipped";
     case "ready":
-      return isCurrent ? "orbit" : "ready";
+      return "ready";
     case "pending":
-      return isCurrent ? "orbit" : "pending";
+      return "pending";
   }
 }
 
@@ -55,11 +55,12 @@ export const motionTone = (status: StepStatus, isCurrent = false): Tone => stepT
 export const CLOSED: ReadonlySet<StepStatus> = new Set(["done", "skipped"]);
 
 /** Where the steps of a view come from. `template` is the fixed render → QA → delivery finish of `timeline-next.ts`. */
-export type Origin = "template" | "film" | "footage" | "route";
+export type Origin = "template" | "film" | "footage" | "route" | "mixed";
 
 const TEMPLATE_IDS = new Set(["render", "qa", "delivery", "done"]);
 
 export function stepOrigin(input: RailInput): Origin {
+  if (input.steps.some((step) => step.origin === "agent")) return "mixed";
   if (input.route === "film" || input.route === "replica") return "film";
   if (input.route === "footage") return "footage";
   if (

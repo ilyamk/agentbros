@@ -1,0 +1,563 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "endpoint": "alibaba/happy-wan/text-to-video",
+      "title": "Happy Wan — Text to video",
+      "family": "happy-wan",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "Text only: image_urls, video_urls, audio_urls and video_url are not fields of this mode; the provider drops them without error and bills output seconds only (live run 2026-12-10). For a space, person or sound from reference media use reference-to-video."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Text to video",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "const": "t2v"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/text-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan/image-to-video",
+      "title": "Happy Wan — Image to video",
+      "family": "happy-wan",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "end_image_url is required and image_url optional, as the validator reports; which frame each one controls is not documented."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Image to video",
+        "required": [
+          "prompt",
+          "end_image_url"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "end_image_url": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "const": "i2v"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/image-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan/reference-to-video",
+      "title": "Happy Wan — Reference to video",
+      "family": "happy-wan",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "video_urls, image_urls and audio_urls are all required and non-empty (at most 10, 50 and 10 items). To use a video as the space reference, also pass a frame of it as an image and an audio track (for example the source's own sound).",
+        "Billing counts the measured input video seconds as well as the output seconds; pnpm hf:quote --provider-estimate shows the current description."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Reference to video",
+        "required": [
+          "prompt",
+          "video_urls",
+          "image_urls",
+          "audio_urls"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "mode": {
+            "type": "string",
+            "const": "omni_reference"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/reference-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan/video-edit",
+      "title": "Happy Wan — Video edit",
+      "family": "happy-wan",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "Duration is fixed by the source video (the validator only accepts -1; omit it). There is no aspect_ratio field. Optional image_urls and audio_urls must be non-empty when present (at most 50 and 10 items).",
+        "Edits the source clip and keeps its camera motion; it does not invent a new camera path."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Video edit",
+        "required": [
+          "prompt",
+          "video_url"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "const": -1
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "mode": {
+            "type": "string",
+            "const": "video_edit"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/video-edit",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan-prime/text-to-video",
+      "title": "Happy Wan Prime — Text to video",
+      "family": "happy-wan-prime",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "Text only: image_urls, video_urls, audio_urls and video_url are not fields of this mode; the provider drops them without error and bills output seconds only (live run 2026-12-10). For a space, person or sound from reference media use reference-to-video."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Prime Text to video",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "const": "t2v"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/text-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan-prime/image-to-video",
+      "title": "Happy Wan Prime — Image to video",
+      "family": "happy-wan-prime",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "end_image_url is required and image_url optional, as the validator reports; which frame each one controls is not documented."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Prime Image to video",
+        "required": [
+          "prompt",
+          "end_image_url"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "end_image_url": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string",
+            "const": "i2v"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/image-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan-prime/reference-to-video",
+      "title": "Happy Wan Prime — Reference to video",
+      "family": "happy-wan-prime",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "video_urls, image_urls and audio_urls are all required and non-empty (at most 10, 50 and 10 items). To use a video as the space reference, also pass a frame of it as an image and an audio track (for example the source's own sound).",
+        "Billing counts the measured input video seconds as well as the output seconds; pnpm hf:quote --provider-estimate shows the current description."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Prime Reference to video",
+        "required": [
+          "prompt",
+          "video_urls",
+          "image_urls",
+          "audio_urls"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 45
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "21:9",
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16"
+            ]
+          },
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "mode": {
+            "type": "string",
+            "const": "omni_reference"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/reference-to-video",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    },
+    {
+      "endpoint": "alibaba/happy-wan-prime/video-edit",
+      "title": "Happy Wan Prime — Video edit",
+      "family": "happy-wan-prime",
+      "usageNotes": [
+        "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+        "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+        "Duration is fixed by the source video (the validator only accepts -1; omit it). There is no aspect_ratio field. Optional image_urls and audio_urls must be non-empty when present (at most 50 and 10 items).",
+        "Edits the source clip and keeps its camera motion; it does not invent a new camera path."
+      ],
+      "schema": {
+        "type": "object",
+        "title": "Happy Wan Prime Video edit",
+        "required": [
+          "prompt",
+          "video_url"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p",
+              "720p",
+              "1080p"
+            ]
+          },
+          "generate_audio": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "const": -1
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 50
+          },
+          "audio_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 10
+          },
+          "mode": {
+            "type": "string",
+            "const": "video_edit"
+          }
+        }
+      },
+      "probe": {
+        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/video-edit",
+        "observedAt": "2026-12-10",
+        "method": "estimate-validator"
+      }
+    }
+  ]
+}

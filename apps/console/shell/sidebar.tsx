@@ -3,7 +3,7 @@
  * The footer carries the copyright, licence and version line.
  */
 import type { ProjectSummary } from "@contract";
-import { BarChart3, Clapperboard, Home, Library, Search, Settings } from "lucide-react";
+import { BarChart3, Clapperboard, Home, Inbox, Images, FolderOpen, Library, Search, Settings } from "lucide-react";
 import { useI18n } from "@/i18n";
 import { useConsole } from "@/store/context";
 import { projectHref, useRoute } from "@/lib/router";
@@ -60,16 +60,16 @@ export function SidebarNav({ onNavigate, onSearch }: { onNavigate?: () => void; 
   return (
     <nav aria-label={d.nav.main} className="flex h-full flex-col gap-4 p-3">
       <a href="#/" onClick={onNavigate} className="flex items-center gap-2 px-2 pt-1">
-        <Clapperboard className="size-5 text-sidebar-primary" aria-hidden="true" />
+        <Clapperboard className="size-7 text-sidebar-primary" aria-hidden="true" />
         <span className="flex flex-col leading-tight">
-          <span className="text-sm font-semibold">{d.app.name}</span>
-          <span className="text-xs text-muted-foreground">{d.app.console}</span>
+          <span className="text-base font-bold tracking-tight">{d.app.name}</span>
+          <span className="text-[10px] tracking-widest text-muted-foreground uppercase">{d.app.console}</span>
         </span>
       </a>
       <button
         type="button"
         onClick={onSearch}
-        className="flex items-center gap-2 rounded-md border bg-background/40 px-2 py-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 focus-visible:outline-none"
+        className="flex items-center gap-2 rounded-md border bg-background/40 lg:hidden px-2 py-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 focus-visible:outline-none"
       >
         <Search className="size-4" aria-hidden="true" />
         <span className="flex-1 text-start">{d.nav.search}</span>
@@ -87,6 +87,30 @@ export function SidebarNav({ onNavigate, onSearch }: { onNavigate?: () => void; 
             {d.nav.home}
           </a>
         </li>
+        {(
+          [
+            ["attention", Inbox, d.home.waiting],
+            ["projects", FolderOpen, d.home.projects],
+            ["materials", Images, d.studio.materials],
+          ] as const
+        ).map(([name, Icon, label]) => (
+          <li key={name}>
+            <a
+              href={"#/" + name}
+              onClick={onNavigate}
+              aria-current={route.name === name ? "page" : undefined}
+              className={cn(link, route.name === name && "bg-sidebar-accent font-medium")}
+            >
+              <Icon className="size-4" aria-hidden="true" />
+              {label}
+              {name === "attention" ? (
+                <span className="ms-auto text-status-waiting">
+                  {projects?.reduce((n, p) => n + p.waiting, 0) || null}
+                </span>
+              ) : null}
+            </a>
+          </li>
+        ))}
       </ul>
       <div className="flex min-h-0 flex-1 flex-col gap-1">
         <p className="px-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">{d.nav.projects}</p>

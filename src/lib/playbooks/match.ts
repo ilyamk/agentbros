@@ -105,7 +105,27 @@ function triggerRuns(request: string[], trigger: string): number[][] {
   return runs;
 }
 
+// Keep the original request for project lookup. A refused operation must not become
+// positive evidence for a variant or an exact-copy modifier.
+function requestedClauses(text: string): string {
+  return text
+    .replace(
+      /(^|[,;.!?\n])[^,;.!?\n]{1,90}?\s+(?:не\s+нуж(?:ен|ны|на|но)|(?:is|are)\s+not\s+(?:needed|required))(?=\s*[,;.!?\n]|\s*$)/giu,
+      "$1 ",
+    )
+    .replace(
+      /(?<!\p{L})(?:без|without|no)(?!\p{L})\s+[^,;.!?\n]+?\s+(?=(?:please|cut|make|create|edit|for|сделай|создай|смонтируй|для|нарежь)(?!\p{L}))/giu,
+      " ",
+    )
+    .replace(/(?:不要|无需|别(?!的|人)|禁止)(?!仅)[^，。！？,;.!?]*?(?=但是|而是|只要|[，。！？,;.!?]|$)/gu, " ")
+    .replace(
+      /(?<![\p{L}\p{N}])(?:без|не(?!\s+только)|никак(?:их|ой)|нет|without|no|not(?!\s+only)|don['’]t|do\s+not|avoid)(?![\p{L}\p{N}])[^,;.!?\n]*?(?=\s+(?:а|но|зато|вместо|but|instead|just|rather|then)(?!\p{L})|[,;.!?\n]|$)/giu,
+      " ",
+    );
+}
+
 export function modifiersOf(text: string): PlaybookModifier[] {
+  text = requestedClauses(text);
   if (REPLICA.test(text)) return ["replica"];
   // A remix clip is the material itself; a link or character reference is not a request to borrow its style.
   const remix =
@@ -131,7 +151,7 @@ export function scorePlaybook(
   text: string,
   playbook: Playbook,
 ): Pick<PlaybookCandidate, "score" | "specific" | "matched" | "variant"> {
-  const request = tokens(text.replace(URL, " "));
+  const request = tokens(requestedClauses(text.replace(URL, " ")));
   const generic = new Set((playbook.triggers.generic ?? []).map(normalise));
   const variantTriggers = (playbook.variants ?? []).flatMap((variant) =>
     triggersOf(variant.triggers).map((trigger) => ({ trigger, variant: variant.id as string | undefined })),
@@ -183,7 +203,7 @@ export function triggersOf(triggers: { en: string[]; ru: string[]; zh?: string[]
   return [...triggers.en, ...triggers.ru, ...(triggers.zh ?? [])];
 }
 
-const rank = (status: Playbook["status"]) => (status === "ready" ? 0 : 1);
+const rank = (status: Playbook["status"]) => (status === "draft" ? 1 : 0);
 
 function question(tied: Playbook[]): string {
   const options = tied.map((playbook) => `"${playbook.title}" (${playbook.summary})`).join(" or ");
@@ -199,8 +219,24 @@ export type MatchOptions = { projectExists?: (id: string) => boolean };
 
 /** Ranks the given playbooks against a request. Pure apart from `projectExists`: the tests feed it fixtures. */
 export function matchAgainst(text: string, playbooks: Playbook[], options: MatchOptions = {}): PlaybookMatch {
+  const requested = requestedClauses(text);
   const scored = playbooks
-    .map((playbook) => ({ playbook, ...scorePlaybook(text, playbook) }))
+    .map((playbook) => {
+      const hit = scorePlaybook(text, playbook);
+      // A multi-clip deliverable disambiguates the output from the long recording used as input.
+      if (
+        playbook.id === "shorts-from-long" &&
+        hit.specific &&
+        /\b(?:interview|recording|podcast|webinar|stream|episode|talk|footage|lecture)\b|подкаст|интервью|вебинар|запис|лекци|стрим|выпуск/iu.test(
+          requested,
+        ) &&
+        /(?:\binto\s+|нарежь|\bextract\b|сделай|вырежи).{0,85}?(?:\d+|two|three|four|five|several|два|три|четыре|пять|несколько)\s+(?:[\p{L}-]+\s+){0,3}(?:clips|shorts|reels|клип|шортс|ролик)/iu.test(
+          requested,
+        )
+      )
+        hit.score += 2;
+      return { playbook, ...hit };
+    })
     .filter((entry) => entry.score > 0)
     .sort(
       (a, b) =>
@@ -233,7 +269,17 @@ export function matchAgainst(text: string, playbooks: Playbook[], options: Match
     candidates,
     tie,
     strength,
-    ...(tie ? { question: question(tied) } : {}),
+    ...(strength === "weak" &&
+    candidates.slice(0, 2).some((c) => c.id === "shorts-from-long") &&
+    candidates.slice(0, 2).some((c) => c.id === "footage-edit")
+      ? {
+          question: /[а-я]/iu.test(text)
+            ? "Нужен цельный монтаж или несколько самостоятельных клипов?"
+            : "One continuous edit or several standalone clips?",
+        }
+      : tie
+        ? { question: question(tied) }
+        : {}),
     modifiers: modifiersOf(text),
     ...(existingProject ? { existingProject } : {}),
   };

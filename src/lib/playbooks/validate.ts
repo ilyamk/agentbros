@@ -1,4 +1,5 @@
 /** Every name a playbook points to resolves in the repository. */
+import { formatProblems, readCatalogue } from "./starter";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { BenchSuiteSchema } from "../../types/bench";
@@ -40,6 +41,7 @@ export type KnownNames = {
   ids: string[];
   scripts: Record<string, string>;
   blocks: Set<string>;
+  formats?: Map<string, readonly string[]>;
   categories: Set<string>;
   benchmarks: Set<string>;
   styles?: Set<string>;
@@ -51,15 +53,13 @@ export function knownNames(root = playbooksRoot()): Required<KnownNames> {
   const scripts = (
     JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as { scripts: Record<string, string> }
   ).scripts;
-  const catalogue = JSON.parse(readFileSync(path.join(root, "docs/library/catalogue.json"), "utf8")) as {
-    items: { id: string; category: string }[];
-    styles?: { id: string }[];
-  };
+  const catalogue = readCatalogue(root);
   const suite = BenchSuiteSchema.parse(JSON.parse(readFileSync(path.join(root, "bench/suite.json"), "utf8")));
   return {
     ids: listPlaybookIds(root),
     scripts,
     blocks: new Set(catalogue.items.map((item) => item.id)),
+    formats: new Map(catalogue.items.map((item) => [item.id, item.formats])),
     categories: new Set(catalogue.items.map((item) => item.category)),
     benchmarks: new Set(suite.tasks.map((task) => task.id)),
     styles: new Set([...(catalogue.styles ?? []).map((style) => style.id), ...Object.keys(STYLE_PROFILES)]),
@@ -149,6 +149,7 @@ function newFieldProblems(playbook: Playbook, known: KnownNames): string[] {
         `profiles[${index}].captions: unknown caption profile ${profile.captions} (known: ${CAPTION_PROFILE_IDS.join(", ")})`,
       );
   });
+  if (known.formats) problems.push(...formatProblems(playbook, known.formats));
   if (playbook.starter) {
     for (const block of playbook.starter.blocks)
       if (!known.blocks.has(block)) problems.push(`starter: unknown library block ${block}`);
@@ -242,6 +243,7 @@ export function validatePlaybookRefs(root = playbooksRoot(), options: { strictBe
       );
       continue;
     }
+    if (!parsed.data.direction) problems.push(`${id}: missing direction cues`);
     if (parsed.data.id !== id) problems.push(`${id}: id "${parsed.data.id}" differs from its folder`);
     if (!existsSync(path.join(root, PLAYBOOKS_DIR, id, "AGENTS.md"))) problems.push(`${id}: AGENTS.md is missing`);
     problems.push(...playbookProblems(parsed.data, root, known, options).map((problem) => `${id}: ${problem}`));

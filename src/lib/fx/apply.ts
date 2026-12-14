@@ -41,7 +41,7 @@ export function clearFxCommands(timeline: TimelineIR): EditCommand[] {
       .map((overlay): EditCommand => ({ type: "remove-overlay", overlayId: overlay.id })),
     ...timeline.tracks.flatMap((track) =>
       track.clips
-        .filter((clip) => clip.transition.kind === "presentation")
+        .filter((clip) => clip.transition.kind === "presentation" && clip.transition.source !== "editor")
         .map((clip): EditCommand => ({
           type: "transition",
           trackId: track.id,

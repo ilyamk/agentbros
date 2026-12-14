@@ -222,7 +222,8 @@ const seconds = (value: unknown): number | null => {
 };
 
 /** Stream-level checks that mirror recut:plan's refusals without decoding frames. */
-export function probeSource(file: string, rootDir: string): SourceInfo {
+type StreamChoice = { video: number; audio: number };
+export function probeSource(file: string, rootDir: string, streams?: StreamChoice): SourceInfo {
   const shown = displayPath(file, rootDir);
   const info: SourceInfo = {
     file: shown,
@@ -258,10 +259,33 @@ export function probeSource(file: string, rootDir: string): SourceInfo {
     (s: any) => s.codec_type === "video" && s.disposition?.attached_pic !== 1,
   );
   const audios = (probe.streams ?? []).filter((s: any) => s.codec_type === "audio");
-  const video = videos[0],
-    audio = audios[0];
+  const video = videos[streams?.video ?? 0],
+    audio = audios[streams?.audio ?? 0];
+  const multiple = videos.length > 1 || audios.length > 1;
+  if ((multiple && !streams) || (streams && (!video || !audio))) {
+    const labels = (list: typeof videos) =>
+      list
+        .map((s: any, i: number) =>
+          [i, s.codec_name, s.tags?.language, s.channels ? String(s.channels) + "ch" : s.width + "x" + s.height]
+            .filter((x) => x !== undefined)
+            .join("/"),
+        )
+        .join(", ");
+    return {
+      ...info,
+      problems: [
+        {
+          code: "streams",
+          message: `Select the required picture and production sound with --source, --video-stream and --audio-stream (zero-based within each type). Video [${labels(videos)}]. Audio [${labels(audios)}].`,
+        },
+      ],
+    };
+  }
   const parsed = path.parse(shown);
-  const fixedFile = path.join(parsed.dir, `${parsed.name}${parsed.ext.toLowerCase() === ".mp4" ? "-fixed" : ""}.mp4`);
+  const fixedFile =
+    multiple && streams
+      ? path.join(parsed.dir, `${parsed.name}-v${streams.video}-a${streams.audio}-${sha256File(file).slice(0, 16)}.mp4`)
+      : path.join(parsed.dir, `${parsed.name}${parsed.ext.toLowerCase() === ".mp4" ? "-fixed" : ""}.mp4`);
   if (video) {
     info.width = video.width ?? null;
     info.height = video.height ?? null;
@@ -298,6 +322,22 @@ export function probeSource(file: string, rootDir: string): SourceInfo {
     return m ? Number(m[1]) / Number(m[2]) : 30;
   })();
   const audioLonger = videoSec !== null && audioSec !== null && fps !== 30 && audioSec > videoSec + 1 / 30 + 1e-6;
+  // Reset picture and sound to one origin. Pad a late microphone with silence or trim its pre-roll.
+  const delta = Number(audio.start_time) - Number(video.start_time);
+  if (multiple && streams && !Number.isFinite(delta))
+    return {
+      ...info,
+      problems: [
+        {
+          code: "start-offset",
+          message: "The selected pair has no common start clock. Align picture and sound before importing.",
+        },
+      ],
+    };
+  const sync =
+    Number.isFinite(delta) && Math.abs(delta) > 1 / 48000
+      ? `+(${delta.toFixed(9)})/TB,aresample=48000:first_pts=0`
+      : "";
   const reencode: Command = [
     "ffmpeg",
     "-i",
@@ -309,7 +349,7 @@ export function probeSource(file: string, rootDir: string): SourceInfo {
     "-vf",
     "setpts=PTS-STARTPTS",
     "-af",
-    `asetpts=PTS-STARTPTS,atrim=end=${end}`,
+    `asetpts=PTS-STARTPTS${sync},atrim=end=${end}`,
     "-c:v",
     "libx264",
     "-crf",
@@ -341,13 +381,17 @@ export function probeSource(file: string, rootDir: string): SourceInfo {
     fixedFile,
   ];
   const fix = offset || !MP4_VIDEO_CODECS.has(String(video.codec_name)) ? reencode : remux;
-  if (videos.length !== 1 || audios.length !== 1)
+  if (multiple && streams) {
+    fix[fix.indexOf("0:v:0")] = "0:" + String(video.index);
+    fix[fix.indexOf("0:a:0")] = "0:" + String(audio.index);
+    fix.splice(1, 0, "-n");
     info.problems.push({
       code: "streams",
-      message: `${shown} has ${videos.length} video and ${audios.length} audio streams; a recut takes exactly one of each (the first of each is kept)`,
+      message: `Extract video ${streams.video} and audio ${streams.audio} from ${shown} (SHA-256 ${sha256File(file)}) into a separate recording.`,
       fix,
       fixedFile,
     });
+  }
   if (offset)
     info.problems.push({
       code: "start-offset",
@@ -504,7 +548,13 @@ export function mergeGoals(current: FootageGoals | null, overrides: GoalOverride
 }
 
 /** `playbook` binds the source project to it (pipeline/playbook.json) once the project exists, unless `save` is false. */
-export type ReadOptions = { rootDir?: string; overrides?: GoalOverrides; save?: boolean; playbook?: string };
+export type ReadOptions = {
+  streams?: StreamChoice;
+  rootDir?: string;
+  overrides?: GoalOverrides;
+  save?: boolean;
+  playbook?: string;
+};
 
 export function readFootageState(requestedId: string, options: ReadOptions = {}): FootageState {
   const rootDir = path.resolve(options.rootDir ?? process.cwd());
@@ -580,7 +630,9 @@ export function readFootageState(requestedId: string, options: ReadOptions = {})
         ? path.resolve(rootDir, usable[0]!.file)
         : null);
   if (!chosen) return state;
-  state.source = state.candidates.find((c) => path.resolve(rootDir, c.file) === chosen) ?? probe(chosen);
+  state.source = options.streams
+    ? probeSource(chosen, rootDir, options.streams)
+    : (state.candidates.find((c) => path.resolve(rootDir, c.file) === chosen) ?? probe(chosen));
   if (state.source.problems.length) return state;
   const sha = sha256File(chosen);
   state.sha256 = sha;
@@ -941,7 +993,7 @@ export function wantedFormats(state: FootageState): FootageFormat[] {
   return [...new Set(formats)];
 }
 
-/** The ten presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
+/** The presets, then karaoke. The legacy ids (word-highlight, bold-upper, boxed-word, keyword-emphasis) are still accepted. */
 export const CAPTION_CHOICES = [
   "outline-pop",
   "italic-shadow",
@@ -951,6 +1003,7 @@ export const CAPTION_CHOICES = [
   "chunky-stack",
   "editorial-mix",
   "clean-sentence",
+  "speech-ribbon",
   "single-punch",
   "typewriter",
   "karaoke",
@@ -1028,7 +1081,7 @@ export function decideNext(state: FootageState, playbook?: string): FootageNext 
       "Ask the user these in one message:",
       "1. What should come out: cut silences, fillers and false starts (recut); subtitles (captions); a vertical or square version; shorts; several cameras of one event (multicam)?",
       "2. Formats: landscape, vertical, square (default: the recording's own shape, plus vertical for the vertical goal).",
-      `3. Caption style, if captions: ${CAPTION_CHOICES.slice(0, 10).join(", ")}.`,
+      `3. Caption style, if captions: ${CAPTION_CHOICES.filter((id) => id !== "karaoke").join(", ")}.`,
       "4. Which language is spoken (e.g. ru, en)?",
       `5. Transcription: ElevenLabs Scribe (paid, ${scribeCost}; verbatim, so fillers can be cut) or the free local engine (marks few fillers)?`,
     ].join("\n");

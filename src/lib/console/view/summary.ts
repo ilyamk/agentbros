@@ -19,6 +19,7 @@ export function projectSummary(view: ProjectView, paths: ProjectPaths): ProjectS
     ].map((file) => statOf(file)?.mtimeMs ?? 0),
   );
   const active = view.agents.active;
+  const manualReview = view.manualReview;
   const summary: ProjectSummary = {
     id: view.project.id,
     route: view.project.route,
@@ -30,9 +31,14 @@ export function projectSummary(view: ProjectView, paths: ProjectPaths): ProjectS
     ...(active
       ? { activeAgent: { name: active.name, ...(active.role ? { role: active.role } : {}), since: active.startedAt } }
       : {}),
-    waiting: view.waiting.length,
+    waiting: (view.waitingTotal ?? view.waiting.length) + Number(!!manualReview),
+    ...(manualReview ? { manualReview } : {}),
+    estimatedUsd: view.money.estimatedUsd,
+    unknownPriced: view.money.unknownPriced,
+    incomplete: view.money.incomplete,
     control: view.control.state,
     spentUsd: view.money.spentUsd,
+    settledUsd: view.money.settledUsd,
     ...(view.money.reservedUsd > 0 ? { reservedUsd: view.money.reservedUsd } : {}),
     ...(view.money.ceilingUsd !== undefined ? { ceilingUsd: view.money.ceilingUsd } : {}),
     ...(view.media.latestRender ? { latestRender: view.media.latestRender } : {}),

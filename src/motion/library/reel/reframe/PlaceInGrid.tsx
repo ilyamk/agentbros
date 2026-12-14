@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, staticFile, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
@@ -8,7 +8,7 @@ import { FULL_FRAME, REFRAME_PALETTE, framePicture, mixInset, type Box, type Ins
 
 /**
  * `re-place-in-grid`: the picture shrinks into one cell of a 2×2 or 3×3 grid of frame-shaped cells, and
- * `re-place-in-grid-tiles`, the drawing half, fills the other cells with tinted placeholder tiles that ripple in outward
+ * `re-place-in-grid-tiles`, the drawing half, fills the other cells with stills or tinted tiles that ripple in outward
  * from the picture's cell. Every cell has the frame's shape, so the picture is never squashed; a gentle zoom on the face
  * keeps the speaker readable in a small cell. Built on `quad-split` (a gutterless grid of films), with gutters here.
  */
@@ -87,6 +87,8 @@ export const rePlaceInGridCues = (p: RePlaceInGridProps): Cue[] => [
 
 export const rePlaceInGridTilesSchema = z.object({
   ...gridShape,
+  /** Stills under public/, indexed by grid cell including the live cell. Empty entries use the tint. */
+  stills: z.array(z.string()).max(9).optional(),
   /** Tile tints, used in turn; they sit with the footage's beige and blue. */
   tints: z
     .array(z.string())
@@ -194,15 +196,16 @@ export const rePlaceInGridTilesBox = (p: RePlaceInGridTilesProps): Box => {
   return { x: first.x, y: first.y, w: last.x + last.w - first.x, h: last.y + last.h - first.y };
 };
 
-/** A placeholder tile: its tint as a soft vertical gradient with faint stripes. */
-const Tile: React.FC<{ box: Box; tint: string; radius: number; width: number; height: number; index: number }> = ({
-  box,
-  tint,
-  radius,
-  width,
-  height,
-  index,
-}) => {
+/** Keep the tint behind a supplied still and as the fallback for empty cells. */
+const Tile: React.FC<{
+  box: Box;
+  still?: string;
+  tint: string;
+  radius: number;
+  width: number;
+  height: number;
+  index: number;
+}> = ({ box, still, tint, radius, width, height, index }) => {
   const w = box.w * width;
   const h = box.h * height;
   const step = 0.09 * w;
@@ -220,7 +223,9 @@ const Tile: React.FC<{ box: Box; tint: string; radius: number; width: number; he
         backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.18), rgba(0,0,0,0.12)), repeating-linear-gradient(${index % 2 ? 45 : 135}deg, rgba(255,255,255,0.10) 0 ${step * 0.3}px, transparent ${step * 0.3}px ${step}px)`,
         boxShadow: `0 ${0.012 * w}px ${0.06 * w}px rgba(0,0,0,0.12)`,
       }}
-    />
+    >
+      {still ? <Img src={staticFile(still)} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : null}
+    </div>
   );
 };
 
@@ -248,6 +253,7 @@ export const RePlaceInGridTiles: React.FC<RePlaceInGridTilesProps> = (p) => {
               }}
             >
               <Tile
+                still={p.stills?.[index]}
                 box={box}
                 tint={p.tints[index % p.tints.length]!}
                 radius={radius}

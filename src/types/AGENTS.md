@@ -1,8 +1,8 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-10
+Last updated: 2026-12-12
 
-Zod. Workflow v3 reads v2. Proof is opt-in. Corpora grant no approval.
+Zod. Workflow v3 reads v2. Proof is opt-in. Optical shots accept literal headlines and local kick samples. Corpora grant no approval.
 
 `console-credentials.ts` validates key names, values and save revisions.
 
@@ -35,7 +35,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `feedback.ts` | `pipeline/feedback/fb-NNN.json` (the user's quoted items on a watched render, routed by code) and `pipeline/feedback/open/<step>.json` (a step's open items, its tracked input) | `pnpm feedback`; film:done settles items |
 | `policy.ts` | `pipeline/policy.json` (autonomy policy, revisions appended), `pipeline/decisions.jsonl` (decision ledger), `pipeline/guard.jsonl` (guard log) | `film:policy`, `film:approve --policy`, `film:revert`; film:brief, film:done, film:approve, feedback |
 | `tournament.ts` | `pipeline/tournament/<shot>.json` (a hero shot's variants, packets, decision), the critic's results, and `memory/usage/<project>.json` (blocks a film used) | `shot:tournament`, `library:usage`, film:done on build |
-| `playbook.ts` | `playbooks/<id>/playbook.json` (`stepRead` 2026-11-16) and a project's `pipeline/playbook.json` | content authors; `playbook --use`, `film:init --playbook`, `footage:next --playbook` |
+| `playbook.ts`, `playbook-plan.ts`, `art-direction.ts` | Playbooks, shot intent, tool exclusions and editorial comparisons | content authors; `playbook --use`, `film:init --playbook`, `footage:next --playbook` |
 | `reference.ts` | reference library files (`source`, `shots`, `speech-text`, `audio`, `motion`, `finish`, `edit`, `techniques`, `blueprint`) and `design-reference/library/_corpus.json` | `ref:add`, `ref:analyze`, `reference-analyst`, `ref:corpus` |
 | `calibration.ts` | `out/qa/calibration/`: per-segment `manifest.json`, critic `pairs.json` and `critic-key.json`, `report.json` | `ref:degrade`, `judge:calibrate` |
 | `workflow-*.ts`, `recipes.ts`, `templates.ts`, `longform.ts` | workflow requests (`recut:plan` drafts a recording edit), recipes, templates, `pipeline/chapters.json` | `video:workflow`, `recut:plan`, `video:recipe`, `video:longform` |
@@ -66,7 +66,7 @@ Artefacts: `public/projects/{id}/` unless stated.
 - A schema is the only definition of its file: import or link it, never redeclare its shape.
 - Most schemas are `.strict()`: an unknown field is an error, so a new field lands in the schema before anything writes it.
 - Versions are literals (`schemaVersion`/`version: z.literal(1)`). A breaking change adds a literal and keeps the old shape as a `z.discriminatedUnion` branch (`RecordingEditRequestSchema`, versions 1–3), so old files parse; `migrateTimeline` (`src/lib/timeline-ir/legacy.ts`) is the explicit converter for timelines.
-- Motion plan shots (`creative.ts`) may carry `function`, `weight` and `picture`, the plan a `signature`; all optional.
+- Optional shot `carryMotion` names seam anchors. `editorial` declares inputs and locks for the shortlist.
 - `line-picture.ts` (2026-11-30): one vocabulary for a line's picture `{shows, link, source}`, used by script beats, plan shots, the critic's `lineMatch` and reference `lineToPicture` ([guide](../../docs/line-picture.md)).
 - Cue sheet cues (`film.ts`) carry the sound decision: `sfx` or `silent: {reason}`, `layers` on a hero, `weight`. Optional in the schema so old sheets parse; `cueDecision()` in `src/lib/audio/cut-decisions.ts` is the one rule for which cues must decide.
 - `reference.ts` layers are tracked per reference, not `.strict()`: new fields optional, enums only grow. `ShotCorrectionSchema` normalises a `move`'s `shotId` to `shotIds`; read corrections through `correctedShots()` (`src/lib/reference/corrected.ts`), and a technique's `typography`, one object or one per role, through `typographyEntries()`. `ReferenceSpeechTextSchema` serves both forms: the tracked `speech-text.json` is structure only (no `text`), the git-ignored `media/speech-text.full.json` holds the words; write it through `writeLayer` or `writeSpeechText` (`src/lib/reference/speech-text.ts`), which split them.
@@ -107,4 +107,4 @@ Slots: [contracts](../../docs/model-slots-guide.md#contracts).
 
 `step-lease.ts` (2026-11-17): the step lease, unlock and violation records under `pipeline/session/` ([step lease](../../docs/step-lease.md)).
 
-`console.ts` (2026-11-17, RFC 0004; amend only via its §17): journal, view, decisions, cards, control, server files, ratings, HTTP/SSE bodies; zod-only (UI bundles it); fixtures `tests/fixtures/console/`. Amended: optional view `film`, `footage`, `replica`, `recipe`, `campaign`; `MediaRef.composition`; statuses `partial`, `unknown`. Hook cursors can hold a dashboard target hash (2026-11-18).
+`console.ts` (2026-12-12, amend via RFC 0004 §17) covers journal, views, cards, decisions, control, HTTP/SSE and paged studio lists. Zod only. Keep optional route sections, partial/unknown statuses and dashboard target hashes. Fixtures in `tests/fixtures/console/`.

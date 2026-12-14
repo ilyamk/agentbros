@@ -1,0 +1,125 @@
+{
+  "projectId": "study-iris",
+  "recipeId": "ad-direct",
+  "topic": "Orbit",
+  "durationSec": 12,
+  "formats": [
+    "landscape",
+    "square",
+    "vertical"
+  ],
+  "editorial": {
+    "edition": "short",
+    "art": {
+      "palette": {
+        "background": "#100e0e",
+        "text": "#fff0c8",
+        "accent": "#ca8152"
+      },
+      "typography": "Single centred sans serif title",
+      "material": "Machined copper",
+      "light": "Strip light across the bevel",
+      "lens": "100 mm macro",
+      "motion": "kinetic",
+      "sound": "silent",
+      "avoid": []
+    }
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "headline": "Orbit",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "iris",
+          "ground": "#100e0e",
+          "ink": "#ca8152",
+          "glint": "#fff0c8",
+          "scale": 1.95,
+          "turns": 1,
+          "aperture": 0.76
+        }
+      }
+    },
+    {
+      "id": "problem",
+      "headline": "Orbit",
+      "durationSec": 3,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "iris",
+          "ground": "#100e0e",
+          "ink": "#ca8152",
+          "glint": "#fff0c8",
+          "scale": 1.23,
+          "turns": 1,
+          "aperture": 0.45
+        }
+      }
+    },
+    {
+      "id": "demo",
+      "headline": "Orbit",
+      "durationSec": 1.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "prism",
+          "ground": "#100e0e",
+          "ink": "#ca8152",
+          "glint": "#fff0c8",
+          "scale": 0.79,
+          "turns": -1,
+          "aperture": 0.6
+        }
+      }
+    },
+    {
+      "id": "proof",
+      "headline": "Orbit",
+      "durationSec": 3.5,
+      "transition": "cut",
+      "selfContained": true,
+      "template": {
+        "id": "scene.light-form",
+        "version": 1,
+        "props": {
+          "form": "iris",
+          "ground": "#100e0e",
+          "ink": "#ca8152",
+          "glint": "#fff0c8",
+          "scale": 0.91,
+          "turns": 1,
+          "aperture": 0.24
+        }
+      }
+    },
+    {
+      "id": "cta",
+      "headline": "Orbit",
+      "durationSec": 2,
+      "transition": "cut",
+      "selfContained": true,
+      "readingHoldSec": 1.2,
+      "template": {
+        "id": "text.word-reveal",
+        "version": 1,
+        "props": {
+          "text": "ORBIT"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agent Bros. / The interview cut</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101112;
+      color: #f6f4ed;
+      margin: 0;
+      font:
+        15px Helvetica,
+        Arial,
+        sans-serif;
+      --lime: #d9ff62;
+    }
+    header,
+    footer {
+      padding: 22px 4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #373837;
+    }
+    header span,
+    .label,
+    footer {
+      font:
+        12px/1.4 ui-monospace,
+        monospace;
+      letter-spacing: 0.04em;
+    }
+    header b {
+      letter-spacing: -0.07em;
+      font-size: 24px;
+    }
+    header b i,
+    .label {
+      color: var(--lime);
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(320px, 33vw) 1fr;
+      gap: 4vw;
+      max-width: 1660px;
+      padding: 3vw 4vw;
+      margin: auto;
+    }
+    section {
+      align-self: start;
+      position: sticky;
+      top: 24px;
+    }
+    video {
+      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 9/16;
+      max-height: 64vh;
+      display: block;
+      background: #080909;
+      object-fit: contain;
+    }
+    h1 {
+      font-size: clamp(33px, 5vw, 90px);
+      line-height: 1;
+      letter-spacing: -0.075em;
+      margin: 9px 0 19px;
+    }
+    h2 {
+      font-size: 23px;
+      margin: 14px 0 6px;
+      letter-spacing: -0.04em;
+    }
+    button,
+    input,
+    a {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button,
+    input {
+      background: #242625;
+      border: 1px solid #373938;
+      padding: 10px 13px;
+      border-radius: 6px;
+    }
+    button:hover,
+    a:hover {
+      color: var(--lime);
+    }
+    button[aria-pressed="true"] {
+      color: #101112;
+      background: var(--lime);
+      border-color: var(--lime);
+    }
+    nav,
+    .row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+      align-items: center;
+      font-size: 13px;
+    }
+    input {
+      width: 100%;
+      cursor: text;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(129px, 1fr));
+      gap: 18px 12px;
+      margin-top: 21px;
+    }
+    .tile {
+      padding: 0;
+      background: none;
+      text-align: left;
+      align-self: start;
+      border: none;
+      font-size: 13px;
+      line-height: 1.2;
+      position: relative;
+    }
+    .tile img {
+      width: 100%;
+      aspect-ratio: 9/16;
+      display: block;
+      border-radius: 7px;
+      margin-bottom: 7px;
+    }
+    .tile[aria-current="true"] img {
+      outline: 3px solid var(--lime);
+    }
+    .tile[aria-current="true"] {
+      color: var(--lime);
+    }
+    .tile small {
+      font: 12px monospace;
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      background: #0c0e0ece;
+      padding: 3px 6px;
+      border-radius: 4px;
+      color: white;
+    }
+    footer {
+      display: block;
+      border-top: 1px solid #373837;
+      color: #aaa;
+    }
+    #blocks {
+      font:
+        12px ui-monospace,
+        monospace;
+      color: #c5c8c6;
+      overflow-wrap: anywhere;
+    }
+    .row a {
+      margin-left: auto;
+    }
+    @media (max-width: 780px) {
+      main {
+        display: block;
+        padding: 12px 4vw;
+      }
+      header {
+        padding: 12px 4vw;
+      }
+      header span {
+        font-size: 10px;
+      }
+      section {
+        z-index: 1;
+        top: 0;
+        padding-top: 8px;
+        background: #101112;
+        border-bottom: 1px solid #444;
+      }
+      video {
+        max-height: 40vh;
+      }
+      h2 {
+        font-size: 17px;
+        margin-top: 8px;
+      }
+      .row button {
+        padding: 8px;
+      }
+      article {
+        margin-top: 20px;
+      }
+      .tiles {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px 8px;
+      }
+      .tile {
+        font-size: 12px;
+      }
+      nav {
+        gap: 4px;
+      }
+      nav button {
+        padding: 7px 9px;
+      }
+    }
+  </style>
+  <header>
+    <b>Agent Bros<i>.</i></b
+    ><span>EDIT STUDIES &nbsp; / &nbsp; DAVOS 2026</span>
+  </header>
+  <main>
+    <section>
+      <video controls muted playsinline loop></video>
+      <h2 id="title"></h2>
+      <div id="blocks"></div>
+      <div class="row">
+        <button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button>
+        <button id="rate">1×</button><button id="compare" aria-pressed="false">Original</button
+        ><a id="save" download>MP4 ↓</a>
+      </div>
+    </section>
+    <article>
+      <div class="label" id="count"></div>
+      <h1>The interview cut.</h1>
+      <input type="search" aria-label="Search shots" placeholder="Find a move, style or block ID" />
+      <nav></nav>
+      <div class="tiles"></div>
+    </article>
+  </main>
+  <footer>
+    One 4.4 s World Economic Forum interview excerpt and Toronto cutaways by LeoTor. CC BY 4.0. Excerpted, reframed,
+    levelled and overlaid. Independent study. Interface examples and edit notes are illustrative. No endorsement.
+    <a href="Sources.txt">Sources and licence</a> · <a href="shots.json">Edit settings</a>
+  </footer>
+  <script>
+    const shots = __SHOTS__,
+      $ = (selector) => document.querySelector(selector),
+      video = $("video"),
+      compare = $("#compare");
+    const families = {
+      all: "All",
+      accents: "Accents",
+      caption: "Captions",
+      camera: "Camera",
+      cut: "Cuts",
+      "behind-words": "Type behind",
+      "behind-arrays": "Arrays",
+      reframe: "Framing",
+      light: "Light",
+      ui: "Interface",
+      data: "Data",
+    };
+    let group = "all",
+      matches = shots,
+      active = shots[4],
+      rate = 1;
+    function play(original = false, retain = false) {
+      const t = retain ? video.currentTime : 0,
+        paused = retain && video.paused;
+      compare.setAttribute("aria-pressed", String(original));
+      video.src = "clips/" + (original ? "original" : active.name) + ".mp4";
+      video.playbackRate = rate;
+      video.currentTime = t;
+      if (!paused) video.play().catch(() => {});
+    }
+    function select(s) {
+      if (!s) return;
+      active = s;
+      $("#title").textContent = s.name.slice(0, 2) + " / " + s.title;
+      $("#blocks").textContent = s.blocks.length ? s.blocks.join(" + ") : s.id;
+      $("#save").href = "clips/" + s.name + ".mp4";
+      document.querySelectorAll(".tile").forEach((b) => b.setAttribute("aria-current", String(b.dataset.id === s.id)));
+      play();
+    }
+    function draw() {
+      const q = $("input").value.trim().toLowerCase();
+      matches = shots.filter(
+        (s) =>
+          (group === "all" || s.family === group) && [s.id, s.title, ...s.blocks].join(" ").toLowerCase().includes(q),
+      );
+      $("#count").textContent = matches.length + " / " + shots.length + "   •   9:16   •   30 FPS";
+      $("nav").replaceChildren(
+        ...Object.entries(families).map(([id, title]) => {
+          const b = document.createElement("button");
+          b.textContent = title;
+          b.setAttribute("aria-pressed", String(id === group));
+          b.onclick = () => {
+            group = id;
+            draw();
+          };
+          return b;
+        }),
+      );
+      $(".tiles").replaceChildren(
+        ...matches.map((s) => {
+          const b = document.createElement("button"),
+            img = document.createElement("img"),
+            n = document.createElement("small");
+          b.className = "tile";
+          b.dataset.id = s.id;
+          b.setAttribute("aria-current", String(s === active));
+          img.src = "stills/" + s.name + ".jpg";
+          img.alt = "";
+          img.loading = "lazy";
+          n.textContent = s.name.slice(0, 2);
+          b.append(img, n, s.title);
+          b.onclick = () => select(s);
+          return b;
+        }),
+      );
+      if (!matches.length) $(".tiles").textContent = "No matching edits.";
+      else if (!matches.includes(active)) select(matches[0]);
+    }
+    const step = (d) => {
+      if (matches.length) select(matches[(matches.indexOf(active) + d + matches.length) % matches.length]);
+    };
+    $("#prev").onclick = () => step(-1);
+    $("#next").onclick = () => step(1);
+    $("#rate").onclick = () => {
+      rate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : 1;
+      video.playbackRate = rate;
+      $("#rate").textContent = rate + "×";
+    };
+    compare.onclick = () => play(compare.getAttribute("aria-pressed") !== "true", true);
+    $("input").oninput = draw;
+    document.onkeydown = ({ target, key }) => {
+      if (target.matches("input,video")) return;
+      if (key === "ArrowLeft") step(-1);
+      if (key === "ArrowRight") step(1);
+    };
+    draw();
+    select(active);
+  </script>
+</html>

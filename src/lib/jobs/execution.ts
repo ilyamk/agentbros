@@ -22,7 +22,7 @@ import { findModel } from "../models/registry";
 import { resolveFalQuantities, seedancePlanningEstimate } from "../providers/fal-quote-input";
 import { falPriceFor } from "../models/fal-pricing";
 import { CliErrorObject, emitProgress, requireProject, requireEnv, assertPathWithin } from "../cli";
-import { createFalJobProvider, createFalRestQueue, validQueueRoute } from "./fal-provider";
+import { falJobProvider, validQueueRoute } from "./fal-provider";
 import { importAsset, hashFile } from "../assets/registry";
 import { inspectAsset } from "../assets/inspect";
 import {
@@ -51,6 +51,7 @@ import { jobSubmitted, noPackWarning } from "../references/packs/enforcement";
 import type { ReferencePackBinding } from "../../types/reference-pack-binding";
 import type { ModelPreparationBinding } from "../../types/model-preparation-binding";
 import type { OutputKind, ProviderId } from "../../types/fal-catalog";
+import { assertFalReferenceTransport } from "./fal-uploads";
 export const PAID_CLI_SPECS = [
   {
     name: "dry-run",
@@ -573,6 +574,12 @@ export async function executeFalOperation(
       },
     };
   };
+  // Deterministic fal upload checks before any reservation: a failure must not strand a reserved job.
+  if (
+    (existing?.provider ?? requestedProvider) === "fal.ai" &&
+    (!existing || (existing.state === "reserved" && existing.requestBody === undefined))
+  )
+    assertFalReferenceTransport(options.input);
   if (options.dryRun && !existing) return preview();
   if (!options.projectId)
     throw new CliErrorObject({
@@ -746,7 +753,7 @@ export async function executeFalOperation(
             expectedBody: existing?.requestBody ?? existing?.quotedRequestBody ?? options.higgsfieldEstimateBody,
           },
         )
-      : createFalJobProvider(createFalRestQueue({ credentials: requireEnv("FAL_KEY"), fetch: options.fetch })));
+      : falJobProvider(requireEnv("FAL_KEY"), options.fetch));
   const preparedInputHash =
     existing?.preparedInputHash ??
     (options.higgsfieldEstimateBody === undefined

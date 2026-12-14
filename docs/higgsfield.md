@@ -38,6 +38,12 @@ The legacy typo prefix `higgsfiled/` is excluded. Schema-less inventory does not
 
 Higgsfield endpoint requests use `provider: "higgsfield"` with `generate:model`. Planning reads the provider-specific tracked schema and runs the shared validator and guards. It never substitutes a fal schema or price. Unknown prices require an explicitly authorised positive `--max-cost-usd`; this bounds local admission, not provider billing.
 
+### Undocumented modes recorded from the estimate validator
+
+Some families serve modes that have no documentation, and some are missing from the public catalogue too. Happy Wan and Happy Wan Prime each have `reference-to-video`, `video-edit` and `image-to-video` beside the catalogue's `text-to-video` (2026-12-10). The free `POST /estimate/<endpoint>` validates field types, enums, numeric bounds, array lengths and required fields. It does not reject unknown fields: it drops them. A schema recorded from its error messages is tracked in [hf-probed.json](../src/lib/models/hf-probed.json) (`HiggsfieldProbedFileSchema`). Each record carries `probe: {source, observedAt, method: "estimate-validator"}`, which the schema doc keeps and the entry uses as its `schema.source`.
+
+`hf:sync` (`probedFile` option) adds a recorded mode only for a family the catalogue lists, and never over a documented workflow. A future documentation page therefore replaces it, as `schemaChanged` drift. The result counts such modes as `probed`, and the family stays under “Families without docs”. Entries remain `discovered`. Strict local validation then refuses a field the mode does not have, for example `video_urls` on Happy Wan `text-to-video`, which the provider would silently ignore. Modes, fields and the media trap: [prompting](higgsfield-prompting.md#happy-wan-and-happy-wan-prime).
+
 ## Workflows and prompting
 
 See [Higgsfield workflows and prompting](higgsfield-prompting.md) for exact inputs, usage-note limits, price bases, schema-tested requests and required entity consent/film rights checks. Provider-scoped guards enforce measured Genjutsu source limits, restyle presets, Cinema reference tokens, Soul character strength and Marketing image formats. Missing media measurements warn; account ownership, training completion and Marketing preset existence need provider verification.

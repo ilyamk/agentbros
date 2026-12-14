@@ -1,3 +1,5 @@
+import { Optical } from "../../motion/library/effects/optical/Optical";
+import { LightForm } from "../../motion/library/effects/LightForm";
 import { UnitTray } from "../../motion/library/data/UnitTray";
 import { VizScene } from "../../motion/viz/VizScene";
 import React from "react";
@@ -52,6 +54,10 @@ export const RegisteredTemplate: React.FC<RegisteredTemplateProps> = ({
   };
   let content: React.ReactNode;
   switch (instance.id) {
+    case "scene.optical":
+      return <Optical {...instance.props} lengthFrames={durationInFrames} />;
+    case "scene.light-form":
+      return <LightForm {...instance.props} lengthFrames={durationInFrames} />;
     case "scene.visualisation":
       return <VizScene {...instance.props} />;
     case "scene.worked-example":

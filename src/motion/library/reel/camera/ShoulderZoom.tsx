@@ -4,6 +4,7 @@ import { zoomBlur } from "../../../fx-camera";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { ReelPreviewPlate } from "../preview-plate";
 
 /**
  * `cam-shoulder-zoom`: a push toward the speaker's shoulder corner on the card's side. The zoom origin is that shoulder
@@ -71,5 +72,8 @@ export const camShoulderZoomCues = (p: CamShoulderZoomProps): Cue[] => [
 ];
 
 export const CamShoulderZoomPreview: React.FC<CamShoulderZoomProps> = (p) => (
-  <CameraPreview state={(f) => camShoulderZoomAt(f - 8, p)} face={{ x: 0.5, y: 0.38, w: 0.3 }} />
+  <CameraPreview
+    state={(f) => camShoulderZoomAt(f - 8, p)}
+    plate={<ReelPreviewPlate face={{ x: 0.48, y: 0.38, w: 0.33 }} detail={{ x: p.originX, y: p.originY }} />}
+  />
 );

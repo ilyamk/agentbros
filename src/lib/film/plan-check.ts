@@ -1,3 +1,5 @@
+import { carryIssues } from "../../motion/library/transitions/carry-track";
+import { FORMAT_SIZE } from "../../motion/library/types";
 import { isBoundaryCue } from "../../types/film";
 import type { MotionPlan } from "../../types/creative";
 import type { AudioMap, CueSheet, FilmTargets } from "../../types/film";
@@ -800,6 +802,41 @@ function checkContinuity(plan: MotionPlan): PlanFinding[] {
   ];
 }
 
+/** Tracks are optional. Measured pilot tolerances advise the editor without changing the legacy verdict. */
+export function checkCarryMotion(plan: MotionPlan): PlanFinding[] {
+  return plan.shots.flatMap((shot, index): PlanFinding[] => {
+    const track = shot.carryMotion;
+    if (!track) return [];
+    const next = plan.shots[index + 1];
+    const problems: string[] = carryIssues(
+      track,
+      track.durationFrames,
+      plan.fps,
+      FORMAT_SIZE[track.format ?? "landscape"],
+    );
+    if (!next) problems.push("no-next-shot");
+    else if (track.durationFrames > shot.durationFrames + next.durationFrames) problems.push("window-too-long");
+    if (!shot.carry?.trim()) problems.push("missing-editorial-intent");
+    return [
+      {
+        dimension: "carry-motion",
+        status: problems.length ? "warn" : "pass",
+        score: 0,
+        value: problems.length,
+        message: problems.length
+          ? `Continuity on ${shot.id}: ${problems.join(", ")} (fallback: ${track.fallback}).`
+          : `The structured carry on ${shot.id} has compatible anchors and bounds.`,
+        ...(problems.length
+          ? {
+              fix: "Review the seam by stepping three frames either side. Correct the anchors or use the authored fallback.",
+            }
+          : {}),
+        shotIds: next ? [shot.id, next.id] : [shot.id],
+      },
+    ];
+  });
+}
+
 const STRUCTURE_TOLERANCE_SEC = 0.08;
 /** Boundaries this close together are a burst, which may cut on beats. */
 const BURST_SHOT_SEC = 0.5;
@@ -907,6 +944,7 @@ const REFERENCE_PACE_FACTOR = 2;
  */
 export function checkReferencePace(plan: MotionPlan, lengths: number[], reference: ReferencePace): PlanFinding {
   const durationSec = lengths.reduce((sum, length) => sum + length, 0);
+  const carryFindings = checkCarryMotion(plan);
   const cutsPerMinute = durationSec > 0 ? ((plan.shots.length - 1) / durationSec) * 60 : 0;
   const medianShotSec = median(lengths);
   const cutRatio = cutsPerMinute / Math.max(reference.cutsPerMinute, 0.001);
@@ -963,6 +1001,7 @@ export function checkPlan(
   const scored = findings.filter((finding) => !UNSCORED_PLAN_DIMENSIONS.includes(finding.dimension));
   const riskScore = round(scored.reduce((sum, finding) => sum + finding.score, 0) / scored.length, 2);
   const durationSec = lengths.reduce((sum, length) => sum + length, 0);
+  const carryFindings = checkCarryMotion(plan);
   return {
     schemaVersion: 1,
     planProjectId: plan.projectId,
@@ -976,9 +1015,10 @@ export function checkPlan(
       shotsPer30Sec: round((plan.shots.length / durationSec) * 30, 1),
     },
     findings,
-    ...(audioMap || context.referencePace
+    ...(audioMap || context.referencePace || carryFindings.length
       ? {
           advisory: [
+            ...carryFindings,
             ...(audioMap ? checkStructure(plan, audioMap, cueSheet) : []),
             ...(context.referencePace ? [checkReferencePace(plan, lengths, context.referencePace)] : []),
           ],

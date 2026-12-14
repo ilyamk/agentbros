@@ -173,3 +173,19 @@ test("captions:place resolves the zone from flags, then the recorded style, then
   assert.deepEqual(withUiZone({ position: "middle", uiZone: "ad" }, "organic"), { position: "middle" });
   assert.deepEqual(withUiZone(undefined, "ad-reels"), { uiZone: "ad-reels" });
 });
+
+test("clean sentence keeps a moving interview subject clear for the full caption page", () => {
+  const options = props("clean-sentence", {
+    placement: "safe-zone",
+    position: "lower",
+    uiZone: "ad-reels",
+    words: [{ text: "Listen", start: 0, end: 1.2 }],
+    avoid: [{ from: 0.4, to: 1, left: 0.1, top: 0.42, right: 0.9, bottom: 0.67 }],
+  });
+  const layout = presetLayout(options, 1080, 1920);
+  const subject = { left: 108, top: 0.42 * 1920, right: 972, bottom: 0.67 * 1920 };
+  for (const frame of [3, 19, 32]) {
+    const plan = planCaptionFrame(options, layout, fakeMeasure, frame, 30, 1920)!;
+    assert.equal(overlaps(layout.boxes[plan.position], subject), false);
+  }
+});

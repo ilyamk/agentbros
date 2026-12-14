@@ -191,7 +191,7 @@ export function snapshotFromHiggsfieldDoc(
   return {
     endpoint: doc.endpoint,
     schemaStatus: "discovered",
-    schemaSource: doc.docsUrl ?? "https://docs.higgsfield.ai/docs/models.md",
+    schemaSource: doc.docsUrl ?? doc.probe?.source ?? "https://docs.higgsfield.ai/docs/models.md",
     asOf: doc.asOf,
     sha256,
     input: doc.schema as FalSchemaSnapshot["input"],

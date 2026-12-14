@@ -4,6 +4,7 @@ import { CAPTION_SAFE_ZONE } from "../src/lib/captions/readability";
 import { boxMeetsFace, type FaceBox } from "../src/lib/fx/check";
 import { combineCameras } from "../src/motion/fx-camera";
 import { items } from "../src/motion/library/reel/accents";
+import { previewDuration } from "../src/motion/library/types";
 import { CUT_FLASH_PEAK, cutFlashOpacity } from "../src/motion/library/reel/accents/CutFlash";
 import { logoLinkCues, logoLinkDefaults, logoLinkState } from "../src/motion/library/reel/accents/LogoLink";
 import { MATCH_CUT_PEAK, matchCutState } from "../src/motion/library/reel/accents/MatchCut";
@@ -23,6 +24,7 @@ import {
   scribbleState,
   scribbleStrokes,
 } from "../src/motion/library/reel/accents/Scribble";
+import { editorialSchema, editorialFrames, editorialState } from "../src/motion/library/reel/accents/Editorial";
 import { placeInSafe } from "../src/motion/library/reel/accents/shared";
 import { stickerPopCues, stickerPopDefaults, stickerPopState } from "../src/motion/library/reel/accents/StickerPop";
 import { tapeLabelCues, tapeLabelDefaults, tapeLabelState } from "../src/motion/library/reel/accents/TapeLabel";
@@ -36,6 +38,9 @@ import {
 import { BeatKindSchema } from "../src/types/fx-plan";
 
 const IDS = [
+  "acc-focus-lock",
+  "acc-tear-ticket",
+  "acc-marker-pass",
   "acc-tape-label",
   "acc-scribble",
   "acc-pause-point",
@@ -83,6 +88,28 @@ test("family H registers its eight blocks with defaults that parse and durations
     assert.equal(entry.durationForProps?.(entry.defaultProps), entry.durationInFrames, `${id} duration`);
     assert.ok(entry.cues, `${id} has cues`);
     hero(entry.cues!(entry.defaultProps));
+  }
+});
+
+test("short freeze and glitch demos include setup and recovery on the preview clock only", () => {
+  for (const id of ["acc-pause-point", "acc-pause-point-arrow", "acc-uninstall", "acc-uninstall-slices"]) {
+    const entry = item(id);
+    const rawCue = hero(entry.cues!(entry.defaultProps));
+    assert.ok(entry.previewLead && entry.previewTail, id);
+    assert.ok(rawCue >= 0 && rawCue < entry.durationInFrames, id);
+    assert.equal(previewDuration(entry), entry.durationInFrames + entry.previewLead + entry.previewTail, id);
+  }
+  for (const id of [
+    "acc-tape-label",
+    "acc-scribble",
+    "acc-pause-point-arrow",
+    "acc-uninstall-slices",
+    "acc-logo-link",
+    "acc-sticker-pop",
+  ]) {
+    const entry = item(id);
+    assert.ok(entry.previewComponent, id);
+    assert.notEqual(entry.previewComponent, entry.component, id);
   }
 });
 
@@ -252,4 +279,12 @@ test("scribble strokes are seeded and stable", () => {
     assert.deepEqual(scribbleStrokes(p), scribbleStrokes(p));
     assert.notDeepEqual(scribbleStrokes(p), scribbleStrokes({ ...p, seed: "other" }));
   }
+});
+test("editorial accents resolve on the cue, hold, then clear completely", () => {
+  const p = editorialSchema.parse({ text: "СМЫСЛ", holdFrames: 32 });
+  assert.equal(editorialState(-1, p).opacity, 0);
+  assert.deepEqual(editorialState(p.inFrames, p), { enter: 1, leave: 0, opacity: 1 });
+  assert.equal(editorialState(p.inFrames + p.holdFrames, p).leave, 0);
+  assert.equal(editorialState(editorialFrames(p), p).opacity, 0);
+  assert.equal(editorialSchema.safeParse({ text: "  " }).success, false);
 });

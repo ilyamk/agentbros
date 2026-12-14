@@ -176,3 +176,13 @@ test("auto sound follows the presentation: a cut flash hits, a whip-pan whooshes
   assert.equal(sfxOf("whip-pan"), "whoosh");
   assert.equal(sfxOf("cut-flash"), "impact");
 });
+
+test("a Studio presentation is a picture edit and does not request automatic sound", () => {
+  const ir = applyEdit(timeline([overlay("e1", "stamp", 30)]), {
+    type: "transition",
+    trackId: "picture",
+    clipId: "K1",
+    transition: { kind: "presentation", block: "whip-pan", duration: f(9), source: "editor" },
+  });
+  assert.deepEqual(placedBlocksFromTimeline(ir, plan(1, []), cuesFor), []);
+});

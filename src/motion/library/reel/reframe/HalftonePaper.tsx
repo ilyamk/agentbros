@@ -3,6 +3,7 @@ import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotio
 import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
+import { ReelPreviewPlate } from "../preview-plate";
 import { CameraPreview } from "../camera/CameraPreview";
 import { REFRAME_PALETTE } from "./reframe-math";
 
@@ -215,4 +216,14 @@ export const ReHalftonePaperPreview: React.FC<ReHalftonePaperProps> = (p) => (
 );
 
 /** On a timeline the print draws itself; its sheet shows it on its `ground`. */
-export const ReHalftonePaperPrintPreview: React.FC<ReHalftonePaperPrintProps> = (p) => <ReHalftonePaperPrint {...p} />;
+export const ReHalftonePaperPrintPreview: React.FC<ReHalftonePaperPrintProps> = (p) => {
+  const f = useCurrentFrame();
+  return p.ground === "transparent" ? (
+    <ReHalftonePaperPrint {...p} />
+  ) : (
+    <AbsoluteFill>
+      <ReelPreviewPlate subjectFrame={f} />
+      <ReHalftonePaperPrint {...p} ground="transparent" />
+    </AbsoluteFill>
+  );
+};

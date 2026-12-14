@@ -16,6 +16,18 @@ const endpointId = z
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
 
 /**
+ * Where an undocumented schema came from: field names, types, enums, bounds and required fields read
+ * from the validation errors of the free POST /estimate/<endpoint> (2026-12-10).
+ */
+export const HiggsfieldSchemaProbeSchema = z
+  .object({
+    source: z.string().url(),
+    observedAt: z.iso.date(),
+    method: z.literal("estimate-validator"),
+  })
+  .strict();
+
+/**
  * One tracked schema file, src/lib/providers/schemas/higgsfield/<sha256>.json, where sha256 is the
  * hash of canonical JSON of `schema` alone. All Higgsfield schemas are tracked (they are small).
  */
@@ -31,9 +43,36 @@ export const HiggsfieldSchemaDocSchema = z
     /** The page's "Complete JSON schema" (plain JSON Schema, may use if/then/else). */
     schema: z.record(z.string(), z.unknown()),
     asOf: z.iso.date(),
+    /** Set only when no documentation exists and the schema was recorded from the provider's validator. */
+    probe: HiggsfieldSchemaProbeSchema.optional(),
   })
   .strict();
 export type HiggsfieldSchemaDoc = z.infer<typeof HiggsfieldSchemaDocSchema>;
+
+/**
+ * src/lib/models/hf-probed.json: modes a catalogue family serves without documentation (some are absent
+ * from the public catalogue too). hf:sync adds them only for a family the catalogue lists and never over
+ * a documented workflow.
+ */
+export const HiggsfieldProbedFileSchema = z
+  .object({
+    version: z.literal(1),
+    entries: z.array(
+      z
+        .object({
+          endpoint: endpointId,
+          title: z.string().min(1),
+          /** Catalogue family slug, e.g. happy-wan. */
+          family: z.string().min(1),
+          usageNotes: z.array(z.string()).default([]),
+          schema: z.record(z.string(), z.unknown()),
+          probe: HiggsfieldSchemaProbeSchema,
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+export type HiggsfieldProbedFile = z.infer<typeof HiggsfieldProbedFileSchema>;
 
 /** A catalogue "from" price: a floor for the family, never a full price of a request. */
 export const HiggsfieldListPriceSchema = z

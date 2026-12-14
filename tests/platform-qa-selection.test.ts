@@ -106,8 +106,9 @@ function consumedStill(composition: QaSelectedComposition, inputProps: Record<st
     },
     licensing_1: {
       LicensingInternals: {
-        getUsageRecorder: () => () => {
-          throw Error("No licensing execution");
+        // 4.0.548: still renders are no longer tracked; renderStill only warns about a passed key.
+        logDeprecatedStillRenderLicenseKey: ({ licenseKey }: { licenseKey: string | null }) => {
+          if (licenseKey !== null) throw Error("No licence key reaches a still render");
         },
       },
     },

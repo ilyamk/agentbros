@@ -3,6 +3,7 @@ import { z } from "zod";
 import { intentCurves, progress } from "../../../timing";
 import type { CameraState, Cue } from "../../types";
 import { CameraPreview } from "./CameraPreview";
+import { ReelPreviewPlate } from "../preview-plate";
 import { coverScale, rollPivot } from "./camera-cover";
 
 /**
@@ -62,5 +63,8 @@ export const camDutchTiltCues = (p: CamDutchTiltProps): Cue[] => [
 ];
 
 export const CamDutchTiltPreview: React.FC<CamDutchTiltProps> = (p) => (
-  <CameraPreview state={(f) => camDutchTiltAt(f - 8, p)} face={{ x: p.originX, y: p.originY, w: 0.3 }} />
+  <CameraPreview
+    state={(f) => camDutchTiltAt(f - 8, p)}
+    plate={<ReelPreviewPlate mode="apparatus" face={{ x: p.originX, y: p.originY, w: 0.41 }} />}
+  />
 );

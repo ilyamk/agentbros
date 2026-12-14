@@ -17,13 +17,16 @@ test("invalid recipe requests produce a caller validation error", () => {
 });
 
 test("registry samples and components are usable in all three formats", () => {
-  assert.equal(TEMPLATE_REGISTRY.length, 20);
-  assert.equal(new Set(TEMPLATE_REGISTRY.map((e) => e.id)).size, 20);
+  assert.equal(TEMPLATE_REGISTRY.length, 22);
+  assert.equal(new Set(TEMPLATE_REGISTRY.map((e) => e.id)).size, 22);
   for (const entry of TEMPLATE_REGISTRY) {
     TemplateInstanceSchema.parse(entry.sample);
     assert.equal(existsSync(entry.component), true);
     assert.equal(entry.formats.length, 3);
-    assert.equal(entry.recommendedFrames.exit, entry.id === "scene.visualisation" ? 0 : 9);
+    assert.equal(
+      entry.recommendedFrames.exit,
+      entry.id === "scene.visualisation" || entry.id === "scene.light-form" || entry.id === "scene.optical" ? 0 : 9,
+    );
   }
   const selection = selectTemplates(["education", "proof"]);
   assert.ok(selection.length > 0);
@@ -148,5 +151,41 @@ test("new renderer templates contain no independent animation clocks", () => {
   for (const file of ["src/templates/registry/RegisteredTemplate.tsx", "src/templates/registry/PhraseCaption.tsx"]) {
     const source = readFileSync(file, "utf8");
     assert.equal(/@keyframes|requestAnimationFrame|setInterval|setTimeout|framer-motion|gsap/.test(source), false);
+  }
+});
+
+test("base animatics give proof more time, distinguish exposition from emphasis and preserve overrides", () => {
+  const input = { projectId: "recipe-test", recipeId: "product-demo" as const, topic: "Открыть маршрут" };
+  const { scenes } = buildRecipe(input).project;
+  assert.ok(scenes[2]!.durationInFrames! > scenes[0]!.durationInFrames!);
+  assert.equal(scenes[2]!.transitionToNext, "cut");
+  assert.equal(scenes[4]!.template?.id, "text.clip-reveal");
+  assert.equal(buildRecipe({ ...input, recipeId: "documentary-story" }).project.scenes[0]!.transitionToNext, "fade");
+  const override = {
+    id: "text.scale-emphasis" as const,
+    version: 1 as const,
+    props: { text: "Ответ", bounce: "none" as const, staggerSec: 0.1 },
+  };
+  assert.deepEqual(
+    buildRecipe({ ...input, beats: [{ id: "cta", template: override }] }).project.scenes[4]!.template,
+    override,
+  );
+});
+
+test("all six studio studies materialise without placeholders and plan 360 frames in every aspect", async (t) => {
+  const { lightFormKinds } = await import("../src/motion/library/effects/light-form-plan");
+  const root = mkdtempSync(path.join(tmpdir(), "studies-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  for (const form of lightFormKinds) {
+    const request = JSON.parse(readFileSync("examples/studio-craft/" + form + ".json", "utf8"));
+    const draft = materializeRecipe(request, root);
+    assert.equal(draft.productionReady, false);
+    const jobs = planProjectRender(request.projectId, undefined, root).jobs;
+    assert.equal(jobs.length, 3);
+    for (const job of jobs) {
+      assert.equal(job.durationInFrames, 360);
+      assert.equal(job.props.scenes[0]!.template?.id, "scene.light-form");
+      assert.ok(job.props.scenes.every((s) => !s.imageUrl));
+    }
   }
 });

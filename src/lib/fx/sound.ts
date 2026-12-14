@@ -13,6 +13,7 @@ import {
 } from "../audio/cue-sounds";
 import { compileTimelineIR } from "../timeline-ir/compiler";
 import { fraction, numeric } from "../timeline-ir/rational";
+import { renderBoundary } from "../timeline-ir/render";
 import { FX_OVERLAY_PREFIX } from "./compile";
 import { CUT_PRESENTATIONS, isCutPresentation } from "./cut-transitions";
 import { timelineFps } from "./words";
@@ -126,12 +127,12 @@ export function placedBlocksFromTimeline(
   for (const track of snapshot.tracks) {
     if (track.kind !== "visual") continue;
     for (const clip of track.clips) {
-      if (clip.transition.kind !== "presentation") continue;
+      if (clip.transition.kind !== "presentation" || clip.transition.source === "editor") continue;
       const transition = plan.transitions.find((item) => item.afterClip === clip.id);
       const choice = transition?.sfx ?? "auto";
       if (choice === "none") continue;
       if (choice === "auto" && !level.cutWhoosh) continue;
-      const cut = Math.round(numeric(clip.end));
+      const cut = renderBoundary(clip.end, snapshot.timebase, timelineFps(timeline));
       placed.push({
         blockId: `cut:${clip.id}`,
         startFrame: cut,

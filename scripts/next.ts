@@ -38,6 +38,7 @@ void runScript(async () => {
       why: `The project is bound to the ${playbook.kind} playbook ${playbook.id} (${playbook.title}) and has not started its route yet. Fill the remaining <placeholders>, then run it.`,
       commands: [start],
       read: bound.read,
+      ...(bound.direction ? { direction: bound.direction } : {}),
       ...memoryFields(path.resolve(dir), undefined, playbook.id),
     };
     return {

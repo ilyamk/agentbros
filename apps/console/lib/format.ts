@@ -4,6 +4,10 @@ const usdCache = new Map<string, Intl.NumberFormat>();
 
 /** `$3.10`; `null`/`undefined` is rendered by the caller (unknown price is never free). */
 export function formatUsd(value: number, locale: string): string {
+  if (value > 0 && value < 0.01)
+    return new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 6 }).format(
+      value,
+    );
   let format = usdCache.get(locale);
   if (!format) {
     format = new Intl.NumberFormat(locale, { style: "currency", currency: "USD", minimumFractionDigits: 2 });

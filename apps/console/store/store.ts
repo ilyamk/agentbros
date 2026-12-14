@@ -152,7 +152,7 @@ export function createConsoleStore(client: ApiClient): ConsoleStore {
   const loadHome = () =>
     once("home", async () => {
       const version = homeVersion;
-      set((s) => ({ ...s, home: { ...s.home, status: s.home.data ? "ready" : "loading" } }));
+      set((s) => ({ ...s, home: { ...s.home, status: s.home.data ? s.home.status : "loading" } }));
       try {
         const data = await client.projects();
         if (version !== homeVersion) return;
@@ -168,7 +168,10 @@ export function createConsoleStore(client: ApiClient): ConsoleStore {
       const connectionViews = currentViews;
       set((s) => {
         const current = s.views[project];
-        return { ...s, views: { ...s.views, [project]: { ...current, status: current?.data ? "ready" : "loading" } } };
+        return {
+          ...s,
+          views: { ...s.views, [project]: { ...current, status: current?.data ? current.status : "loading" } },
+        };
       });
       try {
         const data = await client.view(project);

@@ -8,8 +8,8 @@ const HDRI = ["hdri:studio", "hdri:softbox", "hdri:warm", "hdri:loft"];
 export const LIBRARY_NEEDS: Record<string, readonly string[]> = {
   "studio-product-stage": ["3d:phone", "3d:laptop", ...HDRI],
   "scene-product-reveal": ["3d:phone", ...HDRI],
+  "render-plate": ["plates:hero-turntable"],
   "blender-plate": ["plates:hero-turntable"],
-  "paper-collage-assemble": ["collage:phone-cutout"],
 };
 
 /** Compositions outside the library, by exact id. */
@@ -35,6 +35,7 @@ export function needsForLibraryItems(ids: readonly string[]): string[] {
 export function needsForComposition(composition: string, props: Readonly<Record<string, unknown>> = {}): string[] {
   if (COMPOSITION_NEEDS[composition]) return [...COMPOSITION_NEEDS[composition]];
   const match = /^Lib-(.+)-[^-]+$/.exec(composition);
+  if (match?.[1] === "optical-glass") return HDRI.filter((id) => id === "hdri:" + props.hdri);
   if (match?.[1] === "library-reel" && props.capture && typeof props.capture === "object") return [];
   if (match?.[1] === "scene-product-reveal" && props.presentation === "screen" && props.screenImage) return [];
   return match ? needsForLibraryItems([match[1]!]) : [];
@@ -44,7 +45,6 @@ const COMPONENT_NEEDS: Record<string, string> = {
   StudioProductStage: "studio-product-stage",
   SceneProductReveal: "scene-product-reveal",
   BlenderPlate: "blender-plate",
-  PaperCollage: "paper-collage-assemble",
 };
 
 /** Needs of free-form project code or JSON: library component names and manifest targets it mentions. */
@@ -53,5 +53,10 @@ export function needsForSource(text: string, targets: ReadonlyMap<string, string
     .filter(([name]) => text.includes(name))
     .map(([, item]) => item);
   const direct = [...targets].filter(([target]) => text.includes(target.replace(/^public\//, ""))).map(([, id]) => id);
+  if (text.includes("scene.optical") || text.includes("Optical")) {
+    for (const [, name] of text.matchAll(/\bhdri["']?\s*[:=]\s*["'](\w+)["']/g)) {
+      if (HDRI.includes("hdri:" + name)) direct.push("hdri:" + name);
+    }
+  }
   return [...new Set([...needsForLibraryItems(items), ...direct])];
 }

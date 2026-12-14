@@ -1,6 +1,7 @@
 import { VizBindingSchema } from "./viz";
 import { z } from "zod";
 import { LinePictureSchema } from "./line-picture";
+import { carryTrackSchema } from "./visual-continuity";
 import { ProductionRouteSchema, ReferenceIdSchema, TechniqueFunctionSchema } from "./reference";
 
 const Sha256 = z.string().regex(/^[a-f0-9]{64}$/);
@@ -56,6 +57,19 @@ export const ConceptSchema = z
 
 // --- Motion plan (artefact of the storyboard stage) ---
 
+export const EditorialInputSchema = z.enum([
+  "footage",
+  "subject-track",
+  "matte",
+  "capture",
+  "dated-reference",
+  "artwork",
+  "verified-data",
+  "paired-plates",
+  "depth-plates",
+]);
+export type EditorialInput = z.infer<typeof EditorialInputSchema>;
+
 export const MotionPlanSchema = z.object({
   schemaVersion: z.literal(1),
   projectId: z.string(),
@@ -81,6 +95,18 @@ export const MotionPlanSchema = z.object({
         transitionToNext: z.string().optional(),
         /** What crosses the boundary into the next shot, or "hard-cut: <why>" for a deliberate one. */
         carry: z.string().optional(),
+        /** Authored subject anchors at the seam, timed independently of the source-frame positions. */
+        carryMotion: carryTrackSchema.optional(),
+        /** Resources and locks for the optional read-only editorial shortlist. */
+        editorial: z
+          .object({
+            inputs: z.array(EditorialInputSchema).max(EditorialInputSchema.options.length),
+            intensity: z.number().int().min(1).max(5).optional(),
+            format: z.enum(["vertical", "square", "landscape"]).optional(),
+            locked: z.boolean().optional(),
+          })
+          .strict()
+          .optional(),
         /**
          * How the picture crosses into the next shot: a hard `cut`, a timed `transition`, or a `carry`, continuous motion
          * through the boundary (a push, a whip, a shape becoming the next shot). edit:plan writes it as the cue's kind, and

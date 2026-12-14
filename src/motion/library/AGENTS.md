@@ -1,10 +1,10 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-13
 
-Capture-based product demos use real before/after plates, camera stops and an optional carried control in landscape and portrait. The showcase can perform the captured ground-swap and caused-morph pair. The same frame plan schedules its local sound accents. [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
+Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
-Reusable, parameterised motion-design blocks that agents choose by a catalogue line and a picture. To use blocks in a film, follow the [motion-library skill](../../../.agents/skills/motion-library/SKILL.md); this file is for changing the library itself. See [primitives](../AGENTS.md) and the [3D pilot and exhibition cut](../../../docs/drei-techniques.md).
+For film use see the [motion-library skill](../../../.agents/skills/motion-library/SKILL.md). For changes see [primitives](../AGENTS.md) and [3D](../../../docs/drei-techniques.md).
 
 ```bash
 pnpm -s library:catalogue                          # regenerate docs/library/catalogue.json after any change
@@ -32,6 +32,8 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 `data-unit-tray` uses a fixed grid and exact integer count for material-led evidence. The count and rendered objects share one frame function.
 
+[Live shots](../../../docs/live-motion.md) need synced picture and matte. Check both cut handles.
+
 ## Adding an item
 
 - One component per file in `src/motion/library/<category>/`, exporting the component and its zod schema. `importPath` is that file without extension and must start with the category directory; a Reel FX block lives in `src/motion/library/reel/<family>/` instead ([block recipe](../../../docs/reel-fx-block-recipe.md)).
@@ -58,10 +60,12 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 Icon block (2026-11-15): `icon-visual` uses returned local usage props and an explicit silent reveal cue. [Guide](../../../docs/icon-resources.md).
 
-`three/RenderPlate.tsx` (2026-11-15): generic `render-plate` reuses `PlateLayer`, maps explicit source FPS to timeline frames and holds the final source frame. Its offline vector preview is not evidence of a Vork render.
+`render-plate` uses `PlateLayer` for source FPS conversion and final holds. Its vector preview cannot verify a Vork render.
 
-Motion continuity (2026-11-19): `ui-state-morph` holds one action container through processing and result. `ui-swipe-deck` overlaps outgoing and incoming cards. `glass-lens` adds travelling local magnification, `page-turn` takes two supplied plates and a seam, and `caption-word-box` can use `active.boxMotion: "elastic"`.
+`ui-state-morph` retains the action container. `ui-swipe-deck` overlaps cards. `glass-lens` moves a magnifier. `page-turn` needs two plates and a seam. `caption-word-box` supports `active.boxMotion: "elastic"`.
 
-Text entrances (2026-11-19) use `type-text-generate` for fixed word slots with focus, `type-blur-text` for short reading-order rises and `kinetic-binary-text` for one decoded status. Keep one principal gesture per beat and hold the readable result.
+Use `type-text-generate` for fixed word slots with focus, `type-blur-text` for short reading-order rises and `kinetic-binary-text` for one decoded status. Keep one principal gesture per beat and hold the readable result.
 
 Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors (2026-11-22).
+
+[Optical Lab](../../../docs/optical-lab.md) covers shader plates, physical glass and Crystal Gate. `light-form-*` shares `scene.light-form`’s canvas. Check loops in all aspects.

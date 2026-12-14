@@ -29,7 +29,7 @@ export function StepMarker({
   size = "md",
   className,
 }: StepMarkerProps) {
-  const motion = stepMotion(status, isCurrent);
+  const motion = stepMotion(status);
   const tone = motionTone(status, isCurrent);
   const Icon = TONE_ICON[tone];
   const outline = (props: { className?: string; dash?: string; pathLength?: number }) =>

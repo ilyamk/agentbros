@@ -1,5 +1,5 @@
 // Pure: block cues → placed sound events. Shared by <CueSounds> (Remotion) and `sfx:cues` (audio:mix plan).
-import type { Cue, SfxKind } from "../../motion/library/types";
+import type { Cue, SfxKind, FoleyDirection } from "../../motion/library/types";
 import type { SynthSfxKind } from "./sfx-synth";
 
 /**
@@ -52,6 +52,7 @@ const loudnessTrim = (sound: LibrarySound | undefined) =>
     : Math.min(1.6, Math.max(0.5, 10 ** ((LIBRARY_REFERENCE_LUFS - sound.integratedLufs) / 20)));
 
 export type SoundEvent = {
+  foley?: FoleyDirection;
   id: string;
   blockId: string;
   sfx: SynthSfxKind;
@@ -214,6 +215,24 @@ export function libraryFit(sound: LibrarySound, room: { beforeSec: number; after
 
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
+const contact: Record<FoleyDirection["material"], Exclude<SfxKind, "none">> = {
+  glass: "glass",
+  paper: "tick",
+  switch: "click",
+  "brushed-metal": "impact",
+};
+/** An audition or explicit silence takes precedence over the material suggestion. */
+export function directCue(cue: PlannedCue): PlannedCue {
+  const f = cue.foley;
+  if (!f || cue.decided || cue.sound || cue.silent || cue.sfx === "none") return cue;
+  if (f.treatment === "silence") return { ...cue, silent: { reason: "Deliberate pause" } };
+  const layers: PlannedCue["layers"] =
+    f.treatment === "layered" && cue.weight === "hero"
+      ? ["whoosh", f.material === "brushed-metal" ? "glass" : "pop"]
+      : [];
+  return { ...cue, sfx: contact[f.material], layers: cue.layers ?? layers };
+}
+
 /**
  * Turns every block's cues into sound events. Hero cues are placed first, so the budget keeps them;
  * a support cue that would break it is dropped and named. Sound lands on the picture frame (no lead):
@@ -231,9 +250,16 @@ export function planCueSounds(
   const minGap = options.minGapFrames ?? 2;
   const dropped: DroppedCue[] = [];
   const silences: SilentCue[] = [];
+  const quiet = blocks.flatMap((block) =>
+    block.cues.flatMap(({ quiet: q }) =>
+      q && q.until > q.from
+        ? [{ from: block.startFrame + q.from, until: block.startFrame + q.until, reason: q.reason }]
+        : [],
+    ),
+  );
   const candidates = blocks.flatMap((block) =>
     block.cues.map((cue, index) => ({
-      cue,
+      cue: directCue(cue),
       block,
       id: `${block.blockId}@${block.startFrame}:${cue.label ?? cue.kind}:${index}`,
       frame: block.startFrame + cue.frame,
@@ -281,6 +307,7 @@ export function planCueSounds(
     return close[hash(id, options.seed ?? 1) % close.length]!.sound;
   };
   type Spec = {
+    foley?: FoleyDirection;
     id: string;
     blockId: string;
     sfx: Exclude<SfxKind, "none">;
@@ -321,7 +348,10 @@ export function planCueSounds(
     const alignSec = chosen ? anchorSec(chosen) : sound!.alignSec;
     const fileDurationSec = chosen ? chosen.durationSec : sound!.durationSec;
     const startFrame = frame - Math.round(alignSec * fps);
+    const rest = quiet.find((q) => startFrame < q.until && startFrame + Math.ceil(fileDurationSec * fps) > q.from);
+    if (rest) return "Protected silence: " + rest.reason;
     events.push({
+      ...(spec.foley ? { foley: spec.foley } : {}),
       id,
       blockId: spec.blockId,
       sfx: kind,
@@ -377,6 +407,7 @@ export function planCueSounds(
       id,
       blockId: block.blockId,
       sfx: cue.sfx,
+      foley: cue.foley,
       frame,
       weight,
       gain: (kind) => (weight === "hero" ? heroGain(kind) : SUPPORT_GAIN[kind] * (options.trim?.support ?? 1)),
@@ -401,6 +432,7 @@ export function planCueSounds(
         id: layerId,
         blockId: block.blockId,
         sfx: layer,
+        foley: cue.foley,
         frame: frame + LAYER_OFFSET_FRAMES[role],
         weight: "support",
         gain: () => Math.min(LAYER_CEILING, primaryGain * LAYER_GAIN[role]),

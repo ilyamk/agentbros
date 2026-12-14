@@ -37,7 +37,7 @@ const SKIPPED = new Set([
 
 /** Fields whose whole value is a name; elsewhere ("captions" as a footage goal) a value counts only as prose. */
 const NAME_FIELD =
-  /^(commands|agents|skills|optionalSkills|library\.(categories|blocks)|read|stepRead\.[^.[]+|starter\.(blocks|style|template)|profiles\[\d+\]\.captions)\b/;
+  /^(commands|agents|skills|optionalSkills|library\.(categories|blocks)|read|stepRead\.[^.[]+|adaptations\.[^.]+|starter\.(blocks|style|template)|profiles\[\d+\]\.captions)\b/;
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

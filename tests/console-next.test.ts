@@ -243,8 +243,33 @@ test("project creation and next-step commands carry console and hooks even if a 
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   mkdirSync(path.join(cwd, "public/projects"), { recursive: true });
   const project = ["--project", "film-c"];
+  const template = {
+    name: "Console fixture",
+    productName: "Test",
+    colors: { accent: "#19AABB", background: "#101318", text: "#FFFFFF" },
+    formats: ["vertical"],
+    musicVolume: 0,
+    scenes: [
+      { id: "hook", headline: "Fixture", text: "", durationInFrames: 90, transitionToNext: "cut", visualType: "title" },
+    ],
+  };
+  writeFileSync(
+    path.join(cwd, "request.json"),
+    JSON.stringify({
+      version: 1,
+      id: "batch",
+      revision: 1,
+      scenario: "ad-experiments",
+      brief: "Synthetic campaign for console checks",
+      members: [
+        { id: "first", projectId: "batch-first", language: "en", adapter: { kind: "template", project: template } },
+      ],
+    }),
+  );
   // Off (as every test suite runs) and on: here the start is refused (node:test, not a checkout), so console.error.
   for (const [script, args, setting] of [
+    ["scripts/campaign-production.ts", ["--project", "batch", "--action", "init", "--request", "request.json"], "off"],
+    ["scripts/campaign-next.ts", ["--project", "batch"], "off"],
     ["scripts/create-project.ts", ["template-c"], ""],
     ["scripts/film-init.ts", [...project, "--type", "motion-graphics"], "off"],
     ["scripts/film-next.ts", project, "off"],
@@ -255,6 +280,7 @@ test("project creation and next-step commands carry console and hooks even if a 
     const { status, envelope } = cli(cwd, script, [...args], { AGENTBROS_CONSOLE: setting });
     assert.equal(status, 0, JSON.stringify(envelope));
     assert.equal(envelope.ok, true);
+    if (script.includes("campaign-")) assert.equal(envelope.metadata.projectId, "batch");
     const block = ConsoleNextBlockSchema.parse(envelope.metadata.console);
     assert.equal(block.url, undefined);
     assert.match(block.error ?? "", setting === "off" ? /AGENTBROS_CONSOLE=off/ : /node:test|checkout root/);

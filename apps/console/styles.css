@@ -1,6 +1,5 @@
 /*
- * Studio console styles (RFC 0004 §10.1): Tailwind v4 with shadcn/ui CSS variables. Colours map the brand palettes in
- * src/lib/design-tokens.ts (dark = darkTech, light = minimalLight; lib/theme.ts). Dark ("studio") is the default.
+ * Studio console styles (RFC 0004 §10.1): Tailwind v4 with shadcn/ui CSS variables. Graphite studio themes.
  * Fonts are system stacks: no network at runtime and no font files in the bundle.
  */
 @import "tailwindcss" source(".");
@@ -10,99 +9,100 @@
 
 :root {
   --radius: 0.75rem;
-  /* light: palettes.minimalLight */
-  --background: #fafafa;
-  --foreground: #1a1a2e;
+  /* light: daylight */
+  --background: #f3f5f8;
+  --foreground: #17212d;
   --card: #ffffff;
-  --card-foreground: #1a1a2e;
+  --card-foreground: #17212d;
   --popover: #ffffff;
-  --popover-foreground: #1a1a2e;
-  --primary: #6c5ce7;
+  --popover-foreground: #17212d;
+  --primary: #00649c;
   --primary-foreground: #ffffff;
-  --secondary: #ececf3;
-  --secondary-foreground: #1a1a2e;
-  --muted: #ececf3;
-  --muted-foreground: #5b5b72;
-  --accent: #e9e6fc;
-  --accent-foreground: #1a1a2e;
-  --destructive: #d63031;
-  --border: #dcdce6;
-  --input: #dcdce6;
-  --ring: #6c5ce7;
-  --chart-1: #6c5ce7;
+  --secondary: #e9eef4;
+  --secondary-foreground: #17212d;
+  --muted: #e9eef4;
+  --muted-foreground: #526174;
+  --accent: #dcecf7;
+  --accent-foreground: #17212d;
+  --destructive: #ba3035;
+  --border: #cdd6df;
+  --input: #cdd6df;
+  --ring: #00649c;
+  --chart-1: #00649c;
   --chart-2: #00cec9;
   --chart-3: #ff9f43;
   --chart-4: #00b894;
   --chart-5: #e84393;
-  --sidebar: #f2f2f6;
-  --sidebar-foreground: #1a1a2e;
-  --sidebar-primary: #6c5ce7;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #17212d;
+  --sidebar-primary: #00649c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9e6fc;
-  --sidebar-accent-foreground: #1a1a2e;
-  --sidebar-border: #dcdce6;
-  --sidebar-ring: #6c5ce7;
+  --sidebar-accent: #dcecf7;
+  --sidebar-accent-foreground: #17212d;
+  --sidebar-border: #cdd6df;
+  --sidebar-ring: #00649c;
   --destructive-foreground: #ffffff;
-  --link: #5443d6;
+  --link: #005887;
   /* status colours (always paired with an icon); light shades keep 4.5:1 on background, card and muted */
-  --status-done: #00805c;
-  --status-current: #6c5ce7;
+  --status-done: #006947;
+  --status-current: #00649c;
   --status-blocked: #c62828;
-  --status-stale: #b8461b;
-  --status-skipped: #6b6b80;
+  --status-stale: #963609;
+  --status-skipped: #546277;
   --status-invalid: #ad1a6b;
-  --status-paused: #9a6200;
-  --status-waiting: #a85400;
+  --status-paused: #885000;
+  --status-waiting: #884700;
 }
 
 .dark {
-  /* dark "studio": palettes.darkTech */
-  --background: #0f0f0f;
-  --foreground: #ffffff;
-  --card: #171717;
-  --card-foreground: #ffffff;
-  --popover: #171717;
-  --popover-foreground: #ffffff;
-  --primary: #6c5ce7;
-  --primary-foreground: #ffffff;
-  --secondary: #222226;
-  --secondary-foreground: #ffffff;
-  --muted: #222226;
-  --muted-foreground: #a1a1aa;
-  --accent: #2a2540;
-  --accent-foreground: #ffffff;
-  --destructive: #ff6b6b;
-  --border: #2a2a2e;
-  --input: #2a2a2e;
-  --ring: #8e80f0;
-  --sidebar: #131313;
-  --sidebar-foreground: #ffffff;
-  --sidebar-primary: #6c5ce7;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #2a2540;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #2a2a2e;
-  --sidebar-ring: #8e80f0;
-  --destructive-foreground: #0f0f0f;
-  --link: #9d91f5;
-  --chart-1: #8e80f0;
+  /* dark "studio": graphite */
+  --background: #101216;
+  --foreground: #f1f5f9;
+  --card: #181c22;
+  --card-foreground: #f1f5f9;
+  --popover: #181c22;
+  --popover-foreground: #f1f5f9;
+  --primary: #70c6ff;
+  --primary-foreground: #0b2232;
+  --secondary: #222831;
+  --secondary-foreground: #f1f5f9;
+  --muted: #222831;
+  --muted-foreground: #aab6c5;
+  --accent: #1b3244;
+  --accent-foreground: #f1f5f9;
+  --destructive: #ff858b;
+  --border: #303945;
+  --input: #303945;
+  --ring: #70c6ff;
+  --sidebar: #181c22;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #70c6ff;
+  --sidebar-primary-foreground: #0b2232;
+  --sidebar-accent: #1b3244;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #303945;
+  --sidebar-ring: #70c6ff;
+  --destructive-foreground: #101216;
+  --link: #70c6ff;
+  --chart-1: #70c6ff;
   --chart-2: #00cec9;
   --chart-3: #ff9f43;
-  --chart-4: #00b894;
+  --chart-4: #62d6a2;
   --chart-5: #e84393;
-  --status-done: #00b894;
-  --status-current: #9d91f5;
-  --status-blocked: #ff6b6b;
+  --status-done: #62d6a2;
+  --status-current: #70c6ff;
+  --status-blocked: #ff858b;
   --status-stale: #f0845f;
-  --status-skipped: #8a8aa0;
+  --status-skipped: #aab6c5;
   --status-invalid: #f06aa8;
   --status-paused: #fdcb6e;
-  --status-waiting: #ffa94d;
+  --status-waiting: #ffc36b;
 }
 
 @theme inline {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -165,6 +165,7 @@
     color-scheme: light;
   }
   body {
+    letter-spacing: -0.012em;
     @apply bg-background font-sans text-foreground antialiased;
   }
   /* Motion (RFC 0004 §10.1): CSS transitions of 150–250 ms with one standard ease; no keyframe animation. */
@@ -267,12 +268,49 @@
   }
   @keyframes rail-enter {
     from {
-      opacity: 0;
+      opacity: 1;
       transform: translateY(6px) scale(0.92);
     }
     to {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  main,
+  section,
+  article,
+  fieldset {
+    min-width: 0;
+  }
+  aside a[aria-current="page"] {
+    color: var(--primary);
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 80rem) {
+  .studio-review:has(.studio-preview) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(20rem, 1fr);
+    column-gap: 1.5rem;
+    align-content: start;
+  }
+  .studio-review:has(.studio-preview) > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .studio-review > .studio-preview:first-of-type {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    align-content: start;
   }
 }

@@ -1,6 +1,6 @@
 # Components — Agent Rules
 
-Last updated: 2026-12-08
+Last updated: 2026-12-12
 
 Compositions and scene components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here.
 
@@ -20,6 +20,8 @@ Compositions and scene components. The Remotion-only animation and media rules i
 New projects use the generic compositions. Do not add a per-project composition to `Root.tsx` unless the project needs custom code.
 
 The timeline renderer silences a presenter segment marked `speechMuted` by a reviewed speech replacement. The replacement plays on the voiceover track.
+
+`TimelineCutPresentation` maps Crystal Gate to the cut midpoint.
 
 `src/lib/timeline.ts` fades 12 frames between scenes unless a scene sets `transitionToNext: "cut"` or `transitionDurationFrames`. Most existing scene components and `RegisteredTemplate` fade out over their last 9 frames, the final scene included. That is current behaviour rather than a rule: new scenes choose their exit, and the final frame does not fade unless the script intends it.
 
@@ -46,3 +48,5 @@ After a quick edit, check every changed scene in every format:
 - [ ] Audio synced — voiceover starts when scene appears
 
 Fix immediately. Re-check. Repeat until polished.
+
+Visual presentations default to held edges. With `handles: "source"`, borrow real video frames around the cut and keep dialogue and captions on the original clock.

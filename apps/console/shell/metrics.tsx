@@ -141,6 +141,12 @@ export function MetricsPage() {
                   : `${d.metrics.reserved}: ${usd(m.spend.reservedUsd)}`
               }
             />
+            {m.spend.estimatedUsd ? (
+              <div className="rounded-xl border bg-card p-4">
+                <p className="text-sm text-muted-foreground">{d.studio.estimates}</p>
+                <strong>{usd(m.spend.estimatedUsd)}</strong>
+              </div>
+            ) : null}
             {m.spend.unknownPriced ? (
               <MetricCard
                 icon={<Coins aria-hidden="true" />}
@@ -165,6 +171,11 @@ export function MetricsPage() {
                   <TableRow key={month.month}>
                     <TableCell className="font-mono">{month.month}</TableCell>
                     <TableCell className="text-end tabular-nums">
+                      {month.estimatedUsd ? (
+                        <p className="text-xs text-muted-foreground">
+                          {d.studio.estimates} · {usd(month.estimatedUsd)}
+                        </p>
+                      ) : null}
                       {month.unreadable ? `${usd(month.spentUsd)} + ${d.metrics.unknownValue}` : usd(month.spentUsd)}
                     </TableCell>
                     <TableCell className="text-end tabular-nums">

@@ -2,8 +2,8 @@
 
 Protocol and commands: [benchmark guide](../docs/benchmark.md).
 
-- `suite.json`: nine public **scaffold** no-spend production tasks, pinned by SHA-256: four production scaffolds (`footage-edit`, `shorts-from-long`, `explainer`, `motion-design`) and five campaign tasks (`campaign-ad-experiments`, `campaign-catalogue-videos`, `campaign-reference-family`, `campaign-localise-campaign`, `campaign-content-series`).
-- `instructions/suite.json`: ten small agentic instruction tasks, each with a trusted automatic `check.mjs`.
+- `suite.json`: seventeen public **scaffold** no-spend production tasks, pinned by SHA-256: four production scaffolds (`footage-edit`, `shorts-from-long`, `explainer`, `motion-design`) eight edit decision exercises (synthetic selects, timing, sound and a protected ending, checked against the pinned manifest) and five campaign tasks (`campaign-ad-experiments`, `campaign-catalogue-videos`, `campaign-reference-family`, `campaign-localise-campaign`, `campaign-content-series`).
+- `instructions/suite.json`: thirteen small agentic instruction tasks, each with a trusted automatic `check.mjs`.
 - `config.json`: three runs minimum, bounded execution, two judge vendors. Funding, models and calibration thresholds remain deliberately undecided. Judging refuses until the maintainer fixes them.
 - `answers/`: fixed simulated decisions, supplied verbatim in the harness prompt. They never impersonate human production approval.
 - `allowed_signers`: currently authorises nobody (comments only); the maintainer must authorise submitters' registered keys before CI can accept a submission.

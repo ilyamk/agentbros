@@ -1,3 +1,4 @@
+import { PrintPortrait } from "../../scenes/PrintPortrait";
 import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
@@ -341,8 +342,24 @@ export const ReCoverStarLines: React.FC<ReCoverStarLinesProps> = (p) => {
   );
 };
 
-/** On a timeline the masthead draws itself behind the subject; its sheet shows it on its `ground`. */
-export const ReCoverStarPreview: React.FC<ReCoverStarProps> = (p) => <ReCoverStar {...p} />;
+/** Keep the transparent timeline layer independent of the demonstration portrait. */
+export const ReCoverStarPreview: React.FC<ReCoverStarProps> = (p) =>
+  p.ground === "transparent" ? (
+    <ReCoverStar {...p} />
+  ) : (
+    <PrintPortrait ground={p.ground} top={p.top + p.height * 0.7} push={0.9}>
+      <ReCoverStar {...p} ground="transparent" />
+    </PrintPortrait>
+  );
 
 /** On a timeline the cover lines draw themselves; their sheet shows them on their `ground`. */
-export const ReCoverStarLinesPreview: React.FC<ReCoverStarLinesProps> = (p) => <ReCoverStarLines {...p} />;
+export const ReCoverStarLinesPreview: React.FC<ReCoverStarLinesProps> = (p) =>
+  p.ground === "transparent" ? (
+    <ReCoverStarLines {...p} />
+  ) : (
+    <AbsoluteFill>
+      <ReCoverStarPreview {...reCoverStarDefaults} ground={p.ground} />
+      <AbsoluteFill style={{ background: "linear-gradient(transparent 45%,#101520aa 62%,#10152099)" }} />
+      <ReCoverStarLines {...p} ground="transparent" ink={p.paper} />
+    </AbsoluteFill>
+  );

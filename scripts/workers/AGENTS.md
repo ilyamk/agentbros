@@ -1,6 +1,6 @@
 # Workers — Agent Rules
 
-Last updated: 2026-11-21
+Last updated: 2026-12-12
 
 Native helpers that a TypeScript caller in `src/lib/` spawns with a literal argument array. They are not public CLIs: never run one directly; use the `pnpm` alias that owns it. Blender shot scripts are in [scripts/blender](../blender/AGENTS.md).
 
@@ -71,3 +71,5 @@ FX replay: recipe source identity includes procedural materials. `molecule` is r
 Vork (2026-11-16): `vork-simulation.py` authors bounded SDK fluid/cloth scenes; final cloth preserves UVs for filtered weave/fuzz shading within the 1024-vertex patch limit. Fluid surface resolution is independent of the solver grid and controls distance-band reconstruction capacity. `vork-track.py` estimates explicitly calibrated rigid-plane cameras with pinned OpenCV/SciPy through `vork:vfx`. `blender/avc_vork_bridge.py` is a separately GPL-labelled file-exchange worker run only through `blender:run`; no automatic scripts or user-profile modification. `blender/avc_vork_outputs.py` retains masks/linear passes; `blender/avc_vork_vfx.py` builds the explicit Cycles receiver/linear composite, EXR and subject masks through `vork:vfx --action render`.
 
 `earshot.py` runs only in its explicitly prepared pinned Python 3.13.18 environment (`audio/earshot-runtime.ts`). Allowed bank/list/render/check/find operations; no external bank or recipe code. Provider keys/environment overrides are stripped. Requirements are locked in the root `pyproject.toml` earshot group and `uv.lock`; semantic weights have their own safetensors pin.
+
+`colour.py` can check temporal outliers across a full decode. Retain the bounded report and distinguish isolated spikes from sustained cuts.

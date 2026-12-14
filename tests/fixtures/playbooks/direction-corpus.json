@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "note": "Editorial regression cases. First, one Russian brief per primary intent. Then 18 follow-up requests checking exclusions, media sources and deliverables. These examples were used during tuning.",
+  "cases": [
+    {
+      "lang": "ru",
+      "request": "Есть один одобренный рекламный ролик. Собери четыре версии для A/B-теста, меняем только первую реплику.",
+      "expect": [
+        "ad-experiments"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "С нуля сгенерируй короткий фильм про ночного почтальона, героя и двор нужно сохранить во всех шести сценах.",
+      "expect": [
+        "ai-film"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Оживи эту готовую инфографику в бесшовную петлю на восемь секунд. Цифры и макет сохрани.",
+      "expect": [
+        "animated-infographic"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Из записи экрана iPhone сделай превью для страницы приложения в App Store, покажи три действия.",
+      "expect": [
+        "app-store-preview"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Пусть цифровой ведущий по этому портрету прочитает наш текст на камеру.",
+      "expect": [
+        "avatar-presenter"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Вот интервью клиента и отчёт с цифрами. Смонтируй кейс о том, как команде удалось сократить сроки.",
+      "expect": [
+        "case-study"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "В таблице 60 товаров, к каждому фото и цена. Собери по ролику на каждую строку каталога.",
+      "expect": [
+        "catalogue-videos"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Запланируй на месяц серию из восьми выпусков о дизайне с одной заставкой и разными темами.",
+      "expect": [
+        "content-series"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "У нас съёмка конференции с трёх камер и телефонов гостей. Нужен минутный афтермуви для участников.",
+      "expect": [
+        "event-recap"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "За минуту объясни на примере одной чашки кофе, как работает сложный процент.",
+      "expect": [
+        "explainer"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Вышла новая функция совместного редактирования. Покажи текущим пользователям, что изменилось с прошлой версии.",
+      "expect": [
+        "feature-update"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Из моего часового интервью убери запинки, синхронизируй две камеры и добавь субтитры. Оставь один выпуск.",
+      "expect": [
+        "footage-edit"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "У нас готовое русское видео. Сделай английскую версию с новым голосом и переводом надписей.",
+      "expect": [
+        "localise"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Адаптируй двенадцать одобренных рекламных роликов на испанский и японский, проверь каждую языковую версию.",
+      "expect": [
+        "localise-campaign"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Сними вертикальный мини-сериал из пяти эпизодов по 45 секунд. В каждом тот же герой и обрыв на самом интересном.",
+      "expect": [
+        "micro-drama"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Придумай открывающие титры для фестиваля. Буквы подхватывают ритм ударных и собираются в знак.",
+      "expect": [
+        "motion-design"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Собери из семейных фотографий и пары видео трогательный фильм к юбилею мамы под её любимую песню.",
+      "expect": [
+        "photo-slideshow"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Покажи архитектуру продукта как единый HUD с пролётом камеры от общего плана к узлам системы.",
+      "expect": [
+        "product-hud-story"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Сделай рекламный ролик приложения на 30 секунд для привлечения новых пользователей. В конце предложи установить.",
+      "expect": [
+        "product-promo"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "По записи экрана научи новичка выставлять счёт в приложении от входа до отправки клиенту.",
+      "expect": [
+        "product-tutorial"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Разбери приём из этого референса и перенеси его на линейку из четырёх разных продуктов с нашими данными.",
+      "expect": [
+        "reference-family"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Нарежь из двухчасового подкаста пять самостоятельных вертикальных клипов по 40 секунд.",
+      "expect": [
+        "shorts-from-long"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Собери ролик из стоковых кадров ночного города, сверху короткие фразы и музыка.",
+      "expect": [
+        "stock-montage"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Нужен тизер премьеры. Держим интригу до финала, затем только название и дата.",
+      "expect": [
+        "teaser-trailer"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Автор снял отзыв на телефон. Смонтируй из него нативную UGC-рекламу с демонстрацией продукта.",
+      "expect": [
+        "ugc-ad"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "В этом готовом клипе замени куртку на синюю, сохрани лицо, жесты, камеру и фон.",
+      "expect": [
+        "video-remix"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Please make five short clips from this recorded webinar and keep the questions.",
+      "expect": [
+        "shorts-from-long"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Create a product tutorial from a blank account, without a logo intro.",
+      "expect": [
+        "product-tutorial"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Не копируй сцену, нужен тизер для премьеры.",
+      "expect": [
+        "teaser-trailer"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Remove the silences from this podcast recording, no shorts.",
+      "expect": [
+        "footage-edit"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Вырежи четыре вертикальных клипа из лекции, не убирай оговорки.",
+      "expect": [
+        "shorts-from-long"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "A logo reveal in the style of this reference, no exact copy.",
+      "expect": [
+        "motion-design"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Собери ролик о новой функции, анимация логотипа не нужна.",
+      "expect": [
+        "feature-update"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Нужна реклама продукта без титров на весь экран.",
+      "expect": [
+        "product-promo"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Create an App Store preview without voiceover.",
+      "expect": [
+        "app-store-preview"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Make an explainer based on a worked example.",
+      "expect": [
+        "explainer"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Сделай слайд-шоу из семейных фотографий.",
+      "expect": [
+        "photo-slideshow"
+      ]
+    },
+    {
+      "lang": "zh",
+      "request": "不要复制原片，做产品教程",
+      "expect": [
+        "product-tutorial"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Не надо рекламу, нужен видеоурок с пошаговой инструкцией.",
+      "expect": [
+        "product-tutorial"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "A kinetic typography ident with an original wordmark.",
+      "expect": [
+        "motion-design"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Please turn the founder interview into a case study for the web.",
+      "expect": [
+        "case-study"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Edit this episode as one continuous podcast, without a trailer.",
+      "expect": [
+        "footage-edit"
+      ]
+    },
+    {
+      "lang": "ru",
+      "request": "Анонс обновления приложения с демонстрацией новой функции.",
+      "expect": [
+        "feature-update"
+      ]
+    },
+    {
+      "lang": "en",
+      "request": "Make a photo slideshow to celebrate our team.",
+      "expect": [
+        "photo-slideshow"
+      ]
+    }
+  ]
+}

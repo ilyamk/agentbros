@@ -21,7 +21,7 @@ import type { TimelineIR } from "../types/timeline";
 import type { ProjectVideoProps } from "../lib/project-props";
 import { compileTimelineIR } from "../lib/timeline-ir/compiler";
 import { numeric } from "../lib/timeline-ir/rational";
-import { audioClipTiming, mediaTiming, renderBoundary } from "../lib/timeline-ir/render";
+import { audioClipTiming, handleTiming, mediaTiming, renderBoundary } from "../lib/timeline-ir/render";
 import { SceneRenderer } from "./PromoVideo";
 import { StockVideoScene } from "./StockVideoScene";
 import { TalkingHeadPanel } from "./TalkingHeadScene";
@@ -59,22 +59,24 @@ const ClipVisual: React.FC<{
   clip: Clip;
   props: ProjectVideoProps;
   ownedFrames: number;
+  before: number;
+  after: number;
   fadeFrames: number;
   incomingFrames: number;
   /** Draw only the subject: the picture masked by the matte of its source frame (behind-subject plate). */
   subjectOnly?: boolean;
-}> = ({ clip, props, ownedFrames, fadeFrames, incomingFrames, subjectOnly }) => {
-  const frame = useCurrentFrame();
+}> = ({ clip, props, ownedFrames, before, after, fadeFrames, incomingFrames, subjectOnly }) => {
+  const frame = useCurrentFrame() - before;
   const { fps, width, height } = useVideoConfig();
   const asset = props.timelineAssets?.[clip.assetId];
   const payload = clip.payload ?? {};
-  const sourceFrame = clipSourceFrame(clip.source, clip.rate, frame, fps, ownedFrames);
+  const sourceFrame = clipSourceFrame(clip.source, clip.rate, frame, fps, ownedFrames + after);
   const objectPosition = visualObjectPosition(
     payload,
     height > width ? "vertical" : height === width ? "square" : "landscape",
     sourceFrame,
   );
-  const timing = mediaTiming(clip.source, clip.rate, fps);
+  const timing = handleTiming(clip, asset, fps, ownedFrames, before, after);
   const captionReservePx = props.timeline?.tracks.some((track) => track.clips.some((row) => row.captions.length > 0))
     ? Math.ceil(
         (props.talkingHead?.captionStyle?.fontSize ?? captionLayout.fontSize) *
@@ -116,7 +118,7 @@ const ClipVisual: React.FC<{
           style={{ width: "100%", height: "100%", objectPosition }}
         />
       );
-    visual = frame >= ownedFrames ? <Freeze frame={ownedFrames - 1}>{video}</Freeze> : video;
+    visual = frame >= ownedFrames + after ? <Freeze frame={before + ownedFrames + after - 1}>{video}</Freeze> : video;
   } else {
     const scene = SceneSchema.parse(payload.scene);
     visual = (
@@ -228,17 +230,26 @@ export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: Timel
             const enterFrames = enterCut ? boundary(enterCut.duration) : 0;
             const exitSplit = exitCut ? cutSplit(exitCut.block, exitFrames) : null;
             const enterSplit = enterCut ? cutSplit(enterCut.block, enterFrames) : null;
+            const before = enterCut?.handles === "source" ? enterSplit!.lead : 0;
+            const after = exitCut?.handles === "source" ? exitSplit!.rest : 0;
             const exiting: CutSide | undefined = exitCut
-              ? { block: exitCut.block, props: exitCut.props, frames: exitFrames, from: end - start - exitSplit!.lead }
+              ? {
+                  block: exitCut.block,
+                  props: exitCut.props,
+                  frames: exitFrames,
+                  from: before + end - start - exitSplit!.lead,
+                }
               : undefined;
             const entering: CutSide | undefined = enterCut
-              ? { block: enterCut.block, props: enterCut.props, frames: enterFrames, from: -enterSplit!.lead }
+              ? { block: enterCut.block, props: enterCut.props, frames: enterFrames, from: before - enterSplit!.lead }
               : undefined;
             const picture = (
               <ClipVisual
                 clip={clip}
                 props={props}
                 ownedFrames={end - start}
+                before={before}
+                after={after}
                 fadeFrames={fade}
                 incomingFrames={incoming}
                 subjectOnly={subjectOnly}
@@ -246,14 +257,14 @@ export const TimelineComposition: React.FC<ProjectVideoProps & { timeline: Timel
             );
             return (
               <React.Fragment key={clip.id}>
-                {entering && enterSplit!.lead > 0 ? (
+                {entering && !before && enterSplit!.lead > 0 ? (
                   <Sequence from={start - enterSplit!.lead} durationInFrames={enterSplit!.lead}>
                     <CutPresentation entering={{ ...entering, from: 0 }}>
                       <Freeze frame={0}>{picture}</Freeze>
                     </CutPresentation>
                   </Sequence>
                 ) : null}
-                <Sequence from={start} durationInFrames={end - start + fade + (exitSplit?.rest ?? 0)}>
+                <Sequence from={start - before} durationInFrames={before + end - start + fade + (exitSplit?.rest ?? 0)}>
                   <CutPresentation entering={entering} exiting={exiting}>
                     {picture}
                   </CutPresentation>

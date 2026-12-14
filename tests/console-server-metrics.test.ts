@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { after, before, describe, test } from "node:test";
+import { StudioPageSchema } from "../src/types/console";
 import { ConsoleMetricsSchema } from "../src/lib/console/metrics-schema";
 import type { ConsoleServer } from "../src/lib/console/server";
 import { createProjectorDataSource } from "../src/lib/console/view/source";
@@ -41,6 +42,22 @@ describe("console server /api/metrics", () => {
     );
     assert.equal(metrics.decisions.decided, 0);
     assert.ok(existsSync(path.join(root, "out/console/metrics.json")));
+  });
+
+  test("catalogues return typed pages and reject repeated and excessive limits", async () => {
+    const headers = { "x-console-token": server.token };
+    for (const endpoint of [
+      "/api/attention",
+      "/api/materials",
+      "/api/projects/" + PROJECT + "/operations",
+      "/api/projects/" + PROJECT + "/materials",
+    ]) {
+      const result = await raw(server.port, { path: endpoint, headers });
+      assert.equal(result.status, 200, result.text);
+      StudioPageSchema.parse(result.json());
+      for (const suffix of ["?limit=201", "?limit=1&limit=2"])
+        assert.equal((await raw(server.port, { path: endpoint + suffix, headers })).status, 400);
+    }
   });
 
   test("a query is refused", async () => {

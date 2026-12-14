@@ -181,7 +181,7 @@ test("plays, seeks, steps frames, marks a frame and sends the note (strict CSP)"
   await expect.poll(() => frameOf(viewer)).toBe(51);
   await page.keyboard.press("Shift+ArrowLeft");
   await expect.poll(() => frameOf(viewer)).toBe(21);
-  await expect(viewer.locator("output[data-frame]")).toContainText("00:00:21");
+  await expect(viewer.locator("output[data-frame]")).toContainText("00:00.700 · Frame 21 / 90");
 
   // large view: mark the frame with a dragged box and a clicked point, then send the note to the agent
   await viewer.getByRole("button", { name: "Open large view" }).click();

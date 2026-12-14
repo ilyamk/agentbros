@@ -296,3 +296,5 @@ The umbrella refreshes the fal catalogue plus verified schemas and both tracked 
 Daily model refresh proposes slot successors and flags stale/retiring entries for owner review; see [Freshness](model-slots-guide.md#freshness).
 
 `pnpm fal:pricing --historical --slots --resume` refreshes free historical averages per API call; the [price matrix](model-slots-guide.md#price-comparison-matrix) keeps them separate from duration/character scenario totals.
+
+In the daily refresh the historical step is time-boxed (`--budget-minutes 120`) and starts with the stalest endpoints, so successive runs rotate through the catalogue. Reaching the time box with no failed endpoint counts as success; the step reports why it stopped. A 429 pauses both request workers until its `Retry-After` and widens the gap between requests; `metadata.rateLimited` counts them. An endpoint fails only after six rate-limited tries or three other errors, and keeps its previous evidence.

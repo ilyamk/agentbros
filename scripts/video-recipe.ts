@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { runScript, parseArgs, CliErrorObject } from "../src/lib/cli";
 import { buildRecipe, RECIPES } from "../src/lib/templates/recipes";
-import { materializeRecipe } from "../src/lib/templates/materialize";
+import { RECIPE_EDITIONS } from "../src/lib/templates/editorial";
+import { materializeRecipe, previewRecipeReplacement } from "../src/lib/templates/materialize";
 import { STYLE_PROFILES } from "../src/lib/templates/styles";
 import { TEMPLATE_REGISTRY, findTemplate } from "../src/lib/templates/registry";
 import type { TemplateId } from "../src/types/templates";
@@ -9,9 +10,9 @@ import type { RecipeRequest } from "../src/types/recipes";
 const SPECS = [
   {
     name: "action",
-    choices: ["list", "preview", "materialize", "template-preview"],
+    choices: ["list", "preview", "materialize", "template-preview", "replace-preview"],
     default: "list",
-    description: "List recipes/templates, preview JSON, or create draft project",
+    description: "List recipes/templates, preview a draft or slot replacement, or materialise a new project",
   },
   {
     name: "template",
@@ -32,6 +33,7 @@ void runScript(async () => {
     return {
       metadata: {
         recipes: RECIPES,
+        editorialEditions: RECIPE_EDITIONS,
         styleProfiles: STYLE_PROFILES,
         templates: TEMPLATE_REGISTRY,
       },
@@ -74,6 +76,7 @@ void runScript(async () => {
       message: "Cannot read recipe request JSON.",
     });
   }
+  if (args.action === "replace-preview") return { metadata: previewRecipeReplacement(input) };
   if (args.action === "preview" || args["dry-run"]) return { metadata: { ...buildRecipe(input), dryRun: true } };
   const result = materializeRecipe(input);
   return { outputs: result.outputs, metadata: { ...result, dryRun: false } };

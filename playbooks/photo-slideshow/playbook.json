@@ -204,7 +204,9 @@
     "motion:still",
     "motion:strip",
     "motion:check",
-    "delivery", "media:vision"],
+    "delivery",
+    "media:vision"
+  ],
   "read": [],
   "stepRead": {
     "script-variants": [
@@ -226,7 +228,9 @@
     "Mixed orientations resolved per photo: crop and move, or blur-fill; no black bars in a vertical feed",
     "One grade across photos from different cameras and years; dates and names are the user's"
   ],
-  "benchmarks": [],
+  "benchmarks": [
+    "photo-slideshow"
+  ],
   "intake": [
     {
       "ask": "What is it for and who watches it: a family memory, a tribute, a portfolio, a listing, a carousel for a feed?",
@@ -385,5 +389,20 @@
       },
       "changes": "Punchy edit:plan, 1-2 s per photo on beats, so film:targets --median-shot 1:2.5 --cuts-per-minute 24:60 (house rule); hard cuts or slice-panels; the work fills the frame, never cropped through; scene-bento-collage opens or closes; one small caption per piece; vertical first"
     }
-  ]
+  ],
+  "adaptations": {
+    "square": {
+      "scene-bento-collage": "slice-panels"
+    }
+  },
+  "direction": {
+    "opening": "Place a wide view before the human detail that gives it meaning.",
+    "development": "Match the gaze across two photographs and anchor motion on a real subject.",
+    "landing": "Let the strongest portrait stay completely still.",
+    "sound": "Bridge the pictures with one location sound and a pause at the portrait.",
+    "comparison": "Moving portrait against an equally long still.",
+    "reject": "A continuous push clips the face in another format.",
+    "repair": "Set a focal point for each crop and check both motion endpoints.",
+    "viewerTest": "Can the viewer tell which photograph mattered most?"
+  }
 }

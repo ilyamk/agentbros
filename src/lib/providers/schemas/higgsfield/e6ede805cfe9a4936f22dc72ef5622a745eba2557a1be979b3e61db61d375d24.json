@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "endpoint": "alibaba/happy-wan/reference-to-video",
+  "title": "Happy Wan — Reference to video",
+  "usageNotes": [
+    "Schema recorded from the provider's /estimate validator on 2026-12-10, not from documentation: Higgsfield publishes no page for this model. Field names, types, enums, numeric bounds, array lengths and required fields come from its validation errors; formats, defaults, string lengths and media duration limits were not observable.",
+    "Unknown fields are accepted by the provider and silently dropped, so strict local validation is the only guard: a real field not listed here is refused locally until the schema is re-recorded.",
+    "video_urls, image_urls and audio_urls are all required and non-empty (at most 10, 50 and 10 items). To use a video as the space reference, also pass a frame of it as an image and an audio track (for example the source's own sound).",
+    "Billing counts the measured input video seconds as well as the output seconds; pnpm hf:quote --provider-estimate shows the current description."
+  ],
+  "schema": {
+    "type": "object",
+    "title": "Happy Wan Reference to video",
+    "required": [
+      "prompt",
+      "video_urls",
+      "image_urls",
+      "audio_urls"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string"
+      },
+      "resolution": {
+        "type": "string",
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ]
+      },
+      "generate_audio": {
+        "type": "boolean"
+      },
+      "duration": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 45
+      },
+      "aspect_ratio": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ]
+      },
+      "video_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 50
+      },
+      "audio_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "maxItems": 10
+      },
+      "mode": {
+        "type": "string",
+        "const": "omni_reference"
+      }
+    }
+  },
+  "asOf": "2026-12-10",
+  "probe": {
+    "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/reference-to-video",
+    "observedAt": "2026-12-10",
+    "method": "estimate-validator"
+  }
+}

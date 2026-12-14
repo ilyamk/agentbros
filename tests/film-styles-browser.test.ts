@@ -107,7 +107,7 @@ test(
             recipeId: "educational-explainer",
             topic: item.headline,
             formats: ["landscape", "vertical"],
-            durationSec: 15,
+            durationSec: 21, // The 2:4:6:6:3 edit gives the first beat 60 frames, covering the full 12–51 sample.
             ...(variant === "card" ? { styleCard: item.style } : {}),
             beats: [{ id: "question", headline: item.headline, template: instance, selfContained: true }],
           };

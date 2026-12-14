@@ -30,7 +30,16 @@ export type CueKind = "land" | "hit" | "cut" | "reveal" | "click" | "type" | "ex
 /** Suggested sound family for a cue; the sound step picks the actual file. */
 export type SfxKind =
   "click" | "pop" | "whoosh" | "impact" | "chime" | "riser" | "sub-drop" | "tick" | "glass" | "none";
+export type FoleyDirection = {
+  material: "glass" | "paper" | "switch" | "brushed-metal";
+  speed?: "slow" | "quick";
+  position?: "left" | "centre" | "right";
+  treatment?: "silence" | "contact" | "layered";
+};
 export type Cue = {
+  foley?: FoleyDirection;
+  /** Block-local half-open interval reserved for dialogue or a deliberate rest. */
+  quiet?: { from: number; until: number; reason: string };
   /** Frame relative to the block's own start. */
   frame: number;
   kind: CueKind;
@@ -151,6 +160,12 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
   /** Free words for search: mood, motion verb, use case. */
   tags: string[];
   component: React.FC<P>;
+  /** Optional mounted demonstration, never used to composite over a project. */
+  previewComponent?: React.FC<P>;
+  previewProps?: (format: LibraryFormat) => Partial<P>;
+  /** Frames of context before the operator starts in its demonstration. */
+  previewLead?: number;
+  previewTail?: number;
   /** Zod schema of the props. Defaults must make a good-looking preview with no input. */
   schema: z.ZodType<P>;
   defaultProps: P;
@@ -191,6 +206,22 @@ export type LibraryItem<P extends Record<string, unknown> = Record<string, unkno
    */
   overlayBox?: (props: P) => { x: number; y: number; w: number; h: number };
 };
+
+/** Context belongs only to the catalogue. Overlays keep their own active span. */
+export function previewDuration(
+  item: Pick<LibraryItem, "durationInFrames" | "durationForProps" | "previewLead" | "previewTail" | "defaultProps">,
+  props = item.defaultProps,
+) {
+  const active = item.durationForProps?.(props) ?? item.durationInFrames;
+  const context = (item.previewLead ?? 0) + (item.previewTail ?? 0);
+  return context > 0 ? Math.max(item.durationInFrames, active + context) : active;
+}
+
+/** Reel anchors use a 1080-unit width even when the picture is wider than it is tall. */
+export function centredReelAnchor(format: LibraryFormat) {
+  const { width, height } = FORMAT_SIZE[format];
+  return { anchorY: (540 * height) / width };
+}
 
 /** A complete look: palette, type pairing and motion personality. Scenes read it through props. */
 export type LibraryStyle = {

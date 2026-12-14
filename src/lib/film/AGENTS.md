@@ -1,6 +1,6 @@
 # Film engine — Agent Rules
 
-Last updated: 2026-11-30
+Last updated: 2026-12-12
 
 Routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
@@ -40,7 +40,7 @@ Method: [build gates](../../../docs/production-chain/build-gates.md#slop-signatu
 
 Method: [build gates](../../../docs/production-chain/build-gates.md#shot-tournaments).
 
-- A plan shot may carry `function` (the corpus's: hook, reveal, proof, transition, emphasis, cta, breath) and `weight` (`hero` or `support`); the plan may carry `signature` {description, shotIds, whyFromIdea}. All optional: old plans parse.
+- Shot `carryMotion` adds seam advice. `plan:check --shortlist` proposes edits without changing the plan. Shot `function`, `weight` and film `signature` remain optional.
 - `pipeline/tournament/<shot>.json` (`ShotTournamentSchema`, `src/types/tournament.ts`). Labels A-C come from a seed hashed from project, shot and each variant's composition, props and render: same inputs, same labels. Packets in `out/<id>/tournament/<shot>/` name labels only.
 - A variant failing motion:check (`--allow` as in motion:check) or a blocking shot leg (`flash-risk`; `motion-spread` and `fast-motion-sharp` only warn) is excluded; one survivor wins alone, none leaves the shot undecided. The rest are ranked by agreed pairwise wins (`agreedPairs`: both orders, same winner), then corpus distance, then label. `judge` refuses another seed, a missing order or a packet judged twice.
 - Corpus distance uses only bands in the measured unit: duration and cut offset from the function's techniques, energy, spread and sharp share only from same-named corpus metrics. Others are `unavailable`, not guessed.

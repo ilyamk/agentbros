@@ -71,7 +71,7 @@ function issueCode(): string {
 }
 
 const onCanvas = (page: Page) =>
-  expect(page.locator('nav a[aria-current="page"]', { hasText: /^Canvas$/ })).toBeVisible({ timeout: 15_000 });
+  expect(page.locator('nav a[aria-current="page"]', { hasText: /^Overview$/ })).toBeVisible({ timeout: 15_000 });
 
 test("token URL: derived cookie, the token never served back, and a reload keeps the session", async ({ page }) => {
   const sessionReplies: string[] = [];

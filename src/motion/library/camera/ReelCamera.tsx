@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { cameraCss, combineCameras, punchAt, punchLogAt, shakeHitAt, slowPushAt, zoomBlur } from "../../fx-camera";
-import { DemoSceneA } from "../transitions/demo";
+import { ReelPreviewPlate } from "../reel/preview-plate";
 import { defineItem, type CameraState, type Cue, type LibraryItem } from "../types";
 
 /**
@@ -72,7 +72,10 @@ export const cameraShakeCues = (): Cue[] => [
 
 /** Preview: a demo scene under the block's camera. */
 const preview =
-  <P,>(at: (frame: number, props: P, seed: string) => CameraState): React.FC<P & Record<string, unknown>> =>
+  <P,>(
+    at: (frame: number, props: P, seed: string) => CameraState,
+    mode: "portrait" | "apparatus" = "portrait",
+  ): React.FC<P & Record<string, unknown>> =>
   (props) => {
     const frame = useCurrentFrame();
     const { width, height } = useVideoConfig();
@@ -80,7 +83,7 @@ const preview =
     return (
       <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0b0c" }}>
         <AbsoluteFill style={cameraCss(state, width, height)}>
-          <DemoSceneA title="Doubled my views." kicker="The camera moves; the words stay put." />
+          <ReelPreviewPlate mode={mode} />
         </AbsoluteFill>
       </AbsoluteFill>
     );
@@ -88,7 +91,11 @@ const preview =
 
 const CamPunchPreview = preview<CamPunchProps>((frame, p) => camPunchAt(frame - 10, p));
 const CamSlowPushPreview = preview<CamSlowPushProps>((frame, p) => camSlowPushAt(frame, p));
-const CameraShakePreview = preview<CameraShakeProps>((frame, p, seed) => shakeHitAt(frame, { seed, ...p }));
+const SHAKE_LEAD = 10;
+const CameraShakePreview = preview<CameraShakeProps>(
+  (frame, p, seed) => shakeHitAt(frame - SHAKE_LEAD, { seed, ...p }),
+  "apparatus",
+);
 
 const REEL_FX = "Reel FX (docs/reel-fx.md): reel camera grammar (claude-reel-effects family, idea only, no code)";
 
@@ -101,6 +108,7 @@ export const items: LibraryItem[] = [
       "The picture zooms in on the speaker's face in a few frames, overshoots once, holds and eases back. Reels' basic emphasis: put it on the charged word (align hero-cue), 1.15–1.25 at intensity 3, never two at once.",
     tags: ["punch in", "zoom", "emphasis", "reel", "jump cut", "face", "footage"],
     component: CamPunchPreview,
+    previewLead: 10,
     schema: camPunchSchema,
     defaultProps: camPunchDefaults,
     durationInFrames: punchFrames(camPunchDefaults) + 20,
@@ -157,6 +165,7 @@ export const items: LibraryItem[] = [
       "A seeded handheld kick that decays in a third of a second, with just enough zoom to hide the frame's edges. Pair it with a stamp or impact word at intensity 4–5; it carries an impact sound.",
     tags: ["shake", "kick", "impact", "hit", "hype", "footage"],
     component: CameraShakePreview,
+    previewLead: SHAKE_LEAD,
     schema: cameraShakeSchema,
     defaultProps: cameraShakeDefaults,
     durationInFrames: 40,

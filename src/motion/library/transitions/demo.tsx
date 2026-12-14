@@ -1,3 +1,4 @@
+import { usePreviewSource } from "../preview-source";
 import { TransitionSeries } from "@remotion/transitions";
 import type { TransitionPresentation } from "@remotion/transitions";
 import React from "react";
@@ -35,6 +36,8 @@ export const DemoSceneA: React.FC<{ title?: string; kicker?: string }> = ({
 }) => {
   const frame = useCurrentFrame();
   const { u, vertical, width, height } = useUnit();
+  const source = usePreviewSource();
+  if (source) return <>{source}</>;
   const drift = 1 + frame * 0.0006;
   const cardW = (vertical ? 820 : 760) * u;
   const cardH = cardW * 0.62;
@@ -142,6 +145,8 @@ export const DemoSceneB: React.FC<{ title?: string; ground?: string; ink?: strin
 }) => {
   const frame = useCurrentFrame();
   const { u, vertical, width } = useUnit();
+  const source = usePreviewSource(true);
+  if (source) return <>{source}</>;
   const drift = 1.03 - frame * 0.0005;
   return (
     <AbsoluteFill

@@ -69,7 +69,7 @@ for (const theme of ["dark", "light"] as const)
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(`./?fixture=view-film-build&lang=en&theme=${theme}`);
       const topBar = page.getByRole("banner", { name: "Project" });
-      await expect(topBar).toContainText("$3.10 of $10.00");
+      await expect(topBar).toContainText("$3.10 spent · $1.40 reserved of $10.00");
       await topBar.getByRole("button", { name: /Change autonomy and budget/ }).click();
       const dialog = page.getByRole("dialog", { name: "Autonomy and budget" });
       await dialog.getByLabel("Budget ceiling (USD)").fill("20");
@@ -84,7 +84,7 @@ for (const theme of ["dark", "light"] as const)
       await page.screenshot({ path: path.join(QA, `gaps-autonomy-${theme}-${width}.png`) });
       await confirm.getByRole("button", { name: "Confirm and apply" }).click();
       await expect(confirm).toBeHidden();
-      await expect(topBar).toContainText("$3.10 of $20.00");
+      await expect(topBar).toContainText("$3.10 spent · $1.40 reserved of $20.00");
     });
 
     test(`stop lists paid jobs and cancels one on its own confirmation ${theme} ${width}px`, async ({ page }) => {

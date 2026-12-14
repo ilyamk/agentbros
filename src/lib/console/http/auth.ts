@@ -47,13 +47,18 @@ export function credentials(req: IncomingMessage, token: string, mediaRead = med
 
 /**
  * The only routes the cookie authenticates: GET and HEAD of `/media/<project>/…`, `/thumb/<project>/…`,
- * `/library/preview/<block>` and `/api/review/<project>/file` (review and campaign renders).
+ * `/library/preview/<block>`, `/library/motion/<block>/<format>/<clip-or-poster>` and
+ * `/api/review/<project>/file` (review and campaign renders).
  */
 export function cookieReadable(method: string, segments: readonly string[]): boolean {
   if (method !== "GET" && method !== "HEAD") return false;
-  const [first, second, , fourth] = segments;
+  const [first, second, , fourth, fifth] = segments;
   if (first === "media" || first === "thumb") return segments.length >= 3;
-  if (first === "library") return second === "preview" && segments.length === 3;
+  if (first === "library")
+    return (
+      (second === "preview" && segments.length === 3) ||
+      (second === "motion" && segments.length === 5 && (fifth === "clip" || fifth === "poster"))
+    );
   return first === "api" && second === "review" && segments.length === 4 && fourth === "file";
 }
 

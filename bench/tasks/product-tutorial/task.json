@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "product-tutorial",
+  "playbook": "product-tutorial",
+  "tier": "no-spend",
+  "brief": "Preview the export, start from a blank project, select the source, show confirmation and hold the next step. Never omit the import. Produce an offline edit decision exercise only. Use the supplied symbolic selects, discard the unsuitable one and arrange the rest in narrative order. In bench-result.json give playbook, format, sound, approval (pending), hold (final still frames) and beats. Each beat has source, start and exclusive end in contiguous integer frames from zero at 30 fps, and focus describing what the viewer should notice. Respect each positional minimum, opening deadline and exact total. No production approval or media generation.",
+  "material": [
+    {
+      "path": "bench/answers/product-tutorial.json",
+      "sha256": "d48787137b6f740b70bac5f73ddac8bee98a7fdf4429331dfa14a03e5eb60078",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/direction-sources.json",
+      "sha256": "00b4730475695f3349897ab8ae38ba3b7e886a72454f14e320ff828799edc848",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    },
+    {
+      "path": "bench/check-direction.mjs",
+      "sha256": "3a29936e212d38c1f20f305b1621ab5c68615e32e6a2ea463236e703c9e89816",
+      "licence": "Repository-authored synthetic planning fixture, BUSL-1.1."
+    }
+  ],
+  "constraints": {
+    "format": "landscape",
+    "durationSec": [
+      20,
+      20
+    ]
+  },
+  "answers": "bench/answers/product-tutorial.json",
+  "criteria": [
+    {
+      "id": "edit-decisions",
+      "kind": "process",
+      "check": {
+        "type": "script",
+        "path": "bench/check-direction.mjs"
+      }
+    },
+    {
+      "id": "no-spend",
+      "kind": "process",
+      "check": {
+        "type": "no-spend"
+      }
+    }
+  ]
+}

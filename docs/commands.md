@@ -14,7 +14,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `studio` - Remotion Studio preview
 - `projects` - List projects under public/projects/; `avc_project_list`
 - `next` - Any project's next step: detects its route (film, footage, campaign, timeline, playbook); playbook first in read; MCP
-- `playbook` - Choose (--match), show, bind (--use) a task playbook; --uses: which playbooks name a tool ([guide](../playbooks/AGENTS.md)); MCP
+- `playbook` - Choose (--match), adapt (--id, --format), bind (--use) and review cuts (--direction). Find tools with --uses ([guide](../playbooks/AGENTS.md)); MCP
 - `memory` - The user's local memory (decisions, preferences, lessons, observations, episodes, gaps) and proposals ([guide](../memory/AGENTS.md)); MCP
 - `memory:upstream` - Applied proposal as local patches and PR.md, leak-scanned; never pushes ([guide](../memory/AGENTS.md))
 - `project:new` - Create a project directory and project.json; `avc_project_create`
@@ -136,6 +136,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 
 - `music` - Music route question, stock and chart search, shortlist, acquire, record, rights check ([guide](../design-reference/music-sources.md)); MCP
 - `music:backtime` - Rank track offsets that land a strong moment on the end card
+- `music:suno` - Design a Suno score on the film's bar grid; check a take against it
 - `elevenlabs:capabilities` - Offline ElevenLabs capabilities; optional explicit metadata refresh ([guide](../docs/audio-integrations.md)); MCP
 - `voices` - Search voices or inspect readiness; never creates or selects one ([guide](../docs/audio-integrations.md)); MCP
 - `voices:manage` - Plan or resume voice design, creation, cloning, training and pronunciation dictionaries ([guide](../docs/audio-integrations.md)) **may-spend**; MCP

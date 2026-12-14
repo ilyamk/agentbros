@@ -5,6 +5,7 @@
  * every POST (with the exact Origin); the media-read cookie only for media, thumbnails, library previews and review
  * files (http/auth.ts). Data and actions are injected (`data.ts`).
  */
+import { setTimeout as delay } from "node:timers/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { realpathSync } from "node:fs";
 import { DEFAULT_CONSOLE_PORT } from "../../types/console";
@@ -170,7 +171,15 @@ export async function startConsoleServer(options: ConsoleServerOptions): Promise
       if (method !== "GET" && method !== "HEAD" && method !== "POST")
         throw new HttpError(405, "METHOD_NOT_ALLOWED", "Method not allowed");
       const { segments, query } = splitRequestTarget(req.url);
-      if (method !== "POST" && segments.length <= 1 && bundle?.serve(req, res, segments[0] ?? "")) return;
+      if (method !== "POST" && segments.length <= 1 && bundle) {
+        const asset = segments[0] ?? "";
+        // Keep the first navigation (including its pairing fragment) alive while Vite finishes.
+        if (method === "GET" && (asset === "" || asset === "index.html") && bundle.state.kind === "building") {
+          await Promise.race([bundle.ready, delay(30_000, undefined, { ref: false })]);
+          if (res.destroyed) return;
+        }
+        if (bundle.serve(req, res, asset)) return;
+      }
       if (method === "GET" && segments.length === 2 && segments[0] === "api" && segments[1] === "health") {
         // Unauthenticated by design: the caller sends a nonce and checks the HMAC proof, so the token never travels.
         const nonce = query.get("nonce") ?? "";

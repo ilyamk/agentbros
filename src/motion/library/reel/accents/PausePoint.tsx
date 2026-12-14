@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Freeze, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { cameraCss, combineCameras } from "../../../fx-camera";
 import { hitDecay } from "../../../kinetic-math";
@@ -8,6 +8,7 @@ import { intentCurves, progress } from "../../../timing";
 import { cyrillicCondensedFont } from "../../../../lib/fonts-cyrillic";
 import type { CameraState, Cue } from "../../types";
 import { LightPortrait } from "../light/LightPortrait";
+import { ReelPreviewPlate } from "../preview-plate";
 import { PREVIEW_CHIN, clamp01, placeInSafe } from "./shared";
 
 /**
@@ -68,29 +69,33 @@ export const pausePointCues = (): Cue[] => [
   { frame: 0, kind: "stop", weight: "hero", sfx: "click", label: "picture pauses" },
 ];
 
-/** Preview: a drifting portrait that stops under the pause. */
-export const PausePointPreview: React.FC<PausePointProps> = (p) => {
+export const PAUSE_PREVIEW_LEAD = 12;
+const PausePlate: React.FC<{ props: PausePointProps; point: { x: number; y: number }; front: React.ReactNode }> = ({
+  props: p,
+  point,
+  front,
+}) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const start = 12;
-  const state = combineCameras([pausePointAt(frame - start, p)]);
-  const live = (
-    <AbsoluteFill
-      style={{
-        transform: `translateX(${Math.sin(frame * 0.25) * 26}px) rotate(${Math.sin(frame * 0.18) * 1.5}deg) scale(1.08)`,
-      }}
-    >
-      <LightPortrait />
-    </AbsoluteFill>
-  );
+  const local = frame - PAUSE_PREVIEW_LEAD;
+  const state = combineCameras([pausePointAt(local, p)]);
+  const frozen = local >= 0 && local < p.holdFrames;
+  const plateFrame = frozen ? PAUSE_PREVIEW_LEAD : local < 0 ? frame : frame - p.holdFrames;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "#0b0b0c" }}>
       <AbsoluteFill style={cameraCss(state, width, height)}>
-        {frame >= start && frame < start + p.holdFrames ? <Freeze frame={start}>{live}</Freeze> : live}
+        <ReelPreviewPlate subjectFrame={plateFrame} detail={point} />
       </AbsoluteFill>
+      <Sequence from={PAUSE_PREVIEW_LEAD} layout="none">
+        {front}
+      </Sequence>
     </AbsoluteFill>
   );
 };
+
+export const PausePointPreview: React.FC<PausePointProps> = (p) => (
+  <PausePlate props={p} point={{ x: 0.64, y: 0.71 }} front={null} />
+);
 
 /**
  * The front half of the pause: an arrow draws from a short label to the thing it points at, a ring lands on the spot,
@@ -307,5 +312,16 @@ export const PausePointArrow: React.FC<PausePointArrowProps> = (p) => {
         </AbsoluteFill>
       ) : null}
     </AbsoluteFill>
+  );
+};
+
+export const PausePointArrowOnPlate: React.FC<PausePointArrowProps> = (p) => {
+  const { target } = pausePointArrowGeometry(p);
+  return (
+    <PausePlate
+      props={{ ...pausePointDefaults, holdFrames: pausePointArrowFrames(p) }}
+      point={{ x: target.x / 1080, y: target.y / 1920 }}
+      front={<PausePointArrow {...p} ground="transparent" />}
+    />
   );
 };

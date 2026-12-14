@@ -43,8 +43,48 @@ import {
 } from "./VariationSelect";
 import { DeviceHandoff, deviceHandoffCues, deviceHandoffDefaults, deviceHandoffSchema } from "./DeviceHandoff";
 import { reelItemsIn } from "../reel";
+import {
+  InterfaceDive,
+  interfaceDiveCues,
+  interfaceDiveDefaults,
+  interfaceDiveDuration,
+  interfaceDiveSchema,
+} from "./InterfaceDive";
+import { LayerStudy, layerStudyCues, layerStudyDefaults, layerStudyDuration, layerStudySchema } from "./LayerStudy";
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "ui-interface-dive",
+    category: "ui",
+    title: "From the control to the detail",
+    description:
+      "A measured pointer hold, an isolated result, and a continuous move into the original screen capture. Supply a locally recorded source and marked rectangles, or use the original chart demonstration.",
+    tags: ["interface", "capture", "isolate", "cursor", "portal", "reveal", "result"],
+    component: InterfaceDive,
+    schema: interfaceDiveSchema,
+    defaultProps: interfaceDiveDefaults,
+    durationInFrames: interfaceDiveDuration(interfaceDiveDefaults),
+    durationForProps: interfaceDiveDuration,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/InterfaceDive",
+    cues: interfaceDiveCues,
+  }),
+  defineItem({
+    id: "ui-layer-study",
+    category: "ui",
+    title: "Separate and register layers",
+    description:
+      "An assembled graphic rotates into depth and parts into the actual layers that made it. Supply co-registered transparent layers to reveal how a surface, data and annotations are built.",
+    tags: ["interface", "depth", "exploded view", "layers", "print", "register"],
+    component: LayerStudy,
+    schema: layerStudySchema,
+    defaultProps: layerStudyDefaults,
+    durationInFrames: layerStudyDuration(layerStudyDefaults),
+    durationForProps: layerStudyDuration,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/LayerStudy",
+    cues: layerStudyCues,
+  }),
   defineItem({
     id: "ui-inspector-geometry",
     category: "ui",

@@ -1,8 +1,12 @@
 # Motion design film playbook
 
-Last updated: 2026-11-21
+Last updated: 2026-12-13
 
 Idents, lyrics, abstract/collage. Ads: [product-promo](../product-promo/AGENTS.md); teach: [explainer](../explainer/AGENTS.md); AI: [ai-film](../ai-film/AGENTS.md).
+
+Try [Optical Lab](../../docs/optical-lab.md) or [six light studies](../../docs/studio-craft.md). Reserve a reading hold. For a real mark compare the plate with a clean view of the supplied vector.
+
+For original footage, [process the shot](../../docs/live-motion.md) with one `live-*` block. Inspect the moving matte, type hold and cut handles against the untreated take.
 
 ## Start
 

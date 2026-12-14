@@ -16,10 +16,11 @@ export function PanelSection({
   defaultOpen: boolean;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [manual, setOpen] = useState<boolean>();
+  const open = manual ?? defaultOpen;
   const domId = useId();
   return (
-    <section data-panel={id} aria-labelledby={`${domId}-title`} className="rounded-xl border bg-card/40">
+    <section data-panel={id} aria-labelledby={`${domId}-title`} className="rounded-xl border bg-card">
       <h2 id={`${domId}-heading`} className="text-base font-semibold">
         <button
           type="button"
