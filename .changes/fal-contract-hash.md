@@ -2,7 +2,7 @@
 category: provider
 bump: patch
 breaking: false
-pr: 0
+pr: 133
 authors: [ilyamk]
 harness: claude-code
 ---
