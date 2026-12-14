@@ -182,7 +182,7 @@ const firstSpokenFrame = (seconds: number, p: CaptionStyleProps, fps: number): n
 /** Frames of the `condense` entry: blur, rise and tint settle together. */
 export const CONDENSE_FRAMES = 7;
 /** How far (em) the `ignite` bloom reaches past the glyphs; layout keeps this margin inside the safe zone. */
-export const IGNITE_GLOW_EM = 0.9;
+export const IGNITE_GLOW_EM = 0.32;
 
 /** Frames of the `ignite` strike; one frame in 1..3 of it drops out to the unlit glass. */
 export const IGNITE_FRAMES = 6;
@@ -381,8 +381,10 @@ export const planCaptionFrame = (
 
   // Vertical placement: lower pages sit on the bottom of the box, upper on its top, middle on the frame centre.
   const blockHeight = heightEm * fontSize;
-  const safeTop = zone.top + layout.padPx + glowEm * fontSize;
-  const safeBottom = zone.bottom - layout.padPx - glowEm * fontSize;
+  // The bloom may use the zone's padding; only what it needs beyond that moves the page in.
+  const inset = Math.max(layout.padPx, glowEm * fontSize);
+  const safeTop = zone.top + inset;
+  const safeBottom = zone.bottom - inset;
   const top =
     p.placement === "inline"
       ? 0

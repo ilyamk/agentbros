@@ -237,10 +237,10 @@ const Word: React.FC<{ w: PlannedWord; backing: CaptionBacking }> = ({ w, backin
     // A neon tube's glow: a tight bright halo inside a wide soft bloom, both in the accent, scaled by the strength.
     w.glow
       ? [
-          [0.05, 1],
-          [0.18, 1],
-          [0.45, 0.9],
-          [0.9, 0.55],
+          [0.03, 1],
+          [0.09, 1],
+          [0.2, 0.85],
+          [0.38, 0.45],
         ]
           .map(
             ([radius, alpha]) =>
