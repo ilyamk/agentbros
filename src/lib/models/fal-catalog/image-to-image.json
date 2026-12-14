@@ -1,7 +1,7 @@
 {
   "version": 1,
   "category": "image-to-image",
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-10",
   "entries": [
     {
       "endpoint": "alibaba/qwen-image-3/edit",
@@ -33617,6 +33617,202 @@
         "photorealism",
         "typography",
         "text rendering"
+      ]
+    },
+    {
+      "endpoint": "google/nano-banana-3/edit",
+      "category": "image-to-image",
+      "displayName": "Nano Banana 3 Edit",
+      "status": "active",
+      "firstSeen": "2026-12-10",
+      "lastSeen": "2026-12-10",
+      "schema": {
+        "sha256": "a71e460a2d88d4f079064b67a86b7489f8b94cec8b84291592bca060b4e53c7f",
+        "asOf": "2026-12-10",
+        "source": "https://api.fal.ai/v1/models?endpoint_id=google%2Fnano-banana-3%2Fedit&expand=openapi-3.0",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "auto",
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:1",
+            "1:4",
+            "8:1",
+            "1:8"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "enable_image_search",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "enable_web_search",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "image_urls",
+          "type": "array",
+          "required": false,
+          "media": "image",
+          "array": true
+        },
+        {
+          "name": "limit_generations",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "mask_url",
+          "type": "string",
+          "required": false,
+          "media": "image"
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "required": false,
+          "min": 1,
+          "max": 4,
+          "default": 1
+        },
+        {
+          "name": "output_format",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "pdf_url",
+          "type": "string",
+          "required": false,
+          "media": "file"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 3,
+          "max": 50000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "default": "1K"
+        },
+        {
+          "name": "safety_tolerance",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "default": "4"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "required": false
+        },
+        {
+          "name": "sync_mode",
+          "type": "boolean",
+          "required": false,
+          "default": false
+        },
+        {
+          "name": "system_prompt",
+          "type": "string",
+          "required": false,
+          "max": 50000,
+          "default": ""
+        },
+        {
+          "name": "thinking_level",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "default": "medium"
+        },
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": false,
+          "media": "video"
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "image",
+          "text",
+          "json"
+        ],
+        "fields": [
+          "description",
+          "images",
+          "usage"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "image editing",
+        "image to image",
+        "editable layers",
+        "transparent background",
+        "typography"
       ]
     },
     {

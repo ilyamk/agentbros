@@ -14,6 +14,8 @@
 
 ### Providers and pricing
 
+- Partial fal catalogue refresh of 2026-12-10/11: add Nano Banana 3 Edit (google/nano-banana-3/edit, price unknown), cache the Happy Wan reference-to-video schema, refresh the ByteDance video upscaler schema, and regenerate the three affected price-matrix shards ([#117](https://github.com/ilyamk/agentbros/pull/117))
+
 - Large local references in fal requests (over 10 MiB, or past a 10 MiB inline body) are uploaded to fal storage and sent as URLs; uploads are reused on resume and the submit timeout grows with the body ([#111](https://github.com/ilyamk/agentbros/pull/111))
 
 ### CLI commands
@@ -28,7 +30,7 @@
 
 ### Agent and skill definitions
 
-- New suno-scoring skill: rights by Suno plan, a seven-step method around music:suno, two generation routes (the user in Suno by default, or the official Suno MCP with consent per generation), prompt-field reference, MCP reference and a measured-take lesson; linked from the teaser-trailer playbook
+- New suno-scoring skill: rights by Suno plan, a seven-step method around music:suno, two generation routes (the user in Suno by default, or the official Suno MCP with consent per generation), prompt-field reference, MCP reference and a measured-take lesson; linked from the teaser-trailer playbook ([#131](https://github.com/ilyamk/agentbros/pull/131))
 
 ### Bug fixes
 
