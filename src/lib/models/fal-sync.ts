@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { z } from "zod";
 import { CliErrorObject } from "../cli";
 import {
   FalVerifiedFileSchema,
@@ -16,6 +17,7 @@ import {
   catalogDir,
   catalogTier,
   computeDrift,
+  falContractSha256,
   isFalEndpointId,
   loadCatalog,
   resetCatalogCache,
@@ -30,6 +32,35 @@ import {
  */
 export const FAL_API_BASE = "https://api.fal.ai/v1";
 export const VERIFIED_FILE = fileURLToPath(new URL("./fal-verified.json", import.meta.url));
+/**
+ * Contract hash per pinned endpoint, bound to the pin's catalogue hash (falContractSha256). A pin whose
+ * document changes only in queue plumbing stays verified; a stale record (another pin hash) is ignored.
+ * fal:sync fills a record whenever it holds the pinned document itself.
+ */
+const FalContractsFileSchema = z
+  .object({
+    version: z.literal(1),
+    contracts: z.record(
+      z.string(),
+      z
+        .object({
+          catalogSha256: z.string().regex(/^[a-f0-9]{64}$/),
+          contractSha256: z.string().regex(/^[a-f0-9]{64}$/),
+        })
+        .strict(),
+    ),
+  })
+  .strict();
+export type FalContractsFile = z.infer<typeof FalContractsFileSchema>;
+/** fal-verified.json → fal-verified-contracts.json, beside it. */
+export function contractsFileFor(verifiedFile: string): string {
+  return verifiedFile.replace(/\.json$/, "") + "-contracts.json";
+}
+export function readContractsFile(file: string): FalContractsFile {
+  return existsSync(file)
+    ? FalContractsFileSchema.parse(JSON.parse(readFileSync(file, "utf8")))
+    : { version: 1, contracts: {} };
+}
 export const DRIFT_REPORT_FILE = path.join("out", "qa", "model-refresh", "fal-catalog-drift.md");
 
 export type FalSyncOptions = {
@@ -72,6 +103,10 @@ export type FalSyncResult = {
   /** In the listing but 404 on direct lookup: kept active from the listing. */
   lookupMissing: string[];
   pinned: string[];
+  /** Pins whose contract hash was recorded in fal-verified-contracts.json this run. */
+  contracts: string[];
+  /** Pinned endpoints whose document changed only in queue plumbing: their entry keeps the pinned schema. */
+  plumbingOnly: string[];
   pages: number;
   listed: number;
   schemasFetched: number;
@@ -260,6 +295,8 @@ export async function runFalSync(
   const previous = new Map(loadCatalog(outDir));
   resetCatalogCache();
   const verified = readVerifiedFile(verifiedFile);
+  const contractsFile = contractsFileFor(verifiedFile);
+  const contractRecords = readContractsFile(contractsFile).contracts;
   const skipped: FalSyncResult["skipped"] = [];
 
   // 1. Listing.
@@ -310,6 +347,9 @@ export async function runFalSync(
   const found: string[] = [];
   const gone: string[] = [];
   let schemasFetched = 0;
+  /** Contract hash of each document in hand, by endpoint. */
+  const contractNow = new Map<string, string>();
+  const plumbingOnly: string[] = [];
   for (const id of [...new Set([...previous.keys(), ...listed.keys(), ...lookups.keys()])].sort()) {
     const old = previous.get(id);
     const lookup = lookups.get(id);
@@ -337,7 +377,23 @@ export async function runFalSync(
       if (model.openapi && openApiRoutes(model)) {
         const sha = dryRun ? cachedApiModelSha256(model) : writeCachedApiModel(model, cacheDir);
         schema = { sha256: sha, asOf: today, source: apiModelSource(id), cached: !dryRun };
+        const contract = falContractSha256(model);
+        contractNow.set(id, contract);
         schemasFetched++;
+        // Only queue plumbing moved: keep the pinned schema, so the tier, the fixtures and every snapshot
+        // keyed by that hash stay as they were.
+        const pin = verified.pins[id]?.catalogSha256;
+        const record = contractRecords[id];
+        if (
+          pin &&
+          sha !== pin &&
+          old?.schema?.sha256 === pin &&
+          record?.catalogSha256 === pin &&
+          record.contractSha256 === contract
+        ) {
+          schema = old.schema;
+          plumbingOnly.push(id);
+        }
       }
       next.set(
         id,
@@ -375,6 +431,19 @@ export async function runFalSync(
     }
   }
 
+  // 5. Contracts: record one for each pin whose own document is in hand.
+  const contracts: string[] = [];
+  const records = { ...contractRecords };
+  for (const [endpoint, pin] of Object.entries(pins)) {
+    const sha = pin.catalogSha256;
+    const contractSha256 = sha && next.get(endpoint)?.schema?.sha256 === sha ? contractNow.get(endpoint) : undefined;
+    if (!sha || !contractSha256) continue;
+    const record = records[endpoint];
+    if (record?.catalogSha256 === sha && record.contractSha256 === contractSha256) continue;
+    records[endpoint] = { catalogSha256: sha, contractSha256 };
+    contracts.push(endpoint);
+  }
+
   const drift = computeDrift(previous.values(), next.values(), { generatedAt: now.toISOString() });
   const written: string[] = [];
   if (!dryRun) {
@@ -389,6 +458,14 @@ export async function runFalSync(
         `${JSON.stringify(FalVerifiedFileSchema.parse({ version: 1, pins: Object.fromEntries(Object.entries(pins).sort(([a], [b]) => a.localeCompare(b))) }), null, 2)}\n`,
       );
       written.push(verifiedFile);
+    }
+    if (contracts.length) {
+      const sorted = Object.fromEntries(Object.entries(records).sort(([a], [b]) => a.localeCompare(b)));
+      writeFileSync(
+        contractsFile,
+        `${JSON.stringify(FalContractsFileSchema.parse({ version: 1, contracts: sorted }), null, 2)}\n`,
+      );
+      written.push(contractsFile);
     }
     if (options.reportFile) {
       mkdirSync(path.dirname(options.reportFile), { recursive: true });
@@ -410,6 +487,8 @@ export async function runFalSync(
     notFound,
     lookupMissing,
     pinned,
+    contracts,
+    plumbingOnly,
     pages,
     listed: listed.size,
     schemasFetched,

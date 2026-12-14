@@ -8,7 +8,9 @@ import os from "node:os";
 import path from "node:path";
 import {
   buildCatalogEntry,
+  cachedApiModelSha256,
   computeDrift,
+  falContractSha256,
   loadCatalog,
   readCachedApiModel,
   resetCatalogCache,
@@ -18,7 +20,7 @@ import {
   writeCachedApiModel,
   writeCatalog,
 } from "../src/lib/models/fal-catalog";
-import { retryAfterMs, runFalSync } from "../src/lib/models/fal-sync";
+import { contractsFileFor, readContractsFile, retryAfterMs, runFalSync } from "../src/lib/models/fal-sync";
 import { snapshotFromOpenApi, type FalApiModel } from "../src/lib/providers/fal-openapi";
 import {
   FalCatalogFileSchema,
@@ -693,4 +695,145 @@ test("runFalSync: a listed endpoint that 404s on lookup stays active; a retireme
   resetCatalogCache();
   assert.equal(loadCatalog(out).get("fal-ai/wizper")!.tier, "verified");
   resetCatalogCache();
+});
+
+/** The 2026-12-07 change: fal rewrote the queue cancel response in every endpoint's OpenAPI document. */
+function withNewCancelResponse(source: FalApiModel): FalApiModel {
+  const copy = JSON.parse(JSON.stringify(source)) as FalApiModel;
+  const paths = copy.openapi!.paths!;
+  const route = Object.keys(paths).find((key) => key.endsWith("/requests/{request_id}/cancel"))!;
+  paths[route] = {
+    put: {
+      responses: {
+        "200": {
+          description: "The request was in the queue. fal removed it from the queue.",
+          content: { "application/json": { schema: { type: "object", properties: { status: { type: "string" } } } } },
+        },
+        "400": { description: "The request is already running." },
+      },
+    },
+  } as never;
+  return copy;
+}
+function withNewInput(source: FalApiModel): FalApiModel {
+  const copy = JSON.parse(JSON.stringify(source)) as FalApiModel;
+  const schemas = (
+    copy.openapi as { components: { schemas: Record<string, { properties?: Record<string, unknown> }> } }
+  ).components.schemas;
+  const input = Object.entries(schemas).find(([name]) => /Input$/.test(name))![1];
+  input.properties = { ...input.properties, new_option: { type: "boolean" } };
+  return copy;
+}
+
+test("contract hash: a queue-cancel change keeps it, an input change moves it; the cache hash moves for both", () => {
+  const base = model("fal-ai/wizper");
+  const cancel = withNewCancelResponse(base);
+  const input = withNewInput(base);
+  assert.notEqual(cachedApiModelSha256(cancel), cachedApiModelSha256(base));
+  assert.equal(falContractSha256(cancel), falContractSha256(base));
+  assert.notEqual(falContractSha256(input), falContractSha256(base));
+  assert.notEqual(cachedApiModelSha256(input), cachedApiModelSha256(base));
+});
+
+test("runFalSync: a pin survives a queue-cancel change through its recorded contract; an input change still demotes", async () => {
+  const out = tmp("sync-contract-out");
+  const cache = tmp("sync-contract-cache");
+  const verifiedFile = path.join(tmp("sync-contract-pins"), "fal-verified.json");
+  const id = "fal-ai/wizper";
+  const base = model(id);
+  writeFileSync(
+    verifiedFile,
+    JSON.stringify({ version: 1, pins: { [id]: { catalogSha256: cachedApiModelSha256(base), since: TODAY } } }),
+  );
+  const sync = (served: FalApiModel, day: string) =>
+    runFalSync(
+      { schemas: [id], outDir: out, cacheDir: cache, verifiedFile, now: () => new Date(`${day}T10:00:00Z`) },
+      fakeApi(() => ({ status: 200, body: { models: [served] } })).impl,
+    );
+
+  const first = await sync(base, "2026-11-15");
+  assert.deepEqual(first.contracts, [id], "the pinned document is in hand: its contract is recorded");
+  const contractsFile = path.join(path.dirname(verifiedFile), "fal-verified-contracts.json");
+  assert.ok(first.written.includes(contractsFile));
+  assert.deepEqual(JSON.parse(readFileSync(contractsFile, "utf8")).contracts[id], {
+    catalogSha256: cachedApiModelSha256(base),
+    contractSha256: falContractSha256(base),
+  });
+  resetCatalogCache();
+  assert.equal(loadCatalog(out).get(id)!.tier, "verified");
+  resetCatalogCache();
+
+  const second = await sync(withNewCancelResponse(base), "2026-12-07");
+  assert.deepEqual(second.plumbingOnly, [id]);
+  assert.deepEqual(second.drift.schemaChanged, [], "the entry keeps the pinned schema");
+  assert.deepEqual(second.drift.demoted, [], "queue plumbing alone does not demote");
+  assert.deepEqual(second.contracts, [], "the record stays bound to the pinned hash");
+  resetCatalogCache();
+  assert.equal(loadCatalog(out).get(id)!.schema!.sha256, cachedApiModelSha256(base));
+  assert.equal(loadCatalog(out).get(id)!.tier, "verified");
+  resetCatalogCache();
+
+  const other = "fal-ai/flux/srpo";
+  const unrelated = await runFalSync(
+    {
+      schemas: [other],
+      outDir: out,
+      cacheDir: tmp("sync-contract-empty-cache"),
+      verifiedFile,
+      now: () => new Date("2026-12-07T11:00:00Z"),
+    },
+    fakeApi(() => ({ status: 200, body: { models: [model(other)] } })).impl,
+  );
+  assert.deepEqual(unrelated.drift.demoted, [], "a targeted sync with an empty cache leaves the held pin alone");
+  resetCatalogCache();
+  assert.equal(loadCatalog(out).get(id)!.tier, "verified");
+  resetCatalogCache();
+
+  const third = await sync(withNewInput(withNewCancelResponse(base)), "2026-12-08");
+  assert.deepEqual(
+    third.drift.demoted.map((item) => [item.endpoint, item.from, item.to]),
+    [[id, "verified", "discovered"]],
+  );
+  resetCatalogCache();
+});
+
+test("runFalSync: without a contract record a queue-cancel change demotes as before", async () => {
+  const out = tmp("sync-nocontract-out");
+  const cache = tmp("sync-nocontract-cache");
+  const verifiedFile = path.join(tmp("sync-nocontract-pins"), "fal-verified.json");
+  const id = "fal-ai/wizper";
+  const base = model(id);
+  writeFileSync(
+    verifiedFile,
+    JSON.stringify({ version: 1, pins: { [id]: { catalogSha256: cachedApiModelSha256(base), since: TODAY } } }),
+  );
+  writeCatalog([entry(id, { [id]: { catalogSha256: cachedApiModelSha256(base), since: TODAY } })], out, {
+    syncedAt: TODAY,
+  });
+  resetCatalogCache();
+  const result = await runFalSync(
+    { schemas: [id], outDir: out, cacheDir: cache, verifiedFile, now: () => new Date("2026-12-07T10:00:00Z") },
+    fakeApi(() => ({ status: 200, body: { models: [withNewCancelResponse(base)] } })).impl,
+  );
+  assert.deepEqual(
+    result.drift.demoted.map((item) => [item.endpoint, item.to]),
+    [[id, "discovered"]],
+  );
+  resetCatalogCache();
+});
+
+test("tracked contract records are bound to current pins and match their fixture documents", () => {
+  const verifiedFile = path.resolve("src/lib/models/fal-verified.json");
+  const pins = FalVerifiedFileSchema.parse(JSON.parse(readFileSync(verifiedFile, "utf8"))).pins;
+  const records = readContractsFile(contractsFileFor(verifiedFile)).contracts;
+  for (const [endpoint, record] of Object.entries(records)) {
+    assert.equal(record.catalogSha256, pins[endpoint]?.catalogSha256, `${endpoint}: record bound to its pin`);
+    const file = path.join(FIXTURES, "schemas", `${record.catalogSha256}.json`);
+    if (!existsSync(file)) continue;
+    assert.equal(
+      falContractSha256(JSON.parse(readFileSync(file, "utf8"))),
+      record.contractSha256,
+      `${endpoint}: contract of the pinned document`,
+    );
+  }
 });

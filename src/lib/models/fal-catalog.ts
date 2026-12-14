@@ -747,6 +747,29 @@ export function writeCachedApiModel(model: FalApiModel, cacheDir = schemaCacheDi
   if (!existsSync(target)) writeAtomic(target, bytes);
   return sha;
 }
+/**
+ * Queue plumbing fal serves in every endpoint's OpenAPI document and the harness never reads: the cancel
+ * route. A change there alone (as on 2026-12-07) says nothing about the model's inputs or outputs.
+ */
+const QUEUE_PLUMBING = /\/requests\/\{request_id\}\/cancel$/;
+/**
+ * Hash of the model's contract: the cached form without queue plumbing. The cache keeps its full hash;
+ * this one lets fal:sync keep a pinned schema through a plumbing-only change (fal-verified-contracts.json).
+ */
+export function falContractSha256(model: FalApiModel): string {
+  const cacheable = cacheableApiModel(model);
+  const paths = cacheable.openapi?.paths;
+  const contract = paths
+    ? {
+        ...cacheable,
+        openapi: {
+          ...cacheable.openapi,
+          paths: Object.fromEntries(Object.entries(paths).filter(([route]) => !QUEUE_PLUMBING.test(route))),
+        },
+      }
+    : cacheable;
+  return createHash("sha256").update(canonicalJson(contract), "utf8").digest("hex");
+}
 /** The canonical hash a model would be cached under, without writing. */
 export function cachedApiModelSha256(model: FalApiModel): string {
   return createHash("sha256")
