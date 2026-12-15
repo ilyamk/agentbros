@@ -64,8 +64,10 @@ Icon block (2026-11-15): `icon-visual` uses returned local usage props and an ex
 
 `ui-state-morph` retains the action container. `ui-swipe-deck` overlaps cards. `glass-lens` moves a magnifier. `page-turn` needs two plates and a seam. `caption-word-box` supports `active.boxMotion: "elastic"`.
 
-`type-text-generate`: word slots; `type-blur-text`: short rises; `kinetic-binary-text`: decoded status; effects: `typography/fx/` (2026-12-14). Keep one principal gesture per beat and hold the readable result.
+Replicas: `macos-finder`, `codex-app`, `claude-code-app`.
 
-Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors (2026-11-22).
+Text: `type-text-generate`, `type-blur-text`, `kinetic-binary-text`, `typography/fx/`. Keep one principal gesture per beat and hold the readable result.
+
+Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors.
 
 [Optical Lab](../../../docs/optical-lab.md) covers shader plates, physical glass and Crystal Gate. `light-form-*` shares `scene.light-form`’s canvas. Check loops in all aspects.
