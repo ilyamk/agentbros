@@ -2859,6 +2859,33 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
       "Frame-exact capture of a real web app with scripted steps on an injected clock",
     ),
   ),
+  k(
+    [
+      "logo",
+      "brand",
+      "icon",
+      "svg",
+      "vector",
+      "press kit",
+      "simple icons",
+      "svgl",
+      "iconify",
+      "логотип",
+      "иконка",
+      "вектор",
+    ],
+    g(
+      "docs/icon-resources.md",
+      c(
+        "logo:find",
+        "logo-find.ts",
+        "assets",
+        "none",
+        NOT_YET,
+        "Finds a brand's original vector logo with its licence and saves the SVG",
+      ),
+    ),
+  ),
   g(
     "docs/resolve-worker.md",
     c(

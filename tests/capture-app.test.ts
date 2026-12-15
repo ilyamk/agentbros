@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { retryTimeouts, type CaptureManifest } from "../src/lib/capture-app";
 import { captureScriptSchema, planFrames } from "../src/lib/capture-app/steps";
 
 const runBrowser = process.env.RUN_CAPTURE_APP === "1";
@@ -32,7 +34,7 @@ test("plan expands typing per character and scrolling to eased deltas that sum t
   });
   const plan = planFrames(steps, 30, 60);
   assert.deepEqual(plan.get(2), [
-    { kind: "focus", selector: "#q" },
+    { kind: "focus", target: { css: "#q" } },
     { kind: "char", text: "a" },
   ]);
   assert.deepEqual(plan.get(5), [{ kind: "char", text: "b" }]);
@@ -43,6 +45,28 @@ test("plan expands typing per character and scrolling to eased deltas that sum t
     500,
   );
   assert.ok(!plan.has(99), "steps past the end are dropped");
+});
+
+test("click and hover take a selector or a target, never both, and a point inside the box", () => {
+  const parse = (step: object) => captureScriptSchema.safeParse({ steps: [{ at: 0, ...step }] });
+  assert.equal(parse({ action: "click" }).success, false, "no locator");
+  assert.equal(parse({ action: "click", selector: "#a", target: { css: "#a" } }).success, false, "both");
+  assert.equal(parse({ action: "click", target: { role: "button", name: "Run" }, point: [0.2, 0.5] }).success, true);
+  assert.equal(
+    parse({ action: "hover", target: { tour: "nav" }, point: [1.2, 0.5] }).success,
+    false,
+    "point is a fraction",
+  );
+  assert.equal(parse({ action: "click", target: { tour: "nav", css: "#a" } }).success, false, "one handle per target");
+  const { steps } = captureScriptSchema.parse({
+    steps: [
+      { at: 1, action: "hover", selector: "#a" },
+      { at: 2, action: "click", target: { testId: "save" }, point: [0.1, 0.9] },
+    ],
+  });
+  const plan = planFrames(steps, 30, 10);
+  assert.deepEqual(plan.get(1), [{ kind: "hover", target: { css: "#a" } }]);
+  assert.deepEqual(plan.get(2), [{ kind: "click", target: { testId: "save" }, point: [0.1, 0.9] }]);
 });
 
 test("capture:app rejects bad arguments with the JSON contract", () => {
@@ -91,7 +115,8 @@ test(
       const manifest = JSON.parse(readFileSync(path.join(output, "capture.json"), "utf8")) as {
         frames: number;
         frameHashes: string[];
-        events: { frame: number; action: string }[];
+        events: { frame: number; action: string; x?: number; box?: number[]; cursor?: string }[];
+        tracks: Record<string, { from: number; box: number[] | null }[]>;
         route: string;
       };
       rmSync(output, { recursive: true, force: true });
@@ -115,5 +140,95 @@ test(
       [4],
     );
     assert.equal(first.events.filter((e) => e.action === "char").length, "Find sales leaders".length);
+    const click = first.events.find((e) => e.action === "click")!;
+    assert.ok(click.box && click.x !== undefined, "a click records the element's box");
+    assert.ok(
+      Math.abs(click.x! - (click.box![0]! + click.box![2]! * 0.25)) < 0.01,
+      "the pointer lands on the step's point",
+    );
+    assert.equal(typeof click.cursor, "string");
+    const run = first.tracks["run"]!;
+    assert.equal(run[0]!.from, 0);
+    assert.ok(run.length > 2, "the tracked button's box follows its transition");
+    assert.ok(run.at(-1)!.box![0]! > run[0]!.box![0]! + 100, "and ends where the transition put it");
   },
 );
+
+test(
+  "capture:app drags a slider, selects text and reads along with the pointer the drawing follows",
+  { skip: runBrowser ? false : "set RUN_CAPTURE_APP=1 (needs Remotion's headless Chromium)", timeout: 180_000 },
+  () => {
+    const output = mkdtempSync(path.join(tmpdir(), "capture-app-drag-"));
+    const work = mkdtempSync(path.join(tmpdir(), "capture-app-page-"));
+    // The page writes what it received into its own text, so the capture's text runs prove the input arrived.
+    writeFileSync(
+      path.join(work, "page.html"),
+      `<!doctype html><meta charset="utf-8"><body style="margin:0;font:20px/30px Helvetica">
+<div id="knob" style="position:absolute;left:100px;top:100px;width:40px;height:40px;background:#36f"></div>
+<p id="words" style="position:absolute;left:100px;top:200px;width:320px;margin:0">Select these words across two lines of the page please</p>
+<p id="log" style="position:absolute;left:100px;top:400px;margin:0">idle</p>
+<script>
+const log = document.getElementById("log"), knob = document.getElementById("knob");
+let held = false, moves = 0;
+knob.onmousedown = (e) => { held = true; e.preventDefault(); };
+onmousemove = (e) => { if (held && e.buttons === 1) { moves++; knob.style.left = e.clientX - 20 + "px"; } };
+onmouseup = (e) => { if (held) log.textContent = "dropped " + Math.round(e.clientX) + " after " + moves; held = false;
+  const s = String(getSelection()).replace(/\\s+/g, " ").trim(); if (s) log.textContent = "selected " + s; };
+</script>`,
+    );
+    writeFileSync(
+      path.join(work, "steps.json"),
+      JSON.stringify({
+        steps: [
+          { at: 3, action: "drag", target: { css: "#knob" }, by: [300, 0], durationFrames: 12 },
+          { at: 20, action: "select", target: { css: "#words" }, durationFrames: 10 },
+          { at: 34, action: "follow", target: { css: "#words" }, durationFrames: 10 },
+        ],
+        track: { knob: { css: "#knob" }, log: { css: "#log" } },
+      }),
+    );
+    const args = ["--import", "tsx", "scripts/capture-app.ts", "--url", path.join(work, "page.html")];
+    args.push("--script", path.join(work, "steps.json"), "--duration", "1.6", "--output", output);
+    args.push("--width", "900", "--height", "600", "--scale", "1", "--format", "png");
+    execFileSync(process.execPath, args, { encoding: "utf8" });
+    const manifest = JSON.parse(readFileSync(path.join(output, "capture.json"), "utf8")) as CaptureManifest;
+    rmSync(output, { recursive: true, force: true });
+    rmSync(work, { recursive: true, force: true });
+    const text = (value: string) =>
+      manifest.texts!.some(
+        (run) =>
+          run.hash ===
+          createHash("sha256")
+            .update(`Select these words across two lines of the page please\n\n${value}`)
+            .digest("hex")
+            .slice(0, 16),
+      );
+    const [drag, select, follow] = manifest.events;
+    assert.deepEqual([drag!.action, drag!.x, drag!.to, drag!.until], ["drag", 120, [420, 120], 15]);
+    assert.equal(manifest.tracks!.knob!.at(-1)!.box![0], 400, "the page's slider followed the pull to its end");
+    assert.ok(manifest.tracks!.knob!.length > 8, "through many positions, not one jump");
+    assert.ok(text("dropped 420 after 12"), "every frame of the drag reached the page, then the release");
+    assert.ok(text("selected Select these words across two lines of the page please"), "the whole text is selected");
+    assert.equal(select!.cursor, "text");
+    assert.equal(follow!.lines!.length, 2, "two lines to read");
+  },
+);
+
+test("a frame that timed out is asked for again, any other failure stops the capture", async () => {
+  let calls = 0;
+  const picture = await retryTimeouts(3, async () => {
+    if (++calls < 3) throw new Error("timeout: Page.captureScreenshot took longer than 30000 ms");
+    return "png";
+  });
+  assert.deepEqual([picture, calls], ["png", 3]);
+  await assert.rejects(
+    retryTimeouts(2, () => Promise.reject(new Error("timeout: x"))),
+    /timeout/,
+  );
+  calls = 0;
+  await assert.rejects(
+    retryTimeouts(3, () => (calls++, Promise.reject(new Error("Target closed")))),
+    /Target closed/,
+  );
+  assert.equal(calls, 1);
+});

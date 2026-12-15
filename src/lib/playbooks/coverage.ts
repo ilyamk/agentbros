@@ -252,6 +252,7 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "resources:logos:read": "shared icon and logo resources for any film material or build step",
   "resources:icon-profile": "shared icon and logo resources for any film material or build step",
   "resources:icon-profile:read": "shared icon and logo resources for any film material or build step",
+  "logo:find": "one brand logo with its licence for any film; docs/icon-resources.md",
   "resources:icons:verify": "shared icon and logo resources for any film material or build step",
   "resources:font": "asset and font acquisition for any film's material",
   "generate:meme": "paid generation any film's material step may use through the budget layer",

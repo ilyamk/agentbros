@@ -37,6 +37,23 @@ One JSON line on stdout (the CLI contract). `capture.json` in the output records
 
 Each step has exactly one of `at` (frame) or `time` (seconds). Actions run before their frame's time advances. `click` and `hover` move the real mouse to the element's centre, so the page's own handlers and `:hover` styles fire. `type` focuses `selector` and sends one key event per character every `framesPerChar` frames (the edit can add human rhythm by splitting the text into several steps). `key` knows Enter, Tab, Escape, Backspace, Space and the arrows. `scroll` scrolls the element (or the window) by `dy` pixels with an ease-in-out over `durationFrames`; add motion blur in Remotion, not in the page. `navigate` waits for the new page's load event; its clock starts again at 0.
 
+### Targets, points and tracked boxes
+
+- **`target` instead of `selector`** names an element by a stable handle: `{ "tour": "<data-tour id>" }`, `{ "testId": "<data-testid>" }`, `{ "role": "button", "name": "Save" }` (accessible name, whole and case-insensitive; a substring with `"exact": false`), `{ "css": "…" }` or `{ "text": "Machine-readable JSON" }` (visible words inside one text node, case-sensitive; its box is the words' own rectangle). It must match exactly one visible element; `nth` picks one of several. Otherwise the capture stops with the frame and the count.
+- **`point`** on `click` and `hover` places the pointer inside the box as fractions of its size (`[0.1, 0.5]`); the default is the centre.
+- **Event detail.** Each pointer event in `capture.json` has `x`, `y`, the element's `box`, the CSS `cursor` and, when there is one, `around`: the panel the element sits in.
+- **`track`.** A top-level `track: { "<name>": <target> }` records those boxes on every frame into `capture.json` `tracks`, as runs of frames (`null` while absent).
+- **`drag`, `select`, `follow`.** `drag` carries its target `to` another target or `by` `[x, y]` pixels; `select` drags over the target's words along the laid-out lines; `follow` moves along those lines without pressing. All send real pointer input on every frame of `durationFrames`.
+- **`texts`.** `capture.json` also records a hash of the visible text as runs of frames, so a later capture of the same steps can be compared.
+- **`--verify`** runs the steps without screenshots and reports every missing or ambiguous target in `metadata.issues`.
+
+### States, story data, mocks and mobile
+
+- **`state`.** `{ "at": 90, "action": "state", "name": "upload-error", "data": {…} }` calls `window.__tour.state(name, data)`: a bridge a demo or test build exposes to open a dialog, raise an error or finish a job on that frame. Without it the capture stops with `VALIDATION`.
+- **`data`.** A top-level object injected before the page's scripts as `window.__tourData`, for the story's names, amounts and messages.
+- **`mocks`.** A top-level list that answers matching requests (`url` substring, optional `method`) with `status`, `json` or `body` and `headers`, from `fromFrame` on. Other requests go to the network.
+- **`--mobile`** emulates touch and a phone user agent; pair it with a phone viewport.
+
 ## How time is controlled (route shipped: injected clock)
 
 `Page.addScriptToEvaluateOnNewDocument` installs a page clock before any page script runs. It replaces `performance.now`, `Date`, `requestAnimationFrame`, `setTimeout`/`setInterval` and `Math.random` (seeded), and pauses every CSS transition, CSS animation and Web Animation, seeking it to the page clock each frame. Per frame the capturer runs that frame's input, advances the clock by one frame (firing due timers in order, then one round of animation-frame callbacks) and takes `Page.captureScreenshot`. Chromium runs with `--disable-threaded-animation`, `--disable-threaded-scrolling`, `--disable-checker-imaging` and `--run-all-compositor-stages-before-draw`. Without those flags, a clicked transition differed between runs.
@@ -44,6 +61,7 @@ Each step has exactly one of `at` (frame) or `time` (seconds). Actions run befor
 Verified on 2026-11-11 with HeadlessChrome 157 on macOS arm64: the fixture (CSS transition on click, infinite CSS animation, a `setTimeout`, a rAF ticker, typing and a scrolled list) gave identical SHA-256 for all 48 frames across three runs. `tests/capture-app.test.ts` checks this under `RUN_CAPTURE_APP=1`. A 2.5 s capture of a live site (`ui.shadcn.com`, scrolled) at 2880×1800 also worked.
 
 Why not Chromium virtual time? `Emulation.setVirtualTimePolicy` did virtualise timers and `performance.now`, but:
+
 - CSS transitions still ran on the wall clock.
 - `Page.captureScreenshot` hung at a random frame once typing started.
 - `HeadlessExperimental.beginFrame` fails with "BeginFrameControl is not supported on MacOS yet".
