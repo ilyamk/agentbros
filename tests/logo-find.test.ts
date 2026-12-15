@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { findLogos, licenceRecord, simpleIconsSlug, svgProblems, type Fetcher } from "../src/lib/logos/find";
+import {
+  findLogos,
+  licenceRecord,
+  simpleIconsSlug,
+  svgProblems,
+  textOutsideTags,
+  type Fetcher,
+} from "../src/lib/logos/find";
 
 const answers: Record<string, unknown> = {
   "https://cdn.jsdelivr.net/npm/simple-icons@latest/data/simple-icons.json": [
@@ -37,7 +44,7 @@ const fetcher: Fetcher = async (url) => {
         ),
     };
   }
-  if (url.startsWith("https://commons.wikimedia.org")) return { ok: false, status: 503, text: async () => "busy" };
+  if (new URL(url).hostname === "commons.wikimedia.org") return { ok: false, status: 503, text: async () => "busy" };
   const body = answers[url];
   return body
     ? { ok: true, status: 200, text: async () => JSON.stringify(body) }
@@ -79,4 +86,10 @@ test("only a clean vector is saved: no raster inside, no script, no outside refe
   );
   assert.equal(record.licence, "CC0-1.0");
   assert.match(record.trademark, /trademark/);
+});
+
+test("an author's name loses every tag, nested or unclosed", () => {
+  assert.equal(textOutsideTags('<a href="x">Jane <b>Doe</b></a>'), "Jane Doe");
+  assert.doesNotMatch(textOutsideTags("<scr<script>ipt>x</script>"), /[<>]/);
+  assert.equal(textOutsideTags("Jane <script"), "Jane");
 });

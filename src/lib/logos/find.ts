@@ -191,7 +191,12 @@ type CommonsResult = {
   error?: { code: string; info: string };
 };
 
-const stripTags = (html: string) => html.replace(/<[^>]+>/g, "").trim();
+/** The text outside an HTML fragment's tags; the result holds no angle bracket. */
+export const textOutsideTags = (html: string) =>
+  [...html.matchAll(/(?:^|>)([^<>]*)/g)]
+    .map((m) => m[1])
+    .join("")
+    .trim();
 
 export const searchWikimedia = async (name: string, fetcher: Fetcher): Promise<LogoCandidate[]> => {
   const url =
@@ -213,7 +218,7 @@ export const searchWikimedia = async (name: string, fetcher: Fetcher): Promise<L
         licence: meta.LicenseShortName?.value ?? "unknown: read the file page",
         ...(meta.LicenseUrl?.value ? { licenceUrl: meta.LicenseUrl.value } : {}),
         page: info.descriptionurl,
-        ...(meta.Artist?.value ? { author: stripTags(meta.Artist.value) } : {}),
+        ...(meta.Artist?.value ? { author: textOutsideTags(meta.Artist.value) } : {}),
       },
     ];
   });

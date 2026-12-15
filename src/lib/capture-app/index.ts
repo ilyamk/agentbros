@@ -217,6 +217,20 @@ export const captureApp = async (
       if (result.exceptionDetails) throw new Error(`Page script failed: ${result.exceptionDetails.text}`);
       return result.result.value;
     };
+    /** Calls a function in the page with values sent as data, never pasted into its source. */
+    const call = async <T>(declaration: string, values: unknown[]): Promise<T> => {
+      const scope = (await page("Runtime.evaluate", { expression: "globalThis" })) as { result: { objectId?: string } };
+      const result = (await page("Runtime.callFunctionOn", {
+        functionDeclaration: declaration,
+        objectId: scope.result.objectId,
+        arguments: values.map((value) => ({ value })),
+        returnByValue: true,
+        awaitPromise: true,
+      })) as { result: { value?: T }; exceptionDetails?: { text?: string; exception?: { description?: string } } };
+      if (result.exceptionDetails)
+        throw new Error(result.exceptionDetails.exception?.description ?? result.exceptionDetails.text ?? "page error");
+      return result.result.value as T;
+    };
     const open = async (url: string) => {
       const load = cdp.once("Page.loadEventFired", 60_000);
       const { errorText } = (await page("Page.navigate", { url: toUrl(url) })) as { errorText?: string };
@@ -273,8 +287,14 @@ export const captureApp = async (
     const run = async (frame: number, action: FrameAction) => {
       switch (action.kind) {
         case "state": {
-          const ok = await evaluate<boolean>(
-            `(async () => { const t = window.__tour; if (!t || typeof t.state !== "function") return false; await t.state(${JSON.stringify(action.name)}, ${JSON.stringify(action.data ?? null)}); return true; })()`,
+          const ok = await call<boolean>(
+            `async (name, data) => {
+              const tour = window.__tour;
+              if (!tour || typeof tour.state !== "function") return false;
+              await tour.state(name, data);
+              return true;
+            }`,
+            [action.name, action.data ?? null],
           );
           if (!ok) {
             if (verify) {

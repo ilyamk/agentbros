@@ -232,3 +232,46 @@ test("a frame that timed out is asked for again, any other failure stops the cap
   );
   assert.equal(calls, 1);
 });
+
+test(
+  "a state step hands its name and data to the page's bridge as data, never as code",
+  { skip: runBrowser ? false : "set RUN_CAPTURE_APP=1 (needs Remotion's headless Chromium)", timeout: 180_000 },
+  () => {
+    const output = mkdtempSync(path.join(tmpdir(), "capture-app-state-"));
+    const work = mkdtempSync(path.join(tmpdir(), "capture-app-page-"));
+    const data = { who: 'Ann "</script>`${1}`  ' };
+    writeFileSync(
+      path.join(work, "page.html"),
+      `<!doctype html><meta charset="utf-8"><p id="log">idle</p><script>
+window.__tour = { state: async (name, data) => {
+  document.getElementById("log").textContent = name + " " + encodeURIComponent(data.who);
+} };
+</script>`,
+    );
+    writeFileSync(
+      path.join(work, "steps.json"),
+      JSON.stringify({ steps: [{ at: 2, action: "state", name: "upload-error", data }] }),
+    );
+    const run = (...extra: string[]) =>
+      execFileSync(
+        process.execPath,
+        ["--import", "tsx", "scripts/capture-app.ts", "--url", path.join(work, "page.html")].concat(
+          ["--script", path.join(work, "steps.json"), "--duration", "0.2", "--output", output],
+          ["--width", "400", "--height", "200", "--scale", "1", "--format", "png"],
+          extra,
+        ),
+        { encoding: "utf8" },
+      );
+    assert.equal(JSON.parse(run().trim().split("\n").at(-1)!).ok, true);
+    const manifest = readFileSync(path.join(output, "capture.json"), "utf8");
+    const { texts } = JSON.parse(manifest) as { texts: { from: number; hash: string }[] };
+    assert.deepEqual([texts.length, texts[1]!.from], [2, 2], "the page's text changes on the step's frame");
+    assert.equal(
+      texts[1]!.hash,
+      createHash("sha256")
+        .update(`upload-error ${encodeURIComponent(data.who)}`)
+        .digest("hex")
+        .slice(0, 16),
+    );
+  },
+);
