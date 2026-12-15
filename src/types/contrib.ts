@@ -10,6 +10,8 @@ export const CategorySchema = z
     id: CategoryIdSchema,
     title: text,
     paths: z.array(text).min(1),
+    /** Entries of `paths` that match nothing yet: approved places for code a coming pull request adds. */
+    plannedPaths: z.array(text).optional(),
     gates: z.array(text),
     plannedGates: z.array(text).optional(),
     evidence: z.array(text),
