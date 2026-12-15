@@ -94,6 +94,19 @@ The **Production Proof** lab reel uses Agent Bros. Pictures artwork throughout.
 pnpm motion:render --entry src/motion/lab/production-proof-reel.tsx --composition ProductionProofReelL --output out/production-motion/production-proof.mp4
 ```
 
+## Product screens
+
+Show the real screen: pass `screen.src`, a public/ path to a capture or a recording ([real UI](real-ui.md)). With `src: null` a stand-in settings screen shows, for previews only.
+
+| Block | Use |
+| --- | --- |
+| `ui-stage-frame` | Set the screen on a soft ground in a generic browser, window, phone, tablet or laptop frame. |
+| `ui-mac-desktop` | Show the product's window at its own size on a Mac desktop. The `monitor` display fills a landscape frame. |
+| `device-screen-stage` | Put the screen on a modelled device while the camera orbits, pushes in or the lid opens. |
+| `ui-human-cursor` | Move a pointer like a hand to each event. `backdrop: "none"` leaves it alone over the film's own layer. |
+
+`src/motion/library/screen/` also exports the parts: the pointer path, a region camera, click effects, highlights, key caps and a loupe.
+
 ## Previews
 
 ```bash

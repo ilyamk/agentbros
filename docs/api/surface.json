@@ -22447,6 +22447,173 @@
       }
     },
     {
+      "id": "device-screen-stage",
+      "props": [
+        "device",
+        "fill",
+        "finish",
+        "fov",
+        "glow",
+        "ground",
+        "intensity",
+        "introSec",
+        "motion",
+        "pitch",
+        "screen",
+        "yaw"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "device": {
+            "enum": [
+              "phone",
+              "tablet",
+              "laptop",
+              "monitor",
+              "window"
+            ],
+            "type": "string"
+          },
+          "fill": {
+            "maximum": 1.2,
+            "minimum": 0.3,
+            "type": "number"
+          },
+          "finish": {
+            "enum": [
+              "silver",
+              "graphite",
+              "midnight",
+              "white",
+              "sand"
+            ],
+            "type": "string"
+          },
+          "fov": {
+            "maximum": 70,
+            "minimum": 10,
+            "type": "number"
+          },
+          "glow": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "ground": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "maximum": 360,
+                "minimum": 0,
+                "type": "number"
+              },
+              "colors": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "colors",
+              "angle"
+            ],
+            "type": "object"
+          },
+          "intensity": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "number"
+          },
+          "introSec": {
+            "maximum": 6,
+            "minimum": 0.3,
+            "type": "number"
+          },
+          "motion": {
+            "enum": [
+              "still",
+              "drift",
+              "float",
+              "sway",
+              "orbit",
+              "push-in",
+              "pull-out",
+              "dolly-zoom",
+              "crane",
+              "turntable",
+              "rise",
+              "fly-in",
+              "open-lid"
+            ],
+            "type": "string"
+          },
+          "pitch": {
+            "maximum": 45,
+            "minimum": -30,
+            "type": "number"
+          },
+          "screen": {
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "src": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "yaw": {
+            "maximum": 60,
+            "minimum": -60,
+            "type": "number"
+          }
+        },
+        "required": [
+          "screen",
+          "device",
+          "finish",
+          "ground",
+          "motion",
+          "yaw",
+          "pitch",
+          "fov",
+          "fill",
+          "introSec",
+          "intensity",
+          "glow"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "donut-segment-sweep",
       "props": [
         "at",
@@ -64305,6 +64472,166 @@
       }
     },
     {
+      "id": "ui-human-cursor",
+      "props": [
+        "backdrop",
+        "events",
+        "look",
+        "motion",
+        "screen",
+        "seed",
+        "size"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "backdrop": {
+            "enum": [
+              "screen",
+              "none"
+            ],
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "hover",
+                    "click"
+                  ],
+                  "type": "string"
+                },
+                "box": {
+                  "items": false,
+                  "maxItems": 4,
+                  "minItems": 4,
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "type": "array"
+                },
+                "cursor": {
+                  "enum": [
+                    "default",
+                    "pointer",
+                    "text"
+                  ],
+                  "type": "string"
+                },
+                "frame": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "frame",
+                "action",
+                "x",
+                "y"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "look": {
+            "enum": [
+              "arrow",
+              "outline",
+              "bold",
+              "dot",
+              "touch",
+              "circle",
+              "ring"
+            ],
+            "type": "string"
+          },
+          "motion": {
+            "enum": [
+              "smooth",
+              "medium",
+              "rapid",
+              "none"
+            ],
+            "type": "string"
+          },
+          "screen": {
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "src": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "seed": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "size": {
+            "maximum": 120,
+            "minimum": 8,
+            "type": "number"
+          }
+        },
+        "required": [
+          "screen",
+          "events",
+          "look",
+          "motion",
+          "size",
+          "seed",
+          "backdrop"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "ui-imessage",
       "props": [
         "anchorX",
@@ -65130,6 +65457,163 @@
       }
     },
     {
+      "id": "ui-mac-desktop",
+      "props": [
+        "appName",
+        "apps",
+        "clock",
+        "display",
+        "dock",
+        "menus",
+        "screen",
+        "title",
+        "tone",
+        "wallpaper",
+        "window"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "appName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "apps": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "icon": {
+                  "anyOf": [
+                    {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "name": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "running": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "icon"
+              ],
+              "type": "object"
+            },
+            "maxItems": 24,
+            "type": "array"
+          },
+          "clock": {
+            "type": "string"
+          },
+          "display": {
+            "enum": [
+              "laptop",
+              "monitor"
+            ],
+            "type": "string"
+          },
+          "dock": {
+            "enum": [
+              "left",
+              "bottom",
+              "hidden"
+            ],
+            "type": "string"
+          },
+          "menus": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 9,
+            "type": "array"
+          },
+          "screen": {
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "src": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tone": {
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "type": "string"
+          },
+          "wallpaper": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "window": {
+            "enum": [
+              "app",
+              "browser"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "display",
+          "window",
+          "tone",
+          "appName",
+          "title",
+          "menus",
+          "clock",
+          "dock",
+          "apps",
+          "wallpaper"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "ui-parallel-work",
       "props": [
         "actors",
@@ -65842,6 +66326,128 @@
           "flip",
           "clickAt",
           "savedLabel"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "ui-stage-frame",
+      "props": [
+        "frame",
+        "ground",
+        "label",
+        "padding",
+        "radius",
+        "screen",
+        "shadow",
+        "tone"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "frame": {
+            "enum": [
+              "none",
+              "browser",
+              "window",
+              "phone",
+              "tablet",
+              "laptop"
+            ],
+            "type": "string"
+          },
+          "ground": {
+            "additionalProperties": false,
+            "properties": {
+              "angle": {
+                "maximum": 360,
+                "minimum": 0,
+                "type": "number"
+              },
+              "colors": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "maxItems": 6,
+                "minItems": 2,
+                "type": "array"
+              }
+            },
+            "required": [
+              "colors",
+              "angle"
+            ],
+            "type": "object"
+          },
+          "label": {
+            "type": "string"
+          },
+          "padding": {
+            "maximum": 0.4,
+            "minimum": 0,
+            "type": "number"
+          },
+          "radius": {
+            "maximum": 80,
+            "minimum": 0,
+            "type": "number"
+          },
+          "screen": {
+            "additionalProperties": false,
+            "properties": {
+              "height": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              },
+              "src": {
+                "anyOf": [
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "width": {
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "src",
+              "width",
+              "height"
+            ],
+            "type": "object"
+          },
+          "shadow": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "tone": {
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "screen",
+          "frame",
+          "tone",
+          "label",
+          "ground",
+          "padding",
+          "radius",
+          "shadow"
         ],
         "type": "object"
       }

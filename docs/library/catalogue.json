@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "2f1d23baaec8d23a1106c4811e270c4dbc4dc40376ee13035f174cba9687604a",
+ "sourceHash": "2fe1079a8c74ca5fd709e9f2f380826f951d6455afedf63ce41787230733f327",
  "items": [
   {
    "id": "type-semantic-word",
@@ -16297,6 +16297,671 @@
      "weight": "support"
     }
    ]
+  },
+  {
+   "id": "ui-human-cursor",
+   "category": "ui",
+   "title": "Hand-moved pointer",
+   "description": "A pointer that travels like a hand on a mouse: a fast start, a slow landing, small corrections near the target. It reaches each event on its frame, over a real screen or alone above the film's own layer.",
+   "tags": [
+    "interface",
+    "cursor",
+    "pointer",
+    "click",
+    "screencast",
+    "walkthrough"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/screen/ScreenBlocks",
+   "exports": [
+    "humanCursorSchema",
+    "humanCursorDefaults",
+    "HumanCursorBlock",
+    "humanCursorCues",
+    "stageFrameSchema",
+    "stageFrameDefaults",
+    "StageFrameBlock",
+    "macDesktopSchema",
+    "macDesktopDefaults",
+    "MacDesktopBlock",
+    "deviceScreenSchema",
+    "deviceScreenDefaults",
+    "DeviceScreenBlock"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "screen": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "width": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "height": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "src",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "events": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "frame": {
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9007199254740991
+        },
+        "action": {
+         "type": "string",
+         "enum": [
+          "hover",
+          "click"
+         ]
+        },
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        },
+        "box": {
+         "type": "array",
+         "prefixItems": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "number"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "items": false,
+         "minItems": 4,
+         "maxItems": 4
+        },
+        "cursor": {
+         "type": "string",
+         "enum": [
+          "default",
+          "pointer",
+          "text"
+         ]
+        }
+       },
+       "required": [
+        "frame",
+        "action",
+        "x",
+        "y"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "look": {
+      "type": "string",
+      "enum": [
+       "arrow",
+       "outline",
+       "bold",
+       "dot",
+       "touch",
+       "circle",
+       "ring"
+      ]
+     },
+     "motion": {
+      "type": "string",
+      "enum": [
+       "smooth",
+       "medium",
+       "rapid",
+       "none"
+      ]
+     },
+     "size": {
+      "type": "number",
+      "minimum": 8,
+      "maximum": 120
+     },
+     "seed": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+     },
+     "backdrop": {
+      "type": "string",
+      "enum": [
+       "screen",
+       "none"
+      ]
+     }
+    },
+    "required": [
+     "screen",
+     "events",
+     "look",
+     "motion",
+     "size",
+     "seed",
+     "backdrop"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "screen": {
+     "src": null,
+     "width": 1920,
+     "height": 1080
+    },
+    "events": [
+     {
+      "frame": 40,
+      "action": "click",
+      "x": 1180,
+      "y": 420,
+      "box": [
+       700,
+       380,
+       520,
+       80
+      ],
+      "cursor": "pointer"
+     },
+     {
+      "frame": 78,
+      "action": "hover",
+      "x": 820,
+      "y": 700,
+      "box": [
+       700,
+       660,
+       520,
+       80
+      ]
+     },
+     {
+      "frame": 112,
+      "action": "click",
+      "x": 1190,
+      "y": 780,
+      "box": [
+       1150,
+       750,
+       80,
+       60
+      ],
+      "cursor": "pointer"
+     }
+    ],
+    "look": "arrow",
+    "motion": "smooth",
+    "size": 44,
+    "seed": 1,
+    "backdrop": "screen"
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-human-cursor.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-human-cursor-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 40,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 112,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "ui-stage-frame",
+   "category": "ui",
+   "title": "Framed product screen",
+   "description": "A real product screen on a soft ground in a generic browser, window, phone, tablet or laptop frame, with padding, corners and shadow set as props.",
+   "tags": [
+    "interface",
+    "browser",
+    "window",
+    "device",
+    "frame",
+    "mockup",
+    "screencast"
+   ],
+   "formats": [
+    "landscape",
+    "vertical",
+    "square"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/screen/ScreenBlocks",
+   "exports": [
+    "humanCursorSchema",
+    "humanCursorDefaults",
+    "HumanCursorBlock",
+    "humanCursorCues",
+    "stageFrameSchema",
+    "stageFrameDefaults",
+    "StageFrameBlock",
+    "macDesktopSchema",
+    "macDesktopDefaults",
+    "MacDesktopBlock",
+    "deviceScreenSchema",
+    "deviceScreenDefaults",
+    "DeviceScreenBlock"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "screen": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "width": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "height": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "src",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "frame": {
+      "type": "string",
+      "enum": [
+       "none",
+       "browser",
+       "window",
+       "phone",
+       "tablet",
+       "laptop"
+      ]
+     },
+     "tone": {
+      "type": "string",
+      "enum": [
+       "light",
+       "dark"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "ground": {
+      "type": "object",
+      "properties": {
+       "colors": {
+        "minItems": 2,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "angle": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 360
+       }
+      },
+      "required": [
+       "colors",
+       "angle"
+      ],
+      "additionalProperties": false
+     },
+     "padding": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.4
+     },
+     "radius": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 80
+     },
+     "shadow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "screen",
+     "frame",
+     "tone",
+     "label",
+     "ground",
+     "padding",
+     "radius",
+     "shadow"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "screen": {
+     "src": null,
+     "width": 1280,
+     "height": 720
+    },
+    "frame": "browser",
+    "tone": "light",
+    "label": "app.example.com",
+    "ground": {
+     "colors": [
+      "#dfe7f5",
+      "#b9c8e6",
+      "#8fa6d6"
+     ],
+     "angle": 135
+    },
+    "padding": 0.12,
+    "radius": 12,
+    "shadow": 0.35
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-stage-frame.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-stage-frame-L",
+     "Lib-ui-stage-frame-V",
+     "Lib-ui-stage-frame-S"
+    ]
+   },
+   "cues": []
+  },
+  {
+   "id": "ui-mac-desktop",
+   "category": "ui",
+   "title": "Product on a Mac desktop",
+   "description": "A product window at its own size on a macOS desktop with a menu bar, a Dock and a wallpaper, built from a dated reference of December 2026.",
+   "tags": [
+    "interface",
+    "macos",
+    "desktop",
+    "window",
+    "dock",
+    "wallpaper",
+    "screencast"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/screen/ScreenBlocks",
+   "exports": [
+    "humanCursorSchema",
+    "humanCursorDefaults",
+    "HumanCursorBlock",
+    "humanCursorCues",
+    "stageFrameSchema",
+    "stageFrameDefaults",
+    "StageFrameBlock",
+    "macDesktopSchema",
+    "macDesktopDefaults",
+    "MacDesktopBlock",
+    "deviceScreenSchema",
+    "deviceScreenDefaults",
+    "DeviceScreenBlock"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "screen": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "width": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "height": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "src",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "display": {
+      "type": "string",
+      "enum": [
+       "laptop",
+       "monitor"
+      ]
+     },
+     "window": {
+      "type": "string",
+      "enum": [
+       "app",
+       "browser"
+      ]
+     },
+     "tone": {
+      "type": "string",
+      "enum": [
+       "light",
+       "dark"
+      ]
+     },
+     "appName": {
+      "type": "string",
+      "minLength": 1
+     },
+     "title": {
+      "type": "string"
+     },
+     "menus": {
+      "maxItems": 9,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "clock": {
+      "type": "string"
+     },
+     "dock": {
+      "type": "string",
+      "enum": [
+       "left",
+       "bottom",
+       "hidden"
+      ]
+     },
+     "apps": {
+      "maxItems": 24,
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "minLength": 1
+        },
+        "icon": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "running": {
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "name",
+        "icon"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "wallpaper": {
+      "anyOf": [
+       {
+        "type": "string",
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "screen",
+     "display",
+     "window",
+     "tone",
+     "appName",
+     "title",
+     "menus",
+     "clock",
+     "dock",
+     "apps",
+     "wallpaper"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "screen": {
+     "src": null,
+     "width": 1840,
+     "height": 1035
+    },
+    "display": "monitor",
+    "window": "app",
+    "tone": "light",
+    "appName": "Example",
+    "title": "Settings",
+    "menus": [
+     "File",
+     "Edit",
+     "View",
+     "Window",
+     "Help"
+    ],
+    "clock": "Tue 15 Dec 10:30",
+    "dock": "bottom",
+    "apps": [
+     {
+      "name": "Mail",
+      "icon": null,
+      "running": false
+     },
+     {
+      "name": "Calendar",
+      "icon": null,
+      "running": false
+     },
+     {
+      "name": "Notes",
+      "icon": null,
+      "running": false
+     },
+     {
+      "name": "Example",
+      "icon": null,
+      "running": true
+     },
+     {
+      "name": "Terminal",
+      "icon": null,
+      "running": false
+     }
+    ],
+    "wallpaper": null
+   },
+   "preview": {
+    "image": "docs/library/previews/ui-mac-desktop.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-ui-mac-desktop-L"
+    ]
+   },
+   "cues": []
   },
   {
    "id": "ui-interface-dive",
@@ -36001,6 +36666,227 @@
     }
    },
    "camera": true
+  },
+  {
+   "id": "device-screen-stage",
+   "category": "three",
+   "title": "Screen on a modelled device",
+   "description": "A real product screen on the glass of a modelled, lit, generic laptop, phone, tablet or monitor, while the camera orbits, pushes in, cranes or the lid opens.",
+   "tags": [
+    "product",
+    "device",
+    "laptop",
+    "phone",
+    "3D",
+    "screen",
+    "orbit",
+    "camera"
+   ],
+   "formats": [
+    "landscape",
+    "vertical"
+   ],
+   "durationInFrames": 150,
+   "importPath": "src/motion/library/screen/ScreenBlocks",
+   "exports": [
+    "humanCursorSchema",
+    "humanCursorDefaults",
+    "HumanCursorBlock",
+    "humanCursorCues",
+    "stageFrameSchema",
+    "stageFrameDefaults",
+    "StageFrameBlock",
+    "macDesktopSchema",
+    "macDesktopDefaults",
+    "MacDesktopBlock",
+    "deviceScreenSchema",
+    "deviceScreenDefaults",
+    "DeviceScreenBlock"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "screen": {
+      "type": "object",
+      "properties": {
+       "src": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "width": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "height": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "src",
+       "width",
+       "height"
+      ],
+      "additionalProperties": false
+     },
+     "device": {
+      "type": "string",
+      "enum": [
+       "phone",
+       "tablet",
+       "laptop",
+       "monitor",
+       "window"
+      ]
+     },
+     "finish": {
+      "type": "string",
+      "enum": [
+       "silver",
+       "graphite",
+       "midnight",
+       "white",
+       "sand"
+      ]
+     },
+     "ground": {
+      "type": "object",
+      "properties": {
+       "colors": {
+        "minItems": 2,
+        "maxItems": 6,
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "angle": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 360
+       }
+      },
+      "required": [
+       "colors",
+       "angle"
+      ],
+      "additionalProperties": false
+     },
+     "motion": {
+      "type": "string",
+      "enum": [
+       "still",
+       "drift",
+       "float",
+       "sway",
+       "orbit",
+       "push-in",
+       "pull-out",
+       "dolly-zoom",
+       "crane",
+       "turntable",
+       "rise",
+       "fly-in",
+       "open-lid"
+      ]
+     },
+     "yaw": {
+      "type": "number",
+      "minimum": -60,
+      "maximum": 60
+     },
+     "pitch": {
+      "type": "number",
+      "minimum": -30,
+      "maximum": 45
+     },
+     "fov": {
+      "type": "number",
+      "minimum": 10,
+      "maximum": 70
+     },
+     "fill": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 1.2
+     },
+     "introSec": {
+      "type": "number",
+      "minimum": 0.3,
+      "maximum": 6
+     },
+     "intensity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+     },
+     "glow": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "screen",
+     "device",
+     "finish",
+     "ground",
+     "motion",
+     "yaw",
+     "pitch",
+     "fov",
+     "fill",
+     "introSec",
+     "intensity",
+     "glow"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "screen": {
+     "src": null,
+     "width": 1280,
+     "height": 720
+    },
+    "device": "laptop",
+    "finish": "silver",
+    "ground": {
+     "colors": [
+      "#dfe7f5",
+      "#b9c8e6",
+      "#8fa6d6"
+     ],
+     "angle": 135
+    },
+    "motion": "orbit",
+    "yaw": -18,
+    "pitch": 12,
+    "fov": 28,
+    "fill": 0.74,
+    "introSec": 1.6,
+    "intensity": 1,
+    "glow": 0.2
+   },
+   "preview": {
+    "image": "docs/library/previews/device-screen-stage.jpg",
+    "entry": "src/motion/library/three/preview.tsx",
+    "compositions": [
+     "Lib-device-screen-stage-L",
+     "Lib-device-screen-stage-V"
+    ]
+   },
+   "cues": []
   },
   {
    "id": "product-model-stage",

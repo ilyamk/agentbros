@@ -1,3 +1,4 @@
+import { DeviceScreenBlock, deviceScreenDefaults, deviceScreenSchema } from "../screen/ScreenBlocks";
 import { RenderPlate, renderPlateSchema, renderPlatePreview } from "./RenderPlate";
 import { defineItem, type LibraryItem } from "../types";
 import { BlenderPlate, blenderPlateCues, blenderPlateSchema, type BlenderPlateProps } from "./BlenderPlate";
@@ -50,6 +51,21 @@ import {
 const reference = "https://github.com/pmndrs/examples/tree/541599ac5ad913de85796403c1c6927ada3b303c/examples";
 
 const shotItems = [
+  defineItem({
+    id: "device-screen-stage",
+    category: "three",
+    title: "Screen on a modelled device",
+    description:
+      "A real product screen on the glass of a modelled, lit, generic laptop, phone, tablet or monitor, while the camera orbits, pushes in, cranes or the lid opens.",
+    tags: ["product", "device", "laptop", "phone", "3D", "screen", "orbit", "camera"],
+    component: DeviceScreenBlock,
+    schema: deviceScreenSchema,
+    defaultProps: deviceScreenDefaults,
+    durationInFrames: 150,
+    formats: ["landscape", "vertical"],
+    importPath: "src/motion/library/screen/ScreenBlocks",
+    cues: () => [],
+  }),
   defineItem({
     id: "product-model-stage",
     category: "three",
