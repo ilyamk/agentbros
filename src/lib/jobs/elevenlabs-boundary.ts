@@ -25,8 +25,12 @@ export function inferAudioProject(file: string): string | undefined {
   const [id, ...rest] = relative.split(path.sep);
   return rest.length && /^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(id!) ? id : undefined;
 }
-/** Shared financial boundary for every ElevenLabs POST, independent of caller retries. */
+/**
+ * Shared financial boundary for every synchronous paid audio POST, independent of caller retries: ElevenLabs unless
+ * `provider` names another direct service (Fish Audio).
+ */
 export async function executeElevenLabsRequest(options: {
+  provider?: string;
   endpoint: string;
   model: string;
   identity: Record<string, unknown>;
@@ -36,6 +40,7 @@ export async function executeElevenLabsRequest(options: {
   perform: () => Promise<Response>;
 }): Promise<Response> {
   const paid = options.paid ?? {};
+  const provider = options.provider ?? "elevenlabs";
   const projectId = paid.store?.projectId ?? paid.projectId ?? inferAudioProject(options.anchor);
   if (!projectId)
     throw new CliErrorObject({
@@ -53,10 +58,11 @@ export async function executeElevenLabsRequest(options: {
     input: identity,
     store,
     operationId: paid.operationId,
-    provider: "elevenlabs",
+    provider,
     endpoint: options.endpoint,
     assetId: paid.assetId ?? path.resolve(options.anchor),
-    id: (hash) => `elevenlabs:${createHash("sha256").update(`${options.endpoint}:${hash}`).digest("hex").slice(0, 40)}`,
+    id: (hash) =>
+      `${provider}:${createHash("sha256").update(`${options.endpoint}:${hash}`).digest("hex").slice(0, 40)}`,
   });
   paid.onOperationId?.(operationId);
   const estimate = quote({ model: options.model, units: options.units });
@@ -111,7 +117,7 @@ export async function executeElevenLabsRequest(options: {
     identity,
     operation: {
       operationId,
-      provider: "elevenlabs",
+      provider,
       endpoint: options.endpoint,
       assetId: paid.assetId ?? path.resolve(options.anchor),
       stage: "audio",

@@ -7,6 +7,7 @@ import path from "node:path";
 import { OperationStore } from "../src/lib/jobs/store";
 import { executeElevenLabsRequest, inferAudioProject } from "../src/lib/jobs/elevenlabs-boundary";
 import { generateVoiceoverV3 } from "../src/lib/elevenlabs/tts";
+import { quote } from "../src/lib/pricing";
 import { USER_GRANT } from "./helpers/ceiling-grant";
 function setup(ceilingUsd = 1) {
   const directory = mkdtempSync(path.join(os.tmpdir(), "audio-budget-"));
@@ -182,6 +183,29 @@ test("music: every plan section is sent with lines, and the request carries its 
     globalThis.fetch = originalFetch;
     if (originalKey === undefined) delete process.env.ELEVENLABS_API_KEY;
     else process.env.ELEVENLABS_API_KEY = originalKey;
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("another direct audio service keeps its own name on the job, priced per thousand UTF-8 bytes", async () => {
+  assert.equal(quote({ model: "fish:s3-pro", units: Buffer.byteLength("a".repeat(1000)) / 1000 }).highUsd, 0.015);
+  assert.equal(quote({ model: "fish:s3-pro", units: Buffer.byteLength("я".repeat(1000)) / 1000 }).highUsd, 0.03);
+  const { directory, store } = setup();
+  try {
+    await executeElevenLabsRequest({
+      provider: "fish",
+      endpoint: "fixture",
+      model: "fish:s3-pro",
+      identity: { text: "hello" },
+      anchor: "fixture.mp3",
+      units: 0.005,
+      paid: { store },
+      perform: async () => new Response("audio"),
+    });
+    const [job] = Object.values(store.snapshot().jobs);
+    assert.equal(job!.provider, "fish");
+    assert.equal(job!.quote.model, "fish:s3-pro");
+  } finally {
     rmSync(directory, { recursive: true, force: true });
   }
 });

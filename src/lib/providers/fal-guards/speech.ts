@@ -12,6 +12,7 @@ export const speechGuard: FalGuard = {
       "fal-ai/wizper",
       "elevenlabs/tts/eleven-v4",
       "fal-ai/qwen-3-tts/text-to-speech/1.7b",
+      "fal-ai/minimax/speech-2.8-hd",
       "nvidia/nemotron-3-nano-omni/audio",
       "resemble-ai/chatterboxhd/speech-to-speech",
     ].includes(info.endpoint),
@@ -44,6 +45,8 @@ export const speechGuard: FalGuard = {
       if (input.voice) warnings.push("Speaker embedding overrides the Qwen predefined voice.");
       if (input.prompt) warnings.push("Qwen ignores the style prompt when a speaker embedding is provided.");
     }
+    if (info.endpoint === "fal-ai/minimax/speech-2.8-hd" && String(input.prompt ?? "").length < 1000)
+      warnings.push("Quoted per started 1000 characters: one MiniMax take per chapter costs less than one per line.");
     if (info.endpoint === "elevenlabs/tts/eleven-v4" && input.timestamps)
       warnings.push(
         "Timestamp schema is unstructured and described as character timing; only explicitly labelled word rows can supply caption alignment.",
