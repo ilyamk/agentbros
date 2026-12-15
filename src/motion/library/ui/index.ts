@@ -9,7 +9,7 @@ import {
   macDesktopSchema,
   stageFrameDefaults,
   stageFrameSchema,
-} from "../screen/ScreenBlocks";
+} from "./ProductScreen";
 import { MacFinder, macFinderDefaults, macFinderSchema } from "./MacFinder";
 import { CodexApp, codexAppDefaults, codexAppSchema } from "./CodexApp";
 import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./ClaudeCodeApp";
@@ -94,7 +94,7 @@ const own: LibraryItem[] = [
     defaultProps: humanCursorDefaults,
     durationInFrames: 150,
     formats: ["landscape"],
-    importPath: "src/motion/library/screen/ScreenBlocks",
+    importPath: "src/motion/library/ui/ProductScreen",
     cues: humanCursorCues,
   }),
   defineItem({
@@ -109,7 +109,7 @@ const own: LibraryItem[] = [
     defaultProps: stageFrameDefaults,
     durationInFrames: 150,
     formats: ["landscape", "vertical", "square"],
-    importPath: "src/motion/library/screen/ScreenBlocks",
+    importPath: "src/motion/library/ui/ProductScreen",
     cues: () => [],
   }),
   defineItem({
@@ -124,7 +124,7 @@ const own: LibraryItem[] = [
     defaultProps: macDesktopDefaults,
     durationInFrames: 150,
     formats: ["landscape"],
-    importPath: "src/motion/library/screen/ScreenBlocks",
+    importPath: "src/motion/library/ui/ProductScreen",
     cues: () => [],
   }),
   defineItem({

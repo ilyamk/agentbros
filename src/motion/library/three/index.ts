@@ -1,4 +1,4 @@
-import { DeviceScreenBlock, deviceScreenDefaults, deviceScreenSchema } from "../screen/ScreenBlocks";
+import { DeviceScreenBlock, deviceScreenDefaults, deviceScreenSchema } from "./DeviceScreenStage";
 import { RenderPlate, renderPlateSchema, renderPlatePreview } from "./RenderPlate";
 import { defineItem, type LibraryItem } from "../types";
 import { BlenderPlate, blenderPlateCues, blenderPlateSchema, type BlenderPlateProps } from "./BlenderPlate";
@@ -63,7 +63,7 @@ const shotItems = [
     defaultProps: deviceScreenDefaults,
     durationInFrames: 150,
     formats: ["landscape", "vertical"],
-    importPath: "src/motion/library/screen/ScreenBlocks",
+    importPath: "src/motion/library/three/DeviceScreenStage",
     cues: () => [],
   }),
   defineItem({

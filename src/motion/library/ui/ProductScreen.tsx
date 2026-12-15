@@ -1,112 +1,14 @@
-import { Video } from "@remotion/media";
 import React from "react";
-import { AbsoluteFill, Freeze, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useVideoConfig } from "remotion";
 import { z } from "zod";
+import { CURSOR_MOTION, type CursorMotion } from "../screen/cursor-path";
+import { HumanCursor } from "../screen/HumanCursor";
+import { DESKTOP_DISPLAYS, desktopLayout, MacDesktop } from "../screen/MacDesktop";
+import { gradient, gradientSchema, GROUND, SCREEN, ScreenContent, screenSchema } from "../screen/ScreenContent";
+import { ChromeBar, screenPlacement, StageBackground, StageFrame } from "../screen/StageFrame";
 import type { Cue } from "../types";
-import { SettingsList, type SettingsListProps } from "../ui/SettingsList";
-import { CURSOR_MOTION, type CursorMotion } from "./cursor-path";
-import { DeviceScene, ProjectedScreen } from "./Device3D";
-import { DEVICE_MOTIONS, deviceSpec, screenQuad, shotState } from "./device-shot";
-import { HumanCursor } from "./HumanCursor";
-import { DESKTOP_DISPLAYS, desktopLayout, MacDesktop } from "./MacDesktop";
-import { ChromeBar, screenPlacement, StageBackground, StageFrame, type StageBackgroundSpec } from "./StageFrame";
 
-/**
- * Library blocks over the screen primitives of this folder: a product's screen in a frame, on a Mac desktop or on a
- * modelled device, and a pointer that moves like a hand. In a film `src` is a real capture or recording of the product
- * (docs/real-ui.md); with no `src` a stand-in settings screen shows, for previews only.
- */
-
-const screenSchema = z.object({
-  /** A public/ path to an image or a video of the real screen; null draws the preview stand-in. */
-  src: z.string().min(1).nullable(),
-  /** The screen's own size in CSS pixels. */
-  width: z.number().int().positive(),
-  height: z.number().int().positive(),
-});
-type Screen = z.infer<typeof screenSchema>;
-
-const STAND_IN: SettingsListProps = {
-  tone: "light",
-  accent: "#2F80ED",
-  title: "Settings",
-  sections: [
-    {
-      header: "Account",
-      rows: [
-        { icon: "users", title: "Profile", control: "chevron" },
-        { icon: "lock", title: "Privacy", control: "chevron" },
-        { icon: "bell", title: "Notifications", control: "toggle", on: true },
-      ],
-    },
-    {
-      header: "General",
-      rows: [
-        { icon: "home", title: "Language", value: "English", control: "chevron" },
-        { icon: "calendar", title: "Week starts on", value: "Monday", control: "chevron" },
-        { icon: "shield", title: "Two-step sign-in", control: "toggle", on: false },
-      ],
-    },
-  ],
-  start: 0,
-  step: 0,
-  flips: [],
-};
-
-const isVideo = (src: string) => /\.(mp4|webm|mov)$/i.test(src);
-
-/** The stand-in lays itself out for the whole composition, so it is fitted to the screen from that size. */
-const StandIn: React.FC<{ screen: Screen }> = ({ screen }) => {
-  const { width, height } = useVideoConfig();
-  const scale = Math.min(screen.width / width, screen.height / height);
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#eef1f3" }}>
-      <div
-        style={{
-          position: "absolute",
-          left: (screen.width - width * scale) / 2,
-          top: (screen.height - height * scale) / 2,
-          width,
-          height,
-          transformOrigin: "0 0",
-          transform: `scale(${scale})`,
-        }}
-      >
-        <Freeze frame={90}>
-          <SettingsList {...STAND_IN} />
-        </Freeze>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-const ScreenContent: React.FC<{ screen: Screen }> = ({ screen }) => {
-  const fill: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover" };
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: screen.width, height: screen.height }}>
-      {screen.src === null ? (
-        <StandIn screen={screen} />
-      ) : isVideo(screen.src) ? (
-        <Video src={staticFile(screen.src)} muted style={fill} />
-      ) : (
-        <Img src={staticFile(screen.src)} style={fill} />
-      )}
-    </div>
-  );
-};
-
-const gradientSchema = z.object({
-  colors: z.array(z.string().min(1)).min(2).max(6),
-  angle: z.number().min(0).max(360),
-});
-const gradient = (ground: z.infer<typeof gradientSchema>): StageBackgroundSpec => ({
-  kind: "gradient",
-  ...ground,
-  shape: "linear",
-  blur: 0,
-});
-const GROUND = { colors: ["#dfe7f5", "#b9c8e6", "#8fa6d6"], angle: 135 };
-const SCREEN: Screen = { src: null, width: 1280, height: 720 };
+/** A product's screen in a frame or on a Mac desktop, and a pointer that moves over it like a hand. */
 
 const eventSchema = z.object({
   frame: z.number().int().min(0),
@@ -318,76 +220,6 @@ export const MacDesktopBlock: React.FC<MacDesktopBlockProps> = (p) => {
           </div>
         </MacDesktop>
       </div>
-    </AbsoluteFill>
-  );
-};
-
-/* device-screen-stage */
-
-export const deviceScreenSchema = z.object({
-  screen: screenSchema,
-  device: z.enum(["phone", "tablet", "laptop", "monitor", "window"]),
-  finish: z.enum(["silver", "graphite", "midnight", "white", "sand"]),
-  ground: gradientSchema,
-  motion: z.enum(DEVICE_MOTIONS),
-  yaw: z.number().min(-60).max(60),
-  pitch: z.number().min(-30).max(45),
-  fov: z.number().min(10).max(70),
-  fill: z.number().min(0.3).max(1.2),
-  introSec: z.number().min(0.3).max(6),
-  intensity: z.number().min(0).max(2),
-  /** The screen's light on the scene around it. */
-  glow: z.number().min(0).max(1),
-});
-export type DeviceScreenProps = z.infer<typeof deviceScreenSchema>;
-
-export const deviceScreenDefaults: DeviceScreenProps = {
-  screen: SCREEN,
-  device: "laptop",
-  finish: "silver",
-  ground: GROUND,
-  motion: "orbit",
-  yaw: -18,
-  pitch: 12,
-  fov: 28,
-  fill: 0.74,
-  introSec: 1.6,
-  intensity: 1,
-  glow: 0.2,
-};
-
-export const DeviceScreenBlock: React.FC<DeviceScreenProps> = (p) => {
-  const frame = useCurrentFrame();
-  const { width, height, fps, durationInFrames } = useVideoConfig();
-  const spec = deviceSpec(p.device, p.screen.height / p.screen.width);
-  const { motion, yaw, pitch, fov, fill, introSec, intensity } = p;
-  const state = shotState(frame, {
-    fps,
-    durationInFrames,
-    shot: { motion, yaw, pitch, fov, fill, introSec, intensity, roll: 0, follow: 0 },
-    spec,
-    aspect: width / height,
-  });
-  return (
-    <AbsoluteFill>
-      <StageBackground background={gradient(p.ground)} />
-      <DeviceScene
-        spec={spec}
-        state={state}
-        finish={p.finish}
-        tone="light"
-        glow={p.glow}
-        width={width}
-        height={height}
-      />
-      <ProjectedScreen
-        quad={screenQuad(state, spec, { width, height })}
-        width={p.screen.width}
-        height={p.screen.height}
-        radius={(spec.screen.radius / spec.screen.w) * p.screen.width}
-      >
-        <ScreenContent screen={p.screen} />
-      </ProjectedScreen>
     </AbsoluteFill>
   );
 };
