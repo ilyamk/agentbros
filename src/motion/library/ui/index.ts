@@ -1,3 +1,15 @@
+import {
+  HumanCursorBlock,
+  MacDesktopBlock,
+  StageFrameBlock,
+  humanCursorCues,
+  humanCursorDefaults,
+  humanCursorSchema,
+  macDesktopDefaults,
+  macDesktopSchema,
+  stageFrameDefaults,
+  stageFrameSchema,
+} from "./ProductScreen";
 import { MacFinder, macFinderDefaults, macFinderSchema } from "./MacFinder";
 import { CodexApp, codexAppDefaults, codexAppSchema } from "./CodexApp";
 import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./ClaudeCodeApp";
@@ -70,6 +82,51 @@ const scriptedAppCues = (p: { script?: readonly { type: string; at: number }[] }
 ];
 
 const own: LibraryItem[] = [
+  defineItem({
+    id: "ui-human-cursor",
+    category: "ui",
+    title: "Hand-moved pointer",
+    description:
+      "A pointer that travels like a hand on a mouse: a fast start, a slow landing, small corrections near the target. It reaches each event on its frame, over a real screen or alone above the film's own layer.",
+    tags: ["interface", "cursor", "pointer", "click", "screencast", "walkthrough"],
+    component: HumanCursorBlock,
+    schema: humanCursorSchema,
+    defaultProps: humanCursorDefaults,
+    durationInFrames: 150,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/ProductScreen",
+    cues: humanCursorCues,
+  }),
+  defineItem({
+    id: "ui-stage-frame",
+    category: "ui",
+    title: "Framed product screen",
+    description:
+      "A real product screen on a soft ground in a generic browser, window, phone, tablet or laptop frame, with padding, corners and shadow set as props.",
+    tags: ["interface", "browser", "window", "device", "frame", "mockup", "screencast"],
+    component: StageFrameBlock,
+    schema: stageFrameSchema,
+    defaultProps: stageFrameDefaults,
+    durationInFrames: 150,
+    formats: ["landscape", "vertical", "square"],
+    importPath: "src/motion/library/ui/ProductScreen",
+    cues: () => [],
+  }),
+  defineItem({
+    id: "ui-mac-desktop",
+    category: "ui",
+    title: "Product on a Mac desktop",
+    description:
+      "A product window at its own size on a macOS desktop with a menu bar, a Dock and a wallpaper, built from a dated reference of December 2026.",
+    tags: ["interface", "macos", "desktop", "window", "dock", "wallpaper", "screencast"],
+    component: MacDesktopBlock,
+    schema: macDesktopSchema,
+    defaultProps: macDesktopDefaults,
+    durationInFrames: 150,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/ProductScreen",
+    cues: () => [],
+  }),
   defineItem({
     id: "ui-interface-dive",
     category: "ui",
