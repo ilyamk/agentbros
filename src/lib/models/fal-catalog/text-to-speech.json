@@ -1,7 +1,7 @@
 {
   "version": 1,
   "category": "text-to-speech",
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-15",
   "entries": [
     {
       "endpoint": "alibaba/qwen-audio-3-tts",
@@ -2017,10 +2017,10 @@
       "displayName": "MiniMax Speech 2.8 [HD]",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-07",
+      "lastSeen": "2026-12-15",
       "schema": {
-        "sha256": "d9d653ad26f0204530f43bd109e4e885138fc3b1a66547af9e2bde0da765f6ae",
-        "asOf": "2026-11-15",
+        "sha256": "d4bc986af20e91d6c49ed9aa6599702ec09f514ac4962c0f70f09e95f4047c78",
+        "asOf": "2026-12-15",
         "source": "https://api.fal.ai/v1/models?endpoint_id=fal-ai%2Fminimax%2Fspeech-2.8-hd&expand=openapi-3.0",
         "cached": true
       },
@@ -2118,11 +2118,11 @@
           "type": "object",
           "required": false,
           "default": {
-            "vol": 1,
-            "voice_id": "Wise_Woman",
-            "english_normalization": false,
+            "pitch": 0,
             "speed": 1,
-            "pitch": 0
+            "vol": 1,
+            "english_normalization": false,
+            "voice_id": "Wise_Woman"
           }
         }
       ],

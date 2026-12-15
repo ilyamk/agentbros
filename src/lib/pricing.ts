@@ -49,10 +49,13 @@ export type ModelKey =
   // ElevenLabs
   | "elevenlabs:tts-v2"
   | "elevenlabs:tts-v3"
+  | "elevenlabs:tts-v4"
   | "elevenlabs:music"
   | "elevenlabs:scribe-v2"
   | "elevenlabs:scribe-v3"
   | "elevenlabs:forced-alignment"
+  // Fish Audio (direct)
+  | "fish:s3-pro"
   // Stock & free
   | "pexels:stock"
   | "pixabay:stock"
@@ -70,8 +73,8 @@ export interface PricingEntry {
   disclosed: boolean;
   /** USD per unit (zero explicitly means free); null means unknown */
   usdPerUnit: number | null;
-  /** What the unit measures: "image", "second", "minute", "1k_chars", "request" */
-  unit: "image" | "second" | "minute" | "1k_chars" | "request";
+  /** What the unit measures: "image", "second", "minute", "1k_chars", "1k_bytes" (UTF-8), "request" */
+  unit: "image" | "second" | "minute" | "1k_chars" | "1k_bytes" | "request";
   /** Optional notes — e.g. "list price; actual fal.media surcharge unknown" */
   notes?: string;
   /** Maps to one of fast / balanced / quality tiers — informational */
@@ -259,6 +262,24 @@ export const PRICING: Record<ModelKey, PricingEntry> = {
     usdPerUnit: 0.08,
     unit: "1k_chars",
     notes: "Public API list rate 2026-10-11, excluding taxes/contract overrides.",
+  },
+  "elevenlabs:tts-v4": {
+    label: "ElevenLabs TTS v4",
+    disclosed: true,
+    usdPerUnit: 0.08,
+    unit: "1k_chars",
+    notes: "Public API pay-as-you-go list rate, excluding taxes; v4 Turbo is listed separately at $0.04.",
+    source: "https://elevenlabs.io/pricing/api",
+    asOf: "2026-12-14",
+  },
+  "fish:s3-pro": {
+    label: "Fish Audio S3 Pro TTS",
+    disclosed: true,
+    usdPerUnit: 0.015,
+    unit: "1k_bytes",
+    notes: "$15 per million UTF-8 bytes of text: a Cyrillic letter is two bytes, so Russian costs about twice English.",
+    source: "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+    asOf: "2026-12-15",
   },
   "elevenlabs:music": {
     label: "ElevenLabs Music",
