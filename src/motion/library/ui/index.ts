@@ -1,4 +1,7 @@
-import { defineItem, type LibraryItem } from "../types";
+import { MacFinder, macFinderDefaults, macFinderSchema } from "./MacFinder";
+import { CodexApp, codexAppDefaults, codexAppSchema } from "./CodexApp";
+import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./ClaudeCodeApp";
+import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
 import { PhoneHero, phoneHeroSchema } from "./PhoneHero";
 import { typingSchedule } from "../../kinetic-math";
@@ -51,6 +54,20 @@ import {
   interfaceDiveSchema,
 } from "./InterfaceDive";
 import { LayerStudy, layerStudyCues, layerStudyDefaults, layerStudyDuration, layerStudySchema } from "./LayerStudy";
+
+/** Cues of a scripted app replica: the window lands, typing ticks, clicks and sends click, streamed answers reveal. */
+const scriptedAppCues = (p: { script?: readonly { type: string; at: number }[] }): Cue[] => [
+  { frame: 0, kind: "land", sfx: "none", weight: "support", label: "window" },
+  ...(p.script ?? []).map((e): Cue => {
+    const kind: Cue["kind"] =
+      e.type === "type"
+        ? "type"
+        : e.type === "stream" || e.type === "append" || e.type === "preview"
+          ? "reveal"
+          : "click";
+    return { frame: e.at, kind, sfx: kind === "click" ? "click" : "none", weight: "support", label: e.type };
+  }),
+];
 
 const own: LibraryItem[] = [
   defineItem({
@@ -1285,6 +1302,51 @@ const own: LibraryItem[] = [
     ],
     importPath: "src/motion/library/ui/ChipWall",
     cues: chipWallCues,
+  }),
+  defineItem({
+    id: "macos-finder",
+    category: "ui",
+    title: "macOS Finder window",
+    description:
+      "A pixel-faithful dark macOS 27 Finder (column view, sidebar, glass toolbar, preview pane), rebuilt from dated reference screenshots of 2026-12-14. Script clicks in the sidebar, opens folders as columns slide in and selects a file to show its preview; macFinderLayout gives target boxes for a cursor or camera.",
+    tags: ["interface", "macos", "finder", "files", "screencast", "replica", "navigate"],
+    component: MacFinder,
+    schema: macFinderSchema,
+    defaultProps: macFinderDefaults,
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/MacFinder",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "codex-app",
+    category: "ui",
+    title: "Codex desktop chat",
+    description:
+      "A pixel-faithful dark Codex desktop app (sidebar with projects and chats, empty state, thread, composer), rebuilt from dated reference screenshots of 2026-12-14. Script typing, sending, thinking, streamed answers and tool lines; codexAppLayout gives target boxes for a cursor or camera.",
+    tags: ["interface", "ai", "chat", "agent", "coding", "screencast", "replica", "typing"],
+    component: CodexApp,
+    schema: codexAppSchema,
+    defaultProps: codexAppDefaults,
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/CodexApp",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "claude-code-app",
+    category: "ui",
+    title: "Claude Code desktop session",
+    description:
+      "A pixel-faithful dark Claude desktop app, Code tab (sessions sidebar, transcript, task list, activity row, composer and footer chips), rebuilt from a dated reference screenshot of 2026-12-14. Script typing, sending, streamed replies, task progress and edited-files lines; claudeCodeAppLayout gives target boxes.",
+    tags: ["interface", "ai", "chat", "agent", "coding", "screencast", "replica", "tasks"],
+    component: ClaudeCodeApp,
+    schema: claudeCodeAppSchema,
+    defaultProps: claudeCodeAppDefaults,
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/ClaudeCodeApp",
+    cues: scriptedAppCues,
   }),
 ];
 

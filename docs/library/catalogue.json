@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "3ae048a406c6f48ab5b944034b68bfeebfc5d6d03c7e78bacdb2571a4171a7df",
+ "sourceHash": "2f1d23baaec8d23a1106c4811e270c4dbc4dc40376ee13035f174cba9687604a",
  "items": [
   {
    "id": "type-semantic-word",
@@ -23265,6 +23265,4114 @@
      "frame": 105,
      "kind": "land",
      "sfx": "pop",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "macos-finder",
+   "category": "ui",
+   "title": "macOS Finder window",
+   "description": "A pixel-faithful dark macOS 27 Finder (column view, sidebar, glass toolbar, preview pane), rebuilt from dated reference screenshots of 2026-12-14. Script clicks in the sidebar, opens folders as columns slide in and selects a file to show its preview; macFinderLayout gives target boxes for a cursor or camera.",
+   "tags": [
+    "interface",
+    "macos",
+    "finder",
+    "files",
+    "screencast",
+    "replica",
+    "navigate"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/MacFinder",
+   "exports": [
+    "finderEventSchema",
+    "macFinderSchema",
+    "macFinderDefaults",
+    "macFinderLayout",
+    "MacFinder"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 920,
+      "description": "Window width in points (reference: 920)",
+      "type": "number",
+      "minimum": 640
+     },
+     "height": {
+      "default": 436,
+      "description": "Window height in points (reference: 436)",
+      "type": "number",
+      "minimum": 300
+     },
+     "scale": {
+      "default": 1,
+      "description": "Uniform scale of the whole window (2 = retina size in a 1x composition)",
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shadow": {
+      "default": true,
+      "description": "Draw the macOS window shadow (transparent outside the window)",
+      "type": "boolean"
+     },
+     "sidebar": {
+      "default": [
+       {
+        "title": "Favorites",
+        "items": [
+         {
+          "label": "Downloads",
+          "icon": "downloads"
+         },
+         {
+          "label": "Recents",
+          "icon": "recents"
+         },
+         {
+          "label": "Applications",
+          "icon": "applications"
+         },
+         {
+          "label": "Desktop",
+          "icon": "desktop",
+          "cloud": true
+         },
+         {
+          "label": "Documents",
+          "icon": "documents",
+          "cloud": true
+         },
+         {
+          "label": "Pictures",
+          "icon": "folder"
+         },
+         {
+          "label": "Projects",
+          "icon": "folder"
+         }
+        ]
+       },
+       {
+        "title": "Locations",
+        "items": [
+         {
+          "label": "iCloud Drive",
+          "icon": "icloud"
+         },
+         {
+          "label": "user",
+          "icon": "home"
+         },
+         {
+          "label": "Macintosh HD",
+          "icon": "drive"
+         },
+         {
+          "label": "Network",
+          "icon": "network"
+         }
+        ]
+       }
+      ],
+      "description": "Sidebar sections and items, top to bottom",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "type": "string",
+            "description": "Label; also the tree key of the folder it opens"
+           },
+           "icon": {
+            "type": "string",
+            "enum": [
+             "downloads",
+             "folder",
+             "applications",
+             "desktop",
+             "documents",
+             "dropbox",
+             "icloud",
+             "home",
+             "drive",
+             "airdrop",
+             "network",
+             "recents",
+             "trash"
+            ]
+           },
+           "cloud": {
+            "description": "iCloud badge at the item's right (Desktop & Documents in iCloud)",
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "label",
+           "icon"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "title",
+        "items"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "tree": {
+      "default": {
+       "Projects": [
+        {
+         "name": "acme-web",
+         "kind": "folder"
+        },
+        {
+         "name": "analytics-pipeline",
+         "kind": "folder"
+        },
+        {
+         "name": "atlas-cli",
+         "kind": "folder"
+        },
+        {
+         "name": "billing-service",
+         "kind": "folder"
+        },
+        {
+         "name": "brand-assets",
+         "kind": "folder"
+        },
+        {
+         "name": "design-system",
+         "kind": "folder"
+        },
+        {
+         "name": "docs-site",
+         "kind": "folder"
+        },
+        {
+         "name": "field-notes",
+         "kind": "folder"
+        },
+        {
+         "name": "infra-terraform",
+         "kind": "folder"
+        },
+        {
+         "name": "landing-page",
+         "kind": "folder"
+        },
+        {
+         "name": "mobile-app",
+         "kind": "folder"
+        },
+        {
+         "name": "notes-sync",
+         "kind": "folder"
+        },
+        {
+         "name": "onboarding-flow",
+         "kind": "folder"
+        },
+        {
+         "name": "payments-sdk",
+         "kind": "folder"
+        },
+        {
+         "name": "playground",
+         "kind": "folder"
+        },
+        {
+         "name": "research-2026",
+         "kind": "folder"
+        },
+        {
+         "name": "website-redesign-archive-2025",
+         "kind": "folder"
+        }
+       ],
+       "Projects/acme-web": [
+        {
+         "name": "AGENTS.md",
+         "kind": "md"
+        },
+        {
+         "name": "Acme Web.xcodeproj",
+         "kind": "xcodeproj"
+        },
+        {
+         "name": "App",
+         "kind": "folder"
+        },
+        {
+         "name": "app-icon.png",
+         "kind": "png",
+         "thumb": "ring",
+         "info": "PNG image - 412 KB",
+         "created": "Yesterday, 18:02"
+        },
+        {
+         "name": "CHANGELOG.md",
+         "kind": "md"
+        },
+        {
+         "name": "CONTRIBUTING.md",
+         "kind": "md"
+        },
+        {
+         "name": "Config",
+         "kind": "folder"
+        },
+        {
+         "name": "docs",
+         "kind": "folder"
+        },
+        {
+         "name": "getting_started_with_the_acme_web_client.md",
+         "kind": "md"
+        },
+        {
+         "name": "Notes.md",
+         "kind": "md"
+        },
+        {
+         "name": "Package.resolved",
+         "kind": "resolved"
+        },
+        {
+         "name": "Package.swift",
+         "kind": "swift"
+        },
+        {
+         "name": "Packages",
+         "kind": "folder"
+        },
+        {
+         "name": "Plan",
+         "kind": "folder"
+        },
+        {
+         "name": "project.yml",
+         "kind": "yml"
+        },
+        {
+         "name": "README.md",
+         "kind": "md"
+        }
+       ],
+       "Projects/acme-web/App": [
+        {
+         "name": "AcmeWeb.entitlements",
+         "kind": "entitlements"
+        },
+        {
+         "name": "AcmeWebDebug.entitlements",
+         "kind": "entitlements"
+        },
+        {
+         "name": "AcmeWebRelease.entitlements",
+         "kind": "entitlements"
+        },
+        {
+         "name": "Assets",
+         "kind": "folder"
+        },
+        {
+         "name": "Info.plist",
+         "kind": "plist",
+         "info": "Property List - 2 KB",
+         "created": "Monday, 11:40"
+        },
+        {
+         "name": "Localization",
+         "kind": "folder"
+        },
+        {
+         "name": "Resources",
+         "kind": "folder"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 10.24.31.png",
+         "kind": "png",
+         "thumb": "light",
+         "info": "PNG image - 642 KB",
+         "created": "Today, 10:24"
+        },
+        {
+         "name": "Sources",
+         "kind": "folder"
+        },
+        {
+         "name": "Tests",
+         "kind": "folder"
+        }
+       ],
+       "Desktop": [
+        {
+         "name": "Screenshot 2026-01-12 at 9.12.05 AM",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "light",
+         "group": "Today",
+         "info": "PNG image - 512 KB",
+         "created": "Today, 09:12"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 9.14.48 AM",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "image",
+         "group": "Today",
+         "info": "PNG image - 837 KB",
+         "created": "Today, 09:14"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.02.17",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "phone",
+         "group": "Today",
+         "info": "PNG image - 391 KB",
+         "created": "Today, 11:02"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.02.40",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "phone",
+         "group": "Today",
+         "info": "PNG image - 402 KB",
+         "created": "Today, 11:02"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.03.09",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "phone",
+         "group": "Today",
+         "info": "PNG image - 377 KB",
+         "created": "Today, 11:03"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.20.33",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide-light",
+         "group": "Today",
+         "info": "PNG image - 268 KB",
+         "created": "Today, 11:20"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.42.01",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 905 KB",
+         "created": "Today, 11:42"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.42.19",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 911 KB",
+         "created": "Today, 11:42"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.42.36",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 930 KB",
+         "created": "Today, 11:42"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.43.02",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 902 KB",
+         "created": "Today, 11:43"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.43.27",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 921 KB",
+         "created": "Today, 11:43"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.43.51",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 918 KB",
+         "created": "Today, 11:43"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.44.10",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 899 KB",
+         "created": "Today, 11:44"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.44.38",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 925 KB",
+         "created": "Today, 11:44"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.45.02",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 940 KB",
+         "created": "Today, 11:45"
+        },
+        {
+         "name": "Screenshot 2026-01-12 at 11.45.29",
+         "kind": "png",
+         "cloud": true,
+         "thumb": "wide",
+         "group": "Today",
+         "info": "PNG image - 933 KB",
+         "created": "Today, 11:45"
+        }
+       ]
+      },
+      "description": "Folder contents keyed by path joined with '/', starting at a sidebar label: 'Projects', 'Projects/acme-web'",
+      "type": "object",
+      "propertyNames": {
+       "type": "string"
+      },
+      "additionalProperties": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "File or folder name as Finder shows it (extensions as the user's Finder shows them)"
+         },
+         "kind": {
+          "type": "string",
+          "enum": [
+           "folder",
+           "md",
+           "png",
+           "swift",
+           "plist",
+           "yml",
+           "xcodeproj",
+           "entitlements",
+           "resolved",
+           "generic"
+          ],
+          "description": "Icon kind; folders get a chevron and open into a new column"
+         },
+         "cloud": {
+          "description": "Show the iCloud download badge at the row's right",
+          "type": "boolean"
+         },
+         "thumb": {
+          "description": "Thumbnail style of a png row (a drawn miniature, not the real image)",
+          "type": "string",
+          "enum": [
+           "image",
+           "light",
+           "dark",
+           "phone",
+           "wide",
+           "wide-light",
+           "ring"
+          ]
+         },
+         "group": {
+          "description": "Date group header above this row, e.g. 'Today' (Finder's Group By Date)",
+          "type": "string"
+         },
+         "info": {
+          "description": "Preview subtitle, e.g. 'PNG image - 837 KB'",
+          "type": "string"
+         },
+         "created": {
+          "description": "Preview 'Created' value, e.g. 'Today, 09:25'",
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "kind"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "path": {
+      "default": [
+       "Projects",
+       "acme-web",
+       "App"
+      ],
+      "description": "Open path: a sidebar label then folder names; one column per element, each selection shown in the previous column",
+      "minItems": 1,
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "selected": {
+      "description": "Selected file in the deepest column (blue); folders in the path turn grey",
+      "type": "string"
+     },
+     "showPreview": {
+      "default": true,
+      "description": "Show the preview pane when a file is selected",
+      "type": "boolean"
+     },
+     "view": {
+      "default": "columns",
+      "description": "View mode: columns is the faithful one; icons and list are simplified (deepest folder only); gallery draws columns",
+      "type": "string",
+      "enum": [
+       "icons",
+       "list",
+       "columns",
+       "gallery"
+      ]
+     },
+     "hover": {
+      "description": "Initial hover target (same names as macFinderLayout)",
+      "type": "string"
+     },
+     "canGoBack": {
+      "default": true,
+      "description": "Back button enabled before any navigation (the window has history)",
+      "type": "boolean"
+     },
+     "toolbarBand": {
+      "default": "auto",
+      "description": "Toolbar backdrop: 'raised' (scroll-edge band, as without group headers), 'flat', or 'auto' (flat when a column shows a group header)",
+      "type": "string",
+      "enum": [
+       "auto",
+       "flat",
+       "raised"
+      ]
+     },
+     "script": {
+      "default": [],
+      "description": "Timed events (30 fps), applied in order of `at`",
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "sidebar"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "label": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "label"
+         ],
+         "additionalProperties": false,
+         "description": "Click a sidebar item: its row turns selected, the title changes and the columns are replaced by its folder"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "open"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "name": {
+           "type": "string"
+          },
+          "column": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "name"
+         ],
+         "additionalProperties": false,
+         "description": "Open a folder row (default: in the deepest column): it turns blue, earlier selections grey, a new column slides in and the strip scrolls left if needed"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "select"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "name": {
+           "type": "string"
+          },
+          "column": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "name"
+         ],
+         "additionalProperties": false,
+         "description": "Select a row: a file gets the blue highlight (and the preview pane if showPreview); a folder opens like 'open'"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "back"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Press the back button: returns to the previous location"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "forward"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Press the forward button"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "preview"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "show": {
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "show"
+         ],
+         "additionalProperties": false,
+         "description": "Show or hide the preview pane for the selected file (it slides in from the right)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "hover"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "target": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Hover highlight on a layout target (sidebar.<label>, row.<column>.<name>, back, view.columns, search, …); null clears"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Momentary pressed state of a toolbar target (back, forward, view.*, group, share, tag, more, search)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "view"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames (default 12)",
+           "type": "number",
+           "minimum": 1
+          },
+          "mode": {
+           "type": "string",
+           "enum": [
+            "icons",
+            "list",
+            "columns",
+            "gallery"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "mode"
+         ],
+         "additionalProperties": false,
+         "description": "Switch the view-switcher's active segment (the content stays in column view)"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "scale",
+     "shadow",
+     "sidebar",
+     "tree",
+     "path",
+     "showPreview",
+     "view",
+     "canGoBack",
+     "toolbarBand",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 920,
+    "height": 436,
+    "scale": 1,
+    "shadow": true,
+    "sidebar": [
+     {
+      "title": "Favorites",
+      "items": [
+       {
+        "label": "Downloads",
+        "icon": "downloads"
+       },
+       {
+        "label": "Recents",
+        "icon": "recents"
+       },
+       {
+        "label": "Applications",
+        "icon": "applications"
+       },
+       {
+        "label": "Desktop",
+        "icon": "desktop",
+        "cloud": true
+       },
+       {
+        "label": "Documents",
+        "icon": "documents",
+        "cloud": true
+       },
+       {
+        "label": "Pictures",
+        "icon": "folder"
+       },
+       {
+        "label": "Projects",
+        "icon": "folder"
+       }
+      ]
+     },
+     {
+      "title": "Locations",
+      "items": [
+       {
+        "label": "iCloud Drive",
+        "icon": "icloud"
+       },
+       {
+        "label": "user",
+        "icon": "home"
+       },
+       {
+        "label": "Macintosh HD",
+        "icon": "drive"
+       },
+       {
+        "label": "Network",
+        "icon": "network"
+       }
+      ]
+     }
+    ],
+    "tree": {
+     "Projects": [
+      {
+       "name": "acme-web",
+       "kind": "folder"
+      },
+      {
+       "name": "analytics-pipeline",
+       "kind": "folder"
+      },
+      {
+       "name": "atlas-cli",
+       "kind": "folder"
+      },
+      {
+       "name": "billing-service",
+       "kind": "folder"
+      },
+      {
+       "name": "brand-assets",
+       "kind": "folder"
+      },
+      {
+       "name": "design-system",
+       "kind": "folder"
+      },
+      {
+       "name": "docs-site",
+       "kind": "folder"
+      },
+      {
+       "name": "field-notes",
+       "kind": "folder"
+      },
+      {
+       "name": "infra-terraform",
+       "kind": "folder"
+      },
+      {
+       "name": "landing-page",
+       "kind": "folder"
+      },
+      {
+       "name": "mobile-app",
+       "kind": "folder"
+      },
+      {
+       "name": "notes-sync",
+       "kind": "folder"
+      },
+      {
+       "name": "onboarding-flow",
+       "kind": "folder"
+      },
+      {
+       "name": "payments-sdk",
+       "kind": "folder"
+      },
+      {
+       "name": "playground",
+       "kind": "folder"
+      },
+      {
+       "name": "research-2026",
+       "kind": "folder"
+      },
+      {
+       "name": "website-redesign-archive-2025",
+       "kind": "folder"
+      }
+     ],
+     "Projects/acme-web": [
+      {
+       "name": "AGENTS.md",
+       "kind": "md"
+      },
+      {
+       "name": "Acme Web.xcodeproj",
+       "kind": "xcodeproj"
+      },
+      {
+       "name": "App",
+       "kind": "folder"
+      },
+      {
+       "name": "app-icon.png",
+       "kind": "png",
+       "thumb": "ring",
+       "info": "PNG image - 412 KB",
+       "created": "Yesterday, 18:02"
+      },
+      {
+       "name": "CHANGELOG.md",
+       "kind": "md"
+      },
+      {
+       "name": "CONTRIBUTING.md",
+       "kind": "md"
+      },
+      {
+       "name": "Config",
+       "kind": "folder"
+      },
+      {
+       "name": "docs",
+       "kind": "folder"
+      },
+      {
+       "name": "getting_started_with_the_acme_web_client.md",
+       "kind": "md"
+      },
+      {
+       "name": "Notes.md",
+       "kind": "md"
+      },
+      {
+       "name": "Package.resolved",
+       "kind": "resolved"
+      },
+      {
+       "name": "Package.swift",
+       "kind": "swift"
+      },
+      {
+       "name": "Packages",
+       "kind": "folder"
+      },
+      {
+       "name": "Plan",
+       "kind": "folder"
+      },
+      {
+       "name": "project.yml",
+       "kind": "yml"
+      },
+      {
+       "name": "README.md",
+       "kind": "md"
+      }
+     ],
+     "Projects/acme-web/App": [
+      {
+       "name": "AcmeWeb.entitlements",
+       "kind": "entitlements"
+      },
+      {
+       "name": "AcmeWebDebug.entitlements",
+       "kind": "entitlements"
+      },
+      {
+       "name": "AcmeWebRelease.entitlements",
+       "kind": "entitlements"
+      },
+      {
+       "name": "Assets",
+       "kind": "folder"
+      },
+      {
+       "name": "Info.plist",
+       "kind": "plist",
+       "info": "Property List - 2 KB",
+       "created": "Monday, 11:40"
+      },
+      {
+       "name": "Localization",
+       "kind": "folder"
+      },
+      {
+       "name": "Resources",
+       "kind": "folder"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 10.24.31.png",
+       "kind": "png",
+       "thumb": "light",
+       "info": "PNG image - 642 KB",
+       "created": "Today, 10:24"
+      },
+      {
+       "name": "Sources",
+       "kind": "folder"
+      },
+      {
+       "name": "Tests",
+       "kind": "folder"
+      }
+     ],
+     "Desktop": [
+      {
+       "name": "Screenshot 2026-01-12 at 9.12.05 AM",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "light",
+       "group": "Today",
+       "info": "PNG image - 512 KB",
+       "created": "Today, 09:12"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 9.14.48 AM",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "image",
+       "group": "Today",
+       "info": "PNG image - 837 KB",
+       "created": "Today, 09:14"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.02.17",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "phone",
+       "group": "Today",
+       "info": "PNG image - 391 KB",
+       "created": "Today, 11:02"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.02.40",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "phone",
+       "group": "Today",
+       "info": "PNG image - 402 KB",
+       "created": "Today, 11:02"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.03.09",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "phone",
+       "group": "Today",
+       "info": "PNG image - 377 KB",
+       "created": "Today, 11:03"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.20.33",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide-light",
+       "group": "Today",
+       "info": "PNG image - 268 KB",
+       "created": "Today, 11:20"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.42.01",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 905 KB",
+       "created": "Today, 11:42"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.42.19",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 911 KB",
+       "created": "Today, 11:42"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.42.36",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 930 KB",
+       "created": "Today, 11:42"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.43.02",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 902 KB",
+       "created": "Today, 11:43"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.43.27",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 921 KB",
+       "created": "Today, 11:43"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.43.51",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 918 KB",
+       "created": "Today, 11:43"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.44.10",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 899 KB",
+       "created": "Today, 11:44"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.44.38",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 925 KB",
+       "created": "Today, 11:44"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.45.02",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 940 KB",
+       "created": "Today, 11:45"
+      },
+      {
+       "name": "Screenshot 2026-01-12 at 11.45.29",
+       "kind": "png",
+       "cloud": true,
+       "thumb": "wide",
+       "group": "Today",
+       "info": "PNG image - 933 KB",
+       "created": "Today, 11:45"
+      }
+     ]
+    },
+    "path": [
+     "Projects",
+     "acme-web",
+     "App"
+    ],
+    "showPreview": true,
+    "view": "columns",
+    "canGoBack": true,
+    "toolbarBand": "auto",
+    "script": []
+   },
+   "preview": {
+    "image": "docs/library/previews/macos-finder.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-macos-finder-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "codex-app",
+   "category": "ui",
+   "title": "Codex desktop chat",
+   "description": "A pixel-faithful dark Codex desktop app (sidebar with projects and chats, empty state, thread, composer), rebuilt from dated reference screenshots of 2026-12-14. Script typing, sending, thinking, streamed answers and tool lines; codexAppLayout gives target boxes for a cursor or camera.",
+   "tags": [
+    "interface",
+    "ai",
+    "chat",
+    "agent",
+    "coding",
+    "screencast",
+    "replica",
+    "typing"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/CodexApp",
+   "exports": [
+    "codexAppDefaults",
+    "codexAppLayout",
+    "CodexApp"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 1315,
+      "description": "Window width in CSS px (points).",
+      "type": "number"
+     },
+     "height": {
+      "default": 830,
+      "description": "Window height in CSS px (points).",
+      "type": "number"
+     },
+     "x": {
+      "default": null,
+      "description": "Window left in the stage; null centres it.",
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "y": {
+      "default": null,
+      "description": "Window top in the stage; null centres it.",
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shadow": {
+      "default": true,
+      "description": "macOS window shadow around the window.",
+      "type": "boolean"
+     },
+     "mode": {
+      "default": "thread",
+      "type": "string",
+      "enum": [
+       "empty",
+       "thread"
+      ]
+     },
+     "appName": {
+      "default": "Codex",
+      "type": "string"
+     },
+     "nav": {
+      "default": [
+       {
+        "icon": "compose",
+        "label": "New chat"
+       },
+       {
+        "icon": "agent",
+        "label": "Agents"
+       },
+       {
+        "icon": "review",
+        "label": "Code Review"
+       },
+       {
+        "icon": "plugins",
+        "label": "Plugins"
+       },
+       {
+        "icon": "more",
+        "label": "More"
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "icon": {
+         "type": "string",
+         "enum": [
+          "compose",
+          "agent",
+          "review",
+          "plugins",
+          "more",
+          "search",
+          "folder"
+         ]
+        },
+        "label": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "icon",
+        "label"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "navDividerAfter": {
+      "default": 2,
+      "description": "Index of the first nav row under the hairline the scrolled sidebar shows; null for none.",
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": -9007199254740991,
+        "maximum": 9007199254740991
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "pinned": {
+      "default": [
+       {
+        "title": "Polish the onboarding flow",
+        "status": "running"
+       },
+       {
+        "title": "Summarise last week's incidents for the team",
+        "status": "idle"
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "title": {
+         "type": "string",
+         "description": "Chat title as shown in the sidebar (fades out when too long)."
+        },
+        "status": {
+         "default": "idle",
+         "type": "string",
+         "enum": [
+          "idle",
+          "running",
+          "link",
+          "unread"
+         ]
+        }
+       },
+       "required": [
+        "title",
+        "status"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "projects": {
+      "default": [
+       {
+        "name": "acme-web",
+        "open": false,
+        "chats": []
+       },
+       {
+        "name": "notes-app",
+        "open": true,
+        "chats": [
+         {
+          "title": "Audit the settings screen for accessibility",
+          "status": "link"
+         },
+         {
+          "title": "Find alternatives to the charting library",
+          "status": "idle"
+         },
+         {
+          "title": "Speed up the search index rebuild",
+          "status": "idle"
+         },
+         {
+          "title": "Review the sync conflict handling",
+          "status": "link"
+         }
+        ]
+       },
+       {
+        "name": "design-system",
+        "open": false,
+        "chats": []
+       },
+       {
+        "name": "billing-service",
+        "open": false,
+        "chats": []
+       },
+       {
+        "name": "mobile-shell",
+        "open": false,
+        "chats": []
+       },
+       {
+        "name": "docs-site",
+        "open": true,
+        "chats": [
+         {
+          "title": "Write the release notes for 2.4",
+          "status": "idle"
+         },
+         {
+          "title": "Study how competitors document their APIs",
+          "status": "idle"
+         }
+        ]
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": "string",
+         "description": "Project (workspace folder) name."
+        },
+        "open": {
+         "default": false,
+         "description": "Open folders list their chats beneath them.",
+         "type": "boolean"
+        },
+        "chats": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "title": {
+            "type": "string",
+            "description": "Chat title as shown in the sidebar (fades out when too long)."
+           },
+           "status": {
+            "default": "idle",
+            "type": "string",
+            "enum": [
+             "idle",
+             "running",
+             "link",
+             "unread"
+            ]
+           }
+          },
+          "required": [
+           "title",
+           "status"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "name",
+        "open",
+        "chats"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "selected": {
+      "default": "Polish the onboarding flow",
+      "description": "Highlighted sidebar row: a chat title or project name.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "user": {
+      "default": {
+       "name": "dev",
+       "initials": "DV",
+       "color": "#58B99D"
+      },
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "initials": {
+        "type": "string"
+       },
+       "color": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "initials",
+       "color"
+      ],
+      "additionalProperties": false
+     },
+     "title": {
+      "default": "Polish the onboarding flow",
+      "description": "Thread title in the title bar.",
+      "type": "string"
+     },
+     "items": {
+      "default": [
+       {
+        "kind": "assistant",
+        "blocks": [
+         {
+          "type": "bullets",
+          "items": [
+           "All 412 unit tests pass; one needed a retry.",
+           "All 27 end-to-end checks pass.",
+           "TypeScript and ESLint report no errors.",
+           "Checked Safari and Chrome, both themes and 130% zoom."
+          ]
+         },
+         {
+          "type": "links",
+          "items": [
+           "Welcome screen",
+           "Plan picker",
+           "Invite step"
+          ]
+         },
+         {
+          "type": "paragraph",
+          "text": "I have not run a full screen-reader pass on macOS yet."
+         },
+         {
+          "type": "paragraph",
+          "text": "**Commit** `4be81c2d0` on branch `codex/onboarding-polish`. The working tree is clean. Not merged into `main` yet."
+         }
+        ],
+        "meta": "5:23 PM"
+       },
+       {
+        "kind": "user",
+        "text": "now audit every input, checkbox, select, switch and toggle in the app and make sure each one uses the shared component with all of its states, rules and responsive sizes. if you find gaps or mismatches, fix them, and check that the layout around these controls is tidy with no visual noise anywhere. our quality bar for components is shadcn"
+       },
+       {
+        "kind": "assistant",
+        "blocks": [
+         {
+          "type": "paragraph",
+          "text": "I'll start with the shared components and check how forms, filters and settings use them. For the visual review I'll use the `page-composition` skill. I'll also look at narrow panels, long labels, larger text and keyboard control."
+         }
+        ],
+        "meta": null
+       },
+       {
+        "kind": "tool",
+        "text": "Used Codegraph integration, ran commands",
+        "icon": "integration"
+       },
+       {
+        "kind": "thinking",
+        "label": "Thinking"
+       }
+      ],
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "user"
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "text"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "assistant"
+          },
+          "blocks": {
+           "type": "array",
+           "items": {
+            "oneOf": [
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "paragraph"
+               },
+               "text": {
+                "type": "string",
+                "description": "Inline markup: `code` chips and **bold**."
+               }
+              },
+              "required": [
+               "type",
+               "text"
+              ],
+              "additionalProperties": false
+             },
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "bullets"
+               },
+               "items": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               }
+              },
+              "required": [
+               "type",
+               "items"
+              ],
+              "additionalProperties": false
+             },
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "links"
+               },
+               "items": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                },
+                "description": "Link chips with an image glyph, joined by ·"
+               }
+              },
+              "required": [
+               "type",
+               "items"
+              ],
+              "additionalProperties": false
+             }
+            ]
+           }
+          },
+          "meta": {
+           "default": null,
+           "description": "Time in the copy/feedback row under a finished answer; null hides the row.",
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "blocks",
+          "meta"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "tool"
+          },
+          "text": {
+           "type": "string"
+          },
+          "icon": {
+           "default": "integration",
+           "type": "string",
+           "enum": [
+            "integration",
+            "terminal",
+            "search",
+            "edit"
+           ]
+          }
+         },
+         "required": [
+          "kind",
+          "text",
+          "icon"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "const": "thinking"
+          },
+          "label": {
+           "default": "Thinking",
+           "type": "string"
+          }
+         },
+         "required": [
+          "kind",
+          "label"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      }
+     },
+     "workspace": {
+      "default": "acme-web",
+      "description": "Workspace named in the empty-state headline.",
+      "type": "string"
+     },
+     "headline": {
+      "default": "What should we build in {workspace}?",
+      "description": "Empty-state headline; {workspace} is underlined with a dotted rule.",
+      "type": "string"
+     },
+     "suggestion": {
+      "default": "Retry the sync queue when one malformed record keeps failing",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "environment": {
+      "default": "This computer",
+      "description": "First chip on the empty-state tab.",
+      "type": "string"
+     },
+     "placeholder": {
+      "default": {
+       "empty": "Do anything",
+       "thread": "Work with Codex"
+      },
+      "type": "object",
+      "properties": {
+       "empty": {
+        "type": "string"
+       },
+       "thread": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "empty",
+       "thread"
+      ],
+      "additionalProperties": false
+     },
+     "composerText": {
+      "default": "",
+      "description": "Text already in the composer.",
+      "type": "string"
+     },
+     "branchLabel": {
+      "default": "main",
+      "description": "Grey label after + in the empty state.",
+      "type": "string"
+     },
+     "accessLabel": {
+      "default": "Full access",
+      "description": "Orange access label after + in a thread.",
+      "type": "string"
+     },
+     "model": {
+      "default": "GPT-6.3 Astra",
+      "type": "string"
+     },
+     "effort": {
+      "default": "High",
+      "type": "string"
+     },
+     "scrollback": {
+      "default": 28000,
+      "description": "Height (px) of earlier conversation above the thread; sizes the scrollbar thumb. 0 for a fresh thread.",
+      "type": "number",
+      "minimum": 0
+     },
+     "running": {
+      "default": true,
+      "description": "Agent working: stop button and spinner.",
+      "type": "boolean"
+     },
+     "panelFocused": {
+      "default": false,
+      "description": "Blue focus ring on the right-panel button.",
+      "type": "boolean"
+     },
+     "debugLayout": {
+      "default": false,
+      "description": "Outline every layout target.",
+      "type": "boolean"
+     },
+     "script": {
+      "default": [],
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "type"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "text": {
+           "type": "string"
+          },
+          "charsPerFrame": {
+           "default": 1.1,
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text",
+          "charsPerFrame"
+         ],
+         "additionalProperties": false,
+         "description": "Types `text` into the composer character by character with a caret."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "send"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "title": {
+           "default": null,
+           "description": "Thread title when sending from the empty state.",
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "title"
+         ],
+         "additionalProperties": false,
+         "description": "Presses send: the composer text becomes a user bubble, the agent starts running (stop button)."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "think"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "frames": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 9007199254740991
+          },
+          "label": {
+           "default": "Thinking",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "frames",
+          "label"
+         ],
+         "additionalProperties": false,
+         "description": "Shows the shimmering Thinking line for `frames` frames."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "stream"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "blocks": {
+           "type": "array",
+           "items": {
+            "oneOf": [
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "paragraph"
+               },
+               "text": {
+                "type": "string",
+                "description": "Inline markup: `code` chips and **bold**."
+               }
+              },
+              "required": [
+               "type",
+               "text"
+              ],
+              "additionalProperties": false
+             },
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "bullets"
+               },
+               "items": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                }
+               }
+              },
+              "required": [
+               "type",
+               "items"
+              ],
+              "additionalProperties": false
+             },
+             {
+              "type": "object",
+              "properties": {
+               "type": {
+                "type": "string",
+                "const": "links"
+               },
+               "items": {
+                "type": "array",
+                "items": {
+                 "type": "string"
+                },
+                "description": "Link chips with an image glyph, joined by ·"
+               }
+              },
+              "required": [
+               "type",
+               "items"
+              ],
+              "additionalProperties": false
+             }
+            ]
+           }
+          },
+          "wordsPerFrame": {
+           "default": 0.9,
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "meta": {
+           "default": null,
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "blocks",
+          "wordsPerFrame",
+          "meta"
+         ],
+         "additionalProperties": false,
+         "description": "Streams an assistant answer word by word; its meta row appears at `finish`."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "tool"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "text": {
+           "type": "string"
+          },
+          "icon": {
+           "default": "integration",
+           "type": "string",
+           "enum": [
+            "integration",
+            "terminal",
+            "search",
+            "edit"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text",
+          "icon"
+         ],
+         "additionalProperties": false,
+         "description": "Adds a tool-use line."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "finish"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Ends the turn: stop button returns, the active chat's spinner stops, the last answer's meta row shows."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "select"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Selects a sidebar row by chat title or project name; \"newChat\" opens the empty state."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "addChat"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "title": {
+           "type": "string"
+          },
+          "project": {
+           "default": null,
+           "description": "Project to add it to; null adds it to Pinned.",
+           "type": [
+            "string",
+            "null"
+           ]
+          },
+          "status": {
+           "default": "running",
+           "type": "string",
+           "enum": [
+            "idle",
+            "running",
+            "link",
+            "unread"
+           ]
+          },
+          "select": {
+           "default": true,
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "title",
+          "project",
+          "status",
+          "select"
+         ],
+         "additionalProperties": false,
+         "description": "Adds a chat row at the top of a project (or Pinned)."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "status"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "chat": {
+           "type": "string"
+          },
+          "status": {
+           "type": "string",
+           "enum": [
+            "idle",
+            "running",
+            "link",
+            "unread"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "chat",
+          "status"
+         ],
+         "additionalProperties": false,
+         "description": "Changes a sidebar chat's trailing state (running spinner, link, unread)."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991,
+           "description": "Frame (30 fps) the event starts."
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Press feedback on a layout target (e.g. `send`, `newChat`, `sidebar.<label>`)."
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "x",
+     "y",
+     "scale",
+     "shadow",
+     "mode",
+     "appName",
+     "nav",
+     "navDividerAfter",
+     "pinned",
+     "projects",
+     "selected",
+     "user",
+     "title",
+     "items",
+     "workspace",
+     "headline",
+     "suggestion",
+     "environment",
+     "placeholder",
+     "composerText",
+     "branchLabel",
+     "accessLabel",
+     "model",
+     "effort",
+     "scrollback",
+     "running",
+     "panelFocused",
+     "debugLayout",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 1315,
+    "height": 830,
+    "x": null,
+    "y": null,
+    "scale": 1,
+    "shadow": true,
+    "mode": "thread",
+    "appName": "Codex",
+    "nav": [
+     {
+      "icon": "compose",
+      "label": "New chat"
+     },
+     {
+      "icon": "agent",
+      "label": "Agents"
+     },
+     {
+      "icon": "review",
+      "label": "Code Review"
+     },
+     {
+      "icon": "plugins",
+      "label": "Plugins"
+     },
+     {
+      "icon": "more",
+      "label": "More"
+     }
+    ],
+    "navDividerAfter": 2,
+    "pinned": [
+     {
+      "title": "Polish the onboarding flow",
+      "status": "running"
+     },
+     {
+      "title": "Summarise last week's incidents for the team",
+      "status": "idle"
+     }
+    ],
+    "projects": [
+     {
+      "name": "acme-web",
+      "open": false,
+      "chats": []
+     },
+     {
+      "name": "notes-app",
+      "open": true,
+      "chats": [
+       {
+        "title": "Audit the settings screen for accessibility",
+        "status": "link"
+       },
+       {
+        "title": "Find alternatives to the charting library",
+        "status": "idle"
+       },
+       {
+        "title": "Speed up the search index rebuild",
+        "status": "idle"
+       },
+       {
+        "title": "Review the sync conflict handling",
+        "status": "link"
+       }
+      ]
+     },
+     {
+      "name": "design-system",
+      "open": false,
+      "chats": []
+     },
+     {
+      "name": "billing-service",
+      "open": false,
+      "chats": []
+     },
+     {
+      "name": "mobile-shell",
+      "open": false,
+      "chats": []
+     },
+     {
+      "name": "docs-site",
+      "open": true,
+      "chats": [
+       {
+        "title": "Write the release notes for 2.4",
+        "status": "idle"
+       },
+       {
+        "title": "Study how competitors document their APIs",
+        "status": "idle"
+       }
+      ]
+     }
+    ],
+    "selected": "Polish the onboarding flow",
+    "user": {
+     "name": "dev",
+     "initials": "DV",
+     "color": "#58B99D"
+    },
+    "title": "Polish the onboarding flow",
+    "items": [
+     {
+      "kind": "assistant",
+      "blocks": [
+       {
+        "type": "bullets",
+        "items": [
+         "All 412 unit tests pass; one needed a retry.",
+         "All 27 end-to-end checks pass.",
+         "TypeScript and ESLint report no errors.",
+         "Checked Safari and Chrome, both themes and 130% zoom."
+        ]
+       },
+       {
+        "type": "links",
+        "items": [
+         "Welcome screen",
+         "Plan picker",
+         "Invite step"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "I have not run a full screen-reader pass on macOS yet."
+       },
+       {
+        "type": "paragraph",
+        "text": "**Commit** `4be81c2d0` on branch `codex/onboarding-polish`. The working tree is clean. Not merged into `main` yet."
+       }
+      ],
+      "meta": "5:23 PM"
+     },
+     {
+      "kind": "user",
+      "text": "now audit every input, checkbox, select, switch and toggle in the app and make sure each one uses the shared component with all of its states, rules and responsive sizes. if you find gaps or mismatches, fix them, and check that the layout around these controls is tidy with no visual noise anywhere. our quality bar for components is shadcn"
+     },
+     {
+      "kind": "assistant",
+      "blocks": [
+       {
+        "type": "paragraph",
+        "text": "I'll start with the shared components and check how forms, filters and settings use them. For the visual review I'll use the `page-composition` skill. I'll also look at narrow panels, long labels, larger text and keyboard control."
+       }
+      ],
+      "meta": null
+     },
+     {
+      "kind": "tool",
+      "text": "Used Codegraph integration, ran commands",
+      "icon": "integration"
+     },
+     {
+      "kind": "thinking",
+      "label": "Thinking"
+     }
+    ],
+    "workspace": "acme-web",
+    "headline": "What should we build in {workspace}?",
+    "suggestion": "Retry the sync queue when one malformed record keeps failing",
+    "environment": "This computer",
+    "placeholder": {
+     "empty": "Do anything",
+     "thread": "Work with Codex"
+    },
+    "composerText": "",
+    "branchLabel": "main",
+    "accessLabel": "Full access",
+    "model": "GPT-6.3 Astra",
+    "effort": "High",
+    "scrollback": 28000,
+    "running": true,
+    "panelFocused": false,
+    "debugLayout": false,
+    "script": []
+   },
+   "preview": {
+    "image": "docs/library/previews/codex-app.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-codex-app-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "claude-code-app",
+   "category": "ui",
+   "title": "Claude Code desktop session",
+   "description": "A pixel-faithful dark Claude desktop app, Code tab (sessions sidebar, transcript, task list, activity row, composer and footer chips), rebuilt from a dated reference screenshot of 2026-12-14. Script typing, sending, streamed replies, task progress and edited-files lines; claudeCodeAppLayout gives target boxes.",
+   "tags": [
+    "interface",
+    "ai",
+    "chat",
+    "agent",
+    "coding",
+    "screencast",
+    "replica",
+    "tasks"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/ClaudeCodeApp",
+   "exports": [
+    "claudeCodeAppDefaults",
+    "ClaudeCodeApp",
+    "claudeCodeAppLayout"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 1166,
+      "type": "integer",
+      "minimum": 900,
+      "maximum": 9007199254740991
+     },
+     "height": {
+      "default": 786,
+      "type": "integer",
+      "minimum": 600,
+      "maximum": 9007199254740991
+     },
+     "shadow": {
+      "default": true,
+      "type": "boolean"
+     },
+     "title": {
+      "default": "Polish checkout flow",
+      "type": "string"
+     },
+     "nav": {
+      "default": [
+       {
+        "icon": "new",
+        "label": "New",
+        "badge": null
+       },
+       {
+        "icon": "search",
+        "label": "Search",
+        "badge": null
+       },
+       {
+        "icon": "projects",
+        "label": "Projects",
+        "badge": "Beta"
+       },
+       {
+        "icon": "artifacts",
+        "label": "Artifacts",
+        "badge": null
+       },
+       {
+        "icon": "plugins",
+        "label": "Plugins",
+        "badge": null
+       },
+       {
+        "icon": "more",
+        "label": "More",
+        "badge": null
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "icon": {
+         "default": "new",
+         "type": "string",
+         "enum": [
+          "new",
+          "search",
+          "projects",
+          "artifacts",
+          "plugins",
+          "more",
+          "code",
+          "chat"
+         ]
+        },
+        "label": {
+         "default": "New",
+         "type": "string"
+        },
+        "badge": {
+         "default": null,
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "icon",
+        "label",
+        "badge"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "pinnedLabel": {
+      "default": "Pinned",
+      "type": "string"
+     },
+     "pinned": {
+      "default": [
+       {
+        "label": "Release notes for v2.4",
+        "icon": "code",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": true,
+        "running": false
+       },
+       {
+        "label": "Polish checkout flow",
+        "icon": "code",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": true,
+        "unread": false,
+        "running": false
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "label": {
+         "default": "Session",
+         "type": "string"
+        },
+        "icon": {
+         "default": "none",
+         "type": "string",
+         "enum": [
+          "code",
+          "chat",
+          "none"
+         ]
+        },
+        "branch": {
+         "default": false,
+         "type": "boolean"
+        },
+        "count": {
+         "default": null,
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": -9007199254740991,
+           "maximum": 9007199254740991
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "chevron": {
+         "default": false,
+         "type": "boolean"
+        },
+        "indent": {
+         "default": false,
+         "type": "boolean"
+        },
+        "selected": {
+         "default": false,
+         "type": "boolean"
+        },
+        "unread": {
+         "default": false,
+         "type": "boolean"
+        },
+        "running": {
+         "default": false,
+         "type": "boolean"
+        }
+       },
+       "required": [
+        "label",
+        "icon",
+        "branch",
+        "count",
+        "chevron",
+        "indent",
+        "selected",
+        "unread",
+        "running"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "groups": {
+      "default": [
+       {
+        "name": "acme-web",
+        "rows": [
+         {
+          "label": "Onboarding tour for new teams",
+          "icon": "none",
+          "branch": true,
+          "count": 8,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Uncommitted settings changes",
+          "icon": "none",
+          "branch": true,
+          "count": null,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Merge billing fixes into main",
+          "icon": "none",
+          "branch": true,
+          "count": 3,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Draft pricing page copy",
+          "icon": "none",
+          "branch": true,
+          "count": null,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Speed up image uploads",
+          "icon": "none",
+          "branch": true,
+          "count": 2,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Search filters for the dashboard",
+          "icon": "none",
+          "branch": false,
+          "count": null,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Weekly metrics email",
+          "icon": "none",
+          "branch": false,
+          "count": null,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Refactor auth middleware",
+          "icon": "none",
+          "branch": true,
+          "count": 4,
+          "chevron": true,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Session tokens: rotate on login",
+          "icon": "none",
+          "branch": false,
+          "count": null,
+          "chevron": false,
+          "indent": true,
+          "selected": false,
+          "unread": false,
+          "running": false
+         },
+         {
+          "label": "Dark mode for settings",
+          "icon": "none",
+          "branch": false,
+          "count": null,
+          "chevron": false,
+          "indent": false,
+          "selected": false,
+          "unread": false,
+          "running": false
+         }
+        ]
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "default": "acme-web",
+         "type": "string"
+        },
+        "rows": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "label": {
+            "default": "Session",
+            "type": "string"
+           },
+           "icon": {
+            "default": "none",
+            "type": "string",
+            "enum": [
+             "code",
+             "chat",
+             "none"
+            ]
+           },
+           "branch": {
+            "default": false,
+            "type": "boolean"
+           },
+           "count": {
+            "default": null,
+            "anyOf": [
+             {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+             },
+             {
+              "type": "null"
+             }
+            ]
+           },
+           "chevron": {
+            "default": false,
+            "type": "boolean"
+           },
+           "indent": {
+            "default": false,
+            "type": "boolean"
+           },
+           "selected": {
+            "default": false,
+            "type": "boolean"
+           },
+           "unread": {
+            "default": false,
+            "type": "boolean"
+           },
+           "running": {
+            "default": false,
+            "type": "boolean"
+           }
+          },
+          "required": [
+           "label",
+           "icon",
+           "branch",
+           "count",
+           "chevron",
+           "indent",
+           "selected",
+           "unread",
+           "running"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "name",
+        "rows"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "account": {
+      "default": {
+       "initial": "J",
+       "name": "Jordan",
+       "plan": "Max",
+       "busy": true
+      },
+      "type": "object",
+      "properties": {
+       "initial": {
+        "default": "J",
+        "type": "string"
+       },
+       "name": {
+        "default": "Jordan",
+        "type": "string"
+       },
+       "plan": {
+        "default": "Max",
+        "type": "string"
+       },
+       "busy": {
+        "default": true,
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "initial",
+       "name",
+       "plan",
+       "busy"
+      ],
+      "additionalProperties": false
+     },
+     "transcript": {
+      "default": [
+       {
+        "type": "text",
+        "text": "The first checkout test timed out on the payment step, and the stale fixture was already cleared.\nRunning the suite once more."
+       },
+       {
+        "type": "edited",
+        "files": 6,
+        "added": 184,
+        "removed": 12
+       },
+       {
+        "type": "new",
+        "label": "New"
+       },
+       {
+        "type": "text",
+        "text": "The suite passed. The summary card still reads the old tax field, so I switch it to `totals.tax` and rebuild the preview."
+       },
+       {
+        "type": "tasks",
+        "intro": "Working through the checkout review: layout, validation, copy, tests.",
+        "items": [
+         {
+          "label": "Align summary card with the cart grid",
+          "status": "completed"
+         },
+         {
+          "label": "Inline validation for card number and expiry",
+          "status": "completed"
+         },
+         {
+          "label": "Keep the pay button visible on small screens",
+          "status": "completed"
+         },
+         {
+          "label": "Show shipping estimate before address entry",
+          "status": "completed"
+         },
+         {
+          "label": "Replace the coupon modal with an inline field",
+          "status": "completed"
+         },
+         {
+          "label": "Error states for declined payments",
+          "status": "completed"
+         },
+         {
+          "label": "Persist the cart across sign-in",
+          "status": "completed"
+         },
+         {
+          "label": "Tax line reads from totals.tax",
+          "status": "completed"
+         },
+         {
+          "label": "Snapshot tests for every step",
+          "status": "completed"
+         },
+         {
+          "label": "Rebuild preview, run lint and e2e",
+          "status": "pending"
+         }
+        ]
+       },
+       {
+        "type": "activity",
+        "label": "Reading checkout-grid.png",
+        "elapsed": 754,
+        "showThumbnail": true,
+        "thumbnail": null
+       }
+      ],
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "text"
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "text"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "user"
+          },
+          "text": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "text"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "edited"
+          },
+          "files": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 9007199254740991
+          },
+          "added": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "removed": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "type",
+          "files",
+          "added",
+          "removed"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "new"
+          },
+          "label": {
+           "default": "New",
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "label"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "tasks"
+          },
+          "intro": {
+           "type": "string"
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "label": {
+              "type": "string"
+             },
+             "status": {
+              "default": "pending",
+              "type": "string",
+              "enum": [
+               "pending",
+               "in_progress",
+               "completed"
+              ]
+             }
+            },
+            "required": [
+             "label",
+             "status"
+            ],
+            "additionalProperties": false
+           }
+          }
+         },
+         "required": [
+          "type",
+          "intro",
+          "items"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "activity"
+          },
+          "label": {
+           "type": "string"
+          },
+          "elapsed": {
+           "default": 0,
+           "type": "number",
+           "minimum": 0
+          },
+          "showThumbnail": {
+           "default": true,
+           "type": "boolean"
+          },
+          "thumbnail": {
+           "default": null,
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "label",
+          "elapsed",
+          "showThumbnail",
+          "thumbnail"
+         ],
+         "additionalProperties": false
+        }
+       ]
+      }
+     },
+     "composer": {
+      "default": {
+       "text": "ping me when it's done",
+       "placeholder": "Reply to Claude…",
+       "caret": false
+      },
+      "type": "object",
+      "properties": {
+       "text": {
+        "default": "ping me when it's done",
+        "type": "string"
+       },
+       "placeholder": {
+        "default": "Reply to Claude…",
+        "type": "string"
+       },
+       "caret": {
+        "default": false,
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "text",
+       "placeholder",
+       "caret"
+      ],
+      "additionalProperties": false
+     },
+     "footer": {
+      "default": {
+       "folder": "acme-web",
+       "location": "Local",
+       "branch": "feat/checkout-polish",
+       "model": "Opus 5.5",
+       "effort": "Medium",
+       "usage": 0.62
+      },
+      "type": "object",
+      "properties": {
+       "folder": {
+        "default": "acme-web",
+        "type": "string"
+       },
+       "location": {
+        "default": "Local",
+        "type": "string"
+       },
+       "branch": {
+        "default": "feat/checkout-polish",
+        "type": "string"
+       },
+       "model": {
+        "default": "Opus 5.5",
+        "type": "string"
+       },
+       "effort": {
+        "default": "Medium",
+        "type": "string"
+       },
+       "usage": {
+        "default": 0.62,
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "folder",
+       "location",
+       "branch",
+       "model",
+       "effort",
+       "usage"
+      ],
+      "additionalProperties": false
+     },
+     "script": {
+      "default": [],
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "type"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "text": {
+           "type": "string"
+          },
+          "charsPerSecond": {
+           "default": 28,
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text",
+          "charsPerSecond"
+         ],
+         "additionalProperties": false,
+         "description": "Types `text` into the composer from frame `at`, a character at a time, with a blinking caret."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "send"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Presses the send button: the composer's text becomes a user message at the transcript's end and the composer clears."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "append"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "item": {
+           "oneOf": [
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "text"
+              },
+              "text": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "type",
+              "text"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "user"
+              },
+              "text": {
+               "type": "string"
+              }
+             },
+             "required": [
+              "type",
+              "text"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "edited"
+              },
+              "files": {
+               "type": "integer",
+               "minimum": 1,
+               "maximum": 9007199254740991
+              },
+              "added": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              },
+              "removed": {
+               "type": "integer",
+               "minimum": 0,
+               "maximum": 9007199254740991
+              }
+             },
+             "required": [
+              "type",
+              "files",
+              "added",
+              "removed"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "new"
+              },
+              "label": {
+               "default": "New",
+               "type": "string"
+              }
+             },
+             "required": [
+              "type",
+              "label"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "tasks"
+              },
+              "intro": {
+               "type": "string"
+              },
+              "items": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "label": {
+                  "type": "string"
+                 },
+                 "status": {
+                  "default": "pending",
+                  "type": "string",
+                  "enum": [
+                   "pending",
+                   "in_progress",
+                   "completed"
+                  ]
+                 }
+                },
+                "required": [
+                 "label",
+                 "status"
+                ],
+                "additionalProperties": false
+               }
+              }
+             },
+             "required": [
+              "type",
+              "intro",
+              "items"
+             ],
+             "additionalProperties": false
+            },
+            {
+             "type": "object",
+             "properties": {
+              "type": {
+               "type": "string",
+               "const": "activity"
+              },
+              "label": {
+               "type": "string"
+              },
+              "elapsed": {
+               "default": 0,
+               "type": "number",
+               "minimum": 0
+              },
+              "showThumbnail": {
+               "default": true,
+               "type": "boolean"
+              },
+              "thumbnail": {
+               "default": null,
+               "type": [
+                "string",
+                "null"
+               ]
+              }
+             },
+             "required": [
+              "type",
+              "label",
+              "elapsed",
+              "showThumbnail",
+              "thumbnail"
+             ],
+             "additionalProperties": false
+            }
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "item"
+         ],
+         "additionalProperties": false,
+         "description": "Appends any transcript item (edited-files line, New divider, task list, user message, text) at `at`."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "stream"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "text": {
+           "type": "string"
+          },
+          "wordsPerSecond": {
+           "default": 14,
+           "type": "number",
+           "exclusiveMinimum": 0
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text",
+          "wordsPerSecond"
+         ],
+         "additionalProperties": false,
+         "description": "Appends an assistant paragraph that streams in word by word from `at`."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "task"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "list": {
+           "default": -1,
+           "type": "integer",
+           "minimum": -9007199254740991,
+           "maximum": 9007199254740991
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "status": {
+           "type": "string",
+           "enum": [
+            "pending",
+            "in_progress",
+            "completed"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "list",
+          "index",
+          "status"
+         ],
+         "additionalProperties": false,
+         "description": "Sets task `index` of a task list to pending, in_progress (spinner) or completed (check)."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "activity"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "label": {
+           "type": "string"
+          },
+          "elapsed": {
+           "default": 0,
+           "type": "number",
+           "minimum": 0
+          },
+          "until": {
+           "default": null,
+           "anyOf": [
+            {
+             "type": "integer",
+             "minimum": -9007199254740991,
+             "maximum": 9007199254740991
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "showThumbnail": {
+           "default": true,
+           "type": "boolean"
+          },
+          "thumbnail": {
+           "default": null,
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "label",
+          "elapsed",
+          "until",
+          "showThumbnail",
+          "thumbnail"
+         ],
+         "additionalProperties": false,
+         "description": "Shows an activity row (animated dots, label, elapsed timer counting up from `elapsed` seconds, thumbnail) at the end of the transcript from `at` until `until`."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "running"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "label": {
+           "type": "string"
+          },
+          "running": {
+           "default": true,
+           "type": "boolean"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "label",
+          "running"
+         ],
+         "additionalProperties": false,
+         "description": "Turns a sidebar row's running spinner on or off."
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "title"
+          },
+          "at": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "title": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "title"
+         ],
+         "additionalProperties": false,
+         "description": "Changes the window title."
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "shadow",
+     "title",
+     "nav",
+     "pinnedLabel",
+     "pinned",
+     "groups",
+     "account",
+     "transcript",
+     "composer",
+     "footer",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 1166,
+    "height": 786,
+    "shadow": true,
+    "title": "Polish checkout flow",
+    "nav": [
+     {
+      "icon": "new",
+      "label": "New",
+      "badge": null
+     },
+     {
+      "icon": "search",
+      "label": "Search",
+      "badge": null
+     },
+     {
+      "icon": "projects",
+      "label": "Projects",
+      "badge": "Beta"
+     },
+     {
+      "icon": "artifacts",
+      "label": "Artifacts",
+      "badge": null
+     },
+     {
+      "icon": "plugins",
+      "label": "Plugins",
+      "badge": null
+     },
+     {
+      "icon": "more",
+      "label": "More",
+      "badge": null
+     }
+    ],
+    "pinnedLabel": "Pinned",
+    "pinned": [
+     {
+      "label": "Release notes for v2.4",
+      "icon": "code",
+      "branch": false,
+      "count": null,
+      "chevron": false,
+      "indent": false,
+      "selected": false,
+      "unread": true,
+      "running": false
+     },
+     {
+      "label": "Polish checkout flow",
+      "icon": "code",
+      "branch": false,
+      "count": null,
+      "chevron": false,
+      "indent": false,
+      "selected": true,
+      "unread": false,
+      "running": false
+     }
+    ],
+    "groups": [
+     {
+      "name": "acme-web",
+      "rows": [
+       {
+        "label": "Onboarding tour for new teams",
+        "icon": "none",
+        "branch": true,
+        "count": 8,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Uncommitted settings changes",
+        "icon": "none",
+        "branch": true,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Merge billing fixes into main",
+        "icon": "none",
+        "branch": true,
+        "count": 3,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Draft pricing page copy",
+        "icon": "none",
+        "branch": true,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Speed up image uploads",
+        "icon": "none",
+        "branch": true,
+        "count": 2,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Search filters for the dashboard",
+        "icon": "none",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Weekly metrics email",
+        "icon": "none",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Refactor auth middleware",
+        "icon": "none",
+        "branch": true,
+        "count": 4,
+        "chevron": true,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Session tokens: rotate on login",
+        "icon": "none",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": true,
+        "selected": false,
+        "unread": false,
+        "running": false
+       },
+       {
+        "label": "Dark mode for settings",
+        "icon": "none",
+        "branch": false,
+        "count": null,
+        "chevron": false,
+        "indent": false,
+        "selected": false,
+        "unread": false,
+        "running": false
+       }
+      ]
+     }
+    ],
+    "account": {
+     "initial": "J",
+     "name": "Jordan",
+     "plan": "Max",
+     "busy": true
+    },
+    "transcript": [
+     {
+      "type": "text",
+      "text": "The first checkout test timed out on the payment step, and the stale fixture was already cleared.\nRunning the suite once more."
+     },
+     {
+      "type": "edited",
+      "files": 6,
+      "added": 184,
+      "removed": 12
+     },
+     {
+      "type": "new",
+      "label": "New"
+     },
+     {
+      "type": "text",
+      "text": "The suite passed. The summary card still reads the old tax field, so I switch it to `totals.tax` and rebuild the preview."
+     },
+     {
+      "type": "tasks",
+      "intro": "Working through the checkout review: layout, validation, copy, tests.",
+      "items": [
+       {
+        "label": "Align summary card with the cart grid",
+        "status": "completed"
+       },
+       {
+        "label": "Inline validation for card number and expiry",
+        "status": "completed"
+       },
+       {
+        "label": "Keep the pay button visible on small screens",
+        "status": "completed"
+       },
+       {
+        "label": "Show shipping estimate before address entry",
+        "status": "completed"
+       },
+       {
+        "label": "Replace the coupon modal with an inline field",
+        "status": "completed"
+       },
+       {
+        "label": "Error states for declined payments",
+        "status": "completed"
+       },
+       {
+        "label": "Persist the cart across sign-in",
+        "status": "completed"
+       },
+       {
+        "label": "Tax line reads from totals.tax",
+        "status": "completed"
+       },
+       {
+        "label": "Snapshot tests for every step",
+        "status": "completed"
+       },
+       {
+        "label": "Rebuild preview, run lint and e2e",
+        "status": "pending"
+       }
+      ]
+     },
+     {
+      "type": "activity",
+      "label": "Reading checkout-grid.png",
+      "elapsed": 754,
+      "showThumbnail": true,
+      "thumbnail": null
+     }
+    ],
+    "composer": {
+     "text": "ping me when it's done",
+     "placeholder": "Reply to Claude…",
+     "caret": false
+    },
+    "footer": {
+     "folder": "acme-web",
+     "location": "Local",
+     "branch": "feat/checkout-polish",
+     "model": "Opus 5.5",
+     "effort": "Medium",
+     "usage": 0.62
+    },
+    "script": []
+   },
+   "preview": {
+    "image": "docs/library/previews/claude-code-app.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-claude-code-app-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
      "weight": "support"
     }
    ]
