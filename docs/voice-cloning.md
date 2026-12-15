@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-15
 
-Voiceover in a consented person's voice on this Mac, and paid narrators beside ElevenLabs. Ordinary local and paid speech: [speech](speech.md).
+Voiceover in a consented person's voice on this Mac, and paid narrators beside ElevenLabs. Ordinary local and paid speech: [speech](speech.md). In a walkthrough these are `voice.engine` values ([walkthroughs](walkthroughs.md)).
 
 ## Registering a voice
 

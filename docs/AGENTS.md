@@ -58,7 +58,7 @@ Bespoke film:
 Product interfaces:
 
 - [real interfaces](real-ui.md): routes and checks for showing a real product
-- [app capture](capture-app.md): `capture:app`, a real web app frame by frame
+- [app capture](capture-app.md): `capture:app`; [walkthroughs](walkthroughs.md)
 - [HTML capture](html-capture.md): seekable HTML and Hyperframes
 - [UI sources](ui-sources.md): pulling real components into the library
 
@@ -163,7 +163,7 @@ Integrations:
 - [Project icons and logos](icon-resources.md): six free sources, profiles, local SVG/PNG/WebP exports and delivery evidence (2026-11-15).
 
 - Runtime: [Node](node-runtime.md), [macOS](local-macos.md), [workflow E2E](agent-workflow-e2e.md).
-- [Audio integrations](audio-integrations.md): Openverse, ElevenLabs and Earshot contracts. [ElevenLabs speech](elevenlabs-speech.md): v4, clones, generated dialogue and phrase edits.
+- [Audio integrations](audio-integrations.md): Openverse, ElevenLabs and Earshot contracts. [ElevenLabs speech](elevenlabs-speech.md): v4, clones, dialogue, phrase edits.
 - [Earshot in the production flow](earshot-flow.md): hero sounds from measured candidates, measured cue leads, saved audits as evidence, reference sound maps, a chosen room-tone span.
 
 - [Campaign production](campaign-production.md): agent batches, budgets, queues and reviews.

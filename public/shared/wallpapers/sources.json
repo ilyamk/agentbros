@@ -1,0 +1,2035 @@
+{
+  "schemaVersion": 1,
+  "family": "wallpapers",
+  "note": "Desktop wallpapers for walkthrough desktops (style.desktop.wallpaper) and backgrounds: recent macOS defaults, Raycast's set, and the colour wallpapers installed with macOS. Sources are converted with sips (macOS) to 3840-pixel JPEGs. Third-party images: local use in the owner's films only, never tracked (docs/assets.md).",
+  "assets": [
+    {
+      "name": "macos-27-golden-gate-bridge",
+      "target": "public/shared/wallpapers/macos/27-golden-gate-bridge.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-27-Golden-Gate-Bridge.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/27-golden-gate-bridge.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-27-Golden-Gate-Bridge.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/27-Golden-Gate-Bridge.jpg",
+            "sha256": "89dbb5b4d9d5815ca4887883ef0969fc8102f920446ada5083224b024bd25b64"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-27-golden-gate",
+      "target": "public/shared/wallpapers/macos/27-golden-gate.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-27-Golden-Gate.png",
+          "--out",
+          "public/shared/wallpapers/macos/27-golden-gate.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-27-Golden-Gate.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/27-Golden-Gate.png",
+            "sha256": "261231a9f6f1129929078c84e65deae5b001136a1475ddb7875767c0fc4aa1ca"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-27-golden-gate-dark",
+      "target": "public/shared/wallpapers/macos/27-golden-gate-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-27-Golden-Gate-Dark.png",
+          "--out",
+          "public/shared/wallpapers/macos/27-golden-gate-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-27-Golden-Gate-Dark.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/27-Golden-Gate-Dark.png",
+            "sha256": "3fc91994b8204034f342882fff92945793233a33e62e242ee9dca9acb3128670"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-light",
+      "target": "public/shared/wallpapers/macos/26-tahoe-light.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Light-6K.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Light-6K.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Light-6K.png",
+            "sha256": "29aa57a43f972ab28a0820031cde598d1a32ed5e70fe8418b0e35e37cb3827b4"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-dark",
+      "target": "public/shared/wallpapers/macos/26-tahoe-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Dark-6K.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Dark-6K.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Dark-6K.png",
+            "sha256": "86a2b684a31b02dc12f054af48d061e9c2ec0b8f12f869926ace64c83f5018db"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-beach-dawn",
+      "target": "public/shared/wallpapers/macos/26-tahoe-beach-dawn.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Beach-Dawn.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-beach-dawn.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Beach-Dawn.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Beach-Dawn.png",
+            "sha256": "a64c7d9deb7227769f40d3eee7533d74cb2cf60a1581f8070356132eabb9f3ed"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-beach-day",
+      "target": "public/shared/wallpapers/macos/26-tahoe-beach-day.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Beach-Day.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-beach-day.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Beach-Day.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Beach-Day.png",
+            "sha256": "4c3a86fc9b12626e2e750920acc2e45ea57ed24f6338cbc390837a35d6e0495a"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-beach-dusk",
+      "target": "public/shared/wallpapers/macos/26-tahoe-beach-dusk.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Beach-Dusk.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-beach-dusk.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Beach-Dusk.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Beach-Dusk.png",
+            "sha256": "0d17134906cd8c58a193dc1a31bc009009e90dbda3720f8c0987045ac9e59fa1"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-26-tahoe-beach-night",
+      "target": "public/shared/wallpapers/macos/26-tahoe-beach-night.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-26-Tahoe-Beach-Night.png",
+          "--out",
+          "public/shared/wallpapers/macos/26-tahoe-beach-night.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-26-Tahoe-Beach-Night.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/26-Tahoe-Beach-Night.png",
+            "sha256": "8e70d085038f3d3abfd8ed0c36abb99aa9fc16d7112f7a5453ac8cdd03db31bb"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-15-sequoia-light",
+      "target": "public/shared/wallpapers/macos/15-sequoia-light.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-15-Sequoia-Light-6K.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/15-sequoia-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-15-Sequoia-Light-6K.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/15-Sequoia-Light-6K.jpg",
+            "sha256": "9195b7b202234b51ba81169b92441bf43aa8c572801a35ddd288b1aa0de2a5f9"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-15-sequoia-dark",
+      "target": "public/shared/wallpapers/macos/15-sequoia-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-15-Sequoia-Dark-6K.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/15-sequoia-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-15-Sequoia-Dark-6K.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/15-Sequoia-Dark-6K.jpg",
+            "sha256": "c99d65b7827d462d0c53e18e5d36cb7c187fa1726f90bee5831ae90dd9318ad6"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-15-sequoia-sunrise",
+      "target": "public/shared/wallpapers/macos/15-sequoia-sunrise.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-15-Sequoia-Sunrise.png",
+          "--out",
+          "public/shared/wallpapers/macos/15-sequoia-sunrise.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-15-Sequoia-Sunrise.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/15-Sequoia-Sunrise.png",
+            "sha256": "139f808223576736ad09091be03615069aed6d1b71f000f8a241f8de755465f3"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-14-sonoma-light",
+      "target": "public/shared/wallpapers/macos/14-sonoma-light.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-14-Sonoma-Light.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/14-sonoma-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-14-Sonoma-Light.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/14-Sonoma-Light.jpg",
+            "sha256": "33cee4866db3362d3154e509399ab28fb007f8c927c19816f6a55f4741f1c731"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-14-sonoma-dark",
+      "target": "public/shared/wallpapers/macos/14-sonoma-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-14-Sonoma-Dark.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/14-sonoma-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-14-Sonoma-Dark.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/14-Sonoma-Dark.jpg",
+            "sha256": "d766a89c799c36b9e10ff24f0e282baefeacc1adcf46d6f24a3c489610eea73b"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-14-sonoma-horizon",
+      "target": "public/shared/wallpapers/macos/14-sonoma-horizon.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-14-Sonoma-Horizon.png",
+          "--out",
+          "public/shared/wallpapers/macos/14-sonoma-horizon.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-14-Sonoma-Horizon.png",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/14-Sonoma-Horizon.png",
+            "sha256": "7599af53287338b4736f3509048c185430f4a10f53c0f0b152b399a3fd9af239"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-13-ventura-light",
+      "target": "public/shared/wallpapers/macos/13-ventura-light.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-13-Ventura-Light.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/13-ventura-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-13-Ventura-Light.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/13-Ventura-Light.jpg",
+            "sha256": "9db4f8f7bc43d036e020d23e59806849eaada831144b92d77c5a2a55b5983101"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-13-ventura-dark",
+      "target": "public/shared/wallpapers/macos/13-ventura-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-13-Ventura-Dark.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/13-ventura-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-13-Ventura-Dark.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/13-Ventura-Dark.jpg",
+            "sha256": "2bd31217f596ba4ddca676396eda49610acdd6f424867043dc491db8a270f3ae"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-12-monterey-light",
+      "target": "public/shared/wallpapers/macos/12-monterey-light.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-12-Monterey-Light.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/12-monterey-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-12-Monterey-Light.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/12-Monterey-Light.jpg",
+            "sha256": "99234643ebe6943d727c5a8bf2e36ca8f9fe47cf4fa15700e7e35e8d35b8d710"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-12-monterey-dark",
+      "target": "public/shared/wallpapers/macos/12-monterey-dark.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-12-Monterey-Dark.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/12-monterey-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-12-Monterey-Dark.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/12-Monterey-Dark.jpg",
+            "sha256": "793eeca80015ebd80ae6863b8b691b5ae1d4b90cc32fd64b69b21a751f4a32b1"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-11-big-sur-color-day",
+      "target": "public/shared/wallpapers/macos/11-big-sur-color-day.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-11-Big-Sur-Color-Day-6k.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/11-big-sur-color-day.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-11-Big-Sur-Color-Day-6k.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/11-Big-Sur-Color-Day-6k.jpg",
+            "sha256": "0280d927dbc32654e7912599a8770d2a0b90fe91db73a7a4c5e2f58dc29edc4d"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-11-big-sur-color-night",
+      "target": "public/shared/wallpapers/macos/11-big-sur-color-night.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-11-Big-Sur-Color-Night-6k.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/11-big-sur-color-night.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-11-Big-Sur-Color-Night-6k.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/11-Big-Sur-Color-Night-6k.jpg",
+            "sha256": "dcb77341ab0ff62f8c78bb80d38d9a27cc1f32e8fb53189c761b5bc29f79d542"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-11-big-sur-day",
+      "target": "public/shared/wallpapers/macos/11-big-sur-day.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-11-Big-Sur-Day-6k.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/11-big-sur-day.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-11-Big-Sur-Day-6k.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/11-Big-Sur-Day-6k.jpg",
+            "sha256": "d228004f1a1dd90fa49ef04c7799ad80d98e6b19cc1c7cf28c7d484b86a8759d"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-11-big-sur-night",
+      "target": "public/shared/wallpapers/macos/11-big-sur-night.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), licensed only with macOS; copy hosted by 512 Pixels (https://512pixels.net/projects/default-mac-wallpapers-in-5k/). For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/macos-11-Big-Sur-Night-6k.jpg",
+          "--out",
+          "public/shared/wallpapers/macos/11-big-sur-night.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "macos-11-Big-Sur-Night-6k.jpg",
+            "url": "https://media.512pixels.net/downloads/macos-wallpapers-6k/11-Big-Sur-Night-6k.jpg",
+            "sha256": "7cc1938d70eebdbf3b2fce374a8ff7fdf607f5dc8bce681e58c682ec8f83f540"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-ascii-halftone",
+      "target": "public/shared/wallpapers/raycast/ascii-halftone.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-ascii_halftone.png",
+          "--out",
+          "public/shared/wallpapers/raycast/ascii-halftone.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-ascii_halftone.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/ascii_halftone.png",
+            "sha256": "497285490156d8b2801544cd51866cd671a032c018c4c63bcc599a012b470b38"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-glaze-1",
+      "target": "public/shared/wallpapers/raycast/glaze-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-glaze_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/glaze-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-glaze_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/glaze_1.heic",
+            "sha256": "cc689d6e2dff10b121c93923f7bb71ab69539216d119b718a709fe01a836e2b3"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-glaze-2",
+      "target": "public/shared/wallpapers/raycast/glaze-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-glaze_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/glaze-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-glaze_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/glaze_2.heic",
+            "sha256": "21d6330a9b5608239d793d0c53b4017f1643357ad42b2b5ee1044885ae4580f0"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-red-distortion-1",
+      "target": "public/shared/wallpapers/raycast/red-distortion-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-red_distortion_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/red-distortion-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-red_distortion_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/red_distortion_1.heic",
+            "sha256": "f87ceded80dd998db1abea0d49500db5ce4451bd584a3f76d89091589b17e421"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-red-distortion-2",
+      "target": "public/shared/wallpapers/raycast/red-distortion-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-red_distortion_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/red-distortion-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-red_distortion_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/red_distortion_2.heic",
+            "sha256": "8dab722814c79f4d125c4adddbc4c10af72c0c4b3c8f7a050cece5b4f5da0c66"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-red-distortion-3",
+      "target": "public/shared/wallpapers/raycast/red-distortion-3.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-red_distortion_3.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/red-distortion-3.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-red_distortion_3.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/red_distortion_3.heic",
+            "sha256": "088ca54cb4ab212cf5322f23e593902698bb2fba86866f5bc53e303357732b9d"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-red-distortion-4",
+      "target": "public/shared/wallpapers/raycast/red-distortion-4.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-red_distortion_4.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/red-distortion-4.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-red_distortion_4.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/red_distortion_4.heic",
+            "sha256": "d9e5092dbabf9a5b37c06d5db7419dcf80d5869b516fc6b61e3cca7eb9a87814"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blue-distortion-1",
+      "target": "public/shared/wallpapers/raycast/blue-distortion-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blue_distortion_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/blue-distortion-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blue_distortion_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/blue_distortion_1.heic",
+            "sha256": "07deb41fd475d7a7d057b17d3129b12260bee21dbbc9dfb8a534ca029a9e471e"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blue-distortion-2",
+      "target": "public/shared/wallpapers/raycast/blue-distortion-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blue_distortion_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/blue-distortion-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blue_distortion_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/blue_distortion_2.heic",
+            "sha256": "e54b654688e567b1408348c9592d45c413d55f7ce2b22adfb9d8a9daed6d6035"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-mono-dark-distortion-1",
+      "target": "public/shared/wallpapers/raycast/mono-dark-distortion-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-mono_dark_distortion_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/mono-dark-distortion-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-mono_dark_distortion_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/mono_dark_distortion_1.heic",
+            "sha256": "05c9aad608c4a8b69a432db98726500a2e6f400661909de4b3ab9b19bd7ec9e8"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-mono-dark-distortion-2",
+      "target": "public/shared/wallpapers/raycast/mono-dark-distortion-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-mono_dark_distortion_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/mono-dark-distortion-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-mono_dark_distortion_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/mono_dark_distortion_2.heic",
+            "sha256": "f26d00ae04e88ac9e9c47be361c9bbb71a7b991f1006506e1a5cc375e0e83f64"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-mono-light-distortion-1",
+      "target": "public/shared/wallpapers/raycast/mono-light-distortion-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-mono_light_distortion_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/mono-light-distortion-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-mono_light_distortion_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/mono_light_distortion_1.heic",
+            "sha256": "8cbbd7faa5bdb7d829dabc66b781b139a9c82a04ace0700dcf612b9452b0b2f2"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-mono-light-distortion-2",
+      "target": "public/shared/wallpapers/raycast/mono-light-distortion-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-mono_light_distortion_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/mono-light-distortion-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-mono_light_distortion_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/mono_light_distortion_2.heic",
+            "sha256": "e0cf914eaa5b48cdf1e63e176fd4faaf5ba4801f3ac0c7525ccb3d6ff80acaae"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-chromatic-dark-1",
+      "target": "public/shared/wallpapers/raycast/chromatic-dark-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-chromatic_dark_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/chromatic-dark-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-chromatic_dark_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/chromatic_dark_1.heic",
+            "sha256": "929296e560ebfa4fd82b27a9731f348157a16137de8c115e7d31ab25b1fe5ac5"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-chromatic-dark-2",
+      "target": "public/shared/wallpapers/raycast/chromatic-dark-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-chromatic_dark_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/chromatic-dark-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-chromatic_dark_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/chromatic_dark_2.heic",
+            "sha256": "cf20d03d94c11117a6c6d49e964bffe9c936b9d7f067f4300dd77ca32a25e94f"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-chromatic-light-1",
+      "target": "public/shared/wallpapers/raycast/chromatic-light-1.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-chromatic_light_1.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/chromatic-light-1.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-chromatic_light_1.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/chromatic_light_1.heic",
+            "sha256": "4b17768852e4e6bafa5ebc8e05a07cf3a92391d26b3ddac3aceec93850cf8410"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-chromatic-light-2",
+      "target": "public/shared/wallpapers/raycast/chromatic-light-2.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-chromatic_light_2.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/chromatic-light-2.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-chromatic_light_2.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/chromatic_light_2.heic",
+            "sha256": "d7db4f91af6bca711574975de76f58750be016bd9bf02193e25a643e8994d873"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-cube",
+      "target": "public/shared/wallpapers/raycast/cube.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-cube_prod.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/cube.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-cube_prod.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/cube_prod.heic",
+            "sha256": "01498822ee1968291e6bd690eb11e1ff12939613212ef9a9e54a46ef1969432e"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-cube-mono",
+      "target": "public/shared/wallpapers/raycast/cube-mono.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-cube_mono.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/cube-mono.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-cube_mono.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/cube_mono.heic",
+            "sha256": "c9e4cd193ca5f83d686b3ebdeadadd7631db3d8ac90418c22207ab5ffce2076c"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-loupe",
+      "target": "public/shared/wallpapers/raycast/loupe.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-loupe.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/loupe.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-loupe.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/loupe.heic",
+            "sha256": "c0adb72153f2dbec0a50f2b02124097f57b1cdc50359fd43a4b495d3d5e27b14"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-loupe-mono-dark",
+      "target": "public/shared/wallpapers/raycast/loupe-mono-dark.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-loupe-mono-dark.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/loupe-mono-dark.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-loupe-mono-dark.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/loupe-mono-dark.heic",
+            "sha256": "330bd153b538b4ee85d5dbb106b1cb39dec5e469f3bffcf2899926e4416a918e"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-loupe-mono-light",
+      "target": "public/shared/wallpapers/raycast/loupe-mono-light.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-loupe-mono-light.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/loupe-mono-light.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-loupe-mono-light.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/loupe-mono-light.heic",
+            "sha256": "80670be1aea04103fb89418107dcdfba6c3ee85bac4606a0976d717907b1262f"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blob",
+      "target": "public/shared/wallpapers/raycast/blob.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blob.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/blob.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blob.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/blob.heic",
+            "sha256": "76f0a381fad010c56547493a735a1fa3e98f41593abc64e7f1564947bfeab8f8"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blob-red",
+      "target": "public/shared/wallpapers/raycast/blob-red.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blob-red.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/blob-red.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blob-red.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/blob-red.heic",
+            "sha256": "277cdbd2d3dcab065022cc7be2c778e83e58b95649dc20a2cf4e319db067068e"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-raycast-logo",
+      "target": "public/shared/wallpapers/raycast/raycast-logo.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-raycast-logo.heic",
+          "--out",
+          "public/shared/wallpapers/raycast/raycast-logo.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-raycast-logo.heic",
+            "url": "https://misc-assets.raycast.com/wallpapers/raycast-logo.heic",
+            "sha256": "4ac1b26004c76066805701cee00e6e6e5a8bd8167af76d2ffe67b8f9ac711263"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-autumnal-peach",
+      "target": "public/shared/wallpapers/raycast/autumnal-peach.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-autumnal-peach.png",
+          "--out",
+          "public/shared/wallpapers/raycast/autumnal-peach.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-autumnal-peach.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/autumnal-peach.png",
+            "sha256": "7aecad4ec39d5cb928cf7b538203e0c59db09ca0fe38383c628d84d897f2a470"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blossom",
+      "target": "public/shared/wallpapers/raycast/blossom.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blossom-2.png",
+          "--out",
+          "public/shared/wallpapers/raycast/blossom.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blossom-2.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/blossom-2.png",
+            "sha256": "1eedc785aa31fa9727ab181144c98dac75aae3b2d4b80eacb9d7c1239d1599a6"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-blushing-fire",
+      "target": "public/shared/wallpapers/raycast/blushing-fire.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-blushing-fire.png",
+          "--out",
+          "public/shared/wallpapers/raycast/blushing-fire.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-blushing-fire.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/blushing-fire.png",
+            "sha256": "68426a26b0635bdedc7cb6cfa2ced647868bb703c8152cd2f10071728815ae9a"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-bright-rain",
+      "target": "public/shared/wallpapers/raycast/bright-rain.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-bright-rain.png",
+          "--out",
+          "public/shared/wallpapers/raycast/bright-rain.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-bright-rain.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/bright-rain.png",
+            "sha256": "c104f82365f7812e9016c11becc751b27e285fb14d91f96e9173c63056c9675d"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-floss",
+      "target": "public/shared/wallpapers/raycast/floss.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-floss.png",
+          "--out",
+          "public/shared/wallpapers/raycast/floss.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-floss.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/floss.png",
+            "sha256": "def9e4efdf2164f8dc90208ae8a35ba0f1620e87edff71c992c3b31c5d9888fa"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-glass-rainbow",
+      "target": "public/shared/wallpapers/raycast/glass-rainbow.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-glass-rainbow.png",
+          "--out",
+          "public/shared/wallpapers/raycast/glass-rainbow.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-glass-rainbow.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/glass-rainbow.png",
+            "sha256": "6a6e190181b7cb8a30e6ee421ec33519d6fc34c7c49d11bb3cc2173491cb8e9e"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-good-vibes",
+      "target": "public/shared/wallpapers/raycast/good-vibes.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-good-vibes.png",
+          "--out",
+          "public/shared/wallpapers/raycast/good-vibes.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-good-vibes.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/good-vibes.png",
+            "sha256": "14e5e82b8895ff6e4331501197dfc91b1578161847d00e632f2729bf722da5d5"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-moonrise",
+      "target": "public/shared/wallpapers/raycast/moonrise.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-moonrise.png",
+          "--out",
+          "public/shared/wallpapers/raycast/moonrise.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-moonrise.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/moonrise.png",
+            "sha256": "3132c2c8183263b2578f2134a089ca68231e3fcff33ae16172c0afd51dd363f7"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-ray-of-lights",
+      "target": "public/shared/wallpapers/raycast/ray-of-lights.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-ray-of-lights.png",
+          "--out",
+          "public/shared/wallpapers/raycast/ray-of-lights.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-ray-of-lights.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/ray-of-lights.png",
+            "sha256": "79d652f52d20cd7906c0757b6ccbb3d04693bdb1bfd681cf7e4e189853143cce"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "raycast-rose-thorn",
+      "target": "public/shared/wallpapers/raycast/rose-thorn.jpg",
+      "licence": "Raycast wallpaper (https://www.raycast.com/wallpapers), offered as a free download with no licence stated. For the owner's own films; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "{inputs}/raycast-rose-thorn.png",
+          "--out",
+          "public/shared/wallpapers/raycast/rose-thorn.jpg"
+        ],
+        "inputs": [
+          {
+            "file": "raycast-rose-thorn.png",
+            "url": "https://misc-assets.raycast.com/wallpapers/rose-thorn.png",
+            "sha256": "7e7065bcb6456455c62addbdede68e6b37e7274ed045a1b5b56be04ff2ce1879"
+          }
+        ],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-mac-blue",
+      "target": "public/shared/wallpapers/macos-system/mac-blue.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/Mac Blue.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/mac-blue.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-mac-pink",
+      "target": "public/shared/wallpapers/macos-system/mac-pink.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/Mac Pink.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/mac-pink.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-mac-purple",
+      "target": "public/shared/wallpapers/macos-system/mac-purple.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/Mac Purple.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/mac-purple.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-mac-yellow",
+      "target": "public/shared/wallpapers/macos-system/mac-yellow.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/Mac Yellow.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/mac-yellow.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-blue",
+      "target": "public/shared/wallpapers/macos-system/imac-blue.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Blue.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-blue.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-green",
+      "target": "public/shared/wallpapers/macos-system/imac-green.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Green.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-green.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-orange",
+      "target": "public/shared/wallpapers/macos-system/imac-orange.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Orange.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-orange.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-pink",
+      "target": "public/shared/wallpapers/macos-system/imac-pink.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Pink.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-pink.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-purple",
+      "target": "public/shared/wallpapers/macos-system/imac-purple.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Purple.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-purple.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-silver",
+      "target": "public/shared/wallpapers/macos-system/imac-silver.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Silver.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-silver.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-imac-yellow",
+      "target": "public/shared/wallpapers/macos-system/imac-yellow.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/iMac Yellow.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/imac-yellow.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    },
+    {
+      "name": "macos-system-radial-sky-blue",
+      "target": "public/shared/wallpapers/macos-system/radial-sky-blue.jpg",
+      "licence": "Apple's macOS wallpaper (Copyright Apple Inc.), converted from this Mac's own /System/Library/Desktop Pictures. For the owner's own films that show a Mac; never tracked or redistributed",
+      "source": {
+        "kind": "recipe",
+        "command": [
+          "sips",
+          "-s",
+          "format",
+          "jpeg",
+          "-s",
+          "formatOptions",
+          "88",
+          "-Z",
+          "3840",
+          "/System/Library/Desktop Pictures/Radial Sky Blue.heic",
+          "--out",
+          "public/shared/wallpapers/macos-system/radial-sky-blue.jpg"
+        ],
+        "inputs": [],
+        "deterministic": false
+      }
+    }
+  ]
+}

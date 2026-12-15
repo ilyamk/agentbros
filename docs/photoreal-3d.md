@@ -48,6 +48,8 @@ The script argument is a JSON object or a path to one. Unknown keys fail. Common
 | `hdri`, `hdriStrength`, `hdriRotation` | `studio`, 0.8, 0 | Reflections and fill |
 | `screen` | none | PNG/JPG, or a folder of numbered frames played one per scene frame |
 | `screenBrightness` | 1 | Display emission |
+| `screenGlare` | 0.22 | The display glass's reflection; about 0.06 reads as anti-glare and keeps a UI's dark text readable |
+| `view` | `AgX` | Colour view; `Khronos PBR Neutral` keeps a UI's colours and greys true, `Standard` is plain sRGB |
 | `frames`, `fps` | 60, 30 | Scene length |
 | `lens`, `fstop` | 85, 2.8 | Real depth of field; `fstop: 0` turns it off |
 

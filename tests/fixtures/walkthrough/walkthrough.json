@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "product": { "name": "Ledgerly" },
+  "source": {
+    "adapter": "gallery",
+    "urlTemplate": "http://localhost:5173/gallery.html?scenario={scenario}&lang={locale}&theme={theme}",
+    "viewport": [1280, 800],
+    "scale": 2
+  },
+  "locales": ["en", "de"],
+  "chapters": [
+    {
+      "id": "first-invoice",
+      "scenario": "invoices-empty",
+      "beats": [
+        {
+          "id": "open-invoices",
+          "say": { "en": "Everything starts in Invoices.", "de": "Alles beginnt bei Rechnungen." },
+          "actions": [
+            { "do": "click", "target": { "role": "link", "name": { "en": "Invoices", "de": "Rechnungen" } }, "on": { "en": "Invoices", "de": "Rechnungen" } }
+          ],
+          "camera": "wide"
+        },
+        {
+          "id": "new-invoice",
+          "say": { "en": "Press New invoice, and type the client's name.", "de": "Drücken Sie Neue Rechnung und tippen Sie den Kunden." },
+          "actions": [
+            { "do": "click", "target": { "tour": "new-invoice" }, "point": [0.3, 0.5], "on": { "en": "New", "de": "Neue" } },
+            { "do": "type", "target": { "testId": "client" }, "text": "Northwind", "on": { "en": "type", "de": "tippen" } }
+          ],
+          "focus": { "target": { "tour": "invoice-form" }, "pad": 0.1 },
+          "camera": "zoom",
+          "hold": "read"
+        },
+        {
+          "id": "close",
+          "say": { "en": "Close it when you are done.", "de": "Schließen Sie es, wenn Sie fertig sind." },
+          "actions": [{ "do": "key", "key": "Escape", "offset": -0.2 }],
+          "camera": "wide"
+        }
+      ]
+    }
+  ]
+}

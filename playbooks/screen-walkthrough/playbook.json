@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "id": "screen-walkthrough",
+  "title": "Screen walkthrough",
+  "status": "draft",
+  "reviewedAt": "2026-12-15",
+  "summary": "A narrated, styled walkthrough of a real website or app made from one researched, approved script: the voice is cast and directed, the clicks land on its words, the camera directs itself, every setting lives in a reusable style.",
+  "triggers": {
+    "en": [
+      "screen walkthrough",
+      "scripted walkthrough",
+      "screen demo",
+      "screen studio",
+      "zoom on clicks",
+      "auto zoom",
+      "app walkthrough",
+      "site walkthrough",
+      "website walkthrough",
+      "demo of our site",
+      "demo of our app",
+      "interface demo",
+      "walkthrough video",
+      "walkthrough",
+      "walk-through",
+      "with zooms",
+      "zoom in on"
+    ],
+    "ru": [
+      "демонстрац экрана",
+      "демонстрацию экрана",
+      "демонстрация интерфейса",
+      "показ интерфейса",
+      "walkthrough",
+      "прохождение по интерфейсу",
+      "скринкаст с зумом",
+      "зум на клики",
+      "видео по сценарию интерфейса",
+      "демо сайта",
+      "демо приложения",
+      "обзор интерфейса"
+    ],
+    "zh": [
+      "屏幕演示",
+      "界面演示",
+      "录屏演示",
+      "产品走查",
+      "网站演示",
+      "应用演示"
+    ]
+  },
+  "notFor": [
+    {
+      "when": "the user recorded the screencast themselves and wants it cut and captioned",
+      "use": "product-tutorial"
+    },
+    {
+      "when": "the preview video for an App Store or Google Play product page",
+      "use": "app-store-preview"
+    },
+    {
+      "when": "announcing what changed in a release as a short reel rather than walking through it",
+      "use": "feature-update"
+    },
+    {
+      "when": "a promo built from motion design, 3D or generated shots around the product rather than a walk through its screens",
+      "use": "product-promo"
+    }
+  ],
+  "route": {
+    "kind": "film",
+    "filmType": "walkthrough",
+    "start": "pnpm walkthrough:verify --project <id>"
+  },
+  "alternatives": [],
+  "agents": [
+    "creative-critic"
+  ],
+  "skills": [
+    "script-and-education",
+    "directing-and-performance",
+    "captions-and-localization",
+    "sound-design-and-mix"
+  ],
+  "library": {
+    "categories": [
+      "backgrounds"
+    ],
+    "blocks": [
+      "mesh-gradient",
+      "grain-gradient",
+      "spotlight-studio",
+      "paper-fibre",
+      "light-rays",
+      "grid-floor"
+    ]
+  },
+  "commands": [
+    "walkthrough:style",
+    "walkthrough:verify",
+    "walkthrough:script",
+    "walkthrough:voice",
+    "walkthrough:time",
+    "walkthrough:capture",
+    "walkthrough:render",
+    "capture:app",
+    "generate:voiceover",
+    "review:sheet",
+    "captions:export",
+    "voices",
+    "budget"
+  ],
+  "read": [
+    "docs/real-ui.md"
+  ],
+  "stepRead": {
+    "script": [
+      "docs/walkthrough-writing.md",
+      "docs/walkthroughs.md"
+    ],
+    "narration": [
+      "docs/walkthrough-writing.md"
+    ],
+    "material": [
+      "docs/walkthroughs.md",
+      "docs/capture-app.md"
+    ],
+    "build": [
+      "docs/walkthroughs.md",
+      "docs/capture-app.md"
+    ]
+  },
+  "qa": [
+    "A brief (audience, goal, values, call to action) and walkthrough/research.md exist and were confirmed before the lines; every claim said as fact is seen in the product",
+    "The first line acts on the result or the aha moment and lands within 6 s; the last line carries the brief's call to action",
+    "No line over 2.5 s plays over a still screen: the cursor hovers what is named, a mark sweeps, or the camera holds a focus",
+    "Lines run at a comfortable rate (about 2.5 words a second in English, 2.2 in Russian), say labels exactly as the screen shows them, and each language is written, not translated",
+    "The voice was cast from samples by the user; brand and foreign words were checked in a sample and given IPA where misread",
+    "Real product screens only, with story data written for the script (window.__tourData or mocks); no real people's data, no lorem ipsum",
+    "The camera is close on what the voice names while it acts and back on the whole screen while it explains; it never pumps in and out within a second",
+    "The voice names each control as or just before the pointer reaches it; never after the click",
+    "Error, dialog and success states are the product's own, reached by the product's bridge or a mocked answer, never painted over the screen",
+    "Every chapter of one topic renders with the same saved style (walkthrough:style --style-action save) unless the user asked for a change",
+    "The paid voice is made only after the script is approved by its hash and within the user's authorised bound, then the chapter is re-timed and re-captured"
+  ],
+  "direction": {
+    "opening": "Act on the result or the aha moment within six seconds, on the real screen.",
+    "development": "Land the pointer as the voice names each control, and prove one value per beat.",
+    "landing": "Return to the whole screen with the result visible while the voice gives the call to action.",
+    "sound": "Keep the voice first with music under it, and no click sounds unless the user asks.",
+    "comparison": "Compare a close camera on the named control with the whole screen held still.",
+    "reject": "A line plays over a still screen, or the click lands before its control is named.",
+    "repair": "Move the anchor to the spoken word, re-time and re-capture that chapter.",
+    "viewerTest": "Can a new viewer say what the product does and repeat the shown path?"
+  },
+  "benchmarks": [],
+  "intake": [
+    {
+      "ask": "Who is it for, what should they understand or do after watching, and where will it play (site, help centre, YouTube, LinkedIn, social)?",
+      "why": "The brief (audience, goal, call to action, placement) is what every line and the length are judged against."
+    },
+    {
+      "ask": "Which product build can I open (a local or staging URL, or a demo harness), what else describes it (a pitch, landing page, docs, the repository), and may I add data-tour ids or a window.__tour bridge there?",
+      "why": "The script is written from a study of the real product; captures must be the real product, and stable targets and a state bridge make it re-runnable."
+    },
+    {
+      "ask": "Which tasks or values, one per chapter, from which screen to which result, and in which languages?",
+      "why": "One script holds every chapter and locale; each language is written for its own voice and re-times the clicks."
+    },
+    {
+      "ask": "Which look: a preset (studio, daylight, midnight, spotlight, paper, aurora, minimal) or an existing topic style, and which frame (none, browser, window, laptop, tablet, phone, a Mac desktop)?",
+      "why": "The style is saved once per topic so every later video matches.",
+      "default": "studio, no frame, for a new topic"
+    },
+    {
+      "ask": "Which voice per language (your own clone or a library voice to cast from samples), a music bed or none, and what budget for the paid voice?",
+      "why": "The final voice is paid, cast by ear and made only after the script is approved; music is a separate approval.",
+      "default": "Local draft voice until the script is approved; no music"
+    }
+  ],
+  "profiles": [
+    {
+      "platform": "youtube",
+      "formats": [
+        "landscape"
+      ],
+      "durationSec": {
+        "min": 30,
+        "max": 600
+      },
+      "captions": "clean-sentence",
+      "note": "Chapters of one task each; landscape at 1080p; SRT from captions:export."
+    },
+    {
+      "platform": "website",
+      "formats": [
+        "landscape",
+        "square"
+      ],
+      "durationSec": {
+        "min": 15,
+        "max": 300
+      },
+      "captions": "clean-sentence",
+      "note": "Help centre and landing embeds; captions burned in because autoplay is muted."
+    },
+    {
+      "platform": "linkedin",
+      "formats": [
+        "square",
+        "landscape"
+      ],
+      "durationSec": {
+        "min": 20,
+        "max": 120
+      },
+      "captions": "clean-sentence",
+      "note": "One feature, the spring or snappy camera, captions always on."
+    }
+  ],
+  "starter": {
+    "blocks": [
+      "mesh-gradient"
+    ],
+    "note": "Start from walkthrough:style --style-action list: a preset, tuned with overrides in walkthrough.json, then saved as the topic style. Backgrounds are motion-library blocks."
+  },
+  "variants": [
+    {
+      "id": "walkthrough-onboarding",
+      "title": "Onboarding walkthrough",
+      "triggers": {
+        "en": [
+          "onboarding walkthrough",
+          "first steps video"
+        ],
+        "ru": [
+          "онбординг walkthrough",
+          "первые шаги в приложении"
+        ]
+      },
+      "changes": "daylight preset with the browser frame, smooth camera, captions as light pills; one to three chapters of 20-45 s; no music under the voice."
+    },
+    {
+      "id": "walkthrough-promo",
+      "title": "Promo walkthrough",
+      "triggers": {
+        "en": [
+          "promo walkthrough",
+          "product promo walkthrough",
+          "walkthrough promo"
+        ],
+        "ru": [
+          "промо скринкаст",
+          "промо-ролик по интерфейсу",
+          "промо walkthrough"
+        ]
+      },
+      "changes": "hook on the result or the aha in the first line, the pain in one line, the mechanism shown in the product, one proof a competitor could not film, the call to action on the last line held on the final frame; 30-60 s; eleven_v4 chapter take with tone on the hook and the payoff; a music bed at 0.25-0.35 and no click sounds; desktop.show on for a Mac app."
+    },
+    {
+      "id": "walkthrough-release",
+      "title": "Feature release walkthrough",
+      "triggers": {
+        "en": [
+          "new feature walkthrough",
+          "release walkthrough"
+        ],
+        "ru": [
+          "walkthrough новой функции",
+          "показ новой функции"
+        ]
+      },
+      "changes": "spotlight or aurora preset, cinematic or spring camera, the loupe on the new control, key caps on; 30-60 s; a quiet bed of music at 0.1."
+    },
+    {
+      "id": "walkthrough-lesson",
+      "title": "Lesson or course chapter",
+      "triggers": {
+        "en": [
+          "lesson walkthrough",
+          "course chapter"
+        ],
+        "ru": [
+          "урок по интерфейсу",
+          "глава курса"
+        ]
+      },
+      "changes": "paper preset, calm camera with wideAfterSec 3, highlights on the controls being taught, holds of read after every new screen; chapters of 1-4 min."
+    },
+    {
+      "id": "walkthrough-mobile",
+      "title": "Mobile app walkthrough",
+      "triggers": {
+        "en": [
+          "mobile app walkthrough",
+          "iphone app demo"
+        ],
+        "ru": [
+          "walkthrough мобильного приложения",
+          "демо мобильного приложения"
+        ]
+      },
+      "changes": "source.mobile with a phone viewport ([390, 844], scale 3), the phone frame, touch cursor, vertical format first."
+    },
+    {
+      "id": "walkthrough-social",
+      "title": "Short social cut-down",
+      "triggers": {
+        "en": [
+          "walkthrough reel",
+          "short demo clip"
+        ],
+        "ru": [
+          "короткое демо",
+          "демо для соцсетей"
+        ]
+      },
+      "changes": "aurora preset, snappy camera, vertical and square formats, captions bar, 15-30 s from one chapter."
+    }
+  ]
+}

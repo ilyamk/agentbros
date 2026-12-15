@@ -94,10 +94,12 @@ export type LayerRole = "transient" | "body" | "tail" | "lead";
 const LAYER_ROLE: Record<SynthSfxKind, LayerRole> = {
   tick: "transient",
   click: "transient",
+  tap: "transient",
   pop: "transient",
   glass: "transient",
   hit: "transient",
   whoosh: "body",
+  air: "body",
   chime: "body",
   "sub-drop": "tail",
   riser: "lead",
@@ -134,6 +136,8 @@ const SUPPORT_GAIN: Record<SynthSfxKind, number> = {
   glass: 0.12,
   pop: 0.12,
   click: 0.1,
+  tap: 0.1,
+  air: 0.08,
   tick: 0.08,
 };
 const HERO_BY_KIND: Partial<Record<SynthSfxKind, number>> = { tick: 0.25, click: 0.25 };

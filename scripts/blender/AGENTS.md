@@ -1,6 +1,6 @@
 # Blender shots — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-14
 
 [Corona](../../docs/optical-lab.md) uses Geometry Nodes and the studio HDRI for a 120-frame iris reveal.
 
@@ -25,7 +25,7 @@ pnpm blender:run --script scripts/blender/hero_turntable.py --output out/qa/hero
 | `recipes/` | Built-in VFX and scene elements; `pnpm blender:recipe` lists, renders, bakes and measures proofs ([contract](recipes/AGENTS.md)) |
 | `materials/`, `shots/` | Thirteen procedural surfaces, two-mood shader-ball proofs and a cached Mantaflow citrus-can flagship; product-ad/bespoke film material steps |
 | `vfx_camera_solve.py` | Moving-camera libmv solve from imported tracks, run by `camera:solve` through `blender:run --no-render`: cleaning rounds each exported, best geometrically sane round kept, an OpenCV camera sidecar and 3D bundles (2026-11-20) |
-| `studio_kit.py` | Shared stage: devices, HDRIs, light rigs, ground, camera, the `COMMON` keys every shot accepts |
+| `studio_kit.py` | Shared stage: devices, HDRIs, light rigs, ground, camera, the `COMMON` keys every shot accepts (`view` and `screenGlare` keep a UI screen true) |
 | `hero_turntable.py`, `screen_swap.py`, `exploded_view.py`, `macro_sweep.py`, `multi_device.py` | Shot templates, each with its own keys documented in its docstring |
 | `toy_kit.py` | Shared pieces of the stylised shots: `COMMON` (`frames`, `fps`, `seed`, `lens`, `fstop`, `width`, `height`), GSAP eases, `per_frame` keys, flat ground, sky, felt `fabric`, the original `plush` character |
 | `kit/` | The craft layer: `curves` (intent curves equal to `timing.ts`, anticipation, follow-through, squash and stretch, hops, blinks, seeded noise, handheld, safe frames; pure Python), `anim` (F-curve keys with handles, `Timeline`), `camera` (`Rig` with role defaults and moves), `light` and `presets` (moods), `look` (views, grade node group, screen colour), `stage` (sets, staging, `craft-report.json`), `character` (plush rig), `passes` (`refs:derive` blender-pass: depth, normal, mist, clay, beauty, camera path; runs with `--blend --no-render`). Vocabulary: [directing](../../.agents/skills/blender-3d/references/directing.md) |

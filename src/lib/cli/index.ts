@@ -517,13 +517,19 @@ export function requireProject(projectId: string): void {
   if (
     !existsSync(projectJson) &&
     !isBespokeBrief(path.join("public", "projects", projectId, "pipeline", "brief.json")) &&
-    !isCampaignContainer(path.dirname(projectJson))
+    !isCampaignContainer(path.dirname(projectJson)) &&
+    !isWalkthroughProject(path.dirname(projectJson))
   ) {
     throw new CliErrorObject({
       code: "PROJECT_NOT_FOUND",
       message: `Project "${projectId}" not found. Expected: ${projectJson}`,
     });
   }
+}
+
+/** A scripted walkthrough (walkthrough.json) is a project too: it owns a budget and paid voice takes. */
+export function isWalkthroughProject(directory: string): boolean {
+  return existsSync(path.join(directory, "walkthrough.json"));
 }
 
 /** A material-owning campaign is a project container, never a renderable video. */

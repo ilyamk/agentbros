@@ -1,0 +1,202 @@
+# Scripted product walkthroughs
+
+Last updated: 2026-12-15
+
+A walkthrough is a screencast of a real product: a narrator explains it while a cursor moves through it, the camera zooms in on the part being discussed, and captions follow the voice. Here it is not recorded by hand. You write one script, `walkthrough.json`. The harness voices it, records the product on the frames the voice needs, and stages the result. When the product's interface changes, you run the commands again; nobody records anything again. Design and phases: [RFC 0008](rfcs/0008-scripted-walkthroughs.md). How the words are made (product research, brief, lines, voice casting and direction): [writing a walkthrough](walkthrough-writing.md).
+
+## Files
+
+Everything lives in the project's git-ignored folder, `public/projects/<id>/`:
+
+| File | Written by | What it is |
+|---|---|---|
+| `walkthrough.json` | a person or agent | The script: product, source, style, voice, formats, locales, chapters and beats. It is the only file anyone edits. Schema: `src/types/walkthrough.ts` |
+| `walkthrough/research.md` | a person or agent | The product study the script is written from: values and the screens that prove them, labels, claims ([template](walkthrough-writing.md#2-research-the-product)) |
+| `walkthrough/script.md` | `walkthrough:script` | A readable version of the script, for approval. Approval refers to the JSON's hash, which the page prints |
+| `walkthrough/voice/<locale>/` | `walkthrough:voice` | One take per beat (`<beat>.mp3`), its word timings (`<beat>.transcript.json`) and `takes.json`, the line cache |
+| `walkthrough/<chapter>/<locale>/capture-steps.json` | `walkthrough:time` | The `capture:app` script: URL, viewport, scale, duration, steps on frames, tracked focus targets |
+| `walkthrough/<chapter>/<locale>/timeline.json` | `walkthrough:time` | Beats, camera, captions and click frames, for the composition |
+| `walkthrough/<chapter>/<locale>/capture/` | `walkthrough:capture` | `capture.mp4`, and `capture.json` with events (pointer point, element box, CSS cursor) and tracked boxes |
+| `walkthrough/style.lock.json` | `walkthrough:render` | The resolved style and its hash at the last render; a later render warns when it changed |
+| `public/shared/walkthrough-styles/<topic>.json` | `walkthrough:style --style-action save` | A saved topic style (git-ignored), reused by every project on that topic |
+
+## The script
+
+`brief` holds the `audience`, `goal`, `values`, `cta` (per locale) and `placement` the lines are judged against; `walkthrough:script` prints it above the lines.
+
+A chapter starts from one product state: a `scenario` filled into `source.urlTemplate`, or a full `url`. A chapter has beats. A beat is one spoken line (`say`, per locale) plus:
+
+- `actions`: things the beat shows: `click`, `hover`, `type`, `key`, `scroll`, `drag` (`to` a target or `by` pixels), `select` (the words of a target, dragged over line by line), `follow` (the pointer reads along a target) or `state` (below).
+  - `on` ties an action to a word or phrase of the line, so the click lands as the voice names the control.
+  - `offset` moves an action by some seconds, in either direction.
+  - `point` places the pointer inside the element, as fractions of its box: `[0.1, 0.5]` is the left edge, mid-height.
+- `focus`: what the camera frames, with an optional `pad` around it; `highlight: true` dims everything else.
+- `camera`: `auto` (default), `wide`, `zoom`, `follow`, `loupe` or `keep` (Direction, below).
+- `marks`: up to six highlights over words or controls while the voice names them: `target` (any target, or `{ "text": "…" }` for exact visible words on screen, with `closest` for the whole object they name), `colour` (yellow, green, pink, blue, orange, purple, or any CSS colour), `style` (`marker` a highlighter stroke that sweeps on, `underline`, `box`), `on`/`onNth`/`offset` like an action, `until` (`beat` or `end`).
+- `hold`: the silence after the line. `read` is 1.2 s, the default is 0.6 s, `none` is 0.15 s, or give a number of seconds.
+
+Targets, most stable first:
+
+- `{ "tour": "<data-tour id>" }`
+- `{ "testId": "<data-testid>" }`
+- `{ "role": "button", "name": { "en": "Save", "de": "Speichern" } }`
+- `{ "text": "2 days", "closest": "li.row" }`: the words find it, `closest` (a CSS selector) takes the whole row, card or chip around them. Mark and focus what the voice names, not one word in it: a box on a label reads as a miss.
+- `{ "css": "…" }` as a last resort. `walkthrough:script` warns about it, because CSS breaks when the markup changes.
+
+A target must match exactly one visible element. `nth` picks one of several. A missing or ambiguous target is an error with the frame and the match count; it is never a silent click on the wrong element.
+
+## Commands
+
+```bash
+pnpm walkthrough:style --project <id> --style-action list  # presets and saved topic styles
+pnpm walkthrough:verify --project <id>                 # every target resolves, before anything is voiced
+pnpm walkthrough:script --project <id> --locale en     # validate; script.md and the voice request
+pnpm walkthrough:voice --project <id> --locale en      # local draft takes and word timings, changed lines only, $0
+pnpm walkthrough:time --project <id> --locale en       # capture steps and timeline per chapter
+pnpm walkthrough:capture --project <id> --locale en    # record the product; --replace re-records after the user agrees
+pnpm walkthrough:render --project <id> --locale en     # every format in `formats`; --format one of them
+pnpm walkthrough:render --project <id> --photo         # Blender Cycles on the real device model; hours, resumes
+pnpm walkthrough:package --project <id> --locale en    # the final name and everything that goes beside the video
+pnpm walkthrough:drift --out out                       # which published videos show a screen the product no longer has
+pnpm walkthrough:style --project <id> --style-action save --name <topic>   # after the user approves the look
+```
+
+`walkthrough:script` also returns craft warnings (`brief`, `research`, `hook`, `static`, `pace`, `pronounce`, `cta`; [table](walkthrough-writing.md#craft-warnings)), estimated at the locale's speaking rate, and `walkthrough:time` measures `hook`, `static` and `pace` again on the real takes (`metadata.craft`). They warn; the user accepts or the lines change.
+
+`walkthrough:time` refuses a beat whose line changed since its take, and an anchor word the take does not contain. A click that comes too soon after the previous action for the pointer to travel is reported as a warning.
+
+## Capture and pointer
+
+`walkthrough:time` moves the real mouse to each click's point a few frames before the press. That way `:hover` styles appear when the drawn cursor arrives. The capture records the exact point, the element's box and its CSS `cursor` on every pointer event. The drawn cursor follows those recorded points, so the real pointer and the drawn one cannot disagree.
+
+A hand does not move a pointer at one speed along an arc. [cursor-path.ts](../src/motion/library/screen/cursor-path.ts) builds each travel from sigma-lognormal strokes (a fast rise, a longer tail), takes its length from Fitts's law, adds one or two small corrections near the target (Meyer's submovements), bends with the direction of travel, and carries a tremor under half a pixel. A press waits 150–320 ms after arrival. A drag starts slower and holds before letting go; a selection runs along the text lines the browser reports. Everything is seeded, so a render repeats exactly. `cursor.motion: "none"` turns it off.
+
+## Render quality
+
+The script's top-level `profile` picks the output. Project renders take the 30 fps ones too (`pnpm render --profile`, and the delivery request's `profile`).
+
+| Profile | Picture | Use |
+|---|---|---|
+| `draft` | 1080p, quick | timing and sign-off |
+| `standard` | 1080p, CRF 16 | the default |
+| `youtube-1080p60` | 1080p at 60 fps | a light upload |
+| `master-4k` | 2160p at 30 fps, 45 Mbps | the archive master |
+| `master-4k60` | 2160p at 60 fps, 68 Mbps | the YouTube master of a screencast |
+
+All of them follow [YouTube's recommended upload settings](https://support.google.com/youtube/answer/1722171): H.264 High, 4:2:0, BT.709, AAC-LC at 48 kHz. For real 4K detail the capture must hold it: set `source.scale` so that viewport × scale reaches the output (a 960-pixel-wide viewport needs 4); the command warns when it does not. A 60 fps profile changes the timeline, so run `walkthrough:time` and `walkthrough:capture --replace` again.
+
+## The package beside a video
+
+`walkthrough:package` copies each rendered chapter to `out/<topic>/` under its final name and writes what belongs to it. The words come from the script's `publish` block (`topic`, `order`, `slug`, and per chapter `title`, `summary`, `description`, `tags` and `chapters` by beat), in the video's language.
+
+`finder-01-find-export_en_2160p60_261215.mp4` is topic, order, slug, language, resolution and render date (YYMMDD), at most 50 characters, so videos of one topic sort together. Beside it, with the same stem:
+
+| File | What it is |
+|---|---|
+| `.vtt` | Captions, for YouTube and web players |
+| `.srt` | The same for editors and other platforms |
+| `.srv3` | YouTube's own format with word timings and styling |
+| `.md` | Card: technical data read from the file, then title, description with chapters, and tags ready to paste |
+| `.storyboard.jpg` | Twelve frames with timecodes, first and last included |
+| `.screens.json` | Every shown screen: time, image and text fingerprints, boxes and the product address or source |
+
+`index.md` lists the topic. The command checks YouTube's limits (title, description, tags, chapter rules) and warns about loudness far from −14 LUFS.
+
+**Drift.** `walkthrough:drift` opens the product again, walks the same steps without rendering and compares each screen with `.screens.json`: `same`, `moved`, `changed` or `missing`, per beat and with the time in the video. Run it after a product release; re-record only the chapters it names. `--manifest <file>` checks one video.
+
+## Style
+
+`style` in `walkthrough.json` is the template: `{ "use": "<preset or topic>", ...overrides }`. Overrides merge deeply into the named style, except `background`, which replaces it whole. Schema and defaults: `src/types/walkthrough-style.ts`; presets: `src/lib/walkthrough/styles.ts`; `--style-action show` prints the resolved style and its hash.
+
+| Preset | Look |
+|---|---|
+| `studio` | Violet mesh light, rounded screen, focused zooms, ripple clicks (default) |
+| `daylight` | Pale warm gradient, light browser frame, light caption pills |
+| `midnight` | Dark grain gradient, dark window frame |
+| `spotlight` | A studio light on near-black, cinematic camera |
+| `paper` | Paper fibre, calm camera, light captions |
+| `aurora` | Teal and violet light on near-black, spring camera, lens |
+| `minimal` | Flat colour, no frame, instant cuts, no sounds |
+
+| Group | Settings |
+|---|---|
+| Background | `block` (a motion-library backgrounds block with `props`), `color`, `gradient` (2–6 colours, linear or radial), `image` or `video` (project media); each with `blur`, images and video with `dim` |
+| Screen | `frame` (`none`, `browser`, `window`, `laptop`, `tablet`, `phone`, `monitor`; `tone` light or dark; `label`; `render` flat or 3d; `finish` silver, graphite, midnight, white, sand), `padding`, `radius`, `inset` (width, colour), `shadow` (opacity, angle, distance, softness) |
+| 3D shot | `shot`: `motion` (still, drift, float, sway, orbit, push-in, pull-out, dolly-zoom, crane, turntable, rise, fly-in, open-lid), `yaw`, `pitch`, `roll`, `fov`, `fill`, `introSec`, `intensity`, `follow` |
+| Desktop | `desktop`: `show` (auto, on, off; `on` in a flat render makes the whole frame a Mac screen with the product in a window, for landscape), `window` (app, browser, none), `appName`, `menus`, `clock`, `dock` (left, bottom, hidden), `apps` (installed apps by name), `wallpaper` (`macos/26-tahoe-light`, `macos/27-golden-gate`, `raycast/glaze-1` and the rest of `public/shared/wallpapers/sources.json`, or a public/ image) |
+| Finish | `finish`: `glare` (reflection on the glass), `glow`, `retina` (subpixel grid on close-ups) and `screenGrain` draw only on a 3D device, never over a flat recording, where they would tint the product; `grain` is film grain over the picture, off by default |
+| Cursor | `style` (arrow, outline, bold, dot, touch, circle: a disc that swells over links and tightens on a press, ring: a hollow ring that fills on a press), `size`, `motion` (smooth, medium, rapid, none), `alwaysArrow`, `hideIdleSec`, `tilt`, `click` (press, ripple, circle, shockwave, none), `clickColor` |
+| Camera | `style` (focused, smooth, snappy, spring, cinematic, instant), `moveSec`, `depth`, `pad`, `wideAfterSec`, `minHoldSec`, `motionBlur`, `vignette` (off by default; only the stage preset uses it), `vignetteColor`, `sway` |
+| Loupe | `look` (lens, liquid), `glide`, `radius`, `zoom`, `refraction`, `dispersion`, `dim` (default 0), `rim` |
+| Captions | `show`, `position` (auto, bottom, top), `look` (pill, plain, bar), `tone` (dark, light), `size` |
+| Keys | `keys`: key caps on screen for `key` actions |
+| Sounds | `pack` (soft: a generated rounded tap and dark air; classic: a recorded desk mouse; crisp, mechanical, off), `volume`, `zoomVolume` (the camera move's share, default 0.2), per-event files (`click`, `type`, `key`, `zoom`, `open`, `error`, `success`), `music`, `musicVolume` (ducked under the voice) |
+
+Frames are generic and unbranded. A named platform's chrome (Safari, a macOS window, an iPhone model) needs a fresh, dated reference screenshot first ([real-ui](real-ui.md)). Sound packs use files from `public/shared/sfx/` (`pnpm assets:sync`); a missing file is dropped with a warning.
+
+**Topic styles.** Once the user approves a look, `--style-action save --name <topic>` writes the resolved style to `public/shared/walkthrough-styles/<topic>.json`. Later projects on that topic say `"style": { "use": "<topic>" }`, so every video in a series matches. Each render writes `walkthrough/style.lock.json`; a render whose style hash differs from the lock warns.
+
+## 3D devices
+
+`frame.render: "3d"` models the frame's device in three.js: bevelled metal or a glass slab, a black glass front, keys and trackpad on a laptop, a stand on a monitor, a lens module on a phone, studio reflections, the screen's light on the scene and a contact shadow. The screen is not a texture: the same DOM layer as in flat mode (capture, cursor, click rings, loupe) is drawn onto the glass through the exact homography of the device camera (`src/motion/library/screen/projection.ts`), so it stays sharp and every effect keeps working. The region camera zooms inside the screen; `shot` moves the camera round the device, and `shot.follow` lets it lean and push toward what the region camera magnifies. Poses are pure functions of the frame (`device-shot.ts`).
+
+`frame.model` picks the body. `photo` (the default) loads the real phone or laptop model where `pnpm assets:sync --family 3d` has synced it (`src/motion/library/screen/device-model.ts` measures its glass from the screen mesh's UVs, and the frame waits until the model is in the scene); `drawn`, and the tablet, monitor and browser, use the generic drawn bodies. The models are CC BY 4.0: credit each `attribution` line in `public/shared/3d/sources.json`. They depict Apple products: for a film about a third-party product, use `drawn`.
+
+**Desktop.** A laptop or monitor in 3D (and in the photographic route) shows a macOS desktop, not the product stretched over the display (`src/motion/library/screen/MacDesktop.tsx`): wallpaper, the menu bar (Apple menu, the app's bold name and menus, battery, Wi-Fi, search, Control Centre and a fixed clock), a floating glass Dock, and the product in an app window (traffic lights and title) or a browser window at its own size; the window shrinks only when it does not fit. The region camera then works over the whole desktop and zooms into the window, at most twice inside a device. Built from a dated reference of macOS 27.2 (December 2026), kept with the project, never tracked; refresh it when macOS changes its look. `walkthrough:render` extracts the Dock's icons from the installed apps (`CFBundleIconFile` through `sips`) into `walkthrough/desktop/icons/` of the project; the app the film shows is marked running. Wallpapers come from the shared collection (`pnpm assets:sync --family wallpapers`: recent macOS defaults, Raycast's set, the Mac and iMac colours); `walkthrough:render` warns when the named one is not synced. Apple's icons, wallpapers and desktop are for films of the owner's own products; for a client film use their apps and wallpaper, or `dock: "hidden"`.
+
+The real-time route is a fast preview, not a photograph. **Photographic route:** `walkthrough:render --photo` renders the screen alone (capture, region camera, pointer, loupes) as PNG frames at capture pixels, maps them in Blender Cycles onto the real model's glass as the display's own light (`scripts/blender/screen_swap.py`: anti-glare glass, `Khronos PBR Neutral` view so the UI's colours and dark text stay true), and plays that plate under the captions, keys and sound. The shot's `yaw`, `pitch` and `intensity` set the turn; `frame.tone` picks a dark or light studio. Only phone and laptop. It costs about 30 s a frame at 64 samples on this Mac, hours for a chapter, so preview in real time first; a stopped run resumes (`--samples` lowers the cost). Work files go to `out/<id>/walkthrough-photo/`.
+
+## Direction
+
+The camera plan comes from the beats ([screen-camera.ts](../src/motion/library/screen/screen-camera.ts)):
+
+- `auto`: a beat that acts (click, hover, type, state) or names a `focus` goes close on its subject: the tracked focus, else the union of the boxes its pointer acts on. A beat with no actions that lasts at least `wideAfterSec` returns to the whole screen: the voice is explaining. Shorter quiet beats keep the framing.
+- `minHoldSec` stops pumping: a framing is held at least that long before the next move, and two framings close enough are merged.
+- `follow` pans at one depth as the pointer works; `zoom` frames the focus; `wide` the whole screen.
+- `loupe`: the screen stays whole and a large round glass opens over the `focus`. Its flat middle holds the whole object magnified, pointer included; only the rim bends, splits the colours (`dispersion`) and diffuses. An object too large for `zoom` is magnified less, and the glass closes when the object leaves the screen. `look: liquid` is thicker glass with a stronger rim; `glide` makes it follow the pointer instead of the object.
+- Camera styles set the curves: `focused` (fast in, drifting out), `smooth`, `snappy`, `spring` (a settled overshoot), `cinematic` (anticipation, long drift), `instant` (cuts).
+- `vignette` darkens the edges in proportion to the zoom (a rare look, 0 by default); `motionBlur` blurs along the camera's movement only while it moves, at most 3 px, with a small share for zooms so text never goes soft.
+- A close-up frames the panel the acted element sits in (its card, dialog or sheet, recorded by the capture as `around`), so no line of that panel is cut mid-word; elements without a panel are framed on their own box.
+
+## Live states and story data
+
+A walkthrough shows the product's own states, never a picture painted over them.
+
+- **Story data.** `source.data` and a chapter's `data` (merged, chapter wins) are injected before the page loads as `window.__tourData`. A product or its demo harness reads it to show the names, amounts and messages the script talks about. Never real people's data.
+- **Mocks.** `source.mocks` and a chapter's `mocks` answer network requests during the capture: `url` (a substring of the request URL), `method`, `status`, `json` or `body`, `headers`, and `fromFrame` (the answer applies from that frame on, for an error that appears after a click). Timing is by capture frame, so a request the page sends late may still meet the earlier answer.
+- **State actions.** `{ "do": "state", "name": "upload-error", "data": {…} }` calls `window.__tour.state(name, data)` on its frame: a bridge the product exposes in a demo or test build to open a dialog, raise an error, finish a job. Without the bridge, capture stops with a validation error (verify mode reports it). Ask the user before adding a bridge or `data-tour` ids to their product.
+- **Mobile.** `source.mobile: true` with a phone viewport emulates touch and a phone user agent; use the `phone` frame and the `touch` cursor.
+
+## App replicas
+
+A walkthrough can record an app that only exists as a motion-library replica: macOS Finder (`macos-finder`), the Codex desktop app (`codex-app`) and the Claude desktop app's Code tab (`claude-code-app`), each rebuilt from dated reference screenshots. Set `source.adapter: "replica"`, `source.app` (`finder`, `codex`, `claude-code`) and `source.viewport` to the window's size; `source.data` (then a chapter's `data`) holds the replica's props. A chapter's `scenario` is only a name.
+
+`walkthrough:capture` builds a host page (`src/lib/walkthrough/replica-host/`, cached in `out/replica-host/`) that plays the replica on the capturer's clock and lays an invisible `data-tour` element over every box of its layout. So targets are layout names (`{ "tour": "send" }`, `sidebar.<label>`, `row.<column>.<name>`, `message.last`), text targets resolve on its text, and focus tracks follow it while it changes. A click becomes the app's own event (a sidebar row, a Finder row, send). A `state` action appends any script event of the replica at its frame: `{ "do": "state", "name": "type", "data": { "text": "…" } }`, `stream`, `think`, `tool`, `task`, `append`.
+
+For a Mac screen recording, use `desktop.show: "on"` and `desktop.window: "none"` (the replica draws its own window chrome). Formats: landscape.
+
+## Voice
+
+The local engine is the draft: free, for timing and the user's sign-off. The final voice is `voice.engine: "elevenlabs"` with `voice` (a voice id) and optionally `model`. `walkthrough:voice` then writes one typed request per line and runs `generate:voiceover --request` as a dry run with quotes. With the user's authorised bound, `--execute --max-cost-usd <usd>` makes the takes, word-times them locally and records the engine in the index. New takes move the click frames: run `walkthrough:time` and `walkthrough:capture --replace` again. For the expressive voice set `voice.model: "eleven_v4"` and `voice.take: "chapter"`: each chapter is read as one take, so the delivery flows from line to line, then cut into beats halfway through the pauses by the provider's word alignment (no local recognizer), and the timeline is built on those cuts. A beat without `hold` adds no silence there: the take holds its own pauses. A beat's `tone` (`warm`, `curious`) becomes a v4 audio tag at its start and is never shown, and `voice.pronunciations` (`{ "OKKO": "ˈoʊkoʊ" }`) speaks a word by IPA while captions and `on` anchors keep its spelling. `voice.locales` overrides `voice`, `model` and `pronunciations` per locale (`{ "ru": { "voice": "<id>", "pronunciations": { "OKKO": "ˈokə" } } }`; pronunciations merge, the locale's win), so one script voices every language with its own narrator. A walkthrough project (its `walkthrough.json`) owns a budget like any project: before the first paid take, set its ceiling with `pnpm budget --project <id> --ceiling-usd <usd> --answer "<the user's words>"`. A `generate:voiceover --request` without `--no-dry-run` only plans and quotes. A paid take whose submit failed ambiguously is never sent again on its own: once the user agrees to pay again, rerun `walkthrough:voice --execute` with `--retake 1`, a new operation.
+
+| `voice.engine` | What it is | `voice.voice` | Price |
+|---|---|---|---|
+| `local` | The Mac's own voice, a draft | a system voice | free |
+| `clone` | A registered person's voice on this Mac ([local cloning](voice-cloning.md#a-cloned-voice-on-this-mac)); `voice.model` picks the model | the voice card's id | free |
+| `elevenlabs` | ElevenLabs; the only one that takes `pronunciations` | voice id | see `pnpm budget` |
+| `fish` | Fish Audio S3 Pro: free-form tones, native Russian | a library id or a voice card after `voice:clone` | $15 per million bytes: about $0.02 a minute in English, $0.03 in Russian |
+| `minimax` | MiniMax Speech 2.8 HD on fal: one of seven emotions a take | a MiniMax voice id | $0.10 per 1,000 characters, quoted per started thousand: use `take: "chapter"` |
+
+Each engine gets a beat's `tone` in its own form (a bracketed direction, an emotion, an intensity); when it cannot act on it, the result says so and the line is read plainly. Fish and MiniMax return no word times, so the local recogniser hears the take and its words are matched to the script before the cut.
+
+## Formats
+
+`formats` lists `landscape` (1920×1080), `vertical` (1080×1920) and `square` (1080×1080); the screen is placed inside each with the style's padding. A desktop capture in vertical reads small; capture a phone viewport for a vertical-first film.
+
+## Not yet
+
+- Named platform chrome (Safari, macOS window, iPhone): needs dated reference screenshots.
+- Photographic route for the tablet, monitor and browser (no real models yet), and Blender shot moves beyond the screen_swap turn.
+- Masking or blurring sensitive regions.
+- A cloned MiniMax voice (its use with Speech 2.8 on fal is unverified); local cloning outside Apple Silicon.
+- `film:next` does not drive the `walkthrough` film type.

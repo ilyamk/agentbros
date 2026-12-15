@@ -1,6 +1,6 @@
 # Product tutorial playbook
 
-Last updated: 2026-11-20
+Last updated: 2026-12-14
 
 Choose it when the film teaches one task in a real web or mobile product (tutorial, how-to, walkthrough, onboarding, help-centre video). Otherwise: selling the product is [product-promo](../product-promo/AGENTS.md); what changed in a release, [feature-update](../feature-update/AGENTS.md); a store page video, [app-store-preview](../app-store-preview/AGENTS.md); an idea rather than a product's screens, [explainer](../explainer/AGENTS.md). The user's own screencast stays here through the footage alternative; its cut mechanics are [footage-edit](../footage-edit/AGENTS.md)'s.
 
@@ -12,6 +12,8 @@ pnpm film:next --project <id>        # repeat: do what it says
 # own screencast instead:
 pnpm footage:next --project <id> --playbook product-tutorial --source <file> --goal recut,captions
 ```
+
+A scripted, styled walkthrough made again from one script as the product changes, or in more languages, is [screen-walkthrough](../screen-walkthrough/AGENTS.md) (2026-12-14).
 
 `ui-demo` brings the capture, ui blocks and QA lines; `explainer` adds voice-first sound and one idea per state ([film types](../../docs/film-types.md)). Alternative: supplied captures and timings through `pnpm video:workflow --scenario education`.
 

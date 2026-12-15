@@ -81,6 +81,7 @@ export const MANIFESTS = {
   showcase: "public/motion-lab/showcase/sources.json",
   lab: "public/motion-lab/sources.json",
   fonts: "public/shared/fonts/sources.json",
+  wallpapers: "public/shared/wallpapers/sources.json",
   models: "src/lib/matte/models.json",
 } as const;
 export type Family = keyof typeof MANIFESTS;
@@ -371,6 +372,8 @@ export async function syncAsset(
             await download(fetcher, input.url, local, input.sha256);
         }
         const command = source.command.map((part) => part.replaceAll("{inputs}", inputDir));
+        // A recipe writes its target; tools such as sips do not create the folder.
+        mkdirSync(path.dirname(file), { recursive: true });
         const result = (deps.run ?? defaultRun)(command, root);
         if (!result.ok) return { ...base, outcome: "failed", detail: result.output };
         if (!existsSync(file))

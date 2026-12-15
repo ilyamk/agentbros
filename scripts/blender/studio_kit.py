@@ -65,6 +65,11 @@ COMMON = {
     "screen": None,
     "screenFps": 30,
     "screenBrightness": 1.0,
+    # "AgX" (film-like highlights) | "Khronos PBR Neutral" (keeps a UI's colours and dark text true) | "Standard"
+    "view": "AgX",
+    # The display glass's reflection: 0.22 is glossy glass; lower reads as an anti-glare coating, so a bright
+    # room no longer veils the UI's dark text.
+    "screenGlare": 0.22,
     "frames": 60,
     "fps": 30,
     "lens": 85.0,
@@ -141,8 +146,8 @@ def reset(a: Params) -> bpy.types.Scene:
     scene.render.fps = a["fps"]
     scene.frame_start, scene.frame_end = 1, a["frames"]
     look: Params = dict(LOOKS[a["look"]])
-    scene.view_settings.view_transform = "AgX"
-    scene.view_settings.look = look["look"]
+    scene.view_settings.view_transform = a["view"]
+    scene.view_settings.look = look["look"] if a["view"] == "AgX" else "None"
     scene.view_settings.exposure = look["exposure"]
     scene.render.use_stamp = False
     scene.render.film_transparent = a["look"] == "none"
@@ -256,7 +261,7 @@ def set_screen(screen: bpy.types.Object, source: str, a: Params, fit: str = "con
     bsdf.inputs["Base Color"].default_value = (0.0, 0.0, 0.0, 1)
     bsdf.inputs["Roughness"].default_value = 0.035
     bsdf.inputs["Coat Weight"].default_value = 0.0
-    bsdf.inputs["Specular IOR Level"].default_value = 0.22
+    bsdf.inputs["Specular IOR Level"].default_value = a.get("screenGlare", 0.22)
     if source:
         path = source if Path(source).is_absolute() else str(Path(ROOT).joinpath(source))
         tex = nodes.new("ShaderNodeTexImage")

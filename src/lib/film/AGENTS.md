@@ -1,6 +1,6 @@
 # Film engine — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-14
 
 Routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
@@ -18,7 +18,7 @@ pnpm film:status --project <id>          # chain state of a project
 | File | Role |
 |---|---|
 | `chain.ts` | `FILM_CHAIN`: every step's owner, inputs, outputs, commands, gate, done rule and forbidden moves; `ARTEFACT_SCHEMAS` (schema per artefact), `COMMAND_SCRIPTS` (alias to script), `STEP_RULES` (rule files each brief lists), `chainProblems()` |
-| `routes.ts` | `FILM_ROUTES`: per film type, which steps run, where material comes from, tools per step; `routeDocs()` generates [film types](../../../docs/film-types.md) and per-type pages |
+| `routes.ts` | `FILM_ROUTES`: per film type, which steps run, where material comes from, tools per step; `routeDocs()` generates [film types](../../../docs/film-types.md) and per-type pages; not yet `walkthrough` |
 | `brief.ts` | `buildBrief()`: the prompt `film:brief` hands an owner, critic or fixer, with only the files that step needs; dispatch log and token totals; local-tool hints and checked `--local-evidence` survive owner/fixer prompts; critics refuse evidence |
 | `brief-handoff.ts`, `excerpt.ts` | `briefMetadata` gives path, summary and dispatch for briefs and context simulation. `--print` adds text. Excerpts select the needed heading up to `EXCERPT_CAP` and link the full file. Missing headings fail. |
 | `show.ts` | `film:show`: read-only digest of a step's inputs and outputs or one artefact (JSON shape, schema validity, `--fields` dot paths; Markdown headings); refuses paths outside the project and `out/<id>/` |
@@ -78,6 +78,7 @@ Method: [build gates](../../../docs/production-chain/build-gates.md#shot-tournam
 [Types](../../types/AGENTS.md), [src/lib](../AGENTS.md), [agents index](../../../.agents/agents/README.md), [creative-studio skill](../../../.agents/skills/creative-studio/SKILL.md).
 
 Notes:
+
 - Gates (2026-11-28): [user choices, reference guide, pilot, voice](../../../docs/production-chain/reference.md#user-choices-at-the-gates).
 - Music spend (2026-11-19): generated takes spend under `paidWhen: budget-ceiling`.
 - Speech (2026-11-20): paid takes need direction approval; `narration:check` binds takes and words; AI material binds approved lines to packs. [Narration](../../../docs/production-chain/narration.md)

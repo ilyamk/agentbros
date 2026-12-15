@@ -213,11 +213,13 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `backend` - Probe optional backends and export finishing handoffs (Blender, Resolve, Hyperframes); MCP
 - `capture:html` - Capture trusted offline HTML as deterministic PNGs or MP4 ([guide](../docs/html-capture.md)); MCP
 - `capture:app` - Frame-exact capture of a real web app with scripted steps on an injected clock ([guide](../docs/capture-app.md))
+- `walkthrough:script`, `walkthrough:voice`, `walkthrough:time`, `walkthrough:capture`, `walkthrough:verify`, `walkthrough:render`, `walkthrough:style`, `walkthrough:package` - scripted product walkthroughs, from script to package ([guide](../docs/walkthroughs.md)); purposes: `pnpm commands --query walkthrough`
 - `resolve:handoff` - Probe or apply a prepared Resolve handoff to an isolated clone ([guide](../docs/resolve-worker.md)); MCP
 
 ### Vision, QA and delivery
 
 - `viz:check` - Validate pinned visualisation revision integrity; MCP
+- `walkthrough:drift` - Lists published beats whose product screens have changed ([guide](../docs/walkthroughs.md))
 - `motion:strip` - Consecutive frames, difference maps or a per-shot contact sheet; --vs a reference ([guide](../docs/agent-vision.md)); MCP
 - `flash:check` - WCAG 2.3.1 flash sensor over every frame of any video: FLASH_RISK ranges of general or saturated-red flashes; MCP
 - `judge:calibrate` - Sensor and blind-critic accuracy on degraded pairs

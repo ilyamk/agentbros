@@ -151,6 +151,8 @@ public/projects/*/assets/
 public/shared/images/
 public/shared/music/
 public/shared/lottie/
+# Walkthrough topic styles are the user's saved looks (walkthrough:style --style-action save)
+public/shared/walkthrough-styles/
 # SFX media is fetched or synthesised; its manifests and indexes are tracked
 public/shared/sfx/*
 !public/shared/sfx/*/
@@ -164,6 +166,8 @@ public/shared/sfx/*/*
 # Shared media comes from pnpm assets:sync; only the manifests are tracked (docs/assets.md)
 public/shared/hdri/*
 !public/shared/hdri/sources.json
+public/shared/wallpapers/*
+!public/shared/wallpapers/sources.json
 public/shared/3d/*
 !public/shared/3d/sources.json
 !public/shared/3d/plates/

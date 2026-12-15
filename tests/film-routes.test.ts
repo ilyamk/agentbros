@@ -42,7 +42,7 @@ test("every type has a route whose steps resolve to known agents, artefacts and 
   for (const type of FILM_TYPES) {
     const route = resolveRoute(type);
     assert.equal(route.type, type);
-    assert.ok(route.steps.length >= (type === "replica" ? 11 : 15), type);
+    assert.ok(route.steps.length >= (type === "replica" || type === "walkthrough" ? 11 : 15), type);
     assert.ok(route.qa.length && route.reference, type);
     for (const step of route.steps)
       assert.ok(

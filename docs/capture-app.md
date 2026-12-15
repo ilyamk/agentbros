@@ -54,6 +54,8 @@ Each step has exactly one of `at` (frame) or `time` (seconds). Actions run befor
 - **`mocks`.** A top-level list that answers matching requests (`url` substring, optional `method`) with `status`, `json` or `body` and `headers`, from `fromFrame` on. Other requests go to the network.
 - **`--mobile`** emulates touch and a phone user agent; pair it with a phone viewport.
 
+Scripted walkthroughs compile these steps from a script ([walkthroughs](walkthroughs.md)).
+
 ## How time is controlled (route shipped: injected clock)
 
 `Page.addScriptToEvaluateOnNewDocument` installs a page clock before any page script runs. It replaces `performance.now`, `Date`, `requestAnimationFrame`, `setTimeout`/`setInterval` and `Math.random` (seeded), and pauses every CSS transition, CSS animation and Web Animation, seeking it to the page clock each frame. Per frame the capturer runs that frame's input, advances the clock by one frame (firing due timers in order, then one round of animation-frame callbacks) and takes `Page.captureScreenshot`. Chromium runs with `--disable-threaded-animation`, `--disable-threaded-scrolling`, `--disable-checker-imaging` and `--run-all-compositor-stages-before-draw`. Without those flags, a clicked transition differed between runs.
