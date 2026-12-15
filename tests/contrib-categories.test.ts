@@ -31,7 +31,8 @@ test("twenty unique categories validate and every tracked path maps", () => {
 test("every category glob matches current tracked material and gates exist", () => {
   const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts;
   for (const category of DEFAULT_CATEGORIES.categories) {
-    for (const glob of category.paths)
+    for (const glob of category.plannedPaths ?? []) assert.ok(category.paths.includes(glob), `${category.id}: ${glob}`);
+    for (const glob of category.paths.filter((path) => !category.plannedPaths?.includes(path)))
       assert.ok(
         tracked.some((file) => matchesPath(file, [glob])),
         `${category.id}: ${glob}`,
@@ -82,7 +83,7 @@ test("catch-all categories apply only when a change entry declares them", () => 
   });
   const bump = contributionCategories([file(".github/workflows/ci.yml")]);
   assert.ok(!bump.includes("fix") && !bump.includes("security"), bump.join(","));
-  assert.deepEqual(contributionCategories([file("pnpm-lock.yaml")]), ["test-ci"]);
+  assert.deepEqual(contributionCategories([file("pnpm-lock.yaml")]), ["command", "test-ci"]);
   const entry = "---\ncategory: fix\nbump: patch\nbreaking: false\npr: 0\nauthors: [someone]\n---\nFix it.\n";
   assert.deepEqual(contributionCategories([file("src/lib/cli/index.ts"), file(".changes/fix-it.md", "A", entry)]), [
     "fix",

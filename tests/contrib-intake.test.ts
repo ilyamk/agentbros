@@ -258,6 +258,41 @@ test("a library PR may carry the files a new block or caption look must register
     ).includes("protected-paths"),
   );
 });
+test("a command PR may carry the domain code its command runs, and no gate, budget or price code", () => {
+  const outside = (path: string) =>
+    rules(
+      input({
+        authorTier: 3,
+        prBody: body("command"),
+        changedFiles: [file(path), file(".changes/repair.md", { status: "A", content: entry("command") })],
+      }),
+    ).includes("category-paths");
+  for (const path of [
+    "src/lib/walkthrough/time.ts",
+    "src/lib/speech/tone.ts",
+    "src/lib/capture-app/target.ts",
+    "src/lib/logos/find.ts",
+    "src/components/WalkthroughChapter.tsx",
+    "src/types/walkthrough.ts",
+    "public/shared/wallpapers/sources.json",
+    "uv.lock",
+  ])
+    assert.equal(outside(path), false, path);
+  for (const path of [
+    ".github/workflows/ci.yml",
+    "contrib/categories.json",
+    "src/lib/contrib/intake.ts",
+    "src/lib/release/notes.ts",
+    "src/lib/budget/admission.ts",
+    "src/lib/pricing.ts",
+    "src/lib/jobs/elevenlabs-boundary.ts",
+    "src/lib/providers/fal-guards/speech.ts",
+    "src/lib/footage/cuts.ts",
+    "src/components/CaptionOverlay.tsx",
+    "src/motion/library/ui/index.ts",
+  ])
+    assert.equal(outside(path), true, path);
+});
 test("dependency justification compares package names in all sections, fails closed without contents", () => {
   const pkg = {
     dependencies: { existing: "1" },
