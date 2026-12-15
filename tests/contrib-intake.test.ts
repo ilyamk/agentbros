@@ -194,6 +194,29 @@ test("tier limits and protected path approvals", () => {
     ).includes("media-binary"),
   );
 });
+test("library preview sheets are the only media a PR may carry", () => {
+  const blocked = (path: string, status = "A") =>
+    rules(
+      input({
+        changedFiles: [
+          file(path, { binary: true, status }),
+          file(".changes/repair.md", { status: "A", content: entry() }),
+        ],
+      }),
+    ).includes("media-binary");
+  for (const path of ["docs/library/previews/type-condense.jpg", "docs/library/previews/_captions.jpg"])
+    for (const status of ["A", "M"]) assert.equal(blocked(path, status), false, path);
+  for (const path of [
+    "docs/library/previews/type-condense.mp4",
+    "docs/library/previews/type-condense.png",
+    "docs/library/previews/nested/type-condense.jpg",
+    "docs/library/previews/../../plate.jpg",
+    "docs/library/previews.jpg",
+    "fork/docs/library/previews/type-condense.jpg",
+    "docs/readme/card.jpg",
+  ])
+    assert.equal(blocked(path), true, path);
+});
 test("dependency justification compares package names in all sections, fails closed without contents", () => {
   const pkg = {
     dependencies: { existing: "1" },
