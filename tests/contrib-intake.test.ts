@@ -217,6 +217,47 @@ test("library preview sheets are the only media a PR may carry", () => {
   ])
     assert.equal(blocked(path), true, path);
 });
+test("a library PR may carry the files a new block or caption look must register in, and nothing wider", () => {
+  const library = (path: string) =>
+    rules(
+      input({
+        authorTier: 3,
+        prBody: body("library"),
+        changedFiles: [file(path), file(".changes/repair.md", { status: "A", content: entry("library") })],
+      }),
+    ).includes("category-paths");
+  for (const path of [
+    "src/motion/library/typography/fx/Condense.tsx",
+    "docs/library/previews/type-condense.jpg",
+    "credits/some-source.json",
+    "DEPENDENCY_LICENCES.json",
+    "contrib/protected.json",
+    ".github/CODEOWNERS",
+    "docs/captions-styles.md",
+    "src/types/caption-style.ts",
+  ])
+    assert.equal(library(path), false, path);
+  for (const path of [
+    ".github/workflows/ci.yml",
+    "contrib/categories.json",
+    "src/lib/contrib/intake.ts",
+    "src/lib/footage/cuts.ts",
+    "package.json",
+  ])
+    assert.equal(library(path), true, path);
+  // The category only admits the path: registering protected files still needs the maintainer's approval.
+  assert.ok(
+    rules(
+      input({
+        prBody: body("library"),
+        changedFiles: [
+          file("contrib/protected.json"),
+          file(".changes/repair.md", { status: "A", content: entry("library") }),
+        ],
+      }),
+    ).includes("protected-paths"),
+  );
+});
 test("dependency justification compares package names in all sections, fails closed without contents", () => {
   const pkg = {
     dependencies: { existing: "1" },

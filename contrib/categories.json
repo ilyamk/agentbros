@@ -57,7 +57,22 @@
         "src/lib/library/**",
         "tests/**",
         "playbooks/**",
-        "docs/motion-library.md"
+        "docs/motion-library.md",
+        "docs/library/previews/*.jpg",
+        "docs/*-plan.md",
+        "credits/*.json",
+        "DEPENDENCY_LICENCES.json",
+        "DEPENDENCY_LICENCES.md",
+        "contrib/protected.json",
+        ".github/CODEOWNERS",
+        ".agents/skills/motion-library/**",
+        ".agents/skills/captions-and-localization/**",
+        "docs/captions-styles.md",
+        "docs/caption-delivery.md",
+        "src/types/caption-style.ts",
+        "src/lib/footage/next.ts",
+        "scripts/footage-next.ts",
+        "apps/console/panels/footage/captions.tsx"
       ],
       "gates": [
         "pnpm library:catalogue",
