@@ -165656,6 +165656,12 @@
                 },
                 "type": "array"
               },
+              "plannedPaths": {
+                "items": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "type": "array"
+              },
               "title": {
                 "$ref": "#/$defs/__schema3"
               }
@@ -165755,6 +165761,12 @@
             "type": "array"
           },
           "plannedGates": {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "type": "array"
+          },
+          "plannedPaths": {
             "items": {
               "$ref": "#/$defs/__schema0"
             },
