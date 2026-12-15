@@ -18,6 +18,12 @@ import {
 import { HookText, hookTextBox, hookTextCues, hookTextDefaults, hookTextFrames, hookTextSchema } from "./HookText";
 import { Stamp, stampBox, stampCues, stampDefaults, stampFrames, stampSchema } from "./Stamp";
 import type React from "react";
+import { items as fxHaze } from "./fx/haze";
+import { items as fxGlyph } from "./fx/glyph";
+import { items as fxPhysical } from "./fx/physical";
+import { items as fxSpace } from "./fx/space";
+import { items as fxSolid } from "./fx/solid";
+import { items as fxBreakup } from "./fx/breakup";
 import { centredReelAnchor, defineItem, type LibraryItem } from "../types";
 import { EditorialLines, editorialLinesDefaults, editorialLinesSchema } from "./EditorialLines";
 import { HeroWord, heroWordCues, heroWordDefaults, heroWordSchema } from "./HeroWord";
@@ -974,4 +980,13 @@ const own: LibraryItem[] = [
 ];
 
 /** This category's blocks and the Reel FX blocks of its category (src/motion/library/reel/). */
-export const items: LibraryItem[] = [...own, ...reelItemsIn("typography")];
+export const items: LibraryItem[] = [
+  ...own,
+  ...fxHaze,
+  ...fxGlyph,
+  ...fxPhysical,
+  ...fxSpace,
+  ...fxSolid,
+  ...fxBreakup,
+  ...reelItemsIn("typography"),
+];

@@ -1,9 +1,9 @@
 ---
 name: captions-and-localization
-description: Add captions or subtitles to a film and choose how they read and look (ten burned styles, phrase groups, emphasis, safe zones, SRT/VTT) and localise a film's text and voice timing. On a user's own recording, get the transcript through recording-recut first.
+description: Add captions or subtitles to a film and choose how they read and look (thirteen burned styles, phrase groups, emphasis, safe zones, SRT/VTT) and localise a film's text and voice timing. On a user's own recording, get the transcript through recording-recut first.
 ---
 
-Read [caption decisions](references/caption-decisions.md) for grouping and translation judgment, and [caption styles](references/caption-styles.md) to choose a burned style for a user's footage (ten presets with outline, shadow or box backing), the readability limits and safe zones, and how a timeline selects it (`caption-style` edit command). Registered profiles: karaoke, phrase hold/fade and keyword emphasis. Inputs are ordered source word timestamps; `src/types/templates.ts` validates the local seconds-based word contract. Preserve source words and timing when editing emphasis. Do not guess forced alignment or claim a transcription service was run without its artifact.
+Read [caption decisions](references/caption-decisions.md) for grouping and translation judgment, and [caption styles](references/caption-styles.md) to choose a burned style for a user's footage (thirteen presets with outline, shadow or box backing), the readability limits and safe zones, and how a timeline selects it (`caption-style` edit command). Registered profiles: karaoke, phrase hold/fade and keyword emphasis. Inputs are ordered source word timestamps; `src/types/templates.ts` validates the local seconds-based word contract. Preserve source words and timing when editing emphasis. Do not guess forced alignment or claim a transcription service was run without its artifact.
 
 Subtitles on a user's own recording start from a `TranscriptSchema` file (`speech:local` free, `transcribe` paid on approval); the order is in [footage editing](../../../docs/footage-editing.md). Ask which style when the user has not said.
 

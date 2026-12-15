@@ -23,6 +23,13 @@ const SKETCH: Record<string, { box?: string; word?: string; key?: string; text?:
   "speech-ribbon": { text: "font-bold text-white", key: "text-[#EFAD66] underline underline-offset-4" },
   "single-punch": { text: "text-xl font-black text-white", upper: true },
   typewriter: { text: "font-mono text-white", box: "bg-black/60 px-1" },
+  "haze-soft": { text: "font-bold text-white [text-shadow:0_2px_6px_rgba(0,0,0,0.8)]" },
+  "neon-sign": {
+    text: "font-black text-white [-webkit-text-stroke:1px_black] [paint-order:stroke_fill]",
+    key: "[text-shadow:0_0_6px_#FF3EA5,0_0_14px_#FF3EA5]",
+    upper: true,
+  },
+  "ghost-ink": { text: "font-bold text-white/35", key: "text-white" },
   karaoke: { text: "font-bold text-white/60", key: "text-white" },
 };
 

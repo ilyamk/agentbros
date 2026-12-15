@@ -1,6 +1,6 @@
 # Caption styles: research and recipes
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 How short-form captions are made by the tools and creators people copy, and how the presets in
 `src/motion/library/captions/style.ts` turn that into numbers. Choosing a preset for a film: the
@@ -45,18 +45,21 @@ Sources were read as text only (no code or assets taken); they are listed at the
 All sizes are shares of the frame's shorter side (`size`) or em of the type. Every page fits the safe width and shrinks
 to fit; `textScale` multiplies the size.
 
-| Preset | Face, case | Colours | Backing | Active word | Entry | Words a page |
-|---|---|---|---|---|---|---|
-| `outline-pop` | Montserrat Black, caps | white, active green #5BF06A | outline 0.10 em, hard drop 0.05 em | colour + pop to 1.12 | page pops in, words a frame apart | 3 |
-| `italic-shadow` | Sofia Sans Condensed Black Italic, caps | yellow #FFE234 | hard shadow (0.035, 0.07) em; ladder: outline 0.06 em with a 0.07 em drop | pop to 1.08 | each word pops as spoken | 4 |
-| `keyword-colour` | Montserrat Black Italic, caps | white, key word yellow and 1.12× | shadow (0.03, 0.06) em, blur 0.06; ladder: outline 0.06 em, drop 0.06 em | — | each word rises as spoken | 4 |
-| `word-box` | Montserrat Black, sentence case | white, box violet #7B5CFF | outline 0.06 em | accent box glides word to word (4 frames) | page pops in | 3 |
-| `line-box` | Inter Tight ExtraBold, sentence case | #111 on white | box per line, pad 0.3/0.1 em, radius 0.24 em | — | page rises | 5 |
-| `chunky-stack` | Rubik Black, caps, one word per line, centred | pale pink #FFD3DF | soft dark-plum shadow 0.05 em, blur 0.16; ladder: plum outline 0.07 em, drop 0.05 em | — | each word bounces in (spring) | 3 |
-| `editorial-mix` | Inter Tight + Playfair Italic | white, key word mint 1.9×, serif word yellow 1.25×, connective words 0.62× | soft shadow blur 0.16; ladder: outline 0.06 em | — | each word blurs in | 5 |
-| `clean-sentence` | Inter Bold, sentence case | white, upcoming 55% | outline 0.045 em; ladder: 0.07 em | brightens when spoken | page fades | 6 |
-| `single-punch` | Sofia Sans Extra Condensed Black, caps, huge, centred | white, key words yellow | outline 0.05 em, drop 0.04 em; ladder: 0.07 em | — | slam from 1.45× | 1 |
-| `typewriter` | JetBrains Mono Bold, sentence case | white on black, yellow cursor | box per line that grows with the typing | — | characters type over the spoken word (≤45 ms each) | 4 |
+| Preset           | Face, case                                                                                                            | Colours                                                                    | Backing                                                                              | Active word                                                                                                        | Entry                                                                                                                                       | Words a page |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `outline-pop`    | Montserrat Black, caps                                                                                                | white, active green #5BF06A                                                | outline 0.10 em, hard drop 0.05 em                                                   | colour + pop to 1.12                                                                                               | page pops in, words a frame apart                                                                                                           | 3            |
+| `italic-shadow`  | Sofia Sans Condensed Black Italic, caps                                                                               | yellow #FFE234                                                             | hard shadow (0.035, 0.07) em; ladder: outline 0.06 em with a 0.07 em drop            | pop to 1.08                                                                                                        | each word pops as spoken                                                                                                                    | 4            |
+| `keyword-colour` | Montserrat Black Italic, caps                                                                                         | white, key word yellow and 1.12×                                           | shadow (0.03, 0.06) em, blur 0.06; ladder: outline 0.06 em, drop 0.06 em             | —                                                                                                                  | each word rises as spoken                                                                                                                   | 4            |
+| `word-box`       | Montserrat Black, sentence case                                                                                       | white, box violet #7B5CFF                                                  | outline 0.06 em                                                                      | accent box glides word to word (4 frames)                                                                          | page pops in                                                                                                                                | 3            |
+| `line-box`       | Inter Tight ExtraBold, sentence case                                                                                  | #111 on white                                                              | box per line, pad 0.3/0.1 em, radius 0.24 em                                         | —                                                                                                                  | page rises                                                                                                                                  | 5            |
+| `chunky-stack`   | Rubik Black, caps, one word per line, centred                                                                         | pale pink #FFD3DF                                                          | soft dark-plum shadow 0.05 em, blur 0.16; ladder: plum outline 0.07 em, drop 0.05 em | —                                                                                                                  | each word bounces in (spring)                                                                                                               | 3            |
+| `editorial-mix`  | Inter Tight + Playfair Italic                                                                                         | white, key word mint 1.9×, serif word yellow 1.25×, connective words 0.62× | soft shadow blur 0.16; ladder: outline 0.06 em                                       | —                                                                                                                  | each word blurs in                                                                                                                          | 5            |
+| `clean-sentence` | Inter Bold, sentence case                                                                                             | white, upcoming 55%                                                        | outline 0.045 em; ladder: 0.07 em                                                    | brightens when spoken                                                                                              | page fades                                                                                                                                  | 6            |
+| `single-punch`   | Sofia Sans Extra Condensed Black, caps, huge, centred                                                                 | white, key words yellow                                                    | outline 0.05 em, drop 0.04 em; ladder: 0.07 em                                       | —                                                                                                                  | slam from 1.45×                                                                                                                             | 1            |
+| `typewriter`     | JetBrains Mono Bold, sentence case                                                                                    | white on black, yellow cursor                                              | box per line that grows with the typing                                              | —                                                                                                                  | characters type over the spoken word (≤45 ms each)                                                                                          | 4            |
+| `haze-soft`      | Inter Tight ExtraBold, sentence case                                                                                  | white, haze tint from accent #B8C4FF                                       | soft shadow blur 0.14, 80%; ladder: outline 0.06 em                                  | —                                                                                                                  | each word condenses in 7 frames: blur 0.065 em → 0, rise 0.25 em, scale 1.035 → 1, haze tint → white                                        | 4            |
+| `neon-sign`      | Sofia Sans Extra Condensed Black, caps                                                                                | white, glow hot pink #FF3EA5                                               | outline 0.06 em                                                                      | the last spoken word glows (four stacked accent drop-shadows, ±4% hum), fading over 5 frames when the next strikes | each word strikes on in 6 frames: 55% flash, one seeded 1-frame dropout to 16% (frame 1–3), lit                                             | 3            |
+| `ghost-ink`      | Inter Tight ExtraBold, sentence case, one face (a serif-italic ghost would change the slot widths, so it is not used) | white; ghost at 35% (`active.upcomingOpacity`)                             | outline 0.06 em                                                                      | —                                                                                                                  | the page stands whole in the ghost tone from its first frame; each word ink-fills left to right in 4 frames behind a 0.45 em feathered mask | 6            |
 
 Mechanics worth knowing:
 
@@ -65,7 +68,9 @@ Mechanics worth knowing:
 - **Animation** is planned by `planCaptionFrame` (`plan.ts`), a pure function of the frame: entries last 4–8 frames at
   30 fps and settle within 12; the active pop overshoots for 6 frames and eases back over 4 when the next word starts;
   `bounce` is a Remotion `spring` (damping 14, stiffness 300, mass 0.5). Words that arrive as spoken keep their place,
-  so nothing reflows.
+  so nothing reflows. `condense`, `ignite` and `ghost` (2026-12, [type effects plan](type-effects-plan.md)) change only
+  opacity, blur, colour, a glow filter or a mask inside each fixed word slot; `tests/caption-fx-entries.test.ts` checks
+  the slots never move.
 - **Paging** (`buildCaptionPages`): `maxWords` 1–6; 1 is a hard single-word mode; from 3 up a page shorter than
   `minPageSec` may take one extra word, except stacked and mixed pages (`strictWords`). Pages still break at sentence
   ends and speaker changes.
@@ -100,11 +105,11 @@ Mechanics worth knowing:
 No platform publishes an organic-post safe zone; the figures below are the published estimates (third-party
 checkers and guides, 2026), and they disagree, so the project takes their union.
 
-| Platform | Top | Bottom (caption, username, music, title) | Right (action buttons) |
-|---|---|---|---|
-| TikTok | 130–240 px | 320–480 px (in-feed ads 660 px, see vertical ads below; about 67 px more per extra description line) | 120–164 px |
-| Instagram Reels | 108–220 px | 310–450 px (220/420 is the common template) | about 120 px |
-| YouTube Shorts | 120–288 px | about 270–300 px (some checkers 670 px) | 48–192 px |
+| Platform        | Top        | Bottom (caption, username, music, title)                                                             | Right (action buttons) |
+| --------------- | ---------- | ---------------------------------------------------------------------------------------------------- | ---------------------- |
+| TikTok          | 130–240 px | 320–480 px (in-feed ads 660 px, see vertical ads below; about 67 px more per extra description line) | 120–164 px             |
+| Instagram Reels | 108–220 px | 310–450 px (220/420 is the common template)                                                          | about 120 px           |
+| YouTube Shorts  | 120–288 px | about 270–300 px (some checkers 670 px)                                                              | 48–192 px              |
 
 ### Where captions go
 
