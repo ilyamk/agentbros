@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
