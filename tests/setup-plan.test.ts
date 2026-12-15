@@ -121,7 +121,7 @@ test("the report covers steps, machine, free work, keys by goal and next, withou
     checks,
     keys,
     goals: goalStatuses(keys),
-    focusGoals: ["voiceover", "image-generation"],
+    focusGoals: ["voiceover", "sfx", "image-generation"],
     activate: "fnm use 26.13.1",
   });
   for (const heading of ["## Steps", "## This machine", "## Works now, with no keys", "## Service keys", "## Next"])
@@ -130,7 +130,9 @@ test("the report covers steps, machine, free work, keys by goal and next, withou
   assert.match(report, /brew install ffmpeg/);
   assert.match(report, /setup\.sh --apply --system/);
   assert.match(report, /fnm use 26\.13\.1/);
-  assert.match(report, /Generated voiceover \| needs a key/);
+  assert.match(report, /Sound effects \| needs a key/);
+  // MiniMax on fal reads narration (voice:take).
+  assert.match(report, /Generated voiceover \| ✅ via FAL_KEY/);
   assert.match(report, /AI image generation \| ✅ via FAL_KEY/);
   assert.doesNotMatch(report, /Stock photos and video \|/, "focus goals limit the goal table");
   assert.match(report, /never paste a key into the agent chat/);

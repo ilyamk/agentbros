@@ -3271,6 +3271,50 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     ),
   ),
   k(
+    ["narration", "narrator", "voice", "tts", "fish", "minimax", "speech"],
+    c(
+      "voice:take",
+      "voice-take.ts",
+      "generation",
+      "paid",
+      { excluded: "voice consent and spend stay with the person at the CLI" },
+      "One Fish Audio or MiniMax narrator take, quoted first",
+    ),
+  ),
+  k(
+    ["voice", "clone", "consent", "narrator", "reference"],
+    c(
+      "voice:register",
+      "voice-take.ts",
+      "generation",
+      "none",
+      { excluded: "voice consent and spend stay with the person at the CLI" },
+      "Register a consented voice to clone",
+    ),
+  ),
+  k(
+    ["voice", "clone", "fish", "narrator"],
+    c(
+      "voice:clone",
+      "voice-take.ts",
+      "generation",
+      "paid",
+      { excluded: "voice consent and spend stay with the person at the CLI" },
+      "Upload a registered voice to Fish Audio",
+    ),
+  ),
+  k(
+    ["voice", "clone"],
+    c(
+      "voice:list",
+      "voice-take.ts",
+      "generation",
+      "none",
+      { excluded: "voice consent and spend stay with the person at the CLI" },
+      "Voices registered for cloning",
+    ),
+  ),
+  k(
     ["soundtrack", "song", "compose"],
     c(
       "generate:music",

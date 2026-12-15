@@ -32,6 +32,7 @@ const profiles: Partial<
   offset: { modules: ["audio_offset_finder"], files: [] },
   asr: { modules: ["mlx", "parakeet_mlx", "huggingface_hub"], files: ["speech-local.py"], platform: "darwin-arm64" },
   "portable-voice": { modules: ["sherpa_onnx", "numpy"], files: ["portable-voice.py"] },
+  "voice-clone": { modules: ["mlx", "mlx_audio", "numpy"], files: ["voice-clone.py"], platform: "darwin-arm64" },
   vad: { modules: ["torch", "silero_vad", "numpy"], files: ["speech-local.py"] },
   diarize: { modules: ["torch", "torchaudio", "torchcodec", "pyannote"], files: ["speech-local.py"] },
   "sfx-index": { modules: ["numpy", "scipy", "pyloudnorm"], files: ["sfx-index.py"] },
@@ -42,7 +43,14 @@ const profiles: Partial<
 };
 const optionalImports = [...new Set(Object.values(profiles).flatMap((profile) => profile.modules))];
 // Prepared local engines and the Vork SDK are intentionally not installed by fast checks.
-optionalImports.push("sentence_transformers", "vork", "soundfile", "scipy.spatial.transform");
+optionalImports.push(
+  "sentence_transformers",
+  "vork",
+  "soundfile",
+  "scipy.spatial.transform",
+  "mlx_audio.stt.utils",
+  "mlx_audio.tts.utils",
+);
 const allowed = (required: string[] = []) => [
   ...nativeImports,
   ...optionalImports

@@ -152,14 +152,14 @@ test("v4 TTS serialises endpoint controls, validates model limits and retains pr
   assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), original);
   assert.equal(posts, 1);
   const job = Object.values(env.store.snapshot().jobs)[0]!;
-  assert.doesNotThrow(() => validateKnownStitchingIds(["FAKE_V4"], [job], "elevenlabs:eleven_v4"));
+  assert.doesNotThrow(() => validateKnownStitchingIds(["FAKE_V4"], [job], "elevenlabs:tts-v4"));
   assert.throws(() => validateKnownStitchingIds(["FAKE_V4"], [job], "elevenlabs:tts-v3"), /same model/);
   assert.throws(
     () =>
       validateKnownStitchingIds(
         ["FAKE_V4"],
         [job],
-        "elevenlabs:eleven_v4",
+        "elevenlabs:tts-v4",
         Date.parse(job.createdAt) + 2 * 60 * 60 * 1000 + 1,
       ),
     /two hours/,

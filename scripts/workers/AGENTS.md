@@ -1,6 +1,6 @@
 # Workers — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
 
 Native helpers that a TypeScript caller in `src/lib/` spawns with a literal argument array. They are not public CLIs: never run one directly; use the `pnpm` alias that owns it. Blender shot scripts are in [scripts/blender](../blender/AGENTS.md).
 
@@ -44,6 +44,8 @@ Native helpers that a TypeScript caller in `src/lib/` spawns with a literal argu
 - Licence (2026-11-17): Python that runs inside Blender (`blender/**`, `blender_capture.py`, `blender_scene.py`, any file importing `bpy`) and tests that import it are GPL-3.0-or-later ([LICENSES/GPL-3.0-or-later.txt](../../LICENSES/GPL-3.0-or-later.txt)) and start with `# SPDX-License-Identifier: GPL-3.0-or-later`; every other worker is under the repository's Business Source License 1.1.
 
 ## Change checklist
+
+`voice-clone.py` (`voice-clone` profile, Apple Silicon) downloads the commit-pinned weights of `voice-clone-models.json`, reads lines in a registered voice through mlx-audio and times them by forced alignment; inference is offline.
 
 `portable-voice.py` runs in the pinned `portable-voice` profile. It verifies the sibling model manifest, synthesises local WAVs and reports Parakeet timing estimates only on matching words.
 

@@ -1,12 +1,14 @@
 # Memory — Agent Rules
 
-Last updated: 2026-11-17
+Last updated: 2026-12-15
 
 What agents have learned from this user: their decisions, preferences and confirmed lessons, agents' observations, project episodes and tool gaps. It is **personal and local**: everything here except this file is git-ignored, survives project deletion (but `usage/<project>.json`), is never cleared by `workspace:clean` unless asked explicitly, and is never exported. Code: [src/lib/memory](../src/lib/memory/AGENTS.md); schema: `src/types/memory.ts`.
 
 ## Layout
 
 One Markdown file per entry, `memory/<dir>/<id>.md`: front matter is the schema, the body is free text. `usage/<project>.json` is not an entry: the library blocks each film used, written by `library:usage` and film:done on build, read by plan:check's `cross-film-repetition` for films whose project still exists; it is project footprint, removed with the project (`project:remove`, `workspace:clean --scope projects`, which also takes records of projects already gone). The local index (index.json) is generated (`pnpm memory --reindex`); never edit it. `metrics.jsonl` is append-only: removing a project appends a `removed` line for its id, and `readMetrics` counts only lines after the last one, so a new project reusing the id starts clean. Ids are `<type>-<yyyymmdd>-<slug>`.
+
+`voices/<id>/` holds the voice cards of `pnpm voice:register` (recording, words, consent): not memory entries, used only for cloning, and removed only when the user or the speaker asks.
 
 ## The seven types
 

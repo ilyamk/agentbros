@@ -1,6 +1,6 @@
 # Docs — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
 
 [README](../README.md) · [Optical Lab](optical-lab.md) · [Reel studies](reel-studies.md)
 
@@ -82,7 +82,7 @@ A user's own footage:
 - [footage shots](footage-shots.md): shot transitions in natural footage
 - [Reel FX](reel-fx.md): word-anchored effects and sound
 - [multicam and reframing](multicam-reframe.md): several cameras and vertical crops
-- [speech](speech.md): transcripts and speech masks
+- [speech](speech.md): transcripts, masks; [voices](voice-cloning.md): cloning
 - [offline word timing](offline-word-timing.md): native estimated word proposals
 - [media ingest](media-ingest.md): local ingest and evidence selects
 - [timeline](timeline-edit.md): TimelineIR and transactional edits

@@ -150,6 +150,8 @@ export const LocalTextUnitSchema = z
     text: z.string().max(200000),
     startMs: z.number().finite().nonnegative().optional(),
     endMs: z.number().finite().nonnegative().optional(),
+    /** How the line is read, in plain words; only a cloned voice acts on it. */
+    tone: z.string().min(1).max(200).optional(),
   })
   .strict()
   .refine((v) => v.endMs === undefined || (v.startMs !== undefined && v.endMs >= v.startMs));

@@ -312,11 +312,13 @@ export async function executeStudioAudio(raw: unknown, execution: StudioExecutio
     request.task === "isolate"
       ? "elevenlabs:isolation"
       : request.task === "tts"
-        ? request.model === "eleven_v3"
-          ? "elevenlabs:tts-v3"
-          : request.model === "eleven_multilingual_v2"
-            ? "elevenlabs:tts-v2"
-            : `elevenlabs:${request.model}`
+        ? request.model === "eleven_v4"
+          ? "elevenlabs:tts-v4"
+          : request.model === "eleven_v3"
+            ? "elevenlabs:tts-v3"
+            : request.model === "eleven_multilingual_v2"
+              ? "elevenlabs:tts-v2"
+              : `elevenlabs:${request.model}`
         : `elevenlabs:${request.task === "dialogue" ? (request.model === "eleven_v3" ? "dialogue" : "dialogue-v4") : request.model}`;
   const units = speech
     ? (request.task === "tts" ? request.text.length : request.turns.reduce((sum, turn) => sum + turn.text.length, 0)) /

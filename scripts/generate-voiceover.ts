@@ -169,7 +169,10 @@ runScript(async () => {
     });
     if (raw.task !== "tts")
       throw new CliErrorObject({ code: "INVALID_INPUT", message: "generate:voiceover --request accepts TTS only" });
-    return executeStudioAudio(raw, { dryRun: args["dry-run"] !== false, scopeRoot: args["scope-root"] });
+    // parseArgs reads an absent boolean as false, so only an explicit --no-dry-run (or --dry-run=false) may
+    // spend: a request without it is planned and quoted.
+    const execute = process.argv.some((arg) => arg === "--no-dry-run" || arg === "--dry-run=false");
+    return executeStudioAudio(raw, { dryRun: !execute, scopeRoot: args["scope-root"] });
   }
   const fal = args.provider === "fal";
   if (fal && !args.endpoint)

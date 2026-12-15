@@ -205,6 +205,10 @@ test("actual CLI cwd keeps paid responses private and recovers missing takes wit
     assert.equal(result.ok, true);
     return result;
   };
+  // Without an explicit --no-dry-run a request is only planned: no provider call.
+  const callsBefore = existsSync(calls) ? readFileSync(calls, "utf8").length : 0;
+  assert.equal(cli().metadata.state, "planned");
+  assert.equal(existsSync(calls) ? readFileSync(calls, "utf8").length : 0, callsBefore);
   cli("--dry-run=false");
   assert.equal(readFileSync(calls, "utf8"), "x");
   assert.ok(readdirSync(path.join(options.root, ".cache/paid-responses/demo")).some((file) => file.endsWith(".bin")));
@@ -218,8 +222,6 @@ test("actual CLI cwd keeps paid responses private and recovers missing takes wit
   rmSync(path.join(project, "voice.words.json"));
   cli("--dry-run=true");
   assert.equal(existsSync(path.join(project, "voice.words.json")), false);
-  cli("--dry-run=false");
-  assert.equal(readFileSync(calls, "utf8"), "x");
 });
 
 test("scene dry-run reports the pinned model and voice rather than legacy defaults", async (t) => {

@@ -726,6 +726,8 @@ export const zhHans: Dictionary = {
     higgsfield: "请输入 Higgsfield ID 和密钥，以冒号分隔。",
     openverse: "请同时设置或删除 Openverse 客户端 ID 和密钥。",
     integrations: {
+      FISH_AUDIO_API_KEY:
+        "Fish Audio 是一个语音服务。接入后可以用音色库中的声音，或经本人许可克隆的声音，生成富有表现力的配音，也支持自然的俄语。",
       ELEVENLABS_API_KEY: "ElevenLabs 是一个 AI 音频平台。接入后可以生成配音、音乐和音效，也能转录语音和对齐字幕。",
       FAL_KEY: "fal.ai 提供 AI 媒体模型。Studio 可用它生成图像、视频和音乐，也能提升图像分辨率和移除背景。",
       HIGGSFIELD_API_KEY:

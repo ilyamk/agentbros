@@ -30,14 +30,20 @@ export function characterWords(
   language?: string,
   line?: Spoken,
 ) {
-  const alignment = CharacterAlignmentSchema.parse(raw);
+  let alignment = CharacterAlignmentSchema.parse(raw);
   const joined = alignment.characters.join("");
   const segments = rawSegments === undefined ? [] : z.array(VoiceSegmentSchema).parse(rawSegments);
   const offsets: number[] = [];
   for (let index = 0; index < alignment.characters.length; index++)
     for (let offset = 0; offset < alignment.characters[index]!.length; offset++) offsets.push(index);
-  if (alignment.character_end_times_seconds.some((end) => end > durationSec + 0.05))
+  // v4 ends its alignment up to about a tenth of a second past the encoded audio: clamp a small overrun, refuse more.
+  if (alignment.character_end_times_seconds.some((end) => end > durationSec + 0.25))
     throw Error("Alignment exceeds the generated audio");
+  alignment = {
+    ...alignment,
+    character_start_times_seconds: alignment.character_start_times_seconds.map((t) => Math.min(t, durationSec)),
+    character_end_times_seconds: alignment.character_end_times_seconds.map((t) => Math.min(t, durationSec)),
+  };
   if (turns) {
     if (!segments.length) throw Error("Dialogue needs source-bound voice segments");
     for (const segment of segments) {
