@@ -51,6 +51,11 @@ const generated = ["docs/library/catalogue.json", "docs/api/surface.json", "docs
 const isGenerated = (file: string): boolean => generated.includes(file) || /^docs\/film-types\/[a-z-]+\.md$/.test(file);
 const media =
   /\.(?:png|jpe?g|gif|webp|avif|heic|ico|tiff?|bmp|mp4|mov|mkv|webm|avi|m4v|mp3|wav|aac|flac|ogg|m4a|aiff?|woff2?|ttf|otf|glb|gltf|blend|fbx|obj|hdr|exr|pdf|zip)$/i;
+/**
+ * The library gate requires a rendered sheet for every block (contrib/categories/library.md), so these JPGs are the one
+ * kind of media a PR may carry. Only .jpg files directly in the folder: docs/assets.md keeps them in git.
+ */
+const isLibraryPreview = (file: string): boolean => /^docs\/library\/previews\/[\w-]+\.jpg$/.test(file);
 const dependenciesSchema = z.object({
   dependencies: z.record(z.string(), z.string()).optional(),
   devDependencies: z.record(z.string(), z.string()).optional(),
@@ -287,7 +292,7 @@ export function intake(
   if (protectedPathsTouched.length && input.authorTier !== 3 && !input.labels.includes("design-approved"))
     block("G1", "protected-paths", `Protected paths require design-approved: ${protectedPathsTouched.join(", ")}`);
   for (const file of input.changedFiles) {
-    if (file.status !== "D" && (file.binary || media.test(file.path)))
+    if (file.status !== "D" && (file.binary || media.test(file.path)) && !isLibraryPreview(file.path))
       block("G1", "media-binary", `Binary or media file is not allowed: ${file.path}`);
     if (file.path !== "package.json" || file.status === "D") continue;
     try {
