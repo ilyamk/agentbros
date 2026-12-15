@@ -252,6 +252,7 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `resources:icons`, `resources:icons:read`, `resources:logos`, `resources:logos:read`, `resources:icon-profile`, `resources:icon-profile:read` - Icon and logo resources ([guide](../docs/icon-resources.md)); purposes: `pnpm commands --query icons`
 - `media:fetch` - Acquire public video, audio and images: resumable provider routing, bounded batches ([guide](../docs/media-fetch.md)) **may-spend**; MCP
 - `blender:assets` - Blender asset library
+- `logo:find` - Finds a brand's original vector logo with its licence and saves the SVG ([guide](../docs/icon-resources.md))
 - `asset:import` - Import an immutable original with provenance and rights; MCP
 - `harness:assets` - Offline request and import of Codex or Claude harness outputs; MCP
 - `asset:board` - Local entity and asset review board; MCP

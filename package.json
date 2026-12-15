@@ -172,6 +172,7 @@
     "realtime:editor": "tsx scripts/realtime-editor.ts",
     "capture:html": "tsx scripts/capture-html.ts",
     "capture:app": "tsx scripts/capture-app.ts",
+    "logo:find": "tsx scripts/logo-find.ts",
     "resolve:handoff": "tsx scripts/resolve-handoff.ts",
     "test:integrations": "RUN_HTML_CAPTURE_TESTS=1 tsx --test --import ./tests/helpers/memory-root.ts --test-concurrency=1 tests/http-stream.test.ts tests/realtime-session.test.ts tests/resolve-worker.test.ts tests/html-capture.test.ts tests/backend-handoff.test.ts",
     "video:workflow": "tsx scripts/video-workflow.ts",

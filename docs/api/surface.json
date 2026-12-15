@@ -71391,8 +71391,14 @@
           "type": "boolean"
         },
         {
+          "default": false,
+          "name": "mobile",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "name": "output",
-          "required": true,
+          "required": false,
           "type": "string"
         },
         {
@@ -71428,6 +71434,12 @@
           "name": "url",
           "required": true,
           "type": "string"
+        },
+        {
+          "default": false,
+          "name": "verify",
+          "required": false,
+          "type": "boolean"
         },
         {
           "default": 1440,
@@ -78806,6 +78818,58 @@
       "spend": "none",
       "unknown": [
         "LocalTaskSchema.options.filter(\n        (task) => ![\"vision.ocr\", \"vision.similarity\", \"vision.classify\", \"vision.matte\"].includes(task),\n      )"
+      ]
+    },
+    {
+      "alias": "logo:find",
+      "flags": [
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "licence",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "out",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "pick",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "url",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/logo-find.ts",
+      "section": "assets",
+      "spend": "none",
+      "unknown": [
+        "`Comma list of sources to search (default: ${LOGO_SOURCES.join(\",\")})`"
       ]
     },
     {

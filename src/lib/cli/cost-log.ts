@@ -39,7 +39,7 @@ export interface CostEntry {
   model: string;
   /** Units consumed and the unit type */
   units: number | null;
-  unitName: "image" | "second" | "minute" | "1k_chars" | "request";
+  unitName: "image" | "second" | "minute" | "1k_chars" | "1k_bytes" | "request";
   /** Multiplier (quality, resolution adjustment) — defaults to 1 */
   multiplier?: number;
   /** Estimated cost in USD (computed via pricing.estimate when not provided) */

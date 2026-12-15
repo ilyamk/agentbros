@@ -4,10 +4,14 @@ import { CliErrorObject, emitProgress, parseArgs, runScript } from "../src/lib/c
 runScript(async () => {
   const args = parseArgs([
     { name: "url", required: true, description: "Page URL, or a local HTML path" },
-    { name: "script", description: "Steps JSON: { steps: [{ at | time, action, ... }] }" },
+    {
+      name: "script",
+      description:
+        "Steps JSON: { steps: [{ at | time, action, selector | target, point? }], track?: { name: target }, mocks?: [{ url, status, json }], data? }; actions include state (window.__tour bridge); a target is { tour } | { testId } | { role, name } | { css }",
+    },
     { name: "fps", type: "number", default: 30, description: "Frames per second" },
     { name: "duration", type: "number", required: true, description: "Seconds to capture" },
-    { name: "output", required: true, description: "Empty output directory" },
+    { name: "output", description: "Empty output directory (not with --verify)" },
     { name: "width", type: "number", default: 1440, description: "Viewport width in CSS pixels" },
     { name: "height", type: "number", default: 900, description: "Viewport height in CSS pixels" },
     { name: "scale", type: "number", default: 2, description: "Device scale factor" },
@@ -25,6 +29,18 @@ runScript(async () => {
       default: false,
       description: "Keep the text caret (it blinks on the wall clock, so frames stop being repeatable)",
     },
+    {
+      name: "verify",
+      type: "boolean",
+      default: false,
+      description: "Run the steps without recording and report every missing or ambiguous target (metadata.issues)",
+    },
+    {
+      name: "mobile",
+      type: "boolean",
+      default: false,
+      description: "Phone emulation: mobile viewport, touch and a mobile user agent",
+    },
     { name: "chrome", description: "Headless Chromium executable (default: Remotion's chrome-headless-shell)" },
   ] as const);
   for (const [name, value] of [
@@ -36,8 +52,10 @@ runScript(async () => {
   ] as const) {
     if (!(value > 0)) throw new CliErrorObject({ code: "INVALID_INPUT", message: `--${name} must be positive` });
   }
+  if (!args.verify && !args.output)
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: "--output is required unless --verify" });
   const { captureApp, captureScriptSchema } = await import("../src/lib/capture-app");
-  let steps: ReturnType<typeof captureScriptSchema.parse>["steps"] = [];
+  let script: ReturnType<typeof captureScriptSchema.parse> = { steps: [] };
   if (args.script) {
     let raw: unknown;
     try {
@@ -54,16 +72,21 @@ runScript(async () => {
         code: "VALIDATION",
         message: `Invalid steps: ${parsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; ")}`,
       });
-    steps = parsed.data.steps;
+    script = parsed.data;
   }
   try {
     const manifest = await captureApp(
       {
         url: args.url!,
-        steps,
+        steps: script.steps,
+        track: script.track,
+        mocks: script.mocks,
+        data: script.data,
+        mobile: args.mobile,
+        mode: args.verify ? "verify" : "capture",
         fps: args.fps,
         durationSec: args.duration,
-        output: args.output!,
+        output: args.output ?? "",
         width: args.width,
         height: args.height,
         scale: args.scale,

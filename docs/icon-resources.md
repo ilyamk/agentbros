@@ -92,6 +92,9 @@ until asset-specific evidence is supplied. Library access is not trademark or
 advertising permission. Existing delivery current-hash human rights reviews remain
 the route for unresolved rights; agents cannot create a user's approval.
 
+`pnpm logo:find --name Telegram` lists vector originals with licences; save the user's
+pick with `--pick <n> --project <id>`.
+
 ## Verification
 
 ```bash
@@ -100,12 +103,10 @@ pnpm resources:icons:verify --live
 pnpm exec tsx --import ./tests/helpers/memory-root.ts --test tests/icon-resources.test.ts
 ```
 
-The first checks actual installed collections and local raster exports in a deleted
-temporary workspace. `--live` additionally contacts Iconify and SVGL, acquires and
-exports real originals. Ordinary unit tests use injected HTTP and need no `.env`.
+The first checks installed collections and local raster exports in a temporary
+workspace; `--live` also acquires and exports originals from Iconify and SVGL.
 MCP tools split search/inspect/list/check from acquire/export and profile mutation.
-The `:read` command aliases identify those read-only MCP tools; CLI users may use
-any documented action with the main command aliases.
+The `:read` aliases name the read-only tools; the main aliases take any action.
 
 Bespoke builds with exported icons must declare `iconUsages` in build.json (an
 array of returned usage records with actual placementId values), or pass usage in
