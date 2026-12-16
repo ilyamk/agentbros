@@ -86,8 +86,8 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 <!-- metrics:start -->
 <table>
   <tr>
-    <td align="center" width="20%"><h2>26</h2><sub>genres<br>(17 ready)</sub></td>
-    <td align="center" width="20%"><h2>362</h2><sub>motion-design<br>blocks (211 verified)</sub></td>
+    <td align="center" width="20%"><h2>27</h2><sub>genres<br>(17 ready)</sub></td>
+    <td align="center" width="20%"><h2>362</h2><sub>motion-design<br>blocks (213 verified)</sub></td>
     <td align="center" width="20%"><h2>24</h2><sub>crew agents<br>on set</sub></td>
     <td align="center" width="20%"><h2>3</h2><sub>formats<br>9:16 · 1:1 · 16:9</sub></td>
     <td align="center" width="20%"><h2>0</h2><sub>API keys needed<br>to render</sub></td>
@@ -114,7 +114,7 @@ From a 15-second Reel to a launch film, a tutorial, a lesson or a whole campaign
 
 ## 🏆 Premieres
 
-<sub>Two finished films, made end to end in this repository by Claude Code and Codex, each with the sentence that started it. Click a preview to watch the full film with sound.</sub>
+<sub>Two finished films and a product walkthrough, made end to end in this repository by Claude Code and Codex, each with the sentence that started it. Click a film preview to watch it in full with sound.</sub>
 
 ### OKKO · *An ordinary day* · 30-second product film
 
@@ -171,6 +171,28 @@ The final cut, every shot and the end card:
 | 💵 Cost | About $5.60 estimated for generation; the breakdown film rendered locally for $0 |
 
 <sub>Source scene: *Iron Man 2* (Marvel Studios), used as a VFX study. Trademarks belong to their owners.</sub>
+
+### OKKO · *Goals* · 40-second walkthrough on your own desktop
+
+<p align="center"><a href="docs/walkthroughs.md"><img alt="The OKKO app on a macOS desktop. The cursor moves from one goal card to the next as the voice names them, captions under it and a talking presenter in a circle in the corner" src="https://github.com/ilyamk/agentbros/releases/download/premieres/okko-goals-walkthrough.webp" width="100%"></a></p>
+
+<p align="center"><sub>Screen walkthrough · 6 s opening of a 40 s film · 16:9 · silent preview, the film has a voice and music</sub></p>
+
+The brothers recorded a real app, not a mock-up: the OKKO Mac app running on its demo workspace with made-up people, inside a macOS desktop. Every line of the voiceover is anchored to a word, so the cursor lands on the goal card when the voice says "people" and on the next card when it says "investors". The presenter in the circle was animated from a single photo.
+
+<details>
+<summary><b>The script behind the walkthrough</b></summary>
+
+| | |
+|---|---|
+| The request (translated from Russian) | "Study the platform and make three one-minute screencast promos on its three most important, dynamic topics. Use 2D with a voiceover and my desktop for all of them." |
+| Playbook | [`screen-walkthrough`](playbooks/screen-walkthrough/AGENTS.md): a scripted walkthrough, [guide](docs/walkthroughs.md) |
+| How | The script names each target on screen and the word that triggers it; `walkthrough:verify` checks every target in the real app before any spend. The whole chapter is read as one ElevenLabs v4 take, cut into beats by the provider's word timings, and the capture and camera follow those cuts. |
+| What the user approved | The voice, how "OKKO" is pronounced (one of two samples), the music (one of two generated tracks), each paid step's price |
+| Paid, at list price | Voice ≈ $0.06 for the whole 40 s film, music $0.32 for two tracks shared by six films, presenter ≈ $0.46 (VEED Fabric 1.0, 480p, 5.7 s). Capture and rendering are local. |
+| Commands | `walkthrough:verify`, `walkthrough:voice`, `walkthrough:time`, `walkthrough:capture`, `walkthrough:render` |
+
+</details>
 
 **From the community**
 
@@ -229,9 +251,9 @@ Verified community films will appear here. [Share a showcase](docs/showcases.md)
 
 <!-- Keep the three newest user-facing items, dated, each linking to what changed. -->
 
+- **2026-12-15** · Scripted walkthroughs: a voiced tour of your real app on your own desktop, with the cursor landing on each thing the moment the voice names it, the whole voiceover read as one expressive take, and captions and music. [See one →](#premieres) · [Walkthroughs →](docs/walkthroughs.md)
 - **2026-12-10** · Micro-drama series: a vertical drama with a season arc, a cliffhanger in every episode and the same cast from approved character cards, from pilot to season; the console now shows what each video cost and what the agent is doing. [Micro-drama →](playbooks/micro-drama/AGENTS.md)
 - **2026-12-05** · Reel effects on your own talk: camera punches, a word behind your head, checklists that tick on the spoken word, stamps and whip-pans, each tied to a word of the transcript, at an intensity from 1 to 5. [Reel FX →](docs/reel-fx.md)
-- **2026-11-16** · Campaigns: one brief becomes many accountable videos, with A/B hooks, one video per catalogue row, monthly series and language versions. [Campaign production →](docs/campaign-production.md)
 
 <a id="who-its-for"></a>
 
@@ -1032,7 +1054,7 @@ Find any command with `pnpm commands --query <word>`; `pnpm next --project <id>`
 - **Your product, your access.** Real-UI shots need the real app or site running; the agents ask when the source isn't obvious.
 - **Generation costs money.** Rendering is local and needs no provider account; image, video, voice and music models run on your own provider accounts and budgets.
 - **Some genres are in beta.** Their methods are still drafts (marked <img alt="beta" src="https://img.shields.io/badge/beta-f59e0b?style=flat-square"> above); Vork 3D is experimental.
-- **Early access.** Two premieres so far, both made with the maintainer as the client; community films are still to come.
+- **Early access.** Three premieres so far, all made with the maintainer as the client; community films are still to come.
 - **Larger companies may need two licences.** A company with more than three Personnel needs our commercial licence for production use, and a for-profit company with more than three employees also needs a Remotion Company License to render ([FAQ](#faq), [licence](#licence)).
 
 <details>

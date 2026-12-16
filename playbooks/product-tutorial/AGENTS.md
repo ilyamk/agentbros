@@ -1,6 +1,6 @@
 # Product tutorial playbook
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 Choose it when the film teaches one task in a real web or mobile product (tutorial, how-to, walkthrough, onboarding, help-centre video). Otherwise: selling the product is [product-promo](../product-promo/AGENTS.md); what changed in a release, [feature-update](../feature-update/AGENTS.md); a store page video, [app-store-preview](../app-store-preview/AGENTS.md); an idea rather than a product's screens, [explainer](../explainer/AGENTS.md). The user's own screencast stays here through the footage alternative; its cut mechanics are [footage-edit](../footage-edit/AGENTS.md)'s.
 

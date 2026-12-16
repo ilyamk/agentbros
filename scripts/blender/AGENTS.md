@@ -1,6 +1,6 @@
 # Blender shots — Agent Rules
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 [Corona](../../docs/optical-lab.md) uses Geometry Nodes and the studio HDRI for a 120-frame iris reveal.
 

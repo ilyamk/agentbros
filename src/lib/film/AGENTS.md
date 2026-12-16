@@ -1,6 +1,6 @@
 # Film engine — Agent Rules
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 Routes, briefs and gates. Follow [the chain](../../../docs/production-chain.md) and `pnpm film:next`.
 
