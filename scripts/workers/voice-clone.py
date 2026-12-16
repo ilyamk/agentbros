@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -129,7 +130,7 @@ def prepare(root: Path, model: Model) -> None:
         (refs / "main").write_text(repo["revision"], encoding="utf-8")
 
 
-@contextlib.contextmanager
+@contextmanager
 def quiet() -> Generator[None]:
     """Keep library chatter off stdout, which carries one JSON line."""
     with contextlib.redirect_stdout(sys.stderr):
