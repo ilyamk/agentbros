@@ -83,6 +83,7 @@ export const FilmTypeSchema = z.enum([
   "explainer",
   "collage",
   "replica",
+  "walkthrough",
 ]);
 
 export type FilmType = z.infer<typeof FilmTypeSchema>;

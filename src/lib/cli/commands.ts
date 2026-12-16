@@ -47,6 +47,7 @@ export interface CommandEntry {
 
 /** Catalogue lines for command families: label and guide. */
 export const FAMILIES = {
+  walkthrough: { label: "scripted product walkthroughs, from script to package", guide: "docs/walkthroughs.md" },
   campaign: { label: "Campaigns", guide: "docs/campaign-production.md" },
   vork: { label: "Vork local 3D and VFX", guide: "docs/vork.md" },
   models: { label: "Cross-provider model tools", guide: "docs/higgsfield.md" },
@@ -2883,6 +2884,168 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
         "none",
         NOT_YET,
         "Finds a brand's original vector logo with its licence and saves the SVG",
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:script",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Validates walkthrough.json and writes its readable view",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:voice",
+          "walkthrough.ts",
+          "render",
+          "none",
+          LOCAL_ENGINE,
+          "Voice takes with word timings, changed lines only",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:time",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Compiles capture steps and timeline from script and takes",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:capture",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Records each chapter of the real product frame by frame",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:verify",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Checks every target against the product without recording",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:render",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Renders each chapter in its style, with camera, cursor, captions and sound",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "style", "preset", "template", "screen studio", "стиль", "шаблон", "пресет"],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:style",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Lists, shows and saves walkthrough styles",
+        ),
+      ),
+    ),
+  ),
+  k(
+    [
+      "walkthrough",
+      "package",
+      "youtube",
+      "subtitles",
+      "storyboard",
+      "card",
+      "naming",
+      "упаковать",
+      "субтитры",
+      "раскадровка",
+      "карточка",
+    ],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:package",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Final names, captions, YouTube card, storyboard, screens manifest",
+        ),
+      ),
+    ),
+  ),
+  k(
+    ["walkthrough", "drift", "stale", "outdated", "reshoot", "screens", "устарел", "переснять", "изменился"],
+    g(
+      "docs/walkthroughs.md",
+      c(
+        "walkthrough:drift",
+        "walkthrough.ts",
+        "qa",
+        "none",
+        NOT_YET,
+        "Lists published beats whose product screens have changed",
       ),
     ),
   ),

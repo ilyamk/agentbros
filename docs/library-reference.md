@@ -29,6 +29,7 @@ Keys in `.env` (template: `.env.example`). Clients in `src/lib/apis/`.
 
 | Service | Env var | Use | Client |
 |---------|---------|-----|--------|
+| Fish Audio | `FISH_AUDIO_API_KEY` | Voiceover with library or cloned voices (S3 Pro) | `speech/fish.ts` |
 | ElevenLabs | `ELEVENLABS_API_KEY` | TTS, music, transcription, **forced alignment** (word-level timestamps); ElevenLabs SFX runs through fal in `sfx:generate` | `elevenlabs/tts.ts` (TTS, alignment), `elevenlabs-music.ts`, `elevenlabs-scribe.ts`, typed studio commands in `elevenlabs/` |
 | Unsplash, Pexels, Pixabay | `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY`, `PIXABAY_API_KEY` | Stock photos (all three) and video (Pexels, Pixabay) | `resources/stock/` through `ResourceService` |
 | Freesound | `FREESOUND_API_KEY` | Sound effects (CC0) | `apis/freesound.ts` |

@@ -44,7 +44,7 @@ A replica whose `pipeline/replica-rights.json` (the user's answer, from `film:ri
 
 Educational content and declared facts require a current story-bound `claimsReview` with source URLs and explicit claim IDs, plus `declaredClaims` identifying text and scene. Embedded facts must match those declarations. Spoken declarations are checked against available aligned caption text. The check does not independently verify factual truth.
 
-The encoded video is probed for exact dimensions, actual 30fps and compiled duration, then fully decoded. Audio must satisfy the explicit LUFS tolerance and true-peak ceiling. Requested SRT/VTT files require real aligned cues. Missing variants, stale alignment/media/code, unbound outputs, unresolved generation jobs, errors and budget overruns block production. Published generation without an invoice produces a warning while retaining its financial commitment; estimated cost is never presented as actual/free billing.
+Match `profile` to the render's `--profile`. The encoded video is probed for exact dimensions, actual 30fps and compiled duration, then fully decoded. Audio must satisfy the explicit LUFS tolerance and true-peak ceiling. Requested SRT/VTT files require real aligned cues. Missing variants, stale alignment/media/code, unbound outputs, unresolved generation jobs, errors and budget overruns block production. Published generation without an invoice warns and keeps its financial commitment; an estimate is never presented as billing.
 
 To deliver separately supplied caption or speaker tracks, add `timeline: true` and an ordered `subtitleTracks` selection to the complete request, and omit legacy `subtitles`:
 

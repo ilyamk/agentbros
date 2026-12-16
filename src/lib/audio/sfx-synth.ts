@@ -6,6 +6,8 @@ export const SYNTH_SFX_KINDS = [
   "riser",
   "whoosh",
   "click",
+  "tap",
+  "air",
   "tick",
   "pop",
   "glass",
@@ -180,6 +182,37 @@ export function synthesiseSfx(spec: SynthSfxSpec): SynthSfx {
         0.06,
         (t) => 0.7 * high(noise(), 5000, 0.7).high * Math.exp(-t * 900) + Math.sin(TAU * f * t) * Math.exp(-t * 260),
       );
+      break;
+    }
+    case "tap": {
+      // A modern pointer tap (trackpad, quiet mouse): a rounded body around 190 Hz and a muffled tick, no bright
+      // snap. Measured centroid about 1 kHz against the plain click's 3.3 kHz.
+      const low = svf();
+      const body = 190 * vary(0.05),
+        tick = 1150 * vary(0.06);
+      samples = render(0.07, (t) => {
+        const attack = Math.min(1, t / 0.0015);
+        return (
+          attack *
+          (0.25 * Math.sin(TAU * body * t) * Math.exp(-t * 300) +
+            0.9 * Math.sin(TAU * tick * t) * Math.exp(-t * 300) +
+            0.5 * low(noise(), 2400, 0.6).low * Math.exp(-t * 650))
+        );
+      });
+      break;
+    }
+    case "air": {
+      // The camera's move: dark air that swells and settles, no hiss and no sharp front, to sit far under the voice.
+      const length = 0.55 * vary(0.06),
+        peakAt = 0.45;
+      const band = svf();
+      samples = render(length, (t, i, n) => {
+        const p = i / n;
+        const shape =
+          Math.sin(Math.PI * Math.min(1, p < peakAt ? p / peakAt / 2 : 0.5 + (p - peakAt) / (1 - peakAt) / 2)) ** 2;
+        return band(noise(), 180 + 520 * shape, 0.9).low * shape;
+      });
+      alignSec = peakAt * (samples.length / SFX_SAMPLE_RATE);
       break;
     }
     case "tick": {

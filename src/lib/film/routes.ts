@@ -401,10 +401,65 @@ export const FILM_ROUTES: Record<FilmType, FilmTypeRoute> = {
       "Product screens are the user's real product",
     ],
   },
+  walkthrough: {
+    type: "walkthrough",
+    title: "Walkthrough",
+    line: "a narrated screencast of the real product, recorded from one script: the cursor clicks as each control is named, the camera follows the voice, re-run when the interface changes (draft: run the walkthrough:* commands, not film:next)",
+    off: [
+      "truth",
+      "reference",
+      "strategy",
+      "discovery",
+      "ideas",
+      "idea-review",
+      "concept",
+      "script-variants",
+      "script-review",
+      "beat-sheet",
+      "animatic",
+    ],
+    material: "captures of the real product, recorded by walkthrough:capture on the frames the voice needs",
+    narration: "the author's voice reading each beat; local draft takes first",
+    tools: {
+      script: [
+        repoPath(
+          "docs/walkthroughs.md",
+          "the script is walkthrough.json: chapters, beats, actions on words, focus, camera",
+        ),
+        cmd("walkthrough:verify", "every target resolves on the product before anything is voiced"),
+        cmd("walkthrough:script", "validate; script.md for the user's approval by the JSON's hash"),
+      ],
+      narration: [
+        cmd("walkthrough:voice", "local draft takes and word timings, changed lines only"),
+        ...NARRATION_TOOLS,
+      ],
+      material: [
+        cmd("walkthrough:time", "capture steps and timeline per chapter and locale"),
+        cmd("walkthrough:capture", "record each chapter frame by frame on the page clock"),
+        repoPath("docs/real-ui.md", "the product's own screens with demo data, never a drawn stand-in"),
+      ],
+      look: [
+        repoPath("docs/walkthroughs.md", "stage: wallpaper, window width, radius, captions in walkthrough.json"),
+        block("mesh-gradient", "the stage's blurred wallpaper"),
+      ],
+      build: [
+        cmd("walkthrough:render", "stage, automatic camera, humanlike cursor, captions, voice and clicks"),
+        CUE_SOUNDS,
+      ],
+      sound: [...OPTIONAL_AUDIO, CUE_SOUNDS],
+    },
+    reference:
+      "A screencast or product tour: match how long a screen is held, how deep the camera reads it and how the pointer moves; take no layouts.",
+    qa: [
+      "Every click lands on the word that names its control",
+      "UI text readable at playback size after the zoom; the screen never shown above 1:1 capture pixels",
+      "Real captures of the product with demo data; no drawn placeholder, no real person's data",
+    ],
+  },
 };
 
 /** Types that are a route of their own and never join another as a hybrid. */
-export const STANDALONE_TYPES: readonly FilmType[] = ["replica"];
+export const STANDALONE_TYPES: readonly FilmType[] = ["replica", "walkthrough"];
 
 export const filmTypeOf = (value: unknown): FilmType | undefined => {
   const result = FilmTypeSchema.safeParse(value);

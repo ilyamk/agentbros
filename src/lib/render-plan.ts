@@ -1,3 +1,4 @@
+import { renderCliFlags, renderProfile, type RenderProfile } from "./render-profiles";
 import { SubjectTrackSchema } from "../types/subject-track";
 import { selectVizVariants } from "./viz/timeline";
 import { ChapterInspectionInputs, UnsupportedChapterInspection } from "./longform/inspection-inputs";
@@ -90,6 +91,8 @@ export function planProjectRender(
     timeline?: boolean;
     audioMaster?: string;
     captions?: "on" | "off";
+    /** Render quality profile (src/lib/render-profiles.ts); project timelines are 30 fps, so a 60 fps profile is refused. */
+    profile?: string;
     /** Internal local inspection only; never exposed by CLI/API request schemas. */
     readonlyInspection?: ChapterInspectionInputs;
     /**
@@ -462,6 +465,20 @@ export function planProjectRender(
       windows: track.mattes.map(({ startFrame, endFrame, pattern }) => ({ startFrame, endFrame, pattern })),
     };
   }
+  let profile: RenderProfile;
+  try {
+    profile = renderProfile(options.profile);
+  } catch (error) {
+    throw new CliErrorObject({
+      code: "INVALID_INPUT",
+      message: error instanceof Error ? error.message : String(error),
+    });
+  }
+  if (profile.fps !== 30)
+    throw new CliErrorObject({
+      code: "INVALID_INPUT",
+      message: `Profile ${profile.id} renders ${profile.fps} fps; project timelines are authored at 30 fps (use draft, standard or master-4k; 60 fps is for walkthroughs)`,
+    });
   const jobs = formats.map((fmt) => {
     const props = freezeRenderData({
       ...projectToVideoProps(project, projectId, fmt, voiceoverEnabled),
@@ -523,7 +540,16 @@ export function planProjectRender(
       durationInFrames,
       props,
       command: "pnpm",
-      args: ["exec", "remotion", "render", compositionId, outputFile, "--props", JSON.stringify(props)],
+      args: [
+        "exec",
+        "remotion",
+        "render",
+        compositionId,
+        outputFile,
+        "--props",
+        JSON.stringify(props),
+        ...(profile.id === "standard" ? [] : renderCliFlags(profile)),
+      ],
     };
   });
   return { projectId, name: project.name, jobs, chartQuantities };
