@@ -1,6 +1,6 @@
 # Components — Agent Rules
 
-Last updated: 2026-12-14
+Last updated: 2026-12-16
 
 Compositions and scene components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here.
 

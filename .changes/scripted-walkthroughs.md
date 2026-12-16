@@ -2,7 +2,7 @@
 category: command
 bump: minor
 breaking: false
-pr: 0
+pr: 151
 authors: [ilyamk]
 harness: claude-code
 deps: Remotion's own player (@remotion/player, pinned to the same 4.0.548 as the other Remotion packages) shows the app replica blocks in the browser page that a walkthrough captures.

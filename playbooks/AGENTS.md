@@ -1,6 +1,6 @@
 # Playbooks — Agent Rules
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 A playbook is one kind of content task, named the way a user asks for it ("cut my recording and add subtitles", "a product tutorial"). It is the orchestrator's first decision: the method, quality bar and tools for that task, pointing into the registries below it, never restating them.
 

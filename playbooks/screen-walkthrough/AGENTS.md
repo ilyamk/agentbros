@@ -1,6 +1,6 @@
 # Screen walkthrough playbook
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 Choose it when a narrated walkthrough of a real website or app is made from one script and must look styled (zooms, a humanlike cursor, a device or frame, a background), be re-made when the interface changes, or be made in more languages; a promo told by walking through the product is its `walkthrough-promo` variant. A screencast the user recorded is [product-tutorial](../product-tutorial/AGENTS.md); a promo built from motion design around the product, [product-promo](../product-promo/AGENTS.md).
 
