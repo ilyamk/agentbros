@@ -36,7 +36,7 @@
 
 ### Guides and documentation
 
-- The README shows the first product walkthrough as the third premiere, with the request, the method and the paid steps behind it.
+- The README shows the first product walkthrough as the third premiere, with the request, the method and the paid steps behind it. ([#152](https://github.com/ilyamk/agentbros/pull/152))
 
 ### Contributors
 
