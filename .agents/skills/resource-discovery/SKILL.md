@@ -50,6 +50,8 @@ For supplied public post or track links, use `pnpm media:fetch --project ID --ur
 
 ## Icons and logos
 
+A brand's logo is found, never drawn or traced: `pnpm logo:find --name Telegram` lists vector originals with licences; the user picks (`--pick <n> --project <id>`).
+
 For a visual metaphor, brand mark or wordmark, read [project icon resources](../../../docs/icon-resources.md). Check `pnpm resources:icon-profile --project ID --action show`, search/inspect before acquire, and preserve the returned usage IDs and public paths. Use the existing icon-visual block; keep one family per project. Brand rights remain separate from the library licence.
 
 ## Expanded Openverse discovery
