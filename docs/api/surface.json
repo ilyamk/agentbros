@@ -69184,6 +69184,11 @@
       "alias": "audio:events",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -69203,7 +69208,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -69232,6 +69238,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -69269,6 +69287,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -77985,6 +78008,11 @@
       "alias": "image:describe",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -78004,7 +78032,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -78033,6 +78062,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -78070,6 +78111,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -79603,6 +79649,11 @@
       "alias": "media:vision",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -79622,7 +79673,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -79651,6 +79703,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -79688,6 +79752,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -86466,6 +86535,11 @@
       "alias": "text:analyse",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -86485,7 +86559,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -86514,6 +86589,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -86551,6 +86638,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -86584,6 +86676,11 @@
       "alias": "text:assist",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -86603,7 +86700,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -86632,6 +86730,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -86669,6 +86779,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -86702,6 +86817,11 @@
       "alias": "text:translate",
       "flags": [
         {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
           "choices": [
             "summarise",
             "tags",
@@ -86721,7 +86841,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -86750,6 +86871,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -86787,6 +86920,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -87630,8 +87768,541 @@
       ]
     },
     {
+      "alias": "voice:clone",
+      "flags": [
+        {
+          "choices": [
+            "take",
+            "register",
+            "clone",
+            "list"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "consent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "choices": [
+            "fish",
+            "minimax"
+          ],
+          "default": "fish",
+          "name": "engine",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "force",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "operation-id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "short": "p",
+          "type": "string"
+        },
+        {
+          "name": "retake",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "text-file",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "transcript",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "voice",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/voice-take.ts",
+      "section": "generation",
+      "spend": "paid",
+      "unknown": []
+    },
+    {
+      "alias": "voice:list",
+      "flags": [
+        {
+          "choices": [
+            "take",
+            "register",
+            "clone",
+            "list"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "consent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "choices": [
+            "fish",
+            "minimax"
+          ],
+          "default": "fish",
+          "name": "engine",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "force",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "operation-id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "short": "p",
+          "type": "string"
+        },
+        {
+          "name": "retake",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "text-file",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "transcript",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "voice",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/voice-take.ts",
+      "section": "generation",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "voice:register",
+      "flags": [
+        {
+          "choices": [
+            "take",
+            "register",
+            "clone",
+            "list"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "consent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "choices": [
+            "fish",
+            "minimax"
+          ],
+          "default": "fish",
+          "name": "engine",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "force",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "operation-id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "short": "p",
+          "type": "string"
+        },
+        {
+          "name": "retake",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "text-file",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "transcript",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "voice",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/voice-take.ts",
+      "section": "generation",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "voice:take",
+      "flags": [
+        {
+          "choices": [
+            "take",
+            "register",
+            "clone",
+            "list"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "consent",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "emotion",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "choices": [
+            "fish",
+            "minimax"
+          ],
+          "default": "fish",
+          "name": "engine",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "force",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "operation-id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "output",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "short": "p",
+          "type": "string"
+        },
+        {
+          "name": "retake",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "speaker",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "text-file",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "tone",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "transcript",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "voice",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/voice-take.ts",
+      "section": "generation",
+      "spend": "paid",
+      "unknown": []
+    },
+    {
       "alias": "voiceover:local",
       "flags": [
+        {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
         {
           "choices": [
             "summarise",
@@ -87652,7 +88323,8 @@
         {
           "choices": [
             "apple",
-            "portable"
+            "portable",
+            "clone"
           ],
           "name": "engine",
           "required": false,
@@ -87681,6 +88353,18 @@
         },
         {
           "name": "language",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "voxcpm2",
+            "qwen3-tts",
+            "chatterbox",
+            "zonos3",
+            "higgs3"
+          ],
+          "name": "model",
           "required": false,
           "type": "string"
         },
@@ -87718,6 +88402,11 @@
           "name": "scene",
           "required": false,
           "type": "string"
+        },
+        {
+          "name": "seed",
+          "required": false,
+          "type": "number"
         },
         {
           "name": "source-language",
@@ -88209,6 +88898,7 @@
     "AGENTBROS_SETUP_APPLIED",
     "AGENTBROS_STEP_GUARD",
     "AGENTBROS_UV",
+    "AGENTBROS_VOICES_DIR",
     "AGENTBROS_WORKFLOW_BROWSER",
     "AI_VIDEO_CREATOR_MODEL_CACHE",
     "APIFY_TOKEN",
@@ -88225,6 +88915,7 @@
     "DEBUG",
     "ELEVENLABS_API_KEY",
     "FAL_KEY",
+    "FISH_AUDIO_API_KEY",
     "FOOTAGE_UVX",
     "FREESOUND_API_KEY",
     "FREESOUND_OAUTH_TOKEN",
@@ -194420,14 +195111,19 @@
             "type": "string"
           },
           "__schema10": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema11": {
             "default": [],
             "items": {
-              "$ref": "#/$defs/__schema11"
+              "$ref": "#/$defs/__schema12"
             },
             "maxItems": 100,
             "type": "array"
           },
-          "__schema11": {
+          "__schema12": {
             "maxLength": 200,
             "minLength": 1,
             "type": "string"
@@ -194464,6 +195160,9 @@
               },
               "text": {
                 "$ref": "#/$defs/__schema7"
+              },
+              "tone": {
+                "$ref": "#/$defs/__schema10"
               }
             },
             "required": [
@@ -194497,7 +195196,7 @@
             "$ref": "#/$defs/__schema1"
           },
           "protectedTerms": {
-            "$ref": "#/$defs/__schema10"
+            "$ref": "#/$defs/__schema11"
           },
           "sourceLanguage": {
             "$ref": "#/$defs/__schema2"
@@ -194540,6 +195239,11 @@
           "__schema3": {
             "minimum": 0,
             "type": "number"
+          },
+          "__schema4": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
           }
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -194556,6 +195260,9 @@
           },
           "text": {
             "$ref": "#/$defs/__schema1"
+          },
+          "tone": {
+            "$ref": "#/$defs/__schema4"
           }
         },
         "required": [

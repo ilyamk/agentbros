@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-13
+Last updated: 2026-12-15
 
 ![Claude and Codex at a whiteboard showing the repository architecture](readme/architecture-cover.jpg)
 
@@ -109,6 +109,7 @@ Shot-level 3D techniques are discoverable through the motion library catalogue. 
 | `apps/console/`                      | Studio console UI (Vite, React, shadcn/ui): shell, route panels, media viewer, timeline review; built to `out/console/dist/`; never imported from `src/`, no determinism law                                                                                                                | [console](../apps/console/AGENTS.md), [guide](console.md)    |
 | `src/lib/console/`                   | Console server and daemon; event journal (`journal.ts`); projector `view/` (read model from the project's files); decisions (`actions.ts`, `apply.ts`, `inbox.ts`, `grant.ts`, `intent.ts`), control, cards, ratings, notifications, metrics, snapshot; `review/` hosts the review services | [guide](console.md), [RFC 0004](rfcs/0004-studio-console.md) |
 | `src/lib/local-server/`              | Loopback HTTP security shared by the console and the review servers: token, Host and Origin checks, bodies, CSP, path confinement, Range                                                                                                                                                    | [guide](console.md#security-model)                           |
+| `src/lib/speech/` voices | Voice cards with consent (`voice-card.ts`), tones per engine (`tone.ts`), Fish Audio (`fish.ts`), local cloning (`clone-voice.ts` and `scripts/workers/voice-clone.py`) | [speech](voice-cloning.md) |
 | `scripts/hooks/`                     | Harness hooks for Claude Code and Codex (`agentbros-hook.mjs`: observe, guard, orient, relay, present, surface, wake) and the console status line; plain Node                                                                                                                                        | [harnesses](harnesses.md#hooks)                              |
 | `examples/`                          | Schema-tested workflow requests                                                                                                                                                                                                                                                             | [workflows](workflows.md)                                    |
 | `.github/`                           | CI, bots, release provenance                                                                                                                                                                                                                                                                | [GitHub](github.md)                                          |

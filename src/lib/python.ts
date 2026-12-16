@@ -17,6 +17,7 @@ export type PythonProfile =
   | "offset"
   | "asr"
   | "portable-voice"
+  | "voice-clone"
   | "vad"
   | "diarize"
   | "sfx-index"

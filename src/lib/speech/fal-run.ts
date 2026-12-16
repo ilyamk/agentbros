@@ -211,23 +211,49 @@ const LANGUAGE_NAMES: Record<string, string> = {
 };
 
 /** Generate one scene as MP3; only explicit provider word times produce a caption sidecar. */
-export async function runFalVoiceover(run: FalSpeechRun & { text: string; voice?: string }) {
+export const MINIMAX_TTS = "fal-ai/minimax/speech-2.8-hd";
+export const MINIMAX_EMOTIONS = ["happy", "sad", "angry", "fearful", "disgusted", "surprised", "neutral"] as const;
+export type MinimaxEmotion = (typeof MINIMAX_EMOTIONS)[number];
+
+export async function runFalVoiceover(run: FalSpeechRun & { text: string; voice?: string; emotion?: MinimaxEmotion }) {
   if (!run.output.endsWith(".mp3"))
     throw new CliErrorObject({ code: "INVALID_INPUT", message: "Voiceover output must end in .mp3." });
   const qwen = run.endpoint === "fal-ai/qwen-3-tts/text-to-speech/1.7b";
-  if (!qwen && run.endpoint !== "elevenlabs/tts/eleven-v4")
+  const minimax = run.endpoint === MINIMAX_TTS;
+  if (!qwen && !minimax && run.endpoint !== "elevenlabs/tts/eleven-v4")
     throw new CliErrorObject({
       code: "INVALID_INPUT",
       message: "Use a verified speech voiceover endpoint from docs/fal-catalogue.md.",
     });
   const language = run.language ? (LANGUAGE_NAMES[run.language] ?? run.language) : undefined;
-  const input = {
-    text: run.text,
-    ...(run.voice ? { voice: run.voice } : {}),
-    ...(qwen
-      ? { ...(language ? { language } : {}) }
-      : { timestamps: true, output_format: "mp3_44100_128", ...(run.language ? { language_code: run.language } : {}) }),
-  };
+  if (run.emotion && !minimax)
+    throw new CliErrorObject({ code: "INVALID_INPUT", message: `${run.endpoint} takes no emotion setting.` });
+  const input = minimax
+    ? {
+        prompt: run.text,
+        // The studio's languages by name; any other is left to the model to detect.
+        language_boost: run.language ? (LANGUAGE_NAMES[run.language] ?? "auto") : "auto",
+        output_format: "url",
+        voice_setting: {
+          voice_id: run.voice ?? "Wise_Woman",
+          speed: 1,
+          vol: 1,
+          pitch: 0,
+          ...(run.emotion ? { emotion: run.emotion } : {}),
+        },
+        audio_setting: { format: "mp3", sample_rate: 44100, bitrate: 256000, channel: 1 },
+      }
+    : {
+        text: run.text,
+        ...(run.voice ? { voice: run.voice } : {}),
+        ...(qwen
+          ? { ...(language ? { language } : {}) }
+          : {
+              timestamps: true,
+              output_format: "mp3_44100_128",
+              ...(run.language ? { language_code: run.language } : {}),
+            }),
+      };
   const wordsPath = run.output.replace(/\.mp3$/, ".words.json");
   if (
     !run.dryRun &&

@@ -743,6 +743,8 @@ export const en = {
     higgsfield: "Enter the Higgsfield ID and secret separated by a colon.",
     openverse: "Set or remove the Openverse client ID and secret together.",
     integrations: {
+      FISH_AUDIO_API_KEY:
+        "Fish Audio is a voice service. Connect it for expressive voiceover in library voices or a voice you have permission to clone, including natural Russian.",
       ELEVENLABS_API_KEY:
         "ElevenLabs is an AI audio platform. Connect it to generate voiceovers, music and sound effects, transcribe speech and align captions.",
       FAL_KEY:

@@ -10,6 +10,7 @@ How to clone Agent Bros. Pictures, install everything it needs, check the result
 
 | Tool | Needed for | macOS | Debian / Ubuntu | Windows |
 |---|---|---|---|---|
+| `FISH_AUDIO_API_KEY` | paid | voiceover with library or cloned voices (Fish Audio S3 Pro) |
 | git | cloning and updates | `xcode-select --install` | `sudo apt-get install -y git` | `winget install Git.Git` |
 | Node.js 26.13.1 (24.22.3 reserve) | everything | `nvm install && nvm use` | `nvm install && nvm use` | Install the exact `.nvmrc` version with nvm-windows |
 | pnpm (pinned in `package.json`) | everything | `npm install --global pnpm@12.21.0 --allow-scripts=pnpm` | `npm install --global pnpm@12.21.0 --allow-scripts=pnpm` | `npm install --global pnpm@12.21.0 --allow-scripts=pnpm` |

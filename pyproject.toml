@@ -51,6 +51,9 @@ asr = [
     "parakeet-mlx==0.7.0; sys_platform == 'darwin' and platform_machine == 'arm64'",
     "mlx==0.32.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
 ]
+voice-clone = [
+    "mlx-audio==0.6.11; sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
 portable-voice = [
     "sherpa-onnx==2.0.2",
     "numpy==2.5.5",
@@ -184,6 +187,7 @@ conflicts = [[
     { group = "offset" },
     { group = "asr" },
     { group = "portable-voice" },
+    { group = "voice-clone" },
     { group = "vad" },
     { group = "diarize" },
     { group = "sfx-index" },

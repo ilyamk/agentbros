@@ -49,6 +49,14 @@ export const ENV_KEYS: readonly EnvKey[] = [
     goals: ["voiceover", "music", "sfx", "transcription"],
   },
   {
+    name: "FISH_AUDIO_API_KEY",
+    service: "Fish Audio",
+    cost: "paid",
+    unlocks: "expressive voiceover with library or cloned voices (S3 Pro, native Russian)",
+    signup: "https://fish.audio/app/api-keys",
+    goals: ["voiceover"],
+  },
+  {
     name: "FAL_KEY",
     service: "fal.ai",
     cost: "paid",
@@ -194,7 +202,7 @@ export const SETUP_GOALS: readonly GoalSpec[] = [
   {
     id: "voiceover",
     label: "Generated voiceover",
-    anyOf: ["ELEVENLABS_API_KEY"],
+    anyOf: ["ELEVENLABS_API_KEY", "FISH_AUDIO_API_KEY", "FAL_KEY"],
     withoutKeys: "the user's own recorded voice",
   },
   {

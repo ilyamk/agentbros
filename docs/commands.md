@@ -276,6 +276,10 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `generate:meme` - generate:image with gpt-image-2 **paid**
 - `generate:video` - Legacy-compatible video generation with budget guards **paid**; MCP
 - `generate:voiceover` - ElevenLabs or fal voiceover for every scene or one --scene **paid**; MCP
+- `voice:take` - One Fish Audio or MiniMax narrator take, quoted first **paid**
+- `voice:register` - Register a consented voice to clone
+- `voice:clone` - Upload a registered voice to Fish Audio **paid**
+- `voice:list` - Voices registered for cloning
 - `generate:music` - ElevenLabs Music, or a fal music model as a durable job **paid**; MCP
 - `generate:stream` - One bounded HTTP image stream; offline plan unless --execute **paid**; MCP
 - `generate:realtime` - One bounded realtime session; offline plan by default **paid**; MCP

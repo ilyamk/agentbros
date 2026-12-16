@@ -21,7 +21,7 @@ import {
   resolveFalSnapshotForPlan,
   validateFalOperationResult,
 } from "../src/lib/providers/fal-operations";
-import { findCatalogEntry, readCachedApiModel } from "../src/lib/models/fal-catalog";
+import { findCatalogEntry, readCachedApiModel, resetCatalogCache } from "../src/lib/models/fal-catalog";
 import { openApiRoutes } from "../src/lib/providers/fal-openapi";
 import { extractArtifacts } from "../src/lib/providers/fal-results";
 import { quoteInputForPlan } from "../src/lib/providers/fal-quote-input";
@@ -349,6 +349,39 @@ test("fal voiceover converts WAV to MP3, publishes word sidecar only when suppli
   await assert.rejects(
     runFalVoiceover({ ...run, endpoint: cases[3]!.endpoint, voice: "Ryan", language: "id", force: true }),
     /enum|one of/,
+  );
+});
+
+test("MiniMax gets its language by name, one emotion and a quote per started thousand characters", async () => {
+  const minimax = "fal-ai/minimax/speech-2.8-hd";
+  useTempFalCatalog([{ endpoint: minimax }]);
+  try {
+    const plan = await runFalVoiceover({
+      endpoint: minimax,
+      text: "Привет.",
+      language: "ru",
+      emotion: "happy",
+      output: path.join(root, "minimax.mp3"),
+      dryRun: true,
+    });
+    const input = plan.metadata.input as { language_boost: string; voice_setting: { emotion: string } };
+    assert.equal(input.language_boost, "Russian");
+    assert.equal(input.voice_setting.emotion, "happy");
+    assert.equal((plan.metadata.quoteInput as { inputCharacters: number }).inputCharacters, 7);
+  } finally {
+    process.env.AGENTBROS_FAL_CATALOG_DIR = tempCatalog.catalogDir;
+    process.env.AGENTBROS_FAL_SCHEMA_CACHE = tempCatalog.cacheDir;
+    resetCatalogCache();
+  }
+  await assert.rejects(
+    runFalVoiceover({
+      endpoint: cases[3]!.endpoint,
+      text: "Hi",
+      emotion: "happy",
+      output: path.join(root, "no-emotion.mp3"),
+      dryRun: true,
+    }),
+    /no emotion setting/,
   );
 });
 

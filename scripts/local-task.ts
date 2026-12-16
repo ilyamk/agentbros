@@ -4,6 +4,7 @@ import path from "node:path";
 import { CliErrorObject, parseArgs, requireProject, runScript } from "../src/lib/cli";
 import { runAppleTask } from "../src/lib/apple/tasks";
 import { preparePortableVoice, runPortableVoice } from "../src/lib/speech/portable-voice";
+import { CLONE_MODEL_IDS, DEFAULT_CLONE_MODEL, prepareCloneVoice, runCloneVoice } from "../src/lib/speech/clone-voice";
 import { boundedFile, NativeUnavailable, objectHash, fileHash } from "../src/lib/apple/runtime";
 import { LocalTaskSchema } from "../src/types/local-capabilities";
 import { ScriptSchema, StoryboardSchema } from "../src/types/pipeline";
@@ -13,10 +14,18 @@ runScript(async () => {
     { name: "task", required: true, choices: LocalTaskSchema.options, description: "Fixed by the command alias" },
     {
       name: "engine",
-      choices: ["apple", "portable"],
-      description: "Voice synthesis engine (default: Apple system voice on macOS, portable on other platforms)",
+      choices: ["apple", "portable", "clone"],
+      description:
+        "Voice synthesis engine (default: Apple system voice on macOS, portable on other platforms); clone reads in a registered voice on Apple Silicon",
     },
-    { name: "prepare", type: "boolean", description: "Prepare the pinned portable voice runtime and models" },
+    { name: "prepare", type: "boolean", description: "Prepare the pinned portable or clone voice runtime and models" },
+    { name: "model", choices: CLONE_MODEL_IDS, description: "clone: the voice model (default: voxcpm2)" },
+    { name: "seed", type: "number", description: "clone: another seed gives another take of the same line" },
+    {
+      name: "accept-licence",
+      type: "boolean",
+      description: "clone: the user agreed to the duty the model's licence carries (higgs3: credit beside the video)",
+    },
     {
       name: "input",
       description:
@@ -33,7 +42,8 @@ runScript(async () => {
     { name: "target-language", description: "Translation target language" },
     {
       name: "voice",
-      description: "Installed Apple voice identifier, or supertonic:0 through supertonic:9 for the portable engine",
+      description:
+        "Installed Apple voice identifier, supertonic:0 through supertonic:9 for the portable engine, or a voice registered with voice:register for clone",
     },
     {
       name: "features",
@@ -91,10 +101,16 @@ runScript(async () => {
     if ((args.engine || args.prepare) && task !== "speech.synthesise")
       throw new CliErrorObject({ code: "INVALID_INPUT", message: "--engine and --prepare belong to voiceover:local" });
     if (args.prepare) {
+      if (engine === "clone" && !args.input && !args.project && !args.output)
+        return prepareCloneVoice({
+          model: args.model ?? DEFAULT_CLONE_MODEL,
+          dryRun: args["dry-run"] === true,
+          acceptLicence: args["accept-licence"] === true,
+        });
       if (engine !== "portable" || args.input || args.project || args.output)
         throw new CliErrorObject({
           code: "INVALID_INPUT",
-          message: "Use --engine portable --prepare without input, project or output",
+          message: "Use --engine portable|clone --prepare without input, project or output",
         });
       return preparePortableVoice(args["dry-run"] === true);
     }
@@ -138,10 +154,28 @@ runScript(async () => {
             "public/projects",
             args.project,
             "pipeline/local-results",
-            `${task}-${objectHash({ source: fileHash(input), language, targetLanguage: args["target-language"], voice, ...(task === "speech.synthesise" && engine === "portable" ? { engine } : {}), features: args.features, operations: args.operations, assistTask: args["assist-task"], purpose: args.purpose }).slice(0, 24)}.json`,
+            `${task}-${objectHash({ source: fileHash(input), language, targetLanguage: args["target-language"], voice, ...(task === "speech.synthesise" && engine === "portable" ? { engine } : {}), ...(engine === "clone" ? { engine, model: args.model, seed: args.seed } : {}), features: args.features, operations: args.operations, assistTask: args["assist-task"], purpose: args.purpose }).slice(0, 24)}.json`,
           )
         : undefined);
     if (!output) throw new Error("--output or --project is required");
+    if (task === "speech.synthesise" && engine === "clone") {
+      if (!voice)
+        throw new CliErrorObject({
+          code: "INVALID_INPUT",
+          message: "--engine clone needs --voice, a registered voice (pnpm voice:list)",
+        });
+      return runCloneVoice({
+        input,
+        output,
+        language,
+        voice,
+        model: args.model,
+        seed: args.seed,
+        acceptLicence: args["accept-licence"] === true,
+        dryRun: args["dry-run"] === true,
+        force: args.force === true,
+      });
+    }
     if (task === "speech.synthesise" && engine === "portable")
       return runPortableVoice({
         input,
