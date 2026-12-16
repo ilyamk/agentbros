@@ -137,7 +137,7 @@ const HEADINGS = {
 } as const;
 
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
-const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+const cell = (text: string) => text.replace(/[\\|]/g, "\\$&").replace(/\n/g, " ");
 
 export const cardMarkdown = (input: CardInput): string => {
   const h = HEADINGS[(input.lang.split("-")[0] as keyof typeof HEADINGS) ?? "en"] ?? HEADINGS.en;

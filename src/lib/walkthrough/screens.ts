@@ -56,7 +56,8 @@ export const TILES = 4;
 /**
  * Tiled dHash: the frame shrunk to 36x32 grey, cut into 4x4 tiles of 9x8, and in each tile one bit per pixel for
  * whether it is brighter than its right neighbour: 16 hashes of 64 bits, joined as hex. Robust to re-encoding and
- * scaling; a changed label, row or colour block flips the bits of its tile.
+ * scaling; a changed label or row flips the bits of its tile. Only edges count, so a small flat block without content
+ * can stay under the threshold; the visible-text hash covers words.
  */
 export const frameDhash = (input: string, frame: number): string => {
   const image = /\.png$/i.test(input);

@@ -89,9 +89,11 @@ test("the tiled hash survives re-encoding but sees a changed corner", () => {
   };
   const png = make("a.png", "");
   const jpg = make("a.jpg", "");
-  const other = make("b.png", ",drawbox=x=900:y=560:w=300:h=120:color=black:t=fill");
+  // A card with four light columns: a block with content, well above the threshold on any ffmpeg version.
+  const columns = [920, 990, 1060, 1130].map((x) => `,drawbox=x=${x}:y=560:w=35:h=150:color=white:t=fill`).join("");
+  const other = make("b.png", `,drawbox=x=900:y=550:w=300:h=165:color=black:t=fill${columns}`);
   const base = frameDhash(png, 0);
   assert.equal(base.length, 256);
   assert.ok(Math.max(...tileDistances(base, frameDhash(jpg, 0))) <= DRIFT.bits, "re-encoding is not a change");
-  assert.ok(Math.max(...tileDistances(base, frameDhash(other, 0))) > DRIFT.bits, "a new block in a corner is");
+  assert.ok(Math.max(...tileDistances(base, frameDhash(other, 0))) > DRIFT.bits, "a new card in a corner is");
 });

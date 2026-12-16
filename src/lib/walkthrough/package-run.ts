@@ -190,7 +190,7 @@ export const writeIndex = (dir: string) => {
       const title = /^# (.+)$/m.exec(text)?.[1] ?? stem;
       const duration = /\| Duration \| ([^|(]+)/.exec(text)?.[1]?.trim() ?? "";
       const lang = /\| Language \| ([^|]+)/.exec(text)?.[1]?.trim() ?? "";
-      return `| [${title.replace(/\|/g, "\\|")}](${stem}.md) | ${duration} | ${lang} | \`${name}\` |`;
+      return `| [${title.replace(/[\\|]/g, "\\$&")}](${stem}.md) | ${duration} | ${lang} | \`${name}\` |`;
     });
   const file = path.join(dir, "index.md");
   writeFileSync(
