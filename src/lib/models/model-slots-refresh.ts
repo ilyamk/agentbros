@@ -85,7 +85,7 @@ export function proposeSlotChanges(slots: ModelSlotsFile, catalogs: FreshnessCat
           class: candidate.class,
           order: after.order + 1,
           status: "candidate",
-          why: note,
+          why: successorWhy(slot.title, candidate.class, successor, note),
           evidence: [{ kind: "docs", source: note, url: catalogueUrl(successor, candidate.provider), date }],
           addedAt: date,
         };
@@ -145,6 +145,18 @@ export function proposeSlotChanges(slots: ModelSlotsFile, catalogs: FreshnessCat
       });
   if (changed) table.updatedAt = date;
   return { table: ModelSlotsFileSchema.parse(table), proposals, changed };
+}
+/** Same facts as a curated reason, all from the catalogue entry; price and quality stay for the reviewer. */
+function successorWhy(title: string, slotClass: string, entry: FalCatalogEntry, note: string): string {
+  const fields = entry.inputs
+    .filter((field) => field.media || field.enum)
+    .map((field) => (field.media ? `${field.name} (${field.media})` : `${field.name}=${field.enum!.join(",")}`));
+  return [
+    `Category fit: ${entry.category} → ${entry.outputs.kinds.join(",") || "unknown output"} for ${title.toLowerCase()}`,
+    `Schema capabilities: ${fields.join("; ") || "none advertised in the catalogue summary"}`,
+    `Recency: ${note}; trust ${entry.tier}`,
+    `Class ${slotClass}: taken from its predecessor; price and quality not reviewed`,
+  ].join(". ");
 }
 function catalogueUrl(entry: FalCatalogEntry, provider: string): string {
   return (

@@ -346,6 +346,35 @@ test("additional class availability preserves the hero, table uniqueness and req
   assert.equal(f.file.slots[0]!.candidates[0]!.class, "hero");
 });
 
+test("a zero answer keeps the earlier average with its own date, and still counts as asked today", async () => {
+  const previous = new Map([
+    ["fixture/used", historical("fixture/used")],
+    ["fixture/never", { ...historical("fixture/never"), usdPerCall: 0 }],
+  ]);
+  const before = previous.get("fixture/used")!;
+  const asked: string[] = [];
+  const sync = (from: typeof previous, at: Date) =>
+    syncFalHistoricalPrices(
+      ["fixture/used", "fixture/never", "fixture/zz-old"],
+      async (_url, init) => {
+        asked.push(Object.keys(JSON.parse(init.body).endpoints)[0]!);
+        return answer(200, 0);
+      },
+      { apiKey: "secret", now: at, previous: from },
+    );
+  const day = new Date("2026-12-16T00:00:00Z");
+  const first = await sync(previous, day);
+  const row = (endpoint: string) => first.records.find((record) => record.endpoint === endpoint)!;
+  assert.deepEqual(row("fixture/used"), { ...before, checkedAsOf: "2026-12-16" });
+  assert.equal(row("fixture/never").usdPerCall, 0);
+  assert.equal(row("fixture/never").observedAsOf, "2026-12-16");
+  // A retained average does not jump the queue on the next run: an endpoint asked earlier goes first.
+  asked.length = 0;
+  const next = new Map(first.records.map((record) => [record.endpoint, record]));
+  next.set("fixture/zz-old", { ...historical("fixture/zz-old"), observedAsOf: "2026-12-01" });
+  await sync(next, new Date("2026-12-17T00:00:00Z"));
+  assert.equal(asked[0], "fixture/zz-old");
+});
 test("a zero historical average means no usage history, never a free price", () => {
   const dir = mkdtempSync(path.join(tmpdir(), "hist-zero-")),
     file = path.join(dir, "h.json");

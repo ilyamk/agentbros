@@ -137,6 +137,10 @@ test("pure proposals insert inactive successors in order, retire gone, flag drif
       [hero.replace("2.5", "2.7"), "hero", "candidate"],
     ],
   );
+  // The tracked slot table requires these facts for every candidate, proposals included.
+  const proposed = result.table.slots[0]!.candidates[1]!.why;
+  for (const part of ["Category fit:", "Schema capabilities:", "Class hero", `successor of ${hero}`])
+    assert.ok(proposed.includes(part), part);
   assert.equal(result.table.slots[0]!.candidates.find((c) => c.endpoint === "test/gone")!.status, "retired");
   assert.match(
     result.table.slots[0]!.candidates.find((c) => c.endpoint === "test/gone")!.notes!,

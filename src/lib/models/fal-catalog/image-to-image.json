@@ -1,7 +1,7 @@
 {
   "version": 1,
   "category": "image-to-image",
-  "syncedAt": "2026-12-10",
+  "syncedAt": "2026-12-16",
   "entries": [
     {
       "endpoint": "alibaba/qwen-image-3/edit",
@@ -33449,10 +33449,10 @@
       "displayName": "Nano Banana 2.1 Edit",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-07",
+      "lastSeen": "2026-12-16",
       "schema": {
-        "sha256": "341cd7b489730c5615317638318ddc213e0f8133d57dcee5aa65d39faba69f92",
-        "asOf": "2026-12-07",
+        "sha256": "50c2c050fdc8a3dd6636d0efc629197048b54bee34a818964731835c4a68a7ae",
+        "asOf": "2026-12-16",
         "source": "https://api.fal.ai/v1/models?endpoint_id=google%2Fnano-banana-2.1%2Fedit&expand=openapi-3.0",
         "cached": true
       },
@@ -33595,11 +33595,13 @@
       "outputs": {
         "kinds": [
           "image",
-          "text"
+          "text",
+          "json"
         ],
         "fields": [
           "description",
-          "images"
+          "images",
+          "usage"
         ]
       },
       "transport": "queue",
