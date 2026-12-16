@@ -1,6 +1,6 @@
 # Memory — Agent Rules
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 What agents have learned from this user: their decisions, preferences and confirmed lessons, agents' observations, project episodes and tool gaps. It is **personal and local**: everything here except this file is git-ignored, survives project deletion (but `usage/<project>.json`), is never cleared by `workspace:clean` unless asked explicitly, and is never exported. Code: [src/lib/memory](../src/lib/memory/AGENTS.md); schema: `src/types/memory.ts`.
 
