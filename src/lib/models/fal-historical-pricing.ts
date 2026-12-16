@@ -16,13 +16,15 @@ export const FAL_HISTORICAL_FILE = fileURLToPath(new URL("./fal-historical-price
 export function falHistoricalPricesPath(): string {
   return process.env.AGENTBROS_FAL_HISTORICAL_PRICES ?? FAL_HISTORICAL_FILE;
 }
+/** Every record, zeros included: a sync needs to know which endpoints it already asked about, and when. */
+export function loadFalHistoricalRecords(file = falHistoricalPricesPath()): ReadonlyMap<string, HistoricalPrice> {
+  return new Map(
+    HistoricalPricesFileSchema.parse(JSON.parse(readFileSync(file, "utf8"))).records.map((row) => [row.endpoint, row]),
+  );
+}
 export function loadFalHistoricalPrices(file = falHistoricalPricesPath()): ReadonlyMap<string, HistoricalPrice> {
   // fal answers 0 for an endpoint without usage history: that is "no data", never a free price.
-  return new Map(
-    HistoricalPricesFileSchema.parse(JSON.parse(readFileSync(file, "utf8")))
-      .records.filter((row) => row.usdPerCall > 0)
-      .map((row) => [row.endpoint, row]),
-  );
+  return new Map([...loadFalHistoricalRecords(file)].filter(([, row]) => row.usdPerCall > 0));
 }
 export function historicalEndpoints(
   slots: ModelSlotsFile,
@@ -84,13 +86,14 @@ export async function syncFalHistoricalPrices(
     }
   }
   if (!options.apiKey) throw new Error("FAL_KEY is required for historical pricing");
-  // Stalest first (never observed, then oldest observedAsOf): a time-boxed daily run rotates through the whole catalogue.
+  // Stalest first (never asked, then the oldest answer): a time-boxed daily run rotates through the whole catalogue.
   const previous = options.previous,
     clock = options.clock ?? Date.now;
-  const queue = [...new Set(endpoints)].sort(
-    (a, b) =>
-      (previous?.get(a)?.observedAsOf ?? "").localeCompare(previous?.get(b)?.observedAsOf ?? "") || a.localeCompare(b),
-  );
+  const lastAsked = (endpoint: string) => {
+    const row = previous?.get(endpoint);
+    return row?.checkedAsOf ?? row?.observedAsOf ?? "";
+  };
+  const queue = [...new Set(endpoints)].sort((a, b) => lastAsked(a).localeCompare(lastAsked(b)) || a.localeCompare(b));
   let cursor = 0,
     requests = 0,
     rateLimited = 0,
@@ -163,7 +166,12 @@ export async function syncFalHistoricalPrices(
             attempt++;
             if (!response.ok) throw new Error(`Historical pricing HTTP ${response.status}`);
             const answer = AnswerSchema.parse(await response.json());
-            record = { endpoint, usdPerCall: answer.total_cost, currency: "USD", observedAsOf: date };
+            const earlier = previous?.get(endpoint);
+            // 0 means no recent usage, so it never replaces a real average: that one stays, with its own date.
+            record =
+              answer.total_cost === 0 && earlier && earlier.usdPerCall > 0
+                ? { ...earlier, checkedAsOf: date }
+                : { endpoint, usdPerCall: answer.total_cost, currency: "USD", observedAsOf: date };
             spacingMs = Math.floor(spacingMs * 0.9);
             break;
           }

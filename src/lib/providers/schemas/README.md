@@ -6,6 +6,8 @@
 
 Each entry stores normalised routing metadata, source/date, SHA-256 of the original complete response, exact input/output references and component schemas. Descriptions capture constraints not encoded as JSON Schema keywords.
 
+Reviewed on 2026-12-16 against the catalogue documents and left as they are: the Kling O3 reference-to-video snapshots (4K, Pro, Standard) and Kling V3 Turbo Standard image-to-video gained only an optional `enable_safety_checker`, which is on by default at fal and stays refused here as an undeclared field; Nano Banana 2.1 and its edit endpoint gained only a `usage` block in results, which validation accepts without requiring it, so older results still resume.
+
 ## Validation
 
 `buildFalOperation()` accepts the legacy form (`family`/`variant`/`operation`) or the endpoint form (`{ endpoint, input }`). An endpoint resolves to its snapshot here first; any other endpoint resolves through the catalogue index (`src/lib/models/fal-catalog/`) to the hash-pinned cache `.cache/fal-schemas/<sha256>.json`. A missing cache file fails with `SCHEMA_NOT_CACHED` and names the `fal:sync --schemas <endpoint>` command; realtime or schema-less entries are `UNSUPPORTED_OPERATION`. Catalogue plans carry `family: "catalog"`, `operation: <category>`, the entry's tier, output kinds, retirement and replacement; a gone endpoint is planned but not executable.

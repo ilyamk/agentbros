@@ -4,7 +4,14 @@ import { FalCategorySchema, ProviderIdSchema } from "./fal-catalog";
 
 const usd = z.number().finite().nonnegative();
 export const HistoricalPriceSchema = z
-  .object({ endpoint: z.string().min(1), usdPerCall: usd, currency: z.literal("USD"), observedAsOf: z.iso.date() })
+  .object({
+    endpoint: z.string().min(1),
+    usdPerCall: usd,
+    currency: z.literal("USD"),
+    observedAsOf: z.iso.date(),
+    /** Last answer without usage history (0) that left this earlier average in place. */
+    checkedAsOf: z.iso.date().optional(),
+  })
   .strict();
 export const HistoricalPricesFileSchema = z
   .object({ version: z.literal(1), syncedAt: z.iso.date().nullable(), records: z.array(HistoricalPriceSchema) })

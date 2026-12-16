@@ -136,6 +136,42 @@ test("unknown and almost matching grammar never creates a partial rate", () => {
   assert.equal(parseHiggsfieldPricing(descriptions[2]!.pricingDescription.replace("4K:", "720p:")).tiers.length, 0);
 });
 
+test("Seedance 2.5 rates of 2026-12-16 join 4K with a comma", () => {
+  const rates = "480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052",
+    withVideo = "480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309";
+  const values = (text: string) => {
+    const parsed = parseHiggsfieldPricing(text);
+    assert.equal(parsed.unparsed, undefined);
+    return parsed.tiers.map((tier) => [tier.when?.resolution, tier.usdPerUnit]);
+  };
+  const plain = [
+    ["480p", 0.1177],
+    ["720p", 0.2647],
+    ["1080p", 0.6518],
+    ["4K", 1.1052],
+  ];
+  const extended = [
+    ["480p", 0.1387],
+    ["720p", 0.3264],
+    ["1080p", 0.7858],
+    ["4K", 1.2309],
+  ];
+  const total = "Total price = selected rate × output duration in seconds.";
+  assert.deepEqual(values(`Standard self-serve rates in USD per video second: ${rates}. ${total}`), plain);
+  assert.deepEqual(
+    values(
+      `Standard self-serve rates in USD per video second: ${withVideo}. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.`,
+    ),
+    extended,
+  );
+  assert.deepEqual(
+    values(
+      `Standard self-serve rates in USD per second of generated video.\n\n- Without video input: ${rates}.\n- With video input: ${withVideo}.\n\n${total} Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.`,
+    ),
+    [...plain, ...extended],
+  );
+});
+
 const source = "https://samples.test/source.mp4";
 const image = "https://samples.test/image.png";
 const quoteCases: {

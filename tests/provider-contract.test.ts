@@ -341,3 +341,25 @@ for (const variant of ["flare", "sunburst"]) {
     assert.deepEqual(validateFalOperationResult(endpoint, { images: [{ url }] }), { images: [{ url }] });
   });
 }
+test("fal documents of 2026-12-16: Kling keeps its safety checker, Nano results pass with and without usage", () => {
+  const prompt = { prompt: "A lighthouse at dusk" };
+  for (const [family, operation, variant, extra] of [
+    ["kling-o3", "reference-to-video", "pro", { image_urls: [url] }],
+    ["kling-v3", "image-to-video", "turbo/standard", { image_url: url }],
+  ] as const) {
+    const listed = listFalOperationAdapters().find(
+      (entry) => entry.family === family && entry.operation === operation && entry.variant === variant,
+    );
+    assert.ok(listed, `${family}/${variant}/${operation}`);
+    const build = (input: Record<string, unknown>) =>
+      buildFalOperation(request(family, operation, { ...prompt, ...extra, ...input }, { variant }));
+    assert.equal(build({}).endpoint, listed.endpoint);
+    assert.throws(() => build({ enable_safety_checker: false }), /unsupported field/);
+  }
+  const result = { images: [{ url }], description: "" };
+  const usage = { input_tokens: 10, output_text_tokens: 0, output_image_tokens: 1290, cost: 0.04 };
+  for (const endpoint of ["google/nano-banana-2.1", "google/nano-banana-2.1/edit"]) {
+    assert.deepEqual(validateFalOperationResult(endpoint, result), result);
+    assert.deepEqual(validateFalOperationResult(endpoint, { ...result, usage }), { ...result, usage });
+  }
+});

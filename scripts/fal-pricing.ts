@@ -32,7 +32,7 @@ import { loadModelSlots } from "../src/lib/models/model-slots-loader";
 import {
   falHistoricalPricesPath,
   historicalEndpoints,
-  loadFalHistoricalPrices,
+  loadFalHistoricalRecords,
   syncFalHistoricalPrices,
 } from "../src/lib/models/fal-historical-pricing";
 import {
@@ -288,7 +288,7 @@ runScript(async () => {
     const result = await syncFalHistoricalPrices(endpoints, (url, init) => fetch(url, init), {
       apiKey: process.env.FAL_KEY,
       now,
-      previous: loadFalHistoricalPrices(file),
+      previous: loadFalHistoricalRecords(file),
       resume: Boolean(args.resume),
       ...(deadlineMs !== undefined ? { deadlineMs } : {}),
       ...(!args["dry-run"] ? { checkpointFile } : {}),

@@ -68,7 +68,8 @@ const MULTI_SHOT_SOURCE = "Multi-shot requests use the sum of the specified shot
 const OUTPUT_TOTAL = "Total price = selected rate × output duration in seconds.";
 const INPUT_NOT_ADDED = "Input video duration is not added to the billed duration.";
 const RATE = String.raw`(?:\d+p|[24]K): \$\d+(?:\.\d+)?`;
-const RATES = `${RATE}(?:; ${RATE})*`;
+// Seedance 2.5 joined its 4K rate with a comma on 2026-12-16; both separators list whole rates.
+const RATES = `${RATE}(?:[;,] ${RATE})*`;
 
 /** Only the measured description grammar is accepted; arbitrary dollar amounts are not rates. */
 export function parseHiggsfieldPricing(description: string): { tiers: HiggsfieldPriceTier[]; unparsed?: string } {
@@ -83,7 +84,7 @@ export function parseHiggsfieldPricing(description: string): { tiers: Higgsfield
     options: Partial<HiggsfieldPriceTier> = {},
     condition?: string,
   ): HiggsfieldPriceTier[] =>
-    rates.split("; ").map((part) => {
+    rates.split(/[;,] /).map((part) => {
       const [resolution, amount] = part.split(": $");
       return {
         when: { resolution: resolution!, ...(condition ? { $videoInput: condition } : {}) },

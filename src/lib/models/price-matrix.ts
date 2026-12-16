@@ -269,6 +269,20 @@ export function catalogPriceMatrixDirectory(): string {
   return process.env.AGENTBROS_PRICE_MATRIX_CATALOG_DIR ?? PRICE_MATRIX_CATALOG_DIR;
 }
 const catalogMatrixName = (file: CatalogPriceMatrix) => `${file.provider}-${file.category}.json`;
+/** The cell names its source once: shards drop the same URL from the formula and the reason. */
+function withoutRepeatedSource(cell: MatrixCell): MatrixCell {
+  if (!/^https?:/.test(cell.source)) return cell;
+  const strip = (text: string) =>
+    text
+      .split("; ")
+      .filter((part) => part !== cell.source)
+      .join("; ");
+  return {
+    ...cell,
+    ...(cell.formula ? { formula: strip(cell.formula) } : {}),
+    ...(cell.reason ? { reason: strip(cell.reason) } : {}),
+  };
+}
 /** Stable provider/category shards; neither catalogue iteration order nor the wall clock dates the output. */
 export function buildCatalogPriceMatrix(
   catalogs: SlotCatalogs,
@@ -309,7 +323,7 @@ export function buildCatalogPriceMatrix(
         scenarioPrices: Object.fromEntries(
           definitions.map((scenario) => [
             scenario.id,
-            scenarioCell(entry, provider, scenario, { ...sources, now: sourceNow }),
+            withoutRepeatedSource(scenarioCell(entry, provider, scenario, { ...sources, now: sourceNow })),
           ]),
         ),
       }));
