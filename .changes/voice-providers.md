@@ -2,7 +2,7 @@
 category: provider
 bump: minor
 breaking: false
-pr: 0
+pr: 145
 authors: [ilyamk]
 harness: claude-code
 ---
