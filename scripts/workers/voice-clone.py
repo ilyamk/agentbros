@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import contextlib
-from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -13,6 +12,7 @@ import sys
 import tempfile
 import urllib.request
 import wave
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, NotRequired, TypedDict, cast
 
