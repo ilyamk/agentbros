@@ -1,6 +1,7 @@
 import { monitorMaster } from "../audio/monitor";
 import { checkSelectedMaster } from "../playbooks/direction";
 import { detectRoute } from "../pipeline/route";
+import { outputSize, renderProfile } from "../render-profiles";
 import { assertImportedLocalAssets } from "../apple/provenance";
 import { assertImportedVorkAssets } from "../vork/provenance";
 import { assertNoDraftLocalAssets } from "../apple/tasks";
@@ -517,8 +518,13 @@ export function checkDelivery(
           .split("/")
           .map(Number),
         fps = num! / den!;
-      if (!video || video.width !== format.width || video.height !== format.height)
-        error("RESOLUTION_MISMATCH", `Expected ${format.width}x${format.height}`, output);
+      const expected = outputSize(renderProfile(request.profile ?? "standard"), format.width, format.height);
+      if (!video || video.width !== expected.width || video.height !== expected.height)
+        error(
+          "RESOLUTION_MISMATCH",
+          `Expected ${expected.width}x${expected.height} (profile ${request.profile ?? "standard"})`,
+          output,
+        );
       if (!Number.isFinite(fps) || Math.abs(fps - 30) > 1e-6)
         error("FPS_MISMATCH", "Delivery requires actual 30fps", output);
       const duration = Number(probe.format.duration);

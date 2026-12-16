@@ -50,6 +50,13 @@ const SPECS = [
     description: "One output format (default: project formats)",
   },
   {
+    name: "profile",
+    choices: ["draft", "standard", "master-4k"],
+    default: "standard",
+    description:
+      "Quality profile (src/lib/render-profiles.ts): standard 1080p crf 16; master-4k 2160p at 45 Mbps, YouTube's 4K upload; draft fast",
+  },
+  {
     name: "timeline",
     type: "boolean",
     description: "Render the explicitly edited timeline journal",
@@ -100,6 +107,7 @@ void runScript(async () => {
     timeline: args.timeline === true,
     audioMaster: args["audio-master"],
     captions: args.captions === "off" ? "off" : "on",
+    profile: args.profile,
   });
   const stallMinutes = Number(args["stall-minutes"]);
   if (!(stallMinutes > 0))

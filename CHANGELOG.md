@@ -20,7 +20,9 @@
 
 - `capture:app` steps can name an element by a stable target (tour id, test id, role and name, words), place the pointer inside it, drag, select text, follow lines, put the product into a named state and answer requests with mocks; `--verify` reports missing or ambiguous targets without recording. `logo:find` finds a brand's vector logo with its licence and saves the SVG. ([#144](https://github.com/ilyamk/agentbros/pull/144))
 
-- Add narrator voices beyond ElevenLabs: `voice:register` records a person's voice with their consent, `voiceover:local --engine clone` reads in it on an Apple Silicon Mac, `voice:clone` hands it to Fish Audio, and `voice:take` makes one quoted take with Fish Audio or MiniMax. `generate:voiceover` studio requests now spend only with an explicit `--no-dry-run`.
+- Add scripted product walkthroughs: one `walkthrough.json` is voiced, timed, captured from the real product, rendered in a chosen style and packaged with names, captions and a card (`walkthrough:*`, playbook `screen-walkthrough`). `walkthrough:drift` lists published beats whose product screens have changed. `render --profile` picks a shared quality profile.
+
+- Add narrator voices beyond ElevenLabs: `voice:register` records a person's voice with their consent, `voiceover:local --engine clone` reads in it on an Apple Silicon Mac, `voice:clone` hands it to Fish Audio, and `voice:take` makes one quoted take with Fish Audio or MiniMax. `generate:voiceover` studio requests now spend only with an explicit `--no-dry-run`. ([#148](https://github.com/ilyamk/agentbros/pull/148))
 
 ### Agent and skill definitions
 

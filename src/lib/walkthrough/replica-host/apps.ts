@@ -1,0 +1,90 @@
+/**
+ * The app replicas a walkthrough can record (`source.adapter: "replica"`): how each is sized and laid out at the
+ * window's own origin, and what a click on one of its targets does. Boxes are CSS pixels from the window's top-left.
+ */
+import type React from "react";
+import { MacFinder, macFinderLayout } from "../../../motion/library/ui/MacFinder";
+import { CodexApp, codexAppLayout } from "../../../motion/library/ui/CodexApp";
+import { ClaudeCodeApp, claudeCodeAppLayout } from "../../../motion/library/ui/ClaudeCodeApp";
+
+export const REPLICA_APPS = ["finder", "codex", "claude-code"] as const;
+export type ReplicaApp = (typeof REPLICA_APPS)[number];
+
+type Box = [number, number, number, number];
+type Props = Record<string, unknown>;
+type Event = { type: string; at: number } & Record<string, unknown>;
+
+export type ReplicaAdapter = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  component: React.ComponentType<any>;
+  /** Props the host always sets: the window at the origin, no shadow (the desktop draws the window's own). */
+  fixed: (props: Props) => Props;
+  size: (props: Props) => [number, number];
+  layout: (props: Props, frame: number) => Record<string, Box>;
+  click: (target: string, at: number) => Event | null;
+  cursor: (target: string) => string;
+  /** The page behind the window's rounded corners. */
+  background: string;
+};
+
+const num = (value: unknown, fallback: number) => (typeof value === "number" ? value : fallback);
+const after = (target: string, prefix: string) => (target.startsWith(prefix) ? target.slice(prefix.length) : null);
+const POINTER = "pointer";
+
+/** Adds `<prefix>last`, the last of the numbered boxes `<prefix>0…n` (the newest message), when the app has none. */
+const withLast = (boxes: Record<string, Box>, prefix: string) => {
+  if (boxes[`${prefix}last`]) return boxes;
+  const last = Object.keys(boxes)
+    .filter((k) => k.startsWith(prefix) && /^\d+$/.test(k.slice(prefix.length)))
+    .sort((a, b) => Number(a.slice(prefix.length)) - Number(b.slice(prefix.length)))
+    .pop();
+  return last ? { ...boxes, [`${prefix}last`]: boxes[last] } : boxes;
+};
+
+export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
+  finder: {
+    component: MacFinder,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 920), num(p.height, 436)],
+    layout: (p, frame) => macFinderLayout(p, frame),
+    click: (target, at) => {
+      const label = after(target, "sidebar.");
+      if (label) return { type: "sidebar", at, label };
+      const row = /^row\.(\d+)\.(.+)$/.exec(target);
+      if (row) return { type: "select", at, column: Number(row[1]), name: row[2] };
+      if (target === "back" || target === "forward") return { type: target, at };
+      const view = after(target, "view.");
+      if (view) return { type: "view", at, mode: view };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (/^(sidebar|row|back|forward|view)\b/.test(target) ? "default" : POINTER),
+    background: "#1e1e1e",
+  },
+  codex: {
+    component: CodexApp,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1, x: 0, y: 0 }),
+    size: (p) => [num(p.width, 1315), num(p.height, 830)],
+    layout: (p, frame) => {
+      const [width, height] = replicaApps.codex.size(p);
+      return codexAppLayout(p, frame, { width, height });
+    },
+    click: (target, at) => {
+      if (target === "send") return { type: "send", at };
+      if (target === "newChat") return { type: "select", at, target: "newChat" };
+      const row = after(target, "sidebar.");
+      if (row) return { type: "select", at, target: row };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (target === "composer" || target === "composerInput" ? "text" : POINTER),
+    background: "#181818",
+  },
+  "claude-code": {
+    component: ClaudeCodeApp,
+    fixed: (p) => ({ ...p, shadow: false }),
+    size: (p) => [num(p.width, 1166), num(p.height, 786)],
+    layout: (p, frame) => withLast(claudeCodeAppLayout(p, frame), "message."),
+    click: (target, at) => (target === "send" ? { type: "send", at } : null),
+    cursor: (target) => (target === "composer" ? "text" : POINTER),
+    background: "#1f1e1d",
+  },
+};

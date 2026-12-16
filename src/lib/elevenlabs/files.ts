@@ -20,7 +20,8 @@ export function regularInput(root: string, value: string, scopeRoot = root, maxB
 }
 export function projectOutput(root: string, projectId: string, output: string) {
   const project = studioPath(root, `public/projects/${projectId}`);
-  if (!existsSync(path.join(project, "project.json")) && !existsSync(path.join(project, "pipeline/brief.json")))
+  // A template project, a film (its brief) or a scripted walkthrough.
+  if (!["project.json", "pipeline/brief.json", "walkthrough.json"].some((f) => existsSync(path.join(project, f))))
     throw new CliErrorObject({ code: "PROJECT_NOT_FOUND", message: `Project not found: ${projectId}` });
   const file = studioPath(root, output);
   assertPathWithin(project, file);

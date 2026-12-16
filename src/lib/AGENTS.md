@@ -1,6 +1,6 @@
 # Library — Agent Rules
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
 
 [CLIs](../../scripts/AGENTS.md).
 
@@ -44,7 +44,7 @@ Last updated: 2026-12-12
 | `library/` | Catalogue (`catalogue.ts`, `library:list`); each film's blocks (`usage.ts`) | [motion library](../../docs/motion-library.md) |
 | `vision/` | Contact sheets, stills and frame reviews (`sheets.ts`, `composition.ts`) | [agent vision](../../docs/agent-vision.md) |
 | `sensors/` | Motion, pixels, text and advisory readability; WCAG flashes; slop and generated-clip motion; occlusion, stray blocks (`occlusion.ts`) | [agent vision](../../docs/agent-vision.md) |
-| `capture-app/` | Frame-by-frame capture of a real web app over CDP (`index.ts`) | [app capture](../../docs/capture-app.md) |
+| `capture-app/`, `walkthrough/` | CDP web app capture; walkthrough compiler, styles, craft checks | [app capture](../../docs/capture-app.md), [walkthroughs](../../docs/walkthroughs.md) |
 | `hyperframes/` | Hyperframes HTML render (`render.ts`) | [HTML capture](../../docs/html-capture.md) |
 | `apis/` | SFX (`freesound.ts`), Lottie (`lottiefiles.ts`) and the trimmed legacy fal client (`fal.ts`); import each file directly | [legacy routes](../../docs/legacy-generation.md) |
 | `providers/`, `models/` | fal/Higgsfield operations, guards `fal-guards/`, stream/realtime; `fal-plan-execution.ts`: role overrides; endpoints, pricing evidence; catalogues `models/{fal,hf}-catalog/`, prices `{fal,hf}-pricing.ts` | [routing](../../docs/production-model-routing.md), [fal](../../docs/fal-catalogue.md), [Higgsfield](../../docs/higgsfield.md) |

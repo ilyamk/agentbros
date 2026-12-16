@@ -202,9 +202,19 @@ export async function renderClip(
     scale?: number;
     muted?: boolean;
     signal?: AbortSignal;
+    /** Encoder settings of a render profile (src/lib/render-profiles.ts); a bitrate replaces crf. */
+    videoBitrate?: `${number}M` | `${number}k`;
+    audioBitrate?: `${number}k`;
+    audioCodec?: "aac";
+    x264Preset?: "veryfast" | "medium" | "slow";
+    colorSpace?: "bt709";
+    pixelFormat?: "yuv420p";
+    /** How long one frame may wait for its media; Remotion's 30 s unless set. */
+    timeoutMs?: number;
   },
 ) {
   const { output, range, codec, crf, scale, muted, signal } = options;
+  const { videoBitrate, audioBitrate, audioCodec, x264Preset, colorSpace, pixelFormat } = options;
   signal?.throwIfAborted();
   if (codec === "prores" && crf !== undefined) throw invalid("--crf cannot be used with the prores codec.");
   mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
@@ -222,7 +232,12 @@ export async function renderClip(
         composition,
         inputProps,
         codec: codec as Codec,
-        crf,
+        ...(videoBitrate ? { videoBitrate } : { crf }),
+        ...(audioBitrate ? { audioBitrate } : {}),
+        ...(audioCodec ? { audioCodec } : {}),
+        ...(x264Preset ? { x264Preset } : {}),
+        ...(colorSpace ? { colorSpace } : {}),
+        ...(pixelFormat ? { pixelFormat } : {}),
         ...(scale === undefined ? {} : { scale }),
         ...(muted === undefined ? {} : { muted }),
         frameRange: range ?? null,
@@ -230,6 +245,7 @@ export async function renderClip(
         overwrite: true,
         puppeteerInstance: browser,
         chromiumOptions,
+        ...(options.timeoutMs === undefined ? {} : { timeoutInMilliseconds: options.timeoutMs }),
         logLevel: "error",
         onProgress: ({ progress }) => {
           const percent = Math.floor(progress * 10) * 10;

@@ -120,6 +120,8 @@ export const DeliveryRequestSchema = z
       .min(1)
       .refine((v) => new Set(v).size === v.length),
     timeline: z.boolean().default(false),
+    /** The render profile the outputs were made with (`pnpm render --profile`): it sets the expected resolution. */
+    profile: z.enum(["draft", "standard", "master-4k"]).optional(),
     platformAudioPlacement: PlatformAudioPlacementSchema.optional(),
     audioMaster: z.string().optional(),
     fontContext: z.string().min(1).optional(),

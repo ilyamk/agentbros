@@ -31,7 +31,7 @@ import {
   type AssetRightsInput,
 } from "../../types/assets";
 import { assertProjectId } from "../render-plan";
-import { CliErrorObject, isBespokeBrief, isCampaignContainer, assertPathWithin } from "../cli";
+import { CliErrorObject, isBespokeBrief, isCampaignContainer, isWalkthroughProject, assertPathWithin } from "../cli";
 import { heicRefusal, isHeif, majorBrand, readHead } from "./heic";
 import { inspectAsset } from "./inspect";
 
@@ -55,7 +55,8 @@ function projectPaths(projectId: string, rootDir: string) {
   if (
     !existsSync(path.join(project, "project.json")) &&
     !isBespokeBrief(path.join(project, "pipeline/brief.json")) &&
-    !isCampaignContainer(project)
+    !isCampaignContainer(project) &&
+    !isWalkthroughProject(project)
   )
     throw new CliErrorObject({ code: "PROJECT_NOT_FOUND", message: `Project not found: ${projectId}` });
   if (!within(realpathSync(rootDir), realpathSync(projects)) || !within(realpathSync(projects), realpathSync(project)))

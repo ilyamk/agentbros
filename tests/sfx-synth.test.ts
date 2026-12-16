@@ -42,6 +42,10 @@ test("sounds sit where their names say: sub low, glass and click bright, whoosh 
   assert.ok(spectralCentroid(synthesiseSfx({ kind: "sub-drop" }).samples) < 200);
   assert.ok(spectralCentroid(synthesiseSfx({ kind: "click" }).samples) > 2000);
   assert.ok(spectralCentroid(synthesiseSfx({ kind: "glass" }).samples) > 800);
+  // The walkthrough tap is a rounded click: well under the plain click's brightness, above a thud. Air is dark.
+  const tap = spectralCentroid(synthesiseSfx({ kind: "tap" }).samples);
+  assert.ok(tap > 600 && tap < 1600, `tap centroid ${tap}`);
+  assert.ok(spectralCentroid(synthesiseSfx({ kind: "air" }).samples) < 800);
   const whoosh = synthesiseSfx({ kind: "whoosh" });
   assert.ok(whoosh.alignSec > 0.2 && whoosh.alignSec < whoosh.durationSec - 0.1);
   for (const kind of SYNTH_SFX_KINDS) assert.ok(measureSamples(synthesiseSfx({ kind }).samples).peakDb <= -1.9, kind);

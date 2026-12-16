@@ -38,6 +38,9 @@ export const FILM_TYPE_COVERAGE: Record<FilmType, CoverageOwner[]> = {
   explainer: [{ playbook: "explainer" }],
   collage: [{ playbook: "motion-design" }, { playbook: "photo-slideshow", when: "the user's photos" }],
   replica: [{ modifier: "replica" }],
+  walkthrough: [
+    { playbook: "screen-walkthrough", when: "a scripted, styled, re-runnable walkthrough of the real product" },
+  ],
 };
 
 export const RECIPE_COVERAGE: Record<z.infer<typeof RecipeIdSchema>, CoverageOwner[]> = {
@@ -74,6 +77,10 @@ export const NON_PRODUCTION_SECTIONS: Partial<Record<CommandSection, string>> = 
 
 /** Commands that serve every playbook, each with why no single playbook owns it. */
 export const GENERAL_COMMANDS: Record<string, string> = {
+  "voice:take": "a paid narrator line for any kind of video; docs/voice-cloning.md",
+  "voice:register": "records a consented voice any narrated video may clone; docs/voice-cloning.md",
+  "voice:clone": "hands a registered voice to Fish Audio for any narrated video; docs/voice-cloning.md",
+  "voice:list": "lists the registered voices; docs/voice-cloning.md",
   "fx:check":
     "checks a word-anchored Reel FX plan on any recut or timeline project, until the talking-head-reel playbook names it; docs/reel-fx.md",
   "fx:apply":
@@ -252,10 +259,6 @@ export const GENERAL_COMMANDS: Record<string, string> = {
   "resources:logos:read": "shared icon and logo resources for any film material or build step",
   "resources:icon-profile": "shared icon and logo resources for any film material or build step",
   "resources:icon-profile:read": "shared icon and logo resources for any film material or build step",
-  "voice:take": "a paid narrator line for any kind of video; docs/voice-cloning.md",
-  "voice:register": "records a consented voice any narrated video may clone; docs/voice-cloning.md",
-  "voice:clone": "hands a registered voice to Fish Audio for any narrated video; docs/voice-cloning.md",
-  "voice:list": "lists the registered voices; docs/voice-cloning.md",
   "logo:find": "one brand logo with its licence for any film; docs/icon-resources.md",
   "resources:icons:verify": "shared icon and logo resources for any film material or build step",
   "resources:font": "asset and font acquisition for any film's material",

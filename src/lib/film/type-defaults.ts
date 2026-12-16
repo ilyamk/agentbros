@@ -64,6 +64,14 @@ export const FILM_TYPE_DEFAULTS: Record<FilmType, TypeDefaults> = {
   "talking-head": { stillShare: { max: 0.3 }, soundDipSec: { max: 2 }, loudnessLufs: DELIVERY_LOUDNESS },
   // A replica matches its reference's own numbers, which film:targets measures; a default would only blur them.
   replica: {},
+  // provisional: a walkthrough holds a screen while the voice explains it, so stillness is expected; only long dips are flagged.
+  walkthrough: {
+    stillShare: { max: 0.5 },
+    nearStillShare: { max: 0.8 },
+    pictureDipSec: { max: 4 },
+    soundDipSec: { max: 2.5 },
+    loudnessLufs: DELIVERY_LOUDNESS,
+  },
 };
 
 const open = (range: Range | undefined) => !range || (range.min === undefined && range.max === undefined);
