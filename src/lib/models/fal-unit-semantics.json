@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-07",
+  "syncedAt": "2026-12-16",
   "records": [
     {
       "endpoint": "alibaba/abot-world-0",
@@ -6262,14 +6262,14 @@
       "unitPrice": 0.375,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/image-to-3d/llms.txt",
         "quote": "Your request will cost **$0.375** per generation.\nFor **$1.00**, you can run this model 2 times.\n Enabling PBR materials adds **$0.15**.\nUsing multi-view images adds **$0.15**.\nCustom face count adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -6277,14 +6277,14 @@
       "unitPrice": 0.375,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/pro/text-to-3d/llms.txt",
         "quote": "Your request will cost **$0.375** per generation.\nFor **$1.00**, you can run this model 2 times.\n Enabling PBR materials adds **$0.15**.\nUsing multi-view images adds **$0.15**.\nCustom face count adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -6307,14 +6307,14 @@
       "unitPrice": 0.225,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.02
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/hunyuan-3d/v3.1/rapid/text-to-3d/llms.txt",
         "quote": "Your request will cost **$0.225** per generation.\nFor **$1.00**, you can run this model 4 times.\nBase generation (text or image to 3D) costs **$0.225**.\nEnabling PBR materials adds **$0.15**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-07"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.02
       }
     },
     {
@@ -17051,14 +17051,14 @@
       "endpoint": "fal-ai/wizper",
       "meaning": "ambiguous",
       "reason": "Page repeats the API unit",
-      "apiSnapshot": {
-        "unit": "compute seconds",
-        "unitPrice": 0.00111
-      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/wizper/llms.txt",
         "quote": "- **Price**: $0 per compute seconds\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-16"
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "compute seconds",
+        "unitPrice": 0.001111111
       }
     },
     {
@@ -19590,6 +19590,36 @@
       }
     },
     {
+      "endpoint": "meshy/v7.5/image-to-3d",
+      "unitPrice": 0.8,
+      "meaning": "ambiguous",
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/meshy/v7.5/image-to-3d/llms.txt",
+        "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
+      }
+    },
+    {
+      "endpoint": "meshy/v7.5/text-to-3d",
+      "unitPrice": 0.8,
+      "meaning": "ambiguous",
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/meshy/v7.5/text-to-3d/llms.txt",
+        "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
+      }
+    },
+    {
       "endpoint": "meshy/v7/image-to-3d",
       "unitPrice": 0.8,
       "meaning": "ambiguous",
@@ -20726,49 +20756,61 @@
     {
       "endpoint": "mirelo-ai/sfx2.0/text-to-audio",
       "unitPrice": 0.015,
-      "meaning": "output-audio-second",
+      "meaning": "ambiguous",
       "perSample": true,
-      "reason": "Promotional prices omitted; regular tariff used",
-      "apiSnapshot": {
-        "unit": "seconds",
-        "unitPrice": 0.01
+      "example": {
+        "text": "for example, two 10-second samples would cost $0.30.",
+        "usd": 0.3
       },
+      "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/text-to-audio/llms.txt",
-        "quote": "$0.010 per second through December 13, 2026 (33% off the standard $0.015 per second), then $0.015 per second.\nBilled per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-16"
+        "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
       }
     },
     {
       "endpoint": "mirelo-ai/sfx2.0/video-to-audio",
       "unitPrice": 0.015,
-      "meaning": "output-audio-second",
+      "meaning": "ambiguous",
       "perSample": true,
-      "reason": "Promotional prices omitted; regular tariff used",
-      "apiSnapshot": {
-        "unit": "seconds",
-        "unitPrice": 0.01
+      "example": {
+        "text": "for example, two 10-second samples would cost $0.30",
+        "usd": 0.3
       },
+      "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
-        "quote": "$0.010 per second through December 13, 2026 (33% off the standard $0.015 per second), then $0.015 per second.\nBilled per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-16"
+        "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
       }
     },
     {
       "endpoint": "mirelo-ai/sfx2.0/video-to-video",
       "unitPrice": 0.015,
-      "meaning": "output-audio-second",
+      "meaning": "ambiguous",
       "perSample": true,
-      "reason": "Promotional prices omitted; regular tariff used",
-      "apiSnapshot": {
-        "unit": "seconds",
-        "unitPrice": 0.01
+      "example": {
+        "text": "for example, two 10-second samples would cost $0.30.",
+        "usd": 0.3
       },
+      "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video/llms.txt",
-        "quote": "$0.010 per second through December 13, 2026 (33% off the standard $0.015 per second), then $0.015 per second.\nBilled per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-16"
+        "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-16"
+      },
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
       }
     },
     {
