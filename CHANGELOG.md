@@ -1,5 +1,52 @@
 # Changelog
 
+## 0.6.0
+
+### Motion library
+
+- Add three app replica blocks for screencast scenes: `macos-finder`, `codex-app` and `claude-code-app`. Each is drawn in code from dated reference screenshots, takes a frame-timed script of clicks, typing and answers, and exports a layout of its targets so a cursor or camera can land on them. ([#139](https://github.com/ilyamk/agentbros/pull/139))
+
+- Add four blocks for showing a real product screen: `ui-stage-frame`, `ui-mac-desktop`, `device-screen-stage` and `ui-human-cursor`, a pointer that travels like a hand. Their parts (pointer path, region camera, click effects, highlights, loupe) live in `src/motion/library/screen/`. ([#142](https://github.com/ilyamk/agentbros/pull/142))
+
+- Add 22 clean-room type-animation blocks in typography/fx (haze, glyph, physical, space, solid and break-up groups), three caption looks (haze-soft, neon-sign, ghost-ink) with condense, ignite and ghost entries, a shared font gate in typography/fit.ts, and landscape and vertical board and reel demos. ([#134](https://github.com/ilyamk/agentbros/pull/134))
+
+### Providers and pricing
+
+- fal:sync keeps a pinned schema when an endpoint's OpenAPI document changes only in the queue cancel route, using contract hashes in fal-verified-contracts.json; the next fal plumbing change no longer demotes every verified endpoint ([#133](https://github.com/ilyamk/agentbros/pull/133))
+
+- Price ElevenLabs v4 and Fish Audio S3 Pro narration, the latter per thousand UTF-8 bytes, and verify the MiniMax Speech 2.8 HD schema on fal. The paid audio boundary can name a direct service other than ElevenLabs on its jobs. ([#145](https://github.com/ilyamk/agentbros/pull/145))
+
+### CLI commands
+
+- `capture:app` steps can name an element by a stable target (tour id, test id, role and name, words), place the pointer inside it, drag, select text, follow lines, put the product into a named state and answer requests with mocks; `--verify` reports missing or ambiguous targets without recording. `logo:find` finds a brand's vector logo with its licence and saves the SVG. ([#144](https://github.com/ilyamk/agentbros/pull/144))
+
+- Add scripted product walkthroughs: one `walkthrough.json` is voiced, timed, captured from the real product, rendered in a chosen style and packaged with names, captions and a card (`walkthrough:*`, playbook `screen-walkthrough`). `walkthrough:drift` lists published beats whose product screens have changed. `render --profile` picks a shared quality profile. ([#151](https://github.com/ilyamk/agentbros/pull/151))
+
+- Add narrator voices beyond ElevenLabs: `voice:register` records a person's voice with their consent, `voiceover:local --engine clone` reads in it on an Apple Silicon Mac, `voice:clone` hands it to Fish Audio, and `voice:take` makes one quoted take with Fish Audio or MiniMax. `generate:voiceover` studio requests now spend only with an explicit `--no-dry-run`. ([#148](https://github.com/ilyamk/agentbros/pull/148))
+
+### Agent and skill definitions
+
+- The `resource-discovery` skill finds a brand's logo with `logo:find` instead of drawing or tracing it. ([#146](https://github.com/ilyamk/agentbros/pull/146))
+
+### Bug fixes
+
+- Let a command pull request pass intake with the domain code its command runs: a short list of folders (app capture, speech, walkthroughs, logo search, video packages) and the registration, credit, licence and lock files that go with them. Gate, release, budget, price, job and provider code stays outside the category. `plannedPaths` marks approved places that hold no files yet. ([#140](https://github.com/ilyamk/agentbros/pull/140))
+
+- Let a motion library pull request pass intake with the files its own gate requires: JPG preview sheets in docs/library/previews, source credits and the licence inventory, protected paths with CODEOWNERS, and the caption registration points. Other media and paths stay blocked, and protected files still need the maintainer. ([#137](https://github.com/ilyamk/agentbros/pull/137))
+
+### Guides and documentation
+
+- The README shows the first product walkthrough as the third premiere, with the request, the method and the paid steps behind it. ([#152](https://github.com/ilyamk/agentbros/pull/152))
+
+### Contributors
+
+- Motion library: [@ilyamk](https://github.com/ilyamk)
+- Providers and pricing: [@ilyamk](https://github.com/ilyamk)
+- CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Agent and skill definitions: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Guides and documentation: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.5.0
 
 ### Breaking changes
