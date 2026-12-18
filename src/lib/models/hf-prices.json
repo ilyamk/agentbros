@@ -1,6 +1,6 @@
 {
  "version": 1,
- "syncedAt": "2026-12-16",
+ "syncedAt": "2026-12-18",
  "prices": [
   {
    "endpoint": "alibaba/happy-horse/image-to-video",
@@ -70,7 +70,7 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -81,10 +81,10 @@
      "type": "estimate",
      "usd": 2.8,
      "credits": 44.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-horse/reference-to-video",
@@ -169,7 +169,7 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -183,10 +183,10 @@
      "type": "estimate",
      "usd": 2.8,
      "credits": 44.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-horse/text-to-video",
@@ -261,7 +261,7 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -273,10 +273,10 @@
      "type": "estimate",
      "usd": 2.8,
      "credits": 44.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-horse/v1.1/image-to-video",
@@ -346,7 +346,7 @@
      "type": "estimate",
      "usd": 1.8,
      "credits": 28.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -357,10 +357,10 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-horse/v1.1/reference-to-video",
@@ -445,7 +445,7 @@
      "type": "estimate",
      "usd": 1.8,
      "credits": 28.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -459,10 +459,10 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-horse/v1.1/text-to-video",
@@ -537,7 +537,7 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -549,10 +549,10 @@
      "type": "estimate",
      "usd": 1.8,
      "credits": 28.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-wan-prime/image-to-video",
@@ -675,9 +675,108 @@
      "type": "description",
      "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration.",
      "observedAt": "2026-12-16T10:22:17.895Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "auto",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "unparsed": "Unrecognised pricing description: USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-wan-prime/text-to-video",
@@ -801,9 +900,202 @@
      "type": "description",
      "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration.",
      "observedAt": "2026-12-16T10:22:17.895Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "auto",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "unparsed": "Unrecognised pricing description: USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+   "observedAsOf": "2026-12-18"
+  },
+  {
+   "endpoint": "alibaba/happy-wan-prime/video-extend",
+   "family": "happy-wan-prime",
+   "list": null,
+   "tiers": [],
+   "estimates": [
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "480p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "480p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "720p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "720p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "1080p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "1080p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    }
+   ],
+   "unparsed": "Unrecognised pricing description: USD per second by resolution (480p / 720p / 1080p): input video $0.0408 / $0.084 / $0.168; output video $0.068 / $0.14 / $0.28. Price = total measured input video seconds × input rate + output seconds × output rate. Output seconds equal the requested duration. 4K costs $0.279 per input video second plus $0.459 per SDR or $0.531 per HDR output second.",
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-wan/image-to-video",
@@ -926,9 +1218,107 @@
      "type": "description",
      "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
      "observedAt": "2026-12-16T10:22:17.895Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "i2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "auto",
+      "generate_audio": true,
+      "end_image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp"
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/happy-wan/text-to-video",
@@ -1052,9 +1442,228 @@
      "type": "description",
      "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
      "observedAt": "2026-12-16T10:22:17.895Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "mode": "t2v",
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "auto",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
+  },
+  {
+   "endpoint": "alibaba/happy-wan/video-extend",
+   "family": "happy-wan",
+   "list": null,
+   "tiers": [
+    {
+     "when": {
+      "resolution": "480p",
+      "$videoInput": "absent"
+     },
+     "usdPerUnit": 0.05,
+     "basis": "output-second",
+     "rounding": null
+    },
+    {
+     "when": {
+      "resolution": "720p",
+      "$videoInput": "absent"
+     },
+     "usdPerUnit": 0.1,
+     "basis": "output-second",
+     "rounding": null
+    },
+    {
+     "when": {
+      "resolution": "1080p",
+      "$videoInput": "absent"
+     },
+     "usdPerUnit": 0.2,
+     "basis": "output-second",
+     "rounding": null
+    }
+   ],
+   "estimates": [
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "480p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "480p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "720p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "720p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "1080p",
+      "generate_audio": false
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 10,
+      "resolution": "1080p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "video_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/413e2fe3e34610d5f950e9f081896991d1891cf16836f7dd91b72cc421d8f5d0-video.mp4",
+      "mode": "video_extend",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": true
+     },
+     "type": "description",
+     "pricingDescription": "USD per second by resolution: 480p $0.05; 720p $0.10; 1080p $0.20. Price = (total measured input video seconds + output seconds) × rate. Output seconds equal the requested duration.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    }
+   ],
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/qwen-image-3/edit",
@@ -1234,7 +1843,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1248,7 +1857,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1262,7 +1871,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1276,7 +1885,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1290,7 +1899,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1304,7 +1913,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1318,10 +1927,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/wan-3.0-prime/reference-to-video",
@@ -1430,7 +2039,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1443,7 +2052,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1456,7 +2065,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1469,7 +2078,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1482,7 +2091,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1495,7 +2104,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1508,10 +2117,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100.\n- With video input: 480p: $0.1013; 720p: $0.2084; 1080p: $0.4341.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/wan-3.0-prime/text-to-video",
@@ -1590,7 +2199,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1603,7 +2212,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1616,7 +2225,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1629,7 +2238,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1642,7 +2251,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1655,7 +2264,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1668,10 +2277,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0510; 720p: $0.1050; 1080p: $0.2100. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/wan-3.0/image-to-video",
@@ -1753,7 +2362,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1767,7 +2376,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1781,7 +2390,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1795,7 +2404,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1809,7 +2418,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1823,7 +2432,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1837,10 +2446,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/wan-3.0/reference-to-video",
@@ -1949,7 +2558,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1962,7 +2571,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1975,7 +2584,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -1988,7 +2597,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2001,7 +2610,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2014,7 +2623,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2027,10 +2636,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500.\n- With video input: 480p: $0.0747; 720p: $0.1493; 1080p: $0.3011.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "alibaba/wan-3.0/text-to-video",
@@ -2109,7 +2718,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2122,7 +2731,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2135,7 +2744,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2148,7 +2757,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2161,7 +2770,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2174,7 +2783,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2187,10 +2796,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0375; 720p: $0.0750; 1080p: $0.1500. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.0/image-to-video",
@@ -2271,7 +2880,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2282,7 +2891,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2293,7 +2902,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2304,7 +2913,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2315,7 +2924,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2326,10 +2935,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.0/reference-to-video",
@@ -2459,7 +3068,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2473,7 +3082,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2487,7 +3096,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2501,7 +3110,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2515,7 +3124,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2529,10 +3138,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907.\n- With video input: 480p: $0.0991; 720p: $0.2128; 1080p: $0.5183; 4K: $1.0669.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.0/text-to-video",
@@ -2616,7 +3225,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2628,7 +3237,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2640,7 +3249,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2652,7 +3261,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2664,7 +3273,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2676,10 +3285,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0804; 720p: $0.1735; 1080p: $0.4293; 4K: $0.8907. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.5/image-to-video",
@@ -2763,7 +3372,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2775,7 +3384,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2787,7 +3396,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2799,7 +3408,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2811,7 +3420,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2823,10 +3432,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.5/reference-to-video",
@@ -2959,7 +3568,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2974,7 +3583,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -2989,7 +3598,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3004,7 +3613,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3019,7 +3628,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3034,10 +3643,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of generated video.\n\n- Without video input: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052.\n- With video input: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309.\n\nTotal price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. Image or audio references alone use the rate without video input.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.5/text-to-video",
@@ -3127,7 +3736,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3141,7 +3750,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3155,7 +3764,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3169,7 +3778,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3183,7 +3792,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3197,10 +3806,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1177; 720p: $0.2647; 1080p: $0.6518, 4K: $1.1052. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedance-2.5/video-edit",
@@ -3342,7 +3951,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3355,7 +3964,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3368,7 +3977,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3381,7 +3990,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3394,7 +4003,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3407,7 +4016,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3420,10 +4029,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.1387; 720p: $0.3264; 1080p: $0.7858, 4K: $1.2309. Total price = selected rate × requested extension duration in seconds. The duration of the existing input video is not added to the billed duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "bytedance/seedream/v5.0/pro/text-to-image",
@@ -3438,10 +4047,10 @@
      "type": "estimate",
      "usd": 0.108,
      "credits": 1.728,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "higgsfield-ai/soul/cinema",
@@ -3742,7 +4351,7 @@
      },
      "type": "description",
      "pricingDescription": "Token-metered pricing. Billable video tokens = ceil((input video seconds + generated video seconds) × output width × output height × 24 fps / 1024). Image and audio references do not count as video input. At 480p or 720p, each 1,000 video tokens cost $0.0214 without video input or $0.01284 with video input (0.6× the standard rate). With video references, both input and generated video durations are billable. Rates shown are before any applicable customer discount.\n\nPrices per output second in the pricing API are estimates for the published resolution, aspect ratio and input-video scenario. They are derived from the same token rates above, not an additional charge. When video input is present, its duration contributes to the token total even though the displayed estimate is normalized by output duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3754,7 +4363,7 @@
      },
      "type": "description",
      "pricingDescription": "Token-metered pricing. Billable video tokens = ceil((input video seconds + generated video seconds) × output width × output height × 24 fps / 1024). Image and audio references do not count as video input. At 480p or 720p, each 1,000 video tokens cost $0.0214 without video input or $0.01284 with video input (0.6× the standard rate). With video references, both input and generated video durations are billable. Rates shown are before any applicable customer discount.\n\nPrices per output second in the pricing API are estimates for the published resolution, aspect ratio and input-video scenario. They are derived from the same token rates above, not an additional charge. When video input is present, its duration contributes to the token total even though the displayed estimate is normalized by output duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3766,7 +4375,7 @@
      },
      "type": "description",
      "pricingDescription": "Token-metered pricing. Billable video tokens = ceil((input video seconds + generated video seconds) × output width × output height × 24 fps / 1024). Image and audio references do not count as video input. At 480p or 720p, each 1,000 video tokens cost $0.0214 without video input or $0.01284 with video input (0.6× the standard rate). With video references, both input and generated video durations are billable. Rates shown are before any applicable customer discount.\n\nPrices per output second in the pricing API are estimates for the published resolution, aspect ratio and input-video scenario. They are derived from the same token rates above, not an additional charge. When video input is present, its duration contributes to the token total even though the displayed estimate is normalized by output duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -3778,11 +4387,11 @@
      },
      "type": "description",
      "pricingDescription": "Token-metered pricing. Billable video tokens = ceil((input video seconds + generated video seconds) × output width × output height × 24 fps / 1024). Image and audio references do not count as video input. At 480p or 720p, each 1,000 video tokens cost $0.0214 without video input or $0.01284 with video input (0.6× the standard rate). With video references, both input and generated video durations are billable. Rates shown are before any applicable customer discount.\n\nPrices per output second in the pricing API are estimates for the published resolution, aspect ratio and input-video scenario. They are derived from the same token rates above, not an additional charge. When video input is present, its duration contributes to the token total even though the displayed estimate is normalized by output duration.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "token-metered; output pixel dimensions are not specified by the recorded resolution/aspect-ratio enums: Token-metered pricing. Billable video tokens = ceil((input video seconds + generated video seconds) × output width × output height × 24 fps / 1024). Image and audio references do not count as video input. At 480p or 720p, each 1,000 video tokens cost $0.0214 without video input or $0.01284 with video input (0.6× the standard rate). With video references, both input and generated video durations are billable. Rates shown are before any applicable customer discount.\n\nPrices per output second in the pricing API are estimates for the published resolution, aspect ratio and input-video scenario. They are derived from the same token rates above, not an additional charge. When video input is present, its duration contributes to the token total even though the displayed estimate is normalized by output duration.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "higgsfield/genjutsu-light/motion-transfer/v1.0",
@@ -4055,10 +4664,10 @@
      "type": "estimate",
      "usd": 0.063,
      "credits": 1.008,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/motion-control/pro",
@@ -4189,7 +4798,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4203,7 +4812,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4217,11 +4826,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/o3/image-reference",
@@ -4292,7 +4901,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4306,7 +4915,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4320,11 +4929,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video:\n\n| Tier | Audio off | Audio on |\n| --- | --- | --- |\n| Standard (720p, mode=std) | $0.0683 | $0.0911 |\n| Pro (1080p, mode=pro) | $0.0860 | $0.1075 |\n\nSelect audio with sound=off or sound=on. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/o3/video-edit",
@@ -4445,7 +5054,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0945; 1080p: $0.1263. Total price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4458,7 +5067,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0945; 1080p: $0.1263. Total price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4472,11 +5081,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0945; 1080p: $0.1263. Total price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/omni/first-last-frame",
@@ -4532,11 +5141,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0632; 1080p: $0.0837. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/omni/image-reference",
@@ -4601,11 +5210,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0632; 1080p: $0.0837. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/omni/video-edit",
@@ -4729,7 +5338,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0945; 1080p: $0.1252. Total price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4743,11 +5352,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0945; 1080p: $0.1252. Total price = selected rate × output duration in seconds. Input video duration is not added to the billed duration. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v2.5-turbo/pro/image-to-video",
@@ -4795,10 +5404,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 1080p: $0.0525. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v2.5-turbo/pro/text-to-video",
@@ -4844,10 +5453,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 1080p: $0.0525. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v2.5-turbo/standard/image-to-video",
@@ -4895,10 +5504,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0315. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v2.6/pro/image-to-video",
@@ -4946,7 +5555,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4959,7 +5568,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -4972,11 +5581,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v2.6/pro/text-to-video",
@@ -5024,7 +5633,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5036,11 +5645,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0666; audio on (sound=on): $0.1332. Total price = selected rate × output duration in seconds. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0-turbo/image-to-video",
@@ -5105,7 +5714,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5116,10 +5725,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0-turbo/text-to-video",
@@ -5184,7 +5793,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5195,10 +5804,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0839; 1080p: $0.1049. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/4k/image-to-video",
@@ -5258,7 +5867,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 4K: $0.3151. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5270,11 +5879,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 4K: $0.3151. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/4k/text-to-video",
@@ -5334,7 +5943,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 4K: $0.3151. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5346,11 +5955,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 4K: $0.3151. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "For explicit multi-shot requests, output duration is the sum of the shot durations.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/pro/image-to-video",
@@ -5410,7 +6019,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5422,11 +6031,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/pro/text-to-video",
@@ -5486,7 +6095,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5498,11 +6107,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 1080p: audio off (sound=off): $0.0962; audio on (sound=on): $0.1443. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/std/image-to-video",
@@ -5562,7 +6171,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5574,11 +6183,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3.0/std/text-to-video",
@@ -5638,7 +6247,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5650,11 +6259,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video at 720p: audio off (sound=off): $0.0714; audio on (sound=on): $0.1071. Total price = selected rate × output duration in seconds. For explicit multi-shot requests, output duration is the sum of the shot durations. Applicable customer discounts are reflected in the pricing API.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "kling-video/v3/motion-control/pro",
@@ -5787,6 +6396,38 @@
    "observedAsOf": "2026-11-15"
   },
   {
+   "endpoint": "kling-video/v4.5-preview/image-to-video",
+   "family": "kling4-5-preview",
+   "list": null,
+   "tiers": [],
+   "estimates": [
+    {
+     "input": {
+      "image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp",
+      "draft": false,
+      "duration": 10,
+      "resolution": "480p"
+     },
+     "type": "description",
+     "pricingDescription": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "image_url": "https://d28lhcrx5qdowv.cloudfront.net/media/explore/media/74c63b88a889cb7f0f4389b8ae945592ff66d7cbcf41b48f9132fa341803a090-thumbnail.webp",
+      "draft": false,
+      "duration": 10,
+      "resolution": "1080p"
+     },
+     "type": "description",
+     "pricingDescription": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    }
+   ],
+   "unparsed": "Unrecognised pricing description: Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
+   "observedAsOf": "2026-12-18"
+  },
+  {
    "endpoint": "kling-video/v4.5-preview/text-to-video",
    "family": "kling4-5-preview",
    "list": null,
@@ -5799,10 +6440,34 @@
      "type": "description",
      "pricingDescription": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
      "observedAt": "2026-12-16T10:22:17.895Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "draft": false,
+      "duration": 10,
+      "resolution": "480p",
+      "aspect_ratio": "16:9"
+     },
+     "type": "description",
+     "pricingDescription": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
+    },
+    {
+     "input": {
+      "prompt": "example",
+      "draft": false,
+      "duration": 10,
+      "resolution": "1080p",
+      "aspect_ratio": "16:9"
+     },
+     "type": "description",
+     "pricingDescription": "Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Rates in USD per video second: 480p draft: $0.049; 1080p: $0.197. Total price = selected rate × output duration in seconds.\n\nA draft and its finalization are billed separately: the 480p draft at $0.049 per second, then Finalize Draft at $0.197 per second of the draft. Generating at 1080p directly costs $0.197 per second with no draft charge.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "lightricks/ltx-2.5/image-to-video/fast",
@@ -5952,7 +6617,7 @@
      "type": "estimate",
      "usd": 0.9,
      "credits": 14.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5967,7 +6632,7 @@
      "type": "estimate",
      "usd": 0.9,
      "credits": 14.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5982,7 +6647,7 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -5997,10 +6662,10 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "lightricks/ltx-2.5/image-to-video/pro",
@@ -6090,7 +6755,7 @@
      "type": "estimate",
      "usd": 1.2,
      "credits": 19.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6105,7 +6770,7 @@
      "type": "estimate",
      "usd": 1.2,
      "credits": 19.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6120,7 +6785,7 @@
      "type": "estimate",
      "usd": 1.7,
      "credits": 27.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6135,10 +6800,10 @@
      "type": "estimate",
      "usd": 1.7,
      "credits": 27.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "lightricks/ltx-2.5/text-to-video/fast",
@@ -6279,7 +6944,7 @@
      "type": "estimate",
      "usd": 0.9,
      "credits": 14.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6293,7 +6958,7 @@
      "type": "estimate",
      "usd": 0.9,
      "credits": 14.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6307,7 +6972,7 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6321,10 +6986,10 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "lightricks/ltx-2.5/text-to-video/pro",
@@ -6409,7 +7074,7 @@
      "type": "estimate",
      "usd": 1.2,
      "credits": 19.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6423,7 +7088,7 @@
      "type": "estimate",
      "usd": 1.2,
      "credits": 19.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6437,7 +7102,7 @@
      "type": "estimate",
      "usd": 1.7,
      "credits": 27.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -6451,10 +7116,10 @@
      "type": "estimate",
      "usd": 1.7,
      "credits": 27.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "marketing-studio/image",
@@ -6645,10 +7310,10 @@
      "type": "estimate",
      "usd": 0.3,
      "credits": 4.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/h3-lite/text-to-video",
@@ -6663,10 +7328,10 @@
      "type": "estimate",
      "usd": 0.2,
      "credits": 3.2,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/h3/image-to-video",
@@ -6709,10 +7374,10 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/h3/reference-to-video",
@@ -6773,10 +7438,10 @@
      },
      "type": "description",
      "pricingDescription": "2K output costs $0.13 per generated second. The first five reference images are included; each additional reference image costs $0.08. Rates shown are before any applicable customer discount.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/h3/text-to-video",
@@ -6817,10 +7482,10 @@
      "type": "estimate",
      "usd": 1.3,
      "credits": 20.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/hailuo-2.3/standard/image-to-video",
@@ -6859,10 +7524,10 @@
      "type": "estimate",
      "usd": 0.56,
      "credits": 8.96,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "minimax/hailuo-2.3/standard/text-to-video",
@@ -6899,10 +7564,10 @@
      "type": "estimate",
      "usd": 0.56,
      "credits": 8.96,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "pixverse/v6/image-to-video",
@@ -6989,7 +7654,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7001,7 +7666,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7013,7 +7678,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7025,11 +7690,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "pixverse/v6/text-to-video",
@@ -7116,7 +7781,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7128,7 +7793,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7140,7 +7805,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7152,11 +7817,11 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
    "unparsed": "Unrecognised pricing description: Standard self-serve rates in USD per second of output video, before applicable customer discounts:\n\n| Resolution | Audio off | Audio on |\n| --- | --- | --- |\n| 360p | $0.025 | $0.035 |\n| 540p | $0.035 | $0.045 |\n| 720p | $0.045 | $0.060 |\n| 1080p | $0.090 | $0.115 |\n\nAudio is selected with generate_audio. Total price = selected rate × output duration in seconds. The pricing API reports any currently applicable discount and its expiry; the rates above do not assume a launch promotion.",
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "recraft/v4.1/pro/text-to-image",
@@ -7353,7 +8018,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0752; 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7367,7 +8032,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0752; 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7381,10 +8046,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 480p: $0.0752; 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "wan/v2.6/reference-to-video",
@@ -7430,7 +8095,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7444,7 +8109,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7458,10 +8123,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "wan/v2.6/text-to-video",
@@ -7517,10 +8182,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0752; 1080p: $0.1129. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "wan/v2.7/image-to-video",
@@ -7588,7 +8253,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7600,10 +8265,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "wan/v2.7/reference-to-video",
@@ -7683,7 +8348,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7699,10 +8364,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "wan/v2.7/text-to-video",
@@ -7773,7 +8438,7 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7786,10 +8451,10 @@
      },
      "type": "description",
      "pricingDescription": "Standard self-serve rates in USD per video second: 720p: $0.0750; 1080p: $0.1125. Total price = selected rate × output duration in seconds.",
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "xai/grok-imagine-image-2.0",
@@ -7930,7 +8595,7 @@
      "type": "estimate",
      "usd": 0.8,
      "credits": 12.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7942,7 +8607,7 @@
      "type": "estimate",
      "usd": 1.4,
      "credits": 22.4,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7954,7 +8619,7 @@
      "type": "estimate",
      "usd": 2.5,
      "credits": 40,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     },
     {
      "input": {
@@ -7966,10 +8631,10 @@
      "type": "estimate",
      "usd": 0.8,
      "credits": 12.8,
-     "observedAt": "2026-12-16T10:22:17.895Z"
+     "observedAt": "2026-12-18T14:21:50.598Z"
     }
    ],
-   "observedAsOf": "2026-12-16"
+   "observedAsOf": "2026-12-18"
   },
   {
    "endpoint": "z-image/turbo",
