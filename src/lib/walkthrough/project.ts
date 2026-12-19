@@ -18,6 +18,9 @@ import { WalkthroughTimeError, type Take } from "./time";
  *   walkthrough/<chapter>/<locale>/timeline.json       what the composition plays
  *   walkthrough/<chapter>/<locale>/capture/            capture.mp4 and capture.json
  *
+ * The ProRes master of a capture (source.master) is kept outside public/, which bundlers copy:
+ *   out/<id>/masters/<chapter>/<locale>/[<segment>/]capture.master.mov
+ *
  * A chapter of several apps (`segments`) writes capture-steps.<segment>.json beside the timeline, records each segment
  * into capture/<segment>/ and merges their events and tracks onto the chapter's frames in capture/capture.json.
  */
@@ -50,6 +53,9 @@ export const walkthroughPaths = (root: string, projectId: string) => {
       path.join(base, chapter, locale, "capture", segment),
     segmentCapturePublic: (chapter: string, locale: string, segment: string) =>
       pub(chapter, locale, "capture", segment, "capture.mp4"),
+    /** The folder of a capture's ProRes master: under out/, never public/. */
+    masterDir: (chapter: string, locale: string, segment?: string) =>
+      path.join(root, "out", projectId, "masters", chapter, locale, ...(segment ? [segment] : [])),
   };
 };
 

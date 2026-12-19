@@ -41,6 +41,15 @@ runScript(async () => {
       default: false,
       description: "Phone emulation: mobile viewport, touch and a mobile user agent",
     },
+    {
+      name: "master",
+      choices: ["prores4444"],
+      description: "Also keep capture.master.mov from the same frames: ProRes 4444 for later editing (large)",
+    },
+    {
+      name: "master-dir",
+      description: "Folder for the master, outside public/ (default: out/capture-masters/<output folder name>/)",
+    },
     { name: "chrome", description: "Headless Chromium executable (default: Remotion's chrome-headless-shell)" },
   ] as const);
   for (const [name, value] of [
@@ -54,7 +63,7 @@ runScript(async () => {
   }
   if (!args.verify && !args.output)
     throw new CliErrorObject({ code: "INVALID_INPUT", message: "--output is required unless --verify" });
-  const { captureApp, captureScriptSchema } = await import("../src/lib/capture-app");
+  const { captureApp, captureScriptSchema, defaultMasterDir } = await import("../src/lib/capture-app");
   let script: ReturnType<typeof captureScriptSchema.parse> = { steps: [] };
   if (args.script) {
     let raw: unknown;
@@ -95,6 +104,14 @@ runScript(async () => {
         settleMs: args.settle,
         seed: args.seed,
         showCaret: args["show-caret"],
+        ...(args.master
+          ? {
+              master: {
+                kind: args.master as "prores4444",
+                dir: args["master-dir"] ?? defaultMasterDir(process.cwd(), args.output ?? ""),
+              },
+            }
+          : {}),
       },
       (line) => emitProgress(line),
     );
