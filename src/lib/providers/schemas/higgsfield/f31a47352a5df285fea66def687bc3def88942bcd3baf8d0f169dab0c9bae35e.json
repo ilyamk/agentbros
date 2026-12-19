@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "endpoint": "alibaba/happy-wan/video-edit",
+  "title": "Happy Wan — Edit video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan/video-edit.md",
+  "usageNotes": [
+    "Provide a source clip up to 45 seconds long. Omit `duration` or use `-1` to match the source length. The endpoint sets the aspect ratio automatically."
+  ],
+  "schema": {
+    "type": "object",
+    "title": "Happy Wan Video Edit",
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "properties": {
+      "mode": {
+        "type": "string",
+        "const": "video_edit",
+        "default": "video_edit"
+      },
+      "prompt": {
+        "type": "string",
+        "maxLength": 25000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "const": -1,
+        "default": -1,
+        "description": "Output duration follows the measured source video duration."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Input video",
+        "format": "uri",
+        "description": "The video to edit. Maximum duration: 45 seconds."
+      },
+      "audio_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": "Reference audio",
+        "maxItems": 10,
+        "minItems": 1,
+        "description": "Optional audio references to guide the edit."
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": "Reference images",
+        "maxItems": 50,
+        "minItems": 1,
+        "description": "Optional images to guide the edit."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "default": "1080p"
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-18"
+}

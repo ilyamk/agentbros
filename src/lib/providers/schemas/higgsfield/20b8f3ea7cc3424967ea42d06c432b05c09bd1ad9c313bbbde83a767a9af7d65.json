@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "endpoint": "kling-video/v4.5-preview/finalize-draft",
+  "title": "Kling 4.5 Preview — Finalize draft API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/kling-4-5-preview/finalize-draft.md",
+  "usageNotes": [
+    "Replace the example `draft_id` with the `request_id` of a completed, unexpired 480p draft from your account.",
+    "Create a draft with [text to video](https://docs.higgsfield.ai/docs/models/kling-4-5-preview/text-to-video.md) or [image to video](https://docs.higgsfield.ai/docs/models/kling-4-5-preview/image-to-video.md). Finalization preserves the prompt, frames, duration and aspect ratio."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "draft_id"
+    ],
+    "properties": {
+      "draft_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "The request_id of a completed draft made by a Kling 4.5 Preview model of this account."
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-18"
+}

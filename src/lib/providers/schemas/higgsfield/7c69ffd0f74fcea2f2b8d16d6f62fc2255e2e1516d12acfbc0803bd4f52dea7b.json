@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "endpoint": "kling-video/v4.5-preview/text-to-video",
+  "title": "Kling 4.5 Preview — Text to video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/kling-4-5-preview/text-to-video.md",
+  "usageNotes": [
+    "Describe the scene and camera motion. The default aspect ratio is `16:9`.",
+    "For a 480p draft, set `draft` to `true` or set `resolution` to `480p`. Omit both for direct 1080p output. To [finalize the draft](https://docs.higgsfield.ai/docs/models/kling-4-5-preview/finalize-draft.md), pass its `request_id` as `draft_id`."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "draft": {
+        "type": "boolean",
+        "default": false,
+        "description": "Make a 480p draft. Pass its request_id to kling-video/v4.5-preview/finalize-draft to get the 1080p video."
+      },
+      "prompt": {
+        "type": "string",
+        "maxLength": 52000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 45,
+        "minimum": 3,
+        "description": "Requested output duration in seconds, from 3 to 45."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string",
+        "default": "1080p",
+        "description": "480p makes a draft, the same as draft: true."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "default": "16:9"
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-18"
+}
