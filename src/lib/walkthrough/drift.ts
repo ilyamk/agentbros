@@ -80,48 +80,65 @@ export const driftOne = async (
   } catch {
     takes = estimatedTakes(script, chapter, locale);
   }
-  const { capture, timeline } = compileChapter(script, chapter, locale, takes);
-  const dir = mkdtempSync(path.join(tmpdir(), "walkthrough-drift-"));
-  const keyframes = manifest.beats.map((b) => b.keyframe);
-  progress(`Replaying ${chapter} (${locale}) against ${capture.url}: ${keyframes.length} keyframes`);
-  const fresh = await captureApp(
-    {
-      url: await openUrl(capture.url),
-      ...(capture.data === undefined ? {} : { data: capture.data }),
-      ...(capture.mocks ? { mocks: capture.mocks } : {}),
-      steps: capture.steps,
-      track: capture.track,
-      fps: capture.fps,
-      durationSec: capture.durationSec,
-      output: dir,
-      width: capture.viewport[0],
-      height: capture.viewport[1],
-      scale: capture.scale,
-      format: "png",
-      settleMs: capture.settleMs,
-      seed: capture.seed,
-      mode: "verify",
-      keyframes: { frames: keyframes, dir },
-    },
-    progress,
-  );
-  const issue = fresh.issues?.[0];
+  const { capture, timeline, segments } = compileChapter(script, chapter, locale, takes);
   const ranges = new Map(timeline.beats.map((b) => [b.id, [b.from, b.to] as const]));
-  const after: ScreenBeat[] = manifest.beats.flatMap((old) => {
-    const range = ranges.get(old.beat);
-    const png = path.join(dir, `f${String(old.keyframe).padStart(5, "0")}.png`);
-    if (!range || !existsSync(png)) return [];
-    return [
+  // One page per app: a chapter of one app replays as a single segment starting at frame 0.
+  const pages = segments ?? [{ ...capture, segment: "", from: 0, to: timeline.durationInFrames }];
+  const after: ScreenBeat[] = [];
+  let issue: { frame: number; target: string; problem: string } | undefined;
+  for (const page of pages) {
+    const dir = mkdtempSync(path.join(tmpdir(), "walkthrough-drift-"));
+    const own = manifest.beats.filter(
+      (b) => b.keyframe >= page.from && b.keyframe < page.to && (!b.segment || !segments || b.segment === page.segment),
+    );
+    const keyframes = own.map((b) => b.keyframe - page.from);
+    progress(
+      `Replaying ${chapter}${page.segment ? `/${page.segment}` : ""} (${locale}) against ${page.url}: ${keyframes.length} keyframes`,
+    );
+    const fresh = await captureApp(
       {
+        url: await openUrl(page.url),
+        ...(page.data === undefined ? {} : { data: page.data }),
+        ...(page.mocks ? { mocks: page.mocks } : {}),
+        steps: page.steps,
+        track: page.track,
+        fps: page.fps,
+        durationSec: page.durationSec,
+        output: dir,
+        width: page.viewport[0],
+        height: page.viewport[1],
+        scale: page.scale,
+        format: "png",
+        settleMs: page.settleMs,
+        seed: page.seed,
+        mode: "verify",
+        keyframes: { frames: keyframes, dir },
+      },
+      progress,
+    );
+    const first = fresh.issues?.[0];
+    if (first && !issue)
+      issue = {
+        frame: first.frame + page.from,
+        target: page.segment ? `${page.segment}: ${first.target}` : first.target,
+        problem: first.problem,
+      };
+    for (const old of own) {
+      const range = ranges.get(old.beat);
+      const local = old.keyframe - page.from;
+      const png = path.join(dir, `f${String(local).padStart(5, "0")}.png`);
+      if (!range || !existsSync(png)) continue;
+      after.push({
         ...old,
         dhash: frameDhash(png, 0),
-        ...(textAt(fresh.texts, old.keyframe) ? { text: textAt(fresh.texts, old.keyframe) } : {}),
+        ...(textAt(fresh.texts, local) ? { text: textAt(fresh.texts, local) } : {}),
         events: fresh.events
+          .map((e) => ({ ...e, frame: e.frame + page.from }))
           .filter((e) => e.frame >= range[0] && e.frame < range[1])
           .map((e) => ({ action: e.action, frame: e.frame, ...(e.box ? { box: e.box } : {}) })),
-      },
-    ];
-  });
+      });
+    }
+  }
   return report(
     compareScreens(
       manifest.beats,

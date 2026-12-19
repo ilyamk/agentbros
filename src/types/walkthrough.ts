@@ -2,6 +2,7 @@ import { z } from "zod";
 import { captureMockSchema } from "../lib/capture-app/steps";
 import { boxPointSchema } from "../lib/capture-app/target";
 import { RENDER_PROFILE_IDS, type RenderProfileId } from "../lib/render-profiles";
+import { REPLICA_APPS } from "../lib/walkthrough/replica-host/registry";
 import { walkthroughStyleRefSchema } from "./walkthrough-style";
 
 /**
@@ -165,24 +166,8 @@ export const walkthroughBeatSchema = z
   });
 export type WalkthroughBeat = z.infer<typeof walkthroughBeatSchema>;
 
-export const walkthroughChapterSchema = z
-  .object({
-    id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "lowercase letters, digits and dashes"),
-    title: localeTextSchema.optional(),
-    /** The start state: a scenario id filled into `source.urlTemplate`, or a full URL (a replica: any name). */
-    scenario: z.string().min(1).optional(),
-    url: z.string().min(1).optional(),
-    /** Scenario data for this chapter (window.__tourData), over the source's. */
-    data: z.unknown().optional(),
-    /** Network answers for this chapter, after the source's. */
-    mocks: z.array(captureMockSchema).optional(),
-    beats: z.array(walkthroughBeatSchema).min(1),
-  })
-  .strict()
-  .refine((chapter) => Boolean(chapter.scenario) !== Boolean(chapter.url), {
-    message: "a chapter needs exactly one of scenario or url",
-  });
-export type WalkthroughChapter = z.infer<typeof walkthroughChapterSchema>;
+const viewportSchema = z.tuple([z.number().int().min(320), z.number().int().min(320)]);
+const ADAPTERS = ["gallery", "web", "replica"] as const;
 
 export const walkthroughSourceSchema = z
   .object({
@@ -190,17 +175,18 @@ export const walkthroughSourceSchema = z
      * `gallery`: a product fixture harness (no login, no network); `web`: a local or staging build with seeded data;
      * `replica`: an app replica from the motion library (`app`), played on a host page and recorded like a product.
      */
-    adapter: z.enum(["gallery", "web", "replica"]),
+    adapter: z.enum(ADAPTERS),
     /** URL with {scenario}, {locale} and {theme} placeholders (not used by `replica`). */
     urlTemplate: z.string().min(1).default("replica:"),
     /**
-     * `replica`: the app to play (finder, codex, claude-code). Its props are `data` (the source's, then the
-     * chapter's); targets are its layout names (`{ "tour": "send" }`); a `state` action appends one of its script
-     * events (`{ "do": "state", "name": "stream", "data": { "blocks": [...] } }`). Set `viewport` to its window size.
+     * `replica`: the app to play (src/lib/walkthrough/replica-host/registry.ts: finder, codex, claude-code). Its props
+     * are `data` (the source's, then the chapter's); targets are its layout names (`{ "tour": "send" }`); a `state`
+     * action appends one of its script events (`{ "do": "state", "name": "stream", "data": { "blocks": [...] } }`).
+     * Set `viewport` to its window size.
      */
-    app: z.enum(["finder", "codex", "claude-code"]).optional(),
+    app: z.enum(REPLICA_APPS).optional(),
     theme: z.string().min(1).default("light"),
-    viewport: z.tuple([z.number().int().min(320), z.number().int().min(320)]).default([1440, 900]),
+    viewport: viewportSchema.default([1440, 900]),
     /** Device scale factor of the capture; it caps how far the camera can zoom without upscaling. */
     scale: z.number().min(1).max(4).default(2),
     settleMs: z.number().int().min(0).default(1000),
@@ -219,6 +205,132 @@ export const walkthroughSourceSchema = z
   .refine((source) => (source.adapter === "replica") === Boolean(source.app), {
     message: "a replica source names its app, and only a replica source does",
   });
+export type WalkthroughSource = z.infer<typeof walkthroughSourceSchema>;
+
+/**
+ * A segment's own source, over the project's: every field it leaves out is the project's. A segment that changes the
+ * adapter (or the replica app) starts from the defaults instead for what belongs to the other app (`urlTemplate`,
+ * `app`, `viewport`, `data`, `mocks`) and keeps the rest (`theme`, `scale`, `settleMs`, `seed`, `mobile`).
+ */
+export const walkthroughSourceOverrideSchema = z
+  .object({
+    adapter: z.enum(ADAPTERS).optional(),
+    urlTemplate: z.string().min(1).optional(),
+    app: z.enum(REPLICA_APPS).optional(),
+    theme: z.string().min(1).optional(),
+    viewport: viewportSchema.optional(),
+    scale: z.number().min(1).max(4).optional(),
+    settleMs: z.number().int().min(0).optional(),
+    mobile: z.boolean().optional(),
+    data: z.unknown().optional(),
+    mocks: z.array(captureMockSchema).optional(),
+  })
+  .strict();
+
+/**
+ * One app of a lesson that moves across several (Apple Mail, then OKKO): from its first beat (`from`, a beat id of the
+ * chapter) to the next segment's, recorded with its own source and played on the same desktop, voice and timeline.
+ */
+export const walkthroughSegmentSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "lowercase letters, digits and dashes"),
+    /** The beat this segment starts at; it runs to the next segment's beat (the first segment starts at the first beat). */
+    from: z.string().min(1),
+    source: walkthroughSourceOverrideSchema.optional(),
+    /** The start state: a scenario id filled into the segment's `urlTemplate`, or a full URL (a replica: any name). */
+    scenario: z.string().min(1).optional(),
+    url: z.string().min(1).optional(),
+    /** Scenario data for this segment (window.__tourData), over its source's. */
+    data: z.unknown().optional(),
+    /** Network answers for this segment, after its source's. */
+    mocks: z.array(captureMockSchema).optional(),
+    /**
+     * The app's window on the desktop and its name in the menu bar. Defaults: a replica's registry entry (native apps
+     * draw their own chrome: `none`), else `style.desktop` (`window`, `appName`, `menus`). `address`: the browser bar's
+     * text for a `browser` window (default: the page's host).
+     */
+    desktop: z
+      .object({
+        window: z.enum(["app", "browser", "none"]).optional(),
+        appName: z.string().min(1).optional(),
+        menus: z.array(z.string().min(1)).max(10).optional(),
+        address: z.string().min(1).optional(),
+      })
+      .strict()
+      .optional(),
+    /**
+     * How the app comes forward when the segment starts: `dock` (default with a Dock: the pointer clicks its Dock icon
+     * and the window opens), `window` (the window rises without a click), `cut`. The first segment is already open.
+     */
+    enter: z.enum(["dock", "window", "cut"]).optional(),
+  })
+  .strict()
+  .refine((segment) => Boolean(segment.scenario) !== Boolean(segment.url), {
+    message: "a segment needs exactly one of scenario or url",
+  });
+export type WalkthroughSegment = z.infer<typeof walkthroughSegmentSchema>;
+
+export const walkthroughChapterSchema = z
+  .object({
+    id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "lowercase letters, digits and dashes"),
+    title: localeTextSchema.optional(),
+    /** The start state: a scenario id filled into `source.urlTemplate`, or a full URL (a replica: any name). */
+    scenario: z.string().min(1).optional(),
+    url: z.string().min(1).optional(),
+    /** Scenario data for this chapter (window.__tourData), over the source's. */
+    data: z.unknown().optional(),
+    /** Network answers for this chapter, after the source's. */
+    mocks: z.array(captureMockSchema).optional(),
+    beats: z.array(walkthroughBeatSchema).min(1),
+    /**
+     * A lesson across several apps: each segment starts at one of the beats and has its own source (adapter, app, URL,
+     * viewport, data), captured on its own and played on one desktop with one voice. Without segments the chapter is
+     * one app from `scenario` or `url`; with them, the chapter has neither and each segment has one.
+     */
+    segments: z.array(walkthroughSegmentSchema).min(1).max(8).optional(),
+  })
+  .strict()
+  .superRefine((chapter, ctx) => {
+    if (!chapter.segments) {
+      if (Boolean(chapter.scenario) === Boolean(chapter.url))
+        ctx.addIssue({ code: "custom", message: "a chapter needs exactly one of scenario or url" });
+      return;
+    }
+    if (chapter.scenario || chapter.url || chapter.data !== undefined || chapter.mocks)
+      ctx.addIssue({
+        code: "custom",
+        message: "a chapter with segments sets scenario, url, data and mocks per segment, not on the chapter",
+      });
+    const order = chapter.beats.map((beat) => beat.id);
+    let last = -1;
+    const ids = new Set<string>();
+    chapter.segments.forEach((segment, i) => {
+      const at = order.indexOf(segment.from);
+      if (ids.has(segment.id))
+        ctx.addIssue({ code: "custom", path: ["segments", i, "id"], message: `segment id ${segment.id} repeats` });
+      ids.add(segment.id);
+      if (at < 0)
+        ctx.addIssue({
+          code: "custom",
+          path: ["segments", i, "from"],
+          message: `segment ${segment.id} starts at beat ${segment.from}, which is not in this chapter`,
+        });
+      else if (i === 0 && at !== 0)
+        ctx.addIssue({
+          code: "custom",
+          path: ["segments", 0, "from"],
+          message: `the first segment starts at the chapter's first beat (${order[0]})`,
+        });
+      else if (at <= last)
+        ctx.addIssue({
+          code: "custom",
+          path: ["segments", i, "from"],
+          message: `segment ${segment.id} must start after the previous segment's first beat`,
+        });
+      if (at >= 0) last = at;
+    });
+  });
+export type WalkthroughChapter = z.infer<typeof walkthroughChapterSchema>;
 
 export const WALKTHROUGH_VOICES = ["local", "elevenlabs", "fish", "minimax", "clone"] as const;
 export type WalkthroughVoice = (typeof WALKTHROUGH_VOICES)[number];
@@ -304,6 +416,40 @@ export const walkthroughPublishSchema = z
   })
   .strict();
 
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Data over data: two plain objects merge (the later wins), anything else replaces. */
+export const mergeData = (under: unknown, over: unknown): unknown =>
+  over !== undefined && under !== undefined && isPlainObject(over) && isPlainObject(under)
+    ? { ...under, ...over }
+    : (over ?? under);
+
+/**
+ * A segment's whole source: its override over the project's source. A segment of another adapter or replica app keeps
+ * only the project's capture settings (theme, scale, settle time, seed, phone emulation); the app's own fields
+ * (template, app, viewport, data, mocks) come from the override or the defaults. Throws a ZodError when the result is
+ * not a valid source.
+ */
+export const segmentSource = (
+  project: WalkthroughSource,
+  override: z.infer<typeof walkthroughSourceOverrideSchema> | undefined,
+): WalkthroughSource => {
+  if (!override) return project;
+  const adapter = override.adapter ?? project.adapter;
+  const sameApp = adapter === project.adapter && (override.app ?? project.app) === project.app;
+  const base = sameApp
+    ? project
+    : {
+        theme: project.theme,
+        scale: project.scale,
+        settleMs: project.settleMs,
+        seed: project.seed,
+        mobile: project.mobile,
+      };
+  return walkthroughSourceSchema.parse({ ...base, ...override, adapter });
+};
+
 export const walkthroughSchema = z
   .object({
     version: z.literal(1),
@@ -339,6 +485,24 @@ export const walkthroughSchema = z
             message: `beat id ${beat.id} repeats`,
           });
         seen.add(beat.id);
+      }),
+    );
+    script.chapters.forEach((chapter, c) =>
+      chapter.segments?.forEach((segment, i) => {
+        const parsed = (() => {
+          try {
+            return segmentSource(script.source, segment.source);
+          } catch (error) {
+            return error instanceof z.ZodError ? error : undefined;
+          }
+        })();
+        if (parsed instanceof z.ZodError)
+          for (const issue of parsed.issues)
+            ctx.addIssue({
+              code: "custom",
+              path: ["chapters", c, "segments", i, "source", ...issue.path.map(String)],
+              message: `segment ${segment.id}: ${issue.message}`,
+            });
       }),
     );
     const chapters = new Set<string>();

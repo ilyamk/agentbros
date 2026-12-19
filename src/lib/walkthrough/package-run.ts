@@ -19,6 +19,7 @@ import { buildReviewSheet } from "../vision/sheets";
 import { voiceFor, type Walkthrough } from "../../types/walkthrough";
 import { chapterContent, chapterCues, chapterListing, nameParts, srv3 } from "./package";
 import { loadTakes, walkthroughPaths } from "./project";
+import { segmentAt } from "./segments";
 import { dataHash, screenBeats, SCREENS_VERSION, sha256File, type ScreensManifest } from "./screens";
 import type { ChapterTimeline, TakeWord } from "./time";
 
@@ -114,6 +115,19 @@ export const packageChapters = (input: PackageInput) => {
       });
       writeImage(sheet.image, file("storyboard"));
 
+      const publicFile = (rel: string) => path.join(root, "public", rel);
+      const segments = timeline.segments?.map((segment) => ({
+        id: segment.id,
+        from: segment.from,
+        to: segment.to,
+        url: segment.url,
+        file:
+          segment.capture ?? path.relative(path.join(root, "public"), path.join(captureDir, segment.id, "capture.mp4")),
+        sha256: "",
+        viewport: segment.viewport,
+      }));
+      for (const segment of segments ?? []) segment.sha256 = sha256File(publicFile(segment.file));
+      const firstCapture = segments ? publicFile(segments[0]!.file) : path.join(captureDir, "capture.mp4");
       const manifest: ScreensManifest = {
         version: SCREENS_VERSION,
         project: projectId,
@@ -125,18 +139,24 @@ export const packageChapters = (input: PackageInput) => {
         url: timeline.url,
         dataHash: dataHash(script, chapterId),
         capture: {
-          file: path.relative(path.join(root, "public"), path.join(captureDir, "capture.mp4")),
-          sha256: sha256File(path.join(captureDir, "capture.mp4")),
+          file: path.relative(path.join(root, "public"), firstCapture),
+          sha256: sha256File(firstCapture),
           fps: timeline.fps,
           viewport: timeline.viewport,
         },
-        capturedAt: statSync(path.join(captureDir, "capture.mp4")).mtime.toISOString(),
+        ...(segments ? { segments } : {}),
+        capturedAt: statSync(firstCapture).mtime.toISOString(),
         beats: screenBeats(
           script,
           chapterId,
           locale,
           timeline,
-          path.join(captureDir, "capture.mp4"),
+          segments
+            ? (frame) => {
+                const { segment, local } = segmentAt(segments, frame);
+                return { file: publicFile(segment.file), frame: local, segment: segment.id };
+              }
+            : path.join(captureDir, "capture.mp4"),
           capture.events,
           capture.frames,
           capture.texts,
@@ -158,7 +178,7 @@ export const packageChapters = (input: PackageInput) => {
           content: chapterContent(script, chapterId, locale, timeline),
           production: {
             Project: `${projectId} / ${chapterId}`,
-            Product: `${script.product.name} (${timeline.url})`,
+            Product: `${script.product.name} (${segments ? segments.map((s) => s.url).join(", ") : timeline.url})`,
             Profile: `${profile.id} (${profile.tag})`,
             Voice: `${voice.engine}${voice.voice ? ` ${voice.voice}` : ""}${voice.model ? ` (${voice.model})` : ""}`,
             Script: `sha256 ${input.scriptHash.slice(0, 12)}`,

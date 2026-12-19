@@ -229,7 +229,23 @@ export type WalkthroughLoupe = z.infer<typeof walkthroughLoupeSchema>;
 
 export const walkthroughCaptionsSchema = z
   .object({
-    show: z.boolean().default(true),
+    /**
+     * Burned-in captions: `true`, `false`, or per format (`{ "landscape": false, "vertical": true }`, a format left out
+     * shows them). A landscape lesson bound for YouTube ships clean and uploads its .srt/.vtt/.srv3, which
+     * walkthrough:package writes either way.
+     */
+    show: z
+      .union([
+        z.boolean(),
+        z
+          .object({
+            landscape: z.boolean().optional(),
+            vertical: z.boolean().optional(),
+            square: z.boolean().optional(),
+          })
+          .strict(),
+      ])
+      .default(true),
     /** `auto` sits at the bottom and moves to the top while the focus would be under it. */
     position: z.enum(["auto", "bottom", "top"]).default("auto"),
     look: z.enum(["pill", "plain", "bar"]).default("pill"),
@@ -304,6 +320,18 @@ export const walkthroughDesktopSchema = z
   })
   .strict();
 export type WalkthroughDesktop = z.infer<typeof walkthroughDesktopSchema>;
+
+export type WalkthroughFormat = "landscape" | "vertical" | "square";
+
+/** A frame's format from its size: wider is landscape, taller vertical, else square. */
+export const formatOf = (width: number, height: number): WalkthroughFormat =>
+  width > height ? "landscape" : height > width ? "vertical" : "square";
+
+/** Whether captions are burned into this format. */
+export const captionsShown = (
+  show: boolean | Partial<Record<WalkthroughFormat, boolean>>,
+  format: WalkthroughFormat,
+) => (typeof show === "boolean" ? show : (show[format] ?? true));
 
 export const walkthroughStyleSchema = z
   .object({

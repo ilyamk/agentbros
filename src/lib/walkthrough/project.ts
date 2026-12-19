@@ -17,6 +17,9 @@ import { WalkthroughTimeError, type Take } from "./time";
  *   walkthrough/<chapter>/<locale>/capture-steps.json  capture:app script with url, size and duration
  *   walkthrough/<chapter>/<locale>/timeline.json       what the composition plays
  *   walkthrough/<chapter>/<locale>/capture/            capture.mp4 and capture.json
+ *
+ * A chapter of several apps (`segments`) writes capture-steps.<segment>.json beside the timeline, records each segment
+ * into capture/<segment>/ and merges their events and tracks onto the chapter's frames in capture/capture.json.
  */
 export const walkthroughPaths = (root: string, projectId: string) => {
   const project = path.join(root, "public", "projects", projectId);
@@ -41,6 +44,12 @@ export const walkthroughPaths = (root: string, projectId: string) => {
     timeline: (chapter: string, locale: string) => path.join(base, chapter, locale, "timeline.json"),
     captureDir: (chapter: string, locale: string) => path.join(base, chapter, locale, "capture"),
     capturePublic: (chapter: string, locale: string) => pub(chapter, locale, "capture", "capture.mp4"),
+    segmentSteps: (chapter: string, locale: string, segment: string) =>
+      path.join(base, chapter, locale, `capture-steps.${segment}.json`),
+    segmentCaptureDir: (chapter: string, locale: string, segment: string) =>
+      path.join(base, chapter, locale, "capture", segment),
+    segmentCapturePublic: (chapter: string, locale: string, segment: string) =>
+      pub(chapter, locale, "capture", segment, "capture.mp4"),
   };
 };
 
@@ -148,13 +157,17 @@ export const scriptMarkdown = (script: Walkthrough, locale: string, hash: string
     if (placement) out.push(`**Plays on:** ${placement}`, "");
   }
   for (const chapter of script.chapters) {
-    out.push(
-      `## ${textFor(chapter.title, locale) ?? chapter.id}`,
-      "",
-      `Start: \`${chapter.scenario ?? chapter.url}\``,
-      "",
-    );
+    out.push(`## ${textFor(chapter.title, locale) ?? chapter.id}`, "");
+    if (!chapter.segments) out.push(`Start: \`${chapter.scenario ?? chapter.url}\``, "");
     for (const beat of chapter.beats) {
+      const segment = chapter.segments?.find((s) => s.from === beat.id);
+      if (segment) {
+        const app = segment.source?.app ?? segment.source?.adapter ?? script.source.app ?? script.source.adapter;
+        out.push(
+          `### ${segment.id}: ${segment.desktop?.appName ?? app}, from \`${segment.scenario ?? segment.url}\``,
+          "",
+        );
+      }
       out.push(
         `**${beat.id}** · camera ${beat.camera}${beat.focus ? " on the focus" : ""}${beat.tone ? ` · ${beat.tone}` : ""}`,
         "",
