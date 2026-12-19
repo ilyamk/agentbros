@@ -2,7 +2,7 @@
 category: library
 bump: minor
 breaking: false
-pr: 0
+pr: 164
 authors: [ilyamk]
 harness: claude-code
 novelty: The overlap is with macos-finder, another macOS 26 window replica that shares the window chrome and sidebar look. macos-settings and apple-mail draw different apps: System Settings panes with account switches and privacy lists, and Mail with its Add Account sheet, provider list and Google sign-in alert, none of which macos-finder shows.
