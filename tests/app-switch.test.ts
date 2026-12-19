@@ -11,6 +11,14 @@ import {
   windowsAt,
 } from "../src/motion/library/screen/app-switch";
 import { MENU_BAR } from "../src/motion/library/screen/MacDesktop";
+import { regionTransform } from "../src/motion/camera-math";
+import {
+  regionFor,
+  screenCameraKeys,
+  type Box,
+  type CameraEvent,
+  type ScreenCameraOptions,
+} from "../src/motion/library/screen/screen-camera";
 
 const apps = [
   { id: "mail", from: 0, to: 60, viewport: [1000, 600] as [number, number], scale: 2, window: "none" as const },
@@ -144,4 +152,177 @@ test("every app window sits below the menu bar and inside the desktop", () => {
       assert.ok(w.frame.x >= 0 && w.frame.x + w.frame.width <= APP_DESKTOP.width);
       assert.ok(w.frame.y + w.frame.height <= APP_DESKTOP.height);
     }
+});
+
+/** The camera options WalkthroughChapter gives a desktop of several apps on a stage of this size. */
+const desktopCamera = (stage: { width: number; height: number }): ScreenCameraOptions => {
+  const scale = Math.min(stage.width / APP_DESKTOP.width, stage.height / APP_DESKTOP.height);
+  const placement = {
+    x: (stage.width - APP_DESKTOP.width * scale) / 2,
+    y: (stage.height - APP_DESKTOP.height * scale) / 2,
+    scale,
+    width: APP_DESKTOP.width * scale,
+    height: APP_DESKTOP.height * scale,
+  };
+  return {
+    stage,
+    placement,
+    viewportWidth: APP_DESKTOP.width,
+    captureScale: 2.4,
+    fps: 30,
+    depth: 0.75,
+    bounds: placement,
+    topInset: MENU_BAR * scale,
+  };
+};
+
+/** A Mail-then-OKKO lesson in desktop points: clicks in Mail, the Dock trip, then clicks in OKKO near its top. */
+const lesson = () => {
+  const click = (frame: number, box: Box): CameraEvent => ({
+    frame,
+    action: "click",
+    x: box[0] + box[2] / 2,
+    y: box[1] + box[3] / 2,
+    box,
+  });
+  const events: CameraEvent[] = [
+    click(20, [300, 200, 80, 24]),
+    click(80, [520, 420, 100, 30]),
+    click(299, [850, 900, 50, 50]),
+    click(362, [1350, 76, 140, 30]),
+    click(450, [1280, 700, 120, 30]),
+  ];
+  const beats = switchCameraBeats(
+    [
+      { from: 0, to: 150, camera: "auto" as const, acts: 2 },
+      { from: 150, to: 300, camera: "auto" as const },
+      { from: 300, to: 400, camera: "auto" as const, acts: 1 },
+      { from: 400, to: 520, camera: "zoom" as const, acts: 1 },
+    ],
+    [{ from: 0 }, { from: 300 }],
+    30,
+  );
+  return { events, beats };
+};
+
+/** What the camera shows on a frame, in stage pixels. */
+const visible = (
+  frame: number,
+  keys: Parameters<typeof regionTransform>[1],
+  stage: { width: number; height: number },
+) => {
+  const cam = regionTransform(frame, keys, stage);
+  return {
+    x: -cam.x / cam.scale,
+    y: -cam.y / cam.scale,
+    width: stage.width / cam.scale,
+    height: stage.height / cam.scale,
+  };
+};
+
+test("a close-up on the desktop never cuts the menu bar: it shows the whole desktop or starts below the bar", () => {
+  const options = desktopCamera({ width: 1920, height: 1080 });
+  const inset = options.topInset!;
+  // A control just under a window's title bar, near the top right (OKKO's Update now): framed below the menu bar.
+  const near = regionFor([1350, 76, 140, 30], 0.12, options);
+  assert.ok(near.width < 1919 && near.y >= inset - 1e-6, `close-up top ${near.y} cuts the ${inset}px menu bar`);
+  const { events, beats } = lesson();
+  const plan = screenCameraKeys(beats, undefined, options, events);
+  assert.ok(
+    plan.keys.some((k) => k.width < 1919),
+    "the lesson has close-ups",
+  );
+  // Every key is a framing the camera rests on: the whole desktop with its menu bar, or one starting below it.
+  for (const k of plan.keys)
+    if (k.width >= 1919.5) assert.ok(Math.abs(k.y) < 1e-6, `whole desktop at y ${k.y}`);
+    else assert.ok(k.y >= inset - 1e-6, `framing at frame ${k.at} starts at ${k.y}, inside the ${inset}px menu bar`);
+});
+
+test("outside landscape the desktop is a crop that follows the action, readable and never a band", () => {
+  for (const stage of [
+    { width: 1080, height: 1920 },
+    { width: 1080, height: 1080 },
+  ]) {
+    const options = desktopCamera(stage);
+    const b = options.bounds!;
+    const { events, beats } = lesson();
+    const plan = screenCameraKeys(beats, undefined, options, events);
+    for (let f = 0; f <= 520; f++) {
+      const v = visible(f, plan.keys, stage);
+      // Nothing outside the desktop is ever in frame: no band on the background.
+      assert.ok(v.x >= b.x - 0.5 && v.x + v.width <= b.x + b.width + 0.5, `${stage.height}: frame ${f} x ${v.x}`);
+      assert.ok(v.y >= b.y - 0.5 && v.y + v.height <= b.y + b.height + 0.5, `${stage.height}: frame ${f} y ${v.y}`);
+      // Never further out than the desktop's full height without its menu bar.
+      assert.ok(v.height <= b.height - options.topInset! + 0.5, `${stage.height}: frame ${f} shows ${v.height}px`);
+    }
+    // The crop follows what is acted on: each click is in frame when it lands.
+    for (const e of events) {
+      const v = visible(e.frame, plan.keys, stage);
+      const [x, y] = [b.x + e.x! * options.placement.scale, b.y + e.y! * options.placement.scale];
+      assert.ok(
+        x >= v.x && x <= v.x + v.width && y >= v.y && y <= v.y + v.height,
+        `${stage.height}: the click at frame ${e.frame} is out of frame`,
+      );
+    }
+  }
+  // In vertical the pulled-back crop is the desktop's full height under the menu bar: about 2 output px a point.
+  const vertical = desktopCamera({ width: 1080, height: 1920 });
+  const plan = screenCameraKeys(lesson().beats, undefined, vertical, lesson().events);
+  for (let f = 0; f <= 520; f++)
+    assert.ok(regionTransform(f, plan.keys, vertical.stage).scale * vertical.placement.scale >= 2);
+});
+
+test("in a crop a loupe becomes a close-up, and acts outside it pan to the element, not its wide panel", () => {
+  const options = desktopCamera({ width: 1080, height: 1920 });
+  const card: Box = [440, 240, 1060, 400];
+  const left: Box = [460, 300, 200, 30];
+  const right: Box = [1260, 420, 200, 30];
+  const events: CameraEvent[] = [
+    { frame: 60, action: "click", x: 560, y: 315, box: left, around: card },
+    { frame: 160, action: "click", x: 1360, y: 435, box: right, around: card },
+  ];
+  const tracks = { card: [{ from: 0, box: card }] };
+  const plan = screenCameraKeys([{ from: 0, to: 240, camera: "loupe", focus: "card" }], tracks, options, events);
+  assert.deepEqual(plan.modes, ["zoom"]);
+  assert.equal(plan.loupes.length, 0);
+  for (const e of events) {
+    const v = visible(e.frame, plan.keys, options.stage);
+    const x = options.placement.x + e.x! * options.placement.scale;
+    assert.ok(x >= v.x && x <= v.x + v.width, `the click at frame ${e.frame} is out of the crop`);
+  }
+  // Landscape keeps its loupe.
+  const wide = screenCameraKeys(
+    [{ from: 0, to: 240, camera: "loupe", focus: "card" }],
+    tracks,
+    desktopCamera({ width: 1920, height: 1080 }),
+    events,
+  );
+  assert.deepEqual(wide.modes, ["loupe"]);
+});
+
+test("a crop catches a pointer that crosses between two columns wider than it, on every click", () => {
+  for (const stage of [
+    { width: 1080, height: 1920 },
+    { width: 1080, height: 1080 },
+  ]) {
+    const options = desktopCamera(stage);
+    const card: Box = [440, 240, 1080, 300];
+    const left: Box = [450, 300, 200, 30];
+    const right: Box = [1300, 320, 200, 30];
+    const events: CameraEvent[] = [60, 75, 88, 100, 125, 137].map((frame, i) => {
+      const box = i % 2 ? right : left;
+      return { frame, action: "click", x: box[0] + 100, y: box[1] + 15, box, around: card };
+    });
+    const plan = screenCameraKeys(
+      [{ from: 0, to: 200, camera: "zoom", focus: "card" }],
+      { card: [{ from: 0, box: card }] },
+      options,
+      events,
+    );
+    for (const e of events) {
+      const v = visible(e.frame, plan.keys, stage);
+      const x = options.placement.x + e.x! * options.placement.scale;
+      assert.ok(x >= v.x && x <= v.x + v.width, `${stage.height}: the click at frame ${e.frame} is out of the crop`);
+    }
+  }
 });

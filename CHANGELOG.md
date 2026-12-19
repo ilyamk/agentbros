@@ -22,6 +22,8 @@
 
 ### Bug fixes
 
+- On a Mac desktop of several apps the camera no longer shows a cut piece of the menu bar: a framing shows the desktop's whole width with its menu bar or starts below it. Vertical and square no longer show the desktop as a thin band on the background: they are a crop of it at the frame's aspect that pans to what each beat acts on and to the Dock around a switch, with loupe beats framed as close-ups. ([#167](https://github.com/ilyamk/agentbros/pull/167))
+
 - The daily model refresh survives three changes at the providers: Higgsfield's Seedance 2.5 rates are read again now that the 4K rate is joined with a comma, an empty fal usage average no longer overwrites a real one, and a newly proposed successor carries the catalogue facts the slot table requires. Seven fal schemas reviewed on 2026-12-16 are verified again, and the price shards name each source URL once. ([#153](https://github.com/ilyamk/agentbros/pull/153))
 
 ### Contributors
