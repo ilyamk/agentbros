@@ -10,6 +10,8 @@
 
 ### CLI commands
 
+- Walkthroughs can record the new `macos-settings` and `apple-mail` replicas, alone or as segments of a lesson across several apps. Both are localized: a Russian chapter passes its locale to the replica unless `data.locale` is set, and in a segment the menu bar shows the app's Russian name and menus while the Dock keeps the English name. ([#165](https://github.com/ilyamk/agentbros/pull/165))
+
 - Walkthrough lessons can move across several apps as one Mac screen recording with one voice: a chapter lists segments, each starting at a beat with its own source (gallery, web page or app replica), captured on its own page and merged onto one timeline. The render keeps one desktop, brings each app forward from its Dock icon, switches the menu bar and keeps the camera and pointer continuous. Captions can be burned in per format (landscape clean, vertical captioned) while the package still writes .srt, .vtt and .srv3, and a new app replica is a block plus one registry entry. ([#159](https://github.com/ilyamk/agentbros/pull/159))
 
 ### Shared asset manifests
