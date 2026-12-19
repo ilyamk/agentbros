@@ -2,7 +2,7 @@
 category: library
 bump: minor
 breaking: false
-pr: 0
+pr: 168
 authors: [ilyamk]
 harness: claude-code
 novelty: The overlap is with the macOS window replicas macos-finder, macos-settings and apple-mail, which share the dark window chrome, and with the chat blocks ui-chat-list, ui-chat-thread and ui-imessage. Those draw Apple's own apps or a generic chat; telegram-lite draws Telegram Lite for macOS itself, its Settings and Advanced layer and the Export Your Data window with Telegram's own export options, sub-ticks, size limit, formats, progress and finished state, which no block shows.
