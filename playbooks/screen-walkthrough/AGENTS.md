@@ -1,6 +1,6 @@
 # Screen walkthrough playbook
 
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 
 Choose it when a narrated walkthrough of a real website or app is made from one script and must look styled (zooms, a humanlike cursor, a device or frame, a background), be re-made when the interface changes, or be made in more languages; a promo told by walking through the product is its `walkthrough-promo` variant. A screencast the user recorded is [product-tutorial](../product-tutorial/AGENTS.md); a promo built from motion design around the product, [product-promo](../product-promo/AGENTS.md).
 
@@ -56,7 +56,9 @@ Detail and checklists: [writing a walkthrough](../../docs/walkthrough-writing.md
 - Frames: flat `browser`, `window`, `phone`, `tablet`, `laptop`; `frame.render: "3d"` models and lights the device (also `monitor`) and `shot` moves a camera round it. Generic devices only; a named model needs a dated reference ([real-ui](../../docs/real-ui.md)).
 - `finish`: glass glare, glow, subpixel grid and screen grain, on 3D devices only; a flat recording stays clean.
 - Desktop: `desktop.show: "on"` puts the product in a window on a Mac desktop (wallpaper, menu bar, Dock) for landscape.
-- App replicas (Finder, Codex, Claude Code) as the product: `source.adapter: "replica"` ([app replicas](../../docs/walkthroughs.md#app-replicas)).
+- App replicas (Finder, Codex, Claude Code) as the product: `source.adapter: "replica"`; a new app or web page is a block plus a registry entry ([app replicas](../../docs/walkthroughs.md#app-replicas)).
+- A lesson across several apps (Apple Mail, then the product) as one Mac recording with one voice: chapter `segments`, each with its own source and window ([several apps](../../docs/walkthroughs.md#lessons-across-several-apps)).
+- Captions per format: `style.captions.show: { "landscape": false, "vertical": true }` for YouTube lessons; the package still writes .srt, .vtt and .srv3.
 - `capture:app` states, data and mocks ([app capture](../../docs/capture-app.md)); `generate:voiceover` for the paid voice; a music bed only on the user's approval.
 
 ## Anti-patterns
