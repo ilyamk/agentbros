@@ -10,6 +10,10 @@
 
 - Walkthrough lessons can move across several apps as one Mac screen recording with one voice: a chapter lists segments, each starting at a beat with its own source (gallery, web page or app replica), captured on its own page and merged onto one timeline. The render keeps one desktop, brings each app forward from its Dock icon, switches the menu bar and keeps the camera and pointer continuous. Captions can be burned in per format (landscape clean, vertical captioned) while the package still writes .srt, .vtt and .srv3, and a new app replica is a block plus one registry entry. ([#159](https://github.com/ilyamk/agentbros/pull/159))
 
+### Shared asset manifests
+
+- The wallpaper collection gains seven macOS wallpapers from the owner's own copies: three Golden Gate views (day, dusk, night), Big Sur's road and colour layers, Monterey's black layers and the 2021 MacBook Pro wallpaper. They have no stable download link, so they are `manual` entries pinned by sha256; like the rest of Apple's wallpapers they stay local and are never tracked. ([#162](https://github.com/ilyamk/agentbros/pull/162))
+
 ### Bug fixes
 
 - The daily model refresh survives three changes at the providers: Higgsfield's Seedance 2.5 rates are read again now that the 4K rate is joined with a comma, an empty fal usage average no longer overwrites a real one, and a newly proposed successor carries the catalogue facts the slot table requires. Seven fal schemas reviewed on 2026-12-16 are verified again, and the price shards name each source URL once. ([#153](https://github.com/ilyamk/agentbros/pull/153))
@@ -18,6 +22,7 @@
 
 - Motion library: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Shared asset manifests: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.6.0
