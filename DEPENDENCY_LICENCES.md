@@ -750,6 +750,7 @@ Imported from `credits/*.json`, including inspiration and assets. Model weights,
 
 | Source | Declared terms | Usage | Evidence |
 |---|---|---|---|
+| [Telegram Lite on the Mac App Store](https://apps.apple.com/us/app/telegram-lite/id946399090?mt=12) | See source record; terms not normalised | Source of the app-store family (public/shared/app-store/sources.json), read on 2026-12-19: the four Preview screenshots and the icon Telegram FZ-LLC publishes on its Mac App Store page (the US and RU pages serve the same set), used only to depict that store page in the `app-store` replica. The images belong to Telegram FZ-LLC; they are synced locally for the owner's own films and never tracked or redistributed. | [Record](credits/app-store-telegram-lite.json) |
 | Apple native framework documentation and SDK interfaces | Apple platform SDK and documentation terms; no Apple models or SDK binaries redistributed | API contracts and availability facts for Speech, Natural Language, Translation, AVFAudio, Sound Analysis, Vision and local Foundation Models; original adapters | [Record](credits/apple-local-frameworks.json) |
 | https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg (sha256 `f5e79a35…`) | Public domain | See source record | [Record](credits/assets-abraham-lincoln-o-77-matte-collodion-print-alexander-gardner-1863-449cd6b9.json) |
 | unrecorded | unrecorded | See source record | [Record](credits/assets-background-patterns-gradient-svg-dark-light-1abadf37.json) |
