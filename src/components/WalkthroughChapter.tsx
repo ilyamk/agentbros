@@ -660,19 +660,25 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
       <CameraBlur keys={keys} stage={stage} amount={style.camera.motionBlur}>
         <RegionCamera stage={stage} frame={frame} keys={keys}>
           {multi ? (
-            <div
-              style={{
-                position: "absolute",
-                left: appPlacement.x,
-                top: appPlacement.y,
-                width: APP_DESKTOP.width,
-                height: APP_DESKTOP.height,
-                transformOrigin: "0 0",
-                transform: `scale(${appScale})`,
-              }}
-            >
-              {screenLayer(0)}
-            </div>
+            <>
+              {/* Outside a landscape frame the desktop is letterboxed on the style's background. */}
+              {appPlacement.width < width - 1 || appPlacement.height < height - 1 ? (
+                <StageBackground background={style.background as StageBackgroundSpec} />
+              ) : null}
+              <div
+                style={{
+                  position: "absolute",
+                  left: appPlacement.x,
+                  top: appPlacement.y,
+                  width: APP_DESKTOP.width,
+                  height: APP_DESKTOP.height,
+                  transformOrigin: "0 0",
+                  transform: `scale(${appScale})`,
+                }}
+              >
+                {screenLayer(0)}
+              </div>
+            </>
           ) : deskLayout ? (
             screenContent
           ) : (

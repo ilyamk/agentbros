@@ -827,10 +827,21 @@ runScript(async () => {
       const profile = renderProfile(script.profile);
       // The capture must hold enough pixels for the profile's output at the camera's usual depth (about 1.6x).
       const wantScale = captureScaleFor(profile, 1920 * 0.86, script.source.viewport[0]);
-      if (script.source.scale < wantScale)
+      if (script.source.scale < wantScale && !chapters.every((c) => c.segments))
         warnings.push(
           `profile ${profile.id} wants source.scale ${wantScale} or more (it is ${script.source.scale}): close-ups would be upscaled`,
         );
+      // A chapter of several apps: each segment's own capture.
+      const { segmentSource } = await import("../src/types/walkthrough");
+      for (const chapter of chapters)
+        for (const segment of chapter.segments ?? []) {
+          const own = segmentSource(script.source, segment.source);
+          const want = captureScaleFor(profile, 1920 * 0.86, own.viewport[0]);
+          if (own.scale < want)
+            warnings.push(
+              `${chapter.id}/${segment.id}: profile ${profile.id} wants scale ${want} or more (it is ${own.scale}): close-ups would be upscaled`,
+            );
+        }
       const COMPOSITIONS = {
         landscape: "WalkthroughLandscape",
         vertical: "WalkthroughVertical",
@@ -1145,7 +1156,8 @@ runScript(async () => {
             from: segment.from,
             to: segment.to,
             file: paths.segmentCapturePublic(chapter.id, locale, segment.segment),
-            manifest,
+            // The script's address (replica:<app>), not the host page's file path on this machine.
+            manifest: { ...manifest, url: segment.url },
           });
         }
         if (!verify) {
