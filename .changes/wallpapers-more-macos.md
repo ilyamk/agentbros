@@ -2,7 +2,7 @@
 category: asset
 bump: patch
 breaking: false
-pr: 0
+pr: 162
 authors: [ilyamk]
 harness: claude-code
 ---
