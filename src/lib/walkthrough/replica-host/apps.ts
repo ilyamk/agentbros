@@ -10,6 +10,7 @@ import { CodexApp, codexAppLayout } from "../../../motion/library/ui/CodexApp";
 import { ClaudeCodeApp, claudeCodeAppLayout } from "../../../motion/library/ui/ClaudeCodeApp";
 import { MacSettings, macSettingsLayout } from "../../../motion/library/ui/MacSettings";
 import { AppleMail, appleMailLayout } from "../../../motion/library/ui/AppleMail";
+import { TelegramLite, telegramLiteLayout } from "../../../motion/library/ui/TelegramLite";
 
 import type { ReplicaApp } from "./registry";
 
@@ -125,5 +126,30 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     },
     cursor: (target) => (target === "sheet.email" ? "text" : "default"),
     background: "#1e1e1e",
+  },
+  "telegram-lite": {
+    component: TelegramLite,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 1005), num(p.height, 726)],
+    layout: (p, frame) => telegramLiteLayout(p, frame),
+    click: (target, at) => {
+      if (target === "menu") return { type: "openMenu", at };
+      if (target === "menu.outside") return { type: "closeMenu", at };
+      if (target === "menu.settings") return { type: "openSettings", at };
+      if (target === "settings.advanced") return { type: "open", at, page: "advanced" };
+      if (target === "advanced.back") return { type: "back", at };
+      if (target === "settings.close" || target === "advanced.close") return { type: "closeSettings", at };
+      if (target === "advanced.exportData") return { type: "openExport", at };
+      const format = after(target, "export.format.");
+      if (format) return { type: "format", at, value: format };
+      if (target === "export.cancel") return { type: "cancelExport", at };
+      if (target === "export.start") return { type: "startExport", at };
+      if (/^(export|progress|done)\.close$/.test(target)) return { type: "closeExport", at };
+      const option = after(target, "export.");
+      if (option && option !== "sizeLimit") return { type: "toggle", at, option };
+      return { type: "press", at, target };
+    },
+    cursor: () => "default",
+    background: "#0e1621",
   },
 };

@@ -70,6 +70,15 @@ export const REPLICA_REGISTRY = {
     localized: true,
     ru: { appName: "Почта", menus: ["Файл", "Правка", "Вид", "Ящик", "Письмо", "Формат", "Окно", "Справка"] },
   },
+  "telegram-lite": {
+    sources: ui("TelegramLite.tsx", "telegram", "macos"),
+    appName: "Telegram Lite",
+    // Telegram Desktop's global_menu_mac.mm; Russian from Telegram's own language pack (lng_mac_menu_*).
+    menus: ["File", "Edit", "Window"],
+    window: "none",
+    localized: true,
+    ru: { appName: "Telegram Lite", menus: ["Файл", "Правка", "Окно"] },
+  },
 } as const satisfies Record<string, ReplicaEntry>;
 
 export type ReplicaApp = keyof typeof REPLICA_REGISTRY;
