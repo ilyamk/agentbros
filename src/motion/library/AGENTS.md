@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-19
+Last updated: 2026-12-15
 
 Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
@@ -53,7 +53,6 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 - Extend through props with defaults that keep the existing look; never fork a block into a film.
 - A changed look means a re-rendered preview sheet in the same change.
 - A block that depicts a named platform (Telegram, WhatsApp, iOS) is a pixel-faithful replica of a dated reference screenshot, checked side by side at full size ([real-ui](../../../docs/real-ui.md)); record the reference date in its catalogue description. Generic `ui-*` blocks stay unbranded.
-- An app replica a walkthrough records (Finder, Codex, Claude Code; Apple Mail, Telegram Lite and web pages next) also gets an entry in `src/lib/walkthrough/replica-host/registry.ts` and an adapter in `apps.ts` ([recipe](../../../docs/walkthroughs.md#app-replicas)). `screen/app-switch.ts` and `AppSwitchDesktop.tsx` are the walkthrough's desktop across several apps, not catalogue blocks (2026-12-19).
 - Transition blocks take an optional `seamFrame`: frames from the block's start to the perceived cut (the cue frame itself, not the seam's first frame). `cues(props)` emits the `cut` cue there, and `sfx:cues` places it at the block's start plus `seamFrame`; without it the cue sits on the preview's centred seam (`demoCutCue`). `seamFrameOf(transitionStart, transitionFrames, PEAK)` in `transitions/demo.tsx` computes it for a TransitionSeries presentation.
 - Blocks in `typography`, `data`, `ui` and `kinetic` can be laid over footage (`timeline:edit add-overlay`, [timeline edit](../../../docs/timeline-edit.md)): a block that paints a background gives it a transparent option (`ground: "transparent"`, `backdrop: "none"`).
 - Measure text with the `src/motion` fitting helpers instead of fixed font sizes, so other formats and languages still fit.
