@@ -110,7 +110,11 @@ test("a chapter of two apps compiles on one timeline and one capture script per 
   );
   assert.ok(segments[0]!.steps.every((s) => (s.at ?? 0) < second.from));
   // Page data in each app's own form: the replica host's envelope, the product's plain story data.
-  assert.deepEqual(segments[0]!.data, { app: "finder", fps: timeline.fps, props: { path: ["Downloads"] } });
+  assert.deepEqual(segments[0]!.data, {
+    app: "finder",
+    fps: timeline.fps,
+    props: { path: ["Downloads"], locale: "en" },
+  });
   assert.equal(segments[0]!.url, "replica:finder");
   assert.deepEqual(segments[1]!.data, { plan: "pro", client: "Northwind" });
   assert.match(segments[1]!.url, /scenario=invoices-empty/);
