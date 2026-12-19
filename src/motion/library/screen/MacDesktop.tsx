@@ -25,6 +25,34 @@ const DOCK_ICON = 30;
 const DOCK_STEP = 35;
 const DOCK_GAP = 8;
 
+/** The Dock's box on the display, in points. */
+export const dockBox = (side: "left" | "bottom", display: DesktopDisplay, count: number) => {
+  const length = count * DOCK_STEP + (DOCK_THICK - DOCK_ICON);
+  return side === "left"
+    ? { left: DOCK_GAP, top: MENU_BAR + (display.height - MENU_BAR - length) / 2, width: DOCK_THICK, height: length }
+    : {
+        left: (display.width - length) / 2,
+        top: display.height - DOCK_GAP - DOCK_THICK,
+        width: length,
+        height: DOCK_THICK,
+      };
+};
+
+/** The box of the Dock's icon at `index`, in display points (x, y, width, height). */
+export const dockIconBox = (
+  side: "left" | "bottom",
+  display: DesktopDisplay,
+  count: number,
+  index: number,
+): [number, number, number, number] => {
+  const box = dockBox(side, display, count);
+  const pad = (DOCK_THICK - DOCK_ICON) / 2;
+  const at = pad + index * DOCK_STEP;
+  return side === "left"
+    ? [box.left + pad, box.top + at, DOCK_ICON, DOCK_ICON]
+    : [box.left + at, box.top + pad, DOCK_ICON, DOCK_ICON];
+};
+
 export type DesktopWindow = {
   /** `none`: the product draws its own window chrome; the desktop adds only the corners and the shadow. */
   kind: "app" | "browser" | "none";
@@ -116,7 +144,7 @@ const StatusIcon: React.FC<{ kind: "wifi" | "battery" | "search" | "control"; si
   );
 };
 
-const MenuBar: React.FC<{ width: number; appName: string; menus: string[]; clock: string }> = ({
+export const MenuBar: React.FC<{ width: number; appName: string; menus: string[]; clock: string }> = ({
   width,
   appName,
   menus,
@@ -160,21 +188,13 @@ const MenuBar: React.FC<{ width: number; appName: string; menus: string[]; clock
 
 export type DockApp = { name: string; icon: string | null; running?: boolean };
 
-const Dock: React.FC<{ side: "left" | "bottom"; display: DesktopDisplay; apps: DockApp[] }> = ({
+export const Dock: React.FC<{ side: "left" | "bottom"; display: DesktopDisplay; apps: DockApp[] }> = ({
   side,
   display,
   apps,
 }) => {
-  const length = apps.length * DOCK_STEP + (DOCK_THICK - DOCK_ICON);
   const vertical = side === "left";
-  const box = vertical
-    ? { left: DOCK_GAP, top: MENU_BAR + (display.height - MENU_BAR - length) / 2, width: DOCK_THICK, height: length }
-    : {
-        left: (display.width - length) / 2,
-        top: display.height - DOCK_GAP - DOCK_THICK,
-        width: length,
-        height: DOCK_THICK,
-      };
+  const box = dockBox(side, display, apps.length);
   const pad = (DOCK_THICK - DOCK_ICON) / 2;
   return (
     <div
@@ -240,7 +260,7 @@ const Dock: React.FC<{ side: "left" | "bottom"; display: DesktopDisplay; apps: D
   );
 };
 
-const TitleBar: React.FC<{ width: number; height: number; title: string; tone: "light" | "dark" }> = ({
+export const TitleBar: React.FC<{ width: number; height: number; title: string; tone: "light" | "dark" }> = ({
   width,
   height,
   title,
@@ -295,7 +315,7 @@ const TitleBar: React.FC<{ width: number; height: number; title: string; tone: "
 };
 
 /** The wallpaper fallback when the style names no image: a deep blue field with a cool light. */
-const WALLPAPER = "radial-gradient(120% 90% at 78% 18%, #a9c3e6 0%, #4f77ad 28%, #1d3561 58%, #0a1428 100%)";
+export const WALLPAPER = "radial-gradient(120% 90% at 78% 18%, #a9c3e6 0%, #4f77ad 28%, #1d3561 58%, #0a1428 100%)";
 
 export const MacDesktop: React.FC<{
   display: DesktopDisplay;
