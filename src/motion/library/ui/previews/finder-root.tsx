@@ -9,6 +9,7 @@ import {
   type CalculateMetadataFunction,
 } from "remotion";
 import { MacFinder, macFinderLayout, type MacFinderProps } from "../MacFinder";
+import { finderDownloadsProps } from "../finder/downloads";
 
 /**
  * Preview entry of the MacFinder replica.
@@ -23,6 +24,11 @@ import { MacFinder, macFinderLayout, type MacFinderProps } from "../MacFinder";
  *     pnpm exec remotion still src/motion/library/ui/previews/finder-root.tsx FinderPreviewStill \
  *       out/qa/finder/preview.png --scale=2 --props='{"refKey":"preview"}'
  *   Without the file the generic defaults render.
+ * - `FinderDownloadsStill`: the same frame on the lessons' Downloads example (finder/downloads.ts); `state` picks
+ *   downloads, telegram (the Telegram Lite folder open, DataExport selected), export (DataExport open,
+ *   result.json previewed) or applications; `locale` en|ru:
+ *     pnpm exec remotion still src/motion/library/ui/previews/finder-root.tsx FinderDownloadsStill \
+ *       out/qa/finder/downloads-ru.png --props='{"state":"export","locale":"ru"}'
  * - `FinderDemo`: 1920 x 1080, 10 s: Desktop, click Projects, open acme-web, open App, select an
  *   image, the preview pane appears. A pointer follows `macFinderLayout` targets.
  */
@@ -50,6 +56,26 @@ const withReference: CalculateMetadataFunction<StillProps> = async ({ props }) =
   } catch {
     return { props };
   }
+};
+
+type DownloadsProps = { state?: "downloads" | "telegram" | "export" | "applications"; locale?: "en" | "ru" };
+
+const DownloadsStill: React.FC<DownloadsProps> = ({ state = "downloads", locale = "en" }) => {
+  const base = finderDownloadsProps(locale);
+  const data = "DataExport_2026-12-19";
+  const view: Record<string, MacFinderProps> = {
+    downloads: { path: ["Downloads"], selected: "OKKO.dmg", showPreview: false },
+    telegram: { path: ["Downloads", "Telegram Lite", data] },
+    export: { path: ["Downloads", "Telegram Lite", data], selected: "result.json" },
+    applications: { path: ["Applications"], selected: "OKKO", showPreview: false },
+  };
+  return (
+    <AbsoluteFill style={{ background: "transparent" }}>
+      <div style={{ position: "absolute", left: ORIGIN.x, top: ORIGIN.y }}>
+        <MacFinder {...base} {...view[state]} />
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 const previewStillProps: MacFinderProps = {
@@ -176,6 +202,15 @@ const FinderRoot: React.FC = () => (
       durationInFrames={1}
       defaultProps={previewStillProps as StillProps}
       calculateMetadata={withReference}
+    />
+    <Composition
+      id="FinderDownloadsStill"
+      component={DownloadsStill}
+      width={1032}
+      height={548}
+      fps={30}
+      durationInFrames={1}
+      defaultProps={{ state: "downloads", locale: "en" } as DownloadsProps}
     />
     <Composition
       id="FinderDemo"

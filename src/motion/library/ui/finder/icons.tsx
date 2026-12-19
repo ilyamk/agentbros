@@ -187,6 +187,61 @@ export const FileIcon: React.FC<{ kind: string; thumb?: string }> = ({ kind, thu
           <circle cx="12.5" cy="22" r="0.9" fill="#C8C8C8" />
         </Page>
       );
+    case "dmg":
+      // a disk image: the grey drive with its white label stripe
+      return (
+        <svg width={15} height={15.5} viewBox="0 0 30 31">
+          <rect x="1.5" y="6" width="27" height="19" rx="3" fill="#D9D9DB" stroke="#6F6F72" strokeWidth="0.8" />
+          <rect x="1.5" y="6" width="27" height="7" rx="3" fill="#F4F4F5" />
+          <rect x="5" y="18.5" width="9" height="2.4" rx="1.2" fill="#8A8A8D" />
+          <circle cx="24" cy="19.7" r="1.4" fill="#5BC236" />
+        </svg>
+      );
+    case "zip":
+      return (
+        <Page>
+          <path d="M11 2 V24" stroke="#9A9A9C" strokeWidth="2.4" strokeDasharray="1.6 1.6" />
+          <rect x="9" y="22" width="4.4" height="5" rx="1" fill="#8A8A8C" />
+        </Page>
+      );
+    case "json":
+      return (
+        <Page fill="#FFFFFF">
+          <text x="12" y="23" textAnchor="middle" fontFamily="Menlo, monospace" fontSize="10" fill="#7C7C80">
+            {"{}"}
+          </text>
+        </Page>
+      );
+    case "html":
+      return (
+        <Page fill="#FFFFFF">
+          <path d="M9 14 L5.5 18 L9 22 M15 14 L18.5 18 L15 22" fill="none" stroke="#3D7BE0" strokeWidth="1.6" />
+        </Page>
+      );
+    case "vcf":
+      // a contact card
+      return (
+        <svg width={15} height={15.5} viewBox="0 0 30 31">
+          <rect x="1.5" y="5" width="27" height="21" rx="2.5" fill="#E9E5DC" stroke="#8C877C" strokeWidth="0.8" />
+          <circle cx="10" cy="13" r="3.4" fill="#8E8A82" />
+          <path d="M4.5 22 Q10 15.5 15.5 22 Z" fill="#8E8A82" />
+          <path d="M18 12 H25 M18 16 H25 M18 20 H23" stroke="#A8A398" strokeWidth="1.3" />
+        </svg>
+      );
+    case "app":
+      // a generic app icon (rounded square); the real app's icon is not drawn
+      return (
+        <svg width={16} height={16} viewBox="0 0 32 32">
+          <defs>
+            <linearGradient id="appg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#5E6470" />
+              <stop offset="1" stopColor="#2E323A" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="url(#appg)" />
+          <circle cx="16" cy="16" r="6.5" fill="none" stroke="#F2F2F4" strokeWidth="2.6" />
+        </svg>
+      );
     default:
       return <Page />;
   }
