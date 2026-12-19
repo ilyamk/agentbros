@@ -3,7 +3,7 @@
  * from a file:// URL (module scripts are refused there). Rebuilt only when the host or a replica's source changes.
  */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { REPLICA_REGISTRY } from "./registry";
 
@@ -30,10 +30,23 @@ const sources = (root: string) => {
   return [...new Set(files)].sort();
 };
 
+/** The registry's public/ assets that are on disk (synced), and those that are not. */
+const hostAssets = (root: string) => {
+  const all = [...new Set(Object.values(REPLICA_REGISTRY).flatMap((entry) => ("assets" in entry ? entry.assets : [])))];
+  const present = all.filter((rel) => existsSync(path.join(root, "public", rel)));
+  return { present, missing: all.filter((rel) => !present.includes(rel)) };
+};
+
 /** Returns the path of index.html, building it first when it is missing or stale. */
 export const buildReplicaHost = async (root: string, log: (line: string) => void = () => {}): Promise<string> => {
   const hash = createHash("sha256");
   for (const file of sources(root)) hash.update(file).update(readFileSync(file));
+  const assets = hostAssets(root);
+  if (assets.missing.length)
+    log(
+      `Replica artwork missing (the replica draws placeholders): ${assets.missing.join(", ")}; run pnpm assets:sync --family app-store`,
+    );
+  for (const rel of assets.present) hash.update(rel).update(readFileSync(path.join(root, "public", rel)));
   const key = hash.digest("hex").slice(0, 16);
   const out = path.join(root, "out/replica-host", key);
   const html = path.join(out, "index.html");
@@ -60,9 +73,15 @@ export const buildReplicaHost = async (root: string, log: (line: string) => void
       },
     },
   });
+  // The page opens from file://, so the artwork it uses sits next to it, under public/.
+  for (const rel of assets.present) {
+    const target = path.join(out, "public", rel);
+    mkdirSync(path.dirname(target), { recursive: true });
+    copyFileSync(path.join(root, "public", rel), target);
+  }
   writeFileSync(
     html,
-    '<!doctype html><html><head><meta charset="utf-8"><title>Replica</title></head><body><script src="host.js"></script></body></html>\n',
+    `<!doctype html><html><head><meta charset="utf-8"><title>Replica</title></head><body><script>window.__hostAssets=${JSON.stringify(assets.present)}</script><script src="host.js"></script></body></html>\n`,
   );
   return html;
 };

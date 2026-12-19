@@ -177,8 +177,9 @@ const holdSeconds = (beat: WalkthroughBeat, wholeTake = false) =>
       : HOLD_SECONDS[beat.hold];
 
 /**
- * A replica's props: the source's data, plus the chapter's `locale` for a localized replica (macos-settings,
- * apple-mail) when the data does not set one. Other replicas get their data unchanged.
+ * A replica's props: the source's data, plus the chapter's `locale` for a localized replica (`localized` in its
+ * registry entry: finder, macos-settings, apple-mail, macos-contacts, app-store) when the data does not set one. Other
+ * replicas get their data unchanged.
  */
 export const replicaProps = (source: WalkthroughSource, data: unknown, locale: string) => {
   const props = (data ?? {}) as Record<string, unknown>;

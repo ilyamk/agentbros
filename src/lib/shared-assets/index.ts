@@ -82,6 +82,7 @@ export const MANIFESTS = {
   lab: "public/motion-lab/sources.json",
   fonts: "public/shared/fonts/sources.json",
   wallpapers: "public/shared/wallpapers/sources.json",
+  "app-store": "public/shared/app-store/sources.json",
   models: "src/lib/matte/models.json",
 } as const;
 export type Family = keyof typeof MANIFESTS;
