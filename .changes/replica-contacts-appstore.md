@@ -2,7 +2,7 @@
 category: library
 bump: minor
 breaking: false
-pr: 0
+pr: 170
 authors: [ilyamk]
 harness: claude-code
 novelty: The overlap is with macos-finder, macos-settings and apple-mail, the other macOS 26 window replicas that share the window chrome, sidebar look and string tables, and with claude-code-app, another dark desktop app window replica. macos-contacts and app-store draw different apps: Contacts with ⌘A selection, the File ▸ Export menu and the vCard save sheet, and the App Store product page with its Get, download ring and Open states, none of which the others show. The Finder change adds Russian and a Downloads builder to the existing block instead of a new one.
