@@ -1,6 +1,6 @@
 # Motion Library — Agent Rules
 
-Last updated: 2026-12-15
+Last updated: 2026-12-19
 
 Capture demos pair real plates, camera stops and optional control carry in both orientations. Ground-swap, morph and sound share timing. [Studies](../../../docs/motion-library-release.md). [Reproducible example](../../../examples/workflows/product-ad/library-proof/README.md).
 
@@ -64,7 +64,7 @@ Icon block (2026-11-15): `icon-visual` uses returned local usage props and an ex
 
 `ui-state-morph` retains the action container. `ui-swipe-deck` overlaps cards. `glass-lens` moves a magnifier. `page-turn` needs two plates and a seam. `caption-word-box` supports `active.boxMotion: "elastic"`.
 
-Replicas: `macos-finder`, `codex-app`, `claude-code-app`.
+Replicas: `macos-finder`, `codex-app`, `claude-code-app`, `macos-settings`, `apple-mail`.
 
 Text: `type-text-generate`, `type-blur-text`, `kinetic-binary-text`, `typography/fx/`. Keep one principal gesture per beat and hold the readable result.
 

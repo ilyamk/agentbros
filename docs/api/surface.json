@@ -1214,6 +1214,685 @@
       }
     },
     {
+      "id": "apple-mail",
+      "props": [
+        "accounts",
+        "active",
+        "email",
+        "height",
+        "hover",
+        "locale",
+        "mailboxes",
+        "messages",
+        "progress",
+        "scale",
+        "script",
+        "scroll",
+        "selected",
+        "shadow",
+        "sheet",
+        "totals",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accounts": {
+            "default": [
+              {
+                "count": 4,
+                "id": "icloud",
+                "name": "iCloud"
+              },
+              {
+                "count": 96,
+                "id": "alex",
+                "name": "Alex Morgan"
+              },
+              {
+                "count": 28,
+                "id": "work",
+                "name": "work@example.com"
+              }
+            ],
+            "description": "Accounts under Smart Mailboxes",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target account.<id>",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "count"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights (grey behind a sheet regardless)",
+            "type": "boolean"
+          },
+          "email": {
+            "default": "",
+            "description": "Text already in the email field",
+            "type": "string"
+          },
+          "height": {
+            "default": 617,
+            "description": "Window height in points (reference: 617)",
+            "minimum": 500,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (macOS's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "mailboxes": {
+            "default": [
+              {
+                "count": 128,
+                "id": "inboxes"
+              },
+              {
+                "count": 12,
+                "id": "flagged"
+              },
+              {
+                "count": 3,
+                "id": "drafts"
+              },
+              {
+                "count": 41,
+                "id": "sent"
+              }
+            ],
+            "description": "Favorites with their counts",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "enum": [
+                    "inboxes",
+                    "flagged",
+                    "drafts",
+                    "sent"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "count"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "messages": {
+            "default": [
+              {
+                "account": "Alex Morgan",
+                "preview": "Thanks for joining today. Attached are the notes from the call and the timeline we agreed on.",
+                "sender": "Northwind Studio",
+                "subject": "Kick-off notes and next steps",
+                "time": "10:34",
+                "unread": true
+              },
+              {
+                "account": "work@example.com",
+                "preview": "Could we move the review to 3 pm? I would like to walk through the new onboarding screens.",
+                "sender": "Jordan Lee",
+                "subject": "Design review on Thursday",
+                "time": "09:52",
+                "unread": true
+              },
+              {
+                "account": "Alex Morgan",
+                "preview": "The weekly sync is now on Friday at 11:00. The video link stays the same.",
+                "sender": "Calendar",
+                "subject": "Weekly sync moved to Friday",
+                "time": "09:10",
+                "unread": true
+              },
+              {
+                "account": "work@example.com",
+                "preview": "Please find the invoice for November attached. Let me know if anything needs changing.",
+                "sender": "Taylor Kim",
+                "subject": "Invoice #2042",
+                "time": "08:41",
+                "unread": true
+              },
+              {
+                "account": "Alex Morgan",
+                "preview": "Good news: your order is on its way and should arrive within three working days.",
+                "sender": "Riverside Books",
+                "subject": "Your order has shipped",
+                "time": "08:19",
+                "unread": false
+              },
+              {
+                "account": "iCloud",
+                "preview": "Here are the photos from Saturday. The ones by the lake came out great.",
+                "sender": "Sam Rivera",
+                "subject": "Photos from the weekend",
+                "time": "Yesterday",
+                "unread": false
+              },
+              {
+                "account": "work@example.com",
+                "preview": "This week: short tours, progressive disclosure and why empty states matter.",
+                "sender": "Product Weekly",
+                "subject": "Five ideas for better onboarding",
+                "time": "Yesterday",
+                "unread": false
+              }
+            ],
+            "description": "Message list, newest first",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "account": {
+                  "description": "Account name after 'Inbox - '",
+                  "type": "string"
+                },
+                "preview": {
+                  "description": "Body preview (two lines at most)",
+                  "type": "string"
+                },
+                "sender": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "unread": {
+                  "default": true,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sender",
+                "account",
+                "time",
+                "subject",
+                "preview",
+                "unread"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "progress": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "maximum": 1,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "newMessages": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "amount",
+                  "newMessages"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": {
+              "amount": 0.33,
+              "newMessages": 97
+            },
+            "description": "The sidebar footer's download progress; null hides it"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Mail ▸ Add Account…: the sheet drops in",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openSheet",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Type into the email field (two frames a character by default)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click 'choose from a list.': the sheet grows and shows the provider list",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "showProviders",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Scroll the sheet's content to `to` points (39 shows the list as in the reference; the end shows Other Mail Account)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click a provider row; Google raises its browser-authentication alert 6 frames later",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "provider": {
+                      "enum": [
+                        "icloud",
+                        "exchange",
+                        "google",
+                        "yahoo",
+                        "aol",
+                        "other"
+                      ],
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "choose",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "provider"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Show the Google alert",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "alert",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Dismiss the alert (Open Browser or Cancel)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeAlert",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Close the sheet (Cancel)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "close",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Select a message row",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "message": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "type": {
+                      "const": "select",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "message"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover highlight on a layout target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "scroll": {
+            "description": "Sheet content scroll at frame 0 (default: 39 with the provider list)",
+            "minimum": 0,
+            "type": "number"
+          },
+          "selected": {
+            "description": "Selected message row",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "sheet": {
+            "default": "none",
+            "description": "Sheet at frame 0: none, the email step, the provider list, or the list with the Google alert",
+            "enum": [
+              "none",
+              "email",
+              "providers",
+              "alert"
+            ],
+            "type": "string"
+          },
+          "totals": {
+            "additionalProperties": false,
+            "default": {
+              "messages": 129,
+              "unread": 86
+            },
+            "description": "The list header's 'N messages, M unread'",
+            "properties": {
+              "messages": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              "unread": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "messages",
+              "unread"
+            ],
+            "type": "object"
+          },
+          "width": {
+            "default": 1022,
+            "description": "Window width in points (reference: 1022)",
+            "minimum": 800,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "mailboxes",
+          "accounts",
+          "messages",
+          "totals",
+          "progress",
+          "sheet",
+          "email",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "audio-pulse-demo",
       "props": [
         "base",
@@ -38037,6 +38716,646 @@
           "view",
           "canGoBack",
           "toolbarBand",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "macos-settings",
+      "props": [
+        "accounts",
+        "active",
+        "calendarApps",
+        "fullDiskAccess",
+        "height",
+        "hover",
+        "locale",
+        "pane",
+        "scale",
+        "script",
+        "shadow",
+        "sidebarScroll",
+        "user",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accounts": {
+            "default": [
+              {
+                "id": "icloud",
+                "kind": "icloud",
+                "name": "iCloud",
+                "services": [
+                  "mail",
+                  "contacts",
+                  "calendars",
+                  "notes"
+                ]
+              },
+              {
+                "email": "alex.morgan@example.com",
+                "id": "alex",
+                "kind": "google",
+                "name": "Alex Morgan",
+                "services": [
+                  "mail",
+                  "contacts",
+                  "calendars",
+                  "notes"
+                ]
+              },
+              {
+                "email": "work@example.com",
+                "id": "work",
+                "kind": "google",
+                "name": "work@example.com",
+                "services": [
+                  "mail",
+                  "contacts",
+                  "calendars",
+                  "notes"
+                ]
+              }
+            ],
+            "description": "Internet Accounts rows, top to bottom",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "email": {
+                  "description": "Address: the account page's subtitle and title",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target account.<id>, open event's `account`",
+                  "type": "string"
+                },
+                "kind": {
+                  "description": "Account type (its icon)",
+                  "enum": [
+                    "icloud",
+                    "google",
+                    "exchange",
+                    "yahoo",
+                    "aol",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'",
+                  "type": "string"
+                },
+                "services": {
+                  "default": [
+                    "mail",
+                    "contacts",
+                    "calendars",
+                    "notes"
+                  ],
+                  "description": "Enabled dataclasses (the row's summary and the account page's switches)",
+                  "items": {
+                    "enum": [
+                      "mail",
+                      "contacts",
+                      "calendars",
+                      "notes"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "name",
+                "services"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights (false: grey)",
+            "type": "boolean"
+          },
+          "calendarApps": {
+            "default": [
+              {
+                "access": "full",
+                "icon": "okko",
+                "id": "okko",
+                "name": "OKKO",
+                "on": true
+              }
+            ],
+            "description": "Privacy & Security › Calendars apps",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "access": {
+                  "description": "Calendars: 'Full Access' subtitle",
+                  "enum": [
+                    "full",
+                    "add"
+                  ],
+                  "type": "string"
+                },
+                "icon": {
+                  "default": "generic",
+                  "enum": [
+                    "okko",
+                    "whatsapp",
+                    "telegram",
+                    "terminal",
+                    "claude",
+                    "codex",
+                    "dropbox",
+                    "generic"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target fda.<id> / calendars.<id>",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "on": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "icon",
+                "on"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fullDiskAccess": {
+            "default": [
+              {
+                "icon": "claude",
+                "id": "claude",
+                "name": "Claude",
+                "on": true
+              },
+              {
+                "icon": "codex",
+                "id": "codex",
+                "name": "Codex",
+                "on": false
+              },
+              {
+                "icon": "dropbox",
+                "id": "dropbox",
+                "name": "Dropbox",
+                "on": false
+              },
+              {
+                "icon": "okko",
+                "id": "okko",
+                "name": "OKKO",
+                "on": false
+              },
+              {
+                "icon": "telegram",
+                "id": "telegram",
+                "name": "Telegram Lite",
+                "on": false
+              },
+              {
+                "icon": "terminal",
+                "id": "terminal",
+                "name": "Terminal",
+                "on": false
+              },
+              {
+                "icon": "whatsapp",
+                "id": "whatsapp",
+                "name": "WhatsApp",
+                "on": false
+              }
+            ],
+            "description": "Full Disk Access apps (alphabetical, as macOS lists them)",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "access": {
+                  "description": "Calendars: 'Full Access' subtitle",
+                  "enum": [
+                    "full",
+                    "add"
+                  ],
+                  "type": "string"
+                },
+                "icon": {
+                  "default": "generic",
+                  "enum": [
+                    "okko",
+                    "whatsapp",
+                    "telegram",
+                    "terminal",
+                    "claude",
+                    "codex",
+                    "dropbox",
+                    "generic"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target fda.<id> / calendars.<id>",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "on": {
+                  "default": false,
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "icon",
+                "on"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "height": {
+            "default": 522,
+            "description": "Window height in points (reference: 522)",
+            "minimum": 400,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (macOS's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "pane": {
+            "default": "internet-accounts",
+            "description": "Open pane: internet-accounts, account:<id>, full-disk-access, calendars or another sidebar id",
+            "type": "string"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Go to a pane: a sidebar id (internet-accounts, privacy…), full-disk-access, calendars or account:<id>",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "pane": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "navigate",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "pane"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Open an account's page",
+                  "properties": {
+                    "account": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "open",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "account"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Press the back button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "back",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Flip a switch: switch.<dataclass> on an account page, fda.<app>, calendars.<app>",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "toggle",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Append an account row to Internet Accounts (it grows in)",
+                  "properties": {
+                    "account": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "email": {
+                          "description": "Address: the account page's subtitle and title",
+                          "type": "string"
+                        },
+                        "id": {
+                          "description": "Locale-independent id: layout target account.<id>, open event's `account`",
+                          "type": "string"
+                        },
+                        "kind": {
+                          "description": "Account type (its icon)",
+                          "enum": [
+                            "icloud",
+                            "google",
+                            "exchange",
+                            "yahoo",
+                            "aol",
+                            "other"
+                          ],
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'",
+                          "type": "string"
+                        },
+                        "services": {
+                          "default": [
+                            "mail",
+                            "contacts",
+                            "calendars",
+                            "notes"
+                          ],
+                          "description": "Enabled dataclasses (the row's summary and the account page's switches)",
+                          "items": {
+                            "enum": [
+                              "mail",
+                              "contacts",
+                              "calendars",
+                              "notes"
+                            ],
+                            "type": "string"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "kind",
+                        "name",
+                        "services"
+                      ],
+                      "type": "object"
+                    },
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "addAccount",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "account"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover highlight on a layout target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "sidebarScroll": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "const": "reveal",
+                "type": "string"
+              }
+            ],
+            "default": 0,
+            "description": "Sidebar scroll in points; 'reveal' scrolls the selected pane into view (System Settings keeps 0 when a pane is chosen from a link)"
+          },
+          "user": {
+            "additionalProperties": false,
+            "default": {
+              "color": "#7A8CA8",
+              "initials": "AM",
+              "name": "Alex Morgan"
+            },
+            "description": "Apple Account at the top of the sidebar (a drawn monogram avatar)",
+            "properties": {
+              "color": {
+                "type": "string"
+              },
+              "initials": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "initials",
+              "color"
+            ],
+            "type": "object"
+          },
+          "width": {
+            "default": 740,
+            "description": "Window width in points (reference: 740)",
+            "minimum": 600,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "user",
+          "pane",
+          "accounts",
+          "fullDiskAccess",
+          "calendarApps",
+          "sidebarScroll",
           "script"
         ],
         "type": "object"
@@ -282104,7 +283423,9 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code"
+                  "claude-code",
+                  "macos-settings",
+                  "apple-mail"
                 ],
                 "type": "string"
               },
@@ -282649,7 +283970,9 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code"
+              "claude-code",
+              "macos-settings",
+              "apple-mail"
             ],
             "type": "string"
           },
@@ -283664,7 +284987,9 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code"
+                  "claude-code",
+                  "macos-settings",
+                  "apple-mail"
                 ],
                 "type": "string"
               },
@@ -283952,7 +285277,9 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code"
+                  "claude-code",
+                  "macos-settings",
+                  "apple-mail"
                 ],
                 "type": "string"
               },
@@ -284151,7 +285478,9 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code"
+              "claude-code",
+              "macos-settings",
+              "apple-mail"
             ],
             "type": "string"
           },
@@ -284308,7 +285637,9 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code"
+              "claude-code",
+              "macos-settings",
+              "apple-mail"
             ],
             "type": "string"
           },
