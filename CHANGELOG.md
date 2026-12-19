@@ -6,6 +6,8 @@
 
 - The Mac desktop block can play several apps in one recording: each app gets its own window below the menu bar, comes forward from its Dock icon with the menu bar switching to it, earlier windows stay behind frozen on their last frame, and the camera holds the whole desktop across a switch. `MacDesktop` now exports its menu bar, Dock and title bar for reuse. ([#161](https://github.com/ilyamk/agentbros/pull/161))
 
+- Two macOS 26 app replicas join the motion library for walkthroughs that leave the product: `macos-settings` (Internet Accounts, an account page with its Mail, Contacts, Calendars and Notes switches, Full Disk Access, Calendars) and `apple-mail` (the main window, the Add Account sheet with its provider list, and the Google browser-sign-in alert). Both draw demo data only, in English and Russian, with every Russian label taken from the macOS string tables it names. ([#164](https://github.com/ilyamk/agentbros/pull/164))
+
 ### CLI commands
 
 - Walkthrough lessons can move across several apps as one Mac screen recording with one voice: a chapter lists segments, each starting at a beat with its own source (gallery, web page or app replica), captured on its own page and merged onto one timeline. The render keeps one desktop, brings each app forward from its Dock icon, switches the menu bar and keeps the camera and pointer continuous. Captions can be burned in per format (landscape clean, vertical captioned) while the package still writes .srt, .vtt and .srv3, and a new app replica is a block plus one registry entry. ([#159](https://github.com/ilyamk/agentbros/pull/159))
