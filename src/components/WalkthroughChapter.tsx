@@ -50,7 +50,7 @@ import {
   type StageBackgroundSpec,
   type TrackRun,
 } from "../motion/library/screen";
-import { DESKTOP_DISPLAYS, MacDesktop, desktopLayout } from "../motion/library/screen/MacDesktop";
+import { DESKTOP_DISPLAYS, MENU_BAR, MacDesktop, desktopLayout } from "../motion/library/screen/MacDesktop";
 import { AppSwitchDesktop } from "../motion/library/screen/AppSwitchDesktop";
 import {
   APP_DESKTOP,
@@ -417,6 +417,9 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     pad: style.camera.pad,
     wideAfterSec: style.camera.wideAfterSec,
     minHoldSec: style.camera.minHoldSec,
+    // Several apps: the camera never leaves the desktop (outside landscape it is a crop that follows the action, never
+    // a band on the background), and a close-up never cuts the menu bar: it shows it whole or starts below it.
+    ...(multi ? { bounds: appPlacement, topInset: MENU_BAR * appScale } : {}),
   };
   // Several apps: the camera holds the whole desktop across every switch (Dock, window, menu bar).
   const cameraBeats = multi ? switchCameraBeats(timeline.beats, multi, fps) : timeline.beats;
@@ -664,7 +667,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
         <RegionCamera stage={stage} frame={frame} keys={keys}>
           {multi ? (
             <>
-              {/* Outside a landscape frame the desktop is letterboxed on the style's background. */}
+              {/* The camera stays on the desktop; the style's background only shows if a move overshoots it. */}
               {appPlacement.width < width - 1 || appPlacement.height < height - 1 ? (
                 <StageBackground background={style.background as StageBackgroundSpec} />
               ) : null}
