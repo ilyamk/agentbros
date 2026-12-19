@@ -13,6 +13,8 @@ import {
 import { MacFinder, macFinderDefaults, macFinderSchema } from "./MacFinder";
 import { CodexApp, codexAppDefaults, codexAppSchema } from "./CodexApp";
 import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./ClaudeCodeApp";
+import { MacSettings, macSettingsDefaults, macSettingsSchema } from "./MacSettings";
+import { AppleMail, appleMailDefaults, appleMailSchema } from "./AppleMail";
 import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
 import { PhoneHero, phoneHeroSchema } from "./PhoneHero";
@@ -1403,6 +1405,56 @@ const own: LibraryItem[] = [
     durationInFrames: 180,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/ClaudeCodeApp",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "macos-settings",
+    category: "ui",
+    title: "macOS System Settings panes",
+    description:
+      "A pixel-faithful dark macOS 26 System Settings window (sidebar with the Apple Account, Internet Accounts list, an account's Mail/Contacts/Calendars/Notes switches, Privacy & Security's Full Disk Access and Calendars lists), rebuilt from dated reference screenshots of 2026-12-19, in English and Russian with macOS's own strings. Script navigate, open an account, back, toggle a switch, add an account row; macSettingsLayout gives target boxes. Demo data only.",
+    tags: ["interface", "macos", "settings", "permissions", "accounts", "screencast", "replica", "toggle"],
+    component: MacSettings,
+    schema: macSettingsSchema,
+    defaultProps: {
+      ...macSettingsDefaults,
+      script: [
+        { type: "open", at: 30, account: "alex" },
+        { type: "toggle", at: 70, target: "switch.notes" },
+        { type: "back", at: 110 },
+        { type: "navigate", at: 135, pane: "full-disk-access" },
+        { type: "toggle", at: 165, target: "fda.okko" },
+      ],
+    },
+    durationInFrames: 210,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/MacSettings",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "apple-mail",
+    category: "ui",
+    title: "macOS Mail with Add Account",
+    description:
+      "A pixel-faithful dark macOS 26 Mail window (Favorites, Smart Mailboxes and accounts, message list, toolbar) with its Add Account sheet: email field, provider list scrolling to Other Mail Account, and Google's browser-authentication alert, rebuilt from dated reference screenshots of 2026-12-19, in English and Russian with macOS's own strings. Script openSheet, showProviders, scroll, choose, alert, close; appleMailLayout gives target boxes. Demo data only; provider marks are styled text.",
+    tags: ["interface", "macos", "mail", "email", "accounts", "screencast", "replica", "sheet"],
+    component: AppleMail,
+    schema: appleMailSchema,
+    defaultProps: {
+      ...appleMailDefaults,
+      script: [
+        { type: "openSheet", at: 15 },
+        { type: "showProviders", at: 55 },
+        { type: "scroll", at: 85, to: 80 },
+        { type: "scroll", at: 115, to: 39 },
+        { type: "choose", at: 140, provider: "google" },
+        { type: "closeAlert", at: 195 },
+        { type: "close", at: 200 },
+      ],
+    },
+    durationInFrames: 225,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/AppleMail",
     cues: scriptedAppCues,
   }),
 ];
