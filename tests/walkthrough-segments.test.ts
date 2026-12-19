@@ -16,8 +16,11 @@ import {
   dockClicks,
   planAppWindows,
   runningDock,
+  switchCameraBeats,
+  SWITCH_WIDE_SEC,
   windowsAt,
 } from "../src/motion/library/screen/app-switch";
+import { MENU_BAR } from "../src/motion/library/screen/MacDesktop";
 import { segmentSource, walkthroughSchema } from "../src/types/walkthrough";
 import { captionsShown, formatOf, walkthroughStyleSchema } from "../src/types/walkthrough-style";
 
@@ -343,4 +346,46 @@ test("the data hash of a chapter of one app is unchanged by segments support", (
   assert.equal(dataHash(script, "first-invoice"), before);
   const multi = walkthroughSchema.parse(twoApps());
   assert.notEqual(dataHash(multi, "first-invoice"), dataHash(script, "first-invoice"));
+});
+
+test("the camera holds the whole desktop across an app switch, and the rest of each beat keeps its framing", () => {
+  const beats = [
+    { from: 0, to: 100, camera: "wide" as const },
+    { from: 100, to: 300, camera: "zoom" as const, acts: 1 },
+    { from: 300, to: 400, camera: "auto" as const },
+    { from: 400, to: 520, camera: "zoom" as const, acts: 2 },
+  ];
+  const out = switchCameraBeats(beats, [{ from: 0 }, { from: 300 }], 30);
+  const span = {
+    from: 300 - Math.round(SWITCH_WIDE_SEC.before * 30),
+    to: 300 + Math.round(SWITCH_WIDE_SEC.after * 30),
+  };
+  assert.deepEqual(
+    out.map((b) => [b.from, b.to, b.camera]),
+    [
+      [0, 100, "wide"],
+      [100, span.from, "zoom"],
+      [span.from, span.to, "wide"],
+      [span.to, 400, "auto"],
+      [400, 520, "zoom"],
+    ],
+  );
+  // Nothing overlaps the wide span, so no close-up can crop the Dock or the menu bar while the app changes.
+  for (const b of out) if (b.camera !== "wide") assert.ok(b.to <= span.from || b.from >= span.to);
+  // One app: the beats pass through unchanged.
+  assert.deepEqual(switchCameraBeats(beats, [{ from: 0 }], 30), beats);
+});
+
+test("every app window sits below the menu bar and inside the desktop", () => {
+  const segs = [
+    { viewport: [1032, 548] as [number, number], window: "none" as const, appName: "Finder", dock: "Finder" },
+    { viewport: [1440, 900] as [number, number], window: "app" as const, appName: "OKKO", dock: "OKKO" },
+    { viewport: [1280, 1000] as [number, number], window: "browser" as const, appName: "Chrome", dock: "Chrome" },
+  ];
+  for (const dock of ["left", "bottom", "hidden"] as const)
+    for (const w of planAppWindows(APP_DESKTOP, segs, dock)) {
+      assert.ok(w.frame.y >= MENU_BAR, `${dock}: window top ${w.frame.y} under the menu bar`);
+      assert.ok(w.frame.x >= 0 && w.frame.x + w.frame.width <= APP_DESKTOP.width);
+      assert.ok(w.frame.y + w.frame.height <= APP_DESKTOP.height);
+    }
 });

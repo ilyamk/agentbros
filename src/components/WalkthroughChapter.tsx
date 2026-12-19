@@ -57,6 +57,7 @@ import {
   captureToDesktop,
   dockClicks,
   planAppWindows,
+  switchCameraBeats,
   type AppSegment,
 } from "../motion/library/screen/app-switch";
 import { captionsShown, formatOf, walkthroughStyleSchema, type WalkthroughStyle } from "../types/walkthrough-style";
@@ -417,7 +418,9 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     wideAfterSec: style.camera.wideAfterSec,
     minHoldSec: style.camera.minHoldSec,
   };
-  const plan = screenCameraKeys(timeline.beats, tracks, cameraOptions, events);
+  // Several apps: the camera holds the whole desktop across every switch (Dock, window, menu bar).
+  const cameraBeats = multi ? switchCameraBeats(timeline.beats, multi, fps) : timeline.beats;
+  const plan = screenCameraKeys(cameraBeats, tracks, cameraOptions, events);
   const { keys } = plan;
   const fullZoom = 1 + (zoomMax(cameraOptions) - 1) * style.camera.depth;
 

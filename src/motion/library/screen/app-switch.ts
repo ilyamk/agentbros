@@ -12,7 +12,7 @@
 import { Easing, interpolate } from "remotion";
 import type { PointerEvent } from "./cursor-path";
 import { desktopLayout, dockIconBox, type DesktopDisplay, type DesktopLayout, type DockApp } from "./MacDesktop";
-import type { Box, TrackRun } from "./screen-camera";
+import type { Box, CameraBeat, TrackRun } from "./screen-camera";
 
 /** The desktop a multi-app lesson plays on, in points: a 16-inch MacBook at 16:9 (the landscape output). */
 export const APP_DESKTOP: DesktopDisplay = { width: 1728, height: 972 };
@@ -236,3 +236,39 @@ export const runningDock = (
         (s, i) => (i === 0 || frame >= s.from) && (s.dock || s.appName).toLowerCase() === app.name.toLowerCase(),
       ),
   }));
+
+/** Seconds the camera is wide before an app switch (the pointer's trip to the Dock) and after it (the window opens, the menu bar changes). */
+export const SWITCH_WIDE_SEC = { before: 1.1, after: 1 } as const;
+
+/**
+ * The beats the camera plans with on a desktop of several apps: around every app switch the camera holds the whole
+ * desktop, so the pointer's trip to the Dock, the window opening and the menu bar naming the new app are all in view.
+ * A beat that overlaps that span keeps only its parts outside it; a close-up resumes after it.
+ */
+export const switchCameraBeats = <B extends CameraBeat>(
+  beats: readonly B[],
+  segments: readonly Pick<AppSegment, "from">[],
+  fps: number,
+): (B | CameraBeat)[] => {
+  const spans = segments.slice(1).map((segment) => ({
+    from: Math.max(0, segment.from - Math.round(SWITCH_WIDE_SEC.before * fps)),
+    to: segment.from + Math.round(SWITCH_WIDE_SEC.after * fps),
+  }));
+  if (!spans.length) return [...beats];
+  const out: (B | CameraBeat)[] = [];
+  for (const beat of beats) {
+    let pieces = [{ from: beat.from, to: beat.to }];
+    for (const span of spans)
+      pieces = pieces.flatMap((p) =>
+        p.to <= span.from || p.from >= span.to
+          ? [p]
+          : [
+              ...(p.from < span.from ? [{ from: p.from, to: span.from }] : []),
+              ...(p.to > span.to ? [{ from: span.to, to: p.to }] : []),
+            ],
+      );
+    for (const p of pieces) out.push({ ...beat, ...p });
+  }
+  for (const span of spans) out.push({ ...span, camera: "wide" });
+  return out.sort((a, b) => a.from - b.from);
+};
