@@ -133,6 +133,9 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     size: (p) => [num(p.width, 1005), num(p.height, 726)],
     layout: (p, frame) => telegramLiteLayout(p, frame),
     click: (target, at) => {
+      if (target === "menu") return { type: "openMenu", at };
+      if (target === "menu.outside") return { type: "closeMenu", at };
+      if (target === "menu.settings") return { type: "openSettings", at };
       if (target === "settings.advanced") return { type: "open", at, page: "advanced" };
       if (target === "advanced.back") return { type: "back", at };
       if (target === "settings.close" || target === "advanced.close") return { type: "closeSettings", at };

@@ -117,6 +117,8 @@ test("a segment of a localized replica shows its Russian menu bar in a Russian c
 test("telegram-lite: size, clicks map to its script events, and its Russian menu bar", () => {
   assert.deepEqual(replicaApps["telegram-lite"].size({}), [1005, 726]);
   const click = replicaApps["telegram-lite"].click;
+  assert.deepEqual(click("menu", 4), { type: "openMenu", at: 4 });
+  assert.deepEqual(click("menu.settings", 4), { type: "openSettings", at: 4 });
   assert.deepEqual(click("settings.advanced", 4), { type: "open", at: 4, page: "advanced" });
   assert.deepEqual(click("advanced.back", 4), { type: "back", at: 4 });
   assert.deepEqual(click("advanced.close", 4), { type: "closeSettings", at: 4 });
