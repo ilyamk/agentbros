@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-16
+Last updated: 2026-12-19
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Optical shots accept literal headlines and local kick samples. Corpora grant no approval.
 
@@ -40,9 +40,9 @@ Artefacts: `public/projects/{id}/` unless stated.
 | `calibration.ts` | `out/qa/calibration/`: per-segment `manifest.json`, critic `pairs.json` and `critic-key.json`, `report.json` | `ref:degrade`, `judge:calibrate` |
 | `workflow-*.ts`, `recipes.ts`, `templates.ts`, `longform.ts` | workflow requests (`recut:plan` drafts a recording edit), recipes, templates, `pipeline/chapters.json` | `video:workflow`, `recut:plan`, `video:recipe`, `video:longform` |
 | `delivery.ts`, `platform-audio*.ts`, `audio-master.ts`, `rhythm-evidence.ts` | delivery snapshots and receipts, audio master, rhythm evidence | `delivery`, `audio:mix` |
-| `assets.ts`, `harness-assets.ts`, `resources.ts`, `font-resources.ts`, `entities.ts`, `campaigns.ts` | `pipeline/asset-registry.json` (kinds `image`, `video`, `audio`, plus `model3d`, `text`, `json` from provider results: no dimensions or duration), imports, licences, entity cards, campaigns; provenance origin `derivative` requires the `derivative` link to its refs:derive receipt (2026-11-17) | `asset:import`, `resources`, `resources:font`, `entity:card`, `campaign` |
+| `assets.ts`, `harness-assets.ts`, `resources.ts`, `font-resources.ts`, `entities.ts`, `campaigns.ts` | `pipeline/asset-registry.json` (kinds `image`, `video`, `audio`, plus `model3d`, `text`, `json` from providers: no dimensions or duration), imports, licences, entity cards, campaigns; provenance origin `derivative` requires the `derivative` link to its refs:derive receipt (2026-11-17) | `asset:import`, `resources`, `resources:font`, `entity:card`, `campaign` |
 | `references.ts`, `reference-profiles.ts`, `reference-view.ts`, `reference-pack-binding.ts` | [RFC 0003](../../docs/rfcs/0003-reference-packs.md): reference plans, derivative receipts and packs. Profile `marker: "none"` is positional. `markerGroup` shares an index. Derivative pins allow audio without dimensions and `DerivativeSpec.role` runs sensors. `episode`: multi-shot windows (2026-12-10). | `refs:*` |
-| `walkthrough.ts`, `walkthrough-style.ts` | walkthrough.json, styles | agent; `walkthrough:*` |
+| `walkthrough.ts`, `walkthrough-style.ts` | walkthrough.json (segments), styles | agent; `walkthrough:*` |
 | `series-bible.ts`, `beats-check.ts` | season bible; beat check (2026-12-10) | `series:bible`, `beats:check` |
 | `higgsfield.ts` | Higgsfield schema docs, list floors, conditional tiers and request estimates | `hf:pricing` |
 | `../lib/blender-arsenal/{libraries/schemas,recipe-schema,generators,eval-schema}.ts` | Library manifests, recipe META/proofs, benchmark tasks/plans/reports (v1 history, v2 executable; strict) | Arsenal CLIs |
