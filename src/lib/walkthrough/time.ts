@@ -2,7 +2,7 @@ import { random } from "remotion";
 import { renderProfile } from "../render-profiles";
 import type { CaptureScript, CaptureStep } from "../capture-app/steps";
 import type { CaptureTarget } from "../capture-app/target";
-import { REPLICA_REGISTRY } from "./replica-host/registry";
+import { REPLICA_REGISTRY, replicaMenuBar, type ReplicaEntry } from "./replica-host/registry";
 import {
   MARK_COLOURS,
   MAX_ACTIONS_PER_CHAPTER,
@@ -176,6 +176,17 @@ const holdSeconds = (beat: WalkthroughBeat, wholeTake = false) =>
       ? beat.hold
       : HOLD_SECONDS[beat.hold];
 
+/**
+ * A replica's props: the source's data, plus the chapter's `locale` for a localized replica (macos-settings,
+ * apple-mail) when the data does not set one. Other replicas get their data unchanged.
+ */
+export const replicaProps = (source: WalkthroughSource, data: unknown, locale: string) => {
+  const props = (data ?? {}) as Record<string, unknown>;
+  const entry: ReplicaEntry | undefined = source.app ? REPLICA_REGISTRY[source.app] : undefined;
+  if (!entry?.localized || "locale" in props) return props;
+  return { ...props, locale: locale === "ru" ? "ru" : "en" };
+};
+
 /** The page a chapter (or a segment, with its own source) starts on. */
 export const resolveUrl = (
   script: Walkthrough | { source: WalkthroughSource },
@@ -212,13 +223,18 @@ export type ResolvedSegment = {
  * The segments of a chapter with their sources resolved, or undefined for a chapter of one app. A replica's registry
  * entry gives its window, menu bar name, menus and Dock icon unless the segment's `desktop` says otherwise.
  */
-export const chapterSegments = (script: Walkthrough, chapter: WalkthroughChapter): ResolvedSegment[] | undefined =>
+export const chapterSegments = (
+  script: Walkthrough,
+  chapter: WalkthroughChapter,
+  locale = "en",
+): ResolvedSegment[] | undefined =>
   chapter.segments?.map((segment) => {
     const source = segmentSource(script.source, segment.source);
     const entry = source.adapter === "replica" && source.app ? REPLICA_REGISTRY[source.app] : undefined;
+    const bar = source.adapter === "replica" && source.app ? replicaMenuBar(source.app, locale) : undefined;
     const window = segment.desktop?.window ?? entry?.window;
-    const appName = segment.desktop?.appName ?? entry?.appName;
-    const menus = segment.desktop?.menus ?? (entry ? [...entry.menus] : undefined);
+    const appName = segment.desktop?.appName ?? bar?.appName;
+    const menus = segment.desktop?.menus ?? bar?.menus;
     const address = segment.desktop?.address ?? (entry && "address" in entry ? (entry.address as string) : undefined);
     const dock = entry ? ((entry as { dockName?: string }).dockName ?? entry.appName) : appName;
     return {
@@ -349,7 +365,7 @@ export const compileChapter = (
   const warnings: string[] = [];
   const segments = (() => {
     try {
-      return chapterSegments(script, chapter);
+      return chapterSegments(script, chapter, locale);
     } catch (error) {
       throw new WalkthroughTimeError(`chapter ${chapter.id}: ${error instanceof Error ? error.message : error}`);
     }
@@ -582,7 +598,10 @@ export const compileChapter = (
     to: number,
   ): ChapterCapture => {
     // A replica's host reads its app, props and frame rate from __tourData.
-    const pageData = source.adapter === "replica" ? { app: source.app ?? "codex", fps, props: data ?? {} } : data;
+    const pageData =
+      source.adapter === "replica"
+        ? { app: source.app ?? "codex", fps, props: replicaProps(source, data, locale) }
+        : data;
     return {
       url: resolveUrl({ source }, start, locale),
       mobile: source.mobile,

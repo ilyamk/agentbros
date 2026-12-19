@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { replicaApps } from "../src/lib/walkthrough/replica-host/apps";
-import { compileChapter, resolveUrl, type Take } from "../src/lib/walkthrough/time";
+import { chapterSegments, compileChapter, resolveUrl, type Take } from "../src/lib/walkthrough/time";
 import { walkthroughSchema } from "../src/types/walkthrough";
 
 const fixtures = path.resolve("tests/fixtures/walkthrough");
@@ -53,4 +53,62 @@ test("the host places every replica at the window's origin without its own shado
   assert.deepEqual(replicaApps.codex.fixed({ x: 300, y: 80, shadow: true }), { x: 0, y: 0, shadow: false, scale: 1 });
   assert.equal(replicaApps.finder.fixed({}).shadow, false);
   assert.deepEqual(replicaApps["claude-code"].size({}), [1166, 786]);
+});
+
+test("macos-settings and apple-mail: sizes and clicks map to their script events", () => {
+  assert.deepEqual(replicaApps["macos-settings"].size({}), [740, 522]);
+  assert.deepEqual(replicaApps["apple-mail"].size({}), [1022, 617]);
+  const settings = replicaApps["macos-settings"].click;
+  assert.deepEqual(settings("sidebar.privacy", 3), { type: "navigate", at: 3, pane: "privacy" });
+  assert.deepEqual(settings("account.alex", 3), { type: "open", at: 3, account: "alex" });
+  assert.deepEqual(settings("switch.notes", 3), { type: "toggle", at: 3, target: "switch.notes" });
+  assert.deepEqual(settings("fda.okko", 3), { type: "toggle", at: 3, target: "fda.okko" });
+  assert.deepEqual(settings("back", 3), { type: "back", at: 3 });
+  const mail = replicaApps["apple-mail"].click;
+  assert.deepEqual(mail("sheet.chooseList", 5), { type: "showProviders", at: 5 });
+  assert.deepEqual(mail("provider.google", 5), { type: "choose", at: 5, provider: "google" });
+  assert.deepEqual(mail("alert.openBrowser", 5), { type: "closeAlert", at: 5 });
+  assert.deepEqual(mail("sheet.cancel", 5), { type: "close", at: 5 });
+  assert.deepEqual(mail("message.2", 5), { type: "select", at: 5, message: 2 });
+});
+
+test("a localized replica gets the chapter's locale unless its data sets one; others keep their data as is", () => {
+  for (const [data, expected] of [
+    [{ sheet: "email" }, { sheet: "email", locale: "en" }],
+    [{ locale: "ru" }, { locale: "ru" }],
+  ] as const) {
+    const parsed = replica({ app: "apple-mail", viewport: [1022, 617], data });
+    assert.ok(parsed.success);
+    const { capture } = compileChapter(parsed.data, parsed.data.chapters[0]!.id, "en", takes);
+    assert.deepEqual(capture.data, { app: "apple-mail", fps: capture.fps, props: expected });
+  }
+});
+
+test("a segment of a localized replica shows its Russian menu bar in a Russian chapter, with the English Dock name", () => {
+  const { scenario: _scenario, ...first } = base.chapters[0];
+  const parsed = walkthroughSchema.safeParse({
+    ...base,
+    locales: ["en", "ru"],
+    chapters: [
+      {
+        ...first,
+        segments: [
+          {
+            id: "settings",
+            from: base.chapters[0].beats[0].id,
+            scenario: "settings",
+            source: { adapter: "replica", app: "macos-settings", viewport: [740, 522] },
+          },
+        ],
+      },
+    ],
+  });
+  assert.ok(parsed.success, parsed.success ? "" : parsed.error.message);
+  const chapter = parsed.data.chapters[0]!;
+  const [en] = chapterSegments(parsed.data, chapter)!;
+  const [ru] = chapterSegments(parsed.data, chapter, "ru")!;
+  assert.equal(en!.appName, "System Settings");
+  assert.equal(ru!.appName, "Системные настройки");
+  assert.deepEqual(ru!.menus, ["Правка", "Вид", "Окно", "Справка"]);
+  assert.equal(ru!.dock, "System Settings");
 });
