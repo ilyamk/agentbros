@@ -19,6 +19,16 @@ export const TG_LABELS = {
   // window and chat list
   search: L("Search", "Поиск", "TD#lng_dlg_filter"),
   savedMessages: L("Saved Messages", "Избранное", "TD#lng_saved_messages"),
+  setStatus: L("Set Emoji Status", "Установить эмодзи-статус", "TD#lng_menu_set_status"),
+  myProfile: L("My Profile", "Мой профиль", "TD#lng_menu_my_profile"),
+  newGroup: L("New Group", "Создать группу", "TD#lng_create_group_title"),
+  newChannel: L("New Channel", "Создать канал", "TD#lng_create_channel_title"),
+  menuContacts: L("Contacts", "Контакты", "TD#lng_menu_contacts"),
+  calls: L("Calls", "Звонки", "TD#lng_menu_calls"),
+  menuSettings: L("Settings", "Настройки", "TD#lng_menu_settings"),
+  nightMode: L("Night Mode", "Ночной режим", "TD#lng_menu_night_mode"),
+  version: L("Version {version}", "Версия {version}", "TD#lng_settings_current_version"),
+  about: L("About", "О программе", "TD#lng_menu_about"),
   selectChat: L("Select a chat to start messaging", "Выберите, кому хотели бы написать", "TD#lng_willbe_history"),
   youJoined: L("You joined this channel", "Вы подписались на канал", "TD#lng_action_you_joined"),
   // Settings
@@ -119,6 +129,9 @@ export const TG_LABELS = {
   aboutDone: L("Your data was successfully exported.", "Данные экспортированы.", "TD#lng_export_about_done"),
   showData: L("Show my data", "Просмотреть", "TD#lng_export_done"),
 } as const;
+
+/** The app version the references show (main menu footer, 2026-12-08). */
+export const TELEGRAM_VERSION = "7.4.7";
 
 /**
  * Help text under an export option, as the lines Telegram wraps it to in the 320 pt column: en as in the

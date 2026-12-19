@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "94256c4f7070c47b3c1621c608f46759227f9443540a25891cefd9dda0046a97",
+ "sourceHash": "ff13adf59f6372a2c7aec88257979a9e896895c2c348a185bef0142e15fe0f92",
  "items": [
   {
    "id": "type-semantic-word",
@@ -29752,7 +29752,7 @@
    "id": "telegram-lite",
    "category": "ui",
    "title": "Telegram Lite for macOS with Export Telegram data",
-   "description": "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. Rebuilt from dated reference screenshots of 2026-12-08 and 2026-12-19 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openSettings, open, scroll, openExport, toggle, format, startExport, progress, finish; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
+   "description": "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, main menu, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. Rebuilt from dated reference screenshots of 2026-12-08 and 2026-12-19 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openMenu, openSettings, open, scroll (points or a row id), openExport, toggle, format, startExport, progress, finish; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
    "tags": [
     "interface",
     "macos",
@@ -30068,10 +30068,11 @@
      },
      "view": {
       "default": "chats",
-      "description": "Start state: the chat list, Settings, Advanced, the export dialog, its progress or the finished export",
+      "description": "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
       "type": "string",
       "enum": [
        "chats",
+       "menu",
        "settings",
        "advanced",
        "export",
@@ -30160,7 +30161,7 @@
        },
        {
         "type": "string",
-        "const": "end"
+        "minLength": 1
        }
       ]
      },
@@ -30174,7 +30175,7 @@
        },
        {
         "type": "string",
-        "const": "end"
+        "minLength": 1
        }
       ]
      },
@@ -30267,6 +30268,56 @@
          "properties": {
           "type": {
            "type": "string",
+           "const": "openMenu"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Click the ☰ button: the main menu slides in"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "closeMenu"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Close the main menu (a click outside it)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
            "const": "openSettings"
           },
           "at": {
@@ -30285,7 +30336,7 @@
           "at"
          ],
          "additionalProperties": false,
-         "description": "Telegram Lite ▸ Preferences…: the Settings layer"
+         "description": "Settings in the main menu, or Telegram Lite ▸ Preferences…: the Settings layer"
         },
         {
          "type": "object",
@@ -30392,9 +30443,10 @@
             },
             {
              "type": "string",
-             "const": "end"
+             "minLength": 1
             }
-           ]
+           ],
+           "description": "Points, 'end', or a row id brought to the top (export: chats, media, other, format or an option id)"
           }
          },
          "required": [
@@ -30403,7 +30455,7 @@
           "to"
          ],
          "additionalProperties": false,
-         "description": "Scroll the open page (Advanced, or the export dialog) to `to` points or the end"
+         "description": "Scroll the open page (Advanced, or the export dialog) to `to`: points, 'end', or a row id at the top"
         },
         {
          "type": "object",
@@ -30948,8 +31000,12 @@
     },
     "script": [
      {
+      "type": "openMenu",
+      "at": 4
+     },
+     {
       "type": "openSettings",
-      "at": 10
+      "at": 24
      },
      {
       "type": "open",
@@ -30978,7 +31034,7 @@
      {
       "type": "scroll",
       "at": 155,
-      "to": 300
+      "to": "chats"
      },
      {
       "type": "toggle",
@@ -31062,7 +31118,13 @@
      "weight": "support"
     },
     {
-     "frame": 10,
+     "frame": 4,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 24,
      "kind": "click",
      "sfx": "click",
      "weight": "support"

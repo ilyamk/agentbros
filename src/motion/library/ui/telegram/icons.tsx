@@ -32,7 +32,13 @@ export type TgIcon =
   | "megaphone"
   | "export"
   | "experimental"
-  | "menu";
+  | "menu"
+  | "phone"
+  | "saved"
+  | "gear"
+  | "moon"
+  | "chevron"
+  | "contact";
 
 const P: Record<TgIcon, React.ReactNode> = {
   account: (
@@ -167,6 +173,24 @@ const P: Record<TgIcon, React.ReactNode> = {
     </>
   ),
   menu: <path d="M4 6.5h16M4 12h16M4 17.5h16" />,
+  phone: (
+    <path d="M7.2 3.8l2.4 3.6-1.6 2.2c.9 2.1 2.5 3.7 4.6 4.6l2.2-1.6 3.6 2.4-.9 3c-.3.9-1.1 1.4-2 1.3C9.4 18.6 5.4 14.6 4.7 8.5c-.1-.9.4-1.7 1.3-2z" />
+  ),
+  saved: <path d="M6.5 4h11v16.5L12 16.6l-5.5 3.9z" />,
+  gear: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3.5l1.6.3.5 2.1 1.6.9 2-.7 1.2 1.2-.7 2 .9 1.6 2.1.5.3 1.6-.3 1.6-2.1.5-.9 1.6.7 2-1.2 1.2-2-.7-1.6.9-.5 2.1-1.6.3-1.6-.3-.5-2.1-1.6-.9-2 .7-1.2-1.2.7-2-.9-1.6-2.1-.5L3.5 12l.3-1.6 2.1-.5.9-1.6-.7-2 1.2-1.2 2 .7 1.6-.9.5-2.1z" />
+    </>
+  ),
+  moon: <path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" />,
+  chevron: <path d="M7 10l5 5 5-5" />,
+  contact: (
+    <>
+      <circle cx="12" cy="8" r="3.6" />
+      <path d="M5 20c.4-3.6 3.2-5.6 7-5.6s6.6 2 7 5.6z" />
+    </>
+  ),
 };
 
 export const Icon: React.FC<{

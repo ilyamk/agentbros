@@ -175,6 +175,42 @@ export const SETTINGS_ITEMS = [
 export type SettingsItem = (typeof SETTINGS_ITEMS)[number];
 
 /** Settings: rows' centres in layer coordinates (from the top of the layer). */
+/**
+ * The main menu drawer (reference 14 of 2026-12-08, at 2x), with the accounts list folded: the header, My Profile,
+ * then the actions; the footer sits at the window's bottom.
+ */
+export const MENU = {
+  w: 273,
+  avatar: { cx: 47, cy: 75, d: 48 },
+  nameX: 25,
+  nameCy: 124.5,
+  statusCy: 143,
+  chevronCx: 243,
+  chevronCy: 134,
+  headerBottom: 164.5,
+  profileCy: 191.5,
+  divider: 218.5,
+  firstCy: 245,
+  pitch: 40,
+  iconCx: 32,
+  textX: 60,
+  footerFromBottom: 44,
+  versionFromBottom: 23,
+};
+export const MENU_ITEMS = [
+  "newGroup",
+  "newChannel",
+  "menuContacts",
+  "calls",
+  "savedMessages",
+  "menuSettings",
+  "nightMode",
+] as const;
+export type MenuItem = (typeof MENU_ITEMS)[number];
+/** A menu row's target name: menu.settings, menu.contacts, menu.newGroup… */
+export const menuTarget = (id: MenuItem | "myProfile") =>
+  `menu.${id.replace(/^menu([A-Z])/, (_, c: string) => c.toLowerCase())}`;
+
 export const SET = {
   titleX: 25,
   titleCy: 27,
@@ -262,14 +298,36 @@ export const progressBarY = (i: number) => T.panel.viewTop + 37 + i * 60;
 
 // ---------- state ----------
 
-export type TelegramView = "chats" | "settings" | "advanced" | "export" | "progress" | "done";
+/**
+ * A scroll position: points, "end", or a row id brought to the top of the view (an export header `chats`, `media`,
+ * `other`, `format` or option id; an Advanced row id). A row id lands on the same row in every locale, where
+ * Russian help text wraps to more lines.
+ */
+export type ScrollTo = number | string;
+
+/** The export dialog's scroll that puts a row at the top of its view (8 pt above it), or undefined. */
+export const exportRowScroll = (t: ExportTicks, locale: MacLocale, id: string) => {
+  const row = exportRows(t, locale).rows.find(
+    (r) => "id" in r && r.id === id && r.kind !== "sub" && r.kind !== "about",
+  );
+  return row ? Math.max(0, row.y - 8) : undefined;
+};
+/** Advanced's scroll that puts a row at the top of its view, or undefined. */
+export const advancedRowScroll = (id: string) => {
+  const row = ADVANCED_ROWS.find((r) => "id" in r && r.id === id);
+  return row && "cy" in row ? Math.max(0, row.cy - 22) : undefined;
+};
+
+export type TelegramView = "chats" | "menu" | "settings" | "advanced" | "export" | "progress" | "done";
 
 export type TelegramEvent =
+  | { type: "openMenu"; at: number; duration?: number }
+  | { type: "closeMenu"; at: number; duration?: number }
   | { type: "openSettings"; at: number; duration?: number }
   | { type: "open"; at: number; page: "advanced"; duration?: number }
   | { type: "back"; at: number; duration?: number }
   | { type: "closeSettings"; at: number; duration?: number }
-  | { type: "scroll"; at: number; to: number | "end"; duration?: number }
+  | { type: "scroll"; at: number; to: ScrollTo; duration?: number }
   | { type: "openExport"; at: number; duration?: number }
   | { type: "toggle"; at: number; option: string; duration?: number }
   | { type: "format"; at: number; value: ExportFormat; duration?: number }
@@ -312,8 +370,8 @@ export type TelegramInput = {
   view: TelegramView;
   locale: MacLocale;
   ticks: ExportTicks;
-  advancedScroll: number | "end";
-  exportScroll: number | "end";
+  advancedScroll: ScrollTo;
+  exportScroll: ScrollTo;
   progress: ProgressData;
   done: DoneData;
   script: TelegramEvent[];
@@ -321,6 +379,8 @@ export type TelegramInput = {
 };
 
 export type TelegramState = {
+  /** The main menu drawer 0..1 (slides in from the left over the dimmed window). */
+  menuT: number;
   /** Settings layer visibility 0..1 (fades in over the dimmed window). */
   layerT: number;
   /** 0 = the Settings page, 1 = Advanced (it slides in from the right). */
@@ -373,18 +433,22 @@ export const toggleTick = (t: ExportTicks, option: string): ExportTicks => {
 export const resolveTelegram = (input: TelegramInput, frame: number): TelegramState => {
   const events = [...input.script].sort((a, b) => a.at - b.at);
   const v = input.view;
+  let menu = still(v === "menu" ? 1 : 0);
   let layer = still(v === "settings" || v === "advanced" ? 1 : 0);
   let adv = still(v === "advanced" ? 1 : 0);
   const advEnd = advancedMaxScroll(input.height);
-  const scrollOf = (s: number | "end", max: number) => (s === "end" ? max : Math.min(max, s));
-  let advScroll = still(scrollOf(input.advancedScroll, advEnd));
+  const scrollOf = (s: ScrollTo, max: number, row: (id: string) => number | undefined) =>
+    Math.min(max, typeof s === "number" ? s : s === "end" ? max : (row(s) ?? 0));
+  const advRow = advancedRowScroll;
+  const expRow = (id: string) => exportRowScroll(ticks, input.locale, id);
+  let advScroll = still(scrollOf(input.advancedScroll, advEnd, advRow));
   let panel = still(v === "export" || v === "progress" || v === "done" ? 1 : 0);
   let page: TelegramState["panel"] = v === "progress" ? "progress" : v === "done" ? "done" : "export";
   let pageAt = -1e9;
   let ticks = cloneTicks(input.ticks);
   let toggled: string | undefined;
   let toggledAt = -1e9;
-  let expScroll = still(scrollOf(input.exportScroll, exportMaxScroll(ticks, input.locale)));
+  let expScroll = still(scrollOf(input.exportScroll, exportMaxScroll(ticks, input.locale), expRow));
   let progress = { ...input.progress };
   let prevProgress = { ...input.progress };
   let progressAt = -1e9;
@@ -396,7 +460,14 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
   for (const e of events) {
     if (e.at > frame) break;
     switch (e.type) {
+      case "openMenu":
+        menu = set(menu, 1, e.at, e.duration ?? 7);
+        break;
+      case "closeMenu":
+        menu = set(menu, 0, e.at, e.duration ?? 6);
+        break;
       case "openSettings":
+        menu = set(menu, 0, e.at, 6);
         layer = set(layer, 1, e.at, e.duration ?? 8);
         adv = set(adv, 0, e.at, 1);
         break;
@@ -413,8 +484,8 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
       case "scroll":
         if (valueAt(panel, e.at) > 0.5) {
           const max = exportMaxScroll(ticks, input.locale);
-          expScroll = set(expScroll, scrollOf(e.to, max), e.at, e.duration ?? 14);
-        } else advScroll = set(advScroll, scrollOf(e.to, advEnd), e.at, e.duration ?? 14);
+          expScroll = set(expScroll, scrollOf(e.to, max, expRow), e.at, e.duration ?? 14);
+        } else advScroll = set(advScroll, scrollOf(e.to, advEnd, advRow), e.at, e.duration ?? 14);
         break;
       case "openExport":
         layer = set(layer, 0, e.at, 5);
@@ -474,6 +545,7 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
   }
   const expMax = exportMaxScroll(ticks, input.locale);
   return {
+    menuT: valueAt(menu, frame),
     layerT: valueAt(layer, frame),
     advancedT: valueAt(adv, frame),
     advancedScroll: Math.max(0, Math.min(advEnd, valueAt(advScroll, frame))),
@@ -498,5 +570,6 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
 export const activeView = (s: TelegramState): TelegramView => {
   if (s.panelT > 0.5) return s.panel;
   if (s.layerT > 0.5) return s.advancedT > 0.5 ? "advanced" : "settings";
+  if (s.menuT > 0.5) return "menu";
   return "chats";
 };

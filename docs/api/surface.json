@@ -58214,7 +58214,7 @@
                 "type": "number"
               },
               {
-                "const": "end",
+                "minLength": 1,
                 "type": "string"
               }
             ],
@@ -58461,7 +58461,7 @@
                 "type": "number"
               },
               {
-                "const": "end",
+                "minLength": 1,
                 "type": "string"
               }
             ],
@@ -58559,7 +58559,57 @@
               "oneOf": [
                 {
                   "additionalProperties": false,
-                  "description": "Telegram Lite ▸ Preferences…: the Settings layer",
+                  "description": "Click the ☰ button: the main menu slides in",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openMenu",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Close the main menu (a click outside it)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeMenu",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Settings in the main menu, or Telegram Lite ▸ Preferences…: the Settings layer",
                   "properties": {
                     "at": {
                       "description": "Frame (30 fps) at which the event happens",
@@ -58664,7 +58714,7 @@
                 },
                 {
                   "additionalProperties": false,
-                  "description": "Scroll the open page (Advanced, or the export dialog) to `to` points or the end",
+                  "description": "Scroll the open page (Advanced, or the export dialog) to `to`: points, 'end', or a row id at the top",
                   "properties": {
                     "at": {
                       "description": "Frame (30 fps) at which the event happens",
@@ -58683,10 +58733,11 @@
                           "type": "number"
                         },
                         {
-                          "const": "end",
+                          "minLength": 1,
                           "type": "string"
                         }
-                      ]
+                      ],
+                      "description": "Points, 'end', or a row id brought to the top (export: chats, media, other, format or an option id)"
                     },
                     "type": {
                       "const": "scroll",
@@ -59137,9 +59188,10 @@
           },
           "view": {
             "default": "chats",
-            "description": "Start state: the chat list, Settings, Advanced, the export dialog, its progress or the finished export",
+            "description": "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
             "enum": [
               "chats",
+              "menu",
               "settings",
               "advanced",
               "export",

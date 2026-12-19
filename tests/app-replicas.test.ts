@@ -159,3 +159,31 @@ test("Telegram's sizes and wrapped help text in both languages", () => {
     for (const line of [...lines.en, ...lines.ru]) assert.ok(line.trim() === line && line.length > 0, key);
   }
 });
+
+test("Telegram: scrolling to a row id lands on that row in English and Russian, so one script clicks in both", () => {
+  for (const locale of ["en", "ru"] as const)
+    for (const [to, target] of [
+      ["publicGroups", "export.publicGroups"],
+      ["privateChannels", "export.onlyMy.privateChannels"],
+      ["format", "export.format.json"],
+      ["other", "export.other"],
+    ] as const) {
+      const boxes = telegramLiteLayout({ view: "export", preset: "okko", locale, exportScroll: to });
+      assert.ok(boxes[target], `${locale}: ${to} → ${target}`);
+    }
+  const scripted = telegramLiteLayout(
+    { view: "export", preset: "okko", locale: "ru", script: [{ type: "scroll", at: 0, to: "media", duration: 1 }] },
+    5,
+  );
+  assert.ok(scripted["export.photos"]);
+  assert.ok(telegramLiteLayout({ view: "advanced", advancedScroll: "exportData" })["advanced.exportData"]);
+});
+
+test("Telegram's main menu: Settings is a target and opening Settings closes the menu", () => {
+  const menu = telegramLiteLayout({ view: "menu" });
+  assert.ok(menu["menu.settings"] && menu["menu.contacts"] && menu["menu.myProfile"]);
+  assert.equal(menu["chat.design"], undefined);
+  const after = telegramLiteLayout({ view: "menu", script: [{ type: "openSettings", at: 0 }] }, 20);
+  assert.ok(after["settings.advanced"]);
+  assert.equal(after["menu.settings"], undefined);
+});

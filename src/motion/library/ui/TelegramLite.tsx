@@ -4,11 +4,15 @@ import { z } from "zod";
 import { Label, SYSTEM_FONT, TrafficLights, abs, mix, type Box } from "./macos/kit";
 import { MAC_LOCALES, textOf, type MacLocale } from "./macos/locale";
 import { Bookmark, CheckMark, Icon, KindGlyph, ReadTick, type TgIcon } from "./telegram/icons";
-import { PROGRESS_ABOUT_LINES, TG_LABELS, fill, limitText, totalSizeText } from "./telegram/labels";
+import { PROGRESS_ABOUT_LINES, TELEGRAM_VERSION, TG_LABELS, fill, limitText, totalSizeText } from "./telegram/labels";
 import {
   ADVANCED_ROWS,
   EXPORT_OPTIONS,
   FORMATS,
+  MENU,
+  MENU_ITEMS,
+  menuTarget,
+  type MenuItem,
   SETTINGS_ITEMS,
   SET,
   T,
@@ -147,16 +151,22 @@ const duration = z.number().min(1).optional().describe("Transition length in fra
 
 const optionIds = [...EXPORT_OPTIONS, "onlyMy.privateGroups", "onlyMy.privateChannels"] as [string, ...string[]];
 
+const scrollTo = z
+  .union([z.number().min(0), z.string().min(1)])
+  .describe("Points, 'end', or a row id brought to the top (export: chats, media, other, format or an option id)");
+
 export const telegramLiteEventSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("openMenu"), at, duration }).describe("Click the ☰ button: the main menu slides in"),
+  z.object({ type: z.literal("closeMenu"), at, duration }).describe("Close the main menu (a click outside it)"),
   z
     .object({ type: z.literal("openSettings"), at, duration })
-    .describe("Telegram Lite ▸ Preferences…: the Settings layer"),
+    .describe("Settings in the main menu, or Telegram Lite ▸ Preferences…: the Settings layer"),
   z.object({ type: z.literal("open"), at, duration, page: z.literal("advanced") }).describe("Open Advanced"),
   z.object({ type: z.literal("back"), at, duration }).describe("Back from Advanced to Settings"),
   z.object({ type: z.literal("closeSettings"), at, duration }).describe("Close the Settings layer"),
   z
-    .object({ type: z.literal("scroll"), at, duration, to: z.union([z.number().min(0), z.literal("end")]) })
-    .describe("Scroll the open page (Advanced, or the export dialog) to `to` points or the end"),
+    .object({ type: z.literal("scroll"), at, duration, to: scrollTo })
+    .describe("Scroll the open page (Advanced, or the export dialog) to `to`: points, 'end', or a row id at the top"),
   z
     .object({ type: z.literal("openExport"), at, duration })
     .describe("Click 'Export Telegram data': Settings closes and the export window opens"),
@@ -228,9 +238,11 @@ export const telegramLiteSchema = z.object({
     .default(() => DEMO_CHATS.map((c) => chatSchema.parse(c)))
     .describe("Chat list, top first (demo data)"),
   view: z
-    .enum(["chats", "settings", "advanced", "export", "progress", "done"])
+    .enum(["chats", "menu", "settings", "advanced", "export", "progress", "done"])
     .default("chats")
-    .describe("Start state: the chat list, Settings, Advanced, the export dialog, its progress or the finished export"),
+    .describe(
+      "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
+    ),
   preset: z
     .enum(["live", "okko"])
     .default("live")
@@ -238,12 +250,10 @@ export const telegramLiteSchema = z.object({
       "Export ticks: Telegram's defaults (live) or what an OKKO lesson needs (okko: all chats, full history, JSON)",
     ),
   ticks: ticksSchema.default({}),
-  advancedScroll: z
-    .union([z.number().min(0), z.literal("end")])
+  advancedScroll: scrollTo
     .default("end")
     .describe("Advanced's scroll at frame 0 (points, or the end with 'Export Telegram data')"),
-  exportScroll: z
-    .union([z.number().min(0), z.literal("end")])
+  exportScroll: scrollTo
     .default(0)
     .describe("The export dialog's scroll at frame 0 (points, or the end with the format radios)"),
   progress: z
@@ -298,6 +308,8 @@ const toInput = (p: Parsed): TelegramInput => ({
 
 /** Night theme colours, sampled from the references. */
 const C = {
+  menuHover: "#252E3B",
+  menuLine: "#121920",
   title: "#212935",
   titleText: "#6C767F",
   bg: "#19212A",
@@ -401,6 +413,12 @@ export const telegramLiteLayout = (props: TelegramLiteProps = {}, frame = 0): Re
         put(name, [o.x + box[0], o.y + box[1], box[2], box[3]]);
     } else if (view === "progress") put("progress.stop", P(82, 406, 200, 44));
     else put("done.show", P(82, 406, 200, 44));
+    return out;
+  }
+  if (view === "menu") {
+    put("menu.outside", [MENU.w, T.titleH, p.width - MENU.w, p.height - T.titleH]);
+    put("menu.myProfile", [0, MENU.profileCy - 20, MENU.w, 40]);
+    MENU_ITEMS.forEach((id, i) => put(menuTarget(id), [0, MENU.firstCy + i * MENU.pitch - 20, MENU.w, 40]));
     return out;
   }
   if (view === "settings" || view === "advanced") {
@@ -962,6 +980,72 @@ const SETTINGS_ICON: Record<(typeof SETTINGS_ITEMS)[number], TgIcon> = {
   language: "translate",
 };
 
+const MENU_ICON: Record<(typeof MENU_ITEMS)[number], TgIcon> = {
+  newGroup: "people",
+  newChannel: "megaphone",
+  menuContacts: "contact",
+  calls: "phone",
+  savedMessages: "saved",
+  menuSettings: "gear",
+  nightMode: "moon",
+};
+
+/** The main menu drawer (☰): account header, My Profile, actions, Night Mode, the version footer. */
+const MainMenu: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const loc = p.locale;
+  const x = -MENU.w * (1 - s.menuT);
+  const h = p.height - T.titleH;
+  const top = (cy: number) => cy - T.titleH;
+  const hover = (id: MenuItem | "myProfile", cy: number) =>
+    s.hover === menuTarget(id) ? (
+      <div style={{ ...abs(0, top(cy) - 20, MENU.w, 40), background: C.menuHover }} />
+    ) : null;
+  return (
+    <div style={{ ...abs(x, T.titleH, MENU.w, h), background: C.bg, overflow: "hidden" }}>
+      <Avatar
+        cx={MENU.avatar.cx}
+        cy={top(MENU.avatar.cy)}
+        d={MENU.avatar.d}
+        name={p.account.name}
+        color={p.account.color}
+      />
+      <Label x={MENU.nameX} cy={top(MENU.nameCy)} size={14.5} weight={600} color={C.text}>
+        {p.account.name}
+      </Label>
+      <Label x={MENU.nameX} cy={top(MENU.statusCy)} size={14.5} color={C.link}>
+        {textOf(TG_LABELS.setStatus, loc)}
+      </Label>
+      <Icon name="chevron" cx={MENU.chevronCx} cy={top(MENU.chevronCy)} color={C.close} size={20} />
+      <div style={{ ...abs(0, top(MENU.headerBottom), MENU.w, 1), background: C.menuLine }} />
+      {hover("myProfile", MENU.profileCy)}
+      <Icon name="account" cx={MENU.iconCx} cy={top(MENU.profileCy)} color={C.icon} />
+      <Label x={MENU.textX} cy={top(MENU.profileCy)} size={14.5} weight={600} color={C.text}>
+        {textOf(TG_LABELS.myProfile, loc)}
+      </Label>
+      <div style={{ ...abs(0, top(MENU.divider), MENU.w, 1), background: C.menuLine }} />
+      {MENU_ITEMS.map((id, i) => {
+        const cy = MENU.firstCy + i * MENU.pitch;
+        return (
+          <React.Fragment key={id}>
+            {hover(id, cy)}
+            <Icon name={MENU_ICON[id]} cx={MENU.iconCx} cy={top(cy)} color={C.icon} />
+            <Label x={MENU.textX} cy={top(cy)} size={14.5} weight={600} color={C.text}>
+              {textOf(TG_LABELS[id], loc)}
+            </Label>
+            {id === "nightMode" ? <Toggle right={MENU.w - 20} cy={top(cy)} on /> : null}
+          </React.Fragment>
+        );
+      })}
+      <Label x={MENU.nameX} cy={h - MENU.footerFromBottom} size={14.5} weight={600} color={C.sub}>
+        Telegram Desktop
+      </Label>
+      <Label x={MENU.nameX} cy={h - MENU.versionFromBottom} size={14.5} color={C.sub}>
+        {`${fill(textOf(TG_LABELS.version, loc), "version", TELEGRAM_VERSION)} \u2013 ${textOf(TG_LABELS.about, loc)}`}
+      </Label>
+    </div>
+  );
+};
+
 const SettingsPage: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
   const loc = p.locale;
   const band = (y: number) => <div style={{ ...abs(0, y, T.layer.w, SET.bandH), background: C.band }} />;
@@ -1200,11 +1284,17 @@ export const TelegramLite: React.FC<TelegramLiteProps> = (raw) => {
             {`${p.account.name} (${unreadTotal(p)})`}
           </Label>
           <TrafficLights active={p.active} cy={TL_CY} cx={TL_CX} />
-          {s.layerT > 0 ? (
+          {Math.max(s.layerT, s.menuT) > 0 ? (
             <div
-              style={{ position: "absolute", inset: 0, top: T.titleH, background: `rgba(0,0,0,${0.5 * s.layerT})` }}
+              style={{
+                position: "absolute",
+                inset: 0,
+                top: T.titleH,
+                background: `rgba(0,0,0,${0.5 * Math.max(s.layerT, s.menuT)})`,
+              }}
             />
           ) : null}
+          {s.menuT > 0 ? <MainMenu p={p} s={s} /> : null}
           {s.layerT > 0 ? <SettingsLayer p={p} s={s} /> : null}
           <div
             style={{
