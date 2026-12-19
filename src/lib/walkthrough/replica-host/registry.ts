@@ -31,16 +31,33 @@ export type ReplicaEntry = {
   localized?: true;
   /** The menu bar in Russian, from the app's own MainMenu .loctable. */
   ru?: { appName: string; menus: readonly string[] };
+  /**
+   * Props the walkthrough gives the replica unless its data sets them (the host applies them), e.g. the store's real
+   * artwork. Paths are public/-relative.
+   */
+  defaults?: Readonly<Record<string, unknown>>;
+  /**
+   * public/ files the host page ships next to itself (it serves no public/ folder): synced shared assets the defaults
+   * name. A missing one is left out and the replica draws its placeholder; build.ts names the sync command.
+   */
+  assets?: readonly string[];
 };
+
+/** Telegram Lite's real Mac App Store artwork (the `app-store` asset family, `pnpm assets:sync --family app-store`). */
+const TELEGRAM_LITE = "shared/app-store/telegram-lite";
+const TELEGRAM_LITE_PREVIEWS = [1, 2, 3, 4].map((n) => `${TELEGRAM_LITE}/screen-${n}.jpg`);
+const TELEGRAM_LITE_ICON = `${TELEGRAM_LITE}/icon.png`;
 
 const ui = (...files: string[]) => files.map((file) => `src/motion/library/ui/${file}`);
 
 export const REPLICA_REGISTRY = {
   finder: {
-    sources: ui("MacFinder.tsx", "finder"),
+    sources: ui("MacFinder.tsx", "finder", "macos/locale.ts"),
     appName: "Finder",
     menus: ["File", "Edit", "View", "Go", "Window", "Help"],
     window: "none",
+    localized: true,
+    ru: { appName: "Finder", menus: ["Файл", "Правка", "Вид", "Переход", "Окно", "Справка"] },
   },
   codex: {
     sources: ui("CodexApp.tsx", "codex"),
@@ -78,6 +95,24 @@ export const REPLICA_REGISTRY = {
     window: "none",
     localized: true,
     ru: { appName: "Telegram Lite", menus: ["Файл", "Правка", "Окно"] },
+  },
+  "macos-contacts": {
+    sources: ui("MacContacts.tsx", "contacts", "macos", "finder/icons.tsx", "finder/labels.ts"),
+    appName: "Contacts",
+    menus: ["File", "Edit", "View", "Card", "Window", "Help"],
+    window: "none",
+    localized: true,
+    ru: { appName: "Контакты", menus: ["Файл", "Правка", "Вид", "Карточка", "Окно", "Справка"] },
+  },
+  "app-store": {
+    sources: ui("AppStore.tsx", "appstore", "macos"),
+    appName: "App Store",
+    menus: ["Edit", "Store", "Window", "Help"],
+    window: "none",
+    localized: true,
+    ru: { appName: "App Store", menus: ["Правка", "Магазин", "Окно", "Справка"] },
+    defaults: { previews: TELEGRAM_LITE_PREVIEWS, icon: TELEGRAM_LITE_ICON },
+    assets: [...TELEGRAM_LITE_PREVIEWS, TELEGRAM_LITE_ICON],
   },
 } as const satisfies Record<string, ReplicaEntry>;
 

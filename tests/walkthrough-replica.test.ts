@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { replicaApps } from "../src/lib/walkthrough/replica-host/apps";
-import { replicaMenuBar } from "../src/lib/walkthrough/replica-host/registry";
+import { REPLICA_REGISTRY, replicaMenuBar } from "../src/lib/walkthrough/replica-host/registry";
 import { chapterSegments, compileChapter, resolveUrl, type Take } from "../src/lib/walkthrough/time";
 import { walkthroughSchema } from "../src/types/walkthrough";
 
@@ -137,4 +137,81 @@ test("telegram-lite: size, clicks map to its script events, and its Russian menu
     appName: "Telegram Lite",
     menus: ["Файл", "Правка", "Окно"],
   });
+});
+
+test("macos-contacts and app-store: sizes and clicks map to their script events", () => {
+  assert.deepEqual(replicaApps["macos-contacts"].size({}), [931, 438]);
+  assert.deepEqual(replicaApps["app-store"].size({}), [1180, 724]);
+  const contacts = replicaApps["macos-contacts"].click;
+  assert.deepEqual(contacts("contact.alex-morgan", 4), { type: "select", at: 4, contact: "alex-morgan" });
+  assert.deepEqual(contacts("group.icloud", 4), { type: "group", at: 4, group: "icloud" });
+  assert.deepEqual(contacts("menu.file.export", 4), { type: "highlight", at: 4, item: "export" });
+  assert.deepEqual(contacts("menu.export.vcard", 4), { type: "exportVcard", at: 4 });
+  assert.deepEqual(contacts("sheet.save", 4), { type: "closeSheet", at: 4 });
+  assert.deepEqual(replicaApps["app-store"].click("offer", 7), { type: "get", at: 7 });
+  // the layouts the host lays its targets over: the sheet's buttons once Export vCard… is chosen
+  const sheet = replicaApps["macos-contacts"].layout({ script: [{ type: "exportVcard", at: 0 }] }, 20);
+  assert.ok(sheet["sheet.save"] && sheet["sheet.cancel"]);
+  assert.ok(replicaApps["app-store"].layout({}, 0).offer);
+});
+
+test("Finder, Contacts and the App Store show their Russian menu bars in a Russian chapter", () => {
+  for (const [app, viewport, appName, menus] of [
+    ["finder", [920, 436], "Finder", ["Файл", "Правка", "Вид", "Переход", "Окно", "Справка"]],
+    ["macos-contacts", [931, 438], "Контакты", ["Файл", "Правка", "Вид", "Карточка", "Окно", "Справка"]],
+    ["app-store", [1180, 724], "App Store", ["Правка", "Магазин", "Окно", "Справка"]],
+  ] as const) {
+    const { scenario: _scenario, ...first } = base.chapters[0];
+    const parsed = walkthroughSchema.safeParse({
+      ...base,
+      locales: ["en", "ru"],
+      chapters: [
+        {
+          ...first,
+          segments: [
+            {
+              id: app,
+              from: base.chapters[0].beats[0].id,
+              scenario: app,
+              source: { adapter: "replica", app, viewport },
+            },
+          ],
+        },
+      ],
+    });
+    assert.ok(parsed.success, parsed.success ? "" : parsed.error.message);
+    const [ru] = chapterSegments(parsed.data, parsed.data.chapters[0]!, "ru")!;
+    assert.equal(ru!.appName, appName, app);
+    assert.deepEqual(ru!.menus, menus, app);
+  }
+});
+
+test("app-store gets the store's real artwork by default, and the walkthrough's data wins", () => {
+  const host = globalThis as { __hostAssets?: string[] };
+  try {
+    const shipped = ["shared/app-store/telegram-lite/screen-1.jpg", "shared/app-store/telegram-lite/icon.png"];
+    host.__hostAssets = shipped;
+    const props = replicaApps["app-store"].fixed({});
+    // Only the files the host page ships are shown; a missing one is left out (the block draws its placeholder).
+    assert.deepEqual(props.previews, ["./public/shared/app-store/telegram-lite/screen-1.jpg"]);
+    assert.equal(props.icon, "./public/shared/app-store/telegram-lite/icon.png");
+    assert.deepEqual(replicaApps["app-store"].fixed({ previews: [] }).previews, []);
+    host.__hostAssets = [];
+    assert.equal(replicaApps["app-store"].fixed({}).icon, undefined);
+  } finally {
+    delete host.__hostAssets;
+  }
+  // Outside the host page the public/ paths pass through for staticFile.
+  assert.equal(replicaApps["app-store"].fixed({}).icon, "shared/app-store/telegram-lite/icon.png");
+});
+
+test("the app-store default artwork is a pinned, untracked shared asset", async () => {
+  const { loadAssets } = await import("../src/lib/shared-assets");
+  const art = loadAssets().filter((asset) => asset.family === "app-store");
+  const defaults = REPLICA_REGISTRY["app-store"];
+  assert.deepEqual(
+    art.map((asset) => asset.target.replace(/^public\//, "")),
+    "assets" in defaults ? defaults.assets : [],
+  );
+  for (const asset of art) assert.ok(asset.sha256 && asset.source.kind === "url", asset.id);
 });

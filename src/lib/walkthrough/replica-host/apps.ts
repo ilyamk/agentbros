@@ -11,8 +11,10 @@ import { ClaudeCodeApp, claudeCodeAppLayout } from "../../../motion/library/ui/C
 import { MacSettings, macSettingsLayout } from "../../../motion/library/ui/MacSettings";
 import { AppleMail, appleMailLayout } from "../../../motion/library/ui/AppleMail";
 import { TelegramLite, telegramLiteLayout } from "../../../motion/library/ui/TelegramLite";
+import { MacContacts, macContactsLayout } from "../../../motion/library/ui/MacContacts";
+import { AppStore, appStoreLayout } from "../../../motion/library/ui/AppStore";
 
-import type { ReplicaApp } from "./registry";
+import { REPLICA_REGISTRY, type ReplicaApp, type ReplicaEntry } from "./registry";
 
 export { REPLICA_APPS, type ReplicaApp } from "./registry";
 
@@ -34,6 +36,24 @@ export type ReplicaAdapter = {
 };
 
 const num = (value: unknown, fallback: number) => (typeof value === "number" ? value : fallback);
+
+/**
+ * A public/ path the host page can show: the copy build.ts ships beside it (`./public/<path>`), or undefined when the
+ * page was built without it. Outside the host page (no `__hostAssets`), the path is kept.
+ */
+const hostArt = (rel: unknown): string | undefined => {
+  if (typeof rel !== "string") return undefined;
+  if (/^(https?:|file:|data:|blob:|\.{0,2}\/)/.test(rel)) return rel;
+  const shipped = (globalThis as { __hostAssets?: readonly string[] }).__hostAssets;
+  if (!shipped) return rel;
+  return shipped.includes(rel) ? `./public/${rel}` : undefined;
+};
+
+/** The registry's default props under the walkthrough's own. */
+const withDefaults = (app: ReplicaApp, p: Props): Props => {
+  const entry: ReplicaEntry = REPLICA_REGISTRY[app];
+  return { ...(entry.defaults ?? {}), ...p };
+};
 const after = (target: string, prefix: string) => (target.startsWith(prefix) ? target.slice(prefix.length) : null);
 const POINTER = "pointer";
 
@@ -151,5 +171,37 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     },
     cursor: () => "default",
     background: "#0e1621",
+  },
+  "macos-contacts": {
+    component: MacContacts,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 931), num(p.height, 438)],
+    layout: (p, frame) => macContactsLayout(p, frame),
+    click: (target, at) => {
+      const contact = after(target, "contact.");
+      if (contact) return { type: "select", at, contact };
+      const group = after(target, "group.");
+      if (group) return { type: "group", at, group };
+      const item = after(target, "menu.file.");
+      if (item) return { type: "highlight", at, item };
+      if (target === "menu.export.vcard") return { type: "exportVcard", at };
+      if (target === "sheet.cancel" || target === "sheet.save") return { type: "closeSheet", at };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (target === "search" || target === "sheet.name" ? "text" : "default"),
+    background: "#1e1e1e",
+  },
+  "app-store": {
+    component: AppStore,
+    fixed: (p) => {
+      const props = withDefaults("app-store", p);
+      const previews = ((props.previews as unknown[] | undefined) ?? []).map(hostArt).filter(Boolean);
+      return { ...props, previews, icon: hostArt(props.icon), shadow: false, scale: 1 };
+    },
+    size: (p) => [num(p.width, 1180), num(p.height, 724)],
+    layout: (p, frame) => appStoreLayout(p, frame),
+    click: (target, at) => (target === "offer" ? { type: "get", at } : { type: "press", at, target }),
+    cursor: (target) => (target === "search" ? "text" : "default"),
+    background: "#1e1e1e",
   },
 };
