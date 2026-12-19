@@ -1,0 +1,1235 @@
+import React from "react";
+import { useCurrentFrame } from "remotion";
+import { z } from "zod";
+import { Label, SYSTEM_FONT, TrafficLights, abs, mix, type Box } from "./macos/kit";
+import { MAC_LOCALES, textOf, type MacLocale } from "./macos/locale";
+import { Bookmark, CheckMark, Icon, KindGlyph, ReadTick, type TgIcon } from "./telegram/icons";
+import { PROGRESS_ABOUT_LINES, TG_LABELS, fill, limitText, totalSizeText } from "./telegram/labels";
+import {
+  ADVANCED_ROWS,
+  EXPORT_OPTIONS,
+  FORMATS,
+  SETTINGS_ITEMS,
+  SET,
+  T,
+  TICK_PRESETS,
+  activeView,
+  advancedBottom,
+  canStart,
+  exportRows,
+  exportViewH,
+  isForced,
+  layerX,
+  onlyMyOf,
+  overallOf,
+  panelOrigin,
+  progressBarY,
+  resolveTelegram,
+  sizeFraction,
+  type ExportOption,
+  type ExportRow,
+  type ExportTicks,
+  type TelegramInput,
+  type TelegramState,
+} from "./telegram/model";
+
+/**
+ * TelegramLite: a pixel-faithful replica of Telegram Lite 7.4.7 for macOS (the Mac App Store build of Telegram
+ * Desktop) in its night theme, rebuilt from window captures dated 2026-12-19 (window 1005 x 726 pt) and the
+ * owner's 2x captures of the export dialog and its progress dated 2026-12-08.
+ *
+ * - The main window: title bar, chat list (search, demo chats with initials avatars, previews, times, unread
+ *   badges) and "Select a chat to start messaging".
+ * - Settings (Telegram Lite ▸ Preferences…): the layer with the demo account, its sections and interface scale;
+ *   Advanced with every section down to "Export Telegram data", scrollable.
+ * - Export Your Data: every section, each tick and radio as data (`ticks`, `preset: "live" | "okko"`), the
+ *   "Only my messages" sub-ticks (forced and greyed for public groups and channels), the size limit slider and
+ *   the format radios, scrollable; then Exporting your data (Chats n / N, the chat's messages, Stop) and the
+ *   finished state (Data export completed, totals, Show my data). The finished state follows Telegram Desktop's
+ *   source (export_view_progress.cpp, export_view_content.cpp, read 2026-12-19); no screenshot of it exists.
+ * - `locale`: "en" or "ru": Telegram's own strings (telegram/labels.ts names each one's key).
+ * - Motion is a frame-pure `script` (30 fps): openSettings, open (advanced), back, closeSettings, scroll,
+ *   openExport, toggle, format, sizeLimit, cancelExport, startExport, progress, finish, closeExport, hover,
+ *   press. `telegramLiteLayout(props, frame)` returns boxes with locale-independent names.
+ * - Demo data only: avatars are initials on Telegram's gradients, no photos.
+ */
+
+const AVATAR_COLORS = ["red", "orange", "violet", "green", "cyan", "blue", "pink"] as const;
+/** Telegram Desktop's userpic gradients (top, bottom). */
+const GRADIENT: Record<(typeof AVATAR_COLORS)[number], [string, string]> = {
+  red: ["#FF845E", "#D45246"],
+  orange: ["#FEBB5B", "#F68136"],
+  violet: ["#B694F9", "#6C61DF"],
+  green: ["#9AD164", "#46BA43"],
+  cyan: ["#53EDD6", "#28C9B7"],
+  blue: ["#5BCBE3", "#359AD4"],
+  pink: ["#FF8AAC", "#D95574"],
+};
+
+const chatSchema = z.object({
+  id: z.string().describe("Locale-independent id: layout target chat.<id>"),
+  name: z.string(),
+  kind: z.enum(["user", "group", "channel", "bot", "saved"]).default("user"),
+  preview: z.string().default(""),
+  sender: z.string().optional().describe("Group sender shown before the preview, in the accent colour"),
+  time: z.string().default(""),
+  unread: z.number().int().min(0).default(0),
+  muted: z.boolean().default(false).describe("Muted chats have a grey unread badge"),
+  read: z.boolean().default(false).describe("Outgoing last message: a read tick before the time"),
+  service: z.boolean().default(false).describe("Service preview in the accent colour ('You joined this channel')"),
+  color: z.enum(AVATAR_COLORS).default("blue"),
+});
+
+/** Demo chats only: invented names, no photos. */
+const DEMO_CHATS: z.input<typeof chatSchema>[] = [
+  {
+    id: "design",
+    name: "Design Team",
+    kind: "group",
+    sender: "Jordan",
+    preview: "Final mockups are in the shared folder",
+    time: "16:03",
+    unread: 12,
+    color: "violet",
+  },
+  {
+    id: "updates",
+    name: "Product Updates",
+    kind: "channel",
+    preview: "Release notes for version 2.4 are live",
+    time: "16:03",
+    unread: 3,
+    color: "blue",
+  },
+  {
+    id: "assistant",
+    name: "Northwind Assistant",
+    kind: "bot",
+    preview: "Your weekly report is ready to download",
+    time: "Thu",
+    unread: 2,
+    muted: true,
+    color: "cyan",
+  },
+  {
+    id: "jordan",
+    name: "Jordan Lee",
+    preview: "Sounds good, see you at three!",
+    time: "12/4/26",
+    read: true,
+    color: "orange",
+  },
+  { id: "saved", name: "Saved Messages", kind: "saved", color: "blue" },
+  {
+    id: "studio",
+    name: "Studio News",
+    kind: "channel",
+    preview: "You joined this channel",
+    service: true,
+    time: "12/3/26",
+    color: "red",
+  },
+  { id: "taylor", name: "Taylor Kim", preview: "Thanks for the photos from Saturday", time: "12/3/26", color: "green" },
+  { id: "sam", name: "Sam Rivera", preview: "Let's catch up next week", time: "12/3/26", read: true, color: "pink" },
+  {
+    id: "books",
+    name: "Riverside Books",
+    kind: "channel",
+    preview: "New arrivals this week",
+    time: "12/2/26",
+    color: "orange",
+  },
+  { id: "casey", name: "Casey Brooks", preview: "The tickets are booked", time: "12/1/26", color: "blue" },
+];
+
+const at = z.number().min(0).describe("Frame (30 fps) at which the event happens");
+const duration = z.number().min(1).optional().describe("Transition length in frames");
+
+const optionIds = [...EXPORT_OPTIONS, "onlyMy.privateGroups", "onlyMy.privateChannels"] as [string, ...string[]];
+
+export const telegramLiteEventSchema = z.discriminatedUnion("type", [
+  z
+    .object({ type: z.literal("openSettings"), at, duration })
+    .describe("Telegram Lite ▸ Preferences…: the Settings layer"),
+  z.object({ type: z.literal("open"), at, duration, page: z.literal("advanced") }).describe("Open Advanced"),
+  z.object({ type: z.literal("back"), at, duration }).describe("Back from Advanced to Settings"),
+  z.object({ type: z.literal("closeSettings"), at, duration }).describe("Close the Settings layer"),
+  z
+    .object({ type: z.literal("scroll"), at, duration, to: z.union([z.number().min(0), z.literal("end")]) })
+    .describe("Scroll the open page (Advanced, or the export dialog) to `to` points or the end"),
+  z
+    .object({ type: z.literal("openExport"), at, duration })
+    .describe("Click 'Export Telegram data': Settings closes and the export window opens"),
+  z
+    .object({ type: z.literal("toggle"), at, duration, option: z.enum(optionIds) })
+    .describe("Click a tick: an option id or onlyMy.<privateGroups|privateChannels>"),
+  z.object({ type: z.literal("format"), at, duration, value: z.enum(FORMATS) }).describe("Pick a format radio"),
+  z.object({ type: z.literal("sizeLimit"), at, duration, mb: z.number().min(1) }).describe("Set the size limit"),
+  z.object({ type: z.literal("cancelExport"), at, duration }).describe("Cancel: the export window closes"),
+  z.object({ type: z.literal("startExport"), at, duration }).describe("Export: the window shows the progress"),
+  z
+    .object({
+      type: z.literal("progress"),
+      at,
+      duration,
+      chat: z.number().int().min(1).optional(),
+      chats: z.number().int().min(1).optional(),
+      name: z.string().optional(),
+      messages: z.number().int().min(0).optional(),
+      total: z.number().int().min(0).optional(),
+      overall: z.number().min(0).max(1).optional(),
+    })
+    .describe("Update the progress rows (bars ease to the new values)"),
+  z
+    .object({
+      type: z.literal("finish"),
+      at,
+      duration,
+      files: z.number().int().min(0).optional(),
+      sizeMb: z.number().min(0).optional(),
+    })
+    .describe("The export completes: totals and Show my data"),
+  z.object({ type: z.literal("closeExport"), at, duration }).describe("Close the export window (its ×)"),
+  z
+    .object({ type: z.literal("hover"), at, duration, target: z.string().nullable() })
+    .describe("Hover highlight on a layout target; null clears"),
+  z.object({ type: z.literal("press"), at, duration, target: z.string() }).describe("Momentary pressed state"),
+]);
+
+const ticksSchema = z
+  .object({
+    checked: z.partialRecord(z.enum(EXPORT_OPTIONS), z.boolean()).optional(),
+    onlyMy: z.object({ privateGroups: z.boolean().optional(), privateChannels: z.boolean().optional() }).optional(),
+    sizeLimitMb: z.number().min(1).optional(),
+    format: z.enum(FORMATS).optional(),
+  })
+  .describe(
+    "Ticks laid over the preset: checked.<option>, onlyMy.<privateGroups|privateChannels>, sizeLimitMb, format",
+  );
+
+export const telegramLiteSchema = z.object({
+  width: z.number().min(760).default(T.windowW).describe("Window width in points (reference: 1005)"),
+  height: z.number().min(600).default(T.windowH).describe("Window height in points (reference: 726)"),
+  scale: z.number().positive().default(1).describe("Uniform scale of the whole window"),
+  shadow: z.boolean().default(true).describe("Draw the window shadows"),
+  active: z.boolean().default(true).describe("Key window: coloured traffic lights"),
+  locale: z.enum(MAC_LOCALES).default("en").describe("Interface language: en or ru (Telegram's own strings)"),
+  account: z
+    .object({
+      name: z.string(),
+      phone: z.string(),
+      username: z.string(),
+      color: z.enum(AVATAR_COLORS).default("violet"),
+    })
+    .default({ name: "Alex Morgan", phone: "+1 555 010 0199", username: "@demo_alex", color: "violet" })
+    .describe("The signed-in demo account (Settings header, search field avatar, window title)"),
+  chats: z
+    .array(chatSchema)
+    .default(() => DEMO_CHATS.map((c) => chatSchema.parse(c)))
+    .describe("Chat list, top first (demo data)"),
+  view: z
+    .enum(["chats", "settings", "advanced", "export", "progress", "done"])
+    .default("chats")
+    .describe("Start state: the chat list, Settings, Advanced, the export dialog, its progress or the finished export"),
+  preset: z
+    .enum(["live", "okko"])
+    .default("live")
+    .describe(
+      "Export ticks: Telegram's defaults (live) or what an OKKO lesson needs (okko: all chats, full history, JSON)",
+    ),
+  ticks: ticksSchema.default({}),
+  advancedScroll: z
+    .union([z.number().min(0), z.literal("end")])
+    .default("end")
+    .describe("Advanced's scroll at frame 0 (points, or the end with 'Export Telegram data')"),
+  exportScroll: z
+    .union([z.number().min(0), z.literal("end")])
+    .default(0)
+    .describe("The export dialog's scroll at frame 0 (points, or the end with the format radios)"),
+  progress: z
+    .object({
+      chat: z.number().int().min(1),
+      chats: z.number().int().min(1),
+      name: z.string(),
+      messages: z.number().int().min(0),
+      total: z.number().int().min(0),
+      overall: z.number().min(0).max(1).optional(),
+    })
+    .default({ chat: 1, chats: 11, name: "Design Team", messages: 700, total: 23357, overall: 0.33 })
+    .describe("The progress rows: Chats chat / chats, the chat's name and messages / total"),
+  done: z
+    .object({ files: z.number().int().min(0), sizeMb: z.number().min(0) })
+    .default({ files: 4, sizeMb: 61.4 })
+    .describe("The finished export's totals"),
+  hover: z.string().optional().describe("Initial hover target"),
+  script: z.array(telegramLiteEventSchema).default([]).describe("Timed events (30 fps), applied in order of `at`"),
+});
+
+export type TelegramLiteProps = z.input<typeof telegramLiteSchema>;
+export const telegramLiteDefaults: z.output<typeof telegramLiteSchema> = telegramLiteSchema.parse({});
+type Parsed = z.output<typeof telegramLiteSchema>;
+
+const ticksOf = (p: Parsed): ExportTicks => {
+  const base = TICK_PRESETS[p.preset];
+  return {
+    checked: { ...base.checked, ...(p.ticks.checked ?? {}) } as ExportTicks["checked"],
+    onlyMy: {
+      privateGroups: p.ticks.onlyMy?.privateGroups ?? base.onlyMy.privateGroups,
+      privateChannels: p.ticks.onlyMy?.privateChannels ?? base.onlyMy.privateChannels,
+    },
+    sizeLimitMb: p.ticks.sizeLimitMb ?? base.sizeLimitMb,
+    format: p.ticks.format ?? base.format,
+  };
+};
+
+const toInput = (p: Parsed): TelegramInput => ({
+  width: p.width,
+  height: p.height,
+  view: p.view,
+  locale: p.locale,
+  ticks: ticksOf(p),
+  advancedScroll: p.advancedScroll,
+  exportScroll: p.exportScroll,
+  progress: p.progress,
+  done: p.done,
+  script: p.script as TelegramInput["script"],
+  hover: p.hover,
+});
+
+/** Night theme colours, sampled from the references. */
+const C = {
+  title: "#212935",
+  titleText: "#6C767F",
+  bg: "#19212A",
+  chatArea: "#0E1621",
+  divider: "#0C121A",
+  search: "#262F3C",
+  searchText: "#6F7882",
+  text: "#F5F5F5",
+  bold: "#EBEBEB",
+  sub: "#748397",
+  preview: "#8291A2",
+  time: "#8996A6",
+  accent: "#5E87BC",
+  link: "#7BB0ED",
+  linkSoft: "#83B7F0",
+  badge: "#5E87BC",
+  badgeMuted: "#3E4A57",
+  border: "#536174",
+  track: "#394553",
+  band: "#252F3B",
+  toggleOff: "#6E7884",
+  icon: "#DDE2E8",
+  close: "#757E86",
+  attention: "#D94949",
+  pill: "#1C2631",
+  scrollTrack: "#313840",
+  scrollThumb: "#74797E",
+};
+
+/**
+ * Telegram draws the system font about 10% narrower than a browser does at the same cap height (every measured
+ * line: 0.89–0.91), so every glyph is tracked in by 0.8 pt (0.6 pt in the larger titles) to keep line lengths and
+ * wraps. Set once on the window and inherited.
+ */
+const TRACKING = -0.8;
+
+/** Type sizes (points) fitted to the references' cap heights and line widths. */
+const F = {
+  windowTitle: 13,
+  chatName: 15,
+  chatText: 14.5,
+  time: 13.5,
+  search: 15,
+  panelTitle: 18.5,
+  option: 15.5,
+  about: 14,
+  header: 16.5,
+  button: 15.5,
+  progress: 15.5,
+  progressAbout: 15.5,
+  bigButton: 16.5,
+  layerTitle: 17,
+  item: 15,
+  section: 15,
+};
+
+// ---------- layout ----------
+
+const inView = (top: number, h: number, viewTop: number, viewBottom: number): [number, number] | null => {
+  const t = Math.max(top, viewTop);
+  const e = Math.min(top + h, viewBottom);
+  return e - t > 6 ? [t, e - t] : null;
+};
+
+/** Export buttons: the text's right edges and widths per locale (defaultBoxButton: 16 pt either side). */
+const BUTTONS = {
+  en: { start: [296, 42], cancel: [213.5, 43.5] },
+  ru: { start: [225, 113], cancel: [132.5, 53.5] },
+} as const;
+
+/**
+ * Boxes `[x, y, w, h]` in CSS pixels from the window's top-left at `frame`. Chat list: close, minimize, zoom,
+ * menu, search, chat.<id>. Settings: settings.<search|more|close>, settings.<myAccount|notifications|privacy|
+ * chatSettings|folders|advanced|devices|battery|language|scale|faq>. Advanced: advanced.back, advanced.close,
+ * advanced.<row> (exportData, experimental, connectionType…; rows in view only). Export dialog: export, export.close,
+ * export.cancel, export.start, export.<option>, export.onlyMy.<privateGroups|privateChannels> (the public ones are
+ * forced and disabled), export.format.<html|json|both>, export.sizeLimit (rows in view only). Progress: progress,
+ * progress.close, progress.stop. Done: done, done.close, done.show. While a layer or the export window is up
+ * only its boxes are returned.
+ */
+export const telegramLiteLayout = (props: TelegramLiteProps = {}, frame = 0): Record<string, Box> => {
+  const p = telegramLiteSchema.parse(props);
+  const s = resolveTelegram(toInput(p), frame);
+  const k = p.scale;
+  const out: Record<string, Box> = {};
+  const put = (name: string, b: Box) => {
+    out[name] = [b[0] * k, b[1] * k, b[2] * k, b[3] * k];
+  };
+  put("window", [0, 0, p.width, p.height]);
+  const view = activeView(s);
+  if (view === "export" || view === "progress" || view === "done") {
+    const o = panelOrigin(p.width, p.height);
+    const P = (x: number, y: number, w: number, h: number): Box => [o.x + x, o.y + y, w, h];
+    put(view === "export" ? "export" : view, P(0, 0, T.panel.w, T.panel.h));
+    put(`${view}.close`, P(T.panel.w - 42, T.panel.titleCy - 16, 32, 32));
+    if (view === "export") {
+      const b = BUTTONS[p.locale];
+      if (canStart(s.ticks)) put("export.start", P(b.start[0] - 16, 434, b.start[1] + 32, 36));
+      put("export.cancel", P(b.cancel[0] - 16, 434, b.cancel[1] + 32, 36));
+      for (const [name, box] of Object.entries(exportBoxes(s, p.locale)))
+        put(name, [o.x + box[0], o.y + box[1], box[2], box[3]]);
+    } else if (view === "progress") put("progress.stop", P(82, 406, 200, 44));
+    else put("done.show", P(82, 406, 200, 44));
+    return out;
+  }
+  if (view === "settings" || view === "advanced") {
+    const lx = layerX(p.width);
+    const L = (x: number, y: number, w: number, h: number): Box => [lx + x, T.layer.top + y, w, h];
+    if (view === "settings") {
+      put("settings", L(0, 0, T.layer.w, p.height - T.layer.top));
+      put("settings.search", L(SET.icons.search - 18, SET.titleCy - 18, 36, 36));
+      put("settings.more", L(SET.icons.more - 18, SET.titleCy - 18, 36, 36));
+      put("settings.close", L(SET.icons.close - 18, SET.titleCy - 18, 36, 36));
+      SETTINGS_ITEMS.forEach((id, i) => put(`settings.${id}`, L(0, SET.firstCy + i * SET.pitch - 20, T.layer.w, 40)));
+      put("settings.scale", L(0, SET.scaleCy - 20, T.layer.w, 40));
+      put("settings.faq", L(0, SET.faqCy - 20, T.layer.w, 40));
+    } else {
+      const bottom = advancedBottom(p.height, s.advancedScroll);
+      put("advanced", L(0, 0, T.layer.w, bottom - T.layer.top));
+      put("advanced.back", L(6, SET.titleCy - 18, 36, 36));
+      put("advanced.close", L(SET.icons.close - 18, SET.titleCy - 18, 36, 36));
+      const top = T.layer.headerH;
+      for (const r of ADVANCED_ROWS) {
+        if (r.kind === "band" || r.kind === "header") continue;
+        const y = top + r.cy - s.advancedScroll - 20;
+        const vis = inView(y, 40, top, bottom - T.layer.top);
+        if (vis) put(`advanced.${r.id}`, L(0, vis[0], T.layer.w, vis[1]));
+      }
+    }
+    return out;
+  }
+  ["close", "minimize", "zoom"].forEach((n, i) => put(n, [TL_CX[i]! - 7, TL_CY - 7, 14, 14]));
+  put("menu", [T.list.menuCx - 16, T.list.menuCy - 16, 32, 32]);
+  put("search", T.list.search);
+  p.chats.forEach((c, i) => {
+    const y = T.list.top + i * T.list.rowH;
+    const h = Math.min(T.list.rowH, p.height - y);
+    if (h > 6) put(`chat.${c.id}`, [0, y, T.listW, h]);
+  });
+  return out;
+};
+
+const TL_CX = [12, 35, 58] as const;
+const TL_CY = 16;
+
+/** The export dialog's targets in panel coordinates (rows in view). */
+const exportBoxes = (s: TelegramState, locale: MacLocale): Record<string, Box> => {
+  const out: Record<string, Box> = {};
+  const { rows } = exportRows(s.ticks, locale);
+  const top = T.panel.viewTop - s.exportScroll;
+  for (const r of rows) {
+    const y = top + r.y;
+    const name =
+      r.kind === "option"
+        ? `export.${r.id}`
+        : r.kind === "sub"
+          ? isForced(r.id)
+            ? null // greyed and disabled: a click does nothing
+            : `export.onlyMy.${r.id}`
+          : r.kind === "radio"
+            ? `export.format.${r.id}`
+            : r.kind === "slider"
+              ? "export.sizeLimit"
+              : null;
+    if (!name) continue;
+    const pad = r.kind === "sub" ? 4 : 8;
+    const x = r.kind === "sub" ? 56 : 22;
+    const vis = inView(y + pad - 4, 30, T.panel.viewTop, T.panel.viewBottom);
+    if (vis) out[name] = [x - 4, vis[0], r.kind === "slider" ? 328 : T.panel.w - x - 18, vis[1]];
+  }
+  return out;
+};
+
+// ---------- drawing ----------
+
+const Avatar: React.FC<{
+  cx: number;
+  cy: number;
+  d: number;
+  name: string;
+  color: keyof typeof GRADIENT;
+  saved?: boolean;
+}> = ({ cx, cy, d, name, color, saved }) => {
+  const [a, b] = GRADIENT[color];
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("");
+  return (
+    <div
+      style={{ ...abs(cx - d / 2, cy - d / 2, d, d), borderRadius: "50%", background: `linear-gradient(${a}, ${b})` }}
+    >
+      {saved ? (
+        <Bookmark cx={d / 2} cy={d / 2} size={d * 0.52} />
+      ) : (
+        <Label x={d / 2} cy={d / 2} size={d * 0.36} weight={600} anchor="center" color="#FFFFFF">
+          {initials}
+        </Label>
+      )}
+    </div>
+  );
+};
+
+const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
+  const l = T.list;
+  const [sx, sy, sw, sh] = l.search;
+  return (
+    <div style={{ ...abs(0, T.titleH, T.listW, p.height - T.titleH), background: C.bg, overflow: "hidden" }}>
+      <div style={{ ...abs(0, -T.titleH, T.listW, p.height) }}>
+        <Icon name="menu" cx={l.menuCx} cy={l.menuCy} color="#6E7883" size={22} stroke={1.7} />
+        <div style={{ ...abs(l.menuCx + 6, l.menuCy - 9, 6, 6), borderRadius: 3, background: "#5E9EDB" }} />
+        <div style={{ ...abs(sx, sy, sw, sh), borderRadius: sh / 2, background: C.search }} />
+        <Label x={sx + 18} cy={sy + sh / 2} size={F.search} color={C.searchText}>
+          {textOf(TG_LABELS.search, p.locale)}
+        </Label>
+        <div
+          style={{
+            ...abs(l.avatarCx - 14.5, l.menuCy - 14.5, 29, 29),
+            borderRadius: "50%",
+            background: "linear-gradient(135deg, #3BC4A0, #4B8FE0)",
+          }}
+        />
+        <div style={{ ...abs(l.avatarCx - 13, l.menuCy - 13, 26, 26), borderRadius: "50%", background: C.search }} />
+        <Avatar cx={l.avatarCx} cy={l.menuCy} d={22} name={p.account.name} color={p.account.color} />
+        {p.chats.map((c, i) => {
+          const top = l.top + i * l.rowH;
+          const nameY = top + 19;
+          const textY = top + 43;
+          const marked = c.kind === "group" || c.kind === "channel" || c.kind === "bot";
+          const nameX = marked ? 84 : 66;
+          const timeW = c.time ? c.time.length * 7.2 : 0;
+          return (
+            <React.Fragment key={c.id}>
+              <Avatar cx={32} cy={top + 31} d={46} name={c.name} color={c.color} saved={c.kind === "saved"} />
+              {marked ? <KindGlyph kind={c.kind as "group"} x={65} cy={nameY} color={C.text} /> : null}
+              <Label
+                x={nameX}
+                cy={nameY}
+                size={F.chatName}
+                weight={600}
+                color={C.text}
+                maxWidth={300 - nameX - timeW - (c.read ? 22 : 8)}
+              >
+                {c.kind === "saved" ? textOf(TG_LABELS.savedMessages, p.locale) : c.name}
+              </Label>
+              {c.read ? <ReadTick x={300 - timeW - 19} cy={nameY} color={C.link} /> : null}
+              <Label x={300} cy={nameY} size={F.time} anchor="right" color={C.time}>
+                {c.time}
+              </Label>
+              {c.preview || c.service ? (
+                <Label
+                  x={66}
+                  cy={textY}
+                  size={F.chatText}
+                  color={c.service ? C.linkSoft : C.preview}
+                  maxWidth={300 - 66 - (c.unread ? 30 : 0)}
+                >
+                  {c.sender ? <span style={{ color: C.linkSoft }}>{`${c.sender}: `}</span> : null}
+                  {c.service ? textOf(TG_LABELS.youJoined, p.locale) : c.preview}
+                </Label>
+              ) : null}
+              {c.unread ? (
+                <div
+                  style={{
+                    ...abs(
+                      300 - Math.max(20, 9 + String(c.unread).length * 8),
+                      textY - 10,
+                      Math.max(20, 9 + String(c.unread).length * 8),
+                      20,
+                    ),
+                    borderRadius: 10,
+                    background: c.muted ? C.badgeMuted : C.badge,
+                  }}
+                >
+                  <Label
+                    x={Math.max(20, 9 + String(c.unread).length * 8) / 2}
+                    cy={10}
+                    size={13}
+                    weight={600}
+                    anchor="center"
+                    color="#FFFFFF"
+                  >
+                    {String(c.unread)}
+                  </Label>
+                </div>
+              ) : null}
+            </React.Fragment>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const Checkbox: React.FC<{ x: number; y: number; on: number; disabled?: boolean }> = ({ x, y, on, disabled }) => (
+  <div style={{ ...abs(x, y, 22, 22), opacity: disabled ? 0.55 : 1 }}>
+    <div
+      style={{
+        ...abs(0, 0, 22, 22),
+        borderRadius: 4,
+        boxSizing: "border-box",
+        border: on > 0.5 ? "none" : `2px solid ${C.border}`,
+        background: on > 0 ? `rgba(94,135,188,${on})` : "transparent",
+      }}
+    />
+    {on > 0 ? <CheckMark size={22} color="#FFFFFF" t={on} /> : null}
+  </div>
+);
+
+const Radio: React.FC<{ x: number; cy: number; on: number }> = ({ x, cy, on }) => (
+  <div style={{ ...abs(x, cy - 10, 20, 20) }}>
+    <div
+      style={{
+        ...abs(0, 0, 20, 20),
+        borderRadius: "50%",
+        boxSizing: "border-box",
+        border: `2px solid ${on > 0.5 ? C.accent : C.border}`,
+      }}
+    />
+    {on > 0 ? (
+      <div style={{ ...abs(10 - 5 * on, 10 - 5 * on, 10 * on, 10 * on), borderRadius: "50%", background: C.accent }} />
+    ) : null}
+  </div>
+);
+
+const Toggle: React.FC<{ right: number; cy: number; on: boolean }> = ({ right, cy, on }) => (
+  <div style={{ ...abs(right - 34, cy - 9, 34, 18) }}>
+    <div
+      style={{
+        ...abs(1, 2, 32, 14),
+        borderRadius: 7,
+        background: on ? C.accent : C.toggleOff,
+      }}
+    />
+    <div
+      style={{
+        ...abs(on ? 16 : 0, 0, 18, 18),
+        borderRadius: 9,
+        boxSizing: "border-box",
+        background: C.bg,
+        border: `2px solid ${on ? C.accent : C.toggleOff}`,
+      }}
+    />
+  </div>
+);
+
+const ScrollBar: React.FC<{ x: number; top: number; h: number; content: number; scroll: number }> = ({
+  x,
+  top,
+  h,
+  content,
+  scroll,
+}) => {
+  if (content <= h + 1) return null;
+  const thumb = Math.max(30, (h / content) * h);
+  const y = top + (scroll / (content - h)) * (h - thumb);
+  return (
+    <>
+      <div style={{ ...abs(x, top, 4, h), borderRadius: 2, background: C.scrollTrack }} />
+      <div style={{ ...abs(x, y, 4, thumb), borderRadius: 2, background: C.scrollThumb }} />
+    </>
+  );
+};
+
+const OPTION_LABEL: Record<ExportOption, keyof typeof TG_LABELS> = {
+  info: "info",
+  contacts: "contacts",
+  stories: "stories",
+  music: "music",
+  personal: "personal",
+  bots: "bots",
+  privateGroups: "privateGroups",
+  privateChannels: "privateChannels",
+  publicGroups: "publicGroups",
+  publicChannels: "publicChannels",
+  photos: "photos",
+  videos: "videos",
+  voice: "voice",
+  videoMessages: "videoMessages",
+  stickers: "stickers",
+  gifs: "gifs",
+  files: "files",
+  sessions: "sessions",
+  other: "other",
+};
+const HEADER_LABEL = {
+  chats: "chatsHeader",
+  media: "mediaHeader",
+  other: "otherHeader",
+  format: "formatHeader",
+} as const;
+
+const PanelWindow: React.FC<{ p: Parsed; s: TelegramState; children: React.ReactNode }> = ({ p, s, children }) => {
+  const o = panelOrigin(p.width, p.height);
+  return (
+    <div
+      style={{
+        ...abs(o.x, o.y, T.panel.w, T.panel.h),
+        opacity: s.panelT,
+        transform: `scale(${0.96 + 0.04 * s.panelT})`,
+        borderRadius: 10,
+        background: C.bg,
+        overflow: "hidden",
+        boxShadow: p.shadow
+          ? "0 0 0 0.5px rgba(0,0,0,0.85), 0 18px 44px rgba(0,0,0,0.5), 0 3px 10px rgba(0,0,0,0.35)"
+          : "0 0 0 0.5px rgba(0,0,0,0.85)",
+      }}
+    >
+      {children}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: 10,
+          boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.07)",
+        }}
+      />
+    </div>
+  );
+};
+
+const PanelTitle: React.FC<{ text: string; hover?: boolean }> = ({ text, hover }) => (
+  <>
+    <Label
+      x={22.5}
+      cy={T.panel.titleCy}
+      size={F.panelTitle}
+      weight={600}
+      color={C.bold}
+      style={{ letterSpacing: -0.6 }}
+    >
+      {text}
+    </Label>
+    {hover ? (
+      <div
+        style={{
+          ...abs(T.panel.w - 42, T.panel.titleCy - 16, 32, 32),
+          borderRadius: 16,
+          background: "rgba(255,255,255,0.06)",
+        }}
+      />
+    ) : null}
+    <Icon name="close" cx={T.panel.w - 26} cy={T.panel.titleCy} color={C.close} size={20} stroke={1.6} />
+  </>
+);
+
+const ExportPage: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const loc = p.locale;
+  const { rows, height } = exportRows(s.ticks, loc);
+  const view = exportViewH;
+  const t = s.ticks;
+  const anim = (id: string, on: boolean) => (s.toggled === id ? (on ? s.toggledT : 1 - s.toggledT) : on ? 1 : 0);
+  const b = BUTTONS[loc];
+  const fileRow = rows.find((r) => r.kind === "option" && r.id === "files");
+  const row = (r: ExportRow) => {
+    const y = r.y;
+    switch (r.kind) {
+      case "option": {
+        const on = t.checked[r.id];
+        return (
+          <React.Fragment key={`o${r.id}`}>
+            <Checkbox x={22} y={y + 8} on={anim(r.id, on)} />
+            <Label x={56} cy={y + 19} size={F.option} color={C.text}>
+              {textOf(TG_LABELS[OPTION_LABEL[r.id]], loc)}
+            </Label>
+          </React.Fragment>
+        );
+      }
+      case "sub": {
+        const forced = isForced(r.id);
+        const on = onlyMyOf(t, r.id);
+        return (
+          <React.Fragment key={`s${r.id}`}>
+            <Checkbox x={56} y={y + 4} on={forced ? 1 : anim(`onlyMy.${r.id}`, on)} disabled={forced} />
+            <Label x={90} cy={y + 15} size={F.option} color={forced ? "#878B90" : C.text}>
+              {textOf(TG_LABELS.onlyMy, loc)}
+            </Label>
+          </React.Fragment>
+        );
+      }
+      case "about":
+        return (
+          <React.Fragment key={`a${r.id}`}>
+            {r.lines.map((line, i) => (
+              <Label key={i} x={22} cy={y + 8.5 + i * 17} size={F.about} color={C.sub}>
+                {line}
+              </Label>
+            ))}
+          </React.Fragment>
+        );
+      case "header":
+        return (
+          <Label key={`h${r.id}`} x={22} cy={y + 30} size={F.header} weight={600} color={C.bold}>
+            {textOf(TG_LABELS[HEADER_LABEL[r.id]], loc)}
+          </Label>
+        );
+      case "slider": {
+        const f = sizeFraction(t.sizeLimitMb);
+        const cx = 22 + 7.5 + f * (320 - 15);
+        const cy = y + 15.5;
+        return (
+          <React.Fragment key="slider">
+            <div style={{ ...abs(22, cy - 1.25, 320, 2.5), borderRadius: 1.25, background: C.track }} />
+            <div style={{ ...abs(22, cy - 1.25, cx - 22, 2.5), borderRadius: 1.25, background: C.accent }} />
+            <div style={{ ...abs(cx - 7.5, cy - 7.5, 15, 15), borderRadius: "50%", background: C.accent }} />
+            {fileRow ? (
+              <Label x={342} cy={fileRow.y + 19} size={F.about + 0.5} anchor="right" color={C.text}>
+                {fill(textOf(TG_LABELS.sizeLimit, loc), "size", limitText(t.sizeLimitMb, loc))}
+              </Label>
+            ) : null}
+          </React.Fragment>
+        );
+      }
+      case "radio":
+        return (
+          <React.Fragment key={`r${r.id}`}>
+            <Radio x={22.5} cy={y + 19} on={anim(`format.${r.id}`, t.format === r.id)} />
+            <Label x={56} cy={y + 19} size={F.option} color={C.text}>
+              {textOf(TG_LABELS[r.id], loc)}
+            </Label>
+          </React.Fragment>
+        );
+    }
+  };
+  return (
+    <>
+      <PanelTitle text={textOf(TG_LABELS.exportTitle, loc)} hover={s.hover === "export.close"} />
+      <div style={{ ...abs(0, T.panel.viewTop, T.panel.w, view), overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, top: -s.exportScroll, width: T.panel.w, height }}>
+          {rows.map(row)}
+        </div>
+      </div>
+      {s.exportScroll > 0.5 ? (
+        <div style={{ ...abs(0, T.panel.viewTop - 1, T.panel.w, 1), background: "#121920" }} />
+      ) : null}
+      <div style={{ ...abs(0, T.panel.viewBottom, T.panel.w, 1), background: "#121920" }} />
+      <ScrollBar x={355} top={68} h={352} content={height} scroll={s.exportScroll} />
+      <Label x={b.cancel[0] + b.cancel[1]} cy={452} size={F.button} weight={600} anchor="right" color={C.link}>
+        {textOf(TG_LABELS.cancel, loc)}
+      </Label>
+      {canStart(t) ? (
+        <Label x={b.start[0] + b.start[1]} cy={452} size={F.button} weight={600} anchor="right" color={C.link}>
+          {textOf(TG_LABELS.start, loc)}
+        </Label>
+      ) : null}
+    </>
+  );
+};
+
+const ProgressRow: React.FC<{ i: number; label: string; info: string; value: number; empty?: boolean }> = ({
+  i,
+  label,
+  info,
+  value,
+  empty,
+}) => {
+  const bar = progressBarY(i);
+  return (
+    <>
+      {empty ? null : (
+        <>
+          <Label x={22} cy={bar - 16.5} size={F.progress} weight={600} color={C.bold} maxWidth={320 - info.length * 9}>
+            {label}
+          </Label>
+          <Label x={342} cy={bar - 16.5} size={F.progress} anchor="right" color={C.sub}>
+            {info}
+          </Label>
+        </>
+      )}
+      <div style={{ ...abs(22, bar, 320, 3), background: empty ? "#121920" : C.track }} />
+      {empty ? null : (
+        <div style={{ ...abs(22, bar, 320 * Math.max(0, Math.min(1, value)), 3), background: C.accent }} />
+      )}
+    </>
+  );
+};
+
+const ProgressPage: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const loc = p.locale;
+  const pr = s.progress;
+  const prev = s.prevProgress;
+  const lerp = (a: number, b: number) => mix(a, b, s.progressT);
+  const overall = lerp(overallOf(prev), overallOf(pr));
+  const chatValue = lerp(prev.total ? prev.messages / prev.total : 0, pr.total ? pr.messages / pr.total : 0);
+  const done = s.panel === "done";
+  const aboutLines = done ? [textOf(TG_LABELS.aboutDone, loc)] : PROGRESS_ABOUT_LINES[loc];
+  return (
+    <>
+      <PanelTitle
+        text={textOf(done ? TG_LABELS.exportTitle : TG_LABELS.progressTitle, loc)}
+        hover={s.hover === `${s.panel}.close`}
+      />
+      {done ? (
+        <>
+          <ProgressRow i={0} label={textOf(TG_LABELS.finished, loc)} info="" value={1} />
+          <ProgressRow
+            i={1}
+            label={fill(textOf(TG_LABELS.totalFiles, loc), "amount", String(s.done.files))}
+            info=""
+            value={1}
+          />
+          <ProgressRow
+            i={2}
+            label={fill(textOf(TG_LABELS.totalSize, loc), "size", totalSizeText(s.done.sizeMb, loc))}
+            info=""
+            value={1}
+          />
+        </>
+      ) : (
+        <>
+          <ProgressRow
+            i={0}
+            label={textOf(TG_LABELS.stateChats, loc)}
+            info={`${pr.chat} / ${pr.chats}`}
+            value={overall}
+          />
+          <ProgressRow i={1} label={pr.name} info={`${pr.messages} / ${pr.total}`} value={chatValue} />
+          <ProgressRow i={2} label="" info="" value={0} empty />
+        </>
+      )}
+      {aboutLines.map((line, i) => (
+        <Label key={i} x={22} cy={279 + i * 22} size={F.progressAbout} color={C.sub}>
+          {line}
+        </Label>
+      ))}
+      {done ? (
+        <div style={{ ...abs(82, 406, 200, 44), borderRadius: 22, background: C.accent }}>
+          {s.pressed === "done.show" ? (
+            <div
+              style={{ ...abs(0, 0, 200, 44), borderRadius: 22, background: `rgba(255,255,255,${0.12 * s.pressT})` }}
+            />
+          ) : null}
+          <Label x={100} cy={22} size={F.bigButton} weight={600} anchor="center" color="#FFFFFF">
+            {textOf(TG_LABELS.showData, loc)}
+          </Label>
+        </div>
+      ) : (
+        <>
+          {s.hover === "progress.stop" || s.pressed === "progress.stop" ? (
+            <div style={{ ...abs(82, 406, 200, 44), borderRadius: 6, background: "rgba(217,73,73,0.08)" }} />
+          ) : null}
+          <Label x={182} cy={428.5} size={F.bigButton} weight={600} anchor="center" color={C.attention}>
+            {textOf(TG_LABELS.stop, loc)}
+          </Label>
+        </>
+      )}
+    </>
+  );
+};
+
+const SETTINGS_ICON: Record<(typeof SETTINGS_ITEMS)[number], TgIcon> = {
+  myAccount: "account",
+  notifications: "bell",
+  privacy: "lock",
+  chatSettings: "chat",
+  folders: "folder",
+  advanced: "advanced",
+  devices: "speaker",
+  battery: "battery",
+  language: "translate",
+};
+
+const SettingsPage: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const loc = p.locale;
+  const band = (y: number) => <div style={{ ...abs(0, y, T.layer.w, SET.bandH), background: C.band }} />;
+  const hover = (id: string, cy: number) =>
+    s.hover === `settings.${id}` ? (
+      <div style={{ ...abs(0, cy - 20, T.layer.w, 40), background: "rgba(255,255,255,0.04)" }} />
+    ) : null;
+  return (
+    <>
+      <Label x={SET.titleX} cy={SET.titleCy} size={F.layerTitle} weight={600} color={C.text}>
+        {textOf(TG_LABELS.settings, loc)}
+      </Label>
+      <Icon name="search" cx={SET.icons.search} cy={SET.titleCy} color={C.close} size={22} />
+      <Icon name="more" cx={SET.icons.more} cy={SET.titleCy} color="#E6E9EC" size={22} stroke={2.2} />
+      <Icon name="close" cx={SET.icons.close} cy={SET.titleCy} color={C.close} size={20} />
+      <Avatar
+        cx={SET.avatar.x + SET.avatar.d / 2}
+        cy={SET.avatar.cy}
+        d={SET.avatar.d}
+        name={p.account.name}
+        color={p.account.color}
+      />
+      <Label x={SET.nameX} cy={SET.nameCy} size={16} weight={600} color={C.text}>
+        {p.account.name}
+      </Label>
+      <Label x={SET.nameX} cy={SET.phoneCy} size={14.5} color={C.text}>
+        {p.account.phone}
+      </Label>
+      <Label x={SET.nameX} cy={SET.userCy} size={14.5} color={C.sub}>
+        {p.account.username}
+      </Label>
+      <Icon name="qr" cx={SET.qrCx} cy={SET.qrCy} color="#8093B3" size={20} stroke={1.7} />
+      {band(SET.band1)}
+      {SETTINGS_ITEMS.map((id, i) => {
+        const cy = SET.firstCy + i * SET.pitch;
+        return (
+          <React.Fragment key={id}>
+            {hover(id, cy)}
+            <Icon name={SETTINGS_ICON[id]} cx={SET.iconCx} cy={cy} color={C.icon} />
+            <Label x={SET.labelX} cy={cy} size={F.item} color={C.text}>
+              {textOf(TG_LABELS[id], loc)}
+            </Label>
+            {id === "language" ? (
+              <Label x={SET.valueRight} cy={cy} size={F.item} anchor="right" color="#8DAACC">
+                {textOf(TG_LABELS.languageName, loc)}
+              </Label>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
+      {band(SET.band2)}
+      <Icon name="eye" cx={SET.iconCx} cy={SET.scaleCy} color={C.icon} />
+      <Label x={SET.labelX} cy={SET.scaleCy} size={F.item} color={C.text}>
+        {textOf(TG_LABELS.defaultScale, loc)}
+      </Label>
+      <Toggle right={SET.valueRight} cy={SET.scaleCy} on={false} />
+      <div style={{ ...abs(SET.labelX, SET.sliderCy - 1.25, 266, 2.5), borderRadius: 1.25, background: C.track }} />
+      <div style={{ ...abs(SET.labelX, SET.sliderCy - 1.25, 92, 2.5), borderRadius: 1.25, background: C.accent }} />
+      <div
+        style={{ ...abs(SET.labelX + 92 - 7.5, SET.sliderCy - 7.5, 15, 15), borderRadius: "50%", background: C.accent }}
+      />
+      <Label x={SET.valueRight} cy={SET.sliderCy} size={F.item - 0.5} anchor="right" color="#93ADC6">
+        100%
+      </Label>
+      {band(SET.band3)}
+      <Icon name="help" cx={SET.iconCx} cy={SET.faqCy} color={C.icon} />
+      <Label x={SET.labelX} cy={SET.faqCy} size={F.item} color={C.text}>
+        {textOf(TG_LABELS.faq, loc)}
+      </Label>
+      <Icon name="keyboard" cx={SET.valueRight - 13} cy={SET.faqCy} color={C.icon} size={24} />
+    </>
+  );
+};
+
+const ADVANCED_ICON: Record<string, TgIcon> = {
+  connection: "connection",
+  folder: "folder",
+  storage: "storage",
+  download: "download",
+  person: "person",
+  people: "people",
+  megaphone: "megaphone",
+  export: "export",
+  experimental: "experimental",
+};
+
+const AdvancedPage: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const loc = p.locale;
+  const top = T.layer.headerH;
+  const viewH = advancedBottom(p.height, s.advancedScroll) - T.layer.top - top;
+  const label = (id: string) => textOf(TG_LABELS[id as keyof typeof TG_LABELS] ?? TG_LABELS.advanced, loc);
+  return (
+    <>
+      <Icon name="back" cx={24} cy={SET.titleCy} color={C.close} size={22} />
+      <Label x={58.5} cy={SET.titleCy} size={F.layerTitle} weight={600} color={C.text}>
+        {textOf(TG_LABELS.advanced, loc)}
+      </Label>
+      <Icon name="close" cx={SET.icons.close - 5} cy={SET.titleCy} color={C.close} size={20} />
+      {s.advancedScroll > 0.5 ? <div style={{ ...abs(0, top - 1, T.layer.w, 1), background: "#121920" }} /> : null}
+      <div style={{ ...abs(0, top, T.layer.w, viewH), overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, top: -s.advancedScroll, width: T.layer.w, height: 1200 }}>
+          {ADVANCED_ROWS.map((r, i) => {
+            if (r.kind === "band")
+              return <div key={i} style={{ ...abs(0, r.y, T.layer.w, SET.bandH), background: C.band }} />;
+            if (r.kind === "header")
+              return (
+                <Label key={i} x={21} cy={r.cy} size={F.section} weight={600} color="#71A9E8">
+                  {label(r.id)}
+                </Label>
+              );
+            const hot = s.hover === `advanced.${r.id}` || s.pressed === `advanced.${r.id}`;
+            const icon = "icon" in r && r.icon ? ADVANCED_ICON[r.icon] : undefined;
+            const x = r.kind === "check" ? 58 : icon ? 58.5 : 21;
+            return (
+              <React.Fragment key={i}>
+                {hot ? (
+                  <div style={{ ...abs(0, r.cy - 20, T.layer.w, 40), background: "rgba(255,255,255,0.05)" }} />
+                ) : null}
+                {icon ? <Icon name={icon} cx={30.5} cy={r.cy} color={C.icon} /> : null}
+                {r.kind === "check" ? <Checkbox x={20} y={r.cy - 11} on={r.on ? 1 : 0} /> : null}
+                <Label x={x} cy={r.cy} size={F.item} color={C.text}>
+                  {label(r.id)}
+                </Label>
+                {r.kind === "button" && r.value ? (
+                  <Label x={365} cy={r.cy} size={F.item} anchor="right" color={C.link}>
+                    {label(r.value)}
+                  </Label>
+                ) : null}
+                {r.kind === "toggle" ? (
+                  <>
+                    {r.split ? <div style={{ ...abs(318, r.cy - 10, 1, 20), background: "#2B3540" }} /> : null}
+                    <Toggle right={367} cy={r.cy} on={r.on} />
+                  </>
+                ) : null}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+    </>
+  );
+};
+
+const SettingsLayer: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
+  const lx = layerX(p.width);
+  const advH = advancedBottom(p.height, s.advancedScroll) - T.layer.top;
+  const fullH = p.height - T.layer.top;
+  const h = mix(fullH, advH, s.advancedT);
+  const slide = 40;
+  return (
+    <div
+      style={{
+        ...abs(lx, T.layer.top, T.layer.w, h),
+        opacity: s.layerT,
+        borderRadius: s.advancedT > 0.5 && T.layer.top + advH < p.height - 1 ? 10 : "10px 10px 0 0",
+        background: C.bg,
+        overflow: "hidden",
+      }}
+    >
+      {s.advancedT < 1 ? (
+        <div style={{ ...abs(-slide * s.advancedT, 0, T.layer.w, fullH), opacity: 1 - s.advancedT }}>
+          <SettingsPage p={p} s={s} />
+        </div>
+      ) : null}
+      {s.advancedT > 0 ? (
+        <div style={{ ...abs(slide * (1 - s.advancedT), 0, T.layer.w, advH), opacity: s.advancedT }}>
+          <AdvancedPage p={p} s={s} />
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+const unreadTotal = (p: Parsed) => p.chats.reduce((n, c) => n + (c.muted ? 0 : c.unread), 0);
+
+export const TelegramLite: React.FC<TelegramLiteProps> = (raw) => {
+  const frame = useCurrentFrame();
+  const p = telegramLiteSchema.parse(raw);
+  const s = resolveTelegram(toInput(p), frame);
+  const loc = p.locale;
+  const showTopBar = s.panelT > 0 && s.panel === "progress";
+  const topBar = showTopBar ? T.topBarH : 0;
+  const chatsX = T.listW + 1;
+  const pr = s.progress;
+  return (
+    <div style={{ position: "relative", width: p.width * p.scale, height: p.height * p.scale }}>
+      <div
+        style={{
+          ...abs(0, 0, p.width, p.height),
+          transform: `scale(${p.scale})`,
+          transformOrigin: "0 0",
+          fontFamily: SYSTEM_FONT,
+          letterSpacing: TRACKING,
+          // Qt draws macOS text a shade heavier than headless Chrome's greyscale antialiasing.
+          WebkitTextStroke: "0.2px currentColor",
+        }}
+      >
+        <div
+          style={{
+            ...abs(0, 0, p.width, p.height),
+            borderRadius: 10,
+            overflow: "hidden",
+            background: C.chatArea,
+            boxShadow: p.shadow
+              ? "0 0 0 0.5px rgba(0,0,0,0.9), 0 22px 48px rgba(0,0,0,0.5), 0 4px 14px rgba(0,0,0,0.34)"
+              : "0 0 0 0.5px rgba(0,0,0,0.9)",
+          }}
+        >
+          {/* the chat area: "Select a chat", or the export's top bar while it runs */}
+          {showTopBar ? (
+            <div style={{ ...abs(chatsX, T.titleH, p.width - chatsX, T.topBarH), background: C.bg }}>
+              <Label x={16} cy={17.5} size={14.5} color={C.text}>
+                <span style={{ fontWeight: 600 }}>{`${textOf(TG_LABELS.progressTitle, loc)} \u2013 `}</span>
+                {textOf(TG_LABELS.stateChats, loc)}
+                <span style={{ color: C.sub }}>{` ${pr.chat} / ${pr.chats}`}</span>
+              </Label>
+              <div style={{ ...abs(0, T.topBarH - 2, (p.width - chatsX) * overallOf(pr), 2), background: C.accent }} />
+            </div>
+          ) : null}
+          <Label
+            x={(chatsX + p.width) / 2}
+            cy={(T.titleH + p.height + topBar) / 2 - 18}
+            size={14}
+            weight={600}
+            anchor="center"
+            color="#FFFFFF"
+            style={{ background: C.pill, borderRadius: 12, padding: "3px 11px" }}
+          >
+            {textOf(TG_LABELS.selectChat, loc)}
+          </Label>
+          <div style={{ ...abs(T.listW, T.titleH, 1, p.height - T.titleH), background: C.divider }} />
+          <ChatList p={p} />
+          {/* title bar */}
+          <div style={{ ...abs(0, 0, p.width, T.titleH), background: C.title }} />
+          <Label x={74} cy={TL_CY} size={F.windowTitle} weight={600} color={C.titleText}>
+            {`${p.account.name} (${unreadTotal(p)})`}
+          </Label>
+          <TrafficLights active={p.active} cy={TL_CY} cx={TL_CX} />
+          {s.layerT > 0 ? (
+            <div
+              style={{ position: "absolute", inset: 0, top: T.titleH, background: `rgba(0,0,0,${0.5 * s.layerT})` }}
+            />
+          ) : null}
+          {s.layerT > 0 ? <SettingsLayer p={p} s={s} /> : null}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: 10,
+              boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.08)",
+              pointerEvents: "none",
+            }}
+          />
+        </div>
+        {s.panelT > 0 ? (
+          <PanelWindow p={p} s={s}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: s.pageT < 1 && s.panel !== "export" ? 0.4 + 0.6 * s.pageT : 1,
+              }}
+            >
+              {s.panel === "export" ? <ExportPage p={p} s={s} /> : <ProgressPage p={p} s={s} />}
+            </div>
+          </PanelWindow>
+        ) : null}
+      </div>
+    </div>
+  );
+};

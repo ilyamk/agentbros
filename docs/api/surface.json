@@ -58137,6 +58137,1067 @@
       }
     },
     {
+      "id": "telegram-lite",
+      "props": [
+        "account",
+        "active",
+        "advancedScroll",
+        "chats",
+        "done",
+        "exportScroll",
+        "height",
+        "hover",
+        "locale",
+        "preset",
+        "progress",
+        "scale",
+        "script",
+        "shadow",
+        "ticks",
+        "view",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "account": {
+            "additionalProperties": false,
+            "default": {
+              "color": "violet",
+              "name": "Alex Morgan",
+              "phone": "+1 555 010 0199",
+              "username": "@demo_alex"
+            },
+            "description": "The signed-in demo account (Settings header, search field avatar, window title)",
+            "properties": {
+              "color": {
+                "default": "violet",
+                "enum": [
+                  "red",
+                  "orange",
+                  "violet",
+                  "green",
+                  "cyan",
+                  "blue",
+                  "pink"
+                ],
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "phone",
+              "username",
+              "color"
+            ],
+            "type": "object"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights",
+            "type": "boolean"
+          },
+          "advancedScroll": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "const": "end",
+                "type": "string"
+              }
+            ],
+            "default": "end",
+            "description": "Advanced's scroll at frame 0 (points, or the end with 'Export Telegram data')"
+          },
+          "chats": {
+            "default": [
+              {
+                "color": "violet",
+                "id": "design",
+                "kind": "group",
+                "muted": false,
+                "name": "Design Team",
+                "preview": "Final mockups are in the shared folder",
+                "read": false,
+                "sender": "Jordan",
+                "service": false,
+                "time": "16:03",
+                "unread": 12
+              },
+              {
+                "color": "blue",
+                "id": "updates",
+                "kind": "channel",
+                "muted": false,
+                "name": "Product Updates",
+                "preview": "Release notes for version 2.4 are live",
+                "read": false,
+                "service": false,
+                "time": "16:03",
+                "unread": 3
+              },
+              {
+                "color": "cyan",
+                "id": "assistant",
+                "kind": "bot",
+                "muted": true,
+                "name": "Northwind Assistant",
+                "preview": "Your weekly report is ready to download",
+                "read": false,
+                "service": false,
+                "time": "Thu",
+                "unread": 2
+              },
+              {
+                "color": "orange",
+                "id": "jordan",
+                "kind": "user",
+                "muted": false,
+                "name": "Jordan Lee",
+                "preview": "Sounds good, see you at three!",
+                "read": true,
+                "service": false,
+                "time": "12/4/26",
+                "unread": 0
+              },
+              {
+                "color": "blue",
+                "id": "saved",
+                "kind": "saved",
+                "muted": false,
+                "name": "Saved Messages",
+                "preview": "",
+                "read": false,
+                "service": false,
+                "time": "",
+                "unread": 0
+              },
+              {
+                "color": "red",
+                "id": "studio",
+                "kind": "channel",
+                "muted": false,
+                "name": "Studio News",
+                "preview": "You joined this channel",
+                "read": false,
+                "service": true,
+                "time": "12/3/26",
+                "unread": 0
+              },
+              {
+                "color": "green",
+                "id": "taylor",
+                "kind": "user",
+                "muted": false,
+                "name": "Taylor Kim",
+                "preview": "Thanks for the photos from Saturday",
+                "read": false,
+                "service": false,
+                "time": "12/3/26",
+                "unread": 0
+              },
+              {
+                "color": "pink",
+                "id": "sam",
+                "kind": "user",
+                "muted": false,
+                "name": "Sam Rivera",
+                "preview": "Let's catch up next week",
+                "read": true,
+                "service": false,
+                "time": "12/3/26",
+                "unread": 0
+              },
+              {
+                "color": "orange",
+                "id": "books",
+                "kind": "channel",
+                "muted": false,
+                "name": "Riverside Books",
+                "preview": "New arrivals this week",
+                "read": false,
+                "service": false,
+                "time": "12/2/26",
+                "unread": 0
+              },
+              {
+                "color": "blue",
+                "id": "casey",
+                "kind": "user",
+                "muted": false,
+                "name": "Casey Brooks",
+                "preview": "The tickets are booked",
+                "read": false,
+                "service": false,
+                "time": "12/1/26",
+                "unread": 0
+              }
+            ],
+            "description": "Chat list, top first (demo data)",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "default": "blue",
+                  "enum": [
+                    "red",
+                    "orange",
+                    "violet",
+                    "green",
+                    "cyan",
+                    "blue",
+                    "pink"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target chat.<id>",
+                  "type": "string"
+                },
+                "kind": {
+                  "default": "user",
+                  "enum": [
+                    "user",
+                    "group",
+                    "channel",
+                    "bot",
+                    "saved"
+                  ],
+                  "type": "string"
+                },
+                "muted": {
+                  "default": false,
+                  "description": "Muted chats have a grey unread badge",
+                  "type": "boolean"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "preview": {
+                  "default": "",
+                  "type": "string"
+                },
+                "read": {
+                  "default": false,
+                  "description": "Outgoing last message: a read tick before the time",
+                  "type": "boolean"
+                },
+                "sender": {
+                  "description": "Group sender shown before the preview, in the accent colour",
+                  "type": "string"
+                },
+                "service": {
+                  "default": false,
+                  "description": "Service preview in the accent colour ('You joined this channel')",
+                  "type": "boolean"
+                },
+                "time": {
+                  "default": "",
+                  "type": "string"
+                },
+                "unread": {
+                  "default": 0,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "preview",
+                "time",
+                "unread",
+                "muted",
+                "read",
+                "service",
+                "color"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "done": {
+            "additionalProperties": false,
+            "default": {
+              "files": 4,
+              "sizeMb": 61.4
+            },
+            "description": "The finished export's totals",
+            "properties": {
+              "files": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "sizeMb": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "files",
+              "sizeMb"
+            ],
+            "type": "object"
+          },
+          "exportScroll": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "const": "end",
+                "type": "string"
+              }
+            ],
+            "default": 0,
+            "description": "The export dialog's scroll at frame 0 (points, or the end with the format radios)"
+          },
+          "height": {
+            "default": 726,
+            "description": "Window height in points (reference: 726)",
+            "minimum": 600,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (Telegram's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "preset": {
+            "default": "live",
+            "description": "Export ticks: Telegram's defaults (live) or what an OKKO lesson needs (okko: all chats, full history, JSON)",
+            "enum": [
+              "live",
+              "okko"
+            ],
+            "type": "string"
+          },
+          "progress": {
+            "additionalProperties": false,
+            "default": {
+              "chat": 1,
+              "chats": 11,
+              "messages": 700,
+              "name": "Design Team",
+              "overall": 0.33,
+              "total": 23357
+            },
+            "description": "The progress rows: Chats chat / chats, the chat's name and messages / total",
+            "properties": {
+              "chat": {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "chats": {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "messages": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "overall": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "total": {
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "chat",
+              "chats",
+              "name",
+              "messages",
+              "total"
+            ],
+            "type": "object"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Telegram Lite ▸ Preferences…: the Settings layer",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openSettings",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Open Advanced",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "page": {
+                      "const": "advanced",
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "open",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "page"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Back from Advanced to Settings",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "back",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Close the Settings layer",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeSettings",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Scroll the open page (Advanced, or the export dialog) to `to` points or the end",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "anyOf": [
+                        {
+                          "minimum": 0,
+                          "type": "number"
+                        },
+                        {
+                          "const": "end",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click 'Export Telegram data': Settings closes and the export window opens",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openExport",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click a tick: an option id or onlyMy.<privateGroups|privateChannels>",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "option": {
+                      "enum": [
+                        "info",
+                        "contacts",
+                        "stories",
+                        "music",
+                        "personal",
+                        "bots",
+                        "privateGroups",
+                        "privateChannels",
+                        "publicGroups",
+                        "publicChannels",
+                        "photos",
+                        "videos",
+                        "voice",
+                        "videoMessages",
+                        "stickers",
+                        "gifs",
+                        "files",
+                        "sessions",
+                        "other",
+                        "onlyMy.privateGroups",
+                        "onlyMy.privateChannels"
+                      ],
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "toggle",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "option"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Pick a format radio",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "format",
+                      "type": "string"
+                    },
+                    "value": {
+                      "enum": [
+                        "html",
+                        "json",
+                        "both"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "value"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Set the size limit",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "mb": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "sizeLimit",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "mb"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Cancel: the export window closes",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "cancelExport",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Export: the window shows the progress",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "startExport",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Update the progress rows (bars ease to the new values)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "chat": {
+                      "maximum": 9007199254740991,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "chats": {
+                      "maximum": 9007199254740991,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "messages": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "overall": {
+                      "maximum": 1,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "total": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "type": {
+                      "const": "progress",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "The export completes: totals and Show my data",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "files": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "sizeMb": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "finish",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Close the export window (its ×)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeExport",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover highlight on a layout target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed state",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the window shadows",
+            "type": "boolean"
+          },
+          "ticks": {
+            "additionalProperties": false,
+            "default": {},
+            "description": "Ticks laid over the preset: checked.<option>, onlyMy.<privateGroups|privateChannels>, sizeLimitMb, format",
+            "properties": {
+              "checked": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "propertyNames": {
+                  "enum": [
+                    "info",
+                    "contacts",
+                    "stories",
+                    "music",
+                    "personal",
+                    "bots",
+                    "privateGroups",
+                    "privateChannels",
+                    "publicGroups",
+                    "publicChannels",
+                    "photos",
+                    "videos",
+                    "voice",
+                    "videoMessages",
+                    "stickers",
+                    "gifs",
+                    "files",
+                    "sessions",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "required": [
+                  "info",
+                  "contacts",
+                  "stories",
+                  "music",
+                  "personal",
+                  "bots",
+                  "privateGroups",
+                  "privateChannels",
+                  "publicGroups",
+                  "publicChannels",
+                  "photos",
+                  "videos",
+                  "voice",
+                  "videoMessages",
+                  "stickers",
+                  "gifs",
+                  "files",
+                  "sessions",
+                  "other"
+                ],
+                "type": "object"
+              },
+              "format": {
+                "enum": [
+                  "html",
+                  "json",
+                  "both"
+                ],
+                "type": "string"
+              },
+              "onlyMy": {
+                "additionalProperties": false,
+                "properties": {
+                  "privateChannels": {
+                    "type": "boolean"
+                  },
+                  "privateGroups": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "sizeLimitMb": {
+                "minimum": 1,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "view": {
+            "default": "chats",
+            "description": "Start state: the chat list, Settings, Advanced, the export dialog, its progress or the finished export",
+            "enum": [
+              "chats",
+              "settings",
+              "advanced",
+              "export",
+              "progress",
+              "done"
+            ],
+            "type": "string"
+          },
+          "width": {
+            "default": 1005,
+            "description": "Window width in points (reference: 1005)",
+            "minimum": 760,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "account",
+          "chats",
+          "view",
+          "preset",
+          "ticks",
+          "advancedScroll",
+          "exportScroll",
+          "progress",
+          "done",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "texture-overlay",
       "props": [
         "blendMode",
