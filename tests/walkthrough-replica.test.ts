@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { replicaApps } from "../src/lib/walkthrough/replica-host/apps";
+import { replicaMenuBar } from "../src/lib/walkthrough/replica-host/registry";
 import { chapterSegments, compileChapter, resolveUrl, type Take } from "../src/lib/walkthrough/time";
 import { walkthroughSchema } from "../src/types/walkthrough";
 
@@ -111,4 +112,27 @@ test("a segment of a localized replica shows its Russian menu bar in a Russian c
   assert.equal(ru!.appName, "Системные настройки");
   assert.deepEqual(ru!.menus, ["Правка", "Вид", "Окно", "Справка"]);
   assert.equal(ru!.dock, "System Settings");
+});
+
+test("telegram-lite: size, clicks map to its script events, and its Russian menu bar", () => {
+  assert.deepEqual(replicaApps["telegram-lite"].size({}), [1005, 726]);
+  const click = replicaApps["telegram-lite"].click;
+  assert.deepEqual(click("settings.advanced", 4), { type: "open", at: 4, page: "advanced" });
+  assert.deepEqual(click("advanced.back", 4), { type: "back", at: 4 });
+  assert.deepEqual(click("advanced.close", 4), { type: "closeSettings", at: 4 });
+  assert.deepEqual(click("advanced.exportData", 4), { type: "openExport", at: 4 });
+  assert.deepEqual(click("export.stories", 4), { type: "toggle", at: 4, option: "stories" });
+  assert.deepEqual(click("export.onlyMy.privateGroups", 4), { type: "toggle", at: 4, option: "onlyMy.privateGroups" });
+  assert.deepEqual(click("export.format.json", 4), { type: "format", at: 4, value: "json" });
+  assert.deepEqual(click("export.start", 4), { type: "startExport", at: 4 });
+  assert.deepEqual(click("export.cancel", 4), { type: "cancelExport", at: 4 });
+  assert.deepEqual(click("done.close", 4), { type: "closeExport", at: 4 });
+  assert.deepEqual(click("export.sizeLimit", 4), { type: "press", at: 4, target: "export.sizeLimit" });
+  // Every click target the layout offers in the export window maps to an event.
+  const boxes = replicaApps["telegram-lite"].layout({ view: "export", preset: "okko" }, 0);
+  for (const target of Object.keys(boxes)) assert.ok(click(target, 0), target);
+  assert.deepEqual(replicaMenuBar("telegram-lite", "ru"), {
+    appName: "Telegram Lite",
+    menus: ["Файл", "Правка", "Окно"],
+  });
 });
