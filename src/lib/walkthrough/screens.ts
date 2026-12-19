@@ -29,6 +29,9 @@ export type ScreenBeat = {
   /** Hash of the page's visible text at the keyframe, when the capture recorded it. */
   text?: string;
   targets: string[];
+  /** A chapter of several apps: the segment (app) the beat plays in, and the frame in that segment's capture. */
+  segment?: string;
+  segmentFrame?: number;
   /** Pointer events in this beat: action, capture frame and element box in CSS px. */
   events: { action: string; frame: number; box?: [number, number, number, number] }[];
 };
@@ -46,6 +49,16 @@ export type ScreensManifest = {
   dataHash: string;
   /** public/-relative capture the hashes were taken from, and its sha256. */
   capture: { file: string; sha256: string; fps: number; viewport: [number, number] };
+  /** A chapter of several apps: each segment's page and capture, on the video's frames. */
+  segments?: {
+    id: string;
+    from: number;
+    to: number;
+    url: string;
+    file: string;
+    sha256: string;
+    viewport: [number, number];
+  }[];
   capturedAt: string;
   beats: ScreenBeat[];
 };
@@ -126,19 +139,32 @@ export const dataHash = (script: Walkthrough, chapterId: string) => {
         source: script.source.data ?? null,
         chapter: chapter.data ?? null,
         mocks: chapter.mocks ?? null,
+        // A chapter of several apps: each segment's own source, data and mocks (absent for one app: same hash as before).
+        ...(chapter.segments
+          ? {
+              segments: chapter.segments.map((s) => ({
+                source: s.source ?? null,
+                data: s.data ?? null,
+                mocks: s.mocks ?? null,
+              })),
+            }
+          : {}),
       }),
     )
     .digest("hex")
     .slice(0, 16);
 };
 
-/** The beats of one chapter with their keyframes, hashes and acted boxes. */
+/**
+ * The beats of one chapter with their keyframes, hashes and acted boxes. `captureVideo` is the capture, or for a
+ * chapter of several apps a function from a chapter frame to the segment's capture and its own frame there.
+ */
 export const screenBeats = (
   script: Walkthrough,
   chapterId: string,
   locale: string,
   timeline: ChapterTimeline,
-  captureVideo: string,
+  captureVideo: string | ((frame: number) => { file: string; frame: number; segment: string }),
   events: readonly PointerEvent[],
   captureFrames: number,
   texts?: readonly { from: number; hash: string }[],
@@ -152,13 +178,18 @@ export const screenBeats = (
       ...(beat.focus ? [describeTarget(beat.focus.target, locale)] : []),
       ...beat.marks.map((m) => describeTarget(m.target, locale)),
     ];
+    const source =
+      typeof captureVideo === "string"
+        ? { file: captureVideo, frame: keyframe, segment: undefined }
+        : captureVideo(keyframe);
     return {
       beat: tb.id,
       startSec: tb.from / timeline.fps,
       endSec: tb.to / timeline.fps,
       line: textFor(beat.say, locale) ?? "",
       keyframe,
-      dhash: frameDhash(captureVideo, keyframe),
+      ...(source.segment ? { segment: source.segment, segmentFrame: source.frame } : {}),
+      dhash: frameDhash(source.file, source.frame),
       ...(textAt(texts, keyframe) ? { text: textAt(texts, keyframe) } : {}),
       targets,
       events: events

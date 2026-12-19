@@ -51,7 +51,16 @@ import {
   type TrackRun,
 } from "../motion/library/screen";
 import { DESKTOP_DISPLAYS, MacDesktop, desktopLayout } from "../motion/library/screen/MacDesktop";
-import { walkthroughStyleSchema, type WalkthroughStyle } from "../types/walkthrough-style";
+import { AppSwitchDesktop } from "../motion/library/screen/AppSwitchDesktop";
+import {
+  APP_DESKTOP,
+  captureToDesktop,
+  dockClicks,
+  planAppWindows,
+  switchCameraBeats,
+  type AppSegment,
+} from "../motion/library/screen/app-switch";
+import { captionsShown, formatOf, walkthroughStyleSchema, type WalkthroughStyle } from "../types/walkthrough-style";
 
 const { fontFamily } = loadFont("normal", { weights: ["600"], subsets: ["latin", "cyrillic"] });
 
@@ -131,7 +140,12 @@ const FLAT_DESKTOP_POINTS = 1728;
 
 export type WalkthroughChapterProps = z.input<typeof walkthroughChapterSchema> & {
   timeline?: ChapterTimeline & { capture: string };
-  capture?: { events: PointerEvent[]; tracks?: Record<string, TrackRun[]> };
+  capture?: {
+    events: (PointerEvent & { segment?: string })[];
+    tracks?: Record<string, TrackRun[]>;
+    /** A chapter of several apps: the segment each tracked name was recorded in. */
+    trackSegments?: Record<string, string>;
+  };
 };
 
 const chapterFiles = (props: { project: string; chapter: string; locale: string }) => {
@@ -164,7 +178,15 @@ export const calculateWalkthroughMetadata: CalculateMetadataFunction<Walkthrough
           return { width: even(display.width * timeline.scale), height: even(display.height * timeline.scale) };
         })()
       : {}),
-    props: { ...props, timeline, capture: { events: capture.events, tracks: capture.tracks } },
+    props: {
+      ...props,
+      timeline,
+      capture: {
+        events: capture.events,
+        tracks: capture.tracks,
+        ...(capture.trackSegments ? { trackSegments: capture.trackSegments } : {}),
+      },
+    },
   };
 };
 
@@ -255,6 +277,32 @@ export const stateSound = (name: string): "error" | "success" | "open" =>
       ? "success"
       : "open";
 
+/**
+ * A multi-app chapter's segments with the style's desktop filling what the script left out: a page (gallery, web)
+ * gets an app window unless the style asks for a browser; a replica's own chrome comes from its registry entry.
+ */
+export const appSegmentsFor = (
+  segments: NonNullable<ChapterTimeline["segments"]>,
+  style: WalkthroughStyle,
+): AppSegment[] =>
+  segments.map((segment) => {
+    const appName = segment.appName ?? style.desktop.appName ?? style.frame.label ?? hostOf(segment.url);
+    return {
+      id: segment.id,
+      from: segment.from,
+      to: segment.to,
+      viewport: segment.viewport,
+      scale: segment.scale,
+      window: segment.window ?? (style.desktop.window === "none" ? "app" : style.desktop.window),
+      appName,
+      menus: segment.menus ?? style.desktop.menus,
+      address: segment.address ?? hostOf(segment.url),
+      dock: segment.dock ?? appName,
+      enter: segment.enter,
+      capture: segment.capture ?? "",
+    };
+  });
+
 const hostOf = (url: string) => {
   try {
     const parsed = new URL(url);
@@ -273,10 +321,25 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
   if (!timeline || !capture)
     throw new Error("WalkthroughChapter needs timeline and capture (calculateMetadata loads them)");
   const stage = { width, height };
-  const [vw, vh] = timeline.viewport;
+  // A chapter of several apps: one Mac desktop in points with a window per app; the pointer, camera and marks work
+  // in the desktop's points, so the camera continues and the pointer travels from one app to the next.
+  const multi = timeline.segments?.length ? appSegmentsFor(timeline.segments, style) : null;
+  if (multi && (props.screenOnly || props.plate || style.frame.render === "3d"))
+    throw new Error("A chapter of several apps renders flat on the desktop (no 3D device or photographic route yet)");
+  const appWindows = multi ? planAppWindows(APP_DESKTOP, multi, style.desktop.dock) : [];
+  const appScale = Math.min(width / APP_DESKTOP.width, height / APP_DESKTOP.height);
+  const onDesktop = multi ? captureToDesktop(capture, multi, appWindows) : null;
+  const events = onDesktop
+    ? [...onDesktop.events, ...dockClicks(multi!, props.dockApps, style.desktop.dock, APP_DESKTOP)].sort(
+        (a, b) => a.frame - b.frame,
+      )
+    : capture.events;
+  const tracks = onDesktop ? onDesktop.tracks : capture.tracks;
+  const viewport: [number, number] = multi ? [APP_DESKTOP.width, APP_DESKTOP.height] : timeline.viewport;
+  const [vw, vh] = viewport;
   const kind = style.frame.kind;
   const screenOnly = props.screenOnly;
-  const threeD = !screenOnly && style.frame.render === "3d" && kind !== "none";
+  const threeD = !multi && !screenOnly && style.frame.render === "3d" && kind !== "none";
   /** The region camera works inside a screen layer at capture pixels (3D and screen-only), not on the stage. */
   const layered = threeD || screenOnly;
   const chrome = kind === "browser" || kind === "window";
@@ -286,7 +349,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
   const layerScale = timeline.scale;
   const barH = threeD && chrome ? Math.round(vw * layerScale * CHROME[kind].top) : 0;
   // A laptop or monitor shows a macOS desktop with the product in a window, not the product over the whole display.
-  const desktop = desktopFor(style, layered);
+  const desktop = !multi && desktopFor(style, layered);
   // Flat: the stage is the desktop, at a MacBook's points; layered: the device's display at capture pixels.
   const deskScale = layered ? layerScale : Math.max(width, height) / FLAT_DESKTOP_POINTS;
   const display = !desktop
@@ -317,13 +380,22 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
         height: deskLayout.content.height * deskScale,
       }
     : null;
-  const framePlacement = screenPlacement(stage, timeline.viewport, { padding: style.padding, frame: kind });
+  const framePlacement = screenPlacement(stage, viewport, { padding: style.padding, frame: kind });
   const flatPlacement = !layered && deskPlacement ? deskPlacement : framePlacement;
-  const placement = deskPlacement
-    ? deskPlacement
-    : layered
-      ? { x: 0, y: 0, scale: layerScale, width: inner.width, height: inner.height }
-      : flatPlacement;
+  const appPlacement = {
+    x: (width - APP_DESKTOP.width * appScale) / 2,
+    y: (height - APP_DESKTOP.height * appScale) / 2,
+    scale: appScale,
+    width: APP_DESKTOP.width * appScale,
+    height: APP_DESKTOP.height * appScale,
+  };
+  const placement = multi
+    ? appPlacement
+    : deskPlacement
+      ? deskPlacement
+      : layered
+        ? { x: 0, y: 0, scale: layerScale, width: inner.width, height: inner.height }
+        : flatPlacement;
   const camStage = layered ? inner : stage;
   const cameraOptions = {
     stage: camStage,
@@ -331,11 +403,13 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     viewportWidth: vw,
     // A layered screen is drawn at capture pixels and then projected much smaller (about 60% of a landscape
     // output's width; the Blender plate is 1920 wide): the camera may zoom by that headroom before it blurs.
-    captureScale:
-      (layered
-        ? timeline.scale *
-          Math.min(LAYERED_ZOOM, Math.max(1, inner.width / ((screenOnly ? 1920 : Math.max(width, height)) * 0.6)))
-        : timeline.scale) / outputScale,
+    // Several apps: capture pixels per desktop point of the least detailed window (scale over its fit).
+    captureScale: multi
+      ? Math.min(...multi.map((segment, i) => segment.scale / appWindows[i]!.fit)) / outputScale
+      : (layered
+          ? timeline.scale *
+            Math.min(LAYERED_ZOOM, Math.max(1, inner.width / ((screenOnly ? 1920 : Math.max(width, height)) * 0.6)))
+          : timeline.scale) / outputScale,
     fps,
     style: style.camera.style,
     moveSec: style.camera.moveSec,
@@ -344,7 +418,9 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     wideAfterSec: style.camera.wideAfterSec,
     minHoldSec: style.camera.minHoldSec,
   };
-  const plan = screenCameraKeys(timeline.beats, capture.tracks, cameraOptions, capture.events);
+  // Several apps: the camera holds the whole desktop across every switch (Dock, window, menu bar).
+  const cameraBeats = multi ? switchCameraBeats(timeline.beats, multi, fps) : timeline.beats;
+  const plan = screenCameraKeys(cameraBeats, tracks, cameraOptions, events);
   const { keys } = plan;
   const fullZoom = 1 + (zoomMax(cameraOptions) - 1) * style.camera.depth;
 
@@ -388,9 +464,9 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
   };
 
   const cursorProps = {
-    events: capture.events,
+    events,
     fps: timeline.fps,
-    viewport: timeline.viewport,
+    viewport,
     seed: props.seed,
     size: style.cursor.size,
     look: style.cursor.style,
@@ -400,24 +476,18 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     tilt: style.cursor.tilt,
     press: style.cursor.click === "none" ? 0 : 0.12,
   } as const;
-  /** The screen layer in CSS pixels: the capture, the highlight, click rings and the pointer. */
-  const screenLayer = (offset: number) => (
+  /** What is drawn over the screen in its own units: marks, the highlight, click rings and the pointer. */
+  const overlays = (offset: number) => (
     <>
-      <Video
-        src={staticFile(timeline.capture)}
-        muted
-        {...(offset ? { trimBefore: offset } : {})}
-        style={{ width: timeline.viewport[0], height: timeline.viewport[1] }}
-      />
       <Marks
         marks={timeline.marks ?? []}
-        tracks={capture.tracks}
+        tracks={tracks}
         ground={style.frame.tone === "dark" ? "dark" : "light"}
         offset={offset}
       />
-      <Highlight windows={plan.highlights} tracks={capture.tracks} offset={offset} />
+      <Highlight windows={plan.highlights} tracks={tracks} offset={offset} />
       <ClickEffects
-        events={capture.events}
+        events={events}
         look={style.cursor.click}
         color={style.cursor.clickColor}
         size={style.cursor.size}
@@ -426,11 +496,38 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
       <HumanCursor {...cursorProps} offset={offset} />
     </>
   );
+  /** The screen layer in CSS pixels (a desktop's points for several apps): the capture and the overlays. */
+  const screenLayer = (offset: number) =>
+    multi ? (
+      <AppSwitchDesktop
+        display={APP_DESKTOP}
+        segments={multi}
+        windows={appWindows}
+        tone={style.frame.tone === "light" ? "light" : "dark"}
+        clock={style.desktop.clock}
+        dock={style.desktop.dock}
+        apps={props.dockApps}
+        wallpaper={wallpaperPath(style.desktop.wallpaper)}
+        offset={offset}
+      >
+        {overlays(offset)}
+      </AppSwitchDesktop>
+    ) : (
+      <>
+        <Video
+          src={staticFile(timeline.capture)}
+          muted
+          {...(offset ? { trimBefore: offset } : {})}
+          style={{ width: viewport[0], height: viewport[1] }}
+        />
+        {overlays(offset)}
+      </>
+    );
 
   const placeAt = (f: number): "top" | "bottom" => {
     if (style.captions.position !== "auto") return style.captions.position;
     const beat = timeline.beats.find((b) => f >= b.from && f < b.to);
-    const box = subjectAt(f + 8, beat, capture.tracks, capture.events);
+    const box = subjectAt(f + 8, beat, tracks, events);
     if (!box) return "bottom";
     // Where the subject will be once the camera has settled on it.
     const settle = f + 24;
@@ -478,7 +575,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
           id={`walkthrough-loupe-${i}`}
           from={0}
           to={loupe.to - loupe.from}
-          boxAt={(f) => (loupe.focus && boxAt(capture.tracks?.[loupe.focus], f + loupe.from)) || loupe.box}
+          boxAt={(f) => (loupe.focus && boxAt(tracks?.[loupe.focus], f + loupe.from)) || loupe.box}
           {...(style.loupe.glide
             ? {
                 at: (f: number) =>
@@ -488,7 +585,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
           look={style.loupe}
           scaleAt={(f) => scaleAt(f + loupe.from)}
           toOutput={(f, p) => toStage(f + loupe.from, p)}
-          viewport={timeline.viewport}
+          viewport={viewport}
           output={output}
           screen={screenLayer(loupe.from)}
         />
@@ -565,17 +662,32 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
     <>
       <CameraBlur keys={keys} stage={stage} amount={style.camera.motionBlur}>
         <RegionCamera stage={stage} frame={frame} keys={keys}>
-          {deskLayout ? (
+          {multi ? (
+            <>
+              {/* Outside a landscape frame the desktop is letterboxed on the style's background. */}
+              {appPlacement.width < width - 1 || appPlacement.height < height - 1 ? (
+                <StageBackground background={style.background as StageBackgroundSpec} />
+              ) : null}
+              <div
+                style={{
+                  position: "absolute",
+                  left: appPlacement.x,
+                  top: appPlacement.y,
+                  width: APP_DESKTOP.width,
+                  height: APP_DESKTOP.height,
+                  transformOrigin: "0 0",
+                  transform: `scale(${appScale})`,
+                }}
+              >
+                {screenLayer(0)}
+              </div>
+            </>
+          ) : deskLayout ? (
             screenContent
           ) : (
             <>
               <StageBackground background={style.background as StageBackgroundSpec} />
-              <StageFrame
-                look={style}
-                placement={framePlacement}
-                viewport={timeline.viewport}
-                label={hostOf(timeline.url)}
-              >
+              <StageFrame look={style} placement={framePlacement} viewport={viewport} label={hostOf(timeline.url)}>
                 {screenLayer(0)}
               </StageFrame>
             </>
@@ -707,7 +819,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
       />
       <Grain id="walkthrough-film-grain" frame={frame} amount={style.finish.grain} width={width} height={height} />
       {style.keys ? <KeyCaps presses={presses} height={height} fontFamily={fontFamily} /> : null}
-      {style.captions.show ? (
+      {captionsShown(style.captions.show, formatOf(width, height)) ? (
         <Captions
           captions={timeline.captions}
           look={style.captions.look}
@@ -729,7 +841,7 @@ export const WalkthroughChapter: React.FC<WalkthroughChapterProps> = (input) => 
         />
       ) : null}
       {timeline.clicks.map((at) => sound(sounds.click, at - 1, `click-${at}`))}
-      {capture.events
+      {events
         .filter((e) => e.action === "char")
         .map((e, i) => (i % 2 === 0 ? sound(sounds.type, e.frame, `type-${e.frame}`, 0.45) : null))}
       {presses.map((p) => sound(sounds.key, p.frame, `key-${p.frame}`, 0.8))}

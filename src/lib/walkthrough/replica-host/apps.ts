@@ -1,14 +1,17 @@
 /**
  * The app replicas a walkthrough can record (`source.adapter: "replica"`): how each is sized and laid out at the
  * window's own origin, and what a click on one of its targets does. Boxes are CSS pixels from the window's top-left.
+ * The ids, menu bar names and Dock names are in registry.ts (plain data the schema reads); every id there needs an
+ * adapter here.
  */
 import type React from "react";
 import { MacFinder, macFinderLayout } from "../../../motion/library/ui/MacFinder";
 import { CodexApp, codexAppLayout } from "../../../motion/library/ui/CodexApp";
 import { ClaudeCodeApp, claudeCodeAppLayout } from "../../../motion/library/ui/ClaudeCodeApp";
 
-export const REPLICA_APPS = ["finder", "codex", "claude-code"] as const;
-export type ReplicaApp = (typeof REPLICA_APPS)[number];
+import type { ReplicaApp } from "./registry";
+
+export { REPLICA_APPS, type ReplicaApp } from "./registry";
 
 type Box = [number, number, number, number];
 type Props = Record<string, unknown>;

@@ -5,6 +5,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { REPLICA_REGISTRY } from "./registry";
 
 const HOST = path.dirname(new URL(import.meta.url).pathname);
 
@@ -19,10 +20,14 @@ const sources = (root: string) => {
     }
   };
   walk(HOST);
-  const ui = path.join(root, "src/motion/library/ui");
-  for (const name of ["MacFinder.tsx", "CodexApp.tsx", "ClaudeCodeApp.tsx"]) files.push(path.join(ui, name));
-  for (const dir of ["finder", "codex", "claude-code"]) walk(path.join(ui, dir));
-  return files.sort();
+  for (const entry of Object.values(REPLICA_REGISTRY))
+    for (const source of entry.sources) {
+      const file = path.join(root, source);
+      if (!existsSync(file)) continue;
+      if (statSync(file).isDirectory()) walk(file);
+      else files.push(file);
+    }
+  return [...new Set(files)].sort();
 };
 
 /** Returns the path of index.html, building it first when it is missing or stale. */

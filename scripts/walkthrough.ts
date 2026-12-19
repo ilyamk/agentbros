@@ -639,20 +639,40 @@ runScript(async () => {
     case "time": {
       const results = chapters.map((chapter) => {
         const takes = guard(() => loadTakes(paths, script, chapter.id, locale));
-        const { capture, timeline, warnings } = guard(() => compileChapter(script, chapter.id, locale, takes));
+        const { capture, timeline, warnings, segments } = guard(() =>
+          compileChapter(script, chapter.id, locale, takes),
+        );
         mkdirSync(paths.chapterDir(chapter.id, locale), { recursive: true });
-        writeFileSync(paths.captureSteps(chapter.id, locale), `${JSON.stringify(capture, null, 2)}\n`);
+        // A chapter of several apps: one capture script per segment, each rebased to its own frame 0.
+        const stepFiles = segments
+          ? segments.map((segment) => {
+              const file = paths.segmentSteps(chapter.id, locale, segment.segment);
+              writeFileSync(file, `${JSON.stringify(segment, null, 2)}\n`);
+              return file;
+            })
+          : [paths.captureSteps(chapter.id, locale)];
+        if (!segments) writeFileSync(paths.captureSteps(chapter.id, locale), `${JSON.stringify(capture, null, 2)}\n`);
+        const placed = timeline.segments
+          ? {
+              ...timeline,
+              segments: timeline.segments.map((segment) => ({
+                ...segment,
+                capture: paths.segmentCapturePublic(chapter.id, locale, segment.id),
+              })),
+            }
+          : timeline;
         writeFileSync(
           paths.timeline(chapter.id, locale),
-          `${JSON.stringify({ ...timeline, capture: paths.capturePublic(chapter.id, locale), scriptHash: hash }, null, 2)}\n`,
+          `${JSON.stringify({ ...placed, capture: paths.capturePublic(chapter.id, locale), scriptHash: hash }, null, 2)}\n`,
         );
         return {
           chapter: chapter.id,
-          durationSec: capture.durationSec,
-          steps: capture.steps.length,
+          durationSec: timeline.durationInFrames / timeline.fps,
+          steps: (segments ?? [capture]).reduce((n, c) => n + c.steps.length, 0),
+          ...(segments ? { segments: segments.map((c) => c.segment) } : {}),
           warnings,
           takes: Object.fromEntries(Object.entries(takes).map(([beat, take]) => [beat, take.durationSec])),
-          files: [paths.captureSteps(chapter.id, locale), paths.timeline(chapter.id, locale)],
+          files: [...stepFiles, paths.timeline(chapter.id, locale)],
         };
       });
       // The craft checks again on the real takes: pace and still screens are measured, no longer estimated.
@@ -807,10 +827,21 @@ runScript(async () => {
       const profile = renderProfile(script.profile);
       // The capture must hold enough pixels for the profile's output at the camera's usual depth (about 1.6x).
       const wantScale = captureScaleFor(profile, 1920 * 0.86, script.source.viewport[0]);
-      if (script.source.scale < wantScale)
+      if (script.source.scale < wantScale && !chapters.every((c) => c.segments))
         warnings.push(
           `profile ${profile.id} wants source.scale ${wantScale} or more (it is ${script.source.scale}): close-ups would be upscaled`,
         );
+      // A chapter of several apps: each segment's own capture.
+      const { segmentSource } = await import("../src/types/walkthrough");
+      for (const chapter of chapters)
+        for (const segment of chapter.segments ?? []) {
+          const own = segmentSource(script.source, segment.source);
+          const want = captureScaleFor(profile, 1920 * 0.86, own.viewport[0]);
+          if (own.scale < want)
+            warnings.push(
+              `${chapter.id}/${segment.id}: profile ${profile.id} wants scale ${want} or more (it is ${own.scale}): close-ups would be upscaled`,
+            );
+        }
       const COMPOSITIONS = {
         landscape: "WalkthroughLandscape",
         vertical: "WalkthroughVertical",
@@ -922,7 +953,25 @@ runScript(async () => {
         return plateProps;
       };
       const outputs: string[] = [];
+      const { chapterSegments } = await import("../src/lib/walkthrough/time");
       for (const chapter of chapters) {
+        // A chapter of several apps plays on one flat Mac desktop: each app's Dock icon is there, none running yet.
+        const segmented = guard(() => chapterSegments(script, chapter));
+        if (segmented && (args.photo || resolved.style.frame.render === "3d"))
+          throw new CliErrorObject({
+            code: "VALIDATION",
+            message: `${chapter.id} has segments (several apps): it renders flat on the desktop; drop --photo and frame.render "3d"`,
+          });
+        const chapterDock = segmented
+          ? (() => {
+              const names = [...resolved.style.desktop.apps];
+              for (const segment of segmented) {
+                const name = segment.dock ?? segment.appName ?? resolved.style.desktop.appName;
+                if (name && !names.some((n) => n.toLowerCase() === name.toLowerCase())) names.push(name);
+              }
+              return dockFor(paths.project, names, undefined, warnings);
+            })()
+          : dockApps;
         for (const file of [
           paths.timeline(chapter.id, locale),
           path.join(paths.captureDir(chapter.id, locale), "capture.json"),
@@ -942,7 +991,7 @@ runScript(async () => {
             style: resolved.style,
             sounds,
             device,
-            dockApps,
+            dockApps: chapterDock,
             seed: script.source.seed,
             outputScale: profile.scale,
           })}\n`,
@@ -993,8 +1042,48 @@ runScript(async () => {
       const { captureApp } = await import("../src/lib/capture-app");
       const verify = args.action === "verify";
       const reports = [];
+      const replicaHost = async (url: string) =>
+        url.startsWith("replica:")
+          ? await (
+              await import("../src/lib/walkthrough/replica-host/build")
+            ).buildReplicaHost(ROOT, (line) => emitProgress(line))
+          : url;
+      /** One page's capture (a chapter, or one segment of a chapter of several apps). */
+      const record = async (
+        label: string,
+        capture: import("../src/lib/walkthrough/time").ChapterCapture,
+        output: string,
+      ) => {
+        emitProgress(`${verify ? "Verifying" : "Capturing"} ${label} (${locale}): ${capture.durationSec.toFixed(1)} s`);
+        // A replica plays on the host page, built (or reused) here and opened from a file.
+        const manifest = await captureApp(
+          {
+            url: await replicaHost(String(capture.url)),
+            ...(capture.data === undefined ? {} : { data: capture.data }),
+            ...(capture.mocks ? { mocks: capture.mocks } : {}),
+            steps: capture.steps,
+            track: capture.track,
+            fps: capture.fps,
+            durationSec: capture.durationSec,
+            output,
+            width: capture.viewport[0],
+            height: capture.viewport[1],
+            scale: capture.scale,
+            format: "mp4",
+            settleMs: capture.settleMs,
+            seed: capture.seed,
+            mode: verify ? "verify" : "capture",
+          },
+          (line) => emitProgress(`${label}: ${line}`),
+        );
+        const absentFocus = Object.entries(manifest.tracks ?? {})
+          .filter(([, runs]) => runs.every((run) => run.box === null))
+          .map(([name]) => name);
+        return { manifest, absentFocus };
+      };
       for (const chapter of chapters) {
         let capture;
+        let segments: import("../src/lib/walkthrough/time").SegmentCapture[] | undefined;
         if (verify) {
           // Real takes when they exist, else estimated timing: verify must run before any voice is made.
           let takes;
@@ -1003,7 +1092,18 @@ runScript(async () => {
           } catch {
             takes = estimatedTakes(script, chapter.id, locale);
           }
-          capture = guard(() => compileChapter(script, chapter.id, locale, takes)).capture;
+          ({ capture, segments } = guard(() => compileChapter(script, chapter.id, locale, takes)));
+        } else if (chapter.segments) {
+          segments = chapter.segments.map((segment) => {
+            const file = paths.segmentSteps(chapter.id, locale, segment.id);
+            if (!existsSync(file))
+              throw new CliErrorObject({
+                code: "STAGE_INCOMPLETE",
+                message: `No capture steps for ${chapter.id} segment ${segment.id}; run walkthrough:time`,
+              });
+            return JSON.parse(readFileSync(file, "utf8"));
+          });
+          capture = segments![0]!;
         } else {
           const file = paths.captureSteps(chapter.id, locale);
           if (!existsSync(file))
@@ -1022,44 +1122,56 @@ runScript(async () => {
             });
           rmSync(output, { recursive: true, force: true });
         }
-        emitProgress(
-          `${verify ? "Verifying" : "Capturing"} ${chapter.id} (${locale}): ${capture.durationSec.toFixed(1)} s`,
-        );
-        // A replica plays on the host page, built (or reused) here and opened from a file.
-        const url = String(capture.url).startsWith("replica:")
-          ? await (
-              await import("../src/lib/walkthrough/replica-host/build")
-            ).buildReplicaHost(ROOT, (line) => emitProgress(line))
-          : capture.url;
-        const manifest = await captureApp(
-          {
-            url,
-            ...(capture.data === undefined ? {} : { data: capture.data }),
-            ...(capture.mocks ? { mocks: capture.mocks } : {}),
-            steps: capture.steps,
-            track: capture.track,
-            fps: capture.fps,
-            durationSec: capture.durationSec,
-            output,
-            width: capture.viewport[0],
-            height: capture.viewport[1],
-            scale: capture.scale,
-            format: "mp4",
-            settleMs: capture.settleMs,
-            seed: capture.seed,
-            mode: verify ? "verify" : "capture",
-          },
-          (line) => emitProgress(`${chapter.id}: ${line}`),
-        );
-        const absentFocus = Object.entries(manifest.tracks ?? {})
-          .filter(([, runs]) => runs.every((run) => run.box === null))
-          .map(([name]) => name);
+        if (!segments) {
+          const { manifest, absentFocus } = await record(chapter.id, capture, output);
+          reports.push({
+            chapter: chapter.id,
+            frames: manifest.frames,
+            issues: manifest.issues ?? [],
+            focusNeverVisible: absentFocus,
+            outputs: manifest.outputs,
+          });
+          continue;
+        }
+        // Several apps: each segment on its own page and clock, then merged onto the chapter's frames.
+        const { mergeSegmentCaptures } = await import("../src/lib/walkthrough/segments");
+        const parts = [];
+        const issues = [];
+        const absent: string[] = [];
+        const outputs: string[] = [];
+        for (const segment of segments) {
+          const dir = paths.segmentCaptureDir(chapter.id, locale, segment.segment);
+          const { manifest, absentFocus } = await record(`${chapter.id}/${segment.segment}`, segment, dir);
+          issues.push(
+            ...(manifest.issues ?? []).map((issue) => ({
+              ...issue,
+              frame: issue.frame + segment.from,
+              target: `${segment.segment}: ${issue.target}`,
+            })),
+          );
+          absent.push(...absentFocus.map((name) => `${name} (${segment.segment})`));
+          outputs.push(...manifest.outputs);
+          parts.push({
+            id: segment.segment,
+            from: segment.from,
+            to: segment.to,
+            file: paths.segmentCapturePublic(chapter.id, locale, segment.segment),
+            // The script's address (replica:<app>), not the host page's file path on this machine.
+            manifest: { ...manifest, url: segment.url },
+          });
+        }
+        if (!verify) {
+          const merged = path.join(output, "capture.json");
+          writeFileSync(merged, `${JSON.stringify(mergeSegmentCaptures(parts), null, 2)}\n`);
+          outputs.push(merged);
+        }
         reports.push({
           chapter: chapter.id,
-          frames: manifest.frames,
-          issues: manifest.issues ?? [],
-          focusNeverVisible: absentFocus,
-          outputs: manifest.outputs,
+          frames: parts.at(-1)?.to ?? 0,
+          segments: parts.map((p) => p.id),
+          issues,
+          focusNeverVisible: absent,
+          outputs,
         });
       }
       const problems = reports.reduce((sum, r) => sum + r.issues.length + r.focusNeverVisible.length, 0);

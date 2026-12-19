@@ -1,6 +1,6 @@
 # RFC 0008: Scripted product walkthroughs
 
-Status: draft, P1 core and the P2 style layer implemented (2026-12-14); guide: [walkthroughs](../walkthroughs.md); playbook: [screen-walkthrough](../../playbooks/screen-walkthrough/AGENTS.md). What is left is listed under Phases.
+Status: draft, P1 core and the P2 style layer implemented (2026-12-14), lessons across several apps (2026-12-19); guide: [walkthroughs](../walkthroughs.md); playbook: [screen-walkthrough](../../playbooks/screen-walkthrough/AGENTS.md). What is left is listed under Phases.
 
 ## Problem
 
@@ -148,6 +148,18 @@ The deterministic adapters all go through `capture:app`; the two wall-clock adap
 - Per event: the hovered element's computed `cursor` (arrow, pointer, text) and its box.
 - `--storage-state <file>` for a logged-in test account.
 - `--viewport-preset mobile` (touch, DPR 3, mobile UA).
+
+#### Segments: one lesson across several apps (2026-12-19)
+
+An onboarding lesson often spans apps (Apple Mail, then the product; Telegram, Finder, then the product) and must play as one Mac screen recording with one voice. A chapter may list `segments`, each starting at one of its beats with its own source (adapter, replica app, URL template, viewport, scale, data, mocks) and window (`desktop`: kind, app name, menus, address; `enter`: dock, window, cut).
+
+Why this shape, and not nested beats or a source per chapter:
+
+- **Beats stay flat in the chapter.** Everything that reads beats (the voice request and the whole-chapter take, `loadTakes`, script checks, captions, the package's content rows and screens) keeps working unchanged, and `voice.take: "chapter"` reads the whole lesson as one performance. A segment is only a cut in the beat list plus a source.
+- **A source per chapter would split the voice.** One app per chapter means one take per app and a cut between them; the lesson would no longer play as one recording.
+- **One timeline, one capture per page.** The compiler times the chapter exactly as before, then partitions the capture steps and tracked targets by segment and rebases them to each segment's frame 0. Each page is captured on its own clock (`capture:app` has one URL and viewport), and the merge shifts events, tracks and visible-text runs back onto the chapter's frames. The merged `capture.json` keeps the one-capture shape, so render warnings, package and drift read it, with each event and track tagged by segment.
+- **Coordinates are placed at render.** The window layout depends on the output frame, so events stay in each app's CSS pixels in the files and the composition moves them into desktop points (`app-switch.ts`). The camera, pointer, click rings and marks then work in one space: the camera continues across a switch and the pointer travels to the Dock and into the next window.
+- **Backwards compatible by construction.** A chapter without segments takes the old path and writes byte-identical capture steps and timelines (checked against every existing project); merged files and per-segment fields are written only for segmented chapters, and new manifest fields are optional.
 
 ### 3. Timing compiler: `walkthrough:time`
 

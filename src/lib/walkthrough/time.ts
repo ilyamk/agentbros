@@ -2,10 +2,15 @@ import { random } from "remotion";
 import { renderProfile } from "../render-profiles";
 import type { CaptureScript, CaptureStep } from "../capture-app/steps";
 import type { CaptureTarget } from "../capture-app/target";
+import { REPLICA_REGISTRY } from "./replica-host/registry";
 import {
   MARK_COLOURS,
   MAX_ACTIONS_PER_CHAPTER,
+  mergeData,
+  segmentSource,
   textFor,
+  type WalkthroughChapter,
+  type WalkthroughSource,
   type Walkthrough,
   type WalkthroughAction,
   type WalkthroughBeat,
@@ -73,6 +78,30 @@ export type TimelineMark = {
   style: "marker" | "underline" | "box";
 };
 
+/**
+ * One app of a multi-app chapter on the chapter's timeline: frames `from` (inclusive) to `to`, its own capture and the
+ * window it plays in. Desktop fields left out fall back to the style's `desktop` at render.
+ */
+export type TimelineSegment = {
+  id: string;
+  from: number;
+  to: number;
+  url: string;
+  adapter: WalkthroughSource["adapter"];
+  app?: string;
+  viewport: [number, number];
+  scale: number;
+  window?: "app" | "browser" | "none";
+  appName?: string;
+  menus?: string[];
+  address?: string;
+  /** The installed app whose Dock icon this segment's app uses. */
+  dock?: string;
+  enter: "dock" | "window" | "cut";
+  /** public/-relative capture.mp4 of this segment (walkthrough:time adds it). */
+  capture?: string;
+};
+
 export type ChapterTimeline = {
   version: 1;
   chapter: string;
@@ -89,6 +118,8 @@ export type ChapterTimeline = {
   /** Frames of clicks and key presses, for sound cues. */
   clicks: number[];
   keys: number[];
+  /** Only a chapter of several apps: its segments in order, covering the whole timeline. */
+  segments?: TimelineSegment[];
 };
 
 export type ChapterCapture = CaptureScript & {
@@ -102,10 +133,10 @@ export type ChapterCapture = CaptureScript & {
   seed: number;
 };
 
-export class WalkthroughTimeError extends Error {}
+/** One segment's capture: the steps rebased to its own frame 0, and where it sits on the chapter's timeline. */
+export type SegmentCapture = ChapterCapture & { segment: string; from: number; to: number };
 
-const isPlain = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+export class WalkthroughTimeError extends Error {}
 
 /** Letters and digits only, lower case, in any script; "OKKO's" and "okkos" compare equal. */
 export const normaliseWord = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -145,7 +176,12 @@ const holdSeconds = (beat: WalkthroughBeat, wholeTake = false) =>
       ? beat.hold
       : HOLD_SECONDS[beat.hold];
 
-export const resolveUrl = (script: Walkthrough, chapter: { scenario?: string; url?: string }, locale: string) =>
+/** The page a chapter (or a segment, with its own source) starts on. */
+export const resolveUrl = (
+  script: Walkthrough | { source: WalkthroughSource },
+  chapter: { scenario?: string; url?: string },
+  locale: string,
+) =>
   script.source.adapter === "replica"
     ? `replica:${script.source.app ?? "codex"}`
     : (chapter.url ??
@@ -153,6 +189,54 @@ export const resolveUrl = (script: Walkthrough, chapter: { scenario?: string; ur
         .replaceAll("{scenario}", encodeURIComponent(chapter.scenario ?? ""))
         .replaceAll("{locale}", encodeURIComponent(locale))
         .replaceAll("{theme}", encodeURIComponent(script.source.theme)));
+
+/** A segment as the capture and the desktop need it: its whole source, start state, data and window. */
+export type ResolvedSegment = {
+  id: string;
+  /** Index of its first beat in the chapter. */
+  first: number;
+  source: WalkthroughSource;
+  scenario?: string;
+  url?: string;
+  data: unknown;
+  mocks: NonNullable<WalkthroughSource["mocks"]>;
+  window?: "app" | "browser" | "none";
+  appName?: string;
+  menus?: string[];
+  address?: string;
+  dock?: string;
+  enter: "dock" | "window" | "cut";
+};
+
+/**
+ * The segments of a chapter with their sources resolved, or undefined for a chapter of one app. A replica's registry
+ * entry gives its window, menu bar name, menus and Dock icon unless the segment's `desktop` says otherwise.
+ */
+export const chapterSegments = (script: Walkthrough, chapter: WalkthroughChapter): ResolvedSegment[] | undefined =>
+  chapter.segments?.map((segment) => {
+    const source = segmentSource(script.source, segment.source);
+    const entry = source.adapter === "replica" && source.app ? REPLICA_REGISTRY[source.app] : undefined;
+    const window = segment.desktop?.window ?? entry?.window;
+    const appName = segment.desktop?.appName ?? entry?.appName;
+    const menus = segment.desktop?.menus ?? (entry ? [...entry.menus] : undefined);
+    const address = segment.desktop?.address ?? (entry && "address" in entry ? (entry.address as string) : undefined);
+    const dock = entry ? ((entry as { dockName?: string }).dockName ?? entry.appName) : appName;
+    return {
+      id: segment.id,
+      first: chapter.beats.findIndex((beat) => beat.id === segment.from),
+      source,
+      ...(segment.scenario ? { scenario: segment.scenario } : {}),
+      ...(segment.url ? { url: segment.url } : {}),
+      data: mergeData(source.data, segment.data),
+      mocks: [...(segment.mocks ?? []), ...(source.mocks ?? [])],
+      ...(window ? { window } : {}),
+      ...(appName ? { appName } : {}),
+      ...(menus ? { menus } : {}),
+      ...(address ? { address } : {}),
+      ...(dock ? { dock } : {}),
+      enter: segment.enter ?? "dock",
+    };
+  });
 
 /** A script target as capture:app takes it, with the accessible name in this locale. */
 export const captureTargetFor = (target: WalkthroughTarget, locale: string, where: string): CaptureTarget => {
@@ -248,7 +332,7 @@ export const compileChapter = (
   locale: string,
   takes: Record<string, Take>,
   options: TimeOptions = {},
-): { capture: ChapterCapture; timeline: ChapterTimeline; warnings: string[] } => {
+): { capture: ChapterCapture; timeline: ChapterTimeline; warnings: string[]; segments?: SegmentCapture[] } => {
   const fps = options.fps ?? renderProfile(script.profile).fps;
   const leadIn = options.leadInSec ?? 0.6;
   const lag = options.clickLagSec ?? 0.07;
@@ -263,18 +347,34 @@ export const compileChapter = (
     throw new WalkthroughTimeError(`Locale ${locale} is not in the script's locales`);
   const F = (sec: number) => Math.round(sec * fps);
   const warnings: string[] = [];
+  const segments = (() => {
+    try {
+      return chapterSegments(script, chapter);
+    } catch (error) {
+      throw new WalkthroughTimeError(`chapter ${chapter.id}: ${error instanceof Error ? error.message : error}`);
+    }
+  })();
+  /** The segment a beat belongs to (0 in a chapter of one app). */
+  const segmentOf = (beatIndex: number) =>
+    segments ? segments.reduce((at, segment, i) => (segment.first <= beatIndex ? i : at), 0) : 0;
 
   const actionCount = chapter.beats.reduce((sum, beat) => sum + beat.actions.length, 0);
   if (actionCount > MAX_ACTIONS_PER_CHAPTER)
     warnings.push(`chapter ${chapter.id} has ${actionCount} actions; split it above ${MAX_ACTIONS_PER_CHAPTER}`);
 
   const track: Record<string, CaptureTarget> = {};
+  /** Which segment each tracked name is recorded in: one target in two apps is two elements. */
+  const trackSegment: Record<string, number> = {};
+  let currentSegment = 0;
   const trackName = (target: CaptureTarget) => {
     const key = JSON.stringify(target);
-    const existing = Object.entries(track).find(([, t]) => JSON.stringify(t) === key);
+    const existing = Object.entries(track).find(
+      ([name, t]) => JSON.stringify(t) === key && trackSegment[name] === currentSegment,
+    );
     if (existing) return existing[0];
     const name = `focus-${Object.keys(track).length + 1}`;
     track[name] = target;
+    trackSegment[name] = currentSegment;
     return name;
   };
 
@@ -282,16 +382,21 @@ export const compileChapter = (
   const actions: TimelineAction[] = [];
   const captions: TimelineCaption[] = [];
   const marks: (TimelineMark & { untilEnd: boolean })[] = [];
-  const steps: (CaptureStep & { at: number })[] = [];
+  const steps: (CaptureStep & { at: number; segment: number })[] = [];
+  /** Beat index → its start frame, for the segments' ranges. */
+  const beatStart: number[] = [];
   let cursorSec = leadIn;
 
   chapter.beats.forEach((beat, index) => {
     const where = `beat ${beat.id}`;
+    currentSegment = segmentOf(index);
+    const push = (step: CaptureStep & { at: number }) => steps.push({ ...step, segment: currentSegment });
     const line = textFor(beat.say, locale);
     if (!line) throw new WalkthroughTimeError(`${where}: no ${locale} line`);
     const take = takes[beat.id];
     if (!take) throw new WalkthroughTimeError(`${where}: no ${locale} voice take`);
     const start = cursorSec;
+    beatStart[index] = F(start);
     const end = start + take.durationSec;
     const isLast = index === chapter.beats.length - 1;
     const wholeTake = isPaidVoice(script.voice.engine) && script.voice.take === "chapter";
@@ -377,14 +482,15 @@ export const compileChapter = (
           const point = action.point ? { point: action.point } : {};
           if (action.do === "click") {
             const arrive = frame - dwellFor(`${beat.id}-${a}`);
-            const previous = steps.at(-1)?.at ?? -1;
+            // In a chapter of several apps, only this app's steps count: the previous app's page is another capture.
+            const previous = steps.filter((s) => s.segment === currentSegment).at(-1)?.at ?? -1;
             if (arrive <= previous)
               warnings.push(
                 `${label}: lands ${frame - previous} frames after the previous action; the pointer has no time to travel`,
               );
-            else steps.push({ at: arrive, action: "hover", target, ...point });
+            else push({ at: arrive, action: "hover", target, ...point });
           }
-          steps.push({ at: frame, action: action.do, target, ...point });
+          push({ at: frame, action: action.do, target, ...point });
           break;
         }
         case "drag":
@@ -392,9 +498,9 @@ export const compileChapter = (
         case "follow": {
           const target = captureTargetFor(action.target, locale, label);
           const common = { at: frame, target, durationFrames: travelFrames };
-          if (action.do !== "drag") steps.push({ ...common, action: action.do });
+          if (action.do !== "drag") push({ ...common, action: action.do });
           else
-            steps.push({
+            push({
               ...common,
               action: "drag",
               ...(action.point ? { point: action.point } : {}),
@@ -407,7 +513,7 @@ export const compileChapter = (
         case "type": {
           const text = textFor(action.text, locale);
           if (!text) throw new WalkthroughTimeError(`${label}: no ${locale} text to type`);
-          steps.push({
+          push({
             at: frame,
             action: "type",
             text,
@@ -417,10 +523,10 @@ export const compileChapter = (
           break;
         }
         case "key":
-          steps.push({ at: frame, action: "key", key: action.key });
+          push({ at: frame, action: "key", key: action.key });
           break;
         case "state":
-          steps.push({
+          push({
             at: frame,
             action: "state",
             name: action.name,
@@ -428,7 +534,7 @@ export const compileChapter = (
           });
           break;
         case "scroll":
-          steps.push({
+          push({
             at: frame,
             action: "scroll",
             dy: action.dy,
@@ -447,49 +553,109 @@ export const compileChapter = (
   });
   const durationInFrames = F(cursorSec);
   const ordered = steps.map((step, i) => ({ step, i })).sort((a, b) => a.step.at - b.step.at || a.i - b.i);
-  const url = resolveUrl(script, chapter, locale);
-  const viewport = script.source.viewport as [number, number];
-  const data =
-    chapter.data !== undefined &&
-    script.source.data !== undefined &&
-    isPlain(chapter.data) &&
-    isPlain(script.source.data)
-      ? { ...script.source.data, ...chapter.data }
-      : (chapter.data ?? script.source.data);
-  const mocks = [...(chapter.mocks ?? []), ...(script.source.mocks ?? [])];
-  // A replica's host reads its app, props and frame rate from __tourData.
-  const pageData =
-    script.source.adapter === "replica" ? { app: script.source.app ?? "codex", fps, props: data ?? {} } : data;
-  return {
-    capture: {
-      url,
-      mobile: script.source.mobile,
+  const finishedMarks = marks.map(({ untilEnd, ...mark }) => (untilEnd ? { ...mark, to: durationInFrames } : mark));
+  const timelineFor = (url: string, viewport: [number, number], scale: number): ChapterTimeline => ({
+    version: 1,
+    chapter: chapter.id,
+    locale,
+    fps,
+    durationInFrames,
+    url,
+    viewport,
+    scale,
+    beats,
+    actions,
+    captions,
+    marks: finishedMarks,
+    clicks: actions.filter((a) => a.do === "click").map((a) => a.frame),
+    keys: actions.filter((a) => a.do === "key").map((a) => a.frame),
+  });
+  /** One app's capture script: its page, data and the steps (with their `at` rebased by `from`). */
+  const captureFor = (
+    source: WalkthroughSource,
+    start: { scenario?: string; url?: string },
+    data: unknown,
+    mocks: NonNullable<WalkthroughSource["mocks"]>,
+    own: { step: CaptureStep & { at: number; segment: number } }[],
+    tracked: Record<string, CaptureTarget>,
+    from: number,
+    to: number,
+  ): ChapterCapture => {
+    // A replica's host reads its app, props and frame rate from __tourData.
+    const pageData = source.adapter === "replica" ? { app: source.app ?? "codex", fps, props: data ?? {} } : data;
+    return {
+      url: resolveUrl({ source }, start, locale),
+      mobile: source.mobile,
       ...(pageData === undefined ? {} : { data: pageData }),
       ...(mocks.length ? { mocks } : {}),
-      durationSec: durationInFrames / fps,
+      durationSec: (to - from) / fps,
       fps,
-      viewport,
-      scale: script.source.scale,
-      settleMs: script.source.settleMs,
-      seed: script.source.seed,
-      steps: ordered.map(({ step }) => step),
-      ...(Object.keys(track).length ? { track } : {}),
-    },
+      viewport: source.viewport as [number, number],
+      scale: source.scale,
+      settleMs: source.settleMs,
+      seed: source.seed,
+      steps: own.map(({ step: { segment: _segment, ...step } }) => (from ? { ...step, at: step.at - from } : step)),
+      ...(Object.keys(tracked).length ? { track: tracked } : {}),
+    };
+  };
+
+  if (!segments) {
+    const url = resolveUrl(script, chapter, locale);
+    const viewport = script.source.viewport as [number, number];
+    const data = mergeData(script.source.data, chapter.data);
+    const mocks = [...(chapter.mocks ?? []), ...(script.source.mocks ?? [])];
+    const capture = captureFor(script.source, chapter, data, mocks, ordered, track, 0, durationInFrames);
+    return {
+      capture,
+      timeline: timelineFor(url, viewport, script.source.scale),
+      warnings,
+    };
+  }
+
+  const ranges = segments.map((segment, i) => ({
+    from: i === 0 ? 0 : beatStart[segment.first]!,
+    to: i === segments.length - 1 ? durationInFrames : beatStart[segments[i + 1]!.first]!,
+  }));
+  const captures: SegmentCapture[] = segments.map((segment, i) => {
+    const { from, to } = ranges[i]!;
+    const own = ordered.filter(({ step }) => step.segment === i);
+    for (const { step } of own)
+      if (step.at < from) {
+        warnings.push(
+          `segment ${segment.id}: a ${step.action} at frame ${step.at} comes before the segment starts (${from}); it runs at its first frame`,
+        );
+        step.at = from;
+      }
+    const tracked = Object.fromEntries(Object.entries(track).filter(([name]) => trackSegment[name] === i));
+    return {
+      ...captureFor(segment.source, segment, segment.data, segment.mocks, own, tracked, from, to),
+      segment: segment.id,
+      from,
+      to,
+    };
+  });
+  const first = captures[0]!;
+  return {
+    capture: first,
+    segments: captures,
     timeline: {
-      version: 1,
-      chapter: chapter.id,
-      locale,
-      fps,
-      durationInFrames,
-      url,
-      viewport,
-      scale: script.source.scale,
-      beats,
-      actions,
-      captions,
-      marks: marks.map(({ untilEnd, ...mark }) => (untilEnd ? { ...mark, to: durationInFrames } : mark)),
-      clicks: actions.filter((a) => a.do === "click").map((a) => a.frame),
-      keys: actions.filter((a) => a.do === "key").map((a) => a.frame),
+      ...timelineFor(first.url, first.viewport, first.scale),
+      segments: segments.map((segment, i) => ({
+        id: segment.id,
+        from: ranges[i]!.from,
+        to: ranges[i]!.to,
+        url: captures[i]!.url,
+        adapter: segment.source.adapter,
+        ...(segment.source.app ? { app: segment.source.app } : {}),
+        viewport: captures[i]!.viewport,
+        scale: captures[i]!.scale,
+        ...(segment.window ? { window: segment.window } : {}),
+        ...(segment.appName ? { appName: segment.appName } : {}),
+        ...(segment.menus ? { menus: segment.menus } : {}),
+        ...(segment.address ? { address: segment.address } : {}),
+        ...(segment.dock ? { dock: segment.dock } : {}),
+        enter: i === 0 ? "cut" : segment.enter,
+      })),
     },
     warnings,
   };

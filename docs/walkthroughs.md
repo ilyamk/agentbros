@@ -1,6 +1,6 @@
 # Scripted product walkthroughs
 
-Last updated: 2026-12-15
+Last updated: 2026-12-19
 
 A walkthrough is a screencast of a real product: a narrator explains it while a cursor moves through it, the camera zooms in on the part being discussed, and captions follow the voice. Here it is not recorded by hand. You write one script, `walkthrough.json`. The harness voices it, records the product on the frames the voice needs, and stages the result. When the product's interface changes, you run the commands again; nobody records anything again. Design and phases: [RFC 0008](rfcs/0008-scripted-walkthroughs.md). How the words are made (product research, brief, lines, voice casting and direction): [writing a walkthrough](walkthrough-writing.md).
 
@@ -17,6 +17,7 @@ Everything lives in the project's git-ignored folder, `public/projects/<id>/`:
 | `walkthrough/<chapter>/<locale>/capture-steps.json` | `walkthrough:time` | The `capture:app` script: URL, viewport, scale, duration, steps on frames, tracked focus targets |
 | `walkthrough/<chapter>/<locale>/timeline.json` | `walkthrough:time` | Beats, camera, captions and click frames, for the composition |
 | `walkthrough/<chapter>/<locale>/capture/` | `walkthrough:capture` | `capture.mp4`, and `capture.json` with events (pointer point, element box, CSS cursor) and tracked boxes |
+| `walkthrough/<chapter>/<locale>/capture-steps.<segment>.json`, `capture/<segment>/` | `walkthrough:time`, `walkthrough:capture` | A chapter across several apps: one capture script and one recording per segment; `capture/capture.json` merges them onto the chapter's frames ([several apps](#lessons-across-several-apps)) |
 | `walkthrough/style.lock.json` | `walkthrough:render` | The resolved style and its hash at the last render; a later render warns when it changed |
 | `public/shared/walkthrough-styles/<topic>.json` | `walkthrough:style --style-action save` | A saved topic style (git-ignored), reused by every project on that topic |
 
@@ -24,7 +25,7 @@ Everything lives in the project's git-ignored folder, `public/projects/<id>/`:
 
 `brief` holds the `audience`, `goal`, `values`, `cta` (per locale) and `placement` the lines are judged against; `walkthrough:script` prints it above the lines.
 
-A chapter starts from one product state: a `scenario` filled into `source.urlTemplate`, or a full `url`. A chapter has beats. A beat is one spoken line (`say`, per locale) plus:
+A chapter starts from one product state: a `scenario` filled into `source.urlTemplate`, or a full `url`; a lesson that moves across apps lists `segments` instead ([several apps](#lessons-across-several-apps)). A chapter has beats. A beat is one spoken line (`say`, per locale) plus:
 
 - `actions`: things the beat shows: `click`, `hover`, `type`, `key`, `scroll`, `drag` (`to` a target or `by` pixels), `select` (the words of a target, dragged over line by line), `follow` (the pointer reads along a target) or `state` (below).
   - `on` ties an action to a word or phrase of the line, so the click lands as the voice names the control.
@@ -128,7 +129,7 @@ All of them follow [YouTube's recommended upload settings](https://support.googl
 | Cursor | `style` (arrow, outline, bold, dot, touch, circle: a disc that swells over links and tightens on a press, ring: a hollow ring that fills on a press), `size`, `motion` (smooth, medium, rapid, none), `alwaysArrow`, `hideIdleSec`, `tilt`, `click` (press, ripple, circle, shockwave, none), `clickColor` |
 | Camera | `style` (focused, smooth, snappy, spring, cinematic, instant), `moveSec`, `depth`, `pad`, `wideAfterSec`, `minHoldSec`, `motionBlur`, `vignette` (off by default; only the stage preset uses it), `vignetteColor`, `sway` |
 | Loupe | `look` (lens, liquid), `glide`, `radius`, `zoom`, `refraction`, `dispersion`, `dim` (default 0), `rim` |
-| Captions | `show`, `position` (auto, bottom, top), `look` (pill, plain, bar), `tone` (dark, light), `size` |
+| Captions | `show` (`true`, `false`, or per format: `{ "landscape": false, "vertical": true }`; a format left out shows them), `position` (auto, bottom, top), `look` (pill, plain, bar), `tone` (dark, light), `size`. `walkthrough:package` writes .srt, .vtt and .srv3 either way, so a landscape lesson for YouTube ships clean and uploads its captions |
 | Keys | `keys`: key caps on screen for `key` actions |
 | Sounds | `pack` (soft: a generated rounded tap and dark air; classic: a recorded desk mouse; crisp, mechanical, off), `volume`, `zoomVolume` (the camera move's share, default 0.2), per-event files (`click`, `type`, `key`, `zoom`, `open`, `error`, `success`), `music`, `musicVolume` (ducked under the voice) |
 
@@ -175,6 +176,58 @@ A walkthrough can record an app that only exists as a motion-library replica: ma
 
 For a Mac screen recording, use `desktop.show: "on"` and `desktop.window: "none"` (the replica draws its own window chrome). Formats: landscape.
 
+**Adding a replica** (a native app such as Apple Mail, Telegram Lite, System Settings, WhatsApp, the App Store, or a web page such as Google Takeout, LinkedIn, Facebook, X or Fireflies shown in a browser window):
+
+1. **Reference.** Take fresh screenshots of the real app or page and keep them, dated, with the work ([real-ui](real-ui.md)): the block must be 90–100% identical, menus included. No real people's data in them or in the block.
+2. **Block.** Build it in `src/motion/library/ui/` like `MacFinder.tsx` (`motion-library` skill): props for its content, a `script` of timed events it plays (`{ type, at, … }`), and a pure `layout(props, frame)` that returns the box of every named part (`sidebar.<label>`, `row.<n>.<name>`, `send`). A web page replica draws only the page; the desktop adds the browser window.
+3. **Registry entry** in `src/lib/walkthrough/replica-host/registry.ts`: `sources` (the block's files: the host page rebuilds when they change), `appName` and `menus` for the menu bar (from the reference), `window` (`none` for a native app that draws its own chrome; `browser` for a web page, with `address` for its bar), and `dockName` when the Dock icon is another installed app's.
+4. **Adapter** in `src/lib/walkthrough/replica-host/apps.ts`: the component, `fixed` props (the window at the origin, no shadow), `size`, `layout`, `click` (a target to the app's own event) and `cursor`. TypeScript refuses a registry id without one.
+5. **Check.** `pnpm test -- walkthrough-replica walkthrough-segments`, open the host page with `?app=<id>` (`out/replica-host/<hash>/index.html`, built by `walkthrough:verify`), and `walkthrough:verify` a one-beat script that clicks one of its targets.
+
+The schema reads the ids from the registry, so `source.app` and a segment's `source.app` accept the new one at once.
+
+## Lessons across several apps
+
+A lesson often happens in more than one app: the user adds an account in Apple Mail, then presses sync in the product; exports from Telegram, finds the folder in Finder and opens it in the product. `segments` make that one continuous Mac screen recording with one voice: each segment starts at one of the chapter's beats and is recorded with its own source.
+
+```json
+{
+  "id": "telegram-import",
+  "segments": [
+    {
+      "id": "finder",
+      "from": "find-export",
+      "source": { "adapter": "replica", "app": "finder", "viewport": [1032, 548] },
+      "scenario": "downloads",
+      "data": { "path": ["Downloads"] }
+    },
+    {
+      "id": "okko",
+      "from": "open-in-okko",
+      "source": {
+        "adapter": "gallery",
+        "urlTemplate": "http://127.0.0.1:4329/gallery.html?scenario={scenario}&theme={theme}&lang={locale}",
+        "viewport": [1440, 900]
+      },
+      "scenario": "data-telegram-picker",
+      "desktop": { "appName": "OKKO" }
+    }
+  ],
+  "beats": [
+    { "id": "find-export", "say": "…" },
+    { "id": "open-in-okko", "say": "…" }
+  ]
+}
+```
+
+- **Beats stay in the chapter.** A segment runs from its `from` beat to the next segment's; the first starts at the chapter's first beat. The chapter then has no `scenario`, `url`, `data` or `mocks`: each segment has its own `scenario` or `url`, `data` and `mocks`.
+- **Source.** A segment's `source` is laid over the project's. One with another adapter or replica app keeps only the project's capture settings (`theme`, `scale`, `settleMs`, `seed`, `mobile`); its `urlTemplate`, `app`, `viewport`, `data` and `mocks` are its own.
+- **Window.** `desktop` sets the app's window (`app` with traffic lights and the title, `browser` with `address`, `none`), `appName` and `menus`. Defaults: a replica's registry entry, else the style's `desktop` (a page gets an app window when the style says `none`). `enter` is how the app comes forward: `dock` (default: the pointer clicks its Dock icon and the window zooms out of it in a third of a second), `window` (it rises without a click) or `cut`.
+- **Voice.** The beats are one chapter, so `voice.take: "chapter"` reads the whole lesson in one take and cuts it at the beats as before; captions, package and drift cover the whole lesson.
+- **Time and capture.** `walkthrough:time` compiles the chapter on one timeline, then writes `capture-steps.<segment>.json` per segment with its steps rebased to the segment's frame 0 and only its own tracked targets; an action timed before its segment starts runs on its first frame, with a warning. `walkthrough:capture` and `walkthrough:verify` record each segment on its own page (a replica on the host page) and merge events, tracks and visible-text runs onto the chapter's frames in `capture/capture.json`.
+- **Render.** One flat Mac desktop of 1728×972 points (letterboxed on the style's background outside landscape): wallpaper, menu bar with the app in front, Dock, and a window per app, cascaded so they never sit exactly on top of each other. Every app opened so far stays behind, frozen on its last frame; the camera, the pointer, click rings and marks work in desktop points, so the camera continues across the switch and the pointer travels from one window, by way of the Dock, to the next. Around every switch the camera holds the whole desktop (1.1 s before, 1 s after: `SWITCH_WIDE_SEC`), so the trip to the Dock, the window opening and the menu bar naming the new app are all in view; windows always sit below the menu bar. The menu bar clock is the style's fixed `desktop.clock` (default `Mon Sep 22  9:41`), the same in every frame and every render. The render adds every segment's app to the Dock and marks it running once opened. Flat only: `--photo` and `frame.render: "3d"` are refused.
+- **Package and drift.** The screens manifest names each beat's segment and its frame in that segment's capture, and lists every segment's capture; `walkthrough:drift` replays each segment on its own page.
+
 ## Voice
 
 The local engine is the draft: free, for timing and the user's sign-off. The final voice is `voice.engine: "elevenlabs"` with `voice` (a voice id) and optionally `model`. `walkthrough:voice` then writes one typed request per line and runs `generate:voiceover --request` as a dry run with quotes. With the user's authorised bound, `--execute --max-cost-usd <usd>` makes the takes, word-times them locally and records the engine in the index. New takes move the click frames: run `walkthrough:time` and `walkthrough:capture --replace` again. For the expressive voice set `voice.model: "eleven_v4"` and `voice.take: "chapter"`: each chapter is read as one take, so the delivery flows from line to line, then cut into beats halfway through the pauses by the provider's word alignment (no local recognizer), and the timeline is built on those cuts. A beat without `hold` adds no silence there: the take holds its own pauses. A beat's `tone` (`warm`, `curious`) becomes a v4 audio tag at its start and is never shown, and `voice.pronunciations` (`{ "OKKO": "ˈoʊkoʊ" }`) speaks a word by IPA while captions and `on` anchors keep its spelling. `voice.locales` overrides `voice`, `model` and `pronunciations` per locale (`{ "ru": { "voice": "<id>", "pronunciations": { "OKKO": "ˈokə" } } }`; pronunciations merge, the locale's win), so one script voices every language with its own narrator. A walkthrough project (its `walkthrough.json`) owns a budget like any project: before the first paid take, set its ceiling with `pnpm budget --project <id> --ceiling-usd <usd> --answer "<the user's words>"`. A `generate:voiceover --request` without `--no-dry-run` only plans and quotes. A paid take whose submit failed ambiguously is never sent again on its own: once the user agrees to pay again, rerun `walkthrough:voice --execute` with `--retake 1`, a new operation.
@@ -200,3 +253,4 @@ Each engine gets a beat's `tone` in its own form (a bracketed direction, an emot
 - Masking or blurring sensitive regions.
 - A cloned MiniMax voice (its use with Speech 2.8 on fal is unverified); local cloning outside Apple Silicon.
 - `film:next` does not drive the `walkthrough` film type.
+- A lesson across several apps in 3D or the photographic route; apps side by side (every window but the front one stays frozen).
