@@ -16,6 +16,8 @@ import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./Cla
 import { MacSettings, macSettingsDefaults, macSettingsSchema } from "./MacSettings";
 import { AppleMail, appleMailDefaults, appleMailSchema } from "./AppleMail";
 import { TelegramLite, telegramLiteDefaults, telegramLiteSchema } from "./TelegramLite";
+import { MacContacts, macContactsDefaults, macContactsSchema } from "./MacContacts";
+import { AppStore, appStoreDefaults, appStoreSchema } from "./AppStore";
 import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
 import { PhoneHero, phoneHeroSchema } from "./PhoneHero";
@@ -1368,7 +1370,7 @@ const own: LibraryItem[] = [
     category: "ui",
     title: "macOS Finder window",
     description:
-      "A pixel-faithful dark macOS 27 Finder (column view, sidebar, glass toolbar, preview pane), rebuilt from dated reference screenshots of 2026-12-14. Script clicks in the sidebar, opens folders as columns slide in and selects a file to show its preview; macFinderLayout gives target boxes for a cursor or camera.",
+      "A pixel-faithful dark macOS 27 Finder (column view, sidebar, glass toolbar, preview pane), rebuilt from dated reference screenshots of 2026-12-14, in English and Russian with macOS's own folder and Finder strings. Script clicks in the sidebar, opens folders as columns slide in and selects a file to show its preview; macFinderLayout gives target boxes for a cursor or camera; finderDownloadsProps builds a Downloads with an export folder, an archive, a disk image and a vCard.",
     tags: ["interface", "macos", "finder", "files", "screencast", "replica", "navigate"],
     component: MacFinder,
     schema: macFinderSchema,
@@ -1496,6 +1498,56 @@ const own: LibraryItem[] = [
     durationInFrames: 370,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/TelegramLite",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "macos-contacts",
+    category: "ui",
+    title: "macOS Contacts with vCard export",
+    description:
+      'A pixel-faithful dark macOS 26 Contacts window (sidebar groups, the list under letter headers with initials avatars, a contact card) with ⌘A selecting every card, File ▸ Export ▸ Export vCard… and its save sheet named after My Card ("Alex Morgan and 312 others"), rebuilt from dated reference screenshots of 2026-12-19, in English and Russian with macOS\'s own strings. Script select, selectAll, openMenu, highlight, exportVcard, closeSheet, scroll; macContactsLayout gives target boxes. Demo people only.',
+    tags: ["interface", "macos", "contacts", "export", "vcard", "screencast", "replica", "menu", "sheet"],
+    component: MacContacts,
+    schema: macContactsSchema,
+    defaultProps: {
+      ...macContactsDefaults,
+      total: 313,
+      menuOrigin: [92, 4],
+      script: [
+        { type: "select", at: 20, contact: "alex-morgan" },
+        { type: "selectAll", at: 45 },
+        { type: "openMenu", at: 80 },
+        { type: "highlight", at: 95, item: "export" },
+        { type: "highlight", at: 110, item: "vcard" },
+        { type: "exportVcard", at: 122 },
+        { type: "press", at: 185, target: "sheet.save" },
+        { type: "closeSheet", at: 188 },
+      ],
+    },
+    durationInFrames: 210,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/MacContacts",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "app-store",
+    category: "ui",
+    title: "Mac App Store product page",
+    description:
+      "A pixel-faithful dark macOS 26 App Store product page (sidebar tabs and account, icon, name and category, the six badges, What’s New, Preview) with its offer button going Get, waiting ring, download ring, Open, rebuilt from a dated reference screenshot of 2026-12-19 (the Telegram Lite page), in English and Russian with the App Store's own strings. Script get, progress, installed, hover, press; appStoreLayout gives target boxes. The account is a demo name; previews and icon take the store's real artwork (pnpm assets:sync --family app-store) and draw placeholders without it.",
+    tags: ["interface", "macos", "app-store", "install", "download", "screencast", "replica", "progress"],
+    component: AppStore,
+    schema: appStoreSchema,
+    defaultProps: {
+      ...appStoreDefaults,
+      script: [
+        { type: "press", at: 30, target: "offer" },
+        { type: "get", at: 32, wait: 18, duration: 90 },
+      ],
+    },
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/AppStore",
     cues: scriptedAppCues,
   }),
 ];
