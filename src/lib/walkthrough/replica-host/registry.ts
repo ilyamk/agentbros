@@ -22,8 +22,15 @@ export type ReplicaEntry = {
   window: "none" | "browser" | "app";
   /** A web page replica's address, shown in the browser bar. */
   address?: string;
-  /** The installed app whose icon stands in the Dock (default: appName). */
+  /** The installed app whose icon stands in the Dock (default: appName); English, as the Dock icon is looked up by it. */
   dockName?: string;
+  /**
+   * The block takes a `locale` prop ("en" | "ru"): the walkthrough sets it from the chapter's locale unless the
+   * source's data sets one, and a Russian chapter's menu bar shows `ru`.
+   */
+  localized?: true;
+  /** The menu bar in Russian, from the app's own MainMenu .loctable. */
+  ru?: { appName: string; menus: readonly string[] };
 };
 
 const ui = (...files: string[]) => files.map((file) => `src/motion/library/ui/${file}`);
@@ -47,9 +54,32 @@ export const REPLICA_REGISTRY = {
     menus: ["File", "Edit", "View", "Window", "Help"],
     window: "none",
   },
+  "macos-settings": {
+    sources: ui("MacSettings.tsx", "settings", "macos"),
+    appName: "System Settings",
+    menus: ["Edit", "View", "Window", "Help"],
+    window: "none",
+    localized: true,
+    ru: { appName: "Системные настройки", menus: ["Правка", "Вид", "Окно", "Справка"] },
+  },
+  "apple-mail": {
+    sources: ui("AppleMail.tsx", "mail", "macos", "settings/icons.tsx"),
+    appName: "Mail",
+    menus: ["File", "Edit", "View", "Mailbox", "Message", "Format", "Window", "Help"],
+    window: "none",
+    localized: true,
+    ru: { appName: "Почта", menus: ["Файл", "Правка", "Вид", "Ящик", "Письмо", "Формат", "Окно", "Справка"] },
+  },
 } as const satisfies Record<string, ReplicaEntry>;
 
 export type ReplicaApp = keyof typeof REPLICA_REGISTRY;
 export const REPLICA_APPS = Object.keys(REPLICA_REGISTRY) as [ReplicaApp, ...ReplicaApp[]];
 
 export const replicaEntry = (app: ReplicaApp): ReplicaEntry => REPLICA_REGISTRY[app];
+
+/** The replica's menu bar name and menus in a locale (English unless the entry has that locale). */
+export const replicaMenuBar = (app: ReplicaApp, locale = "en"): { appName: string; menus: string[] } => {
+  const entry: ReplicaEntry = REPLICA_REGISTRY[app];
+  const own = locale === "ru" ? entry.ru : undefined;
+  return { appName: own?.appName ?? entry.appName, menus: [...(own?.menus ?? entry.menus)] };
+};

@@ -8,6 +8,8 @@ import type React from "react";
 import { MacFinder, macFinderLayout } from "../../../motion/library/ui/MacFinder";
 import { CodexApp, codexAppLayout } from "../../../motion/library/ui/CodexApp";
 import { ClaudeCodeApp, claudeCodeAppLayout } from "../../../motion/library/ui/ClaudeCodeApp";
+import { MacSettings, macSettingsLayout } from "../../../motion/library/ui/MacSettings";
+import { AppleMail, appleMailLayout } from "../../../motion/library/ui/AppleMail";
 
 import type { ReplicaApp } from "./registry";
 
@@ -89,5 +91,39 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     click: (target, at) => (target === "send" ? { type: "send", at } : null),
     cursor: (target) => (target === "composer" ? "text" : POINTER),
     background: "#1f1e1d",
+  },
+  "macos-settings": {
+    component: MacSettings,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 740), num(p.height, 522)],
+    layout: (p, frame) => macSettingsLayout(p, frame),
+    click: (target, at) => {
+      const pane = after(target, "sidebar.");
+      if (pane) return { type: "navigate", at, pane };
+      if (/^account\.[^.]+$/.test(target)) return { type: "open", at, account: target.slice("account.".length) };
+      if (target === "back") return { type: "back", at };
+      if (/^(switch|fda|calendars)\./.test(target)) return { type: "toggle", at, target };
+      return { type: "press", at, target };
+    },
+    cursor: () => "default",
+    background: "#1e1e1e",
+  },
+  "apple-mail": {
+    component: AppleMail,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 1022), num(p.height, 617)],
+    layout: (p, frame) => appleMailLayout(p, frame),
+    click: (target, at) => {
+      const provider = after(target, "provider.");
+      if (provider) return { type: "choose", at, provider };
+      if (target === "sheet.chooseList") return { type: "showProviders", at };
+      if (target === "alert.openBrowser" || target === "alert.cancel") return { type: "closeAlert", at };
+      if (target === "sheet.cancel") return { type: "close", at };
+      const message = after(target, "message.");
+      if (message && /^\d+$/.test(message)) return { type: "select", at, message: Number(message) };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (target === "sheet.email" ? "text" : "default"),
+    background: "#1e1e1e",
   },
 };
