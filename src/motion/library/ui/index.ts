@@ -15,6 +15,7 @@ import { CodexApp, codexAppDefaults, codexAppSchema } from "./CodexApp";
 import { ClaudeCodeApp, claudeCodeAppDefaults, claudeCodeAppSchema } from "./ClaudeCodeApp";
 import { MacSettings, macSettingsDefaults, macSettingsSchema } from "./MacSettings";
 import { AppleMail, appleMailDefaults, appleMailSchema } from "./AppleMail";
+import { TelegramLite, telegramLiteDefaults, telegramLiteSchema } from "./TelegramLite";
 import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
 import { PhoneHero, phoneHeroSchema } from "./PhoneHero";
@@ -1455,6 +1456,46 @@ const own: LibraryItem[] = [
     durationInFrames: 225,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/AppleMail",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "telegram-lite",
+    category: "ui",
+    title: "Telegram Lite for macOS with Export Telegram data",
+    description:
+      "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, main menu, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. Rebuilt from dated reference screenshots of 2026-12-08 and 2026-12-19 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openMenu, openSettings, open, scroll (points or a row id), openExport, toggle, format, startExport, progress, finish; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
+    tags: ["interface", "macos", "telegram", "messenger", "export", "screencast", "replica", "dialog"],
+    component: TelegramLite,
+    schema: telegramLiteSchema,
+    defaultProps: {
+      ...telegramLiteDefaults,
+      advancedScroll: 0,
+      script: [
+        { type: "openMenu", at: 4 },
+        { type: "openSettings", at: 24 },
+        { type: "open", at: 40, page: "advanced" },
+        { type: "scroll", at: 65, to: "end" },
+        { type: "openExport", at: 100 },
+        { type: "toggle", at: 125, option: "stories" },
+        { type: "toggle", at: 140, option: "music" },
+        { type: "scroll", at: 155, to: "chats" },
+        { type: "toggle", at: 165, option: "onlyMy.privateGroups" },
+        { type: "toggle", at: 175, option: "privateChannels" },
+        { type: "toggle", at: 183, option: "onlyMy.privateChannels" },
+        { type: "toggle", at: 190, option: "publicGroups" },
+        { type: "toggle", at: 205, option: "publicChannels" },
+        { type: "scroll", at: 220, to: "end" },
+        { type: "toggle", at: 245, option: "other" },
+        { type: "format", at: 260, value: "json" },
+        { type: "startExport", at: 285 },
+        { type: "progress", at: 300, messages: 4200, overall: 0.4 },
+        { type: "progress", at: 320, chat: 6, name: "Product Updates", messages: 310, total: 1840, overall: 0.7 },
+        { type: "finish", at: 340, files: 4, sizeMb: 61.4 },
+      ],
+    },
+    durationInFrames: 370,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/TelegramLite",
     cues: scriptedAppCues,
   }),
 ];

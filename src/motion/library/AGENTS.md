@@ -60,13 +60,13 @@ Node-side tooling (`scripts/library-*.ts`, the test) loads the registry through 
 
 Icon block (2026-11-15): `icon-visual` uses returned local usage props and an explicit silent reveal cue. [Guide](../../../docs/icon-resources.md).
 
-`render-plate` uses `PlateLayer` for source FPS conversion and final holds. Its vector preview cannot verify a Vork render.
+`render-plate` uses `PlateLayer` for source FPS conversion and final holds; its vector preview cannot verify Vork.
 
 `ui-state-morph` retains the action container. `ui-swipe-deck` overlaps cards. `glass-lens` moves a magnifier. `page-turn` needs two plates and a seam. `caption-word-box` supports `active.boxMotion: "elastic"`.
 
-Replicas: `macos-finder`, `codex-app`, `claude-code-app`, `macos-settings`, `apple-mail`.
+Replicas: `macos-finder`, `codex-app`, `claude-code-app`, `macos-settings`, `apple-mail`, `telegram-lite`.
 
-Text: `type-text-generate`, `type-blur-text`, `kinetic-binary-text`, `typography/fx/`. Keep one principal gesture per beat and hold the readable result.
+Text: `type-text-generate`, `type-blur-text`, `kinetic-binary-text`, `typography/fx/`. One principal gesture per beat; hold the readable result.
 
 Production proof blocks link controls, accepted revisions and device handoffs to their result. The landscape showcase adds print registration, number bars and waveform-timed text. [Field Atlas](../../../examples/field-atlas/PIPELINES.md) adds frame-scheduled `ui-parallel-work` cursors.
 

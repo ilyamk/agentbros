@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "1df82c9a342c11a615519a36a1f381ea227beb7b0753576a03f0caf3602724f2",
+ "sourceHash": "c3afd5307ade187e9b97cc5b1eb0c969c29927236f7dd0496fa80bef5d872b7a",
  "items": [
   {
    "id": "type-semantic-word",
@@ -29742,6 +29742,1497 @@
     },
     {
      "frame": 200,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "telegram-lite",
+   "category": "ui",
+   "title": "Telegram Lite for macOS with Export Telegram data",
+   "description": "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, main menu, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. Rebuilt from dated reference screenshots of 2026-12-08 and 2026-12-19 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openMenu, openSettings, open, scroll (points or a row id), openExport, toggle, format, startExport, progress, finish; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
+   "tags": [
+    "interface",
+    "macos",
+    "telegram",
+    "messenger",
+    "export",
+    "screencast",
+    "replica",
+    "dialog"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 370,
+   "importPath": "src/motion/library/ui/TelegramLite",
+   "exports": [
+    "telegramLiteEventSchema",
+    "telegramLiteSchema",
+    "telegramLiteDefaults",
+    "telegramLiteLayout",
+    "TelegramLite"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 1005,
+      "description": "Window width in points (reference: 1005)",
+      "type": "number",
+      "minimum": 760
+     },
+     "height": {
+      "default": 726,
+      "description": "Window height in points (reference: 726)",
+      "type": "number",
+      "minimum": 600
+     },
+     "scale": {
+      "default": 1,
+      "description": "Uniform scale of the whole window",
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shadow": {
+      "default": true,
+      "description": "Draw the window shadows",
+      "type": "boolean"
+     },
+     "active": {
+      "default": true,
+      "description": "Key window: coloured traffic lights",
+      "type": "boolean"
+     },
+     "locale": {
+      "default": "en",
+      "description": "Interface language: en or ru (Telegram's own strings)",
+      "type": "string",
+      "enum": [
+       "en",
+       "ru"
+      ]
+     },
+     "account": {
+      "default": {
+       "name": "Alex Morgan",
+       "phone": "+1 555 010 0199",
+       "username": "@demo_alex",
+       "color": "violet"
+      },
+      "description": "The signed-in demo account (Settings header, search field avatar, window title)",
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "phone": {
+        "type": "string"
+       },
+       "username": {
+        "type": "string"
+       },
+       "color": {
+        "default": "violet",
+        "type": "string",
+        "enum": [
+         "red",
+         "orange",
+         "violet",
+         "green",
+         "cyan",
+         "blue",
+         "pink"
+        ]
+       }
+      },
+      "required": [
+       "name",
+       "phone",
+       "username",
+       "color"
+      ],
+      "additionalProperties": false
+     },
+     "chats": {
+      "default": [
+       {
+        "id": "design",
+        "name": "Design Team",
+        "kind": "group",
+        "preview": "Final mockups are in the shared folder",
+        "sender": "Jordan",
+        "time": "16:03",
+        "unread": 12,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "violet"
+       },
+       {
+        "id": "updates",
+        "name": "Product Updates",
+        "kind": "channel",
+        "preview": "Release notes for version 2.4 are live",
+        "time": "16:03",
+        "unread": 3,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "blue"
+       },
+       {
+        "id": "assistant",
+        "name": "Northwind Assistant",
+        "kind": "bot",
+        "preview": "Your weekly report is ready to download",
+        "time": "Thu",
+        "unread": 2,
+        "muted": true,
+        "read": false,
+        "service": false,
+        "color": "cyan"
+       },
+       {
+        "id": "jordan",
+        "name": "Jordan Lee",
+        "kind": "user",
+        "preview": "Sounds good, see you at three!",
+        "time": "12/4/26",
+        "unread": 0,
+        "muted": false,
+        "read": true,
+        "service": false,
+        "color": "orange"
+       },
+       {
+        "id": "saved",
+        "name": "Saved Messages",
+        "kind": "saved",
+        "preview": "",
+        "time": "",
+        "unread": 0,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "blue"
+       },
+       {
+        "id": "studio",
+        "name": "Studio News",
+        "kind": "channel",
+        "preview": "You joined this channel",
+        "time": "12/3/26",
+        "unread": 0,
+        "muted": false,
+        "read": false,
+        "service": true,
+        "color": "red"
+       },
+       {
+        "id": "taylor",
+        "name": "Taylor Kim",
+        "kind": "user",
+        "preview": "Thanks for the photos from Saturday",
+        "time": "12/3/26",
+        "unread": 0,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "green"
+       },
+       {
+        "id": "sam",
+        "name": "Sam Rivera",
+        "kind": "user",
+        "preview": "Let's catch up next week",
+        "time": "12/3/26",
+        "unread": 0,
+        "muted": false,
+        "read": true,
+        "service": false,
+        "color": "pink"
+       },
+       {
+        "id": "books",
+        "name": "Riverside Books",
+        "kind": "channel",
+        "preview": "New arrivals this week",
+        "time": "12/2/26",
+        "unread": 0,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "orange"
+       },
+       {
+        "id": "casey",
+        "name": "Casey Brooks",
+        "kind": "user",
+        "preview": "The tickets are booked",
+        "time": "12/1/26",
+        "unread": 0,
+        "muted": false,
+        "read": false,
+        "service": false,
+        "color": "blue"
+       }
+      ],
+      "description": "Chat list, top first (demo data)",
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Locale-independent id: layout target chat.<id>"
+        },
+        "name": {
+         "type": "string"
+        },
+        "kind": {
+         "default": "user",
+         "type": "string",
+         "enum": [
+          "user",
+          "group",
+          "channel",
+          "bot",
+          "saved"
+         ]
+        },
+        "preview": {
+         "default": "",
+         "type": "string"
+        },
+        "sender": {
+         "description": "Group sender shown before the preview, in the accent colour",
+         "type": "string"
+        },
+        "time": {
+         "default": "",
+         "type": "string"
+        },
+        "unread": {
+         "default": 0,
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9007199254740991
+        },
+        "muted": {
+         "default": false,
+         "description": "Muted chats have a grey unread badge",
+         "type": "boolean"
+        },
+        "read": {
+         "default": false,
+         "description": "Outgoing last message: a read tick before the time",
+         "type": "boolean"
+        },
+        "service": {
+         "default": false,
+         "description": "Service preview in the accent colour ('You joined this channel')",
+         "type": "boolean"
+        },
+        "color": {
+         "default": "blue",
+         "type": "string",
+         "enum": [
+          "red",
+          "orange",
+          "violet",
+          "green",
+          "cyan",
+          "blue",
+          "pink"
+         ]
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "kind",
+        "preview",
+        "time",
+        "unread",
+        "muted",
+        "read",
+        "service",
+        "color"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "view": {
+      "default": "chats",
+      "description": "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
+      "type": "string",
+      "enum": [
+       "chats",
+       "menu",
+       "settings",
+       "advanced",
+       "export",
+       "progress",
+       "done"
+      ]
+     },
+     "preset": {
+      "default": "live",
+      "description": "Export ticks: Telegram's defaults (live) or what an OKKO lesson needs (okko: all chats, full history, JSON)",
+      "type": "string",
+      "enum": [
+       "live",
+       "okko"
+      ]
+     },
+     "ticks": {
+      "default": {},
+      "type": "object",
+      "properties": {
+       "checked": {
+        "type": "object",
+        "propertyNames": {
+         "type": "string",
+         "enum": [
+          "info",
+          "contacts",
+          "stories",
+          "music",
+          "personal",
+          "bots",
+          "privateGroups",
+          "privateChannels",
+          "publicGroups",
+          "publicChannels",
+          "photos",
+          "videos",
+          "voice",
+          "videoMessages",
+          "stickers",
+          "gifs",
+          "files",
+          "sessions",
+          "other"
+         ]
+        },
+        "additionalProperties": {
+         "type": "boolean"
+        }
+       },
+       "onlyMy": {
+        "type": "object",
+        "properties": {
+         "privateGroups": {
+          "type": "boolean"
+         },
+         "privateChannels": {
+          "type": "boolean"
+         }
+        },
+        "additionalProperties": false
+       },
+       "sizeLimitMb": {
+        "type": "number",
+        "minimum": 1
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "html",
+         "json",
+         "both"
+        ]
+       }
+      },
+      "additionalProperties": false,
+      "description": "Ticks laid over the preset: checked.<option>, onlyMy.<privateGroups|privateChannels>, sizeLimitMb, format"
+     },
+     "advancedScroll": {
+      "default": "end",
+      "description": "Advanced's scroll at frame 0 (points, or the end with 'Export Telegram data')",
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "minLength": 1
+       }
+      ]
+     },
+     "exportScroll": {
+      "default": 0,
+      "description": "The export dialog's scroll at frame 0 (points, or the end with the format radios)",
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0
+       },
+       {
+        "type": "string",
+        "minLength": 1
+       }
+      ]
+     },
+     "progress": {
+      "default": {
+       "chat": 1,
+       "chats": 11,
+       "name": "Design Team",
+       "messages": 700,
+       "total": 23357,
+       "overall": 0.33
+      },
+      "description": "The progress rows: Chats chat / chats, the chat's name and messages / total",
+      "type": "object",
+      "properties": {
+       "chat": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "chats": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9007199254740991
+       },
+       "name": {
+        "type": "string"
+       },
+       "messages": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "total": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "overall": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      },
+      "required": [
+       "chat",
+       "chats",
+       "name",
+       "messages",
+       "total"
+      ],
+      "additionalProperties": false
+     },
+     "done": {
+      "default": {
+       "files": 4,
+       "sizeMb": 61.4
+      },
+      "description": "The finished export's totals",
+      "type": "object",
+      "properties": {
+       "files": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "sizeMb": {
+        "type": "number",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "files",
+       "sizeMb"
+      ],
+      "additionalProperties": false
+     },
+     "hover": {
+      "description": "Initial hover target",
+      "type": "string"
+     },
+     "script": {
+      "default": [],
+      "description": "Timed events (30 fps), applied in order of `at`",
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "openMenu"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Click the ☰ button: the main menu slides in"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "closeMenu"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Close the main menu (a click outside it)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "openSettings"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Settings in the main menu, or Telegram Lite ▸ Preferences…: the Settings layer"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "open"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "page": {
+           "type": "string",
+           "const": "advanced"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "page"
+         ],
+         "additionalProperties": false,
+         "description": "Open Advanced"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "back"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Back from Advanced to Settings"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "closeSettings"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Close the Settings layer"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "scroll"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "to": {
+           "anyOf": [
+            {
+             "type": "number",
+             "minimum": 0
+            },
+            {
+             "type": "string",
+             "minLength": 1
+            }
+           ],
+           "description": "Points, 'end', or a row id brought to the top (export: chats, media, other, format or an option id)"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "to"
+         ],
+         "additionalProperties": false,
+         "description": "Scroll the open page (Advanced, or the export dialog) to `to`: points, 'end', or a row id at the top"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "openExport"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Click 'Export Telegram data': Settings closes and the export window opens"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "toggle"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "option": {
+           "type": "string",
+           "enum": [
+            "info",
+            "contacts",
+            "stories",
+            "music",
+            "personal",
+            "bots",
+            "privateGroups",
+            "privateChannels",
+            "publicGroups",
+            "publicChannels",
+            "photos",
+            "videos",
+            "voice",
+            "videoMessages",
+            "stickers",
+            "gifs",
+            "files",
+            "sessions",
+            "other",
+            "onlyMy.privateGroups",
+            "onlyMy.privateChannels"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "option"
+         ],
+         "additionalProperties": false,
+         "description": "Click a tick: an option id or onlyMy.<privateGroups|privateChannels>"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "format"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "value": {
+           "type": "string",
+           "enum": [
+            "html",
+            "json",
+            "both"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "value"
+         ],
+         "additionalProperties": false,
+         "description": "Pick a format radio"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "sizeLimit"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "mb": {
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "mb"
+         ],
+         "additionalProperties": false,
+         "description": "Set the size limit"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "cancelExport"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Cancel: the export window closes"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "startExport"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Export: the window shows the progress"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "progress"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "chat": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 9007199254740991
+          },
+          "chats": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 9007199254740991
+          },
+          "name": {
+           "type": "string"
+          },
+          "messages": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "total": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "overall": {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Update the progress rows (bars ease to the new values)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "finish"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "files": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 9007199254740991
+          },
+          "sizeMb": {
+           "type": "number",
+           "minimum": 0
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "The export completes: totals and Show my data"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "closeExport"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Close the export window (its ×)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "hover"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "target": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Hover highlight on a layout target; null clears"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "duration": {
+           "description": "Transition length in frames",
+           "type": "number",
+           "minimum": 1
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Momentary pressed state"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "scale",
+     "shadow",
+     "active",
+     "locale",
+     "account",
+     "chats",
+     "view",
+     "preset",
+     "ticks",
+     "advancedScroll",
+     "exportScroll",
+     "progress",
+     "done",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 1005,
+    "height": 726,
+    "scale": 1,
+    "shadow": true,
+    "active": true,
+    "locale": "en",
+    "account": {
+     "name": "Alex Morgan",
+     "phone": "+1 555 010 0199",
+     "username": "@demo_alex",
+     "color": "violet"
+    },
+    "chats": [
+     {
+      "id": "design",
+      "name": "Design Team",
+      "kind": "group",
+      "preview": "Final mockups are in the shared folder",
+      "sender": "Jordan",
+      "time": "16:03",
+      "unread": 12,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "violet"
+     },
+     {
+      "id": "updates",
+      "name": "Product Updates",
+      "kind": "channel",
+      "preview": "Release notes for version 2.4 are live",
+      "time": "16:03",
+      "unread": 3,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "blue"
+     },
+     {
+      "id": "assistant",
+      "name": "Northwind Assistant",
+      "kind": "bot",
+      "preview": "Your weekly report is ready to download",
+      "time": "Thu",
+      "unread": 2,
+      "muted": true,
+      "read": false,
+      "service": false,
+      "color": "cyan"
+     },
+     {
+      "id": "jordan",
+      "name": "Jordan Lee",
+      "kind": "user",
+      "preview": "Sounds good, see you at three!",
+      "time": "12/4/26",
+      "unread": 0,
+      "muted": false,
+      "read": true,
+      "service": false,
+      "color": "orange"
+     },
+     {
+      "id": "saved",
+      "name": "Saved Messages",
+      "kind": "saved",
+      "preview": "",
+      "time": "",
+      "unread": 0,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "blue"
+     },
+     {
+      "id": "studio",
+      "name": "Studio News",
+      "kind": "channel",
+      "preview": "You joined this channel",
+      "time": "12/3/26",
+      "unread": 0,
+      "muted": false,
+      "read": false,
+      "service": true,
+      "color": "red"
+     },
+     {
+      "id": "taylor",
+      "name": "Taylor Kim",
+      "kind": "user",
+      "preview": "Thanks for the photos from Saturday",
+      "time": "12/3/26",
+      "unread": 0,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "green"
+     },
+     {
+      "id": "sam",
+      "name": "Sam Rivera",
+      "kind": "user",
+      "preview": "Let's catch up next week",
+      "time": "12/3/26",
+      "unread": 0,
+      "muted": false,
+      "read": true,
+      "service": false,
+      "color": "pink"
+     },
+     {
+      "id": "books",
+      "name": "Riverside Books",
+      "kind": "channel",
+      "preview": "New arrivals this week",
+      "time": "12/2/26",
+      "unread": 0,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "orange"
+     },
+     {
+      "id": "casey",
+      "name": "Casey Brooks",
+      "kind": "user",
+      "preview": "The tickets are booked",
+      "time": "12/1/26",
+      "unread": 0,
+      "muted": false,
+      "read": false,
+      "service": false,
+      "color": "blue"
+     }
+    ],
+    "view": "chats",
+    "preset": "live",
+    "ticks": {},
+    "advancedScroll": 0,
+    "exportScroll": 0,
+    "progress": {
+     "chat": 1,
+     "chats": 11,
+     "name": "Design Team",
+     "messages": 700,
+     "total": 23357,
+     "overall": 0.33
+    },
+    "done": {
+     "files": 4,
+     "sizeMb": 61.4
+    },
+    "script": [
+     {
+      "type": "openMenu",
+      "at": 4
+     },
+     {
+      "type": "openSettings",
+      "at": 24
+     },
+     {
+      "type": "open",
+      "at": 40,
+      "page": "advanced"
+     },
+     {
+      "type": "scroll",
+      "at": 65,
+      "to": "end"
+     },
+     {
+      "type": "openExport",
+      "at": 100
+     },
+     {
+      "type": "toggle",
+      "at": 125,
+      "option": "stories"
+     },
+     {
+      "type": "toggle",
+      "at": 140,
+      "option": "music"
+     },
+     {
+      "type": "scroll",
+      "at": 155,
+      "to": "chats"
+     },
+     {
+      "type": "toggle",
+      "at": 165,
+      "option": "onlyMy.privateGroups"
+     },
+     {
+      "type": "toggle",
+      "at": 175,
+      "option": "privateChannels"
+     },
+     {
+      "type": "toggle",
+      "at": 183,
+      "option": "onlyMy.privateChannels"
+     },
+     {
+      "type": "toggle",
+      "at": 190,
+      "option": "publicGroups"
+     },
+     {
+      "type": "toggle",
+      "at": 205,
+      "option": "publicChannels"
+     },
+     {
+      "type": "scroll",
+      "at": 220,
+      "to": "end"
+     },
+     {
+      "type": "toggle",
+      "at": 245,
+      "option": "other"
+     },
+     {
+      "type": "format",
+      "at": 260,
+      "value": "json"
+     },
+     {
+      "type": "startExport",
+      "at": 285
+     },
+     {
+      "type": "progress",
+      "at": 300,
+      "messages": 4200,
+      "overall": 0.4
+     },
+     {
+      "type": "progress",
+      "at": 320,
+      "chat": 6,
+      "name": "Product Updates",
+      "messages": 310,
+      "total": 1840,
+      "overall": 0.7
+     },
+     {
+      "type": "finish",
+      "at": 340,
+      "files": 4,
+      "sizeMb": 61.4
+     }
+    ]
+   },
+   "preview": {
+    "image": "docs/library/previews/telegram-lite.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-telegram-lite-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 4,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 24,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 40,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 65,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 100,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 125,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 140,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 155,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 165,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 175,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 183,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 190,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 205,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 220,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 245,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 260,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 285,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 300,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 320,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 340,
      "kind": "click",
      "sfx": "click",
      "weight": "support"
