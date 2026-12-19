@@ -41,6 +41,11 @@ runScript(async () => {
       default: false,
       description: "Phone emulation: mobile viewport, touch and a mobile user agent",
     },
+    {
+      name: "master",
+      choices: ["prores4444"],
+      description: "Also keep capture.master.mov from the same frames: ProRes 4444 for later editing (large)",
+    },
     { name: "chrome", description: "Headless Chromium executable (default: Remotion's chrome-headless-shell)" },
   ] as const);
   for (const [name, value] of [
@@ -95,6 +100,7 @@ runScript(async () => {
         settleMs: args.settle,
         seed: args.seed,
         showCaret: args["show-caret"],
+        ...(args.master ? { master: args.master as "prores4444" } : {}),
       },
       (line) => emitProgress(line),
     );

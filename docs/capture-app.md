@@ -18,6 +18,7 @@ pnpm capture:app --url tests/fixtures/capture-app/page.html --script tests/fixtu
 | `--settle` | 1000 | Page-clock milliseconds the page runs after loading, before frame 0 |
 | `--seed` | 1 | Seed for the page's `Math.random` |
 | `--show-caret` | off | Keep the text caret; it blinks on the wall clock, so frames stop repeating |
+| `--master` | none | `prores4444` also keeps `capture.master.mov` from the same frames: ProRes 4444 (10-bit 4:4:4) for later editing, about 36 MB a second at 5760×3600, 60 fps; recorded in `capture.json` `master` (file, bytes, sha256) |
 | `--chrome` | Remotion's `chrome-headless-shell` | Another headless Chromium |
 
 One JSON line on stdout (the CLI contract). `capture.json` in the output records the URL, fps, frames, route, Chromium version, every input event with its frame and click coordinates (for cursor overlays and SFX cues), the steps and a SHA-256 per frame.

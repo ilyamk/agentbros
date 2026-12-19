@@ -166,6 +166,8 @@ export const walkthroughBeatSchema = z
   });
 export type WalkthroughBeat = z.infer<typeof walkthroughBeatSchema>;
 
+const CAPTURE_MASTER_SETTINGS = ["prores4444", "none"] as const;
+
 const viewportSchema = z.tuple([z.number().int().min(320), z.number().int().min(320)]);
 const ADAPTERS = ["gallery", "web", "replica"] as const;
 
@@ -200,6 +202,12 @@ export const walkthroughSourceSchema = z
     data: z.unknown().optional(),
     /** Network answers served instead of the real ones (seeded lists, a failing save). */
     mocks: z.array(captureMockSchema).optional(),
+    /**
+     * A master kept beside each capture.mp4 for later editing: `prores4444` writes capture.master.mov (ProRes 4444,
+     * 10-bit 4:4:4, about 36 MB a second at 5760x3600, 60 fps), `none` keeps only the mp4. Unset: on for the
+     * `master-4k60` profile, off for the rest (captureMasterFor). Never packaged.
+     */
+    master: z.enum(CAPTURE_MASTER_SETTINGS).optional(),
   })
   .strict()
   .refine((source) => (source.adapter === "replica") === Boolean(source.app), {
@@ -210,7 +218,7 @@ export type WalkthroughSource = z.infer<typeof walkthroughSourceSchema>;
 /**
  * A segment's own source, over the project's: every field it leaves out is the project's. A segment that changes the
  * adapter (or the replica app) starts from the defaults instead for what belongs to the other app (`urlTemplate`,
- * `app`, `viewport`, `data`, `mocks`) and keeps the rest (`theme`, `scale`, `settleMs`, `seed`, `mobile`).
+ * `app`, `viewport`, `data`, `mocks`) and keeps the rest (`theme`, `scale`, `settleMs`, `seed`, `mobile`, `master`).
  */
 export const walkthroughSourceOverrideSchema = z
   .object({
@@ -224,6 +232,7 @@ export const walkthroughSourceOverrideSchema = z
     mobile: z.boolean().optional(),
     data: z.unknown().optional(),
     mocks: z.array(captureMockSchema).optional(),
+    master: z.enum(CAPTURE_MASTER_SETTINGS).optional(),
   })
   .strict();
 
@@ -427,7 +436,7 @@ export const mergeData = (under: unknown, over: unknown): unknown =>
 
 /**
  * A segment's whole source: its override over the project's source. A segment of another adapter or replica app keeps
- * only the project's capture settings (theme, scale, settle time, seed, phone emulation); the app's own fields
+ * only the project's capture settings (theme, scale, settle time, seed, phone emulation, master); the app's own fields
  * (template, app, viewport, data, mocks) come from the override or the defaults. Throws a ZodError when the result is
  * not a valid source.
  */
@@ -446,8 +455,21 @@ export const segmentSource = (
         settleMs: project.settleMs,
         seed: project.seed,
         mobile: project.mobile,
+        ...(project.master ? { master: project.master } : {}),
       };
   return walkthroughSourceSchema.parse({ ...base, ...override, adapter });
+};
+
+/**
+ * The master a capture keeps beside its mp4: the source's `master`, else ProRes 4444 for the `master-4k60` profile (a
+ * final lesson, whose source the owner keeps for later editing) and none for the rest.
+ */
+export const captureMasterFor = (
+  source: Pick<WalkthroughSource, "master">,
+  profile: RenderProfileId,
+): "prores4444" | undefined => {
+  const setting = source.master ?? (profile === "master-4k60" ? "prores4444" : "none");
+  return setting === "none" ? undefined : setting;
 };
 
 export const walkthroughSchema = z

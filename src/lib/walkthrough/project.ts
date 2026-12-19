@@ -16,7 +16,8 @@ import { WalkthroughTimeError, type Take } from "./time";
  *   walkthrough/voice/<locale>/takes.json              text hash, voice and duration per take (the line cache)
  *   walkthrough/<chapter>/<locale>/capture-steps.json  capture:app script with url, size and duration
  *   walkthrough/<chapter>/<locale>/timeline.json       what the composition plays
- *   walkthrough/<chapter>/<locale>/capture/            capture.mp4 and capture.json
+ *   walkthrough/<chapter>/<locale>/capture/            capture.mp4 and capture.json (and capture.master.mov, the
+ *                                                      ProRes master for editing: never rendered or packaged)
  *
  * A chapter of several apps (`segments`) writes capture-steps.<segment>.json beside the timeline, records each segment
  * into capture/<segment>/ and merges their events and tracks onto the chapter's frames in capture/capture.json.

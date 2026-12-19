@@ -7,6 +7,14 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { CliErrorObject } from "../cli";
 import { launchChrome } from "./cdp";
+import {
+  MASTER_FILE,
+  masterEncodeArgs,
+  masterRecord,
+  mp4EncodeArgs,
+  type CaptureMaster,
+  type CaptureMasterRecord,
+} from "./encode";
 import { pageClockSource } from "./page-clock";
 import { planFrames, type CaptureMock, type CaptureStep, type FrameAction } from "./steps";
 import { describeTarget, targetResolverSource, type Box, type BoxPoint, type CaptureTarget } from "./target";
@@ -43,6 +51,14 @@ export {
   type CaptureStep,
   type FrameAction,
 } from "./steps";
+export {
+  CAPTURE_MASTERS,
+  MASTER_FILE,
+  masterEncodeArgs,
+  mp4EncodeArgs,
+  type CaptureMaster,
+  type CaptureMasterRecord,
+} from "./encode";
 export { captureTargetSchema, describeTarget, pointInBox, type Box, type BoxPoint, type CaptureTarget } from "./target";
 
 export type CaptureAppOptions = {
@@ -80,6 +96,11 @@ export type CaptureAppOptions = {
   mocks?: CaptureMock[];
   /** Scenario data, readable by the page as `window.__tourData`. */
   data?: unknown;
+  /**
+   * Also keep `capture.master.mov` from the same frames before they are deleted: ProRes 4444 (10-bit 4:4:4) for later
+   * editing. Large (see docs/walkthroughs.md); not with verify.
+   */
+  master?: CaptureMaster;
 };
 
 export type CaptureEvent = {
@@ -131,6 +152,8 @@ export type CaptureManifest = {
    */
   texts?: { from: number; hash: string }[];
   outputs: string[];
+  /** The ProRes master kept beside the mp4, when `master` was asked for. */
+  master?: CaptureMasterRecord;
   steps: CaptureStep[];
   /** Verify mode only: targets that could not be resolved. */
   issues?: CaptureIssue[];
@@ -172,7 +195,8 @@ export const captureApp = async (
 ): Promise<CaptureManifest> => {
   const verify = options.mode === "verify";
   const wantsMp4 = !verify && options.format !== "png";
-  if (wantsMp4 && spawnSync("ffmpeg", ["-version"]).status !== 0)
+  const master = verify ? undefined : options.master;
+  if ((wantsMp4 || master) && spawnSync("ffmpeg", ["-version"]).status !== 0)
     throw new CliErrorObject({
       code: "FFMPEG_MISSING",
       message: "ffmpeg not found; install it with `brew install ffmpeg`",
@@ -184,7 +208,10 @@ export const captureApp = async (
     throw new CliErrorObject({ code: "FILE_NOT_FOUND", message: `Chromium not found at ${chrome}` });
 
   if (!verify) mkdirSync(options.output, { recursive: true });
-  if (!verify && readdirSync(options.output).some((name) => /^f\d{5}\.png$|^capture\.(mp4|json)$/.test(name)))
+  if (
+    !verify &&
+    readdirSync(options.output).some((name) => /^f\d{5}\.png$|^capture\.(mp4|json|master\.mov)$/.test(name))
+  )
     throw new CliErrorObject({
       code: "FILE_EXISTS",
       message: `${options.output} already holds a capture; choose an empty directory`,
@@ -570,37 +597,24 @@ export const captureApp = async (
       };
     const outputs: string[] = [];
     if (options.format !== "mp4") outputs.push(path.join(options.output, "f%05d.png"));
+    const encode = (args: string[]) => {
+      const run = spawnSync("ffmpeg", args, { encoding: "utf8" });
+      if (run.status !== 0)
+        throw new CliErrorObject({ code: "FFMPEG_FAILED", message: run.stderr.trim() || "ffmpeg failed" });
+    };
+    const framePattern = path.join(framesDir, "f%05d.png");
     if (wantsMp4) {
       const mp4 = path.join(options.output, "capture.mp4");
-      const encode = spawnSync(
-        "ffmpeg",
-        [
-          "-y",
-          "-loglevel",
-          "error",
-          "-framerate",
-          String(options.fps),
-          "-i",
-          path.join(framesDir, "f%05d.png"),
-          "-vf",
-          "pad=ceil(iw/2)*2:ceil(ih/2)*2",
-          "-c:v",
-          "libx264",
-          "-pix_fmt",
-          "yuv420p",
-          "-crf",
-          "16",
-          "-preset",
-          "slow",
-          "-movflags",
-          "+faststart",
-          mp4,
-        ],
-        { encoding: "utf8" },
-      );
-      if (encode.status !== 0)
-        throw new CliErrorObject({ code: "FFMPEG_FAILED", message: encode.stderr.trim() || "ffmpeg failed" });
+      encode(mp4EncodeArgs(options.fps, framePattern, mp4));
       outputs.push(mp4);
+    }
+    let masterInfo: CaptureMasterRecord | undefined;
+    if (master) {
+      const file = path.join(options.output, MASTER_FILE);
+      progress(`encoding the ${master} master`);
+      encode(masterEncodeArgs(master, options.fps, framePattern, file));
+      masterInfo = await masterRecord(master, file);
+      outputs.push(file);
     }
     const manifestPath = path.join(options.output, "capture.json");
     outputs.push(manifestPath);
@@ -618,6 +632,7 @@ export const captureApp = async (
       frameHashes,
       texts,
       outputs,
+      ...(masterInfo ? { master: { ...masterInfo, file: MASTER_FILE } } : {}),
       steps: options.steps,
     };
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
