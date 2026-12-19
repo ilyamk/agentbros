@@ -55,7 +55,6 @@ const demoProps: MacSettingsProps = {
         id: "alex",
         kind: "google",
         name: "Alex Morgan",
-        email: "alex.morgan@example.com",
         services: ["mail", "contacts", "calendars", "notes"],
       },
     },

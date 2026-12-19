@@ -52,8 +52,13 @@ import {
 const accountSchema = z.object({
   id: z.string().describe("Locale-independent id: layout target account.<id>, open event's `account`"),
   kind: z.enum(["icloud", "google", "exchange", "yahoo", "aol", "other"]).describe("Account type (its icon)"),
-  name: z.string().describe("Row title, e.g. 'Alex Morgan' or 'work@example.com'"),
-  email: z.string().optional().describe("Address: the account page's subtitle and title"),
+  name: z.string().describe("Row title, e.g. 'Alex Morgan' or 'Work'"),
+  email: z
+    .string()
+    .optional()
+    .describe(
+      "Address (optional, a lesson's demo data): the account page's subtitle and title; the name stands in without one",
+    ),
   services: z
     .array(z.enum(DATACLASSES))
     .default(["mail", "contacts", "calendars", "notes"])
@@ -93,8 +98,8 @@ export const macSettingsEventSchema = z.discriminatedUnion("type", [
 const ALL: z.output<typeof accountSchema>["services"] = ["mail", "contacts", "calendars", "notes"];
 export const defaultSettingsAccounts: z.output<typeof accountSchema>[] = [
   { id: "icloud", kind: "icloud", name: "iCloud", services: ALL },
-  { id: "alex", kind: "google", name: "Alex Morgan", email: "alex.morgan@example.com", services: ALL },
-  { id: "work", kind: "google", name: "work@example.com", email: "work@example.com", services: ALL },
+  { id: "alex", kind: "google", name: "Alex Morgan", services: ALL },
+  { id: "work", kind: "google", name: "Work", services: ALL },
 ];
 
 export const macSettingsSchema = z.object({

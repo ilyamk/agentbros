@@ -119,7 +119,7 @@ export const appleMailSchema = z.object({
     .default([
       { id: "icloud", name: "iCloud", count: 4 },
       { id: "alex", name: "Alex Morgan", count: 96 },
-      { id: "work", name: "work@example.com", count: 28 },
+      { id: "work", name: "Work", count: 28 },
     ])
     .describe("Accounts under Smart Mailboxes"),
   messages: z
@@ -135,7 +135,7 @@ export const appleMailSchema = z.object({
       },
       {
         sender: "Jordan Lee",
-        account: "work@example.com",
+        account: "Work",
         time: "09:52",
         subject: "Design review on Thursday",
         preview: "Could we move the review to 3 pm? I would like to walk through the new onboarding screens.",
@@ -151,7 +151,7 @@ export const appleMailSchema = z.object({
       },
       {
         sender: "Taylor Kim",
-        account: "work@example.com",
+        account: "Work",
         time: "08:41",
         subject: "Invoice #2042",
         preview: "Please find the invoice for November attached. Let me know if anything needs changing.",
@@ -175,7 +175,7 @@ export const appleMailSchema = z.object({
       },
       {
         sender: "Product Weekly",
-        account: "work@example.com",
+        account: "Work",
         time: "Yesterday",
         subject: "Five ideas for better onboarding",
         preview: "This week: short tours, progressive disclosure and why empty states matter.",
@@ -197,6 +197,12 @@ export const appleMailSchema = z.object({
     .default("none")
     .describe("Sheet at frame 0: none, the email step, the provider list, or the list with the Google alert"),
   email: z.string().default("").describe("Text already in the email field"),
+  // macOS shows its example address here (AccountsUISettings Localizable.loctable, EXAMPLE_EMAIL_ADDRESS, the same
+  // in en and ru); tracked code holds no addresses, so a lesson passes it through walkthrough.json `data`.
+  emailPlaceholder: z
+    .string()
+    .default("")
+    .describe("Grey placeholder in the empty email field (macOS: its example address)"),
   scroll: z.number().min(0).optional().describe("Sheet content scroll at frame 0 (default: 39 with the provider list)"),
   selected: z.number().int().min(0).optional().describe("Selected message row"),
   hover: z.string().optional().describe("Initial hover target"),
@@ -604,7 +610,7 @@ const Sheet: React.FC<{ p: Parsed; s: MailState }> = ({ p, s }) => {
             }}
           >
             <Label x={9} cy={SC.field[3] / 2} size={15} color={typed ? "#EDEDED" : "#7E7E80"}>
-              {typed ? s.email : textOf(MAIL_LABELS.emailPlaceholder, loc)}
+              {typed ? s.email : p.emailPlaceholder}
             </Label>
             {s.caret && s.sheetT > 0.9 && s.alertT < 0.1 ? (
               <div

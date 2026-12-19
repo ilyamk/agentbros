@@ -1219,6 +1219,7 @@
         "accounts",
         "active",
         "email",
+        "emailPlaceholder",
         "height",
         "hover",
         "locale",
@@ -1253,7 +1254,7 @@
               {
                 "count": 28,
                 "id": "work",
-                "name": "work@example.com"
+                "name": "Work"
               }
             ],
             "description": "Accounts under Smart Mailboxes",
@@ -1290,6 +1291,11 @@
           "email": {
             "default": "",
             "description": "Text already in the email field",
+            "type": "string"
+          },
+          "emailPlaceholder": {
+            "default": "",
+            "description": "Grey placeholder in the empty email field (macOS: its example address)",
             "type": "string"
           },
           "height": {
@@ -1368,7 +1374,7 @@
                 "unread": true
               },
               {
-                "account": "work@example.com",
+                "account": "Work",
                 "preview": "Could we move the review to 3 pm? I would like to walk through the new onboarding screens.",
                 "sender": "Jordan Lee",
                 "subject": "Design review on Thursday",
@@ -1384,7 +1390,7 @@
                 "unread": true
               },
               {
-                "account": "work@example.com",
+                "account": "Work",
                 "preview": "Please find the invoice for November attached. Let me know if anything needs changing.",
                 "sender": "Taylor Kim",
                 "subject": "Invoice #2042",
@@ -1408,7 +1414,7 @@
                 "unread": false
               },
               {
-                "account": "work@example.com",
+                "account": "Work",
                 "preview": "This week: short tours, progressive disclosure and why empty states matter.",
                 "sender": "Product Weekly",
                 "subject": "Five ideas for better onboarding",
@@ -1887,6 +1893,7 @@
           "progress",
           "sheet",
           "email",
+          "emailPlaceholder",
           "script"
         ],
         "type": "object"
@@ -38757,7 +38764,6 @@
                 ]
               },
               {
-                "email": "alex.morgan@example.com",
                 "id": "alex",
                 "kind": "google",
                 "name": "Alex Morgan",
@@ -38769,10 +38775,9 @@
                 ]
               },
               {
-                "email": "work@example.com",
                 "id": "work",
                 "kind": "google",
-                "name": "work@example.com",
+                "name": "Work",
                 "services": [
                   "mail",
                   "contacts",
@@ -38786,7 +38791,7 @@
               "additionalProperties": false,
               "properties": {
                 "email": {
-                  "description": "Address: the account page's subtitle and title",
+                  "description": "Address (optional, a lesson's demo data): the account page's subtitle and title; the name stands in without one",
                   "type": "string"
                 },
                 "id": {
@@ -38806,7 +38811,7 @@
                   "type": "string"
                 },
                 "name": {
-                  "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'",
+                  "description": "Row title, e.g. 'Alex Morgan' or 'Work'",
                   "type": "string"
                 },
                 "services": {
@@ -39153,7 +39158,7 @@
                       "additionalProperties": false,
                       "properties": {
                         "email": {
-                          "description": "Address: the account page's subtitle and title",
+                          "description": "Address (optional, a lesson's demo data): the account page's subtitle and title; the name stands in without one",
                           "type": "string"
                         },
                         "id": {
@@ -39173,7 +39178,7 @@
                           "type": "string"
                         },
                         "name": {
-                          "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'",
+                          "description": "Row title, e.g. 'Alex Morgan' or 'Work'",
                           "type": "string"
                         },
                         "services": {
@@ -283423,9 +283428,7 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code",
-                  "macos-settings",
-                  "apple-mail"
+                  "claude-code"
                 ],
                 "type": "string"
               },
@@ -283970,9 +283973,7 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code",
-              "macos-settings",
-              "apple-mail"
+              "claude-code"
             ],
             "type": "string"
           },
@@ -284987,9 +284988,7 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code",
-                  "macos-settings",
-                  "apple-mail"
+                  "claude-code"
                 ],
                 "type": "string"
               },
@@ -285277,9 +285276,7 @@
                 "enum": [
                   "finder",
                   "codex",
-                  "claude-code",
-                  "macos-settings",
-                  "apple-mail"
+                  "claude-code"
                 ],
                 "type": "string"
               },
@@ -285478,9 +285475,7 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code",
-              "macos-settings",
-              "apple-mail"
+              "claude-code"
             ],
             "type": "string"
           },
@@ -285637,9 +285632,7 @@
             "enum": [
               "finder",
               "codex",
-              "claude-code",
-              "macos-settings",
-              "apple-mail"
+              "claude-code"
             ],
             "type": "string"
           },

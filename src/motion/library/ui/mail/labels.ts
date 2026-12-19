@@ -40,7 +40,6 @@ export const MAIL_LABELS = {
   // the Add Account sheet
   addAccountTitle: L("Add Account", "Новый аккаунт", "AUS#ADD_ACCOUNT_TITLE"),
   enterEmail: L("Enter your email address", "Введите свой адрес e\u2011mail", "AUS#ENTER_YOUR_EMAIL_ADDRESS"),
-  emailPlaceholder: L("user@example.com", "user@example.com", "AUS#EXAMPLE_EMAIL_ADDRESS"),
   signInLead: L(
     "Sign in to your mail account provider\nor ",
     "Войдите в\u00a0учетную запись почты или\u00a0",

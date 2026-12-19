@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "d80f14b3496410816be03e67d5e64a70c5395228c9c34f852f4e358da4e3fb1c",
+ "sourceHash": "ecc800f2b4519d6a1473e2e69b56de625a89f7d8fd9047cddb1b4b999f9c5f79",
  "items": [
   {
    "id": "type-semantic-word",
@@ -28150,7 +28150,6 @@
         "id": "alex",
         "kind": "google",
         "name": "Alex Morgan",
-        "email": "alex.morgan@example.com",
         "services": [
          "mail",
          "contacts",
@@ -28161,8 +28160,7 @@
        {
         "id": "work",
         "kind": "google",
-        "name": "work@example.com",
-        "email": "work@example.com",
+        "name": "Work",
         "services": [
          "mail",
          "contacts",
@@ -28194,10 +28192,10 @@
         },
         "name": {
          "type": "string",
-         "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'"
+         "description": "Row title, e.g. 'Alex Morgan' or 'Work'"
         },
         "email": {
-         "description": "Address: the account page's subtitle and title",
+         "description": "Address (optional, a lesson's demo data): the account page's subtitle and title; the name stands in without one",
          "type": "string"
         },
         "services": {
@@ -28557,10 +28555,10 @@
             },
             "name": {
              "type": "string",
-             "description": "Row title, e.g. 'Alex Morgan' or 'work@example.com'"
+             "description": "Row title, e.g. 'Alex Morgan' or 'Work'"
             },
             "email": {
-             "description": "Address: the account page's subtitle and title",
+             "description": "Address (optional, a lesson's demo data): the account page's subtitle and title; the name stands in without one",
              "type": "string"
             },
             "services": {
@@ -28711,7 +28709,6 @@
       "id": "alex",
       "kind": "google",
       "name": "Alex Morgan",
-      "email": "alex.morgan@example.com",
       "services": [
        "mail",
        "contacts",
@@ -28722,8 +28719,7 @@
      {
       "id": "work",
       "kind": "google",
-      "name": "work@example.com",
-      "email": "work@example.com",
+      "name": "Work",
       "services": [
        "mail",
        "contacts",
@@ -28987,7 +28983,7 @@
        },
        {
         "id": "work",
-        "name": "work@example.com",
+        "name": "Work",
         "count": 28
        }
       ],
@@ -29029,7 +29025,7 @@
        },
        {
         "sender": "Jordan Lee",
-        "account": "work@example.com",
+        "account": "Work",
         "time": "09:52",
         "subject": "Design review on Thursday",
         "preview": "Could we move the review to 3 pm? I would like to walk through the new onboarding screens.",
@@ -29045,7 +29041,7 @@
        },
        {
         "sender": "Taylor Kim",
-        "account": "work@example.com",
+        "account": "Work",
         "time": "08:41",
         "subject": "Invoice #2042",
         "preview": "Please find the invoice for November attached. Let me know if anything needs changing.",
@@ -29069,7 +29065,7 @@
        },
        {
         "sender": "Product Weekly",
-        "account": "work@example.com",
+        "account": "Work",
         "time": "Yesterday",
         "subject": "Five ideas for better onboarding",
         "preview": "This week: short tours, progressive disclosure and why empty states matter.",
@@ -29185,6 +29181,11 @@
      "email": {
       "default": "",
       "description": "Text already in the email field",
+      "type": "string"
+     },
+     "emailPlaceholder": {
+      "default": "",
+      "description": "Grey placeholder in the empty email field (macOS: its example address)",
       "type": "string"
      },
      "scroll": {
@@ -29539,6 +29540,7 @@
      "progress",
      "sheet",
      "email",
+     "emailPlaceholder",
      "script"
     ],
     "additionalProperties": false
@@ -29581,7 +29583,7 @@
      },
      {
       "id": "work",
-      "name": "work@example.com",
+      "name": "Work",
       "count": 28
      }
     ],
@@ -29596,7 +29598,7 @@
      },
      {
       "sender": "Jordan Lee",
-      "account": "work@example.com",
+      "account": "Work",
       "time": "09:52",
       "subject": "Design review on Thursday",
       "preview": "Could we move the review to 3 pm? I would like to walk through the new onboarding screens.",
@@ -29612,7 +29614,7 @@
      },
      {
       "sender": "Taylor Kim",
-      "account": "work@example.com",
+      "account": "Work",
       "time": "08:41",
       "subject": "Invoice #2042",
       "preview": "Please find the invoice for November attached. Let me know if anything needs changing.",
@@ -29636,7 +29638,7 @@
      },
      {
       "sender": "Product Weekly",
-      "account": "work@example.com",
+      "account": "Work",
       "time": "Yesterday",
       "subject": "Five ideas for better onboarding",
       "preview": "This week: short tours, progressive disclosure and why empty states matter.",
@@ -29653,6 +29655,7 @@
     },
     "sheet": "none",
     "email": "",
+    "emailPlaceholder": "",
     "script": [
      {
       "type": "openSheet",
