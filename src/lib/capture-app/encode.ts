@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { createReadStream, statSync } from "node:fs";
+import path from "node:path";
 
 /**
  * ffmpeg arguments that turn a capture's PNG frames (`f%05d.png`) into its files: the working `capture.mp4` (H.264,
@@ -12,6 +13,31 @@ export const CAPTURE_MASTERS = ["prores4444"] as const;
 export type CaptureMaster = (typeof CAPTURE_MASTERS)[number];
 
 export const MASTER_FILE = "capture.master.mov";
+
+/**
+ * Where masters live: under `out/` (git-ignored), never under `public/`. A master runs to gigabytes a minute, and
+ * every bundler that copies `public/` (QA evidence, longform, reels, smoke renders) would copy it too.
+ * Walkthroughs: `out/<project>/masters/<chapter>/<locale>/[<segment>/]`; `capture:app`: `--master-dir`, by default
+ * `out/capture-masters/<output folder name>/`.
+ */
+export const defaultMasterDir = (root: string, output: string) =>
+  path.join(root, "out", "capture-masters", path.basename(path.resolve(output)));
+
+/** The reason a master folder is refused, or undefined: it must not be inside `<root>/public`. */
+export const masterDirProblem = (root: string, dir: string) => {
+  const relative = path.relative(path.resolve(root, "public"), path.resolve(root, dir));
+  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative))
+    ? `a capture master may not be written under public/ (${dir}): bundlers copy public/; use a folder under out/`
+    : undefined;
+};
+
+/** The path a manifest records: relative to the repository root when inside it, else absolute. */
+export const recordedPath = (root: string, file: string) => {
+  const relative = path.relative(root, file);
+  return relative.startsWith("..") || path.isAbsolute(relative)
+    ? path.resolve(file)
+    : relative.split(path.sep).join("/");
+};
 
 /**
  * ProRes 4444 (prores_ks profile 4), 10-bit 4:4:4. Capture frames are opaque screenshots (the page is never given a

@@ -14,7 +14,7 @@ export type SegmentPart = {
   to: number;
   /** public/-relative capture.mp4 of the segment. */
   file: string;
-  /** public/-relative capture.master.mov of the segment, when it kept one (never rendered or packaged). */
+  /** Repository-relative capture.master.mov of the segment (under out/), when it kept one; never rendered or packaged. */
   master?: string;
   manifest: {
     url: string;
@@ -34,7 +34,7 @@ export type MergedSegment = {
   from: number;
   to: number;
   file: string;
-  /** The segment's ProRes master for later editing, when it kept one. */
+  /** The segment's ProRes master for later editing (repository-relative, under out/), when it kept one. */
   master?: string;
   url: string;
   viewport: [number, number];

@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { masterEncodeArgs, masterRecord, mp4EncodeArgs, MASTER_FILE } from "../src/lib/capture-app/encode";
+import { captureApp } from "../src/lib/capture-app";
+import {
+  defaultMasterDir,
+  masterDirProblem,
+  masterEncodeArgs,
+  masterRecord,
+  mp4EncodeArgs,
+  recordedPath,
+  MASTER_FILE,
+} from "../src/lib/capture-app/encode";
 import { packageChapters } from "../src/lib/walkthrough/package-run";
 import { walkthroughPaths } from "../src/lib/walkthrough/project";
 import { mergeSegmentCaptures } from "../src/lib/walkthrough/segments";
@@ -62,15 +71,71 @@ test("a segment keeps the project's master, also in another app, unless it sets 
   assert.equal(segmentSource(unset, { adapter: "replica", app: "finder" }).master, undefined);
 });
 
-test("merged segment captures list each segment's master beside its mp4", () => {
+test("merged segment captures list each segment's master path under out/", () => {
   const manifest = { url: "x", fps: 60, frames: 10, width: 100, height: 100, scale: 1, events: [] };
   const merged = mergeSegmentCaptures([
-    { id: "a", from: 0, to: 10, file: "p/a/capture.mp4", master: "p/a/capture.master.mov", manifest },
+    {
+      id: "a",
+      from: 0,
+      to: 10,
+      file: "p/a/capture.mp4",
+      master: "out/demo/masters/c/en/a/capture.master.mov",
+      manifest,
+    },
     { id: "b", from: 10, to: 20, file: "p/b/capture.mp4", manifest },
   ]);
-  assert.equal(merged.segments[0]!.master, "p/a/capture.master.mov");
+  assert.equal(merged.segments[0]!.master, "out/demo/masters/c/en/a/capture.master.mov");
   assert.equal(merged.segments[0]!.file, "p/a/capture.mp4");
   assert.equal("master" in merged.segments[1]!, false);
+});
+
+test("masters live under out/, and a folder under public/ is refused", async () => {
+  const root = path.resolve("/repo");
+  const paths = walkthroughPaths(root, "demo");
+  const inPublic = (file: string) => !path.relative(path.join(root, "public"), file).startsWith("..");
+  for (const dir of [paths.masterDir("intro", "en"), paths.masterDir("intro", "en", "finder")]) {
+    assert.equal(inPublic(dir), false, dir);
+    assert.equal(masterDirProblem(root, dir), undefined);
+    assert.ok(dir.startsWith(path.join(root, "out", "demo", "masters")));
+  }
+  assert.equal(paths.masterDir("intro", "en", "finder"), path.join(root, "out/demo/masters/intro/en/finder"));
+  // capture:app's default is a sibling under out/, even for an output under public/.
+  const fallback = defaultMasterDir(root, path.join(root, "public/projects/demo/capture/hero"));
+  assert.equal(fallback, path.join(root, "out/capture-masters/hero"));
+  assert.equal(masterDirProblem(root, fallback), undefined);
+  for (const bad of ["public", "public/projects/demo/walkthrough/intro/en/capture", path.join(root, "public/x")])
+    assert.match(masterDirProblem(root, bad) ?? "", /may not be written under public/);
+  assert.equal(masterDirProblem(root, "publicity/x"), undefined);
+  assert.equal(
+    recordedPath(root, path.join(root, "out/demo/masters/intro/en/capture.master.mov")),
+    "out/demo/masters/intro/en/capture.master.mov",
+  );
+  assert.equal(recordedPath(root, "/elsewhere/capture.master.mov"), path.resolve("/elsewhere/capture.master.mov"));
+  // captureApp refuses it before it starts a browser or writes anything.
+  const dir = mkdtempSync(path.join(tmpdir(), "capture-master-refuse-"));
+  try {
+    await assert.rejects(
+      captureApp({
+        url: "about:blank",
+        steps: [],
+        fps: 30,
+        durationSec: 1,
+        output: path.join(dir, "public", "cap"),
+        width: 320,
+        height: 320,
+        scale: 1,
+        format: "mp4",
+        settleMs: 0,
+        seed: 1,
+        root: dir,
+        master: { kind: "prores4444", dir: path.join(dir, "public", "cap") },
+      }),
+      /may not be written under public/,
+    );
+    assert.equal(existsSync(path.join(dir, "public")), false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("the master encodes from real frames and is recorded with its size and hash", { skip: !hasFfmpeg }, async () => {
@@ -117,6 +182,9 @@ test("walkthrough:package never ships the capture master", { skip: !hasFfmpeg },
     mkdirSync(captureDir, { recursive: true });
     writeFileSync(paths.timeline(chapter, "en"), JSON.stringify(timeline));
     writeFileSync(path.join(captureDir, "capture.json"), JSON.stringify({ frames: 1, events: [] }));
+    // Where masters live (out/<id>/masters/…), and a stray one in the capture folder: neither is shipped.
+    mkdirSync(paths.masterDir(chapter, "en"), { recursive: true });
+    writeFileSync(path.join(paths.masterDir(chapter, "en"), MASTER_FILE), "not a real master");
     writeFileSync(path.join(captureDir, MASTER_FILE), "not a real master");
     const seconds = String(Math.ceil(timeline.durationInFrames / timeline.fps) + 1);
     const video = (output: string, audio: boolean) => {

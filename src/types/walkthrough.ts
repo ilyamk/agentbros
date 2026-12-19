@@ -203,8 +203,8 @@ export const walkthroughSourceSchema = z
     /** Network answers served instead of the real ones (seeded lists, a failing save). */
     mocks: z.array(captureMockSchema).optional(),
     /**
-     * A master kept beside each capture.mp4 for later editing: `prores4444` writes capture.master.mov (ProRes 4444,
-     * 10-bit 4:4:4, about 36 MB a second at 5760x3600, 60 fps), `none` keeps only the mp4. Unset: on for the
+     * A master of each capture for later editing: `prores4444` writes capture.master.mov (ProRes 4444, 10-bit 4:4:4,
+     * about 36 MB a second at 5760x3600, 60 fps) under out/<project>/masters/, `none` keeps only the mp4. Unset: on for the
      * `master-4k60` profile, off for the rest (captureMasterFor). Never packaged.
      */
     master: z.enum(CAPTURE_MASTER_SETTINGS).optional(),

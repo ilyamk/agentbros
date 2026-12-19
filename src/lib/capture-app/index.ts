@@ -9,9 +9,11 @@ import { CliErrorObject } from "../cli";
 import { launchChrome } from "./cdp";
 import {
   MASTER_FILE,
+  masterDirProblem,
   masterEncodeArgs,
   masterRecord,
   mp4EncodeArgs,
+  recordedPath,
   type CaptureMaster,
   type CaptureMasterRecord,
 } from "./encode";
@@ -53,7 +55,9 @@ export {
 } from "./steps";
 export {
   CAPTURE_MASTERS,
+  defaultMasterDir,
   MASTER_FILE,
+  masterDirProblem,
   masterEncodeArgs,
   mp4EncodeArgs,
   type CaptureMaster,
@@ -98,9 +102,12 @@ export type CaptureAppOptions = {
   data?: unknown;
   /**
    * Also keep `capture.master.mov` from the same frames before they are deleted: ProRes 4444 (10-bit 4:4:4) for later
-   * editing. Large (see docs/walkthroughs.md); not with verify.
+   * editing, written into `dir`, which must lie outside `public/` (a folder under `out/`: see `defaultMasterDir`).
+   * Large (see docs/walkthroughs.md); not with verify.
    */
-  master?: CaptureMaster;
+  master?: { kind: CaptureMaster; dir: string };
+  /** Repository root: the manifest records the master's path relative to it; `public/` under it is refused. */
+  root?: string;
 };
 
 export type CaptureEvent = {
@@ -152,7 +159,7 @@ export type CaptureManifest = {
    */
   texts?: { from: number; hash: string }[];
   outputs: string[];
-  /** The ProRes master kept beside the mp4, when `master` was asked for. */
+  /** The ProRes master, when `master` was asked for: `file` relative to the repository root (under out/). */
   master?: CaptureMasterRecord;
   steps: CaptureStep[];
   /** Verify mode only: targets that could not be resolved. */
@@ -196,6 +203,17 @@ export const captureApp = async (
   const verify = options.mode === "verify";
   const wantsMp4 = !verify && options.format !== "png";
   const master = verify ? undefined : options.master;
+  const root = path.resolve(options.root ?? process.cwd());
+  const masterFile = master ? path.resolve(root, master.dir, MASTER_FILE) : undefined;
+  if (master) {
+    const problem = masterDirProblem(root, master.dir);
+    if (problem) throw new CliErrorObject({ code: "INVALID_INPUT", message: problem });
+    if (existsSync(masterFile!))
+      throw new CliErrorObject({
+        code: "FILE_EXISTS",
+        message: `${masterFile} already holds a capture master; remove it or choose another folder`,
+      });
+  }
   if ((wantsMp4 || master) && spawnSync("ffmpeg", ["-version"]).status !== 0)
     throw new CliErrorObject({
       code: "FFMPEG_MISSING",
@@ -208,10 +226,7 @@ export const captureApp = async (
     throw new CliErrorObject({ code: "FILE_NOT_FOUND", message: `Chromium not found at ${chrome}` });
 
   if (!verify) mkdirSync(options.output, { recursive: true });
-  if (
-    !verify &&
-    readdirSync(options.output).some((name) => /^f\d{5}\.png$|^capture\.(mp4|json|master\.mov)$/.test(name))
-  )
+  if (!verify && readdirSync(options.output).some((name) => /^f\d{5}\.png$|^capture\.(mp4|json)$/.test(name)))
     throw new CliErrorObject({
       code: "FILE_EXISTS",
       message: `${options.output} already holds a capture; choose an empty directory`,
@@ -609,12 +624,12 @@ export const captureApp = async (
       outputs.push(mp4);
     }
     let masterInfo: CaptureMasterRecord | undefined;
-    if (master) {
-      const file = path.join(options.output, MASTER_FILE);
-      progress(`encoding the ${master} master`);
-      encode(masterEncodeArgs(master, options.fps, framePattern, file));
-      masterInfo = await masterRecord(master, file);
-      outputs.push(file);
+    if (master && masterFile) {
+      mkdirSync(path.dirname(masterFile), { recursive: true });
+      progress(`encoding the ${master.kind} master into ${recordedPath(root, masterFile)}`);
+      encode(masterEncodeArgs(master.kind, options.fps, framePattern, masterFile));
+      masterInfo = await masterRecord(master.kind, masterFile);
+      outputs.push(masterFile);
     }
     const manifestPath = path.join(options.output, "capture.json");
     outputs.push(manifestPath);
@@ -632,7 +647,7 @@ export const captureApp = async (
       frameHashes,
       texts,
       outputs,
-      ...(masterInfo ? { master: { ...masterInfo, file: MASTER_FILE } } : {}),
+      ...(masterInfo ? { master: { ...masterInfo, file: recordedPath(root, masterInfo.file) } } : {}),
       steps: options.steps,
     };
     writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);

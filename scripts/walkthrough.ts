@@ -1055,10 +1055,12 @@ runScript(async () => {
         capture: import("../src/lib/walkthrough/time").ChapterCapture,
         output: string,
         source: import("../src/types/walkthrough").WalkthroughSource,
+        masterDir: string,
       ) => {
-        // A lossless-for-editing master beside the mp4 (master-4k60 by default); read from the script, not the
-        // compiled steps, so turning it on or off needs no walkthrough:time.
-        const master = verify ? undefined : captureMasterFor(source, script.profile);
+        // A lossless-for-editing master (master-4k60 by default) under out/, never public/; read from the script,
+        // not the compiled steps, so turning it on or off needs no walkthrough:time.
+        const kind = verify ? undefined : captureMasterFor(source, script.profile);
+        const master = kind ? { kind, dir: masterDir } : undefined;
         emitProgress(`${verify ? "Verifying" : "Capturing"} ${label} (${locale}): ${capture.durationSec.toFixed(1)} s`);
         // A replica plays on the host page, built (or reused) here and opened from a file.
         const manifest = await captureApp(
@@ -1078,7 +1080,7 @@ runScript(async () => {
             settleMs: capture.settleMs,
             seed: capture.seed,
             mode: verify ? "verify" : "capture",
-            ...(master ? { master } : {}),
+            ...(master ? { master, root: ROOT } : {}),
           },
           (line) => emitProgress(`${label}: ${line}`),
         );
@@ -1127,9 +1129,16 @@ runScript(async () => {
               message: `${chapter.id} (${locale}) is already captured; pass --replace once the user agrees to record it again`,
             });
           rmSync(output, { recursive: true, force: true });
+          rmSync(paths.masterDir(chapter.id, locale), { recursive: true, force: true });
         }
         if (!segments) {
-          const { manifest, absentFocus } = await record(chapter.id, capture, output, script.source);
+          const { manifest, absentFocus } = await record(
+            chapter.id,
+            capture,
+            output,
+            script.source,
+            paths.masterDir(chapter.id, locale),
+          );
           reports.push({
             chapter: chapter.id,
             frames: manifest.frames,
@@ -1153,6 +1162,7 @@ runScript(async () => {
             segment,
             dir,
             segmentSource(script.source, own),
+            paths.masterDir(chapter.id, locale, segment.segment),
           );
           issues.push(
             ...(manifest.issues ?? []).map((issue) => ({
@@ -1168,14 +1178,7 @@ runScript(async () => {
             from: segment.from,
             to: segment.to,
             file: paths.segmentCapturePublic(chapter.id, locale, segment.segment),
-            ...(manifest.master
-              ? {
-                  master: path.posix.join(
-                    path.posix.dirname(paths.segmentCapturePublic(chapter.id, locale, segment.segment)),
-                    manifest.master.file,
-                  ),
-                }
-              : {}),
+            ...(manifest.master ? { master: manifest.master.file } : {}),
             // The script's address (replica:<app>), not the host page's file path on this machine.
             manifest: { ...manifest, url: segment.url },
           });
