@@ -17,6 +17,13 @@ import {
   onlyMyOf,
   toggleTick,
 } from "../src/motion/library/ui/telegram/model";
+import { macContactsDefaults, macContactsLayout } from "../src/motion/library/ui/MacContacts";
+import { CONTACTS_LABELS, contactsSelected, vcardName } from "../src/motion/library/ui/contacts/labels";
+import { appStoreDefaults, appStoreLayout } from "../src/motion/library/ui/AppStore";
+import { resolveAppStore } from "../src/motion/library/ui/appstore/model";
+import { APP_STORE_LABELS, ratingsCaption } from "../src/motion/library/ui/appstore/labels";
+import { FINDER_LABELS, finderText } from "../src/motion/library/ui/finder/labels";
+import { finderDownloadsProps } from "../src/motion/library/ui/finder/downloads";
 
 const layouts = {
   "macos-finder": (frame: number) => macFinderLayout(macFinderDefaults, frame),
@@ -65,6 +72,24 @@ const layouts = {
       },
       frame,
     ),
+  "macos-contacts": (frame: number) =>
+    macContactsLayout(
+      {
+        ...macContactsDefaults,
+        total: 313,
+        script: [
+          { type: "selectAll", at: 20 },
+          { type: "openMenu", at: 40 },
+          { type: "highlight", at: 50, item: "vcard" },
+          { type: "exportVcard", at: 80 },
+          { type: "closeSheet", at: 150 },
+        ],
+      },
+      frame,
+    ),
+  "app-store": (frame: number) =>
+    appStoreLayout({ ...appStoreDefaults, script: [{ type: "get", at: 20, duration: 60 }] }, frame),
+  "macos-finder-downloads-ru": (frame: number) => macFinderLayout(finderDownloadsProps("ru"), frame),
 };
 
 for (const [id, layout] of Object.entries(layouts))
@@ -84,11 +109,18 @@ for (const [id, layout] of Object.entries(layouts))
 
 test("every macOS replica label has English and Russian text and names its .loctable source", () => {
   for (const [table, labels] of Object.entries({ settings: SETTINGS_LABELS, mail: MAIL_LABELS, telegram: TG_LABELS }))
-    for (const [key, label] of Object.entries(labels as Record<string, { en: string; ru: string; source: string }>)) {
-      assert.ok(label.en.trim() || key === "signInTail", `${table}.${key}: en`);
-      assert.ok(label.ru.trim(), `${table}.${key}: ru`);
-      assert.match(label.source, /^[A-Z]+#/, `${table}.${key}: source`);
-    }
+    for (const [table, labels] of Object.entries({
+      settings: SETTINGS_LABELS,
+      mail: MAIL_LABELS,
+      contacts: CONTACTS_LABELS,
+      appStore: APP_STORE_LABELS,
+      finder: FINDER_LABELS,
+    }))
+      for (const [key, label] of Object.entries(labels as Record<string, { en: string; ru: string; source: string }>)) {
+        assert.ok(label.en.trim() || key === "signInTail", `${table}.${key}: en`);
+        assert.ok(label.ru.trim(), `${table}.${key}: ru`);
+        assert.match(label.source, /^[A-Z]+#/, `${table}.${key}: source`);
+      }
 });
 
 test("Mail's status lines use Russian plural forms", () => {
@@ -186,4 +218,71 @@ test("Telegram's main menu: Settings is a target and opening Settings closes the
   const after = telegramLiteLayout({ view: "menu", script: [{ type: "openSettings", at: 0 }] }, 20);
   assert.ok(after["settings.advanced"]);
   assert.equal(after["menu.settings"], undefined);
+});
+
+test("Contacts names the exported vCard after My Card and counts the selection, in both languages", () => {
+  assert.equal(vcardName("Alex Morgan", 313, "en"), "Alex Morgan and 312 others");
+  assert.equal(vcardName("Alex Morgan", 313, "en", true), "Alex Morgan and 312 others.vcf");
+  assert.equal(vcardName("Alex Morgan", 313, "ru"), "Alex Morgan и\u00a0еще 312");
+  assert.equal(vcardName("Alex Morgan", 1, "en"), "Alex Morgan");
+  assert.equal(contactsSelected(13467, "en"), "13,467 Contacts Selected");
+  assert.equal(contactsSelected(13467, "ru"), "Выбрано контактов: 13\u00a0467");
+});
+
+test("Contacts: the Export submenu and the save sheet appear as scripted, and the sheet takes the targets", () => {
+  const props = {
+    script: [
+      { type: "openMenu" as const, at: 10 },
+      { type: "highlight" as const, at: 20, item: "export" },
+      { type: "exportVcard" as const, at: 40 },
+    ],
+  };
+  assert.equal(macContactsLayout(props, 5)["menu.file"], undefined);
+  assert.ok(macContactsLayout(props, 15)["menu.file.export"]);
+  assert.equal(macContactsLayout(props, 15)["menu.export.vcard"], undefined);
+  assert.ok(macContactsLayout(props, 25)["menu.export.vcard"]);
+  const sheet = macContactsLayout(props, 60);
+  assert.ok(sheet["sheet.save"] && sheet["sheet.name"]);
+  assert.equal(sheet["contact.alex-morgan"], undefined);
+  // «Сохранить как:» is wider than "Save As:", so the Russian sheet grows.
+  assert.ok(macContactsLayout({ ...props, locale: "ru" }, 60).sheet![2] > sheet.sheet![2]);
+});
+
+test("App Store's offer goes Get, waiting ring, download ring, Open", () => {
+  const input = {
+    offer: "get" as const,
+    progress: 0,
+    script: [{ type: "get" as const, at: 10, wait: 10, duration: 40 }],
+  };
+  assert.equal(resolveAppStore(input, 5).offer, "get");
+  assert.equal(resolveAppStore(input, 15).offer, "waiting");
+  const mid = resolveAppStore(input, 40);
+  assert.equal(mid.offer, "progress");
+  assert.ok(mid.progress > 0 && mid.progress < 1);
+  assert.equal(resolveAppStore(input, 70).offer, "open");
+  // a click on Open (already installed) does not start another download
+  const installed = { ...input, offer: "open" as const };
+  assert.equal(resolveAppStore(installed, 30).offer, "open");
+  assert.equal(ratingsCaption(26, "ru"), "26 оценок");
+  assert.equal(ratingsCaption(21, "ru"), "21 оценка");
+  assert.equal(ratingsCaption(26, "en"), "26 Ratings");
+  // the Russian buttons are wider than the English ones
+  assert.ok(appStoreLayout({ locale: "ru" }).offer![2] > appStoreLayout({}).offer![2]);
+});
+
+test("Finder speaks Russian with macOS's own folder names", () => {
+  assert.equal(finderText("Downloads", "ru"), "Загрузки");
+  assert.equal(finderText("Applications", "ru"), "Программы");
+  assert.equal(finderText("Recents", "ru"), "Недавние");
+  assert.equal(finderText("Telegram Lite", "ru"), "Telegram Lite");
+  const tree = finderDownloadsProps("en").tree as Record<string, { name: string }[]>;
+  const names = tree.Downloads!.map((e) => e.name);
+  assert.ok(names.includes("Telegram Lite") && names.includes("OKKO.dmg"));
+  assert.ok(names.some((n) => /^takeout-.*\.zip$/.test(n)));
+  assert.ok(tree["Downloads/Telegram Lite"]!.some((e) => e.name.startsWith("DataExport_")));
+});
+
+test("app-store draws placeholders unless given the store's artwork", () => {
+  assert.deepEqual(appStoreDefaults.previews, []);
+  assert.equal(appStoreDefaults.icon, undefined);
 });

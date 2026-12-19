@@ -22,6 +22,8 @@ import {
 } from "./finder/geometry";
 import { BigDocument, Chevron, CloudDownload, FileIcon, SidebarCloud, SidebarIcon, ToolbarGlyph } from "./finder/icons";
 import { middleEllipsis } from "./finder/text";
+import { finderText } from "./finder/labels";
+import { MAC_LOCALES, type MacLocale } from "./macos/locale";
 
 /**
  * MacFinder: a pixel-faithful replica of the macOS 27 Finder window (dark appearance, column view),
@@ -48,6 +50,12 @@ const entryKinds = [
   "entitlements",
   "resolved",
   "generic",
+  "dmg",
+  "zip",
+  "json",
+  "html",
+  "vcf",
+  "app",
 ] as const;
 
 const finderEntrySchema = z.object({
@@ -281,6 +289,12 @@ export const macFinderSchema = z.object({
       "Toolbar backdrop: 'raised' (scroll-edge band, as without group headers), 'flat', or 'auto' (flat when a column shows a group header)",
     ),
   script: z.array(finderEventSchema).default([]).describe("Timed events (30 fps), applied in order of `at`"),
+  locale: z
+    .enum(MAC_LOCALES)
+    .default("en")
+    .describe(
+      "Interface language: en or ru. Sidebar labels, tree keys and targets stay English; system names (Downloads → «Загрузки»), section titles, date groups and the preview pane are drawn in macOS's own Russian (finder/labels.ts)",
+    ),
 });
 
 export type MacFinderProps = z.input<typeof macFinderSchema>;
@@ -325,6 +339,13 @@ const C = {
   locationIcon: "#B5B5BC",
   capsule: "#3F3F41",
   capsuleActive: "#535354",
+};
+
+/** The window's language for drawn text (labels.ts); English unless the block's `locale` is "ru". */
+const LocaleContext = React.createContext<MacLocale>("en");
+const useText = () => {
+  const locale = React.useContext(LocaleContext);
+  return (text: string) => finderText(text, locale);
 };
 
 const font = (size: number, weight = 400) => ({ fontFamily: G.font.family, fontSize: size, fontWeight: weight });
@@ -618,6 +639,7 @@ const Column: React.FC<{
   shift: number;
 }> = ({ entries, x, height, index, selectedName, selection, hover, opacity, shift }) => {
   const { rows, headers } = columnRows(entries);
+  const t = useText();
   return (
     <div style={{ ...abs(x, 0, G.column.w, height), overflow: "hidden", opacity }}>
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${shift}px)` }}>
@@ -626,7 +648,7 @@ const Column: React.FC<{
             <div style={{ ...abs(0, h.y, G.column.w, G.column.headerH - 0.5), background: C.header }} />
             <div style={{ ...abs(0, h.y + G.column.headerH - 0.5, G.column.w, 0.5), background: C.headerLine }} />
             <Text x={37} cy={h.y + 14.5} size={11} weight={600} color={C.headerText}>
-              {h.label}
+              {t(h.label)}
             </Text>
           </React.Fragment>
         ))}
@@ -656,7 +678,10 @@ const PreviewPane: React.FC<{ entry: FinderEntry; x: number; w: number; height: 
   // A generic document shows its extension, as Finder does ("result.json" → JSON).
   const ext = /\.([a-z0-9]{1,5})$/i.exec(entry.name)?.[1];
   const label = entry.kind === "generic" ? (ext ? ext.toUpperCase() : "DOCUMENT") : entry.kind.toUpperCase();
-  const info = entry.info ?? `${label} document`;
+  const locale = React.useContext(LocaleContext);
+  // ru: the kind alone (the en "… document" pattern has no verified Russian form); pass `info` for the exact text.
+  const info = entry.info ?? (locale === "ru" ? label : `${label} document`);
+  const t = useText();
   return (
     <div style={{ ...abs(x, 0, w, height), opacity: progress, overflow: "hidden" }}>
       <div style={{ position: "absolute", inset: 0, transform: `translateX(${previewShift(progress)}px)` }}>
@@ -684,16 +709,16 @@ const PreviewPane: React.FC<{ entry: FinderEntry; x: number; w: number; height: 
             {info}
           </Text>
           <Text x={0} cy={57} size={13} weight={600} color={C.text}>
-            Information
+            {t("Information")}
           </Text>
           <Text x={w - 21} cy={58} size={11} color={C.link} anchor="right">
-            Show More
+            {t("Show More")}
           </Text>
           <Text x={0} cy={80} size={11.5} color={C.secondary}>
-            Created
+            {t("Created")}
           </Text>
           <Text x={w - 21 - 1} cy={80} size={11.5} color={C.text} anchor="right">
-            {entry.created ?? "Today, 09:25"}
+            {t(entry.created ?? "Today, 09:25")}
           </Text>
         </div>
         <div style={{ ...abs(0, barY - 1, w, 1), background: "#3C3C3D" }} />
@@ -706,9 +731,26 @@ const PreviewPane: React.FC<{ entry: FinderEntry; x: number; w: number; height: 
             <Glyph cx={cx + (dx as number)} cy={barY + 24}>
               <ToolbarGlyph name={g as string} size={18} color={C.secondary} />
             </Glyph>
-            <Text x={cx + (dx as number)} cy={barY + 48.5} size={11} color={C.secondary} anchor="center">
-              {text as string}
-            </Text>
+            {locale === "ru" ? (
+              // Russian labels are wider than the 76 pt pitch: they wrap inside it, centred, as AppKit wraps a label.
+              <div
+                style={{
+                  ...abs(cx + (dx as number) - 37, barY + 42, 74, 28),
+                  fontFamily: G.font.family,
+                  fontSize: 11,
+                  lineHeight: "12px",
+                  color: C.secondary,
+                  textAlign: "center",
+                  WebkitFontSmoothing: "antialiased",
+                }}
+              >
+                {t(text as string)}
+              </div>
+            ) : (
+              <Text x={cx + (dx as number)} cy={barY + 48.5} size={11} color={C.secondary} anchor="center">
+                {t(text as string)}
+              </Text>
+            )}
           </React.Fragment>
         ))}
       </div>
@@ -722,39 +764,42 @@ const ListView: React.FC<{ entries: FinderEntry[]; width: number; selected?: str
   width,
   selected,
   hover,
-}) => (
-  <>
-    <div style={{ ...abs(0, G.toolbarH, width, 27.5), background: C.header }} />
-    <div style={{ ...abs(0, G.toolbarH + 27, width, 0.5), background: C.headerLine }} />
-    <Text x={G.column.textX} cy={G.toolbarH + 14.5} size={11} weight={600} color={C.headerText}>
-      Name
-    </Text>
-    {listRows(entries).map(({ entry, y }) => {
-      const sel = entry.name === selected;
-      const hov = hover === `row.0.${entry.name}`;
-      const cy = y + G.column.rowH / 2;
-      return (
-        <React.Fragment key={entry.name}>
-          {sel || hov ? (
-            <div
-              style={{
-                ...abs(10, y, width - 20, G.column.rowH),
-                borderRadius: G.column.pill.r,
-                background: sel ? C.blue : "rgba(255,255,255,0.06)",
-              }}
-            />
-          ) : null}
-          <Glyph cx={G.column.iconX + G.column.iconW / 2} cy={cy}>
-            <FileIcon kind={entry.kind} thumb={entry.thumb} />
-          </Glyph>
-          <Text x={G.column.textX} cy={cy + 0.25} size={G.font.row} color={sel ? "#FFFFFF" : C.text}>
-            {middleEllipsis(entry.name, font(G.font.row), width - 80)}
-          </Text>
-        </React.Fragment>
-      );
-    })}
-  </>
-);
+}) => {
+  const t = useText();
+  return (
+    <>
+      <div style={{ ...abs(0, G.toolbarH, width, 27.5), background: C.header }} />
+      <div style={{ ...abs(0, G.toolbarH + 27, width, 0.5), background: C.headerLine }} />
+      <Text x={G.column.textX} cy={G.toolbarH + 14.5} size={11} weight={600} color={C.headerText}>
+        {t("Name")}
+      </Text>
+      {listRows(entries).map(({ entry, y }) => {
+        const sel = entry.name === selected;
+        const hov = hover === `row.0.${entry.name}`;
+        const cy = y + G.column.rowH / 2;
+        return (
+          <React.Fragment key={entry.name}>
+            {sel || hov ? (
+              <div
+                style={{
+                  ...abs(10, y, width - 20, G.column.rowH),
+                  borderRadius: G.column.pill.r,
+                  background: sel ? C.blue : "rgba(255,255,255,0.06)",
+                }}
+              />
+            ) : null}
+            <Glyph cx={G.column.iconX + G.column.iconW / 2} cy={cy}>
+              <FileIcon kind={entry.kind} thumb={entry.thumb} />
+            </Glyph>
+            <Text x={G.column.textX} cy={cy + 0.25} size={G.font.row} color={sel ? "#FFFFFF" : C.text}>
+              {middleEllipsis(entry.name, font(G.font.row), width - 80)}
+            </Text>
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+};
 
 /** Simplified icon view: large file icons in a grid with centred labels. */
 const IconView: React.FC<{ entries: FinderEntry[]; width: number; selected?: string; hover?: string }> = ({
@@ -835,187 +880,193 @@ export const MacFinder: React.FC<MacFinderProps> = (raw) => {
   const deepEntries = entriesOf(input, s.path, last);
 
   return (
-    <div style={{ position: "relative", width: W * p.scale, height: H * p.scale }}>
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: W,
-          height: H,
-          transform: `scale(${p.scale})`,
-          transformOrigin: "0 0",
-          borderRadius: G.radius,
-          boxShadow: p.shadow
-            ? "0 0 0 0.5px rgba(0,0,0,0.95), 0 22px 48px rgba(0,0,0,0.5), 0 4px 14px rgba(0,0,0,0.34)"
-            : "0 0 0 0.5px rgba(0,0,0,0.95)",
-        }}
-      >
+    <LocaleContext.Provider value={p.locale}>
+      <div style={{ position: "relative", width: W * p.scale, height: H * p.scale }}>
         <div
           style={{
             position: "absolute",
-            inset: 0,
+            left: 0,
+            top: 0,
+            width: W,
+            height: H,
+            transform: `scale(${p.scale})`,
+            transformOrigin: "0 0",
             borderRadius: G.radius,
-            overflow: "hidden",
-            background: C.window,
-            fontFamily: G.font.family,
+            boxShadow: p.shadow
+              ? "0 0 0 0.5px rgba(0,0,0,0.95), 0 22px 48px rgba(0,0,0,0.5), 0 4px 14px rgba(0,0,0,0.34)"
+              : "0 0 0 0.5px rgba(0,0,0,0.95)",
           }}
         >
-          {/* content: columns and preview, clipped to the area right of the sidebar */}
-          <div style={{ ...abs(G.sidebarW, 0, viewportW, H), overflow: "hidden" }}>
-            {band ? (
-              <>
-                <div style={{ ...abs(0, 0, viewportW, G.toolbarH), background: C.band }} />
-              </>
-            ) : null}
-            {s.view === "list" ? (
-              <ListView entries={deepEntries} width={viewportW} selected={s.selected} hover={r.hover} />
-            ) : null}
-            {s.view === "icons" ? (
-              <IconView entries={deepEntries} width={W} selected={s.selected} hover={r.hover} />
-            ) : null}
-            <div
-              style={{
-                position: "absolute",
-                left: -r.scrollX,
-                top: 0,
-                width: 4000,
-                height: H,
-                display: s.view === "list" || s.view === "icons" ? "none" : undefined,
-              }}
-            >
-              {s.path.map((_, i) => {
-                const entries = entriesOf(input, s.path, i);
-                const isLast = i === last;
-                const selName = isLast ? s.selected : s.path[i + 1];
-                const deepestSel = s.selected ? last : last - 1;
-                const t = columnEntrance(r, i);
-                return (
-                  <React.Fragment key={i}>
-                    <Column
-                      entries={entries}
-                      x={i * G.column.pitch}
-                      height={H}
-                      index={i}
-                      selectedName={selName}
-                      selection={i === deepestSel ? "blue" : "grey"}
-                      hover={r.hover}
-                      opacity={Math.min(1, t * 1.6)}
-                      shift={columnShift(t)}
-                    />
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: G.radius,
+              overflow: "hidden",
+              background: C.window,
+              fontFamily: G.font.family,
+            }}
+          >
+            {/* content: columns and preview, clipped to the area right of the sidebar */}
+            <div style={{ ...abs(G.sidebarW, 0, viewportW, H), overflow: "hidden" }}>
+              {band ? (
+                <>
+                  <div style={{ ...abs(0, 0, viewportW, G.toolbarH), background: C.band }} />
+                </>
+              ) : null}
+              {s.view === "list" ? (
+                <ListView entries={deepEntries} width={viewportW} selected={s.selected} hover={r.hover} />
+              ) : null}
+              {s.view === "icons" ? (
+                <IconView entries={deepEntries} width={W} selected={s.selected} hover={r.hover} />
+              ) : null}
+              <div
+                style={{
+                  position: "absolute",
+                  left: -r.scrollX,
+                  top: 0,
+                  width: 4000,
+                  height: H,
+                  display: s.view === "list" || s.view === "icons" ? "none" : undefined,
+                }}
+              >
+                {s.path.map((_, i) => {
+                  const entries = entriesOf(input, s.path, i);
+                  const isLast = i === last;
+                  const selName = isLast ? s.selected : s.path[i + 1];
+                  const deepestSel = s.selected ? last : last - 1;
+                  const t = columnEntrance(r, i);
+                  return (
+                    <React.Fragment key={i}>
+                      <Column
+                        entries={entries}
+                        x={i * G.column.pitch}
+                        height={H}
+                        index={i}
+                        selectedName={selName}
+                        selection={i === deepestSel ? "blue" : "grey"}
+                        hover={r.hover}
+                        opacity={Math.min(1, t * 1.6)}
+                        shift={columnShift(t)}
+                      />
+                      <div
+                        style={{
+                          ...abs(i * G.column.pitch + G.column.w, G.toolbarH, 1, H - G.toolbarH),
+                          background: C.divider,
+                        }}
+                      />
+                    </React.Fragment>
+                  );
+                })}
+                {previewOn && previewEntry ? (
+                  <PreviewPane
+                    entry={previewEntry}
+                    x={s.path.length * G.column.pitch}
+                    w={previewWidth(input, previewVisible(input, s) ? s : r.prev)}
+                    height={H}
+                    progress={r.previewProgress}
+                  />
+                ) : null}
+              </div>
+              {band ? <div style={{ ...abs(0, G.toolbarH - 0.5, viewportW, 0.5), background: C.bandLine }} /> : null}
+            </div>
+
+            {/* sidebar */}
+            <div style={{ ...abs(0, 0, G.sidebarW - 0.5, H), background: C.sidebar }} />
+            <div style={{ ...abs(G.sidebarW - 0.5, 0, 0.5, H), background: C.sidebarEdge }} />
+            {sidebarRows(p.sidebar).headers.map((h) => (
+              <Text
+                key={h.title}
+                x={G.sidebar.headerX - 0.5}
+                cy={h.cy + 1}
+                size={G.font.sidebarHeader}
+                weight={600}
+                color={C.sectionText}
+              >
+                {finderText(h.title, p.locale)}
+              </Text>
+            ))}
+            {sidebarRows(p.sidebar).items.map(({ item, cy }, idx) => {
+              const sel = item.label === sidebarSel;
+              const hov = r.hover === `sidebar.${item.label}`;
+              const favorites = idx < (p.sidebar[0]?.items.length ?? 0);
+              return (
+                <React.Fragment key={`${item.label}-${idx}`}>
+                  {sel || hov ? (
                     <div
                       style={{
-                        ...abs(i * G.column.pitch + G.column.w, G.toolbarH, 1, H - G.toolbarH),
-                        background: C.divider,
+                        ...abs(G.sidebar.pill.x, cy - G.sidebar.pill.h / 2, G.sidebar.pill.w, G.sidebar.pill.h),
+                        borderRadius: G.sidebar.pill.r,
+                        background: sel ? C.sidebarSelect : "rgba(255,255,255,0.06)",
                       }}
                     />
-                  </React.Fragment>
-                );
-              })}
-              {previewOn && previewEntry ? (
-                <PreviewPane
-                  entry={previewEntry}
-                  x={s.path.length * G.column.pitch}
-                  w={previewWidth(input, previewVisible(input, s) ? s : r.prev)}
-                  height={H}
-                  progress={r.previewProgress}
-                />
-              ) : null}
-            </div>
-            {band ? <div style={{ ...abs(0, G.toolbarH - 0.5, viewportW, 0.5), background: C.bandLine }} /> : null}
-          </div>
-
-          {/* sidebar */}
-          <div style={{ ...abs(0, 0, G.sidebarW - 0.5, H), background: C.sidebar }} />
-          <div style={{ ...abs(G.sidebarW - 0.5, 0, 0.5, H), background: C.sidebarEdge }} />
-          {sidebarRows(p.sidebar).headers.map((h) => (
-            <Text
-              key={h.title}
-              x={G.sidebar.headerX - 0.5}
-              cy={h.cy + 1}
-              size={G.font.sidebarHeader}
-              weight={600}
-              color={C.sectionText}
-            >
-              {h.title}
-            </Text>
-          ))}
-          {sidebarRows(p.sidebar).items.map(({ item, cy }, idx) => {
-            const sel = item.label === sidebarSel;
-            const hov = r.hover === `sidebar.${item.label}`;
-            const favorites = idx < (p.sidebar[0]?.items.length ?? 0);
-            return (
-              <React.Fragment key={`${item.label}-${idx}`}>
-                {sel || hov ? (
-                  <div
-                    style={{
-                      ...abs(G.sidebar.pill.x, cy - G.sidebar.pill.h / 2, G.sidebar.pill.w, G.sidebar.pill.h),
-                      borderRadius: G.sidebar.pill.r,
-                      background: sel ? C.sidebarSelect : "rgba(255,255,255,0.06)",
-                    }}
-                  />
-                ) : null}
-                <Glyph cx={G.sidebar.iconCx} cy={cy}>
-                  <SidebarIcon
-                    icon={item.icon}
-                    size={favorites ? 19 : 22.5}
-                    color={favorites ? C.accent : C.locationIcon}
-                  />
-                </Glyph>
-                <Text
-                  x={G.sidebar.textX}
-                  cy={cy + 0.25}
-                  size={G.font.sidebar}
-                  weight={sel ? 600 : 400}
-                  color={C.sidebarText}
-                >
-                  {middleEllipsis(item.label, font(G.font.sidebar, sel ? 600 : 400), item.cloud ? 108 : 130)}
-                </Text>
-                {item.cloud ? (
-                  <Glyph cx={G.sidebar.cloudCx} cy={cy}>
-                    <SidebarCloud />
+                  ) : null}
+                  <Glyph cx={G.sidebar.iconCx} cy={cy}>
+                    <SidebarIcon
+                      icon={item.icon}
+                      size={favorites ? 19 : 22.5}
+                      color={favorites ? C.accent : C.locationIcon}
+                    />
                   </Glyph>
-                ) : null}
-              </React.Fragment>
-            );
-          })}
+                  <Text
+                    x={G.sidebar.textX}
+                    cy={cy + 0.25}
+                    size={G.font.sidebar}
+                    weight={sel ? 600 : 400}
+                    color={C.sidebarText}
+                  >
+                    {middleEllipsis(
+                      finderText(item.label, p.locale),
+                      font(G.font.sidebar, sel ? 600 : 400),
+                      item.cloud ? 108 : 130,
+                    )}
+                  </Text>
+                  {item.cloud ? (
+                    <Glyph cx={G.sidebar.cloudCx} cy={cy}>
+                      <SidebarCloud />
+                    </Glyph>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
 
-          {/* traffic lights */}
-          {["rgb(225,100,88)", "rgb(242,192,48)", "rgb(98,189,48)"].map((c, i) => (
-            <div
-              key={c}
-              style={{
-                ...abs(G.traffic.cx[i] - G.traffic.d / 2, G.traffic.cy - G.traffic.d / 2, G.traffic.d, G.traffic.d),
-                borderRadius: "50%",
-                background: c,
-                boxShadow:
-                  "inset 0 1px 0.5px -0.5px rgba(255,255,255,0.7), inset 0 -1px 0.5px -0.5px rgba(255,255,255,0.45)",
-              }}
+            {/* traffic lights */}
+            {["rgb(225,100,88)", "rgb(242,192,48)", "rgb(98,189,48)"].map((c, i) => (
+              <div
+                key={c}
+                style={{
+                  ...abs(G.traffic.cx[i] - G.traffic.d / 2, G.traffic.cy - G.traffic.d / 2, G.traffic.d, G.traffic.d),
+                  borderRadius: "50%",
+                  background: c,
+                  boxShadow:
+                    "inset 0 1px 0.5px -0.5px rgba(255,255,255,0.7), inset 0 -1px 0.5px -0.5px rgba(255,255,255,0.45)",
+                }}
+              />
+            ))}
+
+            <Toolbar
+              width={W}
+              title={finderText(title, p.locale)}
+              view={s.view}
+              canBack={r.canBack}
+              canForward={r.canForward}
+              hover={r.hover}
+              pressed={r.pressed}
+              pressAmount={r.pressAmount}
             />
-          ))}
-
-          <Toolbar
-            width={W}
-            title={title}
-            view={s.view}
-            canBack={r.canBack}
-            canForward={r.canForward}
-            hover={r.hover}
-            pressed={r.pressed}
-            pressAmount={r.pressAmount}
+          </div>
+          {/* window rim */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: G.radius,
+              boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.105)",
+              pointerEvents: "none",
+            }}
           />
         </div>
-        {/* window rim */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            borderRadius: G.radius,
-            boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.105)",
-            pointerEvents: "none",
-          }}
-        />
       </div>
-    </div>
+    </LocaleContext.Provider>
   );
 };

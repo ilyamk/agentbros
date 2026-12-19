@@ -1214,6 +1214,369 @@
       }
     },
     {
+      "id": "app-store",
+      "props": [
+        "account",
+        "active",
+        "ageCaption",
+        "app",
+        "height",
+        "hover",
+        "icon",
+        "languageCaption",
+        "locale",
+        "offer",
+        "previews",
+        "progress",
+        "scale",
+        "script",
+        "shadow",
+        "tab",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "account": {
+            "default": "Alex Morgan",
+            "description": "Name in the account row (a demo name; initials avatar)",
+            "type": "string"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights",
+            "type": "boolean"
+          },
+          "ageCaption": {
+            "default": "Years",
+            "description": "Caption under the age (served by the store; no Mac string)",
+            "type": "string"
+          },
+          "app": {
+            "additionalProperties": false,
+            "description": "The product page's facts (defaults: the Telegram Lite page of 2026-12-19)",
+            "properties": {
+              "age": {
+                "default": "13+",
+                "type": "string"
+              },
+              "category": {
+                "description": "Category under the name; default Social Networking (CoreTypes' localised category name)",
+                "type": "string"
+              },
+              "chart": {
+                "default": 11,
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "developer": {
+                "default": "Telegram FZ-LLC",
+                "type": "string"
+              },
+              "language": {
+                "default": "EN",
+                "type": "string"
+              },
+              "name": {
+                "default": "Telegram Lite",
+                "type": "string"
+              },
+              "notes": {
+                "default": "— Bug fixes and other minor improvements",
+                "type": "string"
+              },
+              "rating": {
+                "default": 4.4,
+                "maximum": 5,
+                "minimum": 0,
+                "type": "number"
+              },
+              "ratings": {
+                "default": 26,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "sizeMb": {
+                "default": 609.1,
+                "type": "number"
+              },
+              "version": {
+                "default": "7.4.7",
+                "type": "string"
+              },
+              "weeksAgo": {
+                "default": 2,
+                "maximum": 9007199254740991,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "ratings",
+              "rating",
+              "age",
+              "chart",
+              "developer",
+              "language",
+              "sizeMb",
+              "version",
+              "weeksAgo",
+              "notes"
+            ],
+            "type": "object"
+          },
+          "height": {
+            "default": 724,
+            "description": "Window height in points (reference: 724)",
+            "minimum": 560,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "icon": {
+            "description": "The app's real icon (a 512 px App Store PNG with its transparent margin): a public/ path or URL; none: a drawn icon",
+            "type": "string"
+          },
+          "languageCaption": {
+            "default": "+ 6 More",
+            "description": "Caption under the language (served by the store)",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (macOS's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "offer": {
+            "default": "get",
+            "description": "Offer button at frame 0: Get, the waiting ring, the download ring, Open",
+            "enum": [
+              "get",
+              "waiting",
+              "progress",
+              "open"
+            ],
+            "type": "string"
+          },
+          "previews": {
+            "default": [],
+            "description": "The Preview row's screenshots in the store's order: public/ paths (e.g. shared/app-store/<app>/screen-1.jpg, synced by pnpm assets:sync --family app-store) or URLs. Empty, or a file not in public/: drawn placeholders",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "progress": {
+            "default": 0,
+            "description": "Download ring fill when offer is 'progress'",
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Click Get: the button becomes the waiting ring, the ring fills, then Open (a click on Open changes nothing)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Frames the ring takes to fill (default 75)",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "get",
+                      "type": "string"
+                    },
+                    "wait": {
+                      "description": "Frames of the waiting ring before bytes arrive (default 18)",
+                      "minimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Move the download ring to `to` (0..1); reaching 1 shows Open",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "maximum": 1,
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "progress",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Jump to Open",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "installed",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover highlight on a layout target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "tab": {
+            "default": "discover",
+            "description": "Selected sidebar tab",
+            "enum": [
+              "discover",
+              "arcade",
+              "create",
+              "work",
+              "play",
+              "develop",
+              "categories",
+              "updates"
+            ],
+            "type": "string"
+          },
+          "width": {
+            "default": 1180,
+            "description": "Window width in points (reference: 1180)",
+            "minimum": 900,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "tab",
+          "account",
+          "app",
+          "ageCaption",
+          "languageCaption",
+          "previews",
+          "offer",
+          "progress",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "apple-mail",
       "props": [
         "accounts",
@@ -37816,11 +38179,893 @@
       }
     },
     {
+      "id": "macos-contacts",
+      "props": [
+        "accounts",
+        "active",
+        "contacts",
+        "folder",
+        "group",
+        "height",
+        "hover",
+        "locale",
+        "me",
+        "menu",
+        "menuOrigin",
+        "scale",
+        "script",
+        "scroll",
+        "selected",
+        "shadow",
+        "sheet",
+        "total",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "accounts": {
+            "default": [
+              {
+                "id": "icloud",
+                "kind": "icloud"
+              },
+              {
+                "id": "mac",
+                "kind": "mac"
+              }
+            ],
+            "description": "Sidebar accounts under All Contacts, each with its 'All …' group",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "description": "Layout target group.<id>",
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "icloud",
+                    "mac",
+                    "other"
+                  ],
+                  "type": "string"
+                },
+                "name": {
+                  "description": "Shown name for kind 'other' (its header and 'All <name>')",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights (close greys out behind the sheet)",
+            "type": "boolean"
+          },
+          "contacts": {
+            "default": [
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0100"
+                  }
+                ],
+                "first": "Alex",
+                "id": "alex-morgan",
+                "last": "Morgan",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0142"
+                  }
+                ],
+                "first": "Jordan",
+                "id": "jordan-lee",
+                "last": "Lee",
+                "tint": "blue"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0187"
+                  }
+                ],
+                "first": "Taylor",
+                "id": "taylor-kim",
+                "last": "Kim",
+                "tint": "green"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0123"
+                  }
+                ],
+                "first": "Sam",
+                "id": "sam-rivera",
+                "last": "Rivera",
+                "tint": "orange"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0110"
+                  }
+                ],
+                "first": "Casey",
+                "id": "casey-adams",
+                "last": "Adams",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0115"
+                  }
+                ],
+                "first": "Riley",
+                "id": "riley-baker",
+                "last": "Baker",
+                "tint": "blue"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0119"
+                  }
+                ],
+                "first": "Morgan",
+                "id": "morgan-blake",
+                "last": "Blake",
+                "tint": "red"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0127"
+                  }
+                ],
+                "first": "Jamie",
+                "id": "jamie-carter",
+                "last": "Carter",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0131"
+                  }
+                ],
+                "first": "Avery",
+                "id": "avery-chen",
+                "last": "Chen",
+                "tint": "green"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0135"
+                  }
+                ],
+                "first": "Drew",
+                "id": "drew-collins",
+                "last": "Collins",
+                "tint": "grey"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0139"
+                  }
+                ],
+                "first": "Quinn",
+                "id": "quinn-davis",
+                "last": "Davis",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0146"
+                  }
+                ],
+                "first": "Harper",
+                "id": "harper-ellis",
+                "last": "Ellis",
+                "tint": "orange"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0150"
+                  }
+                ],
+                "first": "Reese",
+                "id": "reese-foster",
+                "last": "Foster",
+                "tint": "blue"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0154"
+                  }
+                ],
+                "first": "Parker",
+                "id": "parker-gray",
+                "last": "Gray",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0158"
+                  }
+                ],
+                "first": "Rowan",
+                "id": "rowan-hayes",
+                "last": "Hayes",
+                "tint": "red"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0162"
+                  }
+                ],
+                "first": "Skyler",
+                "id": "skyler-hughes",
+                "last": "Hughes",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0166"
+                  }
+                ],
+                "first": "Emerson",
+                "id": "emerson-james",
+                "last": "James",
+                "tint": "green"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0170"
+                  }
+                ],
+                "first": "Finley",
+                "id": "finley-kelly",
+                "last": "Kelly",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0174"
+                  }
+                ],
+                "first": "Hayden",
+                "id": "hayden-lopez",
+                "last": "Lopez",
+                "tint": "orange"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0178"
+                  }
+                ],
+                "first": "Logan",
+                "id": "logan-mills",
+                "last": "Mills",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0182"
+                  }
+                ],
+                "first": "Peyton",
+                "id": "peyton-nash",
+                "last": "Nash",
+                "tint": "blue"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0186"
+                  }
+                ],
+                "first": "Cameron",
+                "id": "cameron-ortiz",
+                "last": "Ortiz",
+                "tint": "purple"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0190"
+                  }
+                ],
+                "first": "Dakota",
+                "id": "dakota-price",
+                "last": "Price",
+                "tint": "grey"
+              },
+              {
+                "fields": [
+                  {
+                    "label": "mobile",
+                    "value": "+1 (555) 010-0194"
+                  }
+                ],
+                "first": "Kendall",
+                "id": "kendall-reed",
+                "last": "Reed",
+                "tint": "purple"
+              }
+            ],
+            "description": "Cards; the list sorts them by last name",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "company": {
+                  "type": "string"
+                },
+                "fields": {
+                  "default": [],
+                  "description": "Phone and email rows of the card, in order",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "label": {
+                        "description": "Field label: macOS's own label in the locale",
+                        "enum": [
+                          "mobile",
+                          "work",
+                          "home",
+                          "email"
+                        ],
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "value"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "first": {
+                  "default": "",
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target contact.<id>",
+                  "type": "string"
+                },
+                "last": {
+                  "default": "",
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "tint": {
+                  "default": "purple",
+                  "description": "The card's backdrop colour (macOS derives it from the contact's poster)",
+                  "enum": [
+                    "purple",
+                    "blue",
+                    "red",
+                    "green",
+                    "orange",
+                    "grey"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "first",
+                "last",
+                "tint",
+                "fields"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "folder": {
+            "default": "Downloads",
+            "description": "The save sheet's Where folder (system names are localised)",
+            "type": "string"
+          },
+          "group": {
+            "default": "all",
+            "description": "Selected sidebar group: all or an account id",
+            "type": "string"
+          },
+          "height": {
+            "default": 438,
+            "description": "Window height in points (reference: 438)",
+            "minimum": 380,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (macOS's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "me": {
+            "default": "Alex Morgan",
+            "description": "My Card's name: the exported vCard is named after it",
+            "type": "string"
+          },
+          "menu": {
+            "default": "none",
+            "description": "Menu open at frame 0: File, or File with Export",
+            "enum": [
+              "none",
+              "file",
+              "export"
+            ],
+            "type": "string"
+          },
+          "menuOrigin": {
+            "default": [
+              92,
+              0
+            ],
+            "description": "Top-left of the File menu in window points (under the File title of the desktop's menu bar)",
+            "items": false,
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Click a contact row: its card shows",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "contact": {
+                      "type": "string"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "select",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "contact"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "⌘A (Edit ▸ Select All): the selection runs down the list (14 frames) and the card pane counts them",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "selectAll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click a sidebar group (all, <id>)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "group",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "group"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click File in the menu bar: the File menu drops",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openMenu",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Highlight a File menu row (newCard … export, print); 'export' opens the Export submenu; 'vcard' or 'archive' highlights a submenu row",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "item": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "highlight",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "item"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Dismiss the menu",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeMenu",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Choose Export vCard…: the menu closes and the save sheet drops in",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "exportVcard",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Cancel or Save: the sheet closes",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "closeSheet",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Scroll the list to `to` points of content",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover highlight on a layout target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "scroll": {
+            "default": 14,
+            "description": "List scroll at frame 0 (14 tucks the first letter header as in the reference)",
+            "minimum": 0,
+            "type": "number"
+          },
+          "selected": {
+            "default": "jordan-lee",
+            "description": "Selected contact id at frame 0, 'all' (after ⌘A), or null",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "sheet": {
+            "default": false,
+            "description": "The vCard save sheet open at frame 0",
+            "type": "boolean"
+          },
+          "total": {
+            "description": "Cards in All Contacts (default: contacts.length); sets the selected count and the vCard name",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "width": {
+            "default": 931,
+            "description": "Window width in points (reference: 931)",
+            "minimum": 700,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "accounts",
+          "contacts",
+          "me",
+          "selected",
+          "group",
+          "scroll",
+          "menu",
+          "menuOrigin",
+          "sheet",
+          "folder",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "macos-finder",
       "props": [
         "canGoBack",
         "height",
         "hover",
+        "locale",
         "path",
         "scale",
         "script",
@@ -37850,6 +39095,15 @@
           },
           "hover": {
             "description": "Initial hover target (same names as macFinderLayout)",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru. Sidebar labels, tree keys and targets stay English; system names (Downloads → «Загрузки»), section titles, date groups and the preview pane are drawn in macOS's own Russian (finder/labels.ts)",
+            "enum": [
+              "en",
+              "ru"
+            ],
             "type": "string"
           },
           "path": {
@@ -38323,7 +39577,13 @@
                       "xcodeproj",
                       "entitlements",
                       "resolved",
-                      "generic"
+                      "generic",
+                      "dmg",
+                      "zip",
+                      "json",
+                      "html",
+                      "vcf",
+                      "app"
                     ],
                     "type": "string"
                   },
@@ -38723,7 +39983,8 @@
           "view",
           "canGoBack",
           "toolbarBand",
-          "script"
+          "script",
+          "locale"
         ],
         "type": "object"
       }
