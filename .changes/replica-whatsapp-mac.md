@@ -2,6 +2,7 @@
 category: library
 bump: minor
 breaking: false
+pr: 174
 authors: [ilyamk]
 harness: claude-code
 novelty: The overlap is with telegram-lite and the generic chat blocks. telegram-lite replicates Telegram's window and its export dialog; the generic chats are unbranded. whatsapp-mac replicates WhatsApp for Mac, with its sidebar, community row, wallpaper, bubbles, ticks and composer, and plays a conversation in it.
