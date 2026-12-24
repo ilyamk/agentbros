@@ -34,12 +34,17 @@
 
 - The daily model refresh survives three changes at the providers: Higgsfield's Seedance 2.5 rates are read again now that the 4K rate is joined with a comma, an empty fal usage average no longer overwrites a real one, and a newly proposed successor carries the catalogue facts the slot table requires. Seven fal schemas reviewed on 2026-12-16 are verified again, and the price shards name each source URL once. ([#153](https://github.com/ilyamk/agentbros/pull/153))
 
+### Security fixes
+
+- Bump transformers to 5.25.0 for GHSA-p9cj-vqc4-6qf6, and accept Pillow's GHSA-rr9w-vmjp-9cg9 in the Python audit only until a fixed Pillow is released; no worker uses the affected ImageMath module. ([#175](https://github.com/ilyamk/agentbros/pull/175))
+
 ### Contributors
 
 - Motion library: [@ilyamk](https://github.com/ilyamk)
 - CLI commands: [@ilyamk](https://github.com/ilyamk)
 - Shared asset manifests: [@ilyamk](https://github.com/ilyamk)
 - Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
 
 ## 0.6.0
 
