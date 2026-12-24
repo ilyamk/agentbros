@@ -117,6 +117,16 @@ async function execute(label: string, args: string[], env: NodeJS.ProcessEnv = d
   });
 }
 
+/**
+ * Advisories without a released fix that the owner accepted. uv reports each one again as soon as a fix exists, so an
+ * entry cannot outlive its reason; remove it with the update.
+ */
+const ACCEPTED_UNTIL_FIXED = [
+  // Pillow 13.0.0, CVE-2026-137940: ImageMath integer division and modulo. No worker uses ImageMath.
+  "GHSA-rr9w-vmjp-9cg9",
+];
+const acceptedUntilFixed = ACCEPTED_UNTIL_FIXED.flatMap((id) => ["--ignore-until-fixed", id]);
+
 runScript(async () => {
   const interrupt = () => {
     terminateChecks();
@@ -162,6 +172,7 @@ runScript(async () => {
           platform,
           "--preview-features",
           "audit-command",
+          ...acceptedUntilFixed,
         ]);
       const legacy = mkdtempSync(path.join(tmpdir(), "agentbros-offset-audit-"));
       try {
@@ -180,6 +191,7 @@ runScript(async () => {
             platform,
             "--preview-features",
             "audit-command",
+            ...acceptedUntilFixed,
           ]);
       } finally {
         rmSync(legacy, { recursive: true, force: true });
