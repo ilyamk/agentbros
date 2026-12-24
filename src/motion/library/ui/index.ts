@@ -18,6 +18,7 @@ import { AppleMail, appleMailDefaults, appleMailSchema } from "./AppleMail";
 import { TelegramLite, telegramLiteDefaults, telegramLiteSchema } from "./TelegramLite";
 import { MacContacts, macContactsDefaults, macContactsSchema } from "./MacContacts";
 import { AppStore, appStoreDefaults, appStoreSchema } from "./AppStore";
+import { WhatsAppMac, whatsAppMacDefaults, whatsAppMacSchema } from "./WhatsAppMac";
 import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
 import { PhoneHero, phoneHeroSchema } from "./PhoneHero";
@@ -1548,6 +1549,32 @@ const own: LibraryItem[] = [
     durationInFrames: 180,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/AppStore",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "whatsapp-mac",
+    category: "ui",
+    title: "WhatsApp for Mac",
+    description:
+      "A pixel-faithful dark WhatsApp for Mac 26.49.75 window (sidebar with counts and the account, the chat list with a community, people and groups, the empty pane, an open chat with its doodle wallpaper, bubbles, times, ticks and composer), rebuilt from dated reference captures of 2026-12-24, in English and Russian with WhatsApp's own strings. Script open, type, send, receive, read, hover, press; whatsAppMacLayout gives target boxes. Demo people only, initials for avatars.",
+    tags: ["interface", "macos", "whatsapp", "chat", "messenger", "screencast", "replica", "typing"],
+    component: WhatsAppMac,
+    schema: whatsAppMacSchema,
+    defaultProps: {
+      ...whatsAppMacDefaults,
+      script: [
+        { type: "hover", at: 18, target: "chat.jordan" },
+        { type: "open", at: 26, chat: "jordan" },
+        { type: "type", at: 55, text: "I will be ten minutes early", duration: 42 },
+        { type: "press", at: 112, target: "send" },
+        { type: "send", at: 114 },
+        { type: "read", at: 130 },
+        { type: "receive", at: 145, text: "No problem, the door is open" },
+      ],
+    },
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/WhatsAppMac",
     cues: scriptedAppCues,
   }),
 ];
