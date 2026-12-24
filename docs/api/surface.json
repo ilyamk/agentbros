@@ -71982,6 +71982,564 @@
       }
     },
     {
+      "id": "whatsapp-mac",
+      "props": [
+        "account",
+        "active",
+        "chat",
+        "chats",
+        "contactHint",
+        "height",
+        "hover",
+        "locale",
+        "nav",
+        "navCount",
+        "now",
+        "scale",
+        "script",
+        "shadow",
+        "version",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "account": {
+            "description": "Name in the account row (default: You / Вы, as the app shows it)",
+            "type": "string"
+          },
+          "active": {
+            "default": true,
+            "description": "Key window: coloured traffic lights",
+            "type": "boolean"
+          },
+          "chat": {
+            "description": "Open chat id at frame 0; none: the empty pane with the logo",
+            "type": "string"
+          },
+          "chats": {
+            "default": [
+              {
+                "color": "teal",
+                "id": "club",
+                "kind": "community",
+                "messages": [],
+                "name": "Riverside Tennis Club",
+                "preview": "Sunday doubles, Beginners, Court news",
+                "sent": "none",
+                "time": "",
+                "unread": 12
+              },
+              {
+                "color": "blue",
+                "id": "jordan",
+                "kind": "user",
+                "messages": [
+                  {
+                    "from": "them",
+                    "read": true,
+                    "text": "Hi! Are we still on for Thursday?",
+                    "time": "10:03"
+                  },
+                  {
+                    "from": "me",
+                    "read": true,
+                    "text": "Yes, 11:00 at the studio",
+                    "time": "10:12"
+                  },
+                  {
+                    "from": "them",
+                    "read": true,
+                    "text": "Perfect. I will bring the printed layouts and the updated budget.",
+                    "time": "10:14"
+                  },
+                  {
+                    "from": "me",
+                    "read": true,
+                    "text": "Great, see you there",
+                    "time": "10:15"
+                  }
+                ],
+                "name": "Jordan Lee",
+                "preview": "Great, see you there",
+                "sent": "read",
+                "time": "Yesterday",
+                "unread": 0
+              },
+              {
+                "color": "rose",
+                "id": "taylor",
+                "kind": "user",
+                "messages": [],
+                "name": "Taylor Kim",
+                "preview": "Thanks for the photos!",
+                "sent": "none",
+                "time": "Sunday",
+                "unread": 0
+              },
+              {
+                "color": "violet",
+                "id": "sam",
+                "kind": "user",
+                "messages": [],
+                "name": "Sam Rivera",
+                "preview": "And you?",
+                "sent": "read",
+                "time": "Sunday",
+                "unread": 0
+              },
+              {
+                "color": "teal",
+                "id": "design",
+                "kind": "group",
+                "messages": [],
+                "name": "Design Team",
+                "preview": "Casey: The mockups are ready for review",
+                "sent": "none",
+                "time": "Sunday",
+                "unread": 0
+              },
+              {
+                "color": "amber",
+                "id": "books",
+                "kind": "user",
+                "messages": [],
+                "name": "Riverside Books",
+                "preview": "Your order is ready to collect",
+                "sent": "none",
+                "time": "Saturday",
+                "unread": 0
+              },
+              {
+                "color": "slate",
+                "id": "casey",
+                "kind": "user",
+                "messages": [],
+                "name": "Casey Brooks",
+                "preview": "The tickets are booked",
+                "sent": "none",
+                "time": "12/17/26",
+                "unread": 0
+              },
+              {
+                "color": "blue",
+                "id": "morgan",
+                "kind": "user",
+                "messages": [],
+                "name": "Robin Morgan",
+                "preview": "ok, talk tomorrow",
+                "sent": "sent",
+                "time": "12/12/26",
+                "unread": 0
+              },
+              {
+                "color": "teal",
+                "id": "garden",
+                "kind": "user",
+                "messages": [],
+                "name": "Green Lane Florist",
+                "preview": "Yes, it is ready",
+                "sent": "none",
+                "time": "12/11/26",
+                "unread": 0
+              },
+              {
+                "color": "rose",
+                "id": "drew",
+                "kind": "user",
+                "messages": [],
+                "name": "Drew Parker",
+                "preview": "how was the trip?",
+                "sent": "none",
+                "time": "12/8/26",
+                "unread": 0
+              }
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "default": "teal",
+                  "enum": [
+                    "teal",
+                    "blue",
+                    "violet",
+                    "rose",
+                    "amber",
+                    "slate"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "description": "Locale-independent id: layout target chat.<id>",
+                  "type": "string"
+                },
+                "kind": {
+                  "default": "user",
+                  "enum": [
+                    "user",
+                    "group",
+                    "community"
+                  ],
+                  "type": "string"
+                },
+                "messages": {
+                  "default": [],
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "from": {
+                        "enum": [
+                          "me",
+                          "them"
+                        ],
+                        "type": "string"
+                      },
+                      "read": {
+                        "default": true,
+                        "description": "Outgoing: blue ticks",
+                        "type": "boolean"
+                      },
+                      "sender": {
+                        "description": "Group chats: the sender's name above the text",
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "time": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "text",
+                      "time",
+                      "read"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "preview": {
+                  "default": "",
+                  "type": "string"
+                },
+                "sent": {
+                  "default": "none",
+                  "description": "Last message is yours: grey or blue ticks",
+                  "enum": [
+                    "none",
+                    "sent",
+                    "read"
+                  ],
+                  "type": "string"
+                },
+                "time": {
+                  "default": "",
+                  "type": "string"
+                },
+                "unread": {
+                  "default": 0,
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "preview",
+                "time",
+                "unread",
+                "sent",
+                "color",
+                "messages"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "contactHint": {
+            "default": false,
+            "description": "The header's 'Click for contact info', shown just after opening",
+            "type": "boolean"
+          },
+          "height": {
+            "default": 800,
+            "description": "Window height in points (reference: 800)",
+            "minimum": 520,
+            "type": "number"
+          },
+          "hover": {
+            "description": "Initial hover target",
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface language: en or ru (WhatsApp's own strings)",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "nav": {
+            "default": "chats",
+            "description": "Selected sidebar row",
+            "enum": [
+              "chats",
+              "updates",
+              "communities",
+              "calls",
+              "starred"
+            ],
+            "type": "string"
+          },
+          "navCount": {
+            "default": 5,
+            "description": "Unread chats, beside Chats",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "now": {
+            "default": "11:00",
+            "description": "Time on messages sent or received by the script",
+            "type": "string"
+          },
+          "scale": {
+            "default": 1,
+            "description": "Uniform scale of the whole window",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps), applied in order of `at`",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Open a chat by id; its unread count clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "chat": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "open",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "chat"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Type `text` into the composer",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Send the draft: a green bubble with grey ticks",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "send",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "A message arrives in `chat` (default: the open one)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "chat": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "receive",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Your messages in the open chat turn to blue ticks",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "read",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover a target; null clears",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed state",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "version": {
+            "default": "2.26.49.75",
+            "description": "Version under the logo",
+            "type": "string"
+          },
+          "width": {
+            "default": 1200,
+            "description": "Window width in points (reference: 1200)",
+            "minimum": 860,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "nav",
+          "navCount",
+          "chats",
+          "contactHint",
+          "now",
+          "version",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "whip-pan",
       "props": [
         "direction",
