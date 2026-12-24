@@ -2,6 +2,7 @@
 category: security
 bump: patch
 breaking: false
+pr: 175
 authors: [ilyamk]
 harness: claude-code
 ---
