@@ -114,15 +114,6 @@ export const REPLICA_REGISTRY = {
     defaults: { previews: TELEGRAM_LITE_PREVIEWS, icon: TELEGRAM_LITE_ICON },
     assets: [...TELEGRAM_LITE_PREVIEWS, TELEGRAM_LITE_ICON],
   },
-  "whatsapp-mac": {
-    sources: ui("WhatsAppMac.tsx", "whatsapp", "macos", "finder/text.ts"),
-    appName: "WhatsApp",
-    // Seven menus as on 2026-12-24; Chat and Call are read from the app's strings, not from a picture of the menu bar.
-    menus: ["File", "Edit", "Chat", "Call", "View", "Window", "Help"],
-    window: "none",
-    localized: true,
-    ru: { appName: "WhatsApp", menus: ["Файл", "Правка", "Чат", "Звонок", "Вид", "Окно", "Справка"] },
-  },
 } as const satisfies Record<string, ReplicaEntry>;
 
 export type ReplicaApp = keyof typeof REPLICA_REGISTRY;
