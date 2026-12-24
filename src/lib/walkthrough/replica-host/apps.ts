@@ -13,6 +13,7 @@ import { AppleMail, appleMailLayout } from "../../../motion/library/ui/AppleMail
 import { TelegramLite, telegramLiteLayout } from "../../../motion/library/ui/TelegramLite";
 import { MacContacts, macContactsLayout } from "../../../motion/library/ui/MacContacts";
 import { AppStore, appStoreLayout } from "../../../motion/library/ui/AppStore";
+import { WhatsAppMac, whatsAppMacLayout } from "../../../motion/library/ui/WhatsAppMac";
 
 import { REPLICA_REGISTRY, type ReplicaApp, type ReplicaEntry } from "./registry";
 
@@ -203,5 +204,19 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     click: (target, at) => (target === "offer" ? { type: "get", at } : { type: "press", at, target }),
     cursor: (target) => (target === "search" ? "text" : "default"),
     background: "#1e1e1e",
+  },
+  "whatsapp-mac": {
+    component: WhatsAppMac,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 1200), num(p.height, 800)],
+    layout: (p, frame) => withLast(whatsAppMacLayout(p, frame), "message."),
+    click: (target, at) => {
+      const chat = after(target, "chat.");
+      if (chat) return { type: "open", at, chat };
+      if (target === "send") return { type: "send", at };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (target === "search" || target === "composer" ? "text" : "default"),
+    background: "#0a0a0a",
   },
 };
