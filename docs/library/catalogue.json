@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "e09e01a5a4bc98556c0554220c246aceaeaec5395b5ceed1d12ef9288cd19c22",
+ "sourceHash": "74717bee90a73c86a2eec6f0611adc122cda47eb033aca9cab906f48c6bbf02f",
  "items": [
   {
    "id": "type-semantic-word",
@@ -32994,6 +32994,814 @@
     },
     {
      "frame": 32,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-mac",
+   "category": "ui",
+   "title": "WhatsApp for Mac",
+   "description": "A pixel-faithful dark WhatsApp for Mac 26.49.75 window (sidebar with counts and the account, the chat list with a community, people and groups, the empty pane, an open chat with its doodle wallpaper, bubbles, times, ticks and composer), rebuilt from dated reference captures of 2026-12-24, in English and Russian with WhatsApp's own strings. Script open, type, send, receive, read, hover, press; whatsAppMacLayout gives target boxes. Demo people only, initials for avatars.",
+   "tags": [
+    "interface",
+    "macos",
+    "whatsapp",
+    "chat",
+    "messenger",
+    "screencast",
+    "replica",
+    "typing"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/WhatsAppMac",
+   "exports": [
+    "whatsAppMacEventSchema",
+    "whatsAppMacSchema",
+    "whatsAppMacDefaults",
+    "whatsAppMacLayout",
+    "WhatsAppMac"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 1200,
+      "description": "Window width in points (reference: 1200)",
+      "type": "number",
+      "minimum": 860
+     },
+     "height": {
+      "default": 800,
+      "description": "Window height in points (reference: 800)",
+      "type": "number",
+      "minimum": 520
+     },
+     "scale": {
+      "default": 1,
+      "description": "Uniform scale of the whole window",
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "shadow": {
+      "default": true,
+      "description": "Draw the macOS window shadow",
+      "type": "boolean"
+     },
+     "active": {
+      "default": true,
+      "description": "Key window: coloured traffic lights",
+      "type": "boolean"
+     },
+     "locale": {
+      "default": "en",
+      "description": "Interface language: en or ru (WhatsApp's own strings)",
+      "type": "string",
+      "enum": [
+       "en",
+       "ru"
+      ]
+     },
+     "nav": {
+      "default": "chats",
+      "description": "Selected sidebar row",
+      "type": "string",
+      "enum": [
+       "chats",
+       "updates",
+       "communities",
+       "calls",
+       "starred"
+      ]
+     },
+     "account": {
+      "description": "Name in the account row (default: You / Вы, as the app shows it)",
+      "type": "string"
+     },
+     "navCount": {
+      "default": 5,
+      "description": "Unread chats, beside Chats",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+     },
+     "chats": {
+      "default": [
+       {
+        "id": "club",
+        "name": "Riverside Tennis Club",
+        "kind": "community",
+        "preview": "Sunday doubles, Beginners, Court news",
+        "time": "",
+        "unread": 12,
+        "sent": "none",
+        "color": "teal",
+        "messages": []
+       },
+       {
+        "id": "jordan",
+        "name": "Jordan Lee",
+        "kind": "user",
+        "preview": "Great, see you there",
+        "time": "Yesterday",
+        "unread": 0,
+        "sent": "read",
+        "color": "blue",
+        "messages": [
+         {
+          "from": "them",
+          "text": "Hi! Are we still on for Thursday?",
+          "time": "10:03",
+          "read": true
+         },
+         {
+          "from": "me",
+          "text": "Yes, 11:00 at the studio",
+          "time": "10:12",
+          "read": true
+         },
+         {
+          "from": "them",
+          "text": "Perfect. I will bring the printed layouts and the updated budget.",
+          "time": "10:14",
+          "read": true
+         },
+         {
+          "from": "me",
+          "text": "Great, see you there",
+          "time": "10:15",
+          "read": true
+         }
+        ]
+       },
+       {
+        "id": "taylor",
+        "name": "Taylor Kim",
+        "kind": "user",
+        "preview": "Thanks for the photos!",
+        "time": "Sunday",
+        "unread": 0,
+        "sent": "none",
+        "color": "rose",
+        "messages": []
+       },
+       {
+        "id": "sam",
+        "name": "Sam Rivera",
+        "kind": "user",
+        "preview": "And you?",
+        "time": "Sunday",
+        "unread": 0,
+        "sent": "read",
+        "color": "violet",
+        "messages": []
+       },
+       {
+        "id": "design",
+        "name": "Design Team",
+        "kind": "group",
+        "preview": "Casey: The mockups are ready for review",
+        "time": "Sunday",
+        "unread": 0,
+        "sent": "none",
+        "color": "teal",
+        "messages": []
+       },
+       {
+        "id": "books",
+        "name": "Riverside Books",
+        "kind": "user",
+        "preview": "Your order is ready to collect",
+        "time": "Saturday",
+        "unread": 0,
+        "sent": "none",
+        "color": "amber",
+        "messages": []
+       },
+       {
+        "id": "casey",
+        "name": "Casey Brooks",
+        "kind": "user",
+        "preview": "The tickets are booked",
+        "time": "12/17/26",
+        "unread": 0,
+        "sent": "none",
+        "color": "slate",
+        "messages": []
+       },
+       {
+        "id": "morgan",
+        "name": "Robin Morgan",
+        "kind": "user",
+        "preview": "ok, talk tomorrow",
+        "time": "12/12/26",
+        "unread": 0,
+        "sent": "sent",
+        "color": "blue",
+        "messages": []
+       },
+       {
+        "id": "garden",
+        "name": "Green Lane Florist",
+        "kind": "user",
+        "preview": "Yes, it is ready",
+        "time": "12/11/26",
+        "unread": 0,
+        "sent": "none",
+        "color": "teal",
+        "messages": []
+       },
+       {
+        "id": "drew",
+        "name": "Drew Parker",
+        "kind": "user",
+        "preview": "how was the trip?",
+        "time": "12/8/26",
+        "unread": 0,
+        "sent": "none",
+        "color": "rose",
+        "messages": []
+       }
+      ],
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "description": "Locale-independent id: layout target chat.<id>"
+        },
+        "name": {
+         "type": "string"
+        },
+        "kind": {
+         "default": "user",
+         "type": "string",
+         "enum": [
+          "user",
+          "group",
+          "community"
+         ]
+        },
+        "preview": {
+         "default": "",
+         "type": "string"
+        },
+        "time": {
+         "default": "",
+         "type": "string"
+        },
+        "unread": {
+         "default": 0,
+         "type": "integer",
+         "minimum": 0,
+         "maximum": 9007199254740991
+        },
+        "sent": {
+         "default": "none",
+         "description": "Last message is yours: grey or blue ticks",
+         "type": "string",
+         "enum": [
+          "none",
+          "sent",
+          "read"
+         ]
+        },
+        "color": {
+         "default": "teal",
+         "type": "string",
+         "enum": [
+          "teal",
+          "blue",
+          "violet",
+          "rose",
+          "amber",
+          "slate"
+         ]
+        },
+        "messages": {
+         "default": [],
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "from": {
+            "type": "string",
+            "enum": [
+             "me",
+             "them"
+            ]
+           },
+           "text": {
+            "type": "string"
+           },
+           "time": {
+            "type": "string"
+           },
+           "read": {
+            "default": true,
+            "description": "Outgoing: blue ticks",
+            "type": "boolean"
+           },
+           "sender": {
+            "description": "Group chats: the sender's name above the text",
+            "type": "string"
+           }
+          },
+          "required": [
+           "from",
+           "text",
+           "time",
+           "read"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "kind",
+        "preview",
+        "time",
+        "unread",
+        "sent",
+        "color",
+        "messages"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "chat": {
+      "description": "Open chat id at frame 0; none: the empty pane with the logo",
+      "type": "string"
+     },
+     "contactHint": {
+      "default": false,
+      "description": "The header's 'Click for contact info', shown just after opening",
+      "type": "boolean"
+     },
+     "now": {
+      "default": "11:00",
+      "description": "Time on messages sent or received by the script",
+      "type": "string"
+     },
+     "version": {
+      "default": "2.26.49.75",
+      "description": "Version under the logo",
+      "type": "string"
+     },
+     "hover": {
+      "description": "Initial hover target",
+      "type": "string"
+     },
+     "script": {
+      "default": [],
+      "description": "Timed events (30 fps), applied in order of `at`",
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "open"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "chat": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "chat"
+         ],
+         "additionalProperties": false,
+         "description": "Open a chat by id; its unread count clears"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "type"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "text": {
+           "type": "string"
+          },
+          "duration": {
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text"
+         ],
+         "additionalProperties": false,
+         "description": "Type `text` into the composer"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "send"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "time": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Send the draft: a green bubble with grey ticks"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "receive"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "text": {
+           "type": "string"
+          },
+          "time": {
+           "type": "string"
+          },
+          "chat": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "text"
+         ],
+         "additionalProperties": false,
+         "description": "A message arrives in `chat` (default: the open one)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "read"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Your messages in the open chat turn to blue ticks"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "hover"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Hover a target; null clears"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Momentary pressed state"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "scale",
+     "shadow",
+     "active",
+     "locale",
+     "nav",
+     "navCount",
+     "chats",
+     "contactHint",
+     "now",
+     "version",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 1200,
+    "height": 800,
+    "scale": 1,
+    "shadow": true,
+    "active": true,
+    "locale": "en",
+    "nav": "chats",
+    "navCount": 5,
+    "chats": [
+     {
+      "id": "club",
+      "name": "Riverside Tennis Club",
+      "kind": "community",
+      "preview": "Sunday doubles, Beginners, Court news",
+      "time": "",
+      "unread": 12,
+      "sent": "none",
+      "color": "teal",
+      "messages": []
+     },
+     {
+      "id": "jordan",
+      "name": "Jordan Lee",
+      "kind": "user",
+      "preview": "Great, see you there",
+      "time": "Yesterday",
+      "unread": 0,
+      "sent": "read",
+      "color": "blue",
+      "messages": [
+       {
+        "from": "them",
+        "text": "Hi! Are we still on for Thursday?",
+        "time": "10:03",
+        "read": true
+       },
+       {
+        "from": "me",
+        "text": "Yes, 11:00 at the studio",
+        "time": "10:12",
+        "read": true
+       },
+       {
+        "from": "them",
+        "text": "Perfect. I will bring the printed layouts and the updated budget.",
+        "time": "10:14",
+        "read": true
+       },
+       {
+        "from": "me",
+        "text": "Great, see you there",
+        "time": "10:15",
+        "read": true
+       }
+      ]
+     },
+     {
+      "id": "taylor",
+      "name": "Taylor Kim",
+      "kind": "user",
+      "preview": "Thanks for the photos!",
+      "time": "Sunday",
+      "unread": 0,
+      "sent": "none",
+      "color": "rose",
+      "messages": []
+     },
+     {
+      "id": "sam",
+      "name": "Sam Rivera",
+      "kind": "user",
+      "preview": "And you?",
+      "time": "Sunday",
+      "unread": 0,
+      "sent": "read",
+      "color": "violet",
+      "messages": []
+     },
+     {
+      "id": "design",
+      "name": "Design Team",
+      "kind": "group",
+      "preview": "Casey: The mockups are ready for review",
+      "time": "Sunday",
+      "unread": 0,
+      "sent": "none",
+      "color": "teal",
+      "messages": []
+     },
+     {
+      "id": "books",
+      "name": "Riverside Books",
+      "kind": "user",
+      "preview": "Your order is ready to collect",
+      "time": "Saturday",
+      "unread": 0,
+      "sent": "none",
+      "color": "amber",
+      "messages": []
+     },
+     {
+      "id": "casey",
+      "name": "Casey Brooks",
+      "kind": "user",
+      "preview": "The tickets are booked",
+      "time": "12/17/26",
+      "unread": 0,
+      "sent": "none",
+      "color": "slate",
+      "messages": []
+     },
+     {
+      "id": "morgan",
+      "name": "Robin Morgan",
+      "kind": "user",
+      "preview": "ok, talk tomorrow",
+      "time": "12/12/26",
+      "unread": 0,
+      "sent": "sent",
+      "color": "blue",
+      "messages": []
+     },
+     {
+      "id": "garden",
+      "name": "Green Lane Florist",
+      "kind": "user",
+      "preview": "Yes, it is ready",
+      "time": "12/11/26",
+      "unread": 0,
+      "sent": "none",
+      "color": "teal",
+      "messages": []
+     },
+     {
+      "id": "drew",
+      "name": "Drew Parker",
+      "kind": "user",
+      "preview": "how was the trip?",
+      "time": "12/8/26",
+      "unread": 0,
+      "sent": "none",
+      "color": "rose",
+      "messages": []
+     }
+    ],
+    "contactHint": false,
+    "now": "11:00",
+    "version": "2.26.49.75",
+    "script": [
+     {
+      "type": "hover",
+      "at": 18,
+      "target": "chat.jordan"
+     },
+     {
+      "type": "open",
+      "at": 26,
+      "chat": "jordan"
+     },
+     {
+      "type": "type",
+      "at": 55,
+      "text": "I will be ten minutes early",
+      "duration": 42
+     },
+     {
+      "type": "press",
+      "at": 112,
+      "target": "send"
+     },
+     {
+      "type": "send",
+      "at": 114
+     },
+     {
+      "type": "read",
+      "at": 130
+     },
+     {
+      "type": "receive",
+      "at": 145,
+      "text": "No problem, the door is open"
+     }
+    ]
+   },
+   "preview": {
+    "image": "docs/library/previews/whatsapp-mac.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-whatsapp-mac-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 18,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 26,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 55,
+     "kind": "type",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 112,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 114,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 130,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 145,
      "kind": "click",
      "sfx": "click",
      "weight": "support"

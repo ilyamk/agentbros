@@ -22,6 +22,9 @@ import { CONTACTS_LABELS, contactsSelected, vcardName } from "../src/motion/libr
 import { appStoreDefaults, appStoreLayout } from "../src/motion/library/ui/AppStore";
 import { resolveAppStore } from "../src/motion/library/ui/appstore/model";
 import { APP_STORE_LABELS, ratingsCaption } from "../src/motion/library/ui/appstore/labels";
+import { whatsAppMacDefaults, whatsAppMacLayout } from "../src/motion/library/ui/WhatsAppMac";
+import { WA_LABELS } from "../src/motion/library/ui/whatsapp/labels";
+import { resolveWhatsApp } from "../src/motion/library/ui/whatsapp/model";
 import { FINDER_LABELS, finderText } from "../src/motion/library/ui/finder/labels";
 import { finderDownloadsProps } from "../src/motion/library/ui/finder/downloads";
 
@@ -89,6 +92,18 @@ const layouts = {
     ),
   "app-store": (frame: number) =>
     appStoreLayout({ ...appStoreDefaults, script: [{ type: "get", at: 20, duration: 60 }] }, frame),
+  "whatsapp-mac": (frame: number) =>
+    whatsAppMacLayout(
+      {
+        ...whatsAppMacDefaults,
+        script: [
+          { type: "open", at: 20, chat: "jordan" },
+          { type: "type", at: 40, text: "See you soon", duration: 20 },
+          { type: "send", at: 80 },
+        ],
+      },
+      frame,
+    ),
   "macos-finder-downloads-ru": (frame: number) => macFinderLayout(finderDownloadsProps("ru"), frame),
 };
 
@@ -114,6 +129,7 @@ test("every macOS replica label has English and Russian text and names its .loct
       mail: MAIL_LABELS,
       contacts: CONTACTS_LABELS,
       appStore: APP_STORE_LABELS,
+      whatsapp: WA_LABELS,
       finder: FINDER_LABELS,
     }))
       for (const [key, label] of Object.entries(labels as Record<string, { en: string; ru: string; source: string }>)) {
@@ -285,4 +301,31 @@ test("Finder speaks Russian with macOS's own folder names", () => {
 test("app-store draws placeholders unless given the store's artwork", () => {
   assert.deepEqual(appStoreDefaults.previews, []);
   assert.equal(appStoreDefaults.icon, undefined);
+});
+
+test("whatsapp-mac: opening clears the count, a draft is typed, sent and read, a reply lands", () => {
+  const chats = whatsAppMacDefaults.chats.map((c) => (c.id === "jordan" ? { ...c, unread: 2 } : c));
+  const input = {
+    chats,
+    now: "11:00",
+    script: [
+      { type: "open" as const, at: 10, chat: "jordan" },
+      { type: "type" as const, at: 20, text: "On my way", duration: 9 },
+      { type: "send" as const, at: 40 },
+      { type: "read" as const, at: 50 },
+      { type: "receive" as const, at: 60, text: "Great" },
+      { type: "receive" as const, at: 70, text: "Hello", chat: "sam" },
+    ],
+  };
+  assert.equal(resolveWhatsApp(input, 5).unread.jordan, 2);
+  assert.equal(resolveWhatsApp(input, 12).unread.jordan, 0);
+  assert.equal(resolveWhatsApp(input, 24).draft, "On m");
+  const count = chats.find((c) => c.id === "jordan")!.messages.length;
+  const sent = resolveWhatsApp(input, 45);
+  assert.equal(sent.draft, "");
+  assert.deepEqual([sent.messages.jordan!.length, sent.messages.jordan!.at(-1)!.read], [count + 1, false]);
+  const end = resolveWhatsApp(input, 90);
+  assert.equal(end.messages.jordan!.at(-2)!.read, true);
+  assert.equal(end.messages.jordan!.at(-1)!.text, "Great");
+  assert.equal(end.unread.sam, 1);
 });

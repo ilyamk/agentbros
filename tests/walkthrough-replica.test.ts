@@ -160,6 +160,7 @@ test("Finder, Contacts and the App Store show their Russian menu bars in a Russi
     ["finder", [920, 436], "Finder", ["Файл", "Правка", "Вид", "Переход", "Окно", "Справка"]],
     ["macos-contacts", [931, 438], "Контакты", ["Файл", "Правка", "Вид", "Карточка", "Окно", "Справка"]],
     ["app-store", [1180, 724], "App Store", ["Правка", "Магазин", "Окно", "Справка"]],
+    ["whatsapp-mac", [1200, 800], "WhatsApp", ["Файл", "Правка", "Чат", "Звонок", "Вид", "Окно", "Справка"]],
   ] as const) {
     const { scenario: _scenario, ...first } = base.chapters[0];
     const parsed = walkthroughSchema.safeParse({
@@ -214,4 +215,13 @@ test("the app-store default artwork is a pinned, untracked shared asset", async 
     "assets" in defaults ? defaults.assets : [],
   );
   for (const asset of art) assert.ok(asset.sha256 && asset.source.kind === "url", asset.id);
+});
+
+test("whatsapp-mac: size, clicks, and the newest message as message.last", () => {
+  const app = replicaApps["whatsapp-mac"];
+  assert.deepEqual(app.size({}), [1200, 800]);
+  assert.deepEqual(app.click("chat.jordan", 4), { type: "open", at: 4, chat: "jordan" });
+  assert.deepEqual(app.click("send", 4), { type: "send", at: 4 });
+  const boxes = app.layout({ chat: "jordan" }, 0);
+  assert.deepEqual(boxes["message.last"], boxes["message.3"]);
 });
