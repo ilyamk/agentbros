@@ -275,3 +275,40 @@ window.__tour = { state: async (name, data) => {
     );
   },
 );
+
+test(
+  "a page that opens in stages, each awaiting the one before, has settled by frame 0",
+  { skip: runBrowser ? false : "set RUN_CAPTURE_APP=1 (needs Remotion's headless Chromium)", timeout: 180_000 },
+  () => {
+    const output = mkdtempSync(path.join(tmpdir(), "capture-app-stages-"));
+    const page = path.join(mkdtempSync(path.join(tmpdir(), "capture-app-page-")), "page.html");
+    writeFileSync(
+      page,
+      `<!doctype html><meta charset="utf-8"><p id="log">stage 0</p><script>
+(async () => {
+  for (let stage = 1; stage <= 5; stage++) {
+    await new Promise((done) => setTimeout(done, 40));
+    document.getElementById("log").textContent = "stage " + stage;
+  }
+})();
+</script>`,
+    );
+    const steps = path.join(path.dirname(page), "steps.json");
+    writeFileSync(steps, JSON.stringify({ steps: [] }));
+    execFileSync(
+      process.execPath,
+      ["--import", "tsx", "scripts/capture-app.ts", "--url", page, "--script", steps].concat(
+        ["--duration", "0.2", "--output", output],
+        ["--width", "400", "--height", "200", "--scale", "1", "--format", "png"],
+      ),
+      { encoding: "utf8" },
+    );
+    const { texts } = JSON.parse(readFileSync(path.join(output, "capture.json"), "utf8")) as {
+      texts: { from: number; hash: string }[];
+    };
+    assert.deepEqual(
+      texts.map((t) => t.hash),
+      [createHash("sha256").update("stage 5").digest("hex").slice(0, 16)],
+    );
+  },
+);

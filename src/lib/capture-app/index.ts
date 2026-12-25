@@ -65,6 +65,9 @@ export {
 } from "./encode";
 export { captureTargetSchema, describeTarget, pointInBox, type Box, type BoxPoint, type CaptureTarget } from "./target";
 
+/** One settle step before frame 0, in virtual milliseconds. */
+const SETTLE_STEP_MS = 16;
+
 export type CaptureAppOptions = {
   url: string;
   steps: CaptureStep[];
@@ -541,7 +544,9 @@ export const captureApp = async (
     });
     await page("Page.addScriptToEvaluateOnNewDocument", { source: targetResolverSource });
     await open(options.url);
-    await advance(options.settleMs);
+    // In frame-sized steps: a page that opens in stages (a step awaits the one before) moves on only between calls.
+    for (let settled = 0; settled < options.settleMs; settled += SETTLE_STEP_MS)
+      await advance(Math.min(SETTLE_STEP_MS, options.settleMs - settled));
     progress(`Loaded ${options.url}; capturing ${frames} frames at ${options.fps} fps`);
 
     const step = 1000 / options.fps;
@@ -654,7 +659,8 @@ export const captureApp = async (
     return manifest;
   } finally {
     cdp.close();
-    rmSync(profile, { recursive: true, force: true });
+    // The closing browser may still write into its profile for a moment (ENOTEMPTY on a busy machine).
+    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     if (framesDir !== options.output) rmSync(framesDir, { recursive: true, force: true });
   }
 };
