@@ -370,8 +370,12 @@ runScript(async () => {
               from.toFixed(3),
               "-to",
               to.toFixed(3),
+              // Integer samples: with float input ffmpeg 9.1's libmp3lame rejects some short last frames
+              // ("inadequate AVFrame plane padding").
               "-c:a",
               "libmp3lame",
+              "-sample_fmt",
+              "s32p",
               "-q:a",
               "2",
               out,
