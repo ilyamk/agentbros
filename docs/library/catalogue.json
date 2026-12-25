@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "74717bee90a73c86a2eec6f0611adc122cda47eb033aca9cab906f48c6bbf02f",
+ "sourceHash": "3f9ba95eb9a02ca1ad2be6a53aad1c504436ec3f84a464b7df5b1bbb3eee956b",
  "items": [
   {
    "id": "type-semantic-word",
@@ -33802,6 +33802,652 @@
     },
     {
      "frame": 145,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "google-takeout",
+   "category": "ui",
+   "title": "Google Takeout",
+   "description": "A pixel-faithful Google Takeout page (every product row, Deselect all, the delivery, frequency, type and size options, Create export), rebuilt from dated reference captures of 2026-12-25, in English and Russian with Google's own strings. The page only: a browser window comes from the desktop. Script deselect, toggle, next, openSize, pickSize, scroll, hover, press; googleTakeoutLayout gives target boxes. Demo account only.",
+   "tags": [
+    "interface",
+    "web",
+    "google",
+    "gmail",
+    "export",
+    "screencast",
+    "replica"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/GoogleTakeout",
+   "exports": [
+    "googleTakeoutEventSchema",
+    "googleTakeoutSchema",
+    "googleTakeoutDefaults",
+    "googleTakeoutLayout",
+    "GoogleTakeout"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "width": {
+      "default": 1440,
+      "description": "Page width in CSS pixels (reference: 1440)",
+      "type": "number",
+      "minimum": 1100
+     },
+     "height": {
+      "default": 813,
+      "description": "Page height in CSS pixels (reference: 813)",
+      "type": "number",
+      "minimum": 500
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "locale": {
+      "default": "en",
+      "description": "The page's own language",
+      "type": "string",
+      "enum": [
+       "en",
+       "ru"
+      ]
+     },
+     "initials": {
+      "default": "A",
+      "description": "Letter in the demo account's avatar",
+      "type": "string",
+      "maxLength": 2
+     },
+     "script": {
+      "default": [],
+      "description": "Timed events (30 fps)",
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "deselect"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Deselect all (Select all when nothing is selected)"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "toggle"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "product": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "product"
+         ],
+         "additionalProperties": false,
+         "description": "Tick or untick a product row"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "next"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Next step: the options open"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "openSize"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          }
+         },
+         "required": [
+          "type",
+          "at"
+         ],
+         "additionalProperties": false,
+         "description": "Open or close the file size list"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "pickSize"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 4
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "index"
+         ],
+         "additionalProperties": false,
+         "description": "1, 2, 4, 10, 50 GB"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "scroll"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "to": {
+           "type": [
+            "number",
+            "string"
+           ]
+          },
+          "duration": {
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "to"
+         ],
+         "additionalProperties": false,
+         "description": "Scroll to a row id (\"mail\"), \"end\" or pixels"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "hover"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Momentary pressed button"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "width",
+     "height",
+     "scale",
+     "locale",
+     "initials",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "width": 1440,
+    "height": 810,
+    "scale": 1.3333333333333333,
+    "locale": "en",
+    "initials": "A",
+    "script": [
+     {
+      "type": "deselect",
+      "at": 20
+     },
+     {
+      "type": "scroll",
+      "at": 35,
+      "to": "mail",
+      "duration": 24
+     },
+     {
+      "type": "toggle",
+      "at": 75,
+      "product": "mail"
+     },
+     {
+      "type": "scroll",
+      "at": 95,
+      "to": "end",
+      "duration": 24
+     },
+     {
+      "type": "next",
+      "at": 130
+     }
+    ]
+   },
+   "preview": {
+    "image": "docs/library/previews/google-takeout.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-google-takeout-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 20,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 35,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 75,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 95,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 130,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    }
+   ]
+  },
+  {
+   "id": "export-site",
+   "category": "ui",
+   "title": "Data export pages",
+   "description": "Pixel-faithful pages of the data export path on LinkedIn, X, Facebook (Accounts Center) and Fireflies, from the menu to the request, rebuilt from dated reference captures of 2026-12-25, in English. The page only: a browser window comes from the desktop. A click on a target opens the screen it leads to; script go, click, type, hover, press; exportSiteLayout gives target boxes. Demo account only; it never fills a password.",
+   "tags": [
+    "interface",
+    "web",
+    "linkedin",
+    "facebook",
+    "twitter",
+    "fireflies",
+    "export",
+    "screencast",
+    "replica"
+   ],
+   "formats": [
+    "landscape"
+   ],
+   "durationInFrames": 180,
+   "importPath": "src/motion/library/ui/ExportSite",
+   "exports": [
+    "EXPORT_SITES",
+    "exportSiteEventSchema",
+    "exportSiteSchema",
+    "exportSiteDefaults",
+    "exportSiteLayout",
+    "ExportSite"
+   ],
+   "propsSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "site": {
+      "default": "linkedin",
+      "type": "string",
+      "enum": [
+       "linkedin",
+       "x",
+       "facebook",
+       "fireflies"
+      ]
+     },
+     "screen": {
+      "description": "First screen; default: the site's first",
+      "type": "string"
+     },
+     "width": {
+      "default": 1440,
+      "description": "Page width in CSS pixels (measured at 1440)",
+      "type": "number",
+      "minimum": 1000
+     },
+     "height": {
+      "default": 813,
+      "description": "Page height in CSS pixels (measured at 813)",
+      "type": "number",
+      "minimum": 500
+     },
+     "scale": {
+      "default": 1,
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "script": {
+      "default": [],
+      "description": "Timed events (30 fps)",
+      "type": "array",
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "go"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "screen": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "screen"
+         ],
+         "additionalProperties": false,
+         "description": "Show a screen of the site"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "click"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Click a target: open the screen it leads to"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "type"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": "string"
+          },
+          "text": {
+           "type": "string"
+          },
+          "duration": {
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target",
+          "text"
+         ],
+         "additionalProperties": false,
+         "description": "Type into a field"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "hover"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": [
+            "string",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "press"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "target": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "target"
+         ],
+         "additionalProperties": false,
+         "description": "Momentary pressed button"
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "site",
+     "width",
+     "height",
+     "scale",
+     "script"
+    ],
+    "additionalProperties": false
+   },
+   "defaultProps": {
+    "site": "linkedin",
+    "width": 1440,
+    "height": 810,
+    "scale": 1.3333333333333333,
+    "script": [
+     {
+      "type": "click",
+      "at": 25,
+      "target": "me"
+     },
+     {
+      "type": "click",
+      "at": 55,
+      "target": "settings"
+     },
+     {
+      "type": "click",
+      "at": 90,
+      "target": "dataPrivacy"
+     },
+     {
+      "type": "click",
+      "at": 120,
+      "target": "download"
+     },
+     {
+      "type": "click",
+      "at": 150,
+      "target": "larger"
+     }
+    ],
+    "screen": "feed"
+   },
+   "preview": {
+    "image": "docs/library/previews/export-site.jpg",
+    "entry": "src/motion/library/ui/preview.tsx",
+    "compositions": [
+     "Lib-export-site-L"
+    ]
+   },
+   "cues": [
+    {
+     "frame": 0,
+     "kind": "land",
+     "sfx": "none",
+     "weight": "support"
+    },
+    {
+     "frame": 25,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 55,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 90,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 120,
+     "kind": "click",
+     "sfx": "click",
+     "weight": "support"
+    },
+    {
+     "frame": 150,
      "kind": "click",
      "sfx": "click",
      "weight": "support"

@@ -22,6 +22,8 @@ import { CONTACTS_LABELS, contactsSelected, vcardName } from "../src/motion/libr
 import { appStoreDefaults, appStoreLayout } from "../src/motion/library/ui/AppStore";
 import { resolveAppStore } from "../src/motion/library/ui/appstore/model";
 import { APP_STORE_LABELS, ratingsCaption } from "../src/motion/library/ui/appstore/labels";
+import { EXPORT_SITES, exportSiteDefaults, exportSiteLayout } from "../src/motion/library/ui/ExportSite";
+import { googleTakeoutDefaults, googleTakeoutLayout } from "../src/motion/library/ui/GoogleTakeout";
 import { whatsAppMacDefaults, whatsAppMacLayout } from "../src/motion/library/ui/WhatsAppMac";
 import { WA_LABELS } from "../src/motion/library/ui/whatsapp/labels";
 import { resolveWhatsApp } from "../src/motion/library/ui/whatsapp/model";
@@ -100,6 +102,21 @@ const layouts = {
           { type: "open", at: 20, chat: "jordan" },
           { type: "type", at: 40, text: "See you soon", duration: 20 },
           { type: "send", at: 80 },
+        ],
+      },
+      frame,
+    ),
+  "google-takeout-ru": (frame: number) =>
+    googleTakeoutLayout(
+      {
+        ...googleTakeoutDefaults,
+        locale: "ru",
+        script: [
+          { type: "deselect", at: 20 },
+          { type: "scroll", at: 30, to: "mail", duration: 20 },
+          { type: "toggle", at: 60, product: "mail" },
+          { type: "next", at: 80 },
+          { type: "openSize", at: 100 },
         ],
       },
       frame,
@@ -328,4 +345,25 @@ test("whatsapp-mac: opening clears the count, a draft is typed, sent and read, a
   assert.equal(end.messages.jordan!.at(-2)!.read, true);
   assert.equal(end.messages.jordan!.at(-1)!.text, "Great");
   assert.equal(end.unread.sam, 1);
+});
+
+test("export sites: every screen's target boxes are finite, inside the page and the same in any order of frames", () => {
+  for (const [id, site] of Object.entries(EXPORT_SITES))
+    for (const screen of Object.keys(site.screens)) {
+      const props = {
+        ...exportSiteDefaults,
+        site: id as keyof typeof EXPORT_SITES,
+        script: [{ type: "go" as const, at: 20, screen }],
+      };
+      const boxes = exportSiteLayout(props, 60);
+      exportSiteLayout(props, 0);
+      assert.deepEqual(exportSiteLayout(props, 60), boxes, `${id}/${screen}`);
+      for (const [name, [x, y, w, h]] of Object.entries(boxes)) {
+        assert.ok([x, y, w, h].every(Number.isFinite), `${id}/${screen}/${name}`);
+        assert.ok(
+          w > 0 && h > 0 && x >= 0 && y >= 0 && x + w <= props.width && y + h <= props.height,
+          `${id}/${screen}/${name} is on the page`,
+        );
+      }
+    }
 });

@@ -24208,6 +24208,201 @@
       }
     },
     {
+      "id": "export-site",
+      "props": [
+        "height",
+        "scale",
+        "screen",
+        "script",
+        "site",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "default": 813,
+            "description": "Page height in CSS pixels (measured at 813)",
+            "minimum": 500,
+            "type": "number"
+          },
+          "scale": {
+            "default": 1,
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "screen": {
+            "description": "First screen; default: the site's first",
+            "type": "string"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps)",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Show a screen of the site",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "screen": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "go",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "screen"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Click a target: open the screen it leads to",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "click",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Type into a field",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "site": {
+            "default": "linkedin",
+            "enum": [
+              "linkedin",
+              "x",
+              "facebook",
+              "fireflies"
+            ],
+            "type": "string"
+          },
+          "width": {
+            "default": 1440,
+            "description": "Page width in CSS pixels (measured at 1440)",
+            "minimum": 1000,
+            "type": "number"
+          }
+        },
+        "required": [
+          "site",
+          "width",
+          "height",
+          "scale",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "extruded-mark",
       "props": [
         "accent",
@@ -26549,6 +26744,264 @@
           "stroke",
           "seed",
           "grain"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "google-takeout",
+      "props": [
+        "height",
+        "initials",
+        "locale",
+        "scale",
+        "script",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "default": 813,
+            "description": "Page height in CSS pixels (reference: 813)",
+            "minimum": 500,
+            "type": "number"
+          },
+          "initials": {
+            "default": "A",
+            "description": "Letter in the demo account's avatar",
+            "maxLength": 2,
+            "type": "string"
+          },
+          "locale": {
+            "default": "en",
+            "description": "The page's own language",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "scale": {
+            "default": 1,
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps)",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Deselect all (Select all when nothing is selected)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "deselect",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Tick or untick a product row",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "product": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "toggle",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "product"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Next step: the options open",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "next",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Open or close the file size list",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "openSize",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "1, 2, 4, 10, 50 GB",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "index": {
+                      "maximum": 4,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "type": {
+                      "const": "pickSize",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "index"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Scroll to a row id (\"mail\"), \"end\" or pixels",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "type": [
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "width": {
+            "default": 1440,
+            "description": "Page width in CSS pixels (reference: 1440)",
+            "minimum": 1100,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "locale",
+          "initials",
+          "script"
         ],
         "type": "object"
       }
