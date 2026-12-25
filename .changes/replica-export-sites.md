@@ -2,6 +2,7 @@
 category: library
 bump: minor
 breaking: false
+pr: 178
 authors: [ilyamk]
 harness: claude-code
 novelty: The existing replicas are native Mac apps. These are web pages for a browser window; google-takeout plays Google's own export page, and export-site plays the export path of four services from the menu to the request.
