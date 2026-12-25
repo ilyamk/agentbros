@@ -1859,7 +1859,7 @@ export const FIREFLIES: Site = {
     },
     {
       r: [438.4, 226.5, 563.7, 22],
-      t: "Reach out to us over live chat or support@fireflies.ai if you have questions.",
+      t: "Reach out to us over live chat if you have questions.",
       s: 18.0,
       l: 25.0,
       w: 300,
@@ -2146,7 +2146,7 @@ export const FIREFLIES: Site = {
     { r: [0, 40, 250, 773], bg: "#fcfcfd", bd: [0, [1, "#f2f4f7"], 0, 0] },
     { r: [16, 56, 16, 16], i: 49 },
     { r: [16, 92, 32, 32], rad: "4px", g: "ff-user" },
-    { r: [58, 88, 132.4, 20], t: "alex@example.com", s: 14, l: 20, w: 500, c: "#344054", ls: -0.16 },
+    { r: [58, 88, 132.4, 20], t: "Alex Morgan", s: 14, l: 20, w: 500, c: "#344054", ls: -0.16 },
     { r: [196.4, 90, 16, 16], i: 50 },
     { r: [58, 112, 179, 16], t: "Free Plan", s: 12, l: 16, w: 400, c: "#98a2b3", ls: -0.1 },
     { r: [8, 152, 233, 36], bg: "#f2f4f7", rad: "8px" },
@@ -2301,7 +2301,7 @@ export const FIREFLIES: Site = {
     },
     { r: [508.5, 282, 32, 32], bg: "#f9fafb", rad: "8px", y: 1 },
     { r: [516.5, 290, 16, 16], g: "gcal", y: 1 },
-    { r: [550.5, 278, 554.8, 20], t: "alex@example.com", s: 14, l: 20, w: 500, c: "#344054", ls: -0.16, y: 1 },
+    { r: [550.5, 278, 554.8, 20], t: "Alex Morgan", s: 14, l: 20, w: 500, c: "#344054", ls: -0.16, y: 1 },
     { r: [550.5, 298, 554.8, 20], t: "Google Calendar", s: 14, l: 20, w: 400, c: "#98a2b3", ls: -0.16, y: 1 },
     {
       r: [1117.3, 290, 57.2, 16],
