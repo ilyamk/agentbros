@@ -2,6 +2,7 @@
 category: command
 bump: patch
 breaking: false
+pr: 177
 authors: [ilyamk]
 harness: claude-code
 ---
