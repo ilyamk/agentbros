@@ -53,8 +53,13 @@ export type GoogleTakeoutProps = z.input<typeof googleTakeoutSchema>;
 export const googleTakeoutDefaults: z.output<typeof googleTakeoutSchema> = googleTakeoutSchema.parse({});
 
 const subsets: ("latin" | "cyrillic")[] = ["latin", "cyrillic"];
-const sans = `${loadGoogleSans("normal", { weights: ["400", "500"], subsets }).fontFamily}, Arial, sans-serif`;
-const roboto = `${loadRoboto("normal", { weights: ["400", "500"], subsets }).fontFamily}, Arial, sans-serif`;
+// Loaded when the page is first drawn: the whole library is imported by every render.
+let sansFamily: string | undefined;
+let robotoFamily: string | undefined;
+const sans = () =>
+  (sansFamily ??= `${loadGoogleSans("normal", { weights: ["400", "500"], subsets }).fontFamily}, Arial, sans-serif`);
+const roboto = () =>
+  (robotoFamily ??= `${loadRoboto("normal", { weights: ["400", "500"], subsets }).fontFamily}, Arial, sans-serif`);
 
 const C = {
   ink: "#3c4043",
@@ -80,7 +85,7 @@ const T: React.FC<{
   font?: string;
   right?: boolean;
   children: React.ReactNode;
-}> = ({ x, y, w, s = 14, l = 20, weight = 400, c = C.ink, ls = 0, font = sans, right, children }) => (
+}> = ({ x, y, w, s = 14, l = 20, weight = 400, c = C.ink, ls = 0, font = sans(), right, children }) => (
   <div
     style={{
       position: "absolute",
@@ -140,7 +145,7 @@ const Chip: React.FC<{ icon: "file" | "list"; on: boolean; children: string }> =
       border: `1px solid ${on ? C.line : "rgba(60,64,67,0.12)"}`,
       borderRadius: 16,
       padding: "0 15px 0 11px",
-      fontFamily: sans,
+      fontFamily: sans(),
       fontSize: 14,
       fontWeight: 500,
       letterSpacing: 0.15,
@@ -165,7 +170,7 @@ const Row: React.FC<{ box: RowBox; first: boolean; on: boolean; more: string }> 
         {row.title}
       </T>
       {row.lines.map((line, i) => (
-        <T key={line} x={471} y={box.title + 20 + 20 * i} ls={0.2} font={roboto}>
+        <T key={line} x={471} y={box.title + 20 + 20 * i} ls={0.2} font={roboto()}>
           {line}
           {row.more && i === row.lines.length - 1 ? (
             <>
@@ -183,7 +188,7 @@ const Row: React.FC<{ box: RowBox; first: boolean; on: boolean; more: string }> 
             <Material name="info" size={24} color={C.blue} />
           </R>
           {row.note.map((line, i) => (
-            <T key={line} x={495} y={box.note + 14 + 20 * i} ls={0.2} font={roboto}>
+            <T key={line} x={495} y={box.note + 14 + 20 * i} ls={0.2} font={roboto()}>
               {line}
             </T>
           ))}
@@ -224,7 +229,7 @@ const StepHead: React.FC<{ y: number; n: string; title: string; counter?: string
           borderRadius: 14,
           border: `1px solid ${tone === "on" ? "#d2e3fc" : C.line}`,
           color: tone === "on" ? C.blue : C.muted,
-          fontFamily: sans,
+          fontFamily: sans(),
           fontSize: 14,
           fontWeight: 500,
           lineHeight: "22px",
@@ -278,7 +283,7 @@ const Button: React.FC<{ right: number; y: number; pressed: boolean; hover: bool
       borderRadius: 20,
       background: pressed ? "#0a4bb5" : hover ? "#1f64d6" : C.action,
       color: "#fff",
-      fontFamily: sans,
+      fontFamily: sans(),
       fontSize: 14,
       fontWeight: 500,
       lineHeight: "40px",
@@ -350,7 +355,7 @@ export const GoogleTakeout: React.FC<GoogleTakeoutProps> = (props) => {
           key={label}
           style={{
             padding: "16px 10px",
-            fontFamily: roboto,
+            fontFamily: roboto(),
             fontSize: 12,
             lineHeight: "16px",
             letterSpacing: 0.1,
@@ -398,7 +403,7 @@ export const GoogleTakeout: React.FC<GoogleTakeoutProps> = (props) => {
               {line}
             </T>
           ))}
-          <T x={406} y={doc.card - 37} s={12} l={16} weight={500} ls={0.87} font={roboto} c="rgba(0,0,0,0.87)">
+          <T x={406} y={doc.card - 37} s={12} l={16} weight={500} ls={0.87} font={roboto()} c="rgba(0,0,0,0.87)">
             {t.create}
           </T>
           {s.step === 1 ? (
@@ -474,10 +479,10 @@ export const GoogleTakeout: React.FC<GoogleTakeoutProps> = (props) => {
                       style={{ borderRadius: 10, border: `2px solid ${i === 0 ? C.blue : C.muted}` }}
                     />
                     {i === 0 ? <R b={[450, y + 5, 10, 10]} style={{ borderRadius: 5, background: C.blue }} /> : null}
-                    <T x={483} y={y} ls={0.2} font={roboto} c="rgba(0,0,0,0.87)">
+                    <T x={483} y={y} ls={0.2} font={roboto()} c="rgba(0,0,0,0.87)">
                       {option.title}
                     </T>
-                    <T x={483} y={y + 34} ls={0.2} font={roboto}>
+                    <T x={483} y={y + 34} ls={0.2} font={roboto()}>
                       {option.count}
                     </T>
                   </React.Fragment>
@@ -578,7 +583,7 @@ export const GoogleTakeout: React.FC<GoogleTakeoutProps> = (props) => {
             borderRadius: 16,
             background: "#7b5cc6",
             color: "#fff",
-            fontFamily: sans,
+            fontFamily: sans(),
             fontSize: 16,
             lineHeight: "32px",
             textAlign: "center",

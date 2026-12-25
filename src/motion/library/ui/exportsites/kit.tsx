@@ -62,17 +62,22 @@ export type Site = {
 };
 
 const latin = { subsets: ["latin"] as "latin"[] };
-const FONTS: Record<string, string> = {
-  system: `-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif`,
+const SYSTEM = `-apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif`;
+/** Each face loads when a page that uses it is first drawn: the whole library is imported by every render. */
+const FACES: Record<string, () => string> = {
+  system: () => SYSTEM,
   // Open stand-ins for the sites' own faces: Meta's Optimistic, X's Chirp.
-  figtree: `${loadFigtree("normal", { weights: ["400", "500", "600", "700"], ...latin }).fontFamily}, sans-serif`,
-  franklin: `${loadFranklin("normal", { weights: ["400", "500", "700"], ...latin }).fontFamily}, sans-serif`,
-  inter: `${loadInter("normal", { weights: ["400", "500"], ...latin }).fontFamily}, sans-serif`,
-  lato: `${loadLato("normal", { weights: ["300", "400"], ...latin }).fontFamily}, sans-serif`,
+  figtree: () => `${loadFigtree("normal", { weights: ["400", "500", "600", "700"], ...latin }).fontFamily}, sans-serif`,
+  franklin: () => `${loadFranklin("normal", { weights: ["400", "500", "700"], ...latin }).fontFamily}, sans-serif`,
+  inter: () => `${loadInter("normal", { weights: ["400", "500"], ...latin }).fontFamily}, sans-serif`,
+  lato: () => `${loadLato("normal", { weights: ["300", "400"], ...latin }).fontFamily}, sans-serif`,
 };
+const loaded: Record<string, string> = {};
 
-export const fontOf = (site: Site, screen: Screen): string =>
-  FONTS[site.fonts.altFrom && screen.url.includes(site.fonts.altFrom) ? site.fonts.alt! : site.fonts.main]!;
+export const fontOf = (site: Site, screen: Screen): string => {
+  const name = site.fonts.altFrom && screen.url.includes(site.fonts.altFrom) ? site.fonts.alt! : site.fonts.main;
+  return (loaded[name] ??= FACES[name]!());
+};
 
 const attr = (raw: string, name: string) => Number(new RegExp(`${name}[=: ]?([-\\d.]+)`).exec(raw)?.[1] ?? 0);
 
@@ -136,7 +141,7 @@ export const ItemView: React.FC<{
   const inner = h - pad[0]! - pad[2]!;
   const single = it.m === undefined ? inner < line * 1.6 : it.m === 1;
   const centred = single || it.m === 0;
-  const tracking = it.ls ?? (font === FONTS.system ? systemTracking(it.s ?? 15) : undefined);
+  const tracking = it.ls ?? (font === SYSTEM ? systemTracking(it.s ?? 15) : undefined);
   return (
     <div
       style={{
