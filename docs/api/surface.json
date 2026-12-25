@@ -24323,6 +24323,35 @@
                 },
                 {
                   "additionalProperties": false,
+                  "description": "Scroll the page to `to` CSS pixels, on screens that scroll",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
                   "properties": {
                     "at": {
                       "description": "Frame (30 fps) at which the event happens",

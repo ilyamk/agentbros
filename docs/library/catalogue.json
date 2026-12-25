@@ -1,6 +1,6 @@
 {
  "version": 1,
- "sourceHash": "3f9ba95eb9a02ca1ad2be6a53aad1c504436ec3f84a464b7df5b1bbb3eee956b",
+ "sourceHash": "35d5eeae0577bc603314a599c0db48561eb591440849c1bd17aed025ae40103f",
  "items": [
   {
    "id": "type-semantic-word",
@@ -34310,6 +34310,35 @@
          ],
          "additionalProperties": false,
          "description": "Type into a field"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "scroll"
+          },
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "description": "Frame (30 fps) at which the event happens"
+          },
+          "to": {
+           "type": "number",
+           "minimum": 0
+          },
+          "duration": {
+           "type": "number",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "type",
+          "at",
+          "to"
+         ],
+         "additionalProperties": false,
+         "description": "Scroll the page to `to` CSS pixels, on screens that scroll"
         },
         {
          "type": "object",

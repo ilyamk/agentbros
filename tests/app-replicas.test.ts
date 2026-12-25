@@ -367,3 +367,27 @@ test("export sites: every screen's target boxes are finite, inside the page and 
       }
     }
 });
+
+test("export sites: Fireflies settings scroll to the API key, which stays masked, and the header stays", () => {
+  const props = {
+    ...exportSiteDefaults,
+    site: "fireflies" as const,
+    screen: "meetings",
+    script: [
+      { type: "click" as const, at: 10, target: "settings" },
+      { type: "click" as const, at: 30, target: "mcp" },
+      { type: "scroll" as const, at: 60, to: 229, duration: 24 },
+    ],
+  };
+  assert.ok(exportSiteLayout(props, 5).settings);
+  assert.ok(exportSiteLayout(props, 20).mcp);
+  const before = exportSiteLayout(props, 40);
+  const after = exportSiteLayout(props, 100);
+  assert.equal(before["key.copy"], undefined, "the key is below the fold until the page scrolls");
+  assert.ok(after["key.copy"]);
+  assert.deepEqual(exportSiteLayout(props, 40), before);
+  const site = EXPORT_SITES.fireflies;
+  const texts = site.items.map((item) => item.t ?? "");
+  assert.ok(texts.some((text) => /^•{20,}$/.test(text)));
+  assert.ok(!texts.some((text) => /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(text)), "no key in the page's data");
+});

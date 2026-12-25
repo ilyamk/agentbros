@@ -10,7 +10,8 @@ import { FIREFLIES } from "./exportsites/sites/fireflies";
 /**
  * ExportSite: replicas of the pages where a person asks a service for a copy of their data, screen by screen: LinkedIn
  * (feed, Me menu, Data privacy, Download my data), X (home, More menu, Account, the password step), Facebook (Settings,
- * Accounts Center, the whole export dialog) and Fireflies (meetings, the download dialog, the data request form).
+ * Accounts Center, the whole export dialog) and Fireflies (meetings, the download dialog, the
+ * data request form, and Settings, MCP & API with the API key, always masked).
  *
  * - Page only, no browser window; 1440 x 813 CSS px as measured on the live pages on 2026-12-25 (English, the theme each
  *   account used). Names, pictures and posts are a demo account's. What follows the final button was never captured, so
@@ -42,6 +43,9 @@ export const exportSiteEventSchema = z.discriminatedUnion("type", [
       duration: z.number().min(1).optional(),
     })
     .describe("Type into a field"),
+  z
+    .object({ type: z.literal("scroll"), at, to: z.number().min(0), duration: z.number().min(1).optional() })
+    .describe("Scroll the page to `to` CSS pixels, on screens that scroll"),
   z.object({ type: z.literal("hover"), at, target: z.string().nullable() }),
   z.object({ type: z.literal("press"), at, target: z.string() }).describe("Momentary pressed button"),
 ]);
@@ -59,7 +63,13 @@ export type ExportSiteProps = z.input<typeof exportSiteSchema>;
 export const exportSiteDefaults: z.output<typeof exportSiteSchema> = exportSiteSchema.parse({});
 type Parsed = z.output<typeof exportSiteSchema>;
 
-type State = { screen: string; hover: string | null; pressed: string | null; typed: Record<string, string> };
+type State = {
+  screen: string;
+  hover: string | null;
+  pressed: string | null;
+  typed: Record<string, string>;
+  scroll: number;
+};
 
 const itemsOf = (site: Site, screen: string): Item[] => {
   const found = site.screens[screen];
@@ -69,25 +79,41 @@ const itemsOf = (site: Site, screen: string): Item[] => {
 
 const resolve = (p: Parsed, frame: number): State => {
   const site: Site = EXPORT_SITES[p.site];
-  const s: State = { screen: p.screen ?? Object.keys(site.screens)[0]!, hover: null, pressed: null, typed: {} };
+  const s: State = {
+    screen: p.screen ?? Object.keys(site.screens)[0]!,
+    hover: null,
+    pressed: null,
+    typed: {},
+    scroll: 0,
+  };
   for (const e of [...p.script].sort((a, b) => a.at - b.at)) {
     if (e.at > frame) break;
-    if (e.type === "go") s.screen = e.screen;
-    else if (e.type === "click") {
+    if (e.type === "go") {
+      s.screen = e.screen;
+      s.scroll = 0;
+    } else if (e.type === "click") {
       const hit = itemsOf(site, s.screen)
         .filter((i) => i.id === e.target)
         .at(-1);
-      if (hit?.go) s.screen = hit.go;
-      else if (frame - e.at < 6) s.pressed = e.target;
+      if (hit?.go) {
+        s.screen = hit.go;
+        s.scroll = 0;
+      } else if (frame - e.at < 6) s.pressed = e.target;
     } else if (e.type === "type") {
       const done = Math.min(1, (frame - e.at) / Math.max(1, e.duration ?? 30));
       s.typed[e.target] = e.text.slice(0, Math.round(e.text.length * done));
+    } else if (e.type === "scroll") {
+      const k = Math.min(1, (frame - e.at) / Math.max(1, e.duration ?? 24));
+      s.scroll += (Math.min(e.to, site.screens[s.screen]!.scroll ?? 0) - s.scroll) * k * k * (3 - 2 * k);
     } else if (e.type === "hover") s.hover = e.target;
     else if (e.type === "press" && frame - e.at < 6) s.pressed = e.target;
   }
   itemsOf(site, s.screen);
   return s;
 };
+
+/** Where a scrolling page starts, below its fixed header (Fireflies settings). */
+const HEADER = 96;
 
 /** Boxes `[x, y, w, h]` in CSS pixels of the shown screen's targets at `frame`, plus `page`. */
 export const exportSiteLayout = (props: ExportSiteProps = {}, frame = 0): Record<string, Box> => {
@@ -97,8 +123,11 @@ export const exportSiteLayout = (props: ExportSiteProps = {}, frame = 0): Record
   const out: Record<string, Box> = { page: [0, 0, p.width * p.scale, p.height * p.scale] };
   for (const it of itemsOf(EXPORT_SITES[p.site], s.screen)) {
     if (!it.id) continue;
-    const [x, y, w, h] = (it.hit ?? it.r) as Box;
-    if (y < p.height) out[it.id] = [(x + dx) * p.scale, y * p.scale, w * p.scale, h * p.scale];
+    const [x, top, w, h] = (it.hit ?? it.r) as Box;
+    const y = it.y ? top - s.scroll : top;
+    // A scrolled target counts once it is whole on the page, clear of the header above it.
+    if (it.y ? y >= HEADER && y + h <= p.height : y < p.height)
+      out[it.id] = [(x + dx) * p.scale, y * p.scale, w * p.scale, h * p.scale];
   }
   return out;
 };
@@ -132,6 +161,7 @@ export const ExportSite: React.FC<ExportSiteProps> = (props) => {
               item={item}
               site={site}
               font={font}
+              scroll={s.scroll}
               lit={item.id && item.id === s.pressed ? "press" : item.id && item.id === s.hover ? "hover" : undefined}
             />
           ))}

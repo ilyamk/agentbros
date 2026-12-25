@@ -41,11 +41,19 @@ export type Item = {
   /** 1: one line, centred in its box; 0: wraps although the box is a line high. Unset: by the box height. */
   m?: number;
   z?: number;
+  /** 1: moves with the page's scroll. */
+  y?: number;
 };
 
 export type Shape = { d?: string; f?: string; eo?: boolean; st?: string; w?: number; raw?: string };
 /** `items` index the site's shared list: a dialog and the page behind it repeat across screens. */
-export type Screen = { url: string; bg: string; items: number[] };
+export type Screen = {
+  url: string;
+  bg: string;
+  items: number[];
+  /** How far the page scrolls, in CSS pixels; unset: it does not. */
+  scroll?: number;
+};
 export type Site = {
   fonts: { main: string; alt?: string; altFrom?: string };
   icons: { v: string; p: Shape[] }[];
@@ -112,14 +120,16 @@ const side = (b: Item["bd"], k: number): string | undefined => {
 const systemTracking = (size: number): number =>
   size <= 12 ? 0 : size < 20 ? -0.08 * (size - 12) : size < 24 ? -0.7 : size < 30 ? -0.95 : -1;
 
-export const ItemView: React.FC<{ item: Item; site: Site; font: string; text?: string; lit?: "hover" | "press" }> = ({
-  item: it,
-  site,
-  font,
-  text,
-  lit,
-}) => {
-  const [x, y, w, h] = it.r as Box;
+export const ItemView: React.FC<{
+  item: Item;
+  site: Site;
+  font: string;
+  text?: string;
+  lit?: "hover" | "press";
+  scroll?: number;
+}> = ({ item: it, site, font, text, lit, scroll = 0 }) => {
+  const [x, top, w, h] = it.r as Box;
+  const y = it.y ? top - scroll : top;
   const label = text ?? it.t;
   const pad = it.p ?? [0, 0, 0, 0];
   const line = it.l ?? 20;

@@ -181,6 +181,49 @@ export const Glyph: React.FC<{ name: string; w: number; h: number; color?: strin
           <circle cx={12} cy={15} r={1.6} fill="#4b5058" />
         </>,
       );
+    case "ff-user":
+      return svg(
+        <>
+          <rect width={32} height={32} rx={4} fill="#9ec5ff" />
+          <circle cx={16} cy={12} r={5.4} fill="#3b78e0" />
+          <path d="M6 32v-6.500a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5V32z" fill="#3b78e0" />
+        </>,
+        "0 0 32 32",
+      );
+    case "gmail":
+      return svg(
+        <>
+          <path d="M1.600 20.200h3.800V11L0 7v11.600a1.600 1.600 0 0 0 1.600 1.600z" fill="#4285f4" />
+          <path d="M18.600 20.200h3.800a1.600 1.600 0 0 0 1.600-1.600V7l-5.400 4z" fill="#34a853" />
+          <path d="M18.600 4.900V11L24 7V5.300c0-2.100-2.400-3.300-4.100-2z" fill="#fbbc04" />
+          <path d="M5.400 11V4.900l6.600 4.900 6.600-4.900V11L12 15.900z" fill="#ea4335" />
+          <path d="M0 5.300V7l5.400 4V4.900l-1.300-1C2.400 2.700 0 3.200 0 5.300z" fill="#c5221f" />
+        </>,
+      );
+    case "gcal":
+      return svg(
+        <>
+          <path d="M4 2h16a2 2 0 0 1 2 2v13l-5 5H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#4285f4" />
+          <path d="M17 7h5v10h-5z" fill="#fbbc04" />
+          <path d="M7 17h10v5H7z" fill="#34a853" />
+          <path d="M17 17h5l-5 5z" fill="#ea4335" />
+          <path d="M7 7h10v10H7z" fill="#fff" />
+          <path
+            d="M9 10.200h2.400L10.300 12c1 0 1.500.5 1.500 1.200 0 1.500-2 1.700-2.900.8M13.300 10.800l1.400-.8v4.600"
+            fill="none"
+            stroke="#4285f4"
+            strokeWidth={1}
+          />
+        </>,
+      );
+    case "claude":
+      return svg(
+        <g stroke="#d97757" strokeWidth={2} strokeLinecap="round">
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} d={i % 2 ? "M12 9.500V3.600" : "M12 9.500V2"} transform={`rotate(${i * 30 + 6} 12 12)`} />
+          ))}
+        </g>,
+      );
     default:
       return null;
   }
