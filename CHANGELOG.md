@@ -1,5 +1,57 @@
 # Changelog
 
+## 0.7.0
+
+### Motion library
+
+- The Mac desktop block can play several apps in one recording: each app gets its own window below the menu bar, comes forward from its Dock icon with the menu bar switching to it, earlier windows stay behind frozen on their last frame, and the camera holds the whole desktop across a switch. `MacDesktop` now exports its menu bar, Dock and title bar for reuse. ([#161](https://github.com/ilyamk/agentbros/pull/161))
+
+- Two more macOS 26 app replicas join the motion library for walkthroughs that leave the product: `macos-contacts` (sidebar groups, the list with initials avatars, a card, ⌘A, File ▸ Export ▸ Export vCard… and its save sheet named after My Card) and `app-store` (a product page whose offer button goes Get, waiting ring, download ring, Open). `macos-finder` now speaks Russian with macOS's own folder names, and `finderDownloadsProps` builds a Downloads holding a Telegram export folder, a Google Takeout archive, a disk image and a vCard. All draw demo data only, in English and Russian, each Russian label citing the macOS string table and key it comes from; a shared `ui/macos/menu.tsx` draws macOS 26 menus and submenus. The App Store block takes the store's real Preview screenshots and icon (`previews`, `icon`) and draws placeholders without them. ([#170](https://github.com/ilyamk/agentbros/pull/170))
+
+- Two macOS 26 app replicas join the motion library for walkthroughs that leave the product: `macos-settings` (Internet Accounts, an account page with its Mail, Contacts, Calendars and Notes switches, Full Disk Access, Calendars) and `apple-mail` (the main window, the Add Account sheet with its provider list, and the Google browser-sign-in alert). Both draw demo data only, in English and Russian, with every Russian label taken from the macOS string tables it names. ([#164](https://github.com/ilyamk/agentbros/pull/164))
+
+- A Telegram Lite for macOS replica joins the motion library for walkthroughs: `telegram-lite` draws the night-theme main window with its chat list, main menu, Settings, Advanced scrolled to Export Telegram data, and the Export Your Data window with every tick as data (presets `live` and `okko`), then the export's progress and finished states. Demo data only, in English and Russian with Telegram's own strings. ([#168](https://github.com/ilyamk/agentbros/pull/168))
+
+- `whatsapp-mac` joins the motion library's app replicas: WhatsApp for Mac 26.49.75 in dark mode, rebuilt from dated captures of 2026-12-24, in English and Russian with WhatsApp's own strings. Its script opens a chat, types, sends, shows read ticks and receives a reply. Demo people only. ([#174](https://github.com/ilyamk/agentbros/pull/174))
+
+### CLI commands
+
+- App captures can keep a ProRes 4444 master for later editing: `capture:app --master prores4444` writes `capture.master.mov` from the same frames as `capture.mp4` before they are deleted, into a folder under `out/` (never `public/`, which bundlers copy), and records its size and SHA-256 in `capture.json`. Walkthroughs set it with `source.master` (`prores4444` or `none`); unset, it is on for the `master-4k60` profile. Walkthrough masters go to `out/<project>/masters/<chapter>/<locale>/[<segment>/]`, the merged capture lists each segment's, and `walkthrough:package` never ships them. A 5760×3600, 60 fps master of a still screen measured about 36 MB a second (2.2 GB a minute), more with motion. ([#166](https://github.com/ilyamk/agentbros/pull/166))
+
+- `capture:app` settles a page in 16 ms steps, so a page that opens in stages (each awaiting the one before) is ready at frame 0. It retries removing its temporary browser profile while the closing browser still writes to it, and `walkthrough:voice` cuts takes from integer samples, which ffmpeg 9.1's MP3 encoder needs for some short last frames. ([#177](https://github.com/ilyamk/agentbros/pull/177))
+
+- Walkthroughs can record the new `macos-contacts` and `app-store` replicas, alone or as segments of a lesson across several apps, and Finder is now localized. All three get the chapter's locale unless `data.locale` is set; in a segment the menu bar shows the app's Russian name and menus while the Dock keeps the English name. Contacts' menu, ⌘A and vCard sheet are `state` actions, since the replica does not receive the desktop's menu bar or keys. The App Store page shows the store's real Telegram Lite screenshots and icon by default: a new `app-store` asset family (`public/shared/app-store/sources.json`) pins them from the store page, `pnpm assets:sync --family app-store` fetches them into a git-ignored folder, and the host page ships them beside itself and draws placeholders without them. ([#171](https://github.com/ilyamk/agentbros/pull/171))
+
+- Walkthroughs can record the `telegram-lite` replica, alone or as a segment of a lesson across several apps: its Settings, Advanced and Export Your Data targets map to the app's own events (open Advanced, open the export window, toggle a tick, pick a format, export, close). It is localized: a Russian chapter passes its locale and the menu bar shows Telegram's Russian menus. ([#169](https://github.com/ilyamk/agentbros/pull/169))
+
+- Walkthroughs can record the `whatsapp-mac` replica, alone or as a segment of a lesson across several apps: a click on a chat opens it, a click on send sends the draft, and `type`, `receive` and `read` are state actions. It is localized: a Russian chapter passes its locale and the menu bar shows WhatsApp's Russian menus. ([#176](https://github.com/ilyamk/agentbros/pull/176))
+
+- Walkthroughs can record the new `macos-settings` and `apple-mail` replicas, alone or as segments of a lesson across several apps. Both are localized: a Russian chapter passes its locale to the replica unless `data.locale` is set, and in a segment the menu bar shows the app's Russian name and menus while the Dock keeps the English name. ([#165](https://github.com/ilyamk/agentbros/pull/165))
+
+- Walkthrough lessons can move across several apps as one Mac screen recording with one voice: a chapter lists segments, each starting at a beat with its own source (gallery, web page or app replica), captured on its own page and merged onto one timeline. The render keeps one desktop, brings each app forward from its Dock icon, switches the menu bar and keeps the camera and pointer continuous. Captions can be burned in per format (landscape clean, vertical captioned) while the package still writes .srt, .vtt and .srv3, and a new app replica is a block plus one registry entry. ([#159](https://github.com/ilyamk/agentbros/pull/159))
+
+### Shared asset manifests
+
+- The wallpaper collection gains seven macOS wallpapers from the owner's own copies: three Golden Gate views (day, dusk, night), Big Sur's road and colour layers, Monterey's black layers and the 2021 MacBook Pro wallpaper. They have no stable download link, so they are `manual` entries pinned by sha256; like the rest of Apple's wallpapers they stay local and are never tracked. ([#162](https://github.com/ilyamk/agentbros/pull/162))
+
+### Bug fixes
+
+- On a Mac desktop of several apps the camera no longer shows a cut piece of the menu bar: a framing shows the desktop's whole width with its menu bar or starts below it. Vertical and square no longer show the desktop as a thin band on the background: they are a crop of it at the frame's aspect that pans to what each beat acts on and to the Dock around a switch, with loupe beats framed as close-ups. ([#167](https://github.com/ilyamk/agentbros/pull/167))
+
+- The daily model refresh survives three changes at the providers: Higgsfield's Seedance 2.5 rates are read again now that the 4K rate is joined with a comma, an empty fal usage average no longer overwrites a real one, and a newly proposed successor carries the catalogue facts the slot table requires. Seven fal schemas reviewed on 2026-12-16 are verified again, and the price shards name each source URL once. ([#153](https://github.com/ilyamk/agentbros/pull/153))
+
+### Security fixes
+
+- Bump transformers to 5.25.0 for GHSA-p9cj-vqc4-6qf6, and accept Pillow's GHSA-rr9w-vmjp-9cg9 in the Python audit only until a fixed Pillow is released; no worker uses the affected ImageMath module. ([#175](https://github.com/ilyamk/agentbros/pull/175))
+
+### Contributors
+
+- Motion library: [@ilyamk](https://github.com/ilyamk)
+- CLI commands: [@ilyamk](https://github.com/ilyamk)
+- Shared asset manifests: [@ilyamk](https://github.com/ilyamk)
+- Bug fixes: [@ilyamk](https://github.com/ilyamk)
+- Security fixes: [@ilyamk](https://github.com/ilyamk)
+
 ## 0.6.0
 
 ### Motion library
