@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-26",
   "catalogueOnlyConcepts": [
     "world",
     "structured-data",
@@ -1270,10 +1270,27 @@
           "addedAt": "2026-11-15"
         },
         {
+          "provider": "fal",
+          "endpoint": "bytedance/seedance-2.6/text-to-video",
+          "class": "hero",
+          "order": 2,
+          "status": "candidate",
+          "why": "Category fit: text-to-video → unknown output for text to video. Schema capabilities: none advertised in the catalogue summary. Recency: successor of bytedance/seedance-2.5/text-to-video detected 2026-12-26; trust discovered. Class hero: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of bytedance/seedance-2.5/text-to-video detected 2026-12-26",
+              "url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
           "provider": "higgsfield",
           "endpoint": "bytedance/seedance-2.5/text-to-video",
           "class": "hero",
-          "order": 2,
+          "order": 3,
           "status": "active",
           "why": "Category fit: text-to-video → video for text to video. Schema capabilities: aspect_ratio=16:9,4:3,1:1,3:4,9:16,21:9; duration min 4 max 30; generate_audio; resolution=480p,720p,1080p. Recency: latest owner-reviewed family version; provider release 2026-07-01; trust verified (offline contract; live acceptance not run). Class hero: $1.3235 (tiered request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.0214/1000 tokens in src/lib/models/fal-prices.json. Compare against fal only for equivalent parameters/audio; use this provider when its bounded matching quote is cheaper. ",
           "evidence": [
@@ -1293,10 +1310,27 @@
           "addedAt": "2026-11-15"
         },
         {
+          "provider": "higgsfield",
+          "endpoint": "bytedance/seedance-2.6/text-to-video",
+          "class": "hero",
+          "order": 4,
+          "status": "candidate",
+          "why": "Category fit: text-to-video → video for text to video. Schema capabilities: none advertised in the catalogue summary. Recency: successor of bytedance/seedance-2.5/text-to-video detected 2026-12-26; trust discovered. Class hero: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of bytedance/seedance-2.5/text-to-video detected 2026-12-26",
+              "url": "https://platform.higgsfield.ai/",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/pro/text-to-video",
           "class": "balanced",
-          "order": 3,
+          "order": 5,
           "status": "active",
           "why": "Category fit: text-to-video → video for text to video. Schema capabilities: aspect_ratio=16:9,9:16,1:1; duration=3,4,5,6,7,8,9,10,11,12,13,14,15; generate_audio. Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: $0.84 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json. ",
           "evidence": [
@@ -1313,7 +1347,7 @@
           "provider": "higgsfield",
           "endpoint": "kling-video/v3.0/std/text-to-video",
           "class": "budget",
-          "order": 4,
+          "order": 6,
           "status": "active",
           "why": "Category fit: text-to-video → video for text to video. Schema capabilities: aspect_ratio=16:9,9:16,1:1; duration min 3 max 15. Recency: version retained as a capability/price alternative; provider release 2026-06-01; trust verified (offline contract; live acceptance not run). Class budget: $0.35700000000000004 (tiered request estimate) at 5 s, 720p, 16:9 (where those controls exist). Compare against fal only for equivalent parameters/audio; use this provider when its bounded matching quote is cheaper. ",
           "evidence": [
@@ -1330,7 +1364,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/standard/text-to-video",
           "class": "budget",
-          "order": 5,
+          "order": 7,
           "status": "active",
           "why": "Category fit: text-to-video → video for text to video. Schema capabilities: aspect_ratio=16:9,9:16,1:1; duration=3,4,5,6,7,8,9,10,11,12,13,14,15; generate_audio. Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: $0.63 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json.  Lower-cost operation-fit planning alternative from the tracked catalogue; the matrix records available tariffs and explicitly unknown costs. Class is relative to this specialist slot, not an absolute price promise.",
           "evidence": [
@@ -1347,7 +1381,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/turbo/standard/text-to-video",
           "class": "draft",
-          "order": 6,
+          "order": 8,
           "status": "active",
           "why": "Lower-cost draft option for text to video: same category (text-to-video) as the slot hero, tier verified. Schema capabilities: inputs text only; outputs video; aspect_ratio 16:9/9:16/1:1; duration 3/4/5/6/7/8/9/10. Class draft by price: 10s-480p exact $1.12; 10s-480p-audio exact $1.12; 10s-720p exact $1.12. Review fidelity against the hero before final use.",
           "evidence": [
@@ -1410,10 +1444,27 @@
           "addedAt": "2026-11-15"
         },
         {
+          "provider": "fal",
+          "endpoint": "bytedance/seedance-2.6/image-to-video",
+          "class": "hero",
+          "order": 2,
+          "status": "candidate",
+          "why": "Category fit: image-to-video → unknown output for image to video. Schema capabilities: none advertised in the catalogue summary. Recency: successor of bytedance/seedance-2.5/image-to-video detected 2026-12-26; trust discovered. Class hero: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of bytedance/seedance-2.5/image-to-video detected 2026-12-26",
+              "url": "https://fal.ai/models/bytedance/seedance-2.6/image-to-video",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
           "provider": "higgsfield",
           "endpoint": "bytedance/seedance-2.5/image-to-video",
           "class": "hero",
-          "order": 2,
+          "order": 3,
           "status": "active",
           "why": "Category fit: image-to-video → video for image to video. Schema capabilities: duration min 4 max 30; end_image_url (image); generate_audio; image_url (image); resolution=480p,720p,1080p. Recency: latest owner-reviewed family version; provider release 2026-07-01; trust verified (offline contract; live acceptance not run). Class hero: $1.3235 (tiered request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.0214/1000 tokens in src/lib/models/fal-prices.json. Compare against fal only for equivalent parameters/audio; use this provider when its bounded matching quote is cheaper. ",
           "evidence": [
@@ -1436,7 +1487,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/pro/image-to-video",
           "class": "balanced",
-          "order": 3,
+          "order": 4,
           "status": "active",
           "why": "Category fit: image-to-video → video for image to video. Schema capabilities: duration=3,4,5,6,7,8,9,10,11,12,13,14,15; end_image_url (image); generate_audio; start_image_url (image). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: $0.84 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json. ",
           "evidence": [
@@ -1453,7 +1504,7 @@
           "provider": "higgsfield",
           "endpoint": "kling-video/v3.0/std/image-to-video",
           "class": "budget",
-          "order": 4,
+          "order": 5,
           "status": "active",
           "why": "Category fit: image-to-video → video for image to video. Schema capabilities: duration min 3 max 15; image_url (image); last_image_url (image). Recency: version retained as a capability/price alternative; provider release 2026-06-01; trust verified (offline contract; live acceptance not run). Class budget: $0.35700000000000004 (tiered request estimate) at 5 s, 720p, 16:9 (where those controls exist). Compare against fal only for equivalent parameters/audio; use this provider when its bounded matching quote is cheaper. ",
           "evidence": [
@@ -1470,7 +1521,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/standard/image-to-video",
           "class": "budget",
-          "order": 5,
+          "order": 6,
           "status": "active",
           "why": "Category fit: image-to-video → video for image to video. Schema capabilities: duration=3,4,5,6,7,8,9,10,11,12,13,14,15; end_image_url (image); generate_audio; start_image_url (image). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: $0.63 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json.  Lower-cost operation-fit planning alternative from the tracked catalogue; the matrix records available tariffs and explicitly unknown costs. Class is relative to this specialist slot, not an absolute price promise.",
           "evidence": [
@@ -1487,7 +1538,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/v3/turbo/standard/image-to-video",
           "class": "draft",
-          "order": 6,
+          "order": 7,
           "status": "active",
           "why": "Lower-cost draft option for image to video: same category (image-to-video) as the slot hero, tier verified. Schema capabilities: inputs image; outputs video; duration 3/4/5/6/7/8/9/10. Class draft by price: 10s-480p exact $1.12; 10s-480p-audio exact $1.12; 10s-720p exact $1.12. Review fidelity against the hero before final use.",
           "evidence": [
@@ -1551,10 +1602,27 @@
           "addedAt": "2026-11-15"
         },
         {
+          "provider": "fal",
+          "endpoint": "bytedance/seedance-2.6/reference-to-video",
+          "class": "hero",
+          "order": 2,
+          "status": "candidate",
+          "why": "Category fit: image-to-video → unknown output for reference to video. Schema capabilities: none advertised in the catalogue summary. Recency: successor of bytedance/seedance-2.5/reference-to-video detected 2026-12-26; trust discovered. Class hero: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of bytedance/seedance-2.5/reference-to-video detected 2026-12-26",
+              "url": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
           "provider": "higgsfield",
           "endpoint": "bytedance/seedance-2.5/reference-to-video",
           "class": "hero",
-          "order": 2,
+          "order": 3,
           "status": "active",
           "why": "Category fit: image-to-video → video for reference to video. Schema capabilities: aspect_ratio=16:9,4:3,1:1,3:4,9:16,21:9; audio_urls min 1 max 10 (audio array); duration min 4 max 30; generate_audio; image_urls min 1 max 30 (image array); resolution=480p,720p,1080p; video_urls min 1 max 10 (video array). Recency: latest owner-reviewed family version; provider release 2026-07-01; trust verified (offline contract; live acceptance not run). Class hero: $1.3235 (tiered request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.0214/1000 tokens in src/lib/models/fal-prices.json. Compare against fal only for equivalent parameters/audio; use this provider when its bounded matching quote is cheaper. ",
           "evidence": [
@@ -1577,7 +1645,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/o3/pro/reference-to-video",
           "class": "balanced",
-          "order": 3,
+          "order": 4,
           "status": "active",
           "why": "Category fit: image-to-video → video for reference to video. Schema capabilities: aspect_ratio=16:9,9:16,1:1; duration=3,4,5,6,7,8,9,10,11,12,13,14,15; end_image_url (image); generate_audio; image_urls (image array); start_image_url (image). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: Unknown price; needs --max-cost-usd at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json. ",
           "evidence": [
@@ -1594,7 +1662,7 @@
           "provider": "fal",
           "endpoint": "fal-ai/kling-video/o3/standard/reference-to-video",
           "class": "budget",
-          "order": 4,
+          "order": 5,
           "status": "active",
           "why": "Category fit: image-to-video → video for reference to video. Schema capabilities: aspect_ratio=16:9,9:16,1:1; duration=3,4,5,6,7,8,9,10,11,12,13,14,15; end_image_url (image); generate_audio; image_urls (image array); start_image_url (image). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: Unknown price; needs --max-cost-usd at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.14/seconds in src/lib/models/fal-prices.json.  Lower-cost operation-fit planning alternative from the tracked catalogue; the matrix records available tariffs and explicitly unknown costs. Class is relative to this specialist slot, not an absolute price promise.",
           "evidence": [
@@ -2841,9 +2909,26 @@
         },
         {
           "provider": "fal",
-          "endpoint": "fal-ai/stable-audio-3/small/sfx/text-to-audio",
+          "endpoint": "mirelo-ai/sfx2.1/text-to-audio",
           "class": "balanced",
           "order": 3,
+          "status": "candidate",
+          "why": "Category fit: text-to-audio → unknown output for sound effects. Schema capabilities: none advertised in the catalogue summary. Recency: successor of mirelo-ai/sfx2.0/text-to-audio detected 2026-12-26; trust discovered. Class balanced: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of mirelo-ai/sfx2.0/text-to-audio detected 2026-12-26",
+              "url": "https://fal.ai/models/mirelo-ai/sfx2.1/text-to-audio",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
+          "provider": "fal",
+          "endpoint": "fal-ai/stable-audio-3/small/sfx/text-to-audio",
+          "class": "balanced",
+          "order": 4,
           "status": "active",
           "why": "Category fit: text-to-audio → audio for sound effects. Schema capabilities: duration min 1 max 120. Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust verified (offline contract; live acceptance not run). Class balanced: $0.0206 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.0206/audios in src/lib/models/fal-prices.json. ",
           "evidence": [
@@ -2901,9 +2986,26 @@
         },
         {
           "provider": "fal",
+          "endpoint": "mirelo-ai/sfx2.1/video-to-audio",
+          "class": "hero",
+          "order": 2,
+          "status": "candidate",
+          "why": "Category fit: video-to-audio → unknown output for foley. Schema capabilities: none advertised in the catalogue summary. Recency: successor of mirelo-ai/sfx2.0/video-to-audio detected 2026-12-26; trust discovered. Class hero: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of mirelo-ai/sfx2.0/video-to-audio detected 2026-12-26",
+              "url": "https://fal.ai/models/mirelo-ai/sfx2.1/video-to-audio",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
+          "provider": "fal",
           "endpoint": "mirelo-ai/sfx2.0/video-to-video",
           "class": "balanced",
-          "order": 2,
+          "order": 3,
           "status": "candidate",
           "why": "Category fit: video-to-video → video for foley. Schema capabilities: duration min 1 max 600; video_url (video). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust discovered (proposal pending offline contract verification). Class balanced: $0.05 (exact request estimate) at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.01/seconds in src/lib/models/fal-prices.json. Video-to-video SFX returns a video container: extract its audio locally before mixing; video-to-audio returns an audio asset.",
           "evidence": [
@@ -2918,9 +3020,26 @@
         },
         {
           "provider": "fal",
+          "endpoint": "mirelo-ai/sfx2.1/video-to-video",
+          "class": "balanced",
+          "order": 4,
+          "status": "candidate",
+          "why": "Category fit: video-to-video → unknown output for foley. Schema capabilities: none advertised in the catalogue summary. Recency: successor of mirelo-ai/sfx2.0/video-to-video detected 2026-12-26; trust discovered. Class balanced: taken from its predecessor; price and quality not reviewed",
+          "evidence": [
+            {
+              "kind": "docs",
+              "source": "successor of mirelo-ai/sfx2.0/video-to-video detected 2026-12-26",
+              "url": "https://fal.ai/models/mirelo-ai/sfx2.1/video-to-video",
+              "date": "2026-12-26"
+            }
+          ],
+          "addedAt": "2026-12-26"
+        },
+        {
+          "provider": "fal",
           "endpoint": "fal-ai/kling-video/video-to-audio",
           "class": "balanced",
-          "order": 3,
+          "order": 5,
           "status": "candidate",
           "why": "Category fit: video-to-audio → video,audio for foley. Schema capabilities: video_url (video). Recency: version retained as a capability/price alternative; firstSeen is discovery, not release; trust discovered (proposal pending offline contract verification). Class balanced: Unknown price; needs --max-cost-usd at 5 s, 720p, 16:9 (where those controls exist); tracked fal list $0.035/videos in src/lib/models/fal-prices.json. Video-to-video SFX returns a video container: extract its audio locally before mixing; video-to-audio returns an audio asset.",
           "evidence": [

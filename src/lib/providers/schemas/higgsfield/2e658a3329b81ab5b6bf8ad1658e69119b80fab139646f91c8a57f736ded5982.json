@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "endpoint": "meta/muse-video-2.0/text-to-video",
+  "title": "Muse Video 2.0 — Text to video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/text-to-video.md",
+  "usageNotes": [
+    "Describe the scene, motion and camera movement. To guide the result with media, use Reference to video."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "maxLength": 32000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 30,
+        "minimum": 4
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "default": "720p"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "1:1",
+          "21:9"
+        ],
+        "type": "string",
+        "default": "16:9"
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-26"
+}

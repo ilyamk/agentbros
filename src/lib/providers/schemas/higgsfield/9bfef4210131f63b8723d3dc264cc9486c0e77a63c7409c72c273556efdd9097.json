@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "endpoint": "alibaba/happy-wan/video-extend",
+  "title": "Happy Wan — Extend video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan/video-extend.md",
+  "usageNotes": [
+    "Provide a source clip up to 45 seconds long. Set `duration` to the number of new seconds to generate. The endpoint sets the aspect ratio automatically."
+  ],
+  "schema": {
+    "type": "object",
+    "title": "Happy Wan Video Extend",
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "properties": {
+      "mode": {
+        "type": "string",
+        "const": "video_extend",
+        "default": "video_extend"
+      },
+      "prompt": {
+        "type": "string",
+        "maxLength": 25000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "default": 5,
+        "maximum": 45,
+        "minimum": 2,
+        "description": "Generated video duration in seconds."
+      },
+      "video_url": {
+        "type": "string",
+        "title": "Input video",
+        "format": "uri",
+        "description": "The video to continue. Maximum duration: 45 seconds."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "default": "1080p"
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-26"
+}
