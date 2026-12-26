@@ -2,129 +2,19 @@
   "version": 1,
   "provider": "higgsfield",
   "category": "video-to-video",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-26",
   "entries": [
-    {
-      "endpoint": "alibaba/happy-wan-prime/reference-to-video",
-      "category": "video-to-video",
-      "displayName": "Happy Wan Prime — Reference to video",
-      "status": "active",
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16",
-      "schema": {
-        "sha256": "4fd720bf00e03a7f5be38d14cb8c2b90b2da81dc55bd41918e225ea17f503f98",
-        "asOf": "2026-12-10",
-        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/reference-to-video",
-        "cached": true
-      },
-      "inputs": [
-        {
-          "name": "aspect_ratio",
-          "type": "string",
-          "required": false,
-          "enum": [
-            "auto",
-            "21:9",
-            "16:9",
-            "4:3",
-            "1:1",
-            "3:4",
-            "9:16"
-          ]
-        },
-        {
-          "name": "audio_urls",
-          "type": "array",
-          "required": true,
-          "min": 1,
-          "max": 10,
-          "media": "audio",
-          "array": true
-        },
-        {
-          "name": "duration",
-          "type": "integer",
-          "required": false,
-          "min": 2,
-          "max": 45
-        },
-        {
-          "name": "generate_audio",
-          "type": "boolean",
-          "required": false
-        },
-        {
-          "name": "image_urls",
-          "type": "array",
-          "required": true,
-          "min": 1,
-          "max": 50,
-          "media": "image",
-          "array": true
-        },
-        {
-          "name": "mode",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "prompt",
-          "type": "string",
-          "required": true
-        },
-        {
-          "name": "resolution",
-          "type": "string",
-          "required": false,
-          "enum": [
-            "480p",
-            "720p",
-            "1080p"
-          ]
-        },
-        {
-          "name": "video_urls",
-          "type": "array",
-          "required": true,
-          "min": 1,
-          "max": 10,
-          "media": "video",
-          "array": true
-        }
-      ],
-      "outputs": {
-        "kinds": [
-          "video"
-        ],
-        "fields": [
-          "video"
-        ]
-      },
-      "transport": "queue",
-      "price": null,
-      "tier": "discovered",
-      "tags": [],
-      "provider": "higgsfield",
-      "releasedOn": "2026-12-07",
-      "description": "Create cinematic videos up to 45 seconds long, with expressive performances, dynamic camera work, and multilingual dialogue.",
-      "exclusive": false,
-      "family": {
-        "slug": "happy-wan-prime",
-        "title": "Happy Wan Prime",
-        "company": "Alibaba"
-      }
-    },
     {
       "endpoint": "alibaba/happy-wan-prime/video-edit",
       "category": "video-to-video",
-      "displayName": "Happy Wan Prime — Video edit",
+      "displayName": "Happy Wan Prime — Edit video API",
       "status": "active",
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
-        "sha256": "1f4833d2732e2420f5a113885f17905848ec868d0810c2456731a1f74cbf0465",
-        "asOf": "2026-12-10",
-        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan-prime/video-edit",
+        "sha256": "a4ee3f0c7e4a1b1ec871d7bed626de3c133a8f83828ab083d12b411945237fb3",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/happy-wan-prime/video-edit.md",
         "cached": true
       },
       "inputs": [
@@ -140,12 +30,23 @@
         {
           "name": "duration",
           "type": "integer",
-          "required": false
+          "required": false,
+          "default": -1
+        },
+        {
+          "name": "dynamic_range",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sdr",
+            "hdr"
+          ]
         },
         {
           "name": "generate_audio",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "default": true
         },
         {
           "name": "image_urls",
@@ -159,12 +60,15 @@
         {
           "name": "mode",
           "type": "string",
-          "required": false
+          "required": false,
+          "default": "video_edit"
         },
         {
           "name": "prompt",
           "type": "string",
-          "required": true
+          "required": true,
+          "min": 1,
+          "max": 25000
         },
         {
           "name": "resolution",
@@ -173,8 +77,10 @@
           "enum": [
             "480p",
             "720p",
-            "1080p"
-          ]
+            "1080p",
+            "4k"
+          ],
+          "default": "1080p"
         },
         {
           "name": "video_url",
@@ -203,75 +109,58 @@
         "slug": "happy-wan-prime",
         "title": "Happy Wan Prime",
         "company": "Alibaba"
-      }
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan-prime/video-edit.md"
     },
     {
-      "endpoint": "alibaba/happy-wan/reference-to-video",
+      "endpoint": "alibaba/happy-wan-prime/video-extend",
       "category": "video-to-video",
-      "displayName": "Happy Wan — Reference to video",
+      "displayName": "Happy Wan Prime — Extend video API",
       "status": "active",
-      "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
       "schema": {
-        "sha256": "e6ede805cfe9a4936f22dc72ef5622a745eba2557a1be979b3e61db61d375d24",
-        "asOf": "2026-12-10",
-        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/reference-to-video",
+        "sha256": "d9003a260d3c7c069fd03ec52d9a2c32a95f56062fc362f4bda296f03843fc41",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/happy-wan-prime/video-extend.md",
         "cached": true
       },
       "inputs": [
-        {
-          "name": "aspect_ratio",
-          "type": "string",
-          "required": false,
-          "enum": [
-            "auto",
-            "21:9",
-            "16:9",
-            "4:3",
-            "1:1",
-            "3:4",
-            "9:16"
-          ]
-        },
-        {
-          "name": "audio_urls",
-          "type": "array",
-          "required": true,
-          "min": 1,
-          "max": 10,
-          "media": "audio",
-          "array": true
-        },
         {
           "name": "duration",
           "type": "integer",
           "required": false,
           "min": 2,
-          "max": 45
+          "max": 45,
+          "default": 5
+        },
+        {
+          "name": "dynamic_range",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "sdr",
+            "hdr"
+          ]
         },
         {
           "name": "generate_audio",
           "type": "boolean",
-          "required": false
-        },
-        {
-          "name": "image_urls",
-          "type": "array",
-          "required": true,
-          "min": 1,
-          "max": 50,
-          "media": "image",
-          "array": true
+          "required": false,
+          "default": true
         },
         {
           "name": "mode",
           "type": "string",
-          "required": false
+          "required": false,
+          "default": "video_extend"
         },
         {
           "name": "prompt",
           "type": "string",
-          "required": true
+          "required": true,
+          "min": 1,
+          "max": 25000
         },
         {
           "name": "resolution",
@@ -280,17 +169,16 @@
           "enum": [
             "480p",
             "720p",
-            "1080p"
-          ]
+            "1080p",
+            "4k"
+          ],
+          "default": "1080p"
         },
         {
-          "name": "video_urls",
-          "type": "array",
+          "name": "video_url",
+          "type": "string",
           "required": true,
-          "min": 1,
-          "max": 10,
-          "media": "video",
-          "array": true
+          "media": "video"
         }
       ],
       "outputs": {
@@ -304,31 +192,29 @@
       "transport": "queue",
       "price": null,
       "tier": "discovered",
-      "tags": [
-        "featured",
-        "trending"
-      ],
+      "tags": [],
       "provider": "higgsfield",
       "releasedOn": "2026-12-07",
       "description": "Create cinematic videos up to 45 seconds long, with expressive performances, dynamic camera work, and multilingual dialogue.",
       "exclusive": false,
       "family": {
-        "slug": "happy-wan",
-        "title": "Happy Wan",
+        "slug": "happy-wan-prime",
+        "title": "Happy Wan Prime",
         "company": "Alibaba"
-      }
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan-prime/video-extend.md"
     },
     {
       "endpoint": "alibaba/happy-wan/video-edit",
       "category": "video-to-video",
-      "displayName": "Happy Wan — Video edit",
+      "displayName": "Happy Wan — Edit video API",
       "status": "active",
       "firstSeen": "2026-12-10",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
-        "sha256": "d67ebecb59a50118f9faa75f17acf91592cf120da6a20c270e567e5306bcfb59",
-        "asOf": "2026-12-10",
-        "source": "https://api.higgsfield.ai/estimate/alibaba/happy-wan/video-edit",
+        "sha256": "f31a47352a5df285fea66def687bc3def88942bcd3baf8d0f169dab0c9bae35e",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/happy-wan/video-edit.md",
         "cached": true
       },
       "inputs": [
@@ -344,12 +230,14 @@
         {
           "name": "duration",
           "type": "integer",
-          "required": false
+          "required": false,
+          "default": -1
         },
         {
           "name": "generate_audio",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "default": true
         },
         {
           "name": "image_urls",
@@ -363,12 +251,15 @@
         {
           "name": "mode",
           "type": "string",
-          "required": false
+          "required": false,
+          "default": "video_edit"
         },
         {
           "name": "prompt",
           "type": "string",
-          "required": true
+          "required": true,
+          "min": 1,
+          "max": 25000
         },
         {
           "name": "resolution",
@@ -378,7 +269,8 @@
             "480p",
             "720p",
             "1080p"
-          ]
+          ],
+          "default": "1080p"
         },
         {
           "name": "video_url",
@@ -410,7 +302,93 @@
         "slug": "happy-wan",
         "title": "Happy Wan",
         "company": "Alibaba"
-      }
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan/video-edit.md"
+    },
+    {
+      "endpoint": "alibaba/happy-wan/video-extend",
+      "category": "video-to-video",
+      "displayName": "Happy Wan — Extend video API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "9bfef4210131f63b8723d3dc264cc9486c0e77a63c7409c72c273556efdd9097",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/happy-wan/video-extend.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "min": 2,
+          "max": 45,
+          "default": 5
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "mode",
+          "type": "string",
+          "required": false,
+          "default": "video_extend"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 1,
+          "max": 25000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "media": "video"
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "video"
+        ],
+        "fields": [
+          "video"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured",
+        "trending"
+      ],
+      "provider": "higgsfield",
+      "releasedOn": "2026-12-07",
+      "description": "Create cinematic videos up to 45 seconds long, with expressive performances, dynamic camera work, and multilingual dialogue.",
+      "exclusive": false,
+      "family": {
+        "slug": "happy-wan",
+        "title": "Happy Wan",
+        "company": "Alibaba"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/happy-wan/video-extend.md"
     },
     {
       "endpoint": "bytedance/seedance-2.5/video-edit",
@@ -418,10 +396,10 @@
       "displayName": "Seedance 2.5 — Video edit API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "761800eeca73a6ecaaf414b9f05653119d9398188c6f50dc9af9bada09a31c1f",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit.md",
         "cached": true
       },
@@ -525,10 +503,10 @@
       "displayName": "Seedance 2.5 — Video extend API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "c7cd8f07c9a27a207a21f57515114449259f5b1ea74b79b00482d011b0a3ce4a",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/seedance-2-5/video-extend.md",
         "cached": true
       },
@@ -640,7 +618,7 @@
       "displayName": "Genjutsu Light",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": null,
       "inputs": [],
       "outputs": {
@@ -674,10 +652,10 @@
       "displayName": "Genjutsu — Motion transfer API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "decf2812a1357f6ecb4eb2531e39aa24fb0476643d4d6d41456af4cac6d9ba17",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer.md",
         "cached": true
       },
@@ -750,10 +728,10 @@
       "displayName": "Genjutsu — Object swap API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "30ade8e409dd04afd1e6726c88436cd0323821245cbc1f653006e774346af4e9",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/genjutsu/object-swap.md",
         "cached": true
       },
@@ -826,10 +804,10 @@
       "displayName": "Genjutsu — Restyle API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "b76d3af2c216c49fc9b0d3b159bd640da4d29b9a5532e2ea284a11a132f11573",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/genjutsu/restyle.md",
         "cached": true
       },
@@ -906,10 +884,10 @@
       "displayName": "Kling 2.6 Motion Control — Pro API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "149d18af5ceaa9ed0749e61a8352ae0033bd150770c622d0268b746f27d9f16a",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-2-6-motion-control/pro.md",
         "cached": true
       },
@@ -978,10 +956,10 @@
       "displayName": "Kling 2.6 Motion Control — Standard API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "149d18af5ceaa9ed0749e61a8352ae0033bd150770c622d0268b746f27d9f16a",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-2-6-motion-control/std.md",
         "cached": true
       },
@@ -1050,10 +1028,10 @@
       "displayName": "Kling O3 — Video edit API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "94d54f6ff67445e4ddc3783f830a467aac6c62bd9d6abebd0d3bbe86e28abb13",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-o3/video-edit.md",
         "cached": true
       },
@@ -1130,10 +1108,10 @@
       "displayName": "Kling O3 — Video reference API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "e70f3928e5a865defd9a68a3a5fe26be81000b54b656760fa099a4b72ad91687",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-o3/video-reference.md",
         "cached": true
       },
@@ -1227,10 +1205,10 @@
       "displayName": "Kling Omni — Video edit API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "95dd6330fa053fd293561c5154c474c5be71b0d8354957c0469f1a0ab2e4fcf3",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-omni/video-edit.md",
         "cached": true
       },
@@ -1306,10 +1284,10 @@
       "displayName": "Kling Omni — Video reference API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "66914edf343e9b39829fdff566ef8ef7206cdeeabefddde3586752bdfd82736c",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-omni/video-reference.md",
         "cached": true
       },
@@ -1404,10 +1382,10 @@
       "displayName": "Kling 3.0 Motion Control — Pro API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "7315beb5c44dc8ed17f1559ec8253f8753795e8388174a636244909cd3cb95bf",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-3-motion-control/pro.md",
         "cached": true
       },
@@ -1476,10 +1454,10 @@
       "displayName": "Kling 3.0 Motion Control — Standard API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "7315beb5c44dc8ed17f1559ec8253f8753795e8388174a636244909cd3cb95bf",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/kling-3-motion-control/std.md",
         "cached": true
       },
@@ -1543,15 +1521,217 @@
       "docsUrl": "https://docs.higgsfield.ai/docs/models/kling-3-motion-control/std.md"
     },
     {
+      "endpoint": "meta/muse-video-2.0/edit",
+      "category": "video-to-video",
+      "displayName": "Muse Video 2.0 — Edit video API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "0415e086df8770db4c07e13f9f85025c986bb9116473e2e30a883c7215421d81",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/edit.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "1:1",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "min": 4,
+          "max": 30,
+          "default": 10
+        },
+        {
+          "name": "image_urls",
+          "type": "array",
+          "required": false,
+          "max": 20,
+          "media": "image",
+          "array": true
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 1,
+          "max": 32000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "media": "video"
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "video"
+        ],
+        "fields": [
+          "video"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured",
+        "trending"
+      ],
+      "provider": "higgsfield",
+      "releasedOn": "2026-12-22",
+      "description": "Turn a text prompt into 4–30 seconds of 720p video. Describe the scene, action and camera movement.",
+      "exclusive": false,
+      "family": {
+        "slug": "meta-muse-video-2-0",
+        "title": "Muse Video 2.0",
+        "company": "Meta"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/edit.md"
+    },
+    {
+      "endpoint": "meta/muse-video-2.0/extend",
+      "category": "video-to-video",
+      "displayName": "Muse Video 2.0 — Extend video API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "199386a8ca6d666b2f02ef02bd1cb826aebd500b07a31a9b2d026eac57a74375",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/extend.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "1:1",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "audio_urls",
+          "type": "array",
+          "required": false,
+          "max": 5,
+          "media": "audio",
+          "array": true
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "required": false,
+          "min": 4,
+          "max": 30,
+          "default": 10
+        },
+        {
+          "name": "image_urls",
+          "type": "array",
+          "required": false,
+          "max": 20,
+          "media": "image",
+          "array": true
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 1,
+          "max": 32000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "video_url",
+          "type": "string",
+          "required": true,
+          "media": "video"
+        },
+        {
+          "name": "video_urls",
+          "type": "array",
+          "required": false,
+          "max": 5,
+          "media": "video",
+          "array": true
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "video"
+        ],
+        "fields": [
+          "video"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured",
+        "trending"
+      ],
+      "provider": "higgsfield",
+      "releasedOn": "2026-12-22",
+      "description": "Turn a text prompt into 4–30 seconds of 720p video. Describe the scene, action and camera movement.",
+      "exclusive": false,
+      "family": {
+        "slug": "meta-muse-video-2-0",
+        "title": "Muse Video 2.0",
+        "company": "Meta"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/extend.md"
+    },
+    {
       "endpoint": "wan/v2.6/reference-to-video",
       "category": "video-to-video",
       "displayName": "Wan 2.6 — Reference to video API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "89e590fc5331a3bfb236f01de9c3fd69747f4ab39396862a56723acafa6848dd",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/wan-2-6/reference-to-video.md",
         "cached": true
       },

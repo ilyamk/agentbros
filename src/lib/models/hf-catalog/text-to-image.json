@@ -2,7 +2,7 @@
   "version": 1,
   "provider": "higgsfield",
   "category": "text-to-image",
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-26",
   "entries": [
     {
       "endpoint": "alibaba/qwen-image-3/text-to-image",
@@ -10,10 +10,10 @@
       "displayName": "Qwen Image 3 — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "352b180fcfab81852eb7977987ed7891793b40be92b1bfbd64ed546c725679d2",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/qwen-image-3/text-to-image.md",
         "cached": true
       },
@@ -115,7 +115,7 @@
       "displayName": "Seedream 5.0 Pro",
       "status": "active",
       "firstSeen": "2026-11-21",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": null,
       "inputs": [],
       "outputs": {
@@ -149,10 +149,10 @@
       "displayName": "SOUL Cinema — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "79ce3c420f054e576c61e311001d2e4179b67af040874eacd785f2d88449406e",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/soul-cinema/generate.md",
         "cached": true
       },
@@ -250,10 +250,10 @@
       "displayName": "SOUL — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "50854662b15e18916a7a990618ddf348ce7272932540d8bb057be8d7739c2867",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/soul-standard/generate.md",
         "cached": true
       },
@@ -379,10 +379,10 @@
       "displayName": "SOUL V2 — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "c06da0fda510b32e196f2c45e749df175f77556f0c102d64fd90ba74bd40757a",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/soul-2/generate.md",
         "cached": true
       },
@@ -501,10 +501,10 @@
       "displayName": "Ads Studio — Generate ads API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "82c04c1144ab2a9d1cd6c7723e150740e55ab16c2695f95c74593e56e86843de",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/ads-studio/generate.md",
         "cached": true
       },
@@ -605,7 +605,7 @@
       "displayName": "AI Influencer",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": null,
       "inputs": [],
       "outputs": {
@@ -639,10 +639,10 @@
       "displayName": "Ideogram 4.0 — Generate API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "e2e2f43b426689ba368c3e7e540a29555bc5c388ba9f07be751c27c895a77252",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/ideogram-4/generate.md",
         "cached": true
       },
@@ -739,7 +739,7 @@
       "displayName": "Kling Image 4.0",
       "status": "active",
       "firstSeen": "2026-11-21",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": null,
       "inputs": [],
       "outputs": {
@@ -768,15 +768,60 @@
       }
     },
     {
+      "endpoint": "kling-video/v4.5-preview/finalize-draft",
+      "category": "text-to-image",
+      "displayName": "Kling 4.5 Preview — Finalize draft API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "20b8f3ea7cc3424967ea42d06c432b05c09bd1ad9c313bbbde83a767a9af7d65",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/kling-4-5-preview/finalize-draft.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "draft_id",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "video"
+        ],
+        "fields": [
+          "video"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured",
+        "trending"
+      ],
+      "provider": "higgsfield",
+      "description": "Generate 1080p videos from text prompts with Kling 4.5 Preview. Choose a duration from 3 to 45 seconds and an aspect ratio. Set draft to get a 480p draft first and finalize it at 1080p later.",
+      "exclusive": false,
+      "family": {
+        "slug": "kling4-5-preview",
+        "title": "Kling 4.5 Preview",
+        "company": "Kling"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/kling-4-5-preview/finalize-draft.md"
+    },
+    {
       "endpoint": "marketing-studio/image",
       "category": "text-to-image",
       "displayName": "Marketing Studio Image — 2.0 Alpha API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "72885ff5c63b68b9244901bc5fdb12bebc8d24eeb8cebdc11290d8f3e8566ff7",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/generate-and-edit.md",
         "cached": true
       },
@@ -896,10 +941,10 @@
       "displayName": "Marketing Studio Image — 2.5 Flare API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "c9d098521227ffeafdaeaf210daf5813883a52bc1089d46d579d5a2ad3bb85dc",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/flare.md",
         "cached": true
       },
@@ -1015,10 +1060,10 @@
       "displayName": "Marketing Studio Image — 2.5 Sunburst API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "6256cab9f9377c594f89f5810fb639c709aeee62568ce6f513e238ba076e1465",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/sunburst.md",
         "cached": true
       },
@@ -1129,15 +1174,176 @@
       "docsUrl": "https://docs.higgsfield.ai/docs/models/marketing-studio-image/sunburst.md"
     },
     {
+      "endpoint": "meta/muse-image-2.0/edit",
+      "category": "text-to-image",
+      "displayName": "Muse Image 2.0 — Edit image API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "ac855a5e146ed7c5eef1454ddf0c9505d0fa5aa4e9a722c6113f66b8b7c47b04",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/muse-image-2-0/edit.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "auto",
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "4:5",
+            "5:4",
+            "21:9"
+          ],
+          "default": "9:16"
+        },
+        {
+          "name": "image_urls",
+          "type": "array",
+          "required": true,
+          "min": 1,
+          "max": 10,
+          "media": "image",
+          "array": true
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 1,
+          "max": 600000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "1k",
+            "2k"
+          ],
+          "default": "2k"
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "image"
+        ],
+        "fields": [
+          "images"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured"
+      ],
+      "provider": "higgsfield",
+      "releasedOn": "2026-12-22",
+      "description": "Create a 1K or 2K image from a text prompt. Describe the subject, lighting and composition, then choose an aspect ratio.",
+      "exclusive": false,
+      "family": {
+        "slug": "meta-muse-image-2-0",
+        "title": "Muse Image 2.0",
+        "company": "Meta"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-image-2-0/edit.md"
+    },
+    {
+      "endpoint": "meta/muse-image-2.0/text-to-image",
+      "category": "text-to-image",
+      "displayName": "Muse Image 2.0 — Text to image API",
+      "status": "active",
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26",
+      "schema": {
+        "sha256": "0575a7adb28a170aa8b872cb69ffb54f66bb3debbecb16530a79e02e05cd32d1",
+        "asOf": "2026-12-26",
+        "source": "https://docs.higgsfield.ai/docs/models/muse-image-2-0/text-to-image.md",
+        "cached": true
+      },
+      "inputs": [
+        {
+          "name": "aspect_ratio",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "auto",
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "4:5",
+            "5:4",
+            "21:9"
+          ],
+          "default": "9:16"
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "required": true,
+          "min": 1,
+          "max": 600000
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": false,
+          "enum": [
+            "1k",
+            "2k"
+          ],
+          "default": "2k"
+        }
+      ],
+      "outputs": {
+        "kinds": [
+          "image"
+        ],
+        "fields": [
+          "images"
+        ]
+      },
+      "transport": "queue",
+      "price": null,
+      "tier": "discovered",
+      "tags": [
+        "featured"
+      ],
+      "provider": "higgsfield",
+      "releasedOn": "2026-12-22",
+      "description": "Create a 1K or 2K image from a text prompt. Describe the subject, lighting and composition, then choose an aspect ratio.",
+      "exclusive": false,
+      "family": {
+        "slug": "meta-muse-image-2-0",
+        "title": "Muse Image 2.0",
+        "company": "Meta"
+      },
+      "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-image-2-0/text-to-image.md"
+    },
+    {
       "endpoint": "recraft/v4.1/pro/text-to-image",
       "category": "text-to-image",
       "displayName": "Recraft V4.1 Pro — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "33ab75273e97d291ebe7da0c613a6d221ee5cd253579b426e4032cbba41b6a22",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/recraft-v4-1-pro/generate.md",
         "cached": true
       },
@@ -1232,10 +1438,10 @@
       "displayName": "Recraft V4.1 — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "6c814ba561d5977fb6ed24e22a1772f085cd62ea04318f0c530c09802e209e12",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/recraft-v4-1/text-to-image.md",
         "cached": true
       },
@@ -1330,10 +1536,10 @@
       "displayName": "Recraft V4.1 Utility Pro — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "9abdb0f62e07888934decb539e5380505c2077415cad35b6c03eb700acea74a3",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/recraft-v4-1-utility-pro/text-to-image.md",
         "cached": true
       },
@@ -1428,10 +1634,10 @@
       "displayName": "Recraft V4.1 Utility — Text to image API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "1eaaec0e35403284635ba6ce1a7b13f8feba7f526b4ed8ad073682f8c27b51f9",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/recraft-v4-1-utility/text-to-image.md",
         "cached": true
       },
@@ -1526,10 +1732,10 @@
       "displayName": "Grok Image 2.0 — Generate and edit API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "b31989e979ae9670bc39cd6a444199adc0ee03914f0b69f392ae02e2e951f3fb",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/grok-image-2/generate-and-edit.md",
         "cached": true
       },
@@ -1619,10 +1825,10 @@
       "displayName": "Z-Image Turbo — Generate API",
       "status": "active",
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-16",
+      "lastSeen": "2026-12-26",
       "schema": {
         "sha256": "d3479337516f95c840cf1e866e232d180300ca13f2ed8128e426c6f02683e7ce",
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-26",
         "source": "https://docs.higgsfield.ai/docs/models/z-image-turbo/generate.md",
         "cached": true
       },

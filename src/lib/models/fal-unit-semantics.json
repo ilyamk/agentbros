@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "syncedAt": "2026-12-16",
+  "syncedAt": "2026-12-26",
   "records": [
     {
       "endpoint": "alibaba/abot-world-0",
@@ -2098,14 +2098,10 @@
           "usdPerUnit": 1.84
         }
       ],
-      "apiSnapshot": {
-        "unit": "1000 tokens",
-        "unitPrice": 0.0214
-      },
       "evidence": {
         "url": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/llms.txt",
         "quote": "For 480p, your request will cost roughly **$0.2205** per second of generated video, for 720p, you will be charged roughly **$0.4730** per second of generated video, for 1080p, roughly **$1.164** per second of generated video, and for 4K, roughly **$1.840** per second of generated video.\nYour request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K.\nThe number of tokens is roughly given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
-        "observedAsOf": "2026-11-21"
+        "observedAsOf": "2026-12-26"
       }
     },
     {
@@ -2258,6 +2254,51 @@
         "url": "https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video/llms.txt",
         "quote": "For 480p, your request will cost roughly **$0.2205** per second of generated video, for 720p, you will be charged roughly **$0.4730** per second of generated video, for 1080p, roughly **$1.164** per second of generated video, and for 4K, roughly **$1.840** per second of generated video.\nYour request will cost **$0.0214** per 1,000 tokens for 480p and 720p video, roughly **$0.0234** per 1,000 tokens for 1080p and **$0.0094** per 1,000 tokens for 4K.\nThe number of tokens is roughly given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-11-21"
+      }
+    },
+    {
+      "endpoint": "bytedance/seedance-2.6/image-to-video",
+      "meaning": "ambiguous",
+      "approximate": true,
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/bytedance/seedance-2.6/image-to-video/llms.txt",
+        "quote": "Your request will cost $0.0234 per 1,000 tokens for 720p, $0.0256 per 1,000 tokens for 1080p and $0.0104 per 1,000 tokens for 4K video.\nThe number of tokens is roughly given by (height of output video * width of output video * output video duration * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
+      },
+      "apiSnapshot": {
+        "unit": "1000 tokens",
+        "unitPrice": 0.0234
+      }
+    },
+    {
+      "endpoint": "bytedance/seedance-2.6/reference-to-video",
+      "meaning": "ambiguous",
+      "approximate": true,
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/llms.txt",
+        "quote": "Your request will cost $0.0234 per 1,000 tokens for 720p, $0.0256 per 1,000 tokens for 1080p and $0.0104 per 1,000 tokens for 4K video.\nWith a video input, it costs $0.0140 per 1,000 tokens for 720p, $0.0154 for 1080p and $0.0064 for 4K.\nThe number of tokens is roughly given by (height of output video * width of output video * (input video duration + output video duration) * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
+      },
+      "apiSnapshot": {
+        "unit": "1000 tokens",
+        "unitPrice": 0.0234
+      }
+    },
+    {
+      "endpoint": "bytedance/seedance-2.6/text-to-video",
+      "meaning": "ambiguous",
+      "approximate": true,
+      "reason": "No single explicit billable quantity or complete tariff",
+      "evidence": {
+        "url": "https://fal.ai/models/bytedance/seedance-2.6/text-to-video/llms.txt",
+        "quote": "Your request will cost $0.0234 per 1,000 tokens for 720p, $0.0256 per 1,000 tokens for 1080p and $0.0104 per 1,000 tokens for 4K video.\nThe number of tokens is roughly given by (height of output video * width of output video * output video duration * 24) / 1024.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
+      },
+      "apiSnapshot": {
+        "unit": "1000 tokens",
+        "unitPrice": 0.0234
       }
     },
     {
@@ -17051,14 +17092,14 @@
       "endpoint": "fal-ai/wizper",
       "meaning": "ambiguous",
       "reason": "Page repeats the API unit",
+      "apiSnapshot": {
+        "unit": "compute seconds",
+        "unitPrice": 0.001111111
+      },
       "evidence": {
         "url": "https://fal.ai/models/fal-ai/wizper/llms.txt",
         "quote": "- **Price**: $0 per compute seconds\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
-      },
-      "apiSnapshot": {
-        "unit": "compute seconds",
-        "unitPrice": 0.001111111
       }
     },
     {
@@ -19594,14 +19635,14 @@
       "unitPrice": 0.8,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
+      },
       "evidence": {
         "url": "https://fal.ai/models/meshy/v7.5/image-to-3d/llms.txt",
         "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.8
       }
     },
     {
@@ -19609,14 +19650,14 @@
       "unitPrice": 0.8,
       "meaning": "ambiguous",
       "reason": "No single explicit billable quantity or complete tariff",
+      "apiSnapshot": {
+        "unit": "units",
+        "unitPrice": 0.8
+      },
       "evidence": {
         "url": "https://fal.ai/models/meshy/v7.5/text-to-3d/llms.txt",
         "quote": "A base model without textures costs **$0.80**.\nAdding 2K or 4K textures brings the total to **$1.20**, or **$1.40** with 8K textures.\nOptional Ultra geometry adds **$0.20**, low-poly generation adds **$0.40**, auto-rigging adds **$0.20** (requires remeshing, `should_remesh: true`), and animation adds **$0.12** per action.\nA model with 2K textures, low-poly generation, auto-rigging, and one animation costs **$1.92**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
-      },
-      "apiSnapshot": {
-        "unit": "units",
-        "unitPrice": 0.8
       }
     },
     {
@@ -20763,14 +20804,14 @@
         "usd": 0.3
       },
       "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
+      },
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/text-to-audio/llms.txt",
         "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
-      },
-      "apiSnapshot": {
-        "unit": "seconds",
-        "unitPrice": 0.015
       }
     },
     {
@@ -20783,14 +20824,14 @@
         "usd": 0.3
       },
       "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
+      },
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-audio/llms.txt",
         "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
-      },
-      "apiSnapshot": {
-        "unit": "seconds",
-        "unitPrice": 0.015
       }
     },
     {
@@ -20803,14 +20844,59 @@
         "usd": 0.3
       },
       "reason": "Example total does not match the parsed formula or its quantity cannot be verified",
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.015
+      },
       "evidence": {
         "url": "https://fal.ai/models/mirelo-ai/sfx2.0/video-to-video/llms.txt",
         "quote": "Pricing is **$0.015** per second of generated audio, per sample.\nBilling applies to total output seconds across all samples; for example, two 10-second samples would cost **$0.30**.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
         "observedAsOf": "2026-12-16"
+      }
+    },
+    {
+      "endpoint": "mirelo-ai/sfx2.1/text-to-audio",
+      "unitPrice": 0.02,
+      "meaning": "output-audio-second",
+      "perSample": true,
+      "evidence": {
+        "url": "https://fal.ai/models/mirelo-ai/sfx2.1/text-to-audio/llms.txt",
+        "quote": "$0.020 per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
       },
       "apiSnapshot": {
         "unit": "seconds",
-        "unitPrice": 0.015
+        "unitPrice": 0.02
+      }
+    },
+    {
+      "endpoint": "mirelo-ai/sfx2.1/video-to-audio",
+      "unitPrice": 0.02,
+      "meaning": "output-audio-second",
+      "perSample": true,
+      "evidence": {
+        "url": "https://fal.ai/models/mirelo-ai/sfx2.1/video-to-audio/llms.txt",
+        "quote": "$0.020 per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
+      },
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.02
+      }
+    },
+    {
+      "endpoint": "mirelo-ai/sfx2.1/video-to-video",
+      "unitPrice": 0.02,
+      "meaning": "output-audio-second",
+      "perSample": true,
+      "evidence": {
+        "url": "https://fal.ai/models/mirelo-ai/sfx2.1/video-to-video/llms.txt",
+        "quote": "$0.020 per second of generated audio, per sample.\n\nFor more details, see [fal.ai pricing](https://fal.ai/pricing).",
+        "observedAsOf": "2026-12-26"
+      },
+      "apiSnapshot": {
+        "unit": "seconds",
+        "unitPrice": 0.02
       }
     },
     {

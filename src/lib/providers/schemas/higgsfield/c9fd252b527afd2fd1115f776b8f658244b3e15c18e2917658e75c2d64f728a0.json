@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "endpoint": "meta/muse-video-2.0/reference-to-video",
+  "title": "Muse Video 2.0 — Reference to video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/reference-to-video.md",
+  "usageNotes": [
+    "Include at least one image, video or audio file. You can mix up to 20 images, 5 videos and 5 audio files. Use `@Image1`, `@Video1` or `@Audio1` to refer to the first file of each type.",
+    "Each input clip must be at least 4 seconds long. Keep the total input video duration within 30 seconds."
+  ],
+  "schema": {
+    "not": {
+      "properties": {
+        "audio_urls": {
+          "maxItems": 0
+        },
+        "image_urls": {
+          "maxItems": 0
+        },
+        "video_urls": {
+          "maxItems": 0
+        }
+      }
+    },
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "maxLength": 32000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 30,
+        "minimum": 4
+      },
+      "audio_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "maxItems": 5
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "maxItems": 20
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "default": "720p"
+      },
+      "video_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "default": [],
+        "maxItems": 5
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "1:1",
+          "21:9"
+        ],
+        "type": "string",
+        "default": "16:9"
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-26"
+}

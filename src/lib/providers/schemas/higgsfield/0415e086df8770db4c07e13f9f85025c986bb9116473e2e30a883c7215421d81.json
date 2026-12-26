@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "endpoint": "meta/muse-video-2.0/edit",
+  "title": "Muse Video 2.0 — Edit video API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-video-2-0/edit.md",
+  "usageNotes": [
+    "Supply the source clip in `video_url`. You can also provide up to 20 reference images.",
+    "Each input clip must be at least 4 seconds long. Keep the total input video duration within 30 seconds."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "video_url"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "maxLength": 32000,
+        "minLength": 1
+      },
+      "duration": {
+        "type": "integer",
+        "default": 10,
+        "maximum": 30,
+        "minimum": 4
+      },
+      "video_url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri"
+        },
+        "maxItems": 20
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "default": "720p"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "1:1",
+          "21:9"
+        ],
+        "type": "string",
+        "default": "16:9"
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-26"
+}

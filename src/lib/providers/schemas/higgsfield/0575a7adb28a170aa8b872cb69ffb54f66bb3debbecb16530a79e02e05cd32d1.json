@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "endpoint": "meta/muse-image-2.0/text-to-image",
+  "title": "Muse Image 2.0 — Text to image API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/muse-image-2-0/text-to-image.md",
+  "usageNotes": [
+    "Describe the subject, lighting and composition. For a landscape image, set `aspect_ratio` to `16:9`."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "maxLength": 600000,
+        "minLength": 1
+      },
+      "resolution": {
+        "enum": [
+          "1k",
+          "2k"
+        ],
+        "type": "string",
+        "default": "2k"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "auto",
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3",
+          "4:5",
+          "5:4",
+          "21:9"
+        ],
+        "type": "string",
+        "default": "9:16"
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2026-12-26"
+}
