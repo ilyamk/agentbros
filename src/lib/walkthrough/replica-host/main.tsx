@@ -44,8 +44,15 @@ const Host: React.FC<{ frame: number }> = ({ frame }) => {
     const event = app.click(target, frameNow());
     if (event) live.push(event);
   };
+  // A page drawn from data (the OKKO Browser replica) links its states with data-go="<page id>".
+  const follow = (event: React.MouseEvent) => {
+    const link = event.target instanceof Element ? event.target.closest<HTMLElement>("[data-go]") : null;
+    if (!link) return;
+    event.preventDefault();
+    live.push({ type: "page", page: link.dataset.go, at: frameNow() });
+  };
   return (
-    <div style={{ position: "relative", width, height, overflow: "hidden" }}>
+    <div style={{ position: "relative", width, height, overflow: "hidden" }} onClick={follow}>
       <Thumbnail
         component={app.component}
         inputProps={props}

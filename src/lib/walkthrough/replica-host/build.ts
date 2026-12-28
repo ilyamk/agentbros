@@ -81,7 +81,7 @@ export const buildReplicaHost = async (root: string, log: (line: string) => void
   }
   writeFileSync(
     html,
-    `<!doctype html><html><head><meta charset="utf-8"><title>Replica</title></head><body><script>window.__hostAssets=${JSON.stringify(assets.present)}</script><script src="host.js"></script></body></html>\n`,
+    `<!doctype html><html><head><meta charset="utf-8"><title>Replica</title></head><body><script>window.__hostPublic="../../../public/";window.__hostAssets=${JSON.stringify(assets.present)}</script><script src="host.js"></script></body></html>\n`,
   );
   return html;
 };

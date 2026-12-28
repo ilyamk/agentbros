@@ -50,6 +50,21 @@ const TELEGRAM_LITE_ICON = `${TELEGRAM_LITE}/icon.png`;
 
 const ui = (...files: string[]) => files.map((file) => `src/motion/library/ui/${file}`);
 
+/** A web page replica stands in Chrome: its menu bar (Chrome for macOS, 2026-12-25), its Dock icon, a browser window. */
+const web = (address: string, ...files: string[]) => ({
+  sources: ui(...files),
+  appName: "Chrome",
+  menus: ["File", "Edit", "View", "History", "Bookmarks", "Profiles", "Tab", "Window", "Help"],
+  window: "browser" as const,
+  address,
+  dockName: "Google Chrome",
+  ru: {
+    appName: "Chrome",
+    menus: ["Файл", "Правка", "Вид", "История", "Закладки", "Профили", "Вкладка", "Окно", "Справка"],
+  },
+});
+const exportSite = (address: string) => web(address, "ExportSite.tsx", "exportsites");
+
 export const REPLICA_REGISTRY = {
   finder: {
     sources: ui("MacFinder.tsx", "finder", "macos/locale.ts"),
@@ -122,6 +137,23 @@ export const REPLICA_REGISTRY = {
     window: "none",
     localized: true,
     ru: { appName: "WhatsApp", menus: ["Файл", "Правка", "Чат", "Звонок", "Вид", "Окно", "Справка"] },
+  },
+  "google-takeout": { ...web("takeout.google.com", "GoogleTakeout.tsx", "takeout"), localized: true },
+  "linkedin-export": exportSite("www.linkedin.com"),
+  "facebook-export": exportSite("www.facebook.com"),
+  "x-export": exportSite("x.com"),
+  "fireflies-export": exportSite("app.fireflies.ai"),
+  "okko-browser": {
+    sources: ui("OkkoBrowser.tsx", "okkobrowser", "macos"),
+    appName: "OKKO Browser",
+    // Chromium's menus: the browser keeps them (menu names from Chrome for macOS, 2026-12-25).
+    menus: ["File", "Edit", "View", "History", "Bookmarks", "Profiles", "Tab", "Window", "Help"],
+    window: "none",
+    localized: true,
+    ru: {
+      appName: "OKKO Browser",
+      menus: ["Файл", "Правка", "Вид", "История", "Закладки", "Профили", "Вкладка", "Окно", "Справка"],
+    },
   },
 } as const satisfies Record<string, ReplicaEntry>;
 

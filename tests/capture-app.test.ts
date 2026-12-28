@@ -214,6 +214,52 @@ onmouseup = (e) => { if (held) log.textContent = "dropped " + Math.round(e.clien
   },
 );
 
+test(
+  "a field is found by its own <label> without a select's options, a button by its words before its title",
+  { skip: runBrowser ? false : "set RUN_CAPTURE_APP=1 (needs Remotion's headless Chromium)", timeout: 180_000 },
+  () => {
+    const output = mkdtempSync(path.join(tmpdir(), "capture-app-label-"));
+    const work = mkdtempSync(path.join(tmpdir(), "capture-app-page-"));
+    writeFileSync(
+      path.join(work, "page.html"),
+      `<!doctype html><meta charset="utf-8"><body>
+<label for="name">Name</label><input id="name">
+<label>Step <select><option>Replied</option><option>Meeting</option></select></label>
+<label><input type="radio" name="who"><span>Only these agents</span></label>
+<button title="A promise once you confirm who spoke">Identify the speaker</button><button title="Close">&nbsp;</button>
+<button title="Friends">Friends <b>6</b></button><button title="Remove">×</button>
+<label><input type="radio" name="often" value="weekly"> Every week</label>`,
+    );
+    const field = (role: string, name: string) => ({ role, name });
+    writeFileSync(
+      path.join(work, "steps.json"),
+      JSON.stringify({
+        steps: [
+          { at: 1, action: "hover", target: field("textbox", "Name") },
+          { at: 3, action: "hover", target: field("combobox", "Step") },
+          { at: 5, action: "click", target: field("radio", "Only these agents") },
+          { at: 6, action: "click", target: field("button", "Identify the speaker") },
+          { at: 7, action: "hover", target: field("button", "Close") },
+          { at: 8, action: "hover", target: field("button", "Friends") },
+          { at: 9, action: "hover", target: field("button", "Remove") },
+          { at: 10, action: "hover", target: field("radio", "weekly") },
+        ],
+      }),
+    );
+    const args = ["--import", "tsx", "scripts/capture-app.ts", "--url", path.join(work, "page.html")];
+    args.push("--script", path.join(work, "steps.json"), "--duration", "0.5", "--output", output);
+    args.push("--width", "600", "--height", "300", "--scale", "1", "--format", "png");
+    execFileSync(process.execPath, args, { encoding: "utf8" });
+    const manifest = JSON.parse(readFileSync(path.join(output, "capture.json"), "utf8")) as CaptureManifest;
+    rmSync(output, { recursive: true, force: true });
+    rmSync(work, { recursive: true, force: true });
+    assert.deepEqual(
+      manifest.events.map((event) => event.action),
+      ["hover", "hover", "click", "click", "hover", "hover", "hover", "hover"],
+    );
+  },
+);
+
 test("a frame that timed out is asked for again, any other failure stops the capture", async () => {
   let calls = 0;
   const picture = await retryTimeouts(3, async () => {

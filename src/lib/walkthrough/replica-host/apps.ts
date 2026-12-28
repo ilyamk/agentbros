@@ -14,6 +14,9 @@ import { TelegramLite, telegramLiteLayout } from "../../../motion/library/ui/Tel
 import { MacContacts, macContactsLayout } from "../../../motion/library/ui/MacContacts";
 import { AppStore, appStoreLayout } from "../../../motion/library/ui/AppStore";
 import { WhatsAppMac, whatsAppMacLayout } from "../../../motion/library/ui/WhatsAppMac";
+import { GoogleTakeout, googleTakeoutLayout } from "../../../motion/library/ui/GoogleTakeout";
+import { ExportSite, exportSiteLayout, type ExportSiteId } from "../../../motion/library/ui/ExportSite";
+import { OkkoBrowser, okkoBrowserLayout } from "../../../motion/library/ui/OkkoBrowser";
 
 import { REPLICA_REGISTRY, type ReplicaApp, type ReplicaEntry } from "./registry";
 
@@ -68,6 +71,17 @@ const withLast = (boxes: Record<string, Box>, prefix: string) => {
   return last ? { ...boxes, [`${prefix}last`]: boxes[last] } : boxes;
 };
 
+/** One site of the ExportSite block: a click opens the screen its target leads to, or only presses. */
+const exportSite = (site: ExportSiteId, background: string): ReplicaAdapter => ({
+  component: ExportSite,
+  fixed: (p) => ({ ...p, site, scale: 1 }),
+  size: (p) => [num(p.width, 1440), num(p.height, 813)],
+  layout: (p, frame) => exportSiteLayout({ ...p, site }, frame),
+  click: (target, at) => ({ type: "click", at, target }),
+  cursor: (target) => (target === "email" || target === "password" ? "text" : POINTER),
+  background,
+});
+
 export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
   finder: {
     component: MacFinder,
@@ -110,7 +124,11 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     fixed: (p) => ({ ...p, shadow: false }),
     size: (p) => [num(p.width, 1166), num(p.height, 786)],
     layout: (p, frame) => withLast(claudeCodeAppLayout(p, frame), "message."),
-    click: (target, at) => (target === "send" ? { type: "send", at } : null),
+    click: (target, at) => {
+      if (target === "send") return { type: "send", at };
+      if (target === "newSession" || target === "sidebar.New") return { type: "new", at };
+      return null;
+    },
     cursor: (target) => (target === "composer" ? "text" : POINTER),
     background: "#1f1e1d",
   },
@@ -168,9 +186,12 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
       if (/^(export|progress|done)\.close$/.test(target)) return { type: "closeExport", at };
       const option = after(target, "export.");
       if (option && option !== "sizeLimit") return { type: "toggle", at, option };
+      const chat = after(target, "chat.");
+      if (chat) return { type: "open", at, chat };
+      if (target === "send") return { type: "send", at };
       return { type: "press", at, target };
     },
-    cursor: () => "default",
+    cursor: (target) => (target === "composer" ? "text" : "default"),
     background: "#0e1621",
   },
   "macos-contacts": {
@@ -219,4 +240,47 @@ export const replicaApps: Record<ReplicaApp, ReplicaAdapter> = {
     cursor: (target) => (target === "search" || target === "composer" ? "text" : "default"),
     background: "#0a0a0a",
   },
+  "google-takeout": {
+    component: GoogleTakeout,
+    fixed: (p) => ({ ...p, scale: 1 }),
+    size: (p) => [num(p.width, 1440), num(p.height, 813)],
+    layout: (p, frame) => googleTakeoutLayout(p, frame),
+    click: (target, at) => {
+      if (target === "deselectAll") return { type: "deselect", at };
+      const product = after(target, "product.");
+      if (product) return { type: "toggle", at, product };
+      if (target === "next") return { type: "next", at };
+      if (target === "size") return { type: "openSize", at };
+      const size = after(target, "size.");
+      if (size) return { type: "pickSize", at, index: Number(size) };
+      return { type: "press", at, target };
+    },
+    cursor: () => POINTER,
+    background: "#ffffff",
+  },
+  "okko-browser": {
+    component: OkkoBrowser,
+    fixed: (p) => ({ ...p, shadow: false, scale: 1 }),
+    size: (p) => [num(p.width, 1440), num(p.height, 900)],
+    layout: (p, frame) => okkoBrowserLayout(p, frame),
+    click: (target, at) => {
+      const close = /^tab\.(.+)\.close$/.exec(target);
+      if (close) return { type: "close", at, tab: close[1] };
+      const tab = after(target, "tab.");
+      if (tab) return { type: "tab", at, tab };
+      const group = after(target, "group.");
+      if (group) return { type: "group", at, group };
+      const mode = after(target, "ublock.mode.");
+      if (mode) return { type: "ublock", at, mode: Number(mode) };
+      if (target === "ublock.popup") return null;
+      if (["ublock", "newTab", "back", "forward"].includes(target)) return { type: target, at };
+      return { type: "press", at, target };
+    },
+    cursor: (target) => (target === "address" ? "text" : "default"),
+    background: "#262627",
+  },
+  "linkedin-export": exportSite("linkedin", "#000000"),
+  "facebook-export": exportSite("facebook", "#1c1c1d"),
+  "x-export": exportSite("x", "#000000"),
+  "fireflies-export": exportSite("fireflies", "#ffffff"),
 };
