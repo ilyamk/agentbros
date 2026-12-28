@@ -1,6 +1,6 @@
 # Types — Agent Rules
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 Zod. Workflow v3 reads v2. Proof is opt-in. Optical shots accept literal headlines and local kick samples. Corpora grant no approval.
 
