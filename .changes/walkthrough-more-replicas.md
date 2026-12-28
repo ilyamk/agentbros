@@ -2,6 +2,7 @@
 category: command
 bump: minor
 breaking: false
+pr: 182
 authors: [ilyamk]
 harness: claude-code
 ---
