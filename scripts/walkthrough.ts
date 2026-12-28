@@ -18,7 +18,8 @@ import { isPaidVoice, WALKTHROUGH_VOICES, type WalkthroughVoice } from "../src/t
  * Scripted product walkthroughs (RFC 0008, docs/walkthroughs.md). One script, one action per alias:
  * walkthrough:script validates and writes the readable view and voice request; walkthrough:voice makes the local draft
  * takes with word timings; walkthrough:time compiles capture steps and the timeline; walkthrough:capture records the
- * product; walkthrough:verify checks every target without recording.
+ * product; walkthrough:verify checks every target without recording; walkthrough:shots drafts and checks the framing of
+ * a short vertical film.
  */
 
 const ROOT = process.cwd();
@@ -49,6 +50,8 @@ const APP_DIRS = [
   "/System/Applications",
   "/System/Applications/Utilities",
   "/System/Library/CoreServices",
+  // An app installed elsewhere, such as one kept in another app's support folder: colon-separated absolute folders.
+  ...(process.env.WALKTHROUGH_APP_DIRS ?? "").split(":").filter((d) => path.isAbsolute(d)),
 ];
 
 /**
@@ -102,7 +105,7 @@ runScript(async () => {
     {
       name: "action",
       required: true,
-      choices: ["script", "voice", "time", "capture", "verify", "render", "style", "package", "drift"],
+      choices: ["script", "voice", "time", "capture", "verify", "shots", "render", "style", "package", "drift"],
       description: "Fixed by the command alias",
     },
     { name: "project", required: true, description: "Project ID; the script is public/projects/<id>/walkthrough.json" },
@@ -183,13 +186,24 @@ runScript(async () => {
       type: "boolean",
       default: false,
       description:
-        "capture: delete this chapter and locale's previous capture first (the user has said it may be replaced)",
+        "capture: delete this chapter and locale's previous capture first (the user has said it may be replaced); shots: draft the framing again, keeping the old file as shots.replaced-<n>.json",
     },
   ] as const);
   const { walkthroughPaths, readScript, scriptMarkdown, linesFor, loadTakes, estimatedTakes, lineHash } =
     await import("../src/lib/walkthrough/project");
   const { compileChapter, markWarnings, WalkthroughTimeError } = await import("../src/lib/walkthrough/time");
-  const { chapterSpeech, splitHeardTake, splitTake } = await import("../src/lib/walkthrough/whole-take");
+  const { chapterSpeech, splitHeardTake, splitTake, strayPieces, takeSound } =
+    await import("../src/lib/walkthrough/whole-take");
+  // Word times only say roughly where a beat ends: takes are cut, and then checked, by their own silences.
+  const soundOf = (file: string) => {
+    const run = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], {
+      maxBuffer: 1 << 30,
+    });
+    if (run.status !== 0)
+      throw new CliErrorObject({ code: "FFMPEG_MISSING", message: `Cannot read ${file}: ${run.stderr}` });
+    const bytes = new Uint8Array(run.stdout);
+    return takeSound(new Float32Array(bytes.buffer, 0, Math.floor(bytes.length / 4)), 16_000);
+  };
   const { readWords } = await import("../src/lib/film/narration");
   const { checkScript, formatFinding } = await import("../src/lib/walkthrough/script-check");
   const { voiceFor } = await import("../src/types/walkthrough");
@@ -391,7 +405,7 @@ runScript(async () => {
             ? (() => {
                 const heard = file.replace(/\.mp3$/, ".words.json");
                 hear(file, heard);
-                return guard(() => splitHeardTake(readWords(heard), spoken, probeSeconds(file)));
+                return guard(() => splitHeardTake(readWords(heard), spoken, probeSeconds(file), soundOf(file)));
               })()
             : [{ beat: spoken[0]!.beat, from: 0, to: 0, words: [] }];
           for (const piece of pieces) {
@@ -526,7 +540,7 @@ runScript(async () => {
           const pieces =
             group.lines.length > 1 || wholeTake
               ? words
-                ? guard(() => splitTake(words, group.lines, probeSeconds(file)))
+                ? guard(() => splitTake(words, group.lines, probeSeconds(file), soundOf(file)))
                 : undefined
               : [{ beat: group.lines[0]!.beat, from: 0, to: 0, words: words ?? [] }];
           if (!pieces)
@@ -646,6 +660,11 @@ runScript(async () => {
         const { capture, timeline, warnings, segments } = guard(() =>
           compileChapter(script, chapter.id, locale, takes),
         );
+        for (const [beat, take] of Object.entries(takes))
+          for (const { at, sec } of strayPieces(soundOf(path.join(ROOT, "public", take.file))))
+            warnings.push(
+              `beat ${beat}: a ${Math.round(sec * 1000)} ms sound stands alone at ${at.toFixed(2)} s of its take, as when a word is cut in two; listen to it, and re-voice the chapter if it is heard`,
+            );
         mkdirSync(paths.chapterDir(chapter.id, locale), { recursive: true });
         // A chapter of several apps: one capture script per segment, each rebased to its own frame 0.
         const stepFiles = segments
@@ -781,11 +800,49 @@ runScript(async () => {
       };
     }
 
+    case "shots": {
+      const { frameChapter } = await import("../src/lib/walkthrough/short");
+      const reports = chapters.map((chapter) =>
+        frameChapter({ root: ROOT, project: args.project!, chapter: chapter.id, locale }, args.replace),
+      );
+      return {
+        outputs: reports.map((report) => report.file),
+        metadata: { locale, chapters: reports.map(({ file: _file, ...report }) => report) },
+      };
+    }
+
     case "render": {
       const { renderClip } = await import("../src/lib/vision/composition");
       const { resolveStyle, resolveSounds } = await import("../src/lib/walkthrough/styles");
       const resolved = guardStyle(() => resolveStyle(script.style, ROOT));
       const { sounds, warnings } = resolveSounds(resolved.style, ROOT);
+      const formats =
+        !args.format || args.format === "all" ? script.formats : [args.format as (typeof script.formats)[number]];
+      // A short vertical film has its own composition and needs an approved framing: refused here, before any format
+      // renders and before the style lock moves.
+      const shorts = new Map<string, string>();
+      if (formats.includes("vertical") && resolved.style.vertical?.layout === "short") {
+        if (args.photo)
+          throw new CliErrorObject({
+            code: "VALIDATION",
+            message: 'style.vertical.layout "short" has no photographic route; drop --photo or pass another --format',
+          });
+        const { shortProps } = await import("../src/lib/walkthrough/short");
+        const ready = chapters.map((chapter) => ({
+          file: path.join(paths.chapterDir(chapter.id, locale), "render-props.short.json"),
+          props: shortProps(
+            { root: ROOT, project: args.project!, chapter: chapter.id, locale },
+            script,
+            resolved.style,
+          ),
+        }));
+        for (const { file, props } of ready) {
+          writeFileSync(file, `${JSON.stringify(props)}\n`);
+          shorts.set(props.chapter, file);
+        }
+        if (Object.values(sounds).some(Boolean))
+          warnings.push("the short vertical film plays the voice alone: style.sounds is not used in it");
+      }
       const resolveDock = (style: typeof resolved.style, notes: string[]) =>
         style.desktop.show === "off"
           ? []
@@ -851,8 +908,6 @@ runScript(async () => {
         vertical: "WalkthroughVertical",
         square: "WalkthroughSquare",
       } as const;
-      const formats =
-        !args.format || args.format === "all" ? script.formats : [args.format as keyof typeof COMPOSITIONS];
       const SIZES = { landscape: "1920x1080", vertical: "1080x1920", square: "1080x1080" } as const;
       /**
        * The photographic route for one chapter and format: the screen alone as PNG frames, Blender's screen_swap shot
@@ -1021,13 +1076,14 @@ runScript(async () => {
             args.project!,
             `walkthrough-${chapter.id}-${locale}-${format}${args.photo ? "-photo" : ""}.mp4`,
           );
-          let renderProps = props;
+          const short = format === "vertical" ? shorts.get(chapter.id) : undefined;
+          let renderProps = short ?? props;
           if (args.photo) renderProps = photoPlate(chapter.id, format, props);
           emitProgress(`Rendering ${chapter.id} (${locale}, ${format})`);
           await renderClip(
             {
               entry: "src/components/WalkthroughRoot.tsx",
-              composition: COMPOSITIONS[format],
+              composition: short ? "WalkthroughShort" : COMPOSITIONS[format],
               publicDir: "public",
               gl: "angle",
               propsFile: renderProps,

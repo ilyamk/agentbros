@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chapterSpeech, splitHeardTake, splitTake } from "../src/lib/walkthrough/whole-take";
+import { chapterSpeech, splitHeardTake, splitTake, strayPieces, takeSound } from "../src/lib/walkthrough/whole-take";
 
 const lines = [
   { beat: "hook", text: "Meet OKKO.", tone: "warm" },
@@ -68,4 +68,64 @@ test("a take timed by a recogniser is cut at the script's beats even where it mi
   assert.equal(b!.words[0]!.text, "Then");
   assert.ok(Math.abs(a!.to - (2.3 + 3.4) / 2) < 1e-9 && a!.to === b!.from && b!.to === 5);
   assert.throws(() => splitHeardTake(heard.slice(0, 3), lines, 5), /re-voice/);
+});
+
+/** A take that speaks in the given spans and is silent elsewhere. */
+const spoken = (durationSec: number, spans: [number, number][]) => {
+  const rate = 16_000;
+  const samples = new Float32Array(durationSec * rate);
+  for (const [from, to] of spans)
+    for (let i = Math.round(from * rate); i < to * rate; i++) samples[i] = 0.2 * Math.sin(i * 0.2);
+  return takeSound(samples, rate);
+};
+const two = [
+  { beat: "a", text: "Check it." },
+  { beat: "b", text: "Monday starts." },
+];
+// The provider says Monday starts at 1.474; it is heard from 1.36, so halfway between the words lies inside it.
+const late = [
+  { text: "Check", start: 0.1, end: 0.5 },
+  { text: "it.", start: 0.6, end: 1.36 },
+  { text: "Monday", start: 1.474, end: 1.84 },
+  { text: "starts.", start: 1.92, end: 2.4 },
+];
+
+test("late word times do not cut the next beat's first word: the cut lies in the silence before it", () => {
+  const sound = spoken(2.5, [
+    [0.1, 0.56],
+    [0.6, 1.06],
+    [1.36, 1.9],
+    [1.95, 2.4],
+  ]);
+  const [a, b] = splitTake(late, two, 2.5, sound);
+  assert.ok(Math.abs(a!.to - 1.21) < 0.011, `${a!.to}`);
+  assert.equal(b!.from, a!.to);
+  assert.ok(Math.abs(b!.words[0]!.start - (1.474 - b!.from)) < 1e-9);
+  assert.ok(splitTake(late, two, 2.5)[0]!.to > 1.36, "word times alone cut inside the word");
+  assert.equal(splitHeardTake(late, two, 2.5, sound)[0]!.to, a!.to);
+});
+
+test("a take with no silence between two beats is refused, not cut through a word", () => {
+  assert.throws(
+    () => splitTake(late, two, 2.5, spoken(2.5, [[0.1, 2.4]])),
+    /No silence between beats a and b near 1\.4/,
+  );
+});
+
+test("a piece of the next word left at a take's end is found; a breath, a short word nearby and a lone word are not", () => {
+  const found = strayPieces(
+    spoken(3, [
+      [0.1, 1.2],
+      [2.6, 2.68],
+    ]),
+  );
+  assert.equal(found.length, 1);
+  assert.ok(Math.abs(found[0]!.at - 2.6) < 0.011 && Math.abs(found[0]!.sec - 0.08) < 0.011);
+
+  const breath = spoken(3, [[0.1, 1.2]]);
+  for (let i = 520; i < 536; i++) breath.levels[i] = -17 - 30;
+  assert.deepEqual(strayPieces(breath), []);
+  // prettier-ignore
+  assert.deepEqual(strayPieces(spoken(3, [[0.1, 1.2], [1.3, 1.38], [1.5, 2.4]])), []);
+  assert.deepEqual(strayPieces(spoken(1, [[0.4, 0.5]])), []);
 });

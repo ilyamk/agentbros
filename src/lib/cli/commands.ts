@@ -2973,6 +2973,35 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
     ),
   ),
   k(
+    [
+      "walkthrough",
+      "shots",
+      "short",
+      "shorts",
+      "reels",
+      "tiktok",
+      "vertical",
+      "framing",
+      "crop",
+      "вертикальный",
+      "кадрирование",
+    ],
+    f(
+      "walkthrough",
+      g(
+        "docs/walkthroughs.md",
+        c(
+          "walkthrough:shots",
+          "walkthrough.ts",
+          "render",
+          "none",
+          NOT_YET,
+          "Drafts or checks the framing of a short vertical film",
+        ),
+      ),
+    ),
+  ),
+  k(
     ["walkthrough", "screencast", "tutorial", "onboarding", "tour", "скринкаст", "обучение", "онбординг"],
     f(
       "walkthrough",
@@ -3046,6 +3075,32 @@ export const COMMAND_REGISTRY: readonly CommandEntry[] = [
         "none",
         NOT_YET,
         "Lists published beats whose product screens have changed",
+      ),
+    ),
+  ),
+  k(
+    [
+      "walkthrough",
+      "series",
+      "queue",
+      "batch",
+      "lessons",
+      "resume",
+      "overnight",
+      "серия",
+      "очередь",
+      "уроки",
+      "пакетно",
+    ],
+    g(
+      "docs/walkthroughs.md",
+      c(
+        "walkthrough:series",
+        "walkthrough-series.ts",
+        "render",
+        "may-spend",
+        { excluded: "runs for hours, records and encodes, and can dispatch paid voices; trusted CLI only" },
+        "Makes many walkthroughs from one list: only what is missing or stale, resumable",
       ),
     ),
   ),

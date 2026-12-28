@@ -32,6 +32,12 @@
 
 - Walkthrough lessons can move across several apps as one Mac screen recording with one voice: a chapter lists segments, each starting at a beat with its own source (gallery, web page or app replica), captured on its own page and merged onto one timeline. The render keeps one desktop, brings each app forward from its Dock icon, switches the menu bar and keeps the camera and pointer continuous. Captions can be burned in per format (landscape clean, vertical captioned) while the package still writes .srt, .vtt and .srv3, and a new app replica is a block plus one registry entry. ([#159](https://github.com/ilyamk/agentbros/pull/159))
 
+- `walkthrough:series` makes many walkthroughs from one list: it runs only the steps that are missing or out of date, records and renders side by side in two lanes, tries a hung recording or a render that timed out again, pauses and resumes, keeps every earlier file, and can bring films to one loudness. Paid voices are only quoted until the user gives bounds.
+
+  Walkthroughs can make a phone film for Shorts, Reels and TikTok from the same landscape capture: `style.vertical.layout: "short"` renders a headline above the app window, a card with a moving crop per phrase, captions that light word by word and an end card. `walkthrough:shots` drafts and checks the framing, one file for every locale, and a render waits until it is approved. Styles without the setting keep their look and hash.
+
+  A chapter voiced as one take is cut into beats in its real silences. The voice's word times can run late, and a cut halfway between two words could leave the first sound of a word in the beat before, heard on its own as a stutter. `walkthrough:time` also listens for such a piece in every beat's take, old ones included, and warns where to listen. ([#179](https://github.com/ilyamk/agentbros/pull/179))
+
 ### Shared asset manifests
 
 - The wallpaper collection gains seven macOS wallpapers from the owner's own copies: three Golden Gate views (day, dusk, night), Big Sur's road and colour layers, Monterey's black layers and the 2021 MacBook Pro wallpaper. They have no stable download link, so they are `manual` entries pinned by sha256; like the rest of Apple's wallpapers they stay local and are never tracked. ([#162](https://github.com/ilyamk/agentbros/pull/162))

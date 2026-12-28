@@ -3,6 +3,7 @@ import { captureMockSchema } from "../lib/capture-app/steps";
 import { boxPointSchema } from "../lib/capture-app/target";
 import { RENDER_PROFILE_IDS, type RenderProfileId } from "../lib/render-profiles";
 import { REPLICA_APPS } from "../lib/walkthrough/replica-host/registry";
+import { localeCode, localeTextSchema, textFor, type LocaleText } from "./walkthrough-locale-text";
 import { walkthroughStyleRefSchema } from "./walkthrough-style";
 
 /**
@@ -12,11 +13,7 @@ import { walkthroughStyleRefSchema } from "./walkthrough-style";
  * File: public/projects/<id>/walkthrough.json.
  */
 
-const localeCode = z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$/, "a locale code such as en or pt-BR");
-
-/** Text per locale ({ en: "…", ru: "…" }), or one string used for every locale. */
-export const localeTextSchema = z.union([z.string().min(1), z.record(localeCode, z.string().min(1))]);
-export type LocaleText = z.infer<typeof localeTextSchema>;
+export { localeTextSchema, textFor, type LocaleText };
 
 const nth = z.number().int().min(0).optional();
 
@@ -415,6 +412,8 @@ export const walkthroughPublishSchema = z
     order: z.number().int().min(1).max(99).optional(),
     slug: z.string().min(1).max(40).optional(),
     title: localeTextSchema.optional(),
+    /** The end card's line of a `short` vertical film (style.vertical); the headline above its window is `title`. */
+    tagline: localeTextSchema.optional(),
     summary: localeTextSchema.optional(),
     description: localeTextSchema.optional(),
     tags: z.array(localeTextSchema).max(40).optional(),
@@ -536,10 +535,6 @@ export const walkthroughSchema = z
   });
 export type Walkthrough = z.infer<typeof walkthroughSchema>;
 export type WalkthroughInput = z.input<typeof walkthroughSchema>;
-
-/** The text for one locale: a plain string serves every locale; a missing locale is undefined. */
-export const textFor = (text: LocaleText | undefined, locale: string): string | undefined =>
-  text === undefined ? undefined : typeof text === "string" ? text : text[locale];
 
 /** The voice settings one locale is read with: the shared ones, then that locale's overrides (pronunciations merge). */
 export const voiceFor = (script: Walkthrough, locale: string) => {

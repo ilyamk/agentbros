@@ -14,6 +14,7 @@ import { WalkthroughTimeError, type Take } from "./time";
  *   walkthrough/voice/<locale>/request.json            the lines to voice
  *   walkthrough/voice/<locale>/<beat>.mp3              one take per beat, and <beat>.transcript.json with word timings
  *   walkthrough/voice/<locale>/takes.json              text hash, voice and duration per take (the line cache)
+ *   walkthrough/<chapter>/shots.json                   the framing of a short vertical film, one for every locale
  *   walkthrough/<chapter>/<locale>/capture-steps.json  capture:app script with url, size and duration
  *   walkthrough/<chapter>/<locale>/timeline.json       what the composition plays
  *   walkthrough/<chapter>/<locale>/capture/            capture.mp4 and capture.json
@@ -43,6 +44,8 @@ export const walkthroughPaths = (root: string, projectId: string) => {
     takeWords: (locale: string, beat: string) => path.join(base, "voice", locale, `${beat}.transcript.json`),
     takePublic: (locale: string, beat: string) => pub("voice", locale, `${beat}.mp3`),
     chapterDir: (chapter: string, locale: string) => path.join(base, chapter, locale),
+    /** The framing of the short vertical film (style.vertical.layout "short"), shared by every locale. */
+    shots: (chapter: string) => path.join(base, chapter, "shots.json"),
     captureSteps: (chapter: string, locale: string) => path.join(base, chapter, locale, "capture-steps.json"),
     timeline: (chapter: string, locale: string) => path.join(base, chapter, locale, "timeline.json"),
     captureDir: (chapter: string, locale: string) => path.join(base, chapter, locale, "capture"),
