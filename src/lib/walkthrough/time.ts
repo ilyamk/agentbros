@@ -2,6 +2,7 @@ import { random } from "remotion";
 import { renderProfile } from "../render-profiles";
 import type { CaptureScript, CaptureStep } from "../capture-app/steps";
 import type { CaptureTarget } from "../capture-app/target";
+import { normaliseWord } from "./words";
 import { REPLICA_REGISTRY, replicaMenuBar, type ReplicaEntry } from "./replica-host/registry";
 import {
   MARK_COLOURS,
@@ -138,8 +139,7 @@ export type SegmentCapture = ChapterCapture & { segment: string; from: number; t
 
 export class WalkthroughTimeError extends Error {}
 
-/** Letters and digits only, lower case, in any script; "OKKO's" and "okkos" compare equal. */
-export const normaliseWord = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+export { normaliseWord };
 
 /**
  * Finds a word or phrase in a take: both sides are reduced to one stream of letters and digits, so spoken forms that

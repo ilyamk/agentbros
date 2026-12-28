@@ -1,6 +1,6 @@
 # Scripted product walkthroughs
 
-Last updated: 2026-12-19
+Last updated: 2026-12-28
 
 A walkthrough is a screencast of a real product: a narrator explains it while a cursor moves through it, the camera zooms in on the part being discussed, and captions follow the voice. Here it is not recorded by hand. You write one script, `walkthrough.json`. The harness voices it, records the product on the frames the voice needs, and stages the result. When the product's interface changes, you run the commands again; nobody records anything again. Design and phases: [RFC 0008](rfcs/0008-scripted-walkthroughs.md). How the words are made (product research, brief, lines, voice casting and direction): [writing a walkthrough](walkthrough-writing.md).
 
@@ -10,7 +10,7 @@ Everything lives in the project's git-ignored folder, `public/projects/<id>/`:
 
 | File | Written by | What it is |
 |---|---|---|
-| `walkthrough.json` | a person or agent | The script: product, source, style, voice, formats, locales, chapters and beats. It is the only file anyone edits. Schema: `src/types/walkthrough.ts` |
+| `walkthrough.json` | a person or agent | The script: product, source, style, voice, formats, locales, chapters and beats. It is the only file anyone edits, besides the framing of a short film. Schema: `src/types/walkthrough.ts` |
 | `walkthrough/research.md` | a person or agent | The product study the script is written from: values and the screens that prove them, labels, claims ([template](walkthrough-writing.md#2-research-the-product)) |
 | `walkthrough/script.md` | `walkthrough:script` | A readable version of the script, for approval. Approval refers to the JSON's hash, which the page prints |
 | `walkthrough/voice/<locale>/` | `walkthrough:voice` | One take per beat (`<beat>.mp3`), its word timings (`<beat>.transcript.json`) and `takes.json`, the line cache |
@@ -18,6 +18,7 @@ Everything lives in the project's git-ignored folder, `public/projects/<id>/`:
 | `walkthrough/<chapter>/<locale>/timeline.json` | `walkthrough:time` | Beats, camera, captions and click frames, for the composition |
 | `walkthrough/<chapter>/<locale>/capture/` | `walkthrough:capture` | `capture.mp4`, and `capture.json` with events (pointer point, element box, CSS cursor) and tracked boxes |
 | `walkthrough/<chapter>/<locale>/capture-steps.<segment>.json`, `capture/<segment>/` | `walkthrough:time`, `walkthrough:capture` | A chapter across several apps: one capture script and one recording per segment; `capture/capture.json` merges them onto the chapter's frames ([several apps](#lessons-across-several-apps)) |
+| `walkthrough/<chapter>/shots.json` | `walkthrough:shots`, then a person or agent | The framing of a [short vertical film](#short-vertical-films), one file for every locale |
 | `walkthrough/style.lock.json` | `walkthrough:render` | The resolved style and its hash at the last render; a later render warns when it changed |
 | `public/shared/walkthrough-styles/<topic>.json` | `walkthrough:style --style-action save` | A saved topic style (git-ignored), reused by every project on that topic |
 
@@ -55,16 +56,18 @@ pnpm walkthrough:script --project <id> --locale en     # validate; script.md and
 pnpm walkthrough:voice --project <id> --locale en      # local draft takes and word timings, changed lines only, $0
 pnpm walkthrough:time --project <id> --locale en       # capture steps and timeline per chapter
 pnpm walkthrough:capture --project <id> --locale en    # record the product; --replace re-records after the user agrees
+pnpm walkthrough:shots --project <id> --locale en      # short vertical films: draft the framing, or check it
 pnpm walkthrough:render --project <id> --locale en     # every format in `formats`; --format one of them
 pnpm walkthrough:render --project <id> --photo         # Blender Cycles on the real device model; hours, resumes
 pnpm walkthrough:package --project <id> --locale en    # the final name and everything that goes beside the video
 pnpm walkthrough:drift --out out                       # which published videos show a screen the product no longer has
+pnpm walkthrough:series --series <file> --action run   # every step above for many projects, only what is missing or stale
 pnpm walkthrough:style --project <id> --style-action save --name <topic>   # after the user approves the look
 ```
 
 `walkthrough:script` also returns craft warnings (`brief`, `research`, `hook`, `static`, `pace`, `pronounce`, `cta`; [table](walkthrough-writing.md#craft-warnings)), estimated at the locale's speaking rate, and `walkthrough:time` measures `hook`, `static` and `pace` again on the real takes (`metadata.craft`). They warn; the user accepts or the lines change.
 
-`walkthrough:time` refuses a beat whose line changed since its take, and an anchor word the take does not contain. A click that comes too soon after the previous action for the pointer to travel is reported as a warning.
+`walkthrough:time` refuses a beat whose line changed since its take, and an anchor word the take does not contain. A click that comes too soon after the previous action for the pointer to travel is reported as a warning. So is a sound under 160 ms that stands alone in a beat's take, which is how a word cut in two is heard; a breath is not reported.
 
 ## Capture and pointer
 
@@ -107,6 +110,35 @@ All of them follow [YouTube's recommended upload settings](https://support.googl
 
 **Drift.** `walkthrough:drift` opens the product again, walks the same steps without rendering and compares each screen with `.screens.json`: `same`, `moved`, `changed` or `missing`, per beat and with the time in the video. Run it after a product release; re-record only the chapters it names. `--manifest <file>` checks one video.
 
+## A series of walkthroughs
+
+`walkthrough:series` makes many walkthroughs from one list and may be stopped and started at any time. The list only names what to make; each script, look and voice stays in its project. Schema: `src/types/walkthrough-series.ts`.
+
+```json
+{
+  "version": 1,
+  "id": "getting-started",
+  "out": "out/getting-started",
+  "loudness": { "lufs": -14, "peakDb": -1.5 },
+  "items": [{ "project": "lesson-import" }, { "project": "lesson-search", "locales": ["en"], "formats": ["vertical"] }]
+}
+```
+
+```bash
+pnpm walkthrough:series --series <file>                          # status: done, stale, missing or unfinished, step by step
+pnpm walkthrough:series --series <file> --action run             # make the rest, in the order of the list
+pnpm walkthrough:series --action pause                           # the running steps finish, no other starts; --action resume lifts it
+pnpm walkthrough:series --series <file> --action run --steps verify,voice --project lesson-import
+```
+
+- **Steps.** Verify, voice, time, capture, then render and package for each format. Every finished step keeps a fingerprint of what it was made from (`walkthrough/<chapter>/<locale>/series.json`), so a new title only packages again and a new line records again. A replica or product that changed its look is not in the fingerprint: `walkthrough:drift` finds those.
+- **Two lanes.** One recording and one film run side by side, never two of a kind, across every queue in the checkout. A recording that outlives a killed queue keeps its lane. The second job waits while macOS reports under 20% of memory free; the queue stops when the disk has less than `--min-free-gb` (20).
+- **Nothing is lost.** What is out of date waits until `--replace`, which the user decides; earlier recordings and films move to `out/<project>/replaced/<time>/`. Clear that folder when it is no longer needed.
+- **One failure holds back only what is made from it.** The answer lists `failed` steps with their logs (`.cache/walkthrough-series/logs/`) and `waiting` ones, which need a person: a price, a framing, a replacement.
+- **Recording again.** A recording that fails or hangs is tried up to four times; one cut by the computer's sleep does not count. A render whose browser does not open in time is tried up to three times.
+- **Paid voices** are quoted, and their films wait. After the user's yes: `--execute --max-cost-usd <one take> --max-total-usd <this run>`. Project budgets still admit each take, and the series never raises them.
+- **Loudness** is optional. The film gets one constant gain and a limiter, its picture is copied, and the render stays beside it as `.raw.mp4`.
+
 ## Style
 
 `style` in `walkthrough.json` is the template: `{ "use": "<preset or topic>", ...overrides }`. Overrides merge deeply into the named style, except `background`, which replaces it whole. Schema and defaults: `src/types/walkthrough-style.ts`; presets: `src/lib/walkthrough/styles.ts`; `--style-action show` prints the resolved style and its hash.
@@ -132,6 +164,7 @@ All of them follow [YouTube's recommended upload settings](https://support.googl
 | Camera | `style` (focused, smooth, snappy, spring, cinematic, instant), `moveSec`, `depth`, `pad`, `wideAfterSec`, `minHoldSec`, `motionBlur`, `vignette` (off by default; only the stage preset uses it), `vignetteColor`, `sway` |
 | Loupe | `look` (lens, liquid), `glide`, `radius`, `zoom`, `refraction`, `dispersion`, `dim` (default 0), `rim` |
 | Captions | `show` (`true`, `false`, or per format: `{ "landscape": false, "vertical": true }`; a format left out shows them), `position` (auto, bottom, top), `look` (pill, plain, bar), `tone` (dark, light), `size`. `walkthrough:package` writes .srt, .vtt and .srv3 either way, so a landscape lesson for YouTube ships clean and uploads its captions |
+| Vertical | `vertical`: `layout` (`stage`, the default; `short`: [a phone film](#short-vertical-films)), `brand`, `outroSec`, `wallpaperFocus` |
 | Keys | `keys`: key caps on screen for `key` actions |
 | Sounds | `pack` (soft: a generated rounded tap and dark air; classic: a recorded desk mouse; crisp, mechanical, off), `volume`, `zoomVolume` (the camera move's share, default 0.2), per-event files (`click`, `type`, `key`, `zoom`, `open`, `error`, `success`), `music`, `musicVolume` (ducked under the voice) |
 
@@ -145,7 +178,7 @@ Frames are generic and unbranded. A named platform's chrome (Safari, a macOS win
 
 `frame.model` picks the body. `photo` (the default) loads the real phone or laptop model where `pnpm assets:sync --family 3d` has synced it (`src/motion/library/screen/device-model.ts` measures its glass from the screen mesh's UVs, and the frame waits until the model is in the scene); `drawn`, and the tablet, monitor and browser, use the generic drawn bodies. The models are CC BY 4.0: credit each `attribution` line in `public/shared/3d/sources.json`. They depict Apple products: for a film about a third-party product, use `drawn`.
 
-**Desktop.** A laptop or monitor in 3D (and in the photographic route) shows a macOS desktop, not the product stretched over the display (`src/motion/library/screen/MacDesktop.tsx`): wallpaper, the menu bar (Apple menu, the app's bold name and menus, battery, Wi-Fi, search, Control Centre and a fixed clock), a floating glass Dock, and the product in an app window (traffic lights and title) or a browser window at its own size; the window shrinks only when it does not fit. The region camera then works over the whole desktop and zooms into the window, at most twice inside a device. Built from a dated reference of macOS 27.2 (December 2026), kept with the project, never tracked; refresh it when macOS changes its look. `walkthrough:render` extracts the Dock's icons from the installed apps (`CFBundleIconFile` through `sips`) into `walkthrough/desktop/icons/` of the project; the app the film shows is marked running. Wallpapers come from the shared collection (`pnpm assets:sync --family wallpapers`: recent macOS defaults, Raycast's set, the Mac and iMac colours); `walkthrough:render` warns when the named one is not synced. Apple's icons, wallpapers and desktop are for films of the owner's own products; for a client film use their apps and wallpaper, or `dock: "hidden"`.
+**Desktop.** A laptop or monitor in 3D (and in the photographic route) shows a macOS desktop, not the product stretched over the display (`src/motion/library/screen/MacDesktop.tsx`): wallpaper, the menu bar (Apple menu, the app's bold name and menus, battery, Wi-Fi, search, Control Centre and a fixed clock), a floating glass Dock, and the product in an app window (traffic lights and title) or a browser window at its own size; the window shrinks only when it does not fit. The region camera then works over the whole desktop and zooms into the window, at most twice inside a device. Built from a dated reference of macOS 27.2 (December 2026), kept with the project, never tracked; refresh it when macOS changes its look. `walkthrough:render` extracts the Dock's icons from the installed apps (`CFBundleIconFile` through `sips`) into `walkthrough/desktop/icons/` of the project; the app the film shows is marked running. An app outside the usual folders is found through `WALKTHROUGH_APP_DIRS`, colon-separated absolute folders. Wallpapers come from the shared collection (`pnpm assets:sync --family wallpapers`: recent macOS defaults, Raycast's set, the Mac and iMac colours); `walkthrough:render` warns when the named one is not synced. Apple's icons, wallpapers and desktop are for films of the owner's own products; for a client film use their apps and wallpaper, or `dock: "hidden"`.
 
 The real-time route is a fast preview, not a photograph. **Photographic route:** `walkthrough:render --photo` renders the screen alone (capture, region camera, pointer, loupes) as PNG frames at capture pixels, maps them in Blender Cycles onto the real model's glass as the display's own light (`scripts/blender/screen_swap.py`: anti-glare glass, `Khronos PBR Neutral` view so the UI's colours and dark text stay true), and plays that plate under the captions, keys and sound. The shot's `yaw`, `pitch` and `intensity` set the turn; `frame.tone` picks a dark or light studio. Only phone and laptop. It costs about 30 s a frame at 64 samples on this Mac, hours for a chapter, so preview in real time first; a stopped run resumes (`--samples` lowers the cost). Work files go to `out/<id>/walkthrough-photo/`.
 
@@ -267,6 +300,36 @@ Each engine gets a beat's `tone` in its own form (a bracketed direction, an emot
 ## Formats
 
 `formats` lists `landscape` (1920×1080), `vertical` (1080×1920) and `square` (1080×1080); the screen is placed inside each with the style's padding. A desktop capture in vertical reads small; capture a phone viewport for a vertical-first film. A lesson across several apps is the exception: outside landscape it is a crop of the desktop that follows the action ([several apps](#lessons-across-several-apps)).
+
+## Short vertical films
+
+`style.vertical.layout: "short"` turns the vertical format into a film for Shorts, Reels and TikTok, made from the same landscape capture. It opens on a headline above the app window. A card then shows a moving crop of the capture, phrase by phrase, with captions that light word by word below it, clear of the platforms' buttons. It ends on a card with the icon, name, tagline and address. The card covers the last `outroSec` of the last beat, so end on a line that only speaks: a click or a shot the card would hide stops the render. Without the setting, vertical stays as above.
+
+```json
+"publish": { "title": { "en": "How do I plan a week?" }, "tagline": { "en": "One list for everything." } },
+"style": {
+  "vertical": {
+    "layout": "short",
+    "brand": { "name": "Demo", "nameNote": { "en": "for Mac" }, "address": "demo.example", "mark": "projects/<id>/mark.svg", "icon": "projects/<id>/icon.svg" },
+    "outroSec": 3.4,
+    "wallpaperFocus": 0.5
+  }
+}
+```
+
+- **Text.** The headline is `publish.title`, the end card's line `publish.tagline`. Only `brand.name` is required; `mark` and `icon` are public/ images.
+- **Look.** The layout has its own pointer, card and type. From the style it takes `desktop.wallpaper` (`wallpaperFocus` picks the part in the frame; without a wallpaper, the `background`), the window's names and `captions.show`. It plays the voice alone: no `sounds` and no music.
+- **Framing.** After the capture, `walkthrough:shots` drafts `walkthrough/<chapter>/shots.json` from the recorded events. Correct the crops, run it again to check them, then set `"approved": true`. `walkthrough:render` stops with `STAGE_INCOMPLETE` while the file is missing or not approved. `--replace` drafts again and keeps the old file as `shots.replaced-<n>.json`.
+
+A shot is `{ "beat", "x", "y", "w" }`: the crop's left, top and width in the capture's CSS pixels. Its height follows from the card, so a crop that hangs below the window is moved up. A shot starts 0.2 s before its beat, or at one of these:
+
+| Field | The move starts |
+|---|---|
+| `part` | at this share of the beat, 0 to 1 |
+| `click` | on the beat's click with this index, from 0 |
+| `event` | on the beat's recorded event with this index, from 0; typed characters do not count |
+
+`lead` starts it that many seconds before the click or event (negative: after), and `sec` sets how long it takes (0.75). The first segment needs two shots, the opening window and the first move into it; every other segment needs one. The file names no frames, so one framing serves every locale: check each with `--locale`.
 
 ## Not yet
 

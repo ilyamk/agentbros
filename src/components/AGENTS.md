@@ -1,6 +1,6 @@
 # Components — Agent Rules
 
-Last updated: 2026-12-19
+Last updated: 2026-12-27
 
 Compositions and scene components. The Remotion-only animation and media rules in the [root AGENTS.md](../../AGENTS.md) apply, and `pnpm lint` enforces them here.
 
@@ -17,6 +17,7 @@ Compositions and scene components. The Remotion-only animation and media rules i
 | `PromoVideo.tsx` | Older scene-list composition behind `Vertical`, `Square` and named legacy compositions |
 | `QAEvidenceProbe.tsx` | Render probe for QA evidence |
 | `WalkthroughChapter.tsx`, `WalkthroughRoot.tsx` | One walkthrough chapter (`walkthrough:render`); its own entry, outside `Root.tsx`, because its metadata loads a project's timeline and capture; a chapter across several apps plays on `AppSwitchDesktop` in desktop points (2026-12-19) ([walkthroughs](../../docs/walkthroughs.md)) |
+| `WalkthroughShort.tsx` | The same chapter as a phone film (`style.vertical.layout: "short"`): headline, moving crop, word-lit captions, end card. Framing maths is in `src/lib/walkthrough/shots.ts`; type is measured in the metadata, after the font loads (2026-12-27) ([short films](../../docs/walkthroughs.md#short-vertical-films)) |
 
 New projects use the generic compositions. Do not add a per-project composition to `Root.tsx` unless the project needs custom code.
 

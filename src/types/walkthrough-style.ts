@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { localeTextSchema } from "./walkthrough-locale-text";
 
 /**
  * How a walkthrough looks and moves: the stage (background, frame, padding, corners, inset, shadow), the cursor, the
@@ -333,6 +334,42 @@ export const captionsShown = (
   format: WalkthroughFormat,
 ) => (typeof show === "boolean" ? show : (show[format] ?? true));
 
+/**
+ * The vertical film. `stage` (the default, also when `vertical` is left out) places the screen on the style's stage, as
+ * in the other formats. `short` is a phone film for Shorts, Reels and TikTok (src/components/WalkthroughShort.tsx): a
+ * headline (`publish.title`) above the app window, then a card with a moving crop of the capture per phrase
+ * (walkthrough/<chapter>/shots.json), captions that light word by word, and an end card.
+ */
+export const walkthroughVerticalSchema = z
+  .object({
+    layout: z.enum(["stage", "short"]).default("stage"),
+    /** Who the film is from: its header and its end card. */
+    brand: z
+      .object({
+        /** The mark left of the name in the header, a public/ image drawn 56 px high (light, for a dark ground). */
+        mark: z.string().min(1).optional(),
+        /** The app icon on the end card, a public/ image. */
+        icon: z.string().min(1).optional(),
+        name: z.string().min(1).max(24),
+        /** Small words after the name on the end card, per locale ("for Mac"). */
+        nameNote: localeTextSchema.optional(),
+        /** Where to go, in the header's pill and on the end card's button ("example.com/app"). */
+        address: localeTextSchema.optional(),
+      })
+      .strict()
+      .optional(),
+    /** Seconds of the end card, at most the last beat. */
+    outroSec: z.number().min(0.5).max(15).default(3.4),
+    /** Which part of the wallpaper (`desktop.wallpaper`) stands in the frame: 0 its left edge, 1 its right. */
+    wallpaperFocus: z.number().min(0).max(1).default(0.5),
+  })
+  .strict()
+  .refine((vertical) => vertical.layout !== "short" || vertical.brand, {
+    path: ["brand"],
+    message: "the short layout needs brand.name",
+  });
+export type WalkthroughVertical = z.infer<typeof walkthroughVerticalSchema>;
+
 export const walkthroughStyleSchema = z
   .object({
     background: walkthroughBackgroundSchema.default({
@@ -374,6 +411,8 @@ export const walkthroughStyleSchema = z
     /** Show key presses (Escape, ⌘K) as key caps. */
     keys: z.boolean().default(true),
     sounds: walkthroughSoundsSchema.prefault({}),
+    /** Optional and never defaulted: the style's hash is its JSON, so a style without it keeps its hash. */
+    vertical: walkthroughVerticalSchema.optional(),
   })
   .strict();
 export type WalkthroughStyle = z.infer<typeof walkthroughStyleSchema>;
