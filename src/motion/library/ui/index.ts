@@ -18,6 +18,8 @@ import { AppleMail, appleMailDefaults, appleMailSchema } from "./AppleMail";
 import { TelegramLite, telegramLiteDefaults, telegramLiteSchema } from "./TelegramLite";
 import { MacContacts, macContactsDefaults, macContactsSchema } from "./MacContacts";
 import { AppStore, appStoreDefaults, appStoreSchema } from "./AppStore";
+import { ExportSite, exportSiteDefaults, exportSiteSchema } from "./ExportSite";
+import { GoogleTakeout, googleTakeoutDefaults, googleTakeoutSchema } from "./GoogleTakeout";
 import { WhatsAppMac, whatsAppMacDefaults, whatsAppMacSchema } from "./WhatsAppMac";
 import { defineItem, type Cue, type LibraryItem } from "../types";
 import { DashboardAssemble, dashboardAssembleSchema } from "./DashboardAssemble";
@@ -1575,6 +1577,62 @@ const own: LibraryItem[] = [
     durationInFrames: 180,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/WhatsAppMac",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "google-takeout",
+    category: "ui",
+    title: "Google Takeout",
+    description:
+      "A pixel-faithful Google Takeout page (every product row, Deselect all, the delivery, frequency, type and size options, Create export), rebuilt from dated reference captures of 2026-12-25, in English and Russian with Google's own strings. The page only: a browser window comes from the desktop. Script deselect, toggle, next, openSize, pickSize, scroll, hover, press; googleTakeoutLayout gives target boxes. Demo account only.",
+    tags: ["interface", "web", "google", "gmail", "export", "screencast", "replica"],
+    component: GoogleTakeout,
+    schema: googleTakeoutSchema,
+    defaultProps: {
+      ...googleTakeoutDefaults,
+      // Fills the 1920 x 1080 stage.
+      height: 810,
+      scale: 4 / 3,
+      script: [
+        { type: "deselect", at: 20 },
+        { type: "scroll", at: 35, to: "mail", duration: 24 },
+        { type: "toggle", at: 75, product: "mail" },
+        { type: "scroll", at: 95, to: "end", duration: 24 },
+        { type: "next", at: 130 },
+      ],
+    },
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/GoogleTakeout",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "export-site",
+    category: "ui",
+    title: "Data export pages",
+    description:
+      "Pixel-faithful pages of the data export path on LinkedIn, X, Facebook (Accounts Center) and Fireflies, from the menu to the request, rebuilt from dated reference captures of 2026-12-25, in English. The page only: a browser window comes from the desktop. A click on a target opens the screen it leads to; script go, click, type, hover, press; exportSiteLayout gives target boxes. Demo account only; it never fills a password.",
+    tags: ["interface", "web", "linkedin", "facebook", "twitter", "fireflies", "export", "screencast", "replica"],
+    component: ExportSite,
+    schema: exportSiteSchema,
+    defaultProps: {
+      ...exportSiteDefaults,
+      // Fills the 1920 x 1080 stage.
+      height: 810,
+      scale: 4 / 3,
+      site: "linkedin",
+      screen: "feed",
+      script: [
+        { type: "click", at: 25, target: "me" },
+        { type: "click", at: 55, target: "settings" },
+        { type: "click", at: 90, target: "dataPrivacy" },
+        { type: "click", at: 120, target: "download" },
+        { type: "click", at: 150, target: "larger" },
+      ],
+    },
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/ExportSite",
     cues: scriptedAppCues,
   }),
 ];
