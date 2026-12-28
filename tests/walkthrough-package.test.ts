@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import test from "node:test";
 import { cardMarkdown } from "../src/lib/package/card";
-import { sidecarName, slugify, STEM_MAX, videoStem } from "../src/lib/package/naming";
+import { compareVideoNames, sidecarName, slugify, STEM_MAX, videoStem } from "../src/lib/package/naming";
 import {
   checkChapters,
   checkListing,
@@ -11,9 +14,10 @@ import {
   timestamp,
 } from "../src/lib/package/youtube";
 import { chapterListing, srv3 } from "../src/lib/walkthrough/package";
-import { storyboardTimes } from "../src/lib/walkthrough/package-run";
+import { findManifests } from "../src/lib/walkthrough/drift";
+import { storyboardTimes, writeIndex } from "../src/lib/walkthrough/package-run";
 import type { ChapterTimeline } from "../src/lib/walkthrough/time";
-import type { Walkthrough } from "../src/types/walkthrough";
+import { walkthroughPublishSchema, type Walkthrough } from "../src/types/walkthrough";
 
 const date = new Date("2026-12-15T00:00:00Z");
 
@@ -45,6 +49,47 @@ test("a stem names topic, order, slug, language, format, quality and date, withi
   );
   assert.deepEqual([...names].sort(), [names[1], names[2], names[0]]);
   assert.throws(() => videoStem({ topic: "", slug: "s", format: "landscape", quality: "1080p30", date }));
+});
+
+test("a series runs to 999: order 166 gets three digits and is listed after 99", () => {
+  assert.equal(walkthroughPublishSchema.parse({ order: 166 }).order, 166);
+  assert.equal(walkthroughPublishSchema.safeParse({ order: 999 }).success, true);
+  assert.equal(walkthroughPublishSchema.safeParse({ order: 1000 }).success, false);
+  const stem = (order: number, topic = "okko") =>
+    videoStem({ topic, order, slug: "s", lang: "en", format: "landscape", quality: "1080p30", date });
+  assert.equal(stem(166), "okko-166-s_en_1080p30_261215");
+  assert.equal(stem(1), "okko-01-s_en_1080p30_261215");
+  assert.throws(() => stem(1000), /1-999/);
+
+  const sorted = [1, 2, 10, 11, 16, 17, 99, 100, 166, 999];
+  // A folder named after the topic, a folder of another name, and a topic with a number of its own.
+  for (const [folder, topic] of [
+    ["okko", "okko"],
+    ["delivery", "okko"],
+    ["macos-27", "macos-27"],
+  ] as const) {
+    const names = sorted.map((order) => stem(order, topic));
+    assert.deepEqual([...names].reverse().sort(compareVideoNames(folder)), names, folder);
+  }
+  // Without a three-digit order the names sort as plain strings.
+  const plain = ["okko-goals_en", "okko-02-b_en", "okko-01-20-tips_en", "okko-01-100-tips_en", "okko-02-a_en"];
+  assert.deepEqual([...plain].sort(compareVideoNames("okko")), [...plain].sort());
+
+  const dir = mkdtempSync(path.join(tmpdir(), "walkthrough-order-"));
+  try {
+    for (const order of [166, 17, 2]) {
+      writeFileSync(path.join(dir, `${stem(order)}.mp4`), "");
+      writeFileSync(path.join(dir, `${stem(order)}.screens.json`), JSON.stringify({ project: "p" }));
+    }
+    const rows = [...readFileSync(writeIndex(dir), "utf8").matchAll(/`(okko-[^`]+)\.mp4`/g)].map((m) => m[1]);
+    assert.deepEqual(rows, [stem(2), stem(17), stem(166)]);
+    assert.deepEqual(
+      findManifests(dir, "p").map((file) => path.basename(file, ".screens.json")),
+      rows,
+    );
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("YouTube limits: chapters, title, description, tags and loudness", () => {

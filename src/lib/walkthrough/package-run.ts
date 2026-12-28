@@ -11,7 +11,7 @@ import {
 import path from "node:path";
 import { subtitleText } from "../captions/delivery";
 import { cardMarkdown, probeMedia } from "../package/card";
-import { sidecarName, videoStem } from "../package/naming";
+import { compareVideoNames, sidecarName, videoStem } from "../package/naming";
 import { checkListing, checkLoudness, timestamp } from "../package/youtube";
 import { renderProfile } from "../render-profiles";
 import { probeVideo, writeImage } from "../vision/media";
@@ -198,11 +198,11 @@ export const packageChapters = (input: PackageInput) => {
   return { outputs, videos, warnings };
 };
 
-/** index.md of a topic folder: every video in name order with its title, length and language, from its card. */
+/** index.md of a topic folder: every video in series order with its title, length and language, from its card. */
 export const writeIndex = (dir: string) => {
   const rows = readdirSync(dir)
     .filter((name) => name.endsWith(".mp4"))
-    .sort()
+    .sort(compareVideoNames(path.basename(dir)))
     .map((name) => {
       const stem = name.slice(0, -4);
       const card = path.join(dir, `${stem}.md`);

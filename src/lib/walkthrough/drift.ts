@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { captureApp } from "../capture-app";
+import { compareVideoNames } from "../package/naming";
 import { timestamp } from "../package/youtube";
 import type { Walkthrough } from "../../types/walkthrough";
 import { estimatedTakes, loadTakes, walkthroughPaths } from "./project";
@@ -26,12 +27,12 @@ export type DriftReport = {
   reshoot?: string[];
 };
 
-/** Screens manifests of one project in a folder, newest file name last. */
+/** Screens manifests of one project in a folder, in series order, newest render of a video last. */
 export const findManifests = (dir: string, project: string, chapter?: string, locale?: string): string[] =>
   existsSync(dir)
     ? readdirSync(dir)
         .filter((name) => name.endsWith(".screens.json"))
-        .sort()
+        .sort(compareVideoNames(path.basename(dir)))
         .map((name) => path.join(dir, name))
         .filter((file) => {
           const m = JSON.parse(readFileSync(file, "utf8")) as ScreensManifest;

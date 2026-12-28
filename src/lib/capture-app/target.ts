@@ -59,7 +59,7 @@ export const pointInBox = (box: Box, point: BoxPoint = [0.5, 0.5]) => ({
  * Page-side resolver, injected once per document. `window.__captureFind(target)` returns `{ count, box, cursor }` for
  * the chosen visible match (or `{ count: 0 }`); `window.__captureBoxes(targets)` returns one box or null per entry.
  * Role and name follow the common cases of the accessibility tree (explicit `role`, implicit roles of native elements,
- * name from aria-labelledby, aria-label, alt, title, then text), not the full accname algorithm.
+ * name from aria-labelledby, aria-label, a field's <label>, alt, a control's own words, title, then text), not the full accname algorithm.
  */
 export const targetResolverSource = String.raw`(() => {
   if (window.__captureFind) return;
@@ -88,10 +88,26 @@ export const targetResolverSource = String.raw`(() => {
     const s = getComputedStyle(el);
     return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0;
   };
+  // The words of a field's own <label>, without the field itself (a select would add all its options).
+  const labelText = (el) =>
+    el.matches('input, select, textarea')
+      ? [...(el.labels || [])]
+          .map((label) => {
+            const copy = label.cloneNode(true);
+            for (const field of copy.querySelectorAll('input, select, textarea')) field.remove();
+            return copy.textContent || '';
+          })
+          .join(' ')
+          .trim()
+      : '';
+  const namedByWords = 'button, summary, a[href], option, ' + ['button', 'link', 'tab', 'menuitem', 'option', 'radio', 'checkbox', 'switch'].map((role) => '[role="' + role + '"]').join(', ');
   const name = (el) => {
     const by = el.getAttribute('aria-labelledby');
     if (by) return by.split(/\s+/).map((id) => document.getElementById(id)?.textContent || '').join(' ');
-    return el.getAttribute('aria-label') || el.getAttribute('alt') || el.getAttribute('title') || el.textContent || el.value || '';
+    // A button or link is named by its words; its title is a tooltip, which counts only when it has none (a bare × is no word).
+    const text = (el.textContent || '').trim();
+    const words = el.matches(namedByWords) && /[\p{L}\p{N}]/u.test(text) && text;
+    return el.getAttribute('aria-label') || labelText(el) || el.getAttribute('alt') || words || el.getAttribute('title') || el.textContent || el.value || '';
   };
   const candidates = (t) => {
     if (t.tour !== undefined) return [...document.querySelectorAll('[data-tour="' + CSS.escape(t.tour) + '"]')];
@@ -100,12 +116,14 @@ export const targetResolverSource = String.raw`(() => {
     const native = implicit[t.role];
     const selector = '[role="' + CSS.escape(t.role) + '"]' + (native ? ', ' + native : '');
     const want = norm(t.name);
-    return [...document.querySelectorAll(selector)].filter((el) => {
+    const matching = (namesOf) => [...document.querySelectorAll(selector)].filter((el) => {
       const explicit = el.getAttribute('role');
       if (explicit && explicit !== t.role) return false;
-      const got = norm(name(el));
-      return t.exact === false ? got.includes(want) : got === want;
+      return namesOf(el).map(norm).some((got) => (t.exact === false ? got.includes(want) : got === want));
     });
+    const named = matching((el) => [name(el)]);
+    // Words may carry a count («Close 6») that the title leaves out, so a title, or a field's value, still finds what no name does.
+    return named.some(visible) ? named : matching((el) => [el.getAttribute('title') || name(el), el.matches('input') ? el.value : '']);
   };
   const boxOf = (el) => {
     const r = el.getBoundingClientRect();

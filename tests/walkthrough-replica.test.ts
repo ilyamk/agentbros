@@ -225,3 +225,56 @@ test("whatsapp-mac: size, clicks, and the newest message as message.last", () =>
   const boxes = app.layout({ chat: "jordan" }, 0);
   assert.deepEqual(boxes["message.last"], boxes["message.3"]);
 });
+
+test("google-takeout: size, and clicks map to its script events", () => {
+  const app = replicaApps["google-takeout"];
+  assert.deepEqual(app.size({}), [1440, 813]);
+  assert.deepEqual(app.click("deselectAll", 4), { type: "deselect", at: 4 });
+  assert.deepEqual(app.click("product.mail", 4), { type: "toggle", at: 4, product: "mail" });
+  assert.deepEqual(app.click("size.4", 4), { type: "pickSize", at: 4, index: 4 });
+});
+
+test("the export sites: a path of clicks reaches the last screen of every site", () => {
+  const paths = {
+    "linkedin-export": ["feed", ["me", "settings", "dataPrivacy", "download", "larger"], "request"],
+    "x-export": ["home", ["more", "settings", "archive"], "password"],
+    "facebook-export": ["info", ["export", "create", "profile", "toDevice", "format", "json", "format.save"], "start"],
+    "fireflies-export": ["form-end", ["reason.backup", "team.no"], "submit"],
+  } as const;
+  for (const [id, [screen, clicks, end]] of Object.entries(paths)) {
+    const app = replicaApps[id as keyof typeof paths];
+    const script: unknown[] = [];
+    clicks.forEach((target, i) => {
+      assert.ok(app.layout({ screen, script }, i * 10 + 9)[target], `${id}: ${target} is on the screen`);
+      script.push(app.click(target, (i + 1) * 10));
+    });
+    assert.ok(app.layout({ screen, script }, 300)[end], `${id} ends with ${end}`);
+  }
+});
+
+test("a web page replica stands in a browser window with its site's address", () => {
+  for (const id of ["google-takeout", "linkedin-export", "x-export", "facebook-export", "fireflies-export"] as const) {
+    const entry: { window?: string; address?: string; appName: string } = REPLICA_REGISTRY[id];
+    assert.equal(entry.window, "browser", id);
+    assert.ok(entry.address, id);
+    assert.equal(entry.appName, "Chrome", id);
+  }
+});
+
+test("the OKKO Browser's window targets and an open chat map to script events", () => {
+  const browser = replicaApps["okko-browser"];
+  assert.deepEqual(browser.click("tab.t1", 4), { type: "tab", at: 4, tab: "t1" });
+  assert.deepEqual(browser.click("tab.t1.close", 4), { type: "close", at: 4, tab: "t1" });
+  assert.deepEqual(browser.click("group.g1", 4), { type: "group", at: 4, group: "g1" });
+  assert.deepEqual(browser.click("ublock.mode.0", 4), { type: "ublock", at: 4, mode: 0 });
+  assert.equal(browser.click("ublock.popup", 4), null);
+  assert.deepEqual(browser.click("newTab", 4), { type: "newTab", at: 4 });
+
+  const telegram = replicaApps["telegram-lite"];
+  assert.deepEqual(telegram.click("chat.maya", 4), { type: "open", at: 4, chat: "maya" });
+  assert.deepEqual(telegram.click("send", 4), { type: "send", at: 4 });
+
+  const claude = replicaApps["claude-code"];
+  assert.deepEqual(claude.click("newSession", 4), { type: "new", at: 4 });
+  assert.deepEqual(claude.click("sidebar.New", 4), { type: "new", at: 4 });
+});

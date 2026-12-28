@@ -409,7 +409,7 @@ export const walkthroughBriefSchema = z
 export const walkthroughPublishSchema = z
   .object({
     topic: z.string().min(1).max(40).optional(),
-    order: z.number().int().min(1).max(99).optional(),
+    order: z.number().int().min(1).max(999).optional(),
     slug: z.string().min(1).max(40).optional(),
     title: localeTextSchema.optional(),
     /** The end card's line of a `short` vertical film (style.vertical); the headline above its window is `title`. */
