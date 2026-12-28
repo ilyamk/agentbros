@@ -5,8 +5,8 @@
  * on a desktop. Font: the Mac system face (-apple-system, SF Pro Text / Display), SF Mono for code.
  *
  * Everything animated is a pure function of the frame through the `script` prop (30 fps events):
- * type, send, append, stream, task, activity, running, title. `claudeCodeAppLayout(props, frame)`
- * returns window-px boxes of named targets drawn from the same geometry.
+ * type, send, append, stream, task, activity, running, title, new (an empty session).
+ * `claudeCodeAppLayout(props, frame)` returns window-px boxes of named targets drawn from the same geometry.
  */
 import React from "react";
 import { Img, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -737,9 +737,11 @@ export const ClaudeCodeApp: React.FC<ClaudeCodeAppProps> = (raw) => {
       <Txt x={L.mainX + 17.5} cy={22} size={T.title} color={C.text} weight={T.titleWeight}>
         {r.title}
       </Txt>
-      <At cx={L.mainX + 17.5 + titleW + 17.5} cy={22} size={15}>
-        <IconMore size={15} color={C.text} stroke={0.95} />
-      </At>
+      {r.fresh && !r.title ? null : (
+        <At cx={L.mainX + 17.5 + titleW + 17.5} cy={22} size={15}>
+          <IconMore size={15} color={C.text} stroke={0.95} />
+        </At>
+      )}
       <At cx={L.W - 86} cy={22} size={19}>
         <IconShare size={19} color={C.text} stroke={1.5} />
       </At>
@@ -770,7 +772,8 @@ export const ClaudeCodeApp: React.FC<ClaudeCodeAppProps> = (raw) => {
  * `window`, `sidebar`, `title`, `composer`, `send`, `newSession`, `sidebar.<label>` (nav, pinned
  * and session rows), `message.<i>` (visible transcript items, top to bottom), `task.<i>` (rows of
  * the last task list) and `task.<list>.<i>`, `activity`, `folder`, `location`, `branch`, `model`,
- * `effort`, `usage`. Add the window's position on the stage to place a cursor or camera.
+ * `effort`, `usage`. After a `new` event there is no `title` or `message.<i>` until the first message.
+ * Add the window's position on the stage to place a cursor or camera.
  * Text widths come from canvas measureText: call it in the browser (a composition or
  * calculateMetadata) for exact boxes; in node it falls back to an approximate character width.
  */
@@ -799,6 +802,7 @@ export function claudeCodeAppLayout(props: ClaudeCodeAppProps = {}, frame?: numb
     if (!out[k]) out[k] = s.box;
     if (s.kind === "nav" && s.nav?.icon === "new" && !out.newSession) out.newSession = s.box;
   }
+  if (r.fresh && !r.title) delete out.title;
   let list = 0;
   L.items.forEach((P, i) => {
     out[`message.${i}`] = P.box;

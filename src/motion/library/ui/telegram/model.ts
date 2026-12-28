@@ -7,6 +7,7 @@
  */
 import type { Box } from "../macos/kit";
 import type { MacLocale } from "../macos/locale";
+import { resolveChats, type ChatsState, type TgChatEvent, type TgChatInput } from "./chat";
 import { ABOUT_LINES, SIZE_VALUE_COUNT, sizeIndexOf } from "./labels";
 
 export const T = {
@@ -318,13 +319,14 @@ export const advancedRowScroll = (id: string) => {
   return row && "cy" in row ? Math.max(0, row.cy - 22) : undefined;
 };
 
-export type TelegramView = "chats" | "menu" | "settings" | "advanced" | "export" | "progress" | "done";
+export type TelegramView = "chats" | "menu" | "settings" | "advanced" | "export" | "progress" | "done" | "chat";
 
 export type TelegramEvent =
   | { type: "openMenu"; at: number; duration?: number }
   | { type: "closeMenu"; at: number; duration?: number }
   | { type: "openSettings"; at: number; duration?: number }
-  | { type: "open"; at: number; page: "advanced"; duration?: number }
+  | { type: "open"; at: number; page?: "advanced"; chat?: string; duration?: number }
+  | TgChatEvent
   | { type: "back"; at: number; duration?: number }
   | { type: "closeSettings"; at: number; duration?: number }
   | { type: "scroll"; at: number; to: ScrollTo; duration?: number }
@@ -374,11 +376,17 @@ export type TelegramInput = {
   exportScroll: ScrollTo;
   progress: ProgressData;
   done: DoneData;
+  /** The chat list, the chat open at frame 0 and the time on messages the script sends or receives. */
+  chats: TgChatInput[];
+  chat?: string;
+  now: string;
   script: TelegramEvent[];
   hover?: string;
 };
 
 export type TelegramState = {
+  /** The open chat, every thread, the drafts and the order of the chat list. */
+  chats: ChatsState;
   /** The main menu drawer 0..1 (slides in from the left over the dimmed window). */
   menuT: number;
   /** Settings layer visibility 0..1 (fades in over the dimmed window). */
@@ -472,6 +480,7 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
         adv = set(adv, 0, e.at, 1);
         break;
       case "open":
+        if (e.page !== "advanced") break; // a chat: resolveChats
         adv = set(adv, 1, e.at, e.duration ?? 9);
         advScroll = set(advScroll, 0, e.at, 1);
         break;
@@ -545,6 +554,7 @@ export const resolveTelegram = (input: TelegramInput, frame: number): TelegramSt
   }
   const expMax = exportMaxScroll(ticks, input.locale);
   return {
+    chats: resolveChats(input, frame),
     menuT: valueAt(menu, frame),
     layerT: valueAt(layer, frame),
     advancedT: valueAt(adv, frame),
@@ -571,5 +581,5 @@ export const activeView = (s: TelegramState): TelegramView => {
   if (s.panelT > 0.5) return s.panel;
   if (s.layerT > 0.5) return s.advancedT > 0.5 ? "advanced" : "settings";
   if (s.menuT > 0.5) return "menu";
-  return "chats";
+  return s.chats.chat ? "chat" : "chats";
 };

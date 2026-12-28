@@ -15,7 +15,7 @@ const navItemSchema = z.object({
   badge: z.string().nullable().default(null),
 });
 
-const rowSchema = z.object({
+export const rowSchema = z.object({
   label: z.string().default("Session"),
   /** Leading glyph of a pinned row; session rows in a project group have none. */
   icon: z.enum(["code", "chat", "none"]).default("none"),
@@ -128,7 +128,17 @@ export const scriptEventSchema = z.discriminatedUnion("type", [
     .describe("Turns a sidebar row's running spinner on or off."),
   z
     .object({ type: z.literal("title"), at: z.number().int().min(0), title: z.string() })
-    .describe("Changes the window title."),
+    .describe("Changes the window title; in a session opened by `new`, its sidebar row too."),
+  z
+    .object({
+      type: z.literal("new"),
+      at: z.number().int().min(0),
+      /** Name the session takes with its first message; without it, the message's first line. */
+      title: z.string().optional(),
+    })
+    .describe(
+      "Opens a new empty session, as a click on New does: no messages, an empty focused composer, no sidebar row selected. Later events go to it; its first user message gives it a title and a selected sidebar row, first in the folder's group.",
+    ),
 ]);
 
 export const claudeCodeAppSchema = z.object({

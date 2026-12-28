@@ -81,9 +81,7 @@
       "操作视频",
       "教用户"
     ],
-    "generic": [
-      "演示"
-    ]
+    "generic": ["演示"]
   },
   "notFor": [
     {
@@ -118,10 +116,7 @@
       "when": "the user already recorded their own screencast of the product and wants it cut and captioned (cut mechanics: footage-edit)",
       "route": {
         "kind": "footage",
-        "footageGoals": [
-          "recut",
-          "captions"
-        ],
+        "footageGoals": ["recut", "captions"],
         "start": "pnpm footage:next --project <id> --playbook product-tutorial --source <file> --goal recut,captions"
       }
     },
@@ -135,16 +130,9 @@
     }
   ],
   "agents": [],
-  "skills": [
-    "script-and-education",
-    "captions-and-localization",
-    "motion-library",
-    "recording-guide"
-  ],
+  "skills": ["script-and-education", "captions-and-localization", "motion-library", "recording-guide"],
   "library": {
-    "categories": [
-      "ui"
-    ],
+    "categories": ["ui"],
     "blocks": [
       "ui-interface-dive",
       "ui-layer-study",
@@ -162,6 +150,7 @@
       "macos-contacts",
       "app-store",
       "whatsapp-mac",
+      "okko-browser",
       "google-takeout",
       "export-site",
       "ui-human-cursor",
@@ -185,16 +174,10 @@
     "captions:export",
     "delivery"
   ],
-  "read": [
-    "docs/real-ui.md"
-  ],
+  "read": ["docs/real-ui.md"],
   "stepRead": {
-    "material": [
-      "docs/capture-app.md"
-    ],
-    "build": [
-      "docs/capture-app.md"
-    ]
+    "material": ["docs/capture-app.md"],
+    "build": ["docs/capture-app.md"]
   },
   "qa": [
     "The finished result is on screen before step one, and the film ends on a still next-step frame",
@@ -203,9 +186,7 @@
     "A screen or dialog the voice refers to holds still for its reading time before the next action",
     "The voice names each control as or just before the cursor reaches it; never after the click"
   ],
-  "benchmarks": [
-    "product-tutorial"
-  ],
+  "benchmarks": ["product-tutorial"],
   "intake": [
     {
       "ask": "Which one task does the film teach, from which starting screen to which finished result?",
@@ -234,9 +215,7 @@
   "profiles": [
     {
       "platform": "youtube",
-      "formats": [
-        "landscape"
-      ],
+      "formats": ["landscape"],
       "durationSec": {
         "min": 30,
         "max": 360
@@ -246,10 +225,7 @@
     },
     {
       "platform": "website",
-      "formats": [
-        "landscape",
-        "square"
-      ],
+      "formats": ["landscape", "square"],
       "durationSec": {
         "min": 15,
         "max": 360
@@ -259,11 +235,7 @@
     },
     {
       "platform": "linkedin",
-      "formats": [
-        "square",
-        "landscape",
-        "vertical"
-      ],
+      "formats": ["square", "landscape", "vertical"],
       "durationSec": {
         "min": 30,
         "max": 90
@@ -273,10 +245,7 @@
     }
   ],
   "starter": {
-    "blocks": [
-      "ui-camera-read",
-      "scene-end-card"
-    ],
+    "blocks": ["ui-camera-read", "scene-end-card"],
     "note": "The reading camera over real captures, with the drawn Cursor from src/motion/ui.tsx as its child (ui-touch-hotspot dots on a mobile capture); the end card holds the next step still. No style: the product's own interface sets the look."
   },
   "variants": [
@@ -284,26 +253,9 @@
       "id": "onboarding",
       "title": "In-product onboarding clip",
       "triggers": {
-        "en": [
-          "onboarding video",
-          "in-app video",
-          "welcome video",
-          "first-run",
-          "empty state video"
-        ],
-        "ru": [
-          "видео для онбординга",
-          "видео в приложении",
-          "приветственн видео",
-          "для пустого экрана"
-        ],
-        "zh": [
-          "新手引导视频",
-          "引导视频",
-          "欢迎视频",
-          "首次使用",
-          "空状态"
-        ]
+        "en": ["onboarding video", "in-app video", "welcome video", "first-run", "empty state video"],
+        "ru": ["видео для онбординга", "видео в приложении", "приветственн видео", "для пустого экрана"],
+        "zh": ["新手引导视频", "引导视频", "欢迎视频", "首次使用", "空状态"]
       },
       "changes": "Plays inside the product, muted: no voice and no music. On-screen labels of one to three words and the drawn cursor carry one to three steps in 15-45 s (house rule). Square or landscape to fit the panel; the last frame matches the first so it loops; no subtitles because nothing is spoken; deliver a small MP4 and a poster frame."
     },
@@ -311,28 +263,9 @@
       "id": "help-center",
       "title": "Help-centre video",
       "triggers": {
-        "en": [
-          "help center",
-          "help centre",
-          "knowledge base",
-          "support article",
-          "documentation video"
-        ],
-        "ru": [
-          "справочн",
-          "база знаний",
-          "центр помощи",
-          "для поддержки",
-          "для документац"
-        ],
-        "zh": [
-          "帮助中心",
-          "知识库",
-          "帮助文档",
-          "常见问题",
-          "客服",
-          "文档视频"
-        ]
+        "en": ["help center", "help centre", "knowledge base", "support article", "documentation video"],
+        "ru": ["справочн", "база знаний", "центр помощи", "для поддержки", "для документац"],
+        "zh": ["帮助中心", "知识库", "帮助文档", "常见问题", "客服", "文档视频"]
       },
       "changes": "Long and searchable: one task per chapter, each opening on its own result; a chapter list with 00:00 timestamps and titles in the words users search; SRT/VTT and a text transcript from captions:export to sit beside the video; the product version goes in the brief so the film is re-captured when the interface changes."
     }

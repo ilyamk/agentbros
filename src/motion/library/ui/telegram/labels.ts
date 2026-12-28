@@ -1,4 +1,4 @@
-import type { MacLabel, MacLocale } from "../macos/locale";
+import { ruPlural, type MacLabel, type MacLocale } from "../macos/locale";
 
 /**
  * Every label of the `telegram-lite` replica in English and Russian. Telegram Lite is the Mac App Store
@@ -9,6 +9,10 @@ import type { MacLabel, MacLocale } from "../macos/locale";
  * | TD | Telegram Desktop `Telegram/Resources/langs/lang.strings` (English) and the Russian pack from translations.telegram.org/ru/tdesktop/export, both read 2026-12-19. The Russian pack is the cloud language pack the app downloads when switched to Russian, so it is the current one for every version |
  * | TL | Telegram Lite 7.4.7's English text as captured on 2026-12-19, where the build's own English differs from today's lang.strings (the key names the string; its Russian is the pack's) |
  * | TS | Telegram Desktop source, not a translated string (marked where used) |
+ *
+ * The open chat's strings (`lastSeenRecently` to `draft`, and `membersText`) were added 2026-12-25. "last seen
+ * recently" and "Write a message..." are as captured that day; the others, and all their Russian, are the strings of
+ * the same keys from memory, still to be read from the pack.
  *
  * Russian strings are Telegram's own translation, e.g. the Advanced item "Экспорт данных из Telegram" and
  * the dialog's title "Экспорт данных".
@@ -31,6 +35,15 @@ export const TG_LABELS = {
   about: L("About", "О программе", "TD#lng_menu_about"),
   selectChat: L("Select a chat to start messaging", "Выберите, кому хотели бы написать", "TD#lng_willbe_history"),
   youJoined: L("You joined this channel", "Вы подписались на канал", "TD#lng_action_you_joined"),
+  // An open chat
+  lastSeenRecently: L("last seen recently", "был(а) недавно", "TD#lng_status_recently"),
+  lastSeenWeek: L("last seen within a week", "был(а) на этой неделе", "TD#lng_status_last_week"),
+  lastSeenMonth: L("last seen within a month", "был(а) в этом месяце", "TD#lng_status_last_month"),
+  online: L("online", "в сети", "TD#lng_status_online"),
+  bot: L("bot", "бот", "TD#lng_status_bot"),
+  writeMessage: L("Write a message...", "Написать сообщение...", "TD#lng_message_ph"),
+  you: L("You", "Вы", "TD#lng_from_you"),
+  draft: L("Draft", "Черновик", "TD#lng_from_draft"),
   // Settings
   settings: L("Settings", "Настройки", "TD#lng_menu_settings"),
   myAccount: L("My Account", "Мой аккаунт", "TD#lng_settings_my_account"),
@@ -129,6 +142,12 @@ export const TG_LABELS = {
   aboutDone: L("Your data was successfully exported.", "Данные экспортированы.", "TD#lng_export_about_done"),
   showData: L("Show my data", "Просмотреть", "TD#lng_export_done"),
 } as const;
+
+/** A group's header line: "3 members", "3 участника" (TD#lng_chat_status_members). */
+export const membersText = (n: number, locale: MacLocale) =>
+  locale === "ru"
+    ? `${n} ${{ one: "участник", few: "участника", many: "участников" }[ruPlural(n)]}`
+    : `${n} ${n === 1 ? "member" : "members"}`;
 
 /** The app version the references show (main menu footer, 2026-12-08). */
 export const TELEGRAM_VERSION = "7.4.7";

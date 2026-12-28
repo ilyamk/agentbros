@@ -20357,7 +20357,7 @@
                 },
                 {
                   "additionalProperties": false,
-                  "description": "Changes the window title.",
+                  "description": "Changes the window title; in a session opened by `new`, its sidebar row too.",
                   "properties": {
                     "at": {
                       "maximum": 9007199254740991,
@@ -20376,6 +20376,29 @@
                     "type",
                     "at",
                     "title"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Opens a new empty session, as a click on New does: no messages, an empty focused composer, no sidebar row selected. Later events go to it; its first user message gives it a title and a selected sidebar row, first in the folder's group.",
+                  "properties": {
+                    "at": {
+                      "maximum": 9007199254740991,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "new",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
                   ],
                   "type": "object"
                 }
@@ -41920,6 +41943,935 @@
       }
     },
     {
+      "id": "okko-browser",
+      "props": [
+        "active",
+        "agents",
+        "blocked",
+        "bookmarks",
+        "css",
+        "groups",
+        "height",
+        "importSources",
+        "locale",
+        "pages",
+        "profile",
+        "profiles",
+        "scale",
+        "script",
+        "shadow",
+        "start",
+        "tabs",
+        "width"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "default": true,
+            "description": "The tab selected at frame 0, by id; false: the window is not in front (grey traffic lights)",
+            "type": [
+              "string",
+              "boolean"
+            ]
+          },
+          "agents": {
+            "description": "Agents at work, on the OKKO icon; default: the number of tab groups",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "blocked": {
+            "default": 3,
+            "description": "uBlock's counter on pages that set none",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "bookmarks": {
+            "default": [],
+            "description": "Sites listed on the new tab (the product lists the most visited ones by domain)",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "go": {
+                  "description": "Page state a click opens",
+                  "type": "string"
+                },
+                "icon": {
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                "iconColor": {
+                  "type": "string"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "type": "object"
+            },
+            "maxItems": 8,
+            "type": "array"
+          },
+          "css": {
+            "default": "\n.bar{display:flex;align-items:center;gap:28px;height:72px;padding:0 56px;border-bottom:1px solid #dfe5e6;font-size:16px;color:#48605f}\n.brand{margin-right:auto;font-size:21px;font-weight:700;color:#12393b}\n.wrap{max-width:820px;margin:0 auto;padding:64px 32px}\nh1{margin:0 0 16px;font-size:46px;line-height:1.1;letter-spacing:-0.02em;color:#12393b}\n.lead{margin:0 0 36px;font-size:19px;line-height:1.5;color:#48605f}\n.row{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid #dfe5e6;font-size:18px}\n.row b{font-weight:600;color:#12393b}\n",
+            "description": "Styles of every page, scoped to the page area",
+            "type": "string"
+          },
+          "groups": {
+            "default": [
+              {
+                "color": "green",
+                "id": "g1",
+                "state": "working",
+                "title": "claude/opening-hours"
+              }
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "agent": {
+                  "description": "The agent whose logo stands in the header; default: read from a title such as \"claude/…\"",
+                  "enum": [
+                    "claude",
+                    "codex",
+                    "none"
+                  ],
+                  "type": "string"
+                },
+                "color": {
+                  "default": "green",
+                  "enum": [
+                    "grey",
+                    "blue",
+                    "red",
+                    "yellow",
+                    "green",
+                    "pink",
+                    "purple",
+                    "cyan",
+                    "orange"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "state": {
+                  "default": "working",
+                  "description": "What that agent does",
+                  "enum": [
+                    "working",
+                    "waiting",
+                    "idle"
+                  ],
+                  "type": "string"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "color",
+                "state"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "height": {
+            "default": 900,
+            "description": "Window height in points (the captures: 976)",
+            "minimum": 560,
+            "type": "number"
+          },
+          "importSources": {
+            "default": [
+              {
+                "counts": {
+                  "bookmarks": 26,
+                  "history": 1840,
+                  "openTabs": 6,
+                  "passwords": 14
+                },
+                "icon": "chrome",
+                "id": "work",
+                "name": {
+                  "en": "Google Chrome - Work",
+                  "ru": "Google Chrome - Работа"
+                }
+              },
+              {
+                "counts": {
+                  "bookmarks": 11,
+                  "history": 920,
+                  "passwords": 8
+                },
+                "icon": "chrome",
+                "id": "personal",
+                "name": {
+                  "en": "Google Chrome - Personal",
+                  "ru": "Google Chrome - Личный"
+                }
+              }
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "counts": {
+                  "additionalProperties": {
+                    "maximum": 9007199254740991,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "description": "What moves, with the report's numbers; it also makes the promise under the tiles",
+                  "propertyNames": {
+                    "enum": [
+                      "history",
+                      "bookmarks",
+                      "passwords",
+                      "searchEngines",
+                      "autofill",
+                      "openTabs"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "icon": {
+                  "default": "chrome",
+                  "enum": [
+                    "chrome",
+                    "globe"
+                  ],
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "description": "As the product names it: \"Google Chrome - Work\" when a browser has two profiles"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "icon",
+                "counts"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "locale": {
+            "default": "en",
+            "description": "Interface and page language",
+            "enum": [
+              "en",
+              "ru"
+            ],
+            "type": "string"
+          },
+          "pages": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "address": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "default": ""
+                },
+                "background": {
+                  "default": "#ffffff",
+                  "type": "string"
+                },
+                "blocked": {
+                  "description": "uBlock's counter on this page",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "html": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ],
+                  "description": "Static HTML; leave out only to place a built-in page in a tab"
+                },
+                "shot": {
+                  "additionalProperties": false,
+                  "description": "A picture of a real page, drawn under the page's HTML",
+                  "properties": {
+                    "height": {
+                      "description": "Height of the picture in page pixels",
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "src": {
+                      "anyOf": [
+                        {
+                          "pattern": "^(?!.*\\.\\.)(?:projects|shared)\\/[\\w./-]+\\.(?:jpg|png|webp)$",
+                          "type": "string"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "en": {
+                              "pattern": "^(?!.*\\.\\.)(?:projects|shared)\\/[\\w./-]+\\.(?:jpg|png|webp)$",
+                              "type": "string"
+                            },
+                            "ru": {
+                              "pattern": "^(?!.*\\.\\.)(?:projects|shared)\\/[\\w./-]+\\.(?:jpg|png|webp)$",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "ru",
+                            "en"
+                          ],
+                          "type": "object"
+                        }
+                      ],
+                      "description": "public/-relative path of the picture"
+                    },
+                    "width": {
+                      "description": "Width of the picture in page pixels",
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "src",
+                    "width",
+                    "height"
+                  ],
+                  "type": "object"
+                },
+                "tab": {
+                  "description": "The tab this page belongs to; default: the one it opens in",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "background"
+              ],
+              "type": "object"
+            },
+            "default": {
+              "main": {
+                "address": "harborlane.example/hours",
+                "background": "#ffffff",
+                "html": {
+                  "en": "<header class=\"bar\"><span class=\"brand\">Harborlane</span><span>Workshop</span><span>Classes</span><span>Address</span></header><main class=\"wrap\"><h1>Opening hours</h1><p class=\"lead\">The workshop is open five days a week. Please book classes ahead.</p><section data-tour=\"page.hours\"><div class=\"row\"><b>Tuesday to Friday</b><span>10:00–19:00</span></div><div class=\"row\"><b>Saturday</b><span>11:00–17:00</span></div><div class=\"row\"><b>Sunday and Monday</b><span>closed</span></div></section></main>",
+                  "ru": "<header class=\"bar\"><span class=\"brand\">Harborlane</span><span>Мастерская</span><span>Занятия</span><span>Адрес</span></header><main class=\"wrap\"><h1>Часы работы</h1><p class=\"lead\">Мастерская открыта пять дней в неделю. На занятия записывайтесь заранее.</p><section data-tour=\"page.hours\"><div class=\"row\"><b>Вторник – пятница</b><span>10:00–19:00</span></div><div class=\"row\"><b>Суббота</b><span>11:00–17:00</span></div><div class=\"row\"><b>Воскресенье и понедельник</b><span>закрыто</span></div></section></main>"
+                },
+                "tab": "t1"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "profile": {
+            "default": 0,
+            "description": "Index of the profile this window shows",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "profiles": {
+            "default": [],
+            "description": "Profiles at the foot of the strip; with fewer than two the product shows \"+\" alone",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "default": "#48494a",
+                  "type": "string"
+                },
+                "name": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
+                "state": {
+                  "default": "idle",
+                  "enum": [
+                    "working",
+                    "waiting",
+                    "idle"
+                  ],
+                  "type": "string"
+                },
+                "waiting": {
+                  "description": "Tasks that wait for the person; it takes the dot's place",
+                  "maximum": 9007199254740991,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "name",
+                "color",
+                "state"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5,
+            "type": "array"
+          },
+          "scale": {
+            "default": 1,
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "script": {
+            "default": [],
+            "description": "Timed events (30 fps)",
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "description": "Show a page state (in its own tab). The same address keeps scroll and typed text",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "page": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "page",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "page"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Select a tab; \"agent\" is the first grouped one",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "tab": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "tab",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "tab"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Scroll the page to `to` page pixels (default 24 frames)",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "frames": {
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "to": {
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "scroll",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "to"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Type into the element with this data-slot, 2 frames a character; it replaces the element's content",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "slot": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "en": {
+                              "type": "string"
+                            },
+                            "ru": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "ru",
+                            "en"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": {
+                      "const": "fill",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "slot",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Open or close the uBlock popup (toggle without `open`); `mode` 0 turns filtering off on this site",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "mode": {
+                      "maximum": 3,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "open": {
+                      "type": "boolean"
+                    },
+                    "type": {
+                      "const": "ublock",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Open a new tab",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "newTab",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Close a tab",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "tab": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "close",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "tab"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Collapse or expand a tab group",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "group": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "group",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "group"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "back",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "type": {
+                      "const": "forward",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Hover a window target",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "const": "hover",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Momentary pressed button",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "press",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "target"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "shadow": {
+            "default": true,
+            "description": "Draw the macOS window shadow",
+            "type": "boolean"
+          },
+          "start": {
+            "description": "First page state; default: the active tab's first page, else the first of `pages`",
+            "type": "string"
+          },
+          "tabs": {
+            "default": [
+              {
+                "id": "own",
+                "title": "OKKO Browser"
+              },
+              {
+                "group": "g1",
+                "icon": "H",
+                "iconColor": "#1f6f72",
+                "id": "t1",
+                "title": {
+                  "en": "Opening hours",
+                  "ru": "Часы работы"
+                }
+              }
+            ],
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "group": {
+                  "type": "string"
+                },
+                "icon": {
+                  "description": "The favicon's letter; none: the globe",
+                  "maxLength": 2,
+                  "type": "string"
+                },
+                "iconColor": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "type": "string"
+                        },
+                        "ru": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "ru",
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "width": {
+            "default": 1440,
+            "description": "Window width in points (the captures: 1600)",
+            "minimum": 900,
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "height",
+          "scale",
+          "shadow",
+          "active",
+          "locale",
+          "tabs",
+          "groups",
+          "profiles",
+          "profile",
+          "css",
+          "pages",
+          "blocked",
+          "bookmarks",
+          "importSources",
+          "script"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "one-red-dot",
       "props": [
         "edit",
@@ -59885,12 +60837,14 @@
         "account",
         "active",
         "advancedScroll",
+        "chat",
         "chats",
         "done",
         "exportScroll",
         "height",
         "hover",
         "locale",
+        "now",
         "preset",
         "progress",
         "scale",
@@ -59963,6 +60917,10 @@
             ],
             "default": "end",
             "description": "Advanced's scroll at frame 0 (points, or the end with 'Export Telegram data')"
+          },
+          "chat": {
+            "description": "The chat open at frame 0 (view chat: the first one unless set)",
+            "type": "string"
           },
           "chats": {
             "default": [
@@ -60120,6 +61078,61 @@
                   ],
                   "type": "string"
                 },
+                "listed": {
+                  "description": "false: no row in the chat list, as for a person never written to and opened from a group",
+                  "type": "boolean"
+                },
+                "members": {
+                  "description": "Group header: '3 members'",
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "messages": {
+                  "description": "The thread, oldest first; the row's last line, sender and ticks come from it unless `preview` is set",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "date": {
+                        "description": "First message of a day: the pill above it ('December 3', '3 декабря')",
+                        "type": "string"
+                      },
+                      "from": {
+                        "enum": [
+                          "me",
+                          "them"
+                        ],
+                        "type": "string"
+                      },
+                      "read": {
+                        "description": "Outgoing: two ticks when read, one when sent (default: read if answered, else the chat's `read`)",
+                        "type": "boolean"
+                      },
+                      "sender": {
+                        "description": "Group chats: who wrote it",
+                        "type": "string"
+                      },
+                      "service": {
+                        "description": "A service line in a pill ('… created the group'), not a bubble",
+                        "type": "boolean"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "time": {
+                        "default": "",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "from",
+                      "text",
+                      "time"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
                 "muted": {
                   "default": false,
                   "description": "Muted chats have a grey unread badge",
@@ -60136,6 +61149,10 @@
                   "default": false,
                   "description": "Outgoing last message: a read tick before the time",
                   "type": "boolean"
+                },
+                "seen": {
+                  "description": "Header line: online, recently (default), week, month, or ready text such as 'last seen at 10:42'",
+                  "type": "string"
                 },
                 "sender": {
                   "description": "Group sender shown before the preview, in the accent colour",
@@ -60228,6 +61245,10 @@
               "en",
               "ru"
             ],
+            "type": "string"
+          },
+          "now": {
+            "description": "Time on messages the script sends or receives, and on drafts (11:00)",
             "type": "string"
           },
           "preset": {
@@ -60377,12 +61398,15 @@
                 },
                 {
                   "additionalProperties": false,
-                  "description": "Open Advanced",
+                  "description": "Open Advanced (page), or a chat by its id (chat): its unread badge clears, a draft left behind stays",
                   "properties": {
                     "at": {
                       "description": "Frame (30 fps) at which the event happens",
                       "minimum": 0,
                       "type": "number"
+                    },
+                    "chat": {
+                      "type": "string"
                     },
                     "duration": {
                       "description": "Transition length in frames",
@@ -60400,8 +61424,169 @@
                   },
                   "required": [
                     "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Type `text` into the open chat's composer (1.6 frames a character unless told); it is not sent",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "framesPerChar": {
+                      "exclusiveMinimum": 0,
+                      "type": "number"
+                    },
+                    "text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "en": {
+                              "type": "string"
+                            },
+                            "ru": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "en",
+                            "ru"
+                          ],
+                          "type": "object"
+                        }
+                      ],
+                      "description": "Text, or { en, ru }: the replica takes its locale's"
+                    },
+                    "type": {
+                      "const": "type",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
                     "at",
-                    "page"
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "Send the typed text: an outgoing bubble with one tick",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "send",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "description": "A message arrives in `chat` (default: the open one); a closed chat gets an unread badge",
+                  "properties": {
+                    "at": {
+                      "description": "Frame (30 fps) at which the event happens",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "chat": {
+                      "type": "string"
+                    },
+                    "duration": {
+                      "description": "Transition length in frames",
+                      "minimum": 1,
+                      "type": "number"
+                    },
+                    "sender": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "en": {
+                              "type": "string"
+                            },
+                            "ru": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "en",
+                            "ru"
+                          ],
+                          "type": "object"
+                        }
+                      ],
+                      "description": "Text, or { en, ru }: the replica takes its locale's"
+                    },
+                    "text": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "en": {
+                              "type": "string"
+                            },
+                            "ru": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "en",
+                            "ru"
+                          ],
+                          "type": "object"
+                        }
+                      ],
+                      "description": "Text, or { en, ru }: the replica takes its locale's"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "const": "message",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "at",
+                    "text"
                   ],
                   "type": "object"
                 },
@@ -60931,7 +62116,7 @@
           },
           "view": {
             "default": "chats",
-            "description": "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
+            "description": "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress, the finished export or an open chat",
             "enum": [
               "chats",
               "menu",
@@ -60939,7 +62124,8 @@
               "advanced",
               "export",
               "progress",
-              "done"
+              "done",
+              "chat"
             ],
             "type": "string"
           },

@@ -19,6 +19,7 @@ import { TelegramLite, telegramLiteDefaults, telegramLiteSchema } from "./Telegr
 import { MacContacts, macContactsDefaults, macContactsSchema } from "./MacContacts";
 import { AppStore, appStoreDefaults, appStoreSchema } from "./AppStore";
 import { ExportSite, exportSiteDefaults, exportSiteSchema } from "./ExportSite";
+import { OkkoBrowser, okkoBrowserDefaults, okkoBrowserSchema } from "./OkkoBrowser";
 import { GoogleTakeout, googleTakeoutDefaults, googleTakeoutSchema } from "./GoogleTakeout";
 import { WhatsAppMac, whatsAppMacDefaults, whatsAppMacSchema } from "./WhatsAppMac";
 import { defineItem, type Cue, type LibraryItem } from "../types";
@@ -1403,7 +1404,7 @@ const own: LibraryItem[] = [
     category: "ui",
     title: "Claude Code desktop session",
     description:
-      "A pixel-faithful dark Claude desktop app, Code tab (sessions sidebar, transcript, task list, activity row, composer and footer chips), rebuilt from a dated reference screenshot of 2026-12-14. Script typing, sending, streamed replies, task progress and edited-files lines; claudeCodeAppLayout gives target boxes.",
+      "A pixel-faithful dark Claude desktop app, Code tab (sessions sidebar, transcript, task list, activity row, composer and footer chips), rebuilt from a dated reference screenshot of 2026-12-14. Script typing, sending, streamed replies, task progress, edited-files lines and a new empty session; claudeCodeAppLayout gives target boxes.",
     tags: ["interface", "ai", "chat", "agent", "coding", "screencast", "replica", "tasks"],
     component: ClaudeCodeApp,
     schema: claudeCodeAppSchema,
@@ -1468,7 +1469,7 @@ const own: LibraryItem[] = [
     category: "ui",
     title: "Telegram Lite for macOS with Export Telegram data",
     description:
-      "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, main menu, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. Rebuilt from dated reference screenshots of 2026-12-08 and 2026-12-19 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openMenu, openSettings, open, scroll (points or a row id), openExport, toggle, format, startExport, progress, finish; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
+      "A pixel-faithful night-theme Telegram Lite window for macOS (chat list, main menu, Settings, Advanced scrolled to Export Telegram data) with its Export Your Data window: every section and tick as data, Only my messages sub-ticks with the forced one for public chats, media types, size limit, HTML/JSON/Both, progress and the finished state. An open chat too (bubbles, ticks, date pills, unread badges, a composer whose unsent text stays as a draft); its incoming bubbles, double tick and send icon follow Telegram Desktop's public styles, not a capture. Rebuilt from dated reference screenshots of 2026-12-08, 2026-12-19 and 2026-12-25 and Telegram Desktop's source, in English and Russian with Telegram's own strings. Presets live (Telegram's defaults) and okko; script openMenu, openSettings, open, scroll (points or a row id), openExport, toggle, format, startExport, progress, finish, and in chats open (chat), type, send, message; telegramLiteLayout gives target boxes. Demo data only; avatars are initials.",
     tags: ["interface", "macos", "telegram", "messenger", "export", "screencast", "replica", "dialog"],
     component: TelegramLite,
     schema: telegramLiteSchema,
@@ -1577,6 +1578,32 @@ const own: LibraryItem[] = [
     durationInFrames: 180,
     formats: ["landscape"],
     importPath: "src/motion/library/ui/WhatsAppMac",
+    cues: scriptedAppCues,
+  }),
+  defineItem({
+    id: "okko-browser",
+    category: "ui",
+    title: "OKKO Browser",
+    description:
+      "A pixel-faithful dark OKKO Browser 1.3.0 window (vertical tabs, agent tab groups, toolbar, the new tab page, the first-run import screen), rebuilt from dated reference captures of 2026-12-27 and the product's own strings, in English and Russian. Its page is drawn from data (static HTML with data-tour targets), so targets in the window and in the page resolve in one document. Script page, tab, scroll, fill, ublock, newTab, close, group, hover, press; okkoBrowserLayout gives target boxes. Invented pages only.",
+    tags: ["interface", "macos", "browser", "agent", "tabs", "screencast", "replica"],
+    component: OkkoBrowser,
+    schema: okkoBrowserSchema,
+    defaultProps: {
+      ...okkoBrowserDefaults,
+      // Fills the 1920 x 1080 stage.
+      height: 810,
+      scale: 4 / 3,
+      script: [
+        { type: "ublock", at: 30, open: true },
+        { type: "ublock", at: 70, mode: 0 },
+        { type: "ublock", at: 105, open: false },
+        { type: "newTab", at: 130 },
+      ],
+    },
+    durationInFrames: 180,
+    formats: ["landscape"],
+    importPath: "src/motion/library/ui/OkkoBrowser",
     cues: scriptedAppCues,
   }),
   defineItem({

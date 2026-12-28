@@ -5,7 +5,7 @@
  *
  * Geometry measured from the 2026-12-14 reference (retina 2x, window 1166 x 786 pt).
  */
-import type { ClaudeCodeAppResolved, NavItem, SidebarRow, TranscriptItem } from "./schema";
+import { rowSchema, type ClaudeCodeAppResolved, type NavItem, type SidebarRow, type TranscriptItem } from "./schema";
 
 export const FPS = 30;
 
@@ -193,10 +193,21 @@ export type Resolved = {
   /** Frame the last typing run finishes; the caret stays solid before it. */
   typingUntil: number;
   running: Map<string, boolean>;
+  /** A `new` event opened the current session: the rows given in the props are no longer selected. */
+  fresh: boolean;
+  /** Rows of the sessions `new` opened that have a message, newest first. */
+  sessions: SidebarRow[];
 };
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 export const easeOut = ease;
+
+/** A session's name until it is given one: its first message's first line, cut at a word. */
+function sessionName(message: string): string {
+  const line = message.trim().split("\n")[0].replaceAll("`", "");
+  if (line.length <= 48) return line;
+  return `${line.slice(0, 48).replace(/\s+\S*$/, "")}…`;
+}
 
 export function resolveFrame(p: ClaudeCodeAppResolved, frame: number): Resolved {
   const items: LiveItem[] = p.transcript.map((it, i) => ({
@@ -211,6 +222,15 @@ export function resolveFrame(p: ClaudeCodeAppResolved, frame: number): Resolved 
   let sentAt = -Infinity;
   let typingUntil = -Infinity;
   const running = new Map<string, boolean>();
+  // The session `new` opened last; its sidebar row appears with its first user message.
+  let session: { title?: string; row?: SidebarRow } | null = null;
+  let sessions: SidebarRow[] = [];
+  const firstMessage = (text: string) => {
+    if (!session || session.row) return;
+    title = session.title ?? sessionName(text);
+    session.row = rowSchema.parse({ label: title, selected: true });
+    sessions = [session.row, ...sessions];
+  };
   const ordered = p.script.map((e, i) => ({ e, i })).sort((a, b) => a.e.at - b.e.at || a.i - b.i);
   for (const { e, i } of ordered) {
     if (e.at > frame) break;
@@ -226,6 +246,7 @@ export function resolveFrame(p: ClaudeCodeAppResolved, frame: number): Resolved 
       case "send": {
         if (composerText.trim()) {
           items.push({ type: "user", text: composerText, appearAt: e.at, key: `s${i}` });
+          firstMessage(composerText);
         }
         composerText = "";
         caret = false;
@@ -240,6 +261,7 @@ export function resolveFrame(p: ClaudeCodeAppResolved, frame: number): Resolved 
           key: `s${i}`,
           changedAt: it.type === "tasks" ? it.items.map(() => e.at) : undefined,
         });
+        if (it.type === "user") firstMessage(it.text);
         break;
       }
       case "stream": {
@@ -276,13 +298,37 @@ export function resolveFrame(p: ClaudeCodeAppResolved, frame: number): Resolved 
         break;
       case "title":
         title = e.title;
+        if (session) {
+          session.title = e.title;
+          if (session.row) session.row.label = e.title;
+        }
+        break;
+      case "new":
+        items.length = 0;
+        sessions = sessions.map((row) => ({ ...row, selected: false }));
+        session = { title: e.title };
+        title = "";
+        composerText = "";
+        caret = true;
+        sentAt = -Infinity;
+        typingUntil = -Infinity;
         break;
     }
   }
   // A live activity row stays at the end of the transcript.
   const acts = items.filter((it) => it.type === "activity");
   const rest = items.filter((it) => it.type !== "activity");
-  return { title, items: [...rest, ...acts], composerText, caret, sentAt, typingUntil, running };
+  return {
+    title,
+    items: [...rest, ...acts],
+    composerText,
+    caret,
+    sentAt,
+    typingUntil,
+    running,
+    fresh: session !== null,
+    sessions,
+  };
 }
 
 // ---------- geometry ----------
@@ -369,7 +415,24 @@ function gapBefore(it: LiveItem, prev: LiveItem | undefined): number {
   return 15;
 }
 
-export function sidebarRows(p: ClaudeCodeAppResolved): SidebarPlaced[] {
+/** The sidebar's rows with the sessions `new` opened on top of their folder's group (else of the first group). */
+function sessionRows(
+  p: ClaudeCodeAppResolved,
+  r: Pick<Resolved, "fresh" | "sessions">,
+): Pick<ClaudeCodeAppResolved, "pinned" | "groups"> {
+  if (!r.fresh) return p;
+  const rest = (rows: SidebarRow[]) => rows.map((row) => ({ ...row, selected: false }));
+  const groups = p.groups.map((g) => ({ ...g, rows: rest(g.rows) }));
+  if (r.sessions.length) {
+    const home = groups.find((g) => g.name === p.footer.folder) ?? groups[0];
+    if (home) home.rows = [...r.sessions, ...home.rows];
+    else groups.push({ name: p.footer.folder, rows: r.sessions });
+  }
+  return { pinned: rest(p.pinned), groups };
+}
+
+export function sidebarRows(p: ClaudeCodeAppResolved, r: Pick<Resolved, "fresh" | "sessions">): SidebarPlaced[] {
+  const { pinned, groups } = sessionRows(p, r);
   const out: SidebarPlaced[] = [];
   const box = (cy: number): Box => [G.rowX, cy - G.rowH / 2, G.rowW, G.rowH];
   let cy = 65;
@@ -379,11 +442,11 @@ export function sidebarRows(p: ClaudeCodeAppResolved): SidebarPlaced[] {
   }
   cy += 52 - G.rowPitch; // nav to "Pinned"
   out.push({ kind: "header", label: p.pinnedLabel, box: box(cy) });
-  for (const row of p.pinned) {
+  for (const row of pinned) {
     cy += G.rowPitch;
     out.push({ kind: "pinned", label: row.label, box: box(cy), row });
   }
-  for (const g of p.groups) {
+  for (const g of groups) {
     cy += 53;
     out.push({ kind: "header", label: g.name, box: box(cy) });
     for (const row of g.rows) {
@@ -446,7 +509,7 @@ export function layoutFrame(p: ClaudeCodeAppResolved, r: Resolved, frame: number
     composer,
     send,
     items: placed,
-    sidebar: sidebarRows(p),
+    sidebar: sidebarRows(p, r),
     footerY: H - G.footerFromBottom,
     chips,
   };

@@ -1,10 +1,20 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { Label, SYSTEM_FONT, TrafficLights, abs, mix, type Box } from "./macos/kit";
 import { MAC_LOCALES, textOf, type MacLocale } from "./macos/locale";
 import { Bookmark, CheckMark, Icon, KindGlyph, ReadTick, type TgIcon } from "./telegram/icons";
-import { PROGRESS_ABOUT_LINES, TELEGRAM_VERSION, TG_LABELS, fill, limitText, totalSizeText } from "./telegram/labels";
+import { BubbleTail, ChatIcon, SentTicks } from "./telegram/chat-icons";
+import { CHAT, composerOf, paneItems, textWidth, type Pane, type PaneItem, type TgPlaced } from "./telegram/chat";
+import {
+  PROGRESS_ABOUT_LINES,
+  TELEGRAM_VERSION,
+  TG_LABELS,
+  fill,
+  limitText,
+  membersText,
+  totalSizeText,
+} from "./telegram/labels";
 import {
   ADVANCED_ROWS,
   EXPORT_OPTIONS,
@@ -51,10 +61,15 @@ import {
  *   the format radios, scrollable; then Exporting your data (Chats n / N, the chat's messages, Stop) and the
  *   finished state (Data export completed, totals, Show my data). The finished state follows Telegram Desktop's
  *   source (export_view_progress.cpp, export_view_content.cpp, read 2026-12-19); no screenshot of it exists.
+ * - An open chat (`view: "chat"`, `chat`, or a click on a row): the selected row, the header with "last seen", date
+ *   pills, bubbles with times and ticks, and the composer, where text is typed, wraps, and stays unsent until a `send`.
+ *   Rebuilt from window captures dated 2026-12-25; telegram/chat.ts lists what those captures did not show and was
+ *   drawn from memory of Telegram Desktop's public styles (the incoming bubble, the blue send icon and others).
  * - `locale`: "en" or "ru": Telegram's own strings (telegram/labels.ts names each one's key).
  * - Motion is a frame-pure `script` (30 fps): openSettings, open (advanced), back, closeSettings, scroll,
  *   openExport, toggle, format, sizeLimit, cancelExport, startExport, progress, finish, closeExport, hover,
- *   press. `telegramLiteLayout(props, frame)` returns boxes with locale-independent names.
+ *   press; in chats open (chat), type, send, message. `telegramLiteLayout(props, frame)` returns boxes with
+ *   locale-independent names.
  * - Demo data only: avatars are initials on Telegram's gradients, no photos.
  */
 
@@ -70,6 +85,26 @@ const GRADIENT: Record<(typeof AVATAR_COLORS)[number], [string, string]> = {
   pink: ["#FF8AAC", "#D95574"],
 };
 
+const messageSchema = z.object({
+  from: z.enum(["me", "them"]),
+  text: z.string(),
+  time: z.string().default(""),
+  date: z.string().optional().describe("First message of a day: the pill above it ('December 3', '3 декабря')"),
+  read: z
+    .boolean()
+    .optional()
+    .describe("Outgoing: two ticks when read, one when sent (default: read if answered, else the chat's `read`)"),
+  sender: z.string().optional().describe("Group chats: who wrote it"),
+  service: z.boolean().optional().describe("A service line in a pill ('… created the group'), not a bubble"),
+});
+
+const SEEN = {
+  online: TG_LABELS.online,
+  recently: TG_LABELS.lastSeenRecently,
+  week: TG_LABELS.lastSeenWeek,
+  month: TG_LABELS.lastSeenMonth,
+} as const;
+
 const chatSchema = z.object({
   id: z.string().describe("Locale-independent id: layout target chat.<id>"),
   name: z.string(),
@@ -82,6 +117,19 @@ const chatSchema = z.object({
   read: z.boolean().default(false).describe("Outgoing last message: a read tick before the time"),
   service: z.boolean().default(false).describe("Service preview in the accent colour ('You joined this channel')"),
   color: z.enum(AVATAR_COLORS).default("blue"),
+  messages: z
+    .array(messageSchema)
+    .optional()
+    .describe("The thread, oldest first; the row's last line, sender and ticks come from it unless `preview` is set"),
+  seen: z
+    .string()
+    .optional()
+    .describe("Header line: online, recently (default), week, month, or ready text such as 'last seen at 10:42'"),
+  members: z.number().int().min(1).optional().describe("Group header: '3 members'"),
+  listed: z
+    .boolean()
+    .optional()
+    .describe("false: no row in the chat list, as for a person never written to and opened from a group"),
 });
 
 /** Demo chats only: invented names, no photos. */
@@ -151,6 +199,10 @@ const duration = z.number().min(1).optional().describe("Transition length in fra
 
 const optionIds = [...EXPORT_OPTIONS, "onlyMy.privateGroups", "onlyMy.privateChannels"] as [string, ...string[]];
 
+const eitherText = z
+  .union([z.string(), z.object({ en: z.string(), ru: z.string() })])
+  .describe("Text, or { en, ru }: the replica takes its locale's");
+
 const scrollTo = z
   .union([z.number().min(0), z.string().min(1)])
   .describe("Points, 'end', or a row id brought to the top (export: chats, media, other, format or an option id)");
@@ -161,7 +213,38 @@ export const telegramLiteEventSchema = z.discriminatedUnion("type", [
   z
     .object({ type: z.literal("openSettings"), at, duration })
     .describe("Settings in the main menu, or Telegram Lite ▸ Preferences…: the Settings layer"),
-  z.object({ type: z.literal("open"), at, duration, page: z.literal("advanced") }).describe("Open Advanced"),
+  z
+    .object({
+      type: z.literal("open"),
+      at,
+      duration,
+      page: z.literal("advanced").optional(),
+      chat: z.string().optional(),
+    })
+    .describe("Open Advanced (page), or a chat by its id (chat): its unread badge clears, a draft left behind stays"),
+  z
+    .object({
+      type: z.literal("type"),
+      at,
+      duration,
+      text: eitherText,
+      framesPerChar: z.number().positive().optional(),
+    })
+    .describe("Type `text` into the open chat's composer (1.6 frames a character unless told); it is not sent"),
+  z
+    .object({ type: z.literal("send"), at, duration, time: z.string().optional() })
+    .describe("Send the typed text: an outgoing bubble with one tick"),
+  z
+    .object({
+      type: z.literal("message"),
+      at,
+      duration,
+      text: eitherText,
+      time: z.string().optional(),
+      chat: z.string().optional(),
+      sender: eitherText.optional(),
+    })
+    .describe("A message arrives in `chat` (default: the open one); a closed chat gets an unread badge"),
   z.object({ type: z.literal("back"), at, duration }).describe("Back from Advanced to Settings"),
   z.object({ type: z.literal("closeSettings"), at, duration }).describe("Close the Settings layer"),
   z
@@ -238,11 +321,13 @@ export const telegramLiteSchema = z.object({
     .default(() => DEMO_CHATS.map((c) => chatSchema.parse(c)))
     .describe("Chat list, top first (demo data)"),
   view: z
-    .enum(["chats", "menu", "settings", "advanced", "export", "progress", "done"])
+    .enum(["chats", "menu", "settings", "advanced", "export", "progress", "done", "chat"])
     .default("chats")
     .describe(
-      "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress or the finished export",
+      "Start state: the chat list, the main menu, Settings, Advanced, the export dialog, its progress, the finished export or an open chat",
     ),
+  chat: z.string().optional().describe("The chat open at frame 0 (view chat: the first one unless set)"),
+  now: z.string().optional().describe("Time on messages the script sends or receives, and on drafts (11:00)"),
   preset: z
     .enum(["live", "okko"])
     .default("live")
@@ -292,6 +377,8 @@ const ticksOf = (p: Parsed): ExportTicks => {
   };
 };
 
+const nowOf = (p: Parsed) => p.now ?? "11:00";
+
 const toInput = (p: Parsed): TelegramInput => ({
   width: p.width,
   height: p.height,
@@ -302,6 +389,9 @@ const toInput = (p: Parsed): TelegramInput => ({
   exportScroll: p.exportScroll,
   progress: p.progress,
   done: p.done,
+  chats: p.chats,
+  chat: p.chat ?? (p.view === "chat" ? p.chats.find((c) => c.kind !== "channel")?.id : undefined),
+  now: nowOf(p),
   script: p.script as TelegramInput["script"],
   hover: p.hover,
 });
@@ -337,6 +427,28 @@ const C = {
   pill: "#1C2631",
   scrollTrack: "#313840",
   scrollThumb: "#74797E",
+};
+
+/** Colours of an open chat, sampled from the 2026-12-25 captures; `*` are Telegram's night theme from memory. */
+const K = {
+  selected: "#345076",
+  selectedText: "#F9FCFF",
+  header: "#19222B",
+  headerLine: "#111820",
+  name: "#F5F5F5",
+  status: "#7F8C9D",
+  icon: "#737C86",
+  out: "#345076",
+  outText: "#EFF5FD",
+  outMeta: "#8CADD3",
+  tick: "#7FC1FA",
+  pill: "#1F2B37",
+  placeholder: "#59636D",
+  caret: "#E6EAEE",
+  in: "#1B2633", // *
+  inMeta: "#6D7F8F", // *
+  send: "#5E9EDB", // *
+  draft: "#E0605F", // *
 };
 
 /**
@@ -388,7 +500,9 @@ const BUTTONS = {
  * export.cancel, export.start, export.<option>, export.onlyMy.<privateGroups|privateChannels> (the public ones are
  * forced and disabled), export.format.<html|json|both>, export.sizeLimit (rows in view only). Progress: progress,
  * progress.close, progress.stop. Done: done, done.close, done.show. While a layer or the export window is up
- * only its boxes are returned.
+ * only its boxes are returned. With a chat open also header, header.<search|call|info|menu>, message.<i> (its index in
+ * the thread, in view only), message.last, attach, composer (the text field, growing with its lines), composer.emoji
+ * and send (the microphone until something is typed).
  */
 export const telegramLiteLayout = (props: TelegramLiteProps = {}, frame = 0): Record<string, Box> => {
   const p = telegramLiteSchema.parse(props);
@@ -450,12 +564,65 @@ export const telegramLiteLayout = (props: TelegramLiteProps = {}, frame = 0): Re
   ["close", "minimize", "zoom"].forEach((n, i) => put(n, [TL_CX[i]! - 7, TL_CY - 7, 14, 14]));
   put("menu", [T.list.menuCx - 16, T.list.menuCy - 16, 32, 32]);
   put("search", T.list.search);
-  p.chats.forEach((c, i) => {
+  listedChats(p, s).forEach((c, i) => {
     const y = T.list.top + i * T.list.rowH;
     const h = Math.min(T.list.rowH, p.height - y);
     if (h > 6) put(`chat.${c.id}`, [0, y, T.listW, h]);
   });
+  const open = openChat(p, s);
+  if (open) {
+    const { pane, composer, thread, items } = open;
+    put("header", [pane.x, T.titleH, pane.w, CHAT.headerH]);
+    for (const [name, fromRight] of headerIcons(open.chat))
+      put(`header.${name}`, [p.width - fromRight - 17, HEADER_ICON_CY - 17, 34, 34]);
+    for (const item of items) {
+      if (item.kind !== "bubble") continue;
+      const [x, y, w, h] = item.box;
+      const vis = inView(y, h, pane.headerBottom, pane.composerTop);
+      if (!vis) continue;
+      put(`message.${item.index}`, [x, vis[0], w, vis[1]]);
+      if (item.index === thread.length - 1) put("message.last", [x, vis[0], w, vis[1]]);
+    }
+    put("attach", [pane.x + 24 - 17, p.height - CHAT.composerH / 2 - 17, 34, 34]);
+    put("composer", composer.field);
+    put("composer.emoji", [p.width - 68 - 17, p.height - CHAT.composerH / 2 - 17, 34, 34]);
+    put("send", composer.send);
+  }
   return out;
+};
+
+/** The chat list's rows, top first: every listed chat, moved up by drafts and new messages. */
+const listedChats = (p: Parsed, s: TelegramState) =>
+  s.chats.order.map((i) => p.chats[i]!).filter((c) => c.listed !== false);
+
+/** The header's icons and their distance from the window's right edge (Saved Messages and groups have no call). */
+const headerIcons = (chat: Parsed["chats"][number]) =>
+  (
+    [
+      ["search", chat.kind === "user" ? 139 : 99],
+      ["call", 98],
+      ["info", 59],
+      ["menu", 24],
+    ] as const
+  ).filter(([name]) => name !== "call" || chat.kind === "user");
+const HEADER_ICON_CY = 59;
+
+/** Everything the open chat's pane draws, or undefined with no chat open. */
+const openChat = (p: Parsed, s: TelegramState) => {
+  const chat = p.chats.find((c) => c.id === s.chats.chat);
+  if (!chat) return undefined;
+  const x = T.listW + 1;
+  const draft = s.chats.drafts[chat.id] ?? "";
+  const composer = composerOf(draft, x, p.width, p.height);
+  const pane: Pane = {
+    x,
+    w: p.width - x,
+    headerBottom: T.titleH + CHAT.headerH,
+    composerTop: p.height - composer.h,
+    bottom: p.height,
+  };
+  const thread = s.chats.messages[chat.id] ?? [];
+  return { chat, draft, composer, pane, thread, items: paneItems(thread, chat.kind === "group", pane) };
 };
 
 const TL_CX = [12, 35, 58] as const;
@@ -521,7 +688,37 @@ const Avatar: React.FC<{
   );
 };
 
-const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
+const chatName = (c: Parsed["chats"][number], locale: MacLocale) =>
+  c.kind === "saved" ? textOf(TG_LABELS.savedMessages, locale) : c.name;
+
+/** A row's last line when the chat has a thread or a draft (undefined: the row draws its own `preview` and `time`). */
+const rowOf = (p: Parsed, s: TelegramState, c: Parsed["chats"][number]) => {
+  const thread: TgPlaced[] = s.chats.messages[c.id] ?? [];
+  const last = thread[thread.length - 1];
+  const draft = s.chats.chat === c.id ? "" : (s.chats.drafts[c.id] ?? "");
+  if (draft)
+    return {
+      lead: `${textOf(TG_LABELS.draft, p.locale)}: `,
+      draft: true,
+      service: false,
+      text: draft,
+      time: nowOf(p),
+      tick: undefined,
+    };
+  if (!last || (last.at < 0 && c.preview)) return undefined;
+  const mine = last.from === "me" && !last.service;
+  const who = c.kind !== "group" || last.service ? undefined : mine ? textOf(TG_LABELS.you, p.locale) : last.sender;
+  return {
+    lead: who ? `${who}: ` : "",
+    draft: false,
+    service: last.service,
+    text: last.text,
+    time: last.at < 0 && c.time ? c.time : last.time,
+    tick: mine && c.kind !== "saved" ? (last.read ? "read" : "sent") : undefined,
+  };
+};
+
+const ChatList: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
   const l = T.list;
   const [sx, sy, sw, sh] = l.search;
   return (
@@ -542,15 +739,23 @@ const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
         />
         <div style={{ ...abs(l.avatarCx - 13, l.menuCy - 13, 26, 26), borderRadius: "50%", background: C.search }} />
         <Avatar cx={l.avatarCx} cy={l.menuCy} d={22} name={p.account.name} color={p.account.color} />
-        {p.chats.map((c, i) => {
+        {listedChats(p, s).map((c, i) => {
           const top = l.top + i * l.rowH;
           const nameY = top + 19;
           const textY = top + 43;
           const marked = c.kind === "group" || c.kind === "channel" || c.kind === "bot";
           const nameX = marked ? 84 : 66;
-          const timeW = c.time ? c.time.length * 7.2 : 0;
+          const row = rowOf(p, s, c);
+          const time = row ? row.time : c.time;
+          const timeW = row ? textWidth(time, F.time) : c.time ? c.time.length * 7.2 : 0;
+          const selected = s.chats.chat === c.id;
+          const unread = s.chats.unread[c.id] ?? 0;
+          const service = row ? row.service : c.service;
+          const lead = row ? row.lead : c.sender ? `${c.sender}: ` : "";
+          const ticked = row ? row.tick : c.read;
           return (
             <React.Fragment key={c.id}>
+              {selected ? <div style={{ ...abs(0, top, T.listW, l.rowH), background: K.selected }} /> : null}
               <Avatar cx={32} cy={top + 31} d={46} name={c.name} color={c.color} saved={c.kind === "saved"} />
               {marked ? <KindGlyph kind={c.kind as "group"} x={65} cy={nameY} color={C.text} /> : null}
               <Label
@@ -559,33 +764,44 @@ const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
                 size={F.chatName}
                 weight={600}
                 color={C.text}
-                maxWidth={300 - nameX - timeW - (c.read ? 22 : 8)}
+                maxWidth={300 - nameX - timeW - (ticked ? 22 : 8)}
               >
-                {c.kind === "saved" ? textOf(TG_LABELS.savedMessages, p.locale) : c.name}
+                {chatName(c, p.locale)}
               </Label>
-              {c.read ? <ReadTick x={300 - timeW - 19} cy={nameY} color={C.link} /> : null}
-              <Label x={300} cy={nameY} size={F.time} anchor="right" color={C.time}>
-                {c.time}
+              {row?.tick ? (
+                <SentTicks
+                  right={300 - timeW - 4}
+                  cy={nameY}
+                  color={selected ? K.selectedText : C.link}
+                  read={row.tick === "read"}
+                />
+              ) : !row && c.read ? (
+                <ReadTick x={300 - timeW - 19} cy={nameY} color={selected ? K.selectedText : C.link} />
+              ) : null}
+              <Label x={300} cy={nameY} size={F.time} anchor="right" color={selected ? K.selectedText : C.time}>
+                {time}
               </Label>
-              {c.preview || c.service ? (
+              {row || c.preview || c.service ? (
                 <Label
                   x={66}
                   cy={textY}
                   size={F.chatText}
-                  color={c.service ? C.linkSoft : C.preview}
-                  maxWidth={300 - 66 - (c.unread ? 30 : 0)}
+                  color={selected ? K.selectedText : service ? C.linkSoft : C.preview}
+                  maxWidth={300 - 66 - (unread ? 30 : 0)}
                 >
-                  {c.sender ? <span style={{ color: C.linkSoft }}>{`${c.sender}: `}</span> : null}
-                  {c.service ? textOf(TG_LABELS.youJoined, p.locale) : c.preview}
+                  {lead ? (
+                    <span style={{ color: row?.draft ? K.draft : selected ? K.selectedText : C.linkSoft }}>{lead}</span>
+                  ) : null}
+                  {row ? row.text.replace(/\n/g, " ") : c.service ? textOf(TG_LABELS.youJoined, p.locale) : c.preview}
                 </Label>
               ) : null}
-              {c.unread ? (
+              {unread ? (
                 <div
                   style={{
                     ...abs(
-                      300 - Math.max(20, 9 + String(c.unread).length * 8),
+                      300 - Math.max(20, 9 + String(unread).length * 8),
                       textY - 10,
-                      Math.max(20, 9 + String(c.unread).length * 8),
+                      Math.max(20, 9 + String(unread).length * 8),
                       20,
                     ),
                     borderRadius: 10,
@@ -593,14 +809,14 @@ const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
                   }}
                 >
                   <Label
-                    x={Math.max(20, 9 + String(c.unread).length * 8) / 2}
+                    x={Math.max(20, 9 + String(unread).length * 8) / 2}
                     cy={10}
                     size={13}
                     weight={600}
                     anchor="center"
                     color="#FFFFFF"
                   >
-                    {String(c.unread)}
+                    {String(unread)}
                   </Label>
                 </div>
               ) : null}
@@ -609,6 +825,172 @@ const ChatList: React.FC<{ p: Parsed }> = ({ p }) => {
         })}
       </div>
     </div>
+  );
+};
+
+/** The line under the name: last seen, a group's members; none for Saved Messages. */
+const statusOf = (c: Parsed["chats"][number], locale: MacLocale) => {
+  if (c.kind === "saved") return "";
+  if (c.kind === "bot") return textOf(TG_LABELS.bot, locale);
+  if (c.kind === "group") return membersText(c.members ?? 3, locale);
+  const seen = c.seen ?? "recently";
+  return seen in SEEN ? textOf(SEEN[seen as keyof typeof SEEN], locale) : seen;
+};
+
+const PaneItemView: React.FC<{ item: PaneItem; group: boolean; frame: number }> = ({ item, group, frame }) => {
+  const [x, y, w, h] = item.box;
+  const at = item.kind === "pill" ? item.at : item.message.at;
+  // A message of the thread is simply there; one the script sends or receives rises into place.
+  const t = at < 0 ? 1 : Math.min(1, Math.max(0, (frame - at) / 6));
+  const wrap: React.CSSProperties = { ...abs(x, y + (1 - t) * (1 - t) * 12, w, h), opacity: t };
+  if (item.kind === "pill")
+    return (
+      <div style={{ ...wrap, borderRadius: 12, background: K.pill }}>
+        {item.lines.map((line, i) => (
+          <Label
+            key={i}
+            x={w / 2}
+            cy={CHAT.pill.h / 2 + i * CHAT.pill.lineH}
+            size={CHAT.pill.size}
+            weight={600}
+            anchor="center"
+            color="#FFFFFF"
+          >
+            {line}
+          </Label>
+        ))}
+      </div>
+    );
+  const b = CHAT.bubble;
+  const m = item.message;
+  const me = m.from === "me";
+  const fill = me ? K.out : K.in;
+  // Corners at the sender's side: small between bubbles of one run, square under the tail.
+  const top = item.first ? b.radius : b.small;
+  const near = item.tail ? 0 : b.small;
+  const color = AVATAR_COLORS[item.senderIndex % AVATAR_COLORS.length]!;
+  const nameH = item.name ? CHAT.lineH : 0;
+  const metaCy = h - 10.8;
+  const timeRight = w - 11.5 - (me ? CHAT.tick.gap + (m.read ? CHAT.tick.double : CHAT.tick.single) : 0);
+  return (
+    <div style={wrap}>
+      {group && !me && item.tail && m.sender ? (
+        <Avatar cx={-b.side / 2 - 15} cy={h - 16.5} d={33} name={m.sender} color={color} />
+      ) : null}
+      {item.tail ? <BubbleTail side={me ? "right" : "left"} x={me ? w : 0} bottom={h} color={fill} /> : null}
+      <div
+        style={{
+          ...abs(0, 0, w, h),
+          borderRadius: (me ? [b.radius, top, near, b.radius] : [top, b.radius, b.radius, near])
+            .map((r) => `${r}px`)
+            .join(" "),
+          background: fill,
+        }}
+      />
+      {item.name ? (
+        <Label x={b.padX} cy={b.padY + CHAT.lineH / 2} size={CHAT.size} weight={600} color={GRADIENT[color][0]}>
+          {item.name}
+        </Label>
+      ) : null}
+      {item.lines.map((line, i) => (
+        <Label
+          key={i}
+          x={b.padX}
+          cy={b.padY + nameH + (i + 0.5) * CHAT.lineH}
+          size={CHAT.size}
+          color={me ? K.outText : C.text}
+        >
+          {line}
+        </Label>
+      ))}
+      <Label x={timeRight} cy={metaCy} size={CHAT.timeSize} anchor="right" color={me ? K.outMeta : K.inMeta}>
+        {m.time}
+      </Label>
+      {me ? <SentTicks right={w - 11.5} cy={metaCy - 0.5} color={K.tick} read={Boolean(m.read)} /> : null}
+    </div>
+  );
+};
+
+/** An open chat: its thread, the header over it and the composer, whose text stays unsent until a `send` event. */
+const ChatPane: React.FC<{
+  p: Parsed;
+  open: NonNullable<ReturnType<typeof openChat>>;
+  s: TelegramState;
+  frame: number;
+}> = ({ p, open, s, frame }) => {
+  const { fps } = useVideoConfig();
+  const { chat, draft, composer, pane, items } = open;
+  const status = statusOf(chat, p.locale);
+  const iconColor = (target: string) => (s.hover === target || s.pressed === target ? "#A5AEB8" : K.icon);
+  const textX = pane.x + CHAT.field.left;
+  const lineCy = (i: number) => pane.composerTop + CHAT.composerH / 2 + i * CHAT.lineH;
+  const lastLine = composer.lines.length - 1;
+  // The field has the focus: the caret blinks about once a second, and is steady while characters appear.
+  const caret = s.chats.typing || Math.floor(frame / (fps * 0.53)) % 2 === 0;
+  const barCy = p.height - CHAT.composerH / 2;
+  return (
+    <>
+      {items.map((item) => (
+        <PaneItemView key={item.key} item={item} group={chat.kind === "group"} frame={frame} />
+      ))}
+      <div style={{ ...abs(pane.x, T.titleH, pane.w, CHAT.headerH), background: K.header }}>
+        <div style={{ ...abs(0, CHAT.headerH - 1, pane.w, 1), background: K.headerLine }} />
+      </div>
+      <Label
+        x={pane.x + 16}
+        cy={status ? 49 : 59.5}
+        size={F.chatName}
+        weight={600}
+        color={K.name}
+        maxWidth={pane.w - 180}
+      >
+        {chatName(chat, p.locale)}
+      </Label>
+      {status ? (
+        <Label x={pane.x + 16} cy={70} size={F.chatText} color={chat.seen === "online" ? C.link : K.status}>
+          {status}
+        </Label>
+      ) : null}
+      {headerIcons(chat).map(([name, fromRight]) => (
+        <ChatIcon
+          key={name}
+          name={name === "menu" ? "more" : name}
+          cx={p.width - fromRight}
+          cy={HEADER_ICON_CY}
+          color={iconColor(`header.${name}`)}
+          size={name === "info" ? 25 : 24}
+        />
+      ))}
+      <div style={{ ...abs(pane.x, pane.composerTop, pane.w, composer.h), background: K.header }} />
+      <ChatIcon name="attach" cx={pane.x + 24} cy={barCy} color={iconColor("attach")} size={26} />
+      {draft ? (
+        composer.lines.map((line, i) => (
+          <Label key={i} x={textX} cy={lineCy(i)} size={CHAT.size} color={C.text}>
+            {line}
+          </Label>
+        ))
+      ) : (
+        <Label x={textX + 1} cy={lineCy(0)} size={CHAT.size} color={K.placeholder}>
+          {textOf(TG_LABELS.writeMessage, p.locale)}
+        </Label>
+      )}
+      {caret ? (
+        <div
+          style={{
+            ...abs(textX + textWidth(composer.lines[lastLine]!, CHAT.size), lineCy(lastLine) - 8, 1, 16),
+            background: K.caret,
+          }}
+        />
+      ) : null}
+      <ChatIcon name="emoji" cx={p.width - 68} cy={barCy} color={iconColor("composer.emoji")} size={26} />
+      <ChatIcon
+        name={draft ? "send" : "mic"}
+        cx={p.width - 24.5}
+        cy={barCy}
+        color={draft ? (s.pressed === "send" ? "#4C86BD" : K.send) : iconColor("send")}
+        size={draft ? 26 : 25}
+      />
+    </>
   );
 };
 
@@ -1219,13 +1601,24 @@ const SettingsLayer: React.FC<{ p: Parsed; s: TelegramState }> = ({ p, s }) => {
   );
 };
 
-const unreadTotal = (p: Parsed) => p.chats.reduce((n, c) => n + (c.muted ? 0 : c.unread), 0);
+const unreadTotal = (p: Parsed, s: TelegramState) =>
+  p.chats.reduce((n, c) => n + (c.muted ? 0 : (s.chats.unread[c.id] ?? 0)), 0);
+
+/** "Alex Morgan (17)", and with a chat open "Jordan Lee @ Alex Morgan (17)", the count only while there is one. */
+const windowTitle = (p: Parsed, s: TelegramState) => {
+  const unread = unreadTotal(p, s);
+  const chat = p.chats.find((c) => c.id === s.chats.chat);
+  return chat
+    ? `${chatName(chat, p.locale)} @ ${p.account.name}${unread ? ` (${unread})` : ""}`
+    : `${p.account.name} (${unread})`;
+};
 
 export const TelegramLite: React.FC<TelegramLiteProps> = (raw) => {
   const frame = useCurrentFrame();
   const p = telegramLiteSchema.parse(raw);
   const s = resolveTelegram(toInput(p), frame);
   const loc = p.locale;
+  const open = openChat(p, s);
   const showTopBar = s.panelT > 0 && s.panel === "progress";
   const topBar = showTopBar ? T.topBarH : 0;
   const chatsX = T.listW + 1;
@@ -1265,23 +1658,26 @@ export const TelegramLite: React.FC<TelegramLiteProps> = (raw) => {
               <div style={{ ...abs(0, T.topBarH - 2, (p.width - chatsX) * overallOf(pr), 2), background: C.accent }} />
             </div>
           ) : null}
-          <Label
-            x={(chatsX + p.width) / 2}
-            cy={(T.titleH + p.height + topBar) / 2 - 18}
-            size={14}
-            weight={600}
-            anchor="center"
-            color="#FFFFFF"
-            style={{ background: C.pill, borderRadius: 12, padding: "3px 11px" }}
-          >
-            {textOf(TG_LABELS.selectChat, loc)}
-          </Label>
+          {open ? null : (
+            <Label
+              x={(chatsX + p.width) / 2}
+              cy={(T.titleH + p.height + topBar) / 2 - 18}
+              size={14}
+              weight={600}
+              anchor="center"
+              color="#FFFFFF"
+              style={{ background: C.pill, borderRadius: 12, padding: "3px 11px" }}
+            >
+              {textOf(TG_LABELS.selectChat, loc)}
+            </Label>
+          )}
           <div style={{ ...abs(T.listW, T.titleH, 1, p.height - T.titleH), background: C.divider }} />
-          <ChatList p={p} />
+          {open ? <ChatPane p={p} open={open} s={s} frame={frame} /> : null}
+          <ChatList p={p} s={s} />
           {/* title bar */}
           <div style={{ ...abs(0, 0, p.width, T.titleH), background: C.title }} />
           <Label x={74} cy={TL_CY} size={F.windowTitle} weight={600} color={C.titleText}>
-            {`${p.account.name} (${unreadTotal(p)})`}
+            {windowTitle(p, s)}
           </Label>
           <TrafficLights active={p.active} cy={TL_CY} cx={TL_CX} />
           {Math.max(s.layerT, s.menuT) > 0 ? (

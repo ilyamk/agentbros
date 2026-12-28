@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { claudeCodeAppDefaults, claudeCodeAppLayout } from "../src/motion/library/ui/ClaudeCodeApp";
+import {
+  claudeCodeAppDefaults,
+  claudeCodeAppLayout,
+  claudeCodeAppSchema,
+} from "../src/motion/library/ui/ClaudeCodeApp";
+import { layoutFrame, resolveFrame } from "../src/motion/library/ui/claude-code/model";
 import { codexAppDefaults, codexAppLayout } from "../src/motion/library/ui/CodexApp";
 import { macFinderDefaults, macFinderLayout } from "../src/motion/library/ui/MacFinder";
 import { macSettingsDefaults, macSettingsLayout } from "../src/motion/library/ui/MacSettings";
@@ -24,6 +29,9 @@ import { resolveAppStore } from "../src/motion/library/ui/appstore/model";
 import { APP_STORE_LABELS, ratingsCaption } from "../src/motion/library/ui/appstore/labels";
 import { EXPORT_SITES, exportSiteDefaults, exportSiteLayout } from "../src/motion/library/ui/ExportSite";
 import { googleTakeoutDefaults, googleTakeoutLayout } from "../src/motion/library/ui/GoogleTakeout";
+import { okkoBrowserDefaults, okkoBrowserLayout, okkoBrowserSchema } from "../src/motion/library/ui/OkkoBrowser";
+import { fillSlot, resolveBrowser, type BrowserInput } from "../src/motion/library/ui/okkobrowser/model";
+import { resolveChats } from "../src/motion/library/ui/telegram/chat";
 import { whatsAppMacDefaults, whatsAppMacLayout } from "../src/motion/library/ui/WhatsAppMac";
 import { WA_LABELS } from "../src/motion/library/ui/whatsapp/labels";
 import { resolveWhatsApp } from "../src/motion/library/ui/whatsapp/model";
@@ -31,6 +39,7 @@ import { FINDER_LABELS, finderText } from "../src/motion/library/ui/finder/label
 import { finderDownloadsProps } from "../src/motion/library/ui/finder/downloads";
 
 const layouts = {
+  "okko-browser": (frame: number) => okkoBrowserLayout(okkoBrowserDefaults, frame),
   "macos-finder": (frame: number) => macFinderLayout(macFinderDefaults, frame),
   "codex-app": (frame: number) => codexAppLayout(codexAppDefaults, frame),
   "claude-code-app": (frame: number) => claudeCodeAppLayout(claudeCodeAppDefaults, frame),
@@ -154,6 +163,42 @@ test("every macOS replica label has English and Russian text and names its .loct
         assert.ok(label.ru.trim(), `${table}.${key}: ru`);
         assert.match(label.source, /^[A-Z]+#/, `${table}.${key}: source`);
       }
+});
+
+test("claude-code: New opens an empty session that gains its sidebar row with the first message", () => {
+  const opened = { type: "new" as const, at: 30 };
+  const props = claudeCodeAppSchema.parse({
+    script: [
+      opened,
+      { type: "type", at: 40, text: "Check the build", charsPerSecond: 30 },
+      { type: "send", at: 80 },
+      { type: "stream", at: 90, text: "The build passes." },
+      { type: "new", at: 200, title: "Second" },
+    ],
+  });
+  const selected = (frame: number) =>
+    layoutFrame(props, resolveFrame(props, frame), frame)
+      .sidebar.filter((s) => s.row?.selected)
+      .map((s) => s.label);
+  const old = claudeCodeAppLayout(props, 29);
+  assert.ok(old["message.0"] && old.title);
+  assert.deepEqual(selected(29), ["Polish checkout flow"]);
+
+  const empty = claudeCodeAppLayout(props, 35);
+  assert.equal(empty["message.0"], undefined);
+  assert.equal(empty.title, undefined);
+  assert.ok(empty.composer && empty.send && empty["sidebar.Polish checkout flow"]);
+  assert.equal(resolveFrame(props, 35).composerText, "");
+  assert.deepEqual(selected(79), []);
+
+  const sent = claudeCodeAppLayout(props, 85);
+  assert.ok(sent["message.0"] && sent["sidebar.Check the build"] && sent["sidebar.Polish checkout flow"]);
+  assert.equal(sent["message.1"], undefined);
+  assert.deepEqual(selected(85), ["Check the build"]);
+  assert.ok(claudeCodeAppLayout(props, 150)["message.1"]);
+
+  assert.ok(claudeCodeAppLayout(props, 210)["sidebar.Check the build"]);
+  assert.deepEqual(selected(210), []);
 });
 
 test("Mail's status lines use Russian plural forms", () => {
@@ -390,4 +435,155 @@ test("export sites: Fireflies settings scroll to the API key, which stays masked
   const texts = site.items.map((item) => item.t ?? "");
   assert.ok(texts.some((text) => /^•{20,}$/.test(text)));
   assert.ok(!texts.some((text) => /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(text)), "no key in the page's data");
+});
+
+const browserPages = {
+  home: { tab: "t1", address: "harborlane.example/hours", html: '<a data-go="form">Book</a>' },
+  form: { tab: "t1", address: "harborlane.example/book", html: '<input data-slot="name" value="x"><p>Hi</p>' },
+  sent: { tab: "t1", address: "harborlane.example/book", html: "<p>Sent</p>" },
+};
+const browser = (script: unknown[], frame: number) =>
+  resolveBrowser(
+    { ...okkoBrowserSchema.parse({ pages: browserPages, script }), active: undefined } satisfies BrowserInput,
+    frame,
+  );
+
+test("okko-browser: a new address starts at the top, another state of the same address keeps scroll and text", () => {
+  const script = [
+    { type: "scroll", at: 0, to: 300 },
+    { type: "page", at: 40, page: "form" },
+    { type: "fill", at: 50, slot: "name", text: "Ann" },
+    { type: "scroll", at: 60, to: 120 },
+    { type: "page", at: 100, page: "sent" },
+    { type: "back", at: 120 },
+    { type: "back", at: 130 },
+  ];
+  assert.equal(browser(script, 30).scroll, 300);
+  assert.equal(browser(script, 40).scroll, 0);
+  assert.equal(browser(script, 52).fills[0]?.text, "A");
+  const sent = browser(script, 110);
+  assert.deepEqual([sent.page, sent.scroll, sent.fills[0]?.text], ["sent", 120, "Ann"]);
+  assert.ok(sent.canBack && !sent.canForward);
+  const home = browser(script, 130);
+  assert.deepEqual([home.page, home.fills.length, home.canForward], ["home", 0, true]);
+  assert.throws(() => browser([{ type: "fill", at: 1, slot: "none", text: "x" }], 5), /no data-slot "none"/);
+  assert.throws(() => browser([{ type: "page", at: 1, page: "none" }], 5), /no page "none"/);
+});
+
+test("okko-browser: groups collapse, a new tab opens, closing the active tab selects its neighbour", () => {
+  const at = (script: unknown[], frame: number) =>
+    okkoBrowserLayout({ ...okkoBrowserDefaults, script } as Parameters<typeof okkoBrowserLayout>[0], frame);
+  assert.ok(at([], 0)["tab.t1.close"] && at([], 0)["tab.agent"]);
+  assert.equal(at([{ type: "group", at: 5, group: "g1" }], 6)["tab.t1"], undefined);
+  assert.ok(at([{ type: "newTab", at: 5 }], 6)["tab.new.1.close"]);
+  const closed = at([{ type: "close", at: 5, tab: "t1" }], 6);
+  assert.equal(closed["tab.t1"], undefined);
+  assert.ok(closed["tab.own.close"]);
+  assert.deepEqual(at([{ type: "page", at: 0, page: "import" }], 1), {}, "the first run has no window targets");
+  const two = {
+    tabs: [
+      { id: "a", title: "A", group: "g1" },
+      { id: "b", title: "B", group: "g2" },
+    ],
+    groups: [
+      { id: "g1", title: "claude/a" },
+      { id: "g2", title: "codex/b" },
+    ],
+    pages: { main: { tab: "b", html: "<p>B</p>" } },
+    script: [{ type: "group" as const, at: 5, group: "g1" }],
+  };
+  assert.deepEqual(okkoBrowserLayout(two, 4)["tab.agent"], okkoBrowserLayout(two, 4)["tab.a"]);
+  assert.equal(okkoBrowserLayout(two, 6)["tab.agent"], undefined, "a hidden tab takes no click meant for another");
+  const start = { ...okkoBrowserSchema.parse({ start: "import.personal" }), active: undefined };
+  assert.equal(resolveBrowser(start, 0).import.source?.id, "personal");
+  const popup = at([{ type: "ublock", at: 5 }], 6);
+  assert.ok(popup["ublock.popup"] && popup["ublock.mode.3"]);
+  assert.equal(browser([{ type: "ublock", at: 5, mode: 0 }], 6).blocked, 0, "no counter with filtering off");
+});
+
+test("okko-browser: a page is data only, and a picture stays inside public/", () => {
+  const page = (extra: object) =>
+    okkoBrowserSchema.safeParse({ pages: { main: { tab: "t1", html: "<p>Hi</p>", ...extra } } }).success;
+  const shot = (src: unknown) => page({ shot: { src, width: 1195, height: 2400 } });
+  assert.ok(page({}));
+  assert.ok(shot("projects/demo/site.jpg") && shot({ ru: "shared/ru.png", en: "shared/en.webp" }));
+  for (const src of ["https://example.com/a.jpg", "/etc/a.png", "projects/../../a.png", "projects/a.svg"])
+    assert.equal(shot(src), false, src);
+  assert.ok(page({ html: '<svg><rect fill="url(#g)"/></svg><section>Set</section>' }));
+  for (const html of [
+    "<script>1</script>",
+    '<svg><rect><animate attributeName="x"/></rect></svg>',
+    "<marquee>Hi</marquee>",
+    '<p style="background:url(https://example.com/a.png)">Hi</p>',
+    '<p style="color:red;transition: all 1s">Hi</p>',
+  ])
+    assert.equal(page({ html }), false, html);
+  assert.equal(page({ html: '<p onclick="x()">Hi</p>' }), false);
+  assert.equal(okkoBrowserSchema.safeParse({ css: "p{transition:all 1s}" }).success, false);
+  assert.equal(page({ tab: "none" }), false);
+  assert.equal(fillSlot('<p data-slot="a">x</p>', "a", "<b>", false), '<p data-slot="a">&lt;b&gt;</p>');
+});
+
+test("telegram-lite: a draft stays with its chat, a sent message is read once answered, a closed chat gets a badge", () => {
+  const props = {
+    chats: [
+      { id: "a", name: "Maya Chen", unread: 2, messages: [{ from: "them" as const, text: "Hello", time: "10:00" }] },
+      { id: "b", name: "Ingrid Lind" },
+      { id: "news", name: "Studio news", kind: "channel" as const },
+    ],
+    script: [
+      { type: "open" as const, at: 10, chat: "a" },
+      { type: "type" as const, at: 20, text: { en: "See you", ru: "До встречи" }, duration: 10 },
+      { type: "open" as const, at: 40, chat: "b" },
+      { type: "message" as const, at: 50, chat: "a", text: "Soon?" },
+      { type: "open" as const, at: 60, chat: "a" },
+      { type: "send" as const, at: 70 },
+      { type: "message" as const, at: 90, text: "Great" },
+      { type: "open" as const, at: 100, chat: "news" },
+    ],
+  };
+  const state = (frame: number, locale: "en" | "ru" = "en") =>
+    resolveChats(
+      {
+        chats: props.chats.map((c) => ({ kind: "user", unread: 0, read: false, ...c })),
+        now: "11:00",
+        locale,
+        script: props.script,
+      },
+      frame,
+    );
+  assert.equal(state(5).unread.a, 2);
+  assert.equal(state(10).unread.a, 0);
+  assert.equal(state(45).drafts.a, "See you");
+  assert.equal(state(45, "ru").drafts.a, "До встречи");
+  assert.equal(state(55).unread.a, 1);
+  const sent = state(75).messages.a!.at(-1)!;
+  assert.deepEqual([sent.from, sent.text, sent.read], ["me", "See you", false]);
+  assert.equal(state(75).drafts.a, "");
+  assert.equal(state(95).messages.a!.at(-2)!.read, true);
+  assert.equal(state(105).chat, "a", "a channel does not open");
+  const typed = (chat: string) => {
+    const script = [
+      { type: "type", at: 0, text: "Hello there", duration: 20 },
+      { type: "open", at: 10, chat },
+    ];
+    return resolveChats(
+      {
+        chats: props.chats.map((c) => ({ kind: "user", unread: 0, read: false, ...c })),
+        chat: "a",
+        now: "11:00",
+        locale: "en",
+        script,
+      },
+      30,
+    );
+  };
+  for (const chat of ["a", "news"])
+    assert.deepEqual([typed(chat).drafts.a, typed(chat).typing], ["Hello there", false], chat);
+  assert.equal(typed("b").drafts.a, "Hello ", "leaving the chat stops the typing");
+
+  assert.equal(telegramLiteLayout(props, 5).composer, undefined);
+  const open = telegramLiteLayout(props, 30);
+  assert.ok(open.composer && open.send && open["message.last"] && open["chat.b"]);
+  assert.ok(telegramLiteLayout(props, 95)["message.3"]);
 });
