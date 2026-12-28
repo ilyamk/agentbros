@@ -93583,6 +93583,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -93727,6 +93728,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -93871,6 +93873,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94015,6 +94018,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94159,6 +94163,229 @@
             "time",
             "capture",
             "verify",
+            "shots",
+            "render",
+            "style",
+            "package",
+            "drift"
+          ],
+          "name": "action",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "chapter",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "date",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "choices": [
+            "local",
+            "elevenlabs",
+            "fish",
+            "minimax",
+            "clone"
+          ],
+          "name": "engine",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "choices": [
+            "landscape",
+            "vertical",
+            "square",
+            "all"
+          ],
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "manifest",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "out",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "name": "photo",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "project",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "name": "replace",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "retake",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "default": 64,
+          "name": "samples",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "choices": [
+            "list",
+            "show",
+            "save"
+          ],
+          "default": "show",
+          "name": "style-action",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "voice",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/walkthrough.ts",
+      "section": "render",
+      "spend": "none",
+      "unknown": []
+    },
+    {
+      "alias": "walkthrough:series",
+      "flags": [
+        {
+          "choices": [
+            "status",
+            "run",
+            "pause",
+            "resume"
+          ],
+          "default": "status",
+          "name": "action",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "name": "execute",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "help",
+          "required": false,
+          "short": "h",
+          "type": "boolean"
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max-cost-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "max-total-usd",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "default": 20,
+          "name": "min-free-gb",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "name": "project",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "default": false,
+          "name": "replace",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "series",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "steps",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "script": "scripts/walkthrough-series.ts",
+      "section": "render",
+      "spend": "may-spend",
+      "unknown": [
+        "`Only these steps, separated by commas: ${STEP_KINDS.join(\", \")}`"
+      ]
+    },
+    {
+      "alias": "walkthrough:shots",
+      "flags": [
+        {
+          "name": "accept-licence",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "choices": [
+            "script",
+            "voice",
+            "time",
+            "capture",
+            "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94303,6 +94530,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94447,6 +94675,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94591,6 +94820,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94735,6 +94965,7 @@
             "time",
             "capture",
             "verify",
+            "shots",
             "render",
             "style",
             "package",
@@ -94994,6 +95225,7 @@
     "TRIAGE_RUN_ID",
     "UNSPLASH_ACCESS_KEY",
     "VORK_BIN",
+    "WALKTHROUGH_APP_DIRS",
     "npm_config_user_agent",
     "npm_execpath"
   ],
@@ -283346,6 +283578,338 @@
       }
     },
     {
+      "id": "src/types/walkthrough-locale-text.ts#localeCode",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$",
+        "type": "string"
+      }
+    },
+    {
+      "id": "src/types/walkthrough-locale-text.ts#localeTextSchema",
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "propertyNames": {
+              "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$",
+              "type": "string"
+            },
+            "type": "object"
+          }
+        ]
+      }
+    },
+    {
+      "id": "src/types/walkthrough-series.ts#walkthroughSeriesSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "additionalProperties": false,
+            "properties": {
+              "chapters": {
+                "items": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "formats": {
+                "items": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "locales": {
+                "items": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "project": {
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "project"
+            ],
+            "type": "object"
+          },
+          "__schema1": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema2": {
+            "minLength": 2,
+            "type": "string"
+          },
+          "__schema3": {
+            "enum": [
+              "landscape",
+              "vertical",
+              "square"
+            ],
+            "type": "string"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^[a-z0-9][a-z0-9-]*$",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "loudness": {
+            "additionalProperties": false,
+            "properties": {
+              "lufs": {
+                "default": -14,
+                "maximum": -9,
+                "minimum": -30,
+                "type": "number"
+              },
+              "peakDb": {
+                "default": -1.5,
+                "maximum": -0.1,
+                "minimum": -9,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "out": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "version": {
+            "const": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "items"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/walkthrough-shots.ts#walkthroughShotCropSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema1": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema3": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "__schema4": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema5": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema6": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema7": {
+            "maximum": 5,
+            "minimum": -5,
+            "type": "number"
+          },
+          "__schema8": {
+            "maximum": 5,
+            "minimum": 0.05,
+            "type": "number"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "beat": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "click": {
+            "$ref": "#/$defs/__schema4"
+          },
+          "event": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "lead": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "part": {
+            "$ref": "#/$defs/__schema6"
+          },
+          "sec": {
+            "$ref": "#/$defs/__schema8"
+          },
+          "w": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "x": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "y": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "required": [
+          "beat",
+          "x",
+          "y",
+          "w"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/walkthrough-shots.ts#walkthroughShotsSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "additionalProperties": false,
+            "properties": {
+              "beat": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "click": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "event": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "lead": {
+                "$ref": "#/$defs/__schema8"
+              },
+              "part": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "sec": {
+                "$ref": "#/$defs/__schema9"
+              },
+              "w": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "x": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "y": {
+                "$ref": "#/$defs/__schema3"
+              }
+            },
+            "required": [
+              "beat",
+              "x",
+              "y",
+              "w"
+            ],
+            "type": "object"
+          },
+          "__schema1": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "__schema2": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema3": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema4": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "__schema5": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema6": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "__schema7": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "__schema8": {
+            "maximum": 5,
+            "minimum": -5,
+            "type": "number"
+          },
+          "__schema9": {
+            "maximum": 5,
+            "minimum": 0.05,
+            "type": "number"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          },
+          "shots": {
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "version": {
+            "const": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "version",
+          "approved",
+          "shots"
+        ],
+        "type": "object"
+      }
+    },
+    {
       "id": "src/types/walkthrough-style.ts#walkthroughBackgroundSchema",
       "schema": {
         "$defs": {
@@ -284191,6 +284755,73 @@
                 "type": "null"
               }
             ]
+          },
+          "__schema4": {
+            "default": "stage",
+            "enum": [
+              "stage",
+              "short"
+            ],
+            "type": "string"
+          },
+          "__schema5": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "$ref": "#/$defs/__schema6"
+              },
+              "icon": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "mark": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 24,
+                "minLength": 1,
+                "type": "string"
+              },
+              "nameNote": {
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "__schema6": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "additionalProperties": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$",
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "__schema7": {
+            "default": 3.4,
+            "maximum": 15,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "__schema8": {
+            "default": 0.5,
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
           }
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -285007,6 +285638,115 @@
               }
             },
             "type": "object"
+          },
+          "vertical": {
+            "additionalProperties": false,
+            "properties": {
+              "brand": {
+                "$ref": "#/$defs/__schema5"
+              },
+              "layout": {
+                "$ref": "#/$defs/__schema4"
+              },
+              "outroSec": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "wallpaperFocus": {
+                "$ref": "#/$defs/__schema8"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "id": "src/types/walkthrough-style.ts#walkthroughVerticalSchema",
+      "schema": {
+        "$defs": {
+          "__schema0": {
+            "default": "stage",
+            "enum": [
+              "stage",
+              "short"
+            ],
+            "type": "string"
+          },
+          "__schema1": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "$ref": "#/$defs/__schema2"
+              },
+              "icon": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "mark": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 24,
+                "minLength": 1,
+                "type": "string"
+              },
+              "nameNote": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "__schema2": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "additionalProperties": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "propertyNames": {
+                  "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})?$",
+                  "type": "string"
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "__schema3": {
+            "default": 3.4,
+            "maximum": 15,
+            "minimum": 0.5,
+            "type": "number"
+          },
+          "__schema4": {
+            "default": 0.5,
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "brand": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "layout": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "outroSec": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "wallpaperFocus": {
+            "$ref": "#/$defs/__schema4"
           }
         },
         "type": "object"
@@ -287339,6 +288079,9 @@
           "summary": {
             "$ref": "#/$defs/__schema0"
           },
+          "tagline": {
+            "$ref": "#/$defs/__schema0"
+          },
           "tags": {
             "items": {
               "$ref": "#/$defs/__schema0"
@@ -288499,6 +289242,9 @@
                 "type": "string"
               },
               "summary": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "tagline": {
                 "$ref": "#/$defs/__schema3"
               },
               "tags": {

@@ -213,7 +213,8 @@ Line: alias or script - purpose; spend unless none; exposed MCP tool (`MCP` mean
 - `backend` - Probe optional backends and export finishing handoffs (Blender, Resolve, Hyperframes); MCP
 - `capture:html` - Capture trusted offline HTML as deterministic PNGs or MP4 ([guide](../docs/html-capture.md)); MCP
 - `capture:app` - Frame-exact capture of a real web app with scripted steps on an injected clock ([guide](../docs/capture-app.md))
-- `walkthrough:script`, `walkthrough:voice`, `walkthrough:time`, `walkthrough:capture`, `walkthrough:verify`, `walkthrough:render`, `walkthrough:style`, `walkthrough:package` - scripted product walkthroughs, from script to package ([guide](../docs/walkthroughs.md)); purposes: `pnpm commands --query walkthrough`
+- `walkthrough:script`, `walkthrough:voice`, `walkthrough:time`, `walkthrough:capture`, `walkthrough:verify`, `walkthrough:shots`, `walkthrough:render`, `walkthrough:style`, `walkthrough:package` - scripted product walkthroughs, from script to package ([guide](../docs/walkthroughs.md)); purposes: `pnpm commands --query walkthrough`
+- `walkthrough:series` - Makes many walkthroughs from one list: only what is missing or stale, resumable ([guide](../docs/walkthroughs.md)) **may-spend**
 - `resolve:handoff` - Probe or apply a prepared Resolve handoff to an isolated clone ([guide](../docs/resolve-worker.md)); MCP
 
 ### Vision, QA and delivery

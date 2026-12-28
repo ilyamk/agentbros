@@ -1,11 +1,11 @@
 # Scripts — Agent Rules
 
-Last updated: 2026-12-19
+Last updated: 2026-12-27
 
 `playbook --direction` plans, compares and records editorial notes for a bound project ([guide](../docs/playbooks.md#direction-and-review)).
 Studio (2026-12-12) adds separate confirmed, estimated and reserved amounts to `cost:report`. Flag partial reads. Campaign init and next hand off via shell and MCP.
 
-Walkthroughs (2026-12-15): `walkthrough:script|voice|time|capture|verify|render|style|package|drift` share `scripts/walkthrough.ts`; `capture:app` steps take `target` and `point`, scripts take `track`, and `--verify` reports missing or ambiguous targets; a chapter with `segments` writes `capture-steps.<segment>.json` and records each segment into `capture/<segment>/`, merged in `capture/capture.json` (2026-12-19); `capture:app --master prores4444` and the script's `source.master` (default on for `master-4k60`) keep a ProRes `capture.master.mov` under `out/` (never `public/`), never packaged (2026-12-19) ([walkthroughs](../docs/walkthroughs.md)).
+Walkthroughs (2026-12-15): `walkthrough:script|voice|time|capture|verify|shots|render|style|package|drift` share `scripts/walkthrough.ts`; `capture:app` steps take `target` and `point`, scripts take `track`, and `--verify` reports missing or ambiguous targets; a chapter with `segments` writes `capture-steps.<segment>.json` and records each segment into `capture/<segment>/`, merged in `capture/capture.json` (2026-12-19); `capture:app --master prores4444` and the script's `source.master` (default on for `master-4k60`) keep a ProRes `capture.master.mov` under `out/` (never `public/`), never packaged (2026-12-19) ([walkthroughs](../docs/walkthroughs.md)). `walkthrough:series` (`scripts/walkthrough-series.ts`, `src/lib/walkthrough/series/`) queues all of them for many projects (2026-12-27).
 
 Motion renders resolve shared assets from composition props. `plan:check --shortlist` reports editorial alternatives and their input requirements.
 
