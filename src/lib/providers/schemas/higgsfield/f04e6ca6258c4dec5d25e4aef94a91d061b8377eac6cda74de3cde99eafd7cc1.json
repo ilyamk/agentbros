@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "endpoint": "sand/magi-2.5/video-edit",
+  "title": "MAGI-2.5 — Video edit API",
+  "docsUrl": "https://docs.higgsfield.ai/docs/models/magi-2-5/video-edit.md",
+  "usageNotes": [
+    "Put exactly one source video in `video_urls`. Describe the change and what should stay the same. You can add image and audio references.",
+    "The source determines the duration and the closest supported aspect ratio. Omit `duration` and `aspect_ratio`.",
+    "The service adds the edit prefix automatically. The 20,000-character limit includes that prefix.",
+    "Use publicly reachable HTTPS URLs. Supply MP4 or MOV clips of 2–30 seconds each, up to 200 MB per clip. Keep each image under 30 MB. Use WAV or MP3 audio files of 2–30 seconds each, up to 15 MB per file and 30 seconds of audio in total."
+  ],
+  "schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "video_urls"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "maximum": 4294967295,
+        "minimum": 0
+      },
+      "prompt": {
+        "type": "string",
+        "pattern": "\\S",
+        "maxLength": 20000,
+        "minLength": 1
+      },
+      "audio_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/\\s?#]+(?:[/?#]\\S*)?$",
+          "maxLength": 8192
+        },
+        "maxItems": 10
+      },
+      "image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/\\s?#]+(?:[/?#]\\S*)?$",
+          "maxLength": 8192
+        },
+        "maxItems": 50
+      },
+      "resolution": {
+        "enum": [
+          "1080p"
+        ],
+        "type": "string",
+        "default": "1080p"
+      },
+      "video_urls": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://[^/\\s?#]+(?:[/?#]\\S*)?$",
+          "maxLength": 8192
+        },
+        "maxItems": 1,
+        "minItems": 1
+      },
+      "generate_audio": {
+        "type": "boolean",
+        "default": true
+      }
+    },
+    "additionalProperties": false
+  },
+  "asOf": "2027-01-02"
+}
